@@ -51,7 +51,7 @@ Alle Zahlen sind Startwerte und werden beim Spielen nachgestimmt.
 | Umlaufzeiten | etwa 12,5 Minuten (innen) bis 2,5 Stunden (außen) |
 | Flug zum Nachbarplaneten | 20 km: knapp 2 Minuten bei 200 m/s; Hohmann-Transfer Grünhafen → Dünenkamm: etwa 26 Minuten, also nur mit Zeitraffer sinnvoll |
 
-Die Tabelle gilt für die Größe „Groß“; „Mittel“ (×0,35) und „Klein“ (×0,1) skalieren alles mit, die Schwerkraft am Boden bleibt. Nach dem ersten Ausprobieren wurde alles zehnmal größer (6.12.2026). Schiff, Bäume und Gebäude behalten ihre echte Größe, die Schwerkraft an jeder Oberfläche bleibt gleich (GM also hundertmal größer). Damit werden Bahngeschwindigkeiten etwa dreimal, Umlaufzeiten etwa dreimal so groß. Für Stufe 3 heißt das: Zeitraffer oder schnellere Antriebe einplanen.
+Die Tabelle gilt für die Größe „Groß“; „Mittel“ (×0,35) und „Klein“ (×0,1) skalieren alles mit, die Schwerkraft am Boden bleibt. Zum Experimentieren gibt es außerdem „Ein kleines bisschen kleiner“ (×0,025, Grünhafen 65 m Radius) und „Ein kleines bisschen größer“ (×10, Grünhafen 26 km Radius). Nach dem ersten Ausprobieren wurde alles zehnmal größer (6.12.2026). Schiff, Bäume und Gebäude behalten ihre echte Größe, die Schwerkraft an jeder Oberfläche bleibt gleich (GM also hundertmal größer). Damit werden Bahngeschwindigkeiten etwa dreimal, Umlaufzeiten etwa dreimal so groß. Für Stufe 3 heißt das: Zeitraffer oder schnellere Antriebe einplanen.
 
 **Das Standard-System** (Arbeitsstand, in den Mockups so umgesetzt):
 
@@ -83,9 +83,16 @@ Die Tabelle gilt für die Größe „Groß“; „Mittel“ (×0,35) und „Klei
 - Die vorhergesagte Flugbahn wird über mehrere Sphären fortgesetzt. Ein Sphären-Eintritt wird gefunden, indem man Punkte auf der Bahn mit der Position des Planeten *zum selben Zeitpunkt* vergleicht.
 - Markiert sind die nächste Annäherung, Ein- und Austritt aus den Sphären sowie Periapsis und Apoapsis. Das Ziel wird zweimal gezeigt: wo es jetzt ist und wo es bei der Ankunft sein wird. Genau das fehlt in Outer Wilds.
 - Ein Körper lässt sich als Ziel wählen. Bahn und Marker erscheinen dann auch im HUD.
-- Später: geplante Manöver wie in KSP und Zeitraffer, der nur ohne Schub möglich ist.
+- Später: geplante Manöver wie in KSP.
 
-**Stand der Karte (gebaut):** Systemansicht im echten Maßstab mit Symbolen, Bahnen und Einflussbereichen. Die Ansicht kreist um das Schiff oder einen Körper (Tab). Die Vorhersage läuft über bis zu vier Abschnitte und mehrere Einflussbereiche, mit Periapsis, Apoapsis, Austritt, Eintritt und Aufprall. Ein Ziel (T oder Liste) zeigt die nächste Annäherung, das Ziel jetzt und bei der Annäherung, und einen Ziel-Marker mit Abstand und Annäherungsgeschwindigkeit im HUD. Die Vorhersage rechnet ohne Schub und ohne Luftwiderstand.
+**Stand der Karte (gebaut):** Systemansicht im echten Maßstab mit Symbolen, Bahnen und Einflussbereichen. Die Ansicht kreist um das Schiff oder einen Körper (Tab). Die Vorhersage läuft über bis zu vier Abschnitte und mehrere Einflussbereiche, mit Periapsis, Apoapsis, Austritt, Eintritt und Aufprall. Ein Ziel (T oder Liste) zeigt die nächste Annäherung, das Ziel jetzt und bei der Annäherung, und einen Ziel-Marker mit Abstand und Annäherungsgeschwindigkeit im HUD. Die Vorhersage rechnet ohne Schub und ohne Luftwiderstand; der Teil der Bahn in einer Atmosphäre ist rot markiert.
+
+**Orientierung und Flughilfen (gebaut), eine Mischung aus KSP und Outer Wilds:** Bei kleinen Planeten fehlte die Orientierung, bei großen dominieren die Bahnkräfte. Deshalb:
+- *Navball* (KSP): Horizont, Kurs und Neigung, Marker für prograd, retrograd, normal, radial und das Ziel. Bezug ist der Körper, in dessen Einflussbereich man ist; B schaltet auf das Ziel um. Pro- und Retrograd erscheinen auch im Bild.
+- *Ziel anklicken* (Outer Wilds): T wählt den Planeten in der Bildmitte, in der Karte auch ein Klick auf den Namen. Das HUD zeigt Abstand, Annäherung und die seitliche Geschwindigkeit.
+- *Abgleich* (G halten): bleibt relativ zum Ziel stehen.
+- *Autopilot* (R) wie in Outer Wilds: beschleunigen, gleiten, bremsen, vor dem Ziel anhalten. Er plant, als gäbe es keine Schwerkraft, und korrigiert beim Gleiten nicht. Liegt ein Körper auf der Linie, startet er nicht.
+- *Zeitraffer* (Komma, Punkt: 1×, 5×, 25×, 100×, 1000×): nur ohne Schub, nicht im Schweben und nicht in der Atmosphäre. Er hält beim Wechsel des Einflussbereichs, vor der Atmosphäre, nah am Boden und bei einer nahen Begegnung mit dem Ziel.
 
 ## 5. Schiff und Flugmodell
 
@@ -156,10 +163,11 @@ Jede Stufe bekommt vor dem Bauen einen eigenen, kurzen Plan.
 1. ✅ **Stil-Mockups** (`mockups/`): drei Stile, fünf Ansichten, vier Schiffsentwürfe, Planeten-Markierungen. Stil C ist gewählt.
 2. ✅ **Flugprototyp:** Vite-Projekt, ein Planet, Schiff mit Schweben und Flug, Schwerkraft, Bodenkollision, Landen. Plan und Umfang: [stufen/2-flugprototyp.md](stufen/2-flugprototyp.md). Vorgezogen: Glutstein, Dünenkamm und Frostkern als feststehende Planeten mit Einflussbereichen, Planetengröße Klein/Mittel/Groß einstellbar.
 3. **Grundlagen** (neu geordnet am 6. Dezember 2026). Die Trennung in Standard und Multiversum ergibt erst Sinn, wenn diese Bausteine stehen. Einiges aus dem Generator wird deshalb vorgezogen, weil das Ausprobieren von Planeten in verschiedenen Größen viel wert ist:
-   1. ✅ **Karte und Sonnensystem:** Planeten kreisen um die Sonne, die Sonne zieht außerhalb aller Einflussbereiche, Übertritte zwischen den Bereichen, Karte mit Vorhersage und Ziel. Der Mond um Grünhafen ist bewusst weggelassen. Zeitraffer kommt später.
-   2. **Spielstände speichern.**
-   3. **Planeten und Systeme erzeugen,** mit fließendem Übergang zwischen zufällig und von Hand gebaut.
-4. **Standard-System und Multiversum trennen**, je nach Entscheidung in Abschnitt 1a. Dazu Tag und Nacht, Logbuch, Zeitraffer.
+   1. ✅ **Karte und Sonnensystem:** Planeten kreisen um die Sonne, die Sonne zieht außerhalb aller Einflussbereiche, Übertritte zwischen den Bereichen, Karte mit Vorhersage und Ziel. Der Mond um Grünhafen ist bewusst weggelassen.
+   2. ✅ **Orientierung und Flughilfen:** Navball, Ziel im Bild wählen, Abgleich, Autopilot, Zeitraffer (vorgezogen aus Stufe 4).
+   3. **Spielstände speichern.**
+   4. **Planeten und Systeme erzeugen,** mit fließendem Übergang zwischen zufällig und von Hand gebaut.
+4. **Standard-System und Multiversum trennen**, je nach Entscheidung in Abschnitt 1a. Dazu Tag und Nacht (mit der Drehung der Planeten), Logbuch.
 5. **Treibstoff und Stationen** mit eigenem Vorrat, Notruf.
 6. **Astronaut zu Fuß:** feinere Detailstufen, Ein- und Aussteigen.
 7. **Rohstoffe, Herstellung, Aufträge.**

@@ -25,6 +25,8 @@ export function readControls(mode: Mode, isDown: (code: string) => boolean, b: B
   c.turn.set(0, 0, 0);
   c.throttle = 0;
   c.match = k('brake') === 1;
+  c.matchVel.set(0, 0, 0);
+  c.aim = null;
   if (mode === 'hover' || mode === 'landed') {
     c.move.set(k('hRight') - k('hLeft'), k('hUp') - k('hDown'), clamp(k('hFwd') - k('hBack') - sy, -1, 1));
     c.turn.y = clamp(k('hTurnRight') - k('hTurnLeft') + sx, -1, 1);
@@ -57,8 +59,9 @@ export function modeRequest(mode: Mode, toggleFlight: boolean, toggleFull: boole
 export function hintFor(mode: Mode, b: Bindings, mouse: boolean, name: (code: string) => string): string {
   const n = (a: Action) => name(b[a]);
   const pair = (a: Action, z: Action) => `${n(a)}/${n(z)}`;
-  const general = `${n('toggleFlight')} ${mode === 'flight' ? 'Schweben' : mode === 'landed' ? 'Abheben' : 'Flug'} · ${n('toggleFull')} Ganzkontrolle · ${n('brake')} bremsen · ${n('map')} Karte`;
-  if (mode === 'landed') return `${n('hUp')} oder ${n('toggleFlight')} abheben · ${n('toggleFull')} Ganzkontrolle · ${n('map')} Karte · ${n('rescue')} Notruf`;
+  const nav = `${n('target')} Ziel · ${n('autopilot')} Autopilot · ${n('matchTarget')} Abgleich · ${n('warpDown')} ${n('warpUp')} Zeit · ${n('map')} Karte`;
+  const general = `${n('toggleFlight')} ${mode === 'flight' ? 'Schweben' : mode === 'landed' ? 'Abheben' : 'Flug'} · ${n('toggleFull')} Ganzkontrolle · ${n('brake')} bremsen · ${nav}`;
+  if (mode === 'landed') return `${n('hUp')} oder ${n('toggleFlight')} abheben · ${n('toggleFull')} Ganzkontrolle · ${n('target')} Ziel · ${n('warpDown')} ${n('warpUp')} Zeit · ${n('map')} Karte · ${n('rescue')} Notruf`;
   if (mode === 'hover')
     return `${n('hFwd')}${n('hLeft')}${n('hBack')}${n('hRight')} bewegen · ${pair('hUp', 'hDown')} hoch/runter · ${pair('hTurnLeft', 'hTurnRight')} drehen${mouse ? ' · Maus drehen/vor' : ''} · ${general}`;
   if (mode === 'flight')

@@ -3,8 +3,8 @@
 export type Action =
   // general
   | 'toggleFlight' | 'toggleFull' | 'brake' | 'rescue' | 'centerStick' | 'latch'
-  // map
-  | 'map' | 'mapNext' | 'target'
+  // map and navigation
+  | 'map' | 'mapNext' | 'target' | 'autopilot' | 'matchTarget' | 'navRef' | 'warpUp' | 'warpDown'
   // hover
   | 'hFwd' | 'hBack' | 'hLeft' | 'hRight' | 'hUp' | 'hDown' | 'hTurnLeft' | 'hTurnRight'
   // flight
@@ -17,7 +17,7 @@ export type Bindings = Record<Action, string>;
 
 export const DEFAULT_BINDINGS: Bindings = {
   toggleFlight: 'Space', toggleFull: 'KeyV', brake: 'KeyF', rescue: 'KeyN', centerStick: 'KeyX', latch: 'CapsLock',
-  map: 'KeyM', mapNext: 'Tab', target: 'KeyT',
+  map: 'KeyM', mapNext: 'Tab', target: 'KeyT', autopilot: 'KeyR', matchTarget: 'KeyG', navRef: 'KeyB', warpUp: 'Period', warpDown: 'Comma',
   hFwd: 'KeyW', hBack: 'KeyS', hLeft: 'KeyA', hRight: 'KeyD', hUp: 'ShiftLeft', hDown: 'ControlLeft', hTurnLeft: 'KeyQ', hTurnRight: 'KeyE',
   fThrust: 'ShiftLeft', fReverse: 'ControlLeft', fPitchDown: 'KeyW', fPitchUp: 'KeyS', fYawLeft: 'KeyA', fYawRight: 'KeyD', fRollLeft: 'KeyQ', fRollRight: 'KeyE',
   gPitchDown: 'KeyW', gPitchUp: 'KeyS', gYawLeft: 'KeyA', gYawRight: 'KeyD', gRollLeft: 'KeyQ', gRollRight: 'KeyE',
@@ -37,11 +37,16 @@ export const GROUPS: { title: string; actions: [Action, string][] }[] = [
     ],
   },
   {
-    title: 'Karte',
+    title: 'Karte und Navigation',
     actions: [
       ['map', 'Karte auf/zu'],
       ['mapNext', 'Karte: nächster Körper in der Mitte'],
-      ['target', 'Karte: Körper in der Mitte als Ziel (nochmal: aufheben)'],
+      ['target', 'Ziel wählen: Körper in der Bildmitte (Karte: in der Mitte) · nochmal: aufheben'],
+      ['autopilot', 'Autopilot zum Ziel an/aus (geradeaus, ohne Bahnkräfte)'],
+      ['matchTarget', 'Abgleich: relativ zum Ziel stehen bleiben (halten)'],
+      ['navRef', 'Navball: Bezug Bahn ⇄ Ziel'],
+      ['warpUp', 'Zeitraffer schneller (nur ohne Schub)'],
+      ['warpDown', 'Zeitraffer langsamer'],
     ],
   },
   {
@@ -76,7 +81,7 @@ export function normalizeCode(code: string): string {
 
 const NAMES: Record<string, string> = {
   Space: 'Leertaste', ShiftLeft: 'Shift', ControlLeft: 'Strg', AltLeft: 'Alt', MetaLeft: 'Cmd', Tab: 'Tab', Enter: 'Enter',
-  Backspace: 'Rück', ArrowUp: '↑', ArrowDown: '↓', ArrowLeft: '←', ArrowRight: '→', CapsLock: 'Feststell',
+  Backspace: 'Rück', ArrowUp: '↑', ArrowDown: '↓', ArrowLeft: '←', ArrowRight: '→', CapsLock: 'Feststell', Period: '.', Comma: ',',
 };
 
 /** short readable name of a key code */

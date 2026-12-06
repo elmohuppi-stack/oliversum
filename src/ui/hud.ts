@@ -16,6 +16,8 @@ export interface TargetInfo {
   dist: number;
   /** speed towards the target, m/s (negative: moving away) */
   closing: number;
+  /** speed across the line of sight, m/s: what makes you miss */
+  side: number;
 }
 
 export const MODE_NAME: Record<Mode, string> = { landed: 'Gelandet', hover: 'Schweben', flight: 'Flug', full: 'Ganzkontrolle' };
@@ -38,6 +40,8 @@ export class Hud {
   private hull = Array.from($('hHull').querySelectorAll('i'));
   private keys = $('keys');
   private pro = $('prograde');
+  private retro = $('retrograde');
+  private status = $('hStatus');
   private stick = $('stick');
   private latch = $('hLatch');
   private heat = $('heat');
@@ -63,7 +67,23 @@ export class Hud {
     this.latch.style.display = names.length ? 'block' : 'none';
   }
 
-  update(s: ShipState, p: PlanetDef, spec: ShipSpec, cam: PerspectiveCamera, dt: number, hint: string, stick: { x: number; y: number } | null, target: TargetInfo | null = null) {
+  /** a line under the mode, such as the autopilot or the time warp; empty to hide */
+  setStatus(text: string) {
+    if (this.status.textContent !== text) this.status.textContent = text;
+    this.status.style.display = text ? 'block' : 'none';
+  }
+
+  /** puts a screen marker in a world direction; hidden when behind the camera */
+  private marker(el: HTMLElement, dir: Vector3, cam: PerspectiveCamera) {
+    this.v.copy(dir).normalize().multiplyScalar(1000).add(cam.position).project(cam);
+    const visible = this.v.z < 1 && Math.abs(this.v.x) < 1.1 && Math.abs(this.v.y) < 1.1;
+    el.style.display = visible ? 'block' : 'none';
+    el.style.left = `${((this.v.x + 1) / 2) * innerWidth}px`;
+    el.style.top = `${((1 - this.v.y) / 2) * innerHeight}px`;
+  }
+
+  /** refVel: the velocity the pro- and retrograde markers show (relative to the body or the target) */
+  update(s: ShipState, p: PlanetDef, spec: ShipSpec, cam: PerspectiveCamera, dt: number, hint: string, stick: { x: number; y: number } | null, target: TargetInfo | null = null, refVel: Vector3 = s.vel) {
     // target: a marker in the direction of its centre, and distance and closing speed
     if (target) {
       this.v.copy(target.rel).add(cam.position).project(cam);
@@ -88,13 +108,13 @@ export class Hud {
 
     // markers every frame, numbers ten times a second
     const speed = s.vel.length();
-    if (speed > 0.5) {
-      this.v.copy(s.vel).normalize().multiplyScalar(1000).add(cam.position).project(cam);
-      const visible = this.v.z < 1 && Math.abs(this.v.x) < 1.1 && Math.abs(this.v.y) < 1.1;
-      this.pro.style.display = visible ? 'block' : 'none';
-      this.pro.style.left = `${((this.v.x + 1) / 2) * innerWidth}px`;
-      this.pro.style.top = `${((1 - this.v.y) / 2) * innerHeight}px`;
-    } else this.pro.style.display = 'none';
+    if (refVel.length() > 0.5) {
+      this.marker(this.pro, refVel, cam);
+      this.marker(this.retro, this.v.copy(refVel).negate(), cam);
+    } else {
+      this.pro.style.display = 'none';
+      this.retro.style.display = 'none';
+    }
     this.stick.style.display = stick ? 'block' : 'none';
     if (stick) this.stickDot.style.transform = `translate(${stick.x * 50}px, ${stick.y * 50}px)`;
 
@@ -112,7 +132,7 @@ export class Hud {
     this.apPeK.textContent = `Bahn um ${p.name} · Apo · Peri`;
     if (target) {
       const c = target.closing;
-      this.tgtV.textContent = `${target.name} · ${fmtDist(target.dist)} · ${c >= 0 ? '→' : '←'} ${Math.abs(c).toFixed(1)} m/s`;
+      this.tgtV.textContent = `${target.name} · ${fmtDist(target.dist)} · ${c >= 0 ? '→' : '←'} ${Math.abs(c).toFixed(1)} · ⟂ ${target.side.toFixed(1)} m/s`;
     }
     this.vs.textContent = `${vUp >= 0 ? '↑' : '↓'} ${Math.abs(vUp).toFixed(1)} m/s`;
     this.spd.textContent = `${speed.toFixed(1)} m/s`;

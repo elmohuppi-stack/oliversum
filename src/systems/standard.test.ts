@@ -59,7 +59,7 @@ describe('sizes', () => {
   });
 
   it('spheres of influence hold their planet and are far from the sun', () => {
-    for (const size of ['klein', 'gross'] as const) {
+    for (const size of ['kleiner', 'klein', 'gross', 'groesser'] as const) {
       const sys = standardSystem(size);
       for (const a of sys.bodies) {
         expect(a.def.soi).toBeGreaterThan(a.def.radius * 3);

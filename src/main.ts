@@ -12,9 +12,12 @@ import { keyName } from './input/bindings';
 import { hintFor, modeRequest, readControls } from './input/controls';
 import { Input } from './input/input';
 import { switchFrame } from './orbit/frames';
+import { coast } from './orbit/warp';
 import { predict, type Prediction } from './orbit/predict';
 import { airDensity } from './physics/gravity';
+import { surfaceRadius } from './physics/ground';
 import { loadSettings } from './settings';
+import { Autopilot, type AutopilotPhase, type AutopilotView } from './ship/autopilot';
 import { buildFalke } from './ship/falke-model';
 import { HULL_MAX, noControls, spawnOnPad, step, type FlyMode, type Obstacle, type ShipEvent, type ShipState } from './ship/flight';
 import { FALKE } from './ship/spec';
@@ -22,8 +25,9 @@ import { setTime, standardSystem, type Body, type StarSystem } from './systems/s
 import { Hud, MODE_NAME, type TargetInfo } from './ui/hud';
 import { fmtTime, MapView } from './ui/map';
 import { Menu } from './ui/menu';
+import { Navball } from './ui/navball';
 import { ChaseCamera } from './view/camera';
-import { angDist, smooth } from './world/noise';
+import { angDist, clamp, smooth } from './world/noise';
 import { base, beacon, iceNeedles, rocks, sea, trees } from './world/props';
 import { atmosphereRim, skyDome, stars, sun } from './world/sky';
 import { Terrain } from './world/terrain';
@@ -50,6 +54,9 @@ declare global {
 }
 
 const DT = 1 / 120;
+/** time warp levels; only without thrust, on the conic */
+const WARP = [1, 5, 25, 100, 1000];
+const PHASE: Record<AutopilotPhase, string> = { burn: 'beschleunigen', coast: 'gleiten', brake: 'bremsen' };
 const LOOK = 0.005; // camera: rad per pixel dragged
 /** haze at sea level on the big Grünhafen, m; scaled with the planet and thinner with height */
 const FOG_NEAR = 1500;
@@ -130,7 +137,8 @@ async function start() {
   const fogColor = new Color();
   const fog = new Fog(new Color(), FOG_NEAR, FOG_FAR);
   scene.fog = fog;
-  const camera = new PerspectiveCamera(60, innerWidth / innerHeight, 0.5, 200000);
+  // far enough for the whole system at every planet size
+  const camera = new PerspectiveCamera(60, innerWidth / innerHeight, 0.5, Math.max(200000, 2.5 * Math.max(...system.bodies.map((b) => b.orbit!.a))));
 
   // the system frame with the sun at its origin; moved every frame so the ship stays at the render origin
   const world = new Group();
@@ -205,7 +213,32 @@ async function start() {
   let target: Body | null = null;
   let pred: Prediction | null = null;
   let predTimer = 0;
-  const map = new MapView(system, (b) => (target = b));
+  const map = new MapView(system, (b) => setTarget(b));
+  const navball = new Navball($('navball'));
+  /** autopilot to the target, while it flies */
+  let ap: Autopilot | null = null;
+  const apView: AutopilotView = { rel: new Vector3(), relVel: new Vector3(), stop: 0, forward: new Vector3() };
+  /** index into WARP */
+  let warp = 0;
+  /** navball relative to the target instead of the current body */
+  let navTarget = false;
+  const apStop = (msg?: string) => {
+    if (ap && msg) hud.toast(msg);
+    ap = null;
+  };
+  const stopWarp = (msg?: string) => {
+    if (warp && msg) hud.toast(msg);
+    warp = 0;
+  };
+  const setTarget = (b: Body | null) => {
+    if (b !== target) apStop(ap ? 'Autopilot aus · neues Ziel' : undefined);
+    target = b;
+    if (!b) navTarget = false;
+    pred = null;
+    predTimer = 0;
+  };
+  /** the autopilot stops this far from a body's centre: above the air, with room to spare */
+  const stopDist = (bd: Body) => bd.def.radius + (bd.def.seaLevel ?? 0) + Math.max(0.6 * bd.def.radius, (bd.def.atmosphere?.top ?? 0) * 1.1);
   const setFrame = (b: Body) => {
     curBody = b;
     planet = b.def;
@@ -223,8 +256,10 @@ async function start() {
     const next = switchFrame(system, curBody, ship.pos, ship.vel);
     if (!next) return;
     setFrame(next);
-    hud.toast(next === system.sun ? `${old.def.name} verlassen · jetzt zieht die Sonne` : `Im Einflussbereich von ${next.def.name}`);
+    frameToast(old, next);
   };
+  const frameToast = (old: Body, next: Body) =>
+    hud.toast(next === system.sun ? `${old.def.name} verlassen · jetzt zieht die Sonne` : `Im Einflussbereich von ${next.def.name}`);
 
   window.__oliversum = {
     ship: () => ship,
@@ -233,7 +268,7 @@ async function start() {
     frame: () => system.bodies.indexOf(curBody),
     time: () => t,
     map: () => map,
-    setTarget: (i) => (target = i < 0 ? null : system.bodies[i]),
+    setTarget: (i) => setTarget(i < 0 ? null : system.bodies[i]),
     terrain: () => (curPlace() ?? home).terrain.stats(),
     teleport: (i, height) => {
       const pl = places[i];
@@ -248,6 +283,8 @@ async function start() {
       }
       pl.terrain.prebuild(s.pos);
       ship = s;
+      apStop();
+      stopWarp();
     },
   };
 
@@ -303,6 +340,8 @@ async function start() {
     sound.beep('mode');
   };
   const respawn = (msg: string) => {
+    apStop();
+    stopWarp();
     setFrame(home.body);
     ship = spawnOnPad(home.body.def, FALKE);
     home.terrain.prebuild(ship.pos);
@@ -314,6 +353,8 @@ async function start() {
   const onEvent = (e: ShipEvent) => {
     switch (e.type) {
       case 'hit':
+        apStop();
+        stopWarp();
         sound.impact(Math.max(e.speed, 6));
         sound.beep('warn');
         hud.toast(
@@ -362,12 +403,115 @@ async function start() {
     }
   };
 
+  /** why the time warp cannot run now, or null */
+  const noWarp = (): string | null => {
+    if (ap) return 'Kein Zeitraffer mit Autopilot';
+    if (ship.mode === 'landed') return ship.asleep ? null : 'Erst ganz zur Ruhe kommen';
+    if (ship.mode === 'hover') return 'Kein Zeitraffer im Schweben · erst in den Flug';
+    const alt = ship.pos.length() - planet.radius - (planet.seaLevel ?? 0);
+    if (!planet.star && planet.atmosphere && alt < planet.atmosphere.top) return 'Kein Zeitraffer in der Atmosphäre';
+    if (alt < planet.radius * 0.1) return 'Zu nah am Boden für Zeitraffer';
+    return null;
+  };
+  const changeWarp = (d: number) => {
+    if (d > 0) {
+      const why = noWarp();
+      if (why) return hud.toast(why, true);
+    }
+    const next = clamp(warp + d, 0, WARP.length - 1);
+    if (next !== warp) hud.toast(next ? `Zeitraffer ${WARP[next]}×` : 'Zeitraffer aus');
+    warp = next;
+  };
+  /** one frame of time warp: planets and ship move on their paths */
+  const warpStep = (dt: number) => {
+    let dtw = dt * WARP[warp];
+    const a = pred?.approach;
+    let atApproach = false;
+    // only a real encounter is worth stopping for, not every pass on a closed orbit
+    if (target && a && a.dist < target.def.soi * 3 && a.t > t + 1 && a.t - t <= dtw) {
+      dtw = a.t - t;
+      atApproach = true;
+    }
+    if (ship.mode === 'landed') {
+      t += dtw;
+      setTime(system, t);
+    } else {
+      const res = coast(system, curBody, ship.pos, ship.vel, t, dtw);
+      t = res.t;
+      ship.spin.set(0, 0, 0);
+      ship.altitude = ship.pos.length() - surfaceRadius(planet, up.copy(ship.pos).normalize());
+      if (res.switched.length) {
+        const old = curBody;
+        setFrame(res.switched.at(-1)!);
+        frameToast(old, curBody);
+        ship.altitude = ship.pos.length() - surfaceRadius(planet, up.copy(ship.pos).normalize());
+        warp = 0;
+        pred = null;
+        predTimer = 0;
+      }
+      if (res.stop) stopWarp(res.stop === 'atmosphere' ? `Zeitraffer aus · Atmosphäre von ${planet.name}` : `Zeitraffer aus · nah am Boden von ${planet.name}`);
+    }
+    if (atApproach && warp && target) stopWarp(`Zeitraffer aus · nächste Annäherung an ${target.def.name}`);
+  };
+  /** a body (other than the target) on the straight line from the ship to the target, or null */
+  const inTheWay = (tg: Body): Body | null => {
+    const shipH = curBody.position.clone().add(ship.pos);
+    const line = tg.position.clone().sub(shipH);
+    const len = line.length();
+    line.divideScalar(len);
+    for (const bd of [system.sun, ...system.bodies]) {
+      if (bd === tg) continue;
+      const c = bd.position.clone().sub(shipH);
+      const along = c.dot(line);
+      if (along < 0 || along > len) continue;
+      // the solid body with its mountains; air only slows the ship down
+      const clear = bd.def.radius * 1.1 + (bd.def.seaLevel ?? 0);
+      if (c.addScaledVector(line, -along).length() < clear) return bd;
+    }
+    return null;
+  };
+  const toggleAutopilot = () => {
+    if (ap) return apStop('Autopilot aus');
+    if (!target) return hud.toast('Autopilot: erst ein Ziel wählen', true);
+    if (ship.mode === 'landed') return hud.toast('Autopilot: erst abheben', true);
+    const block = inTheWay(target);
+    if (block) return hud.toast(`Autopilot: ${block.def.name} ist im Weg`, true);
+    stopWarp();
+    ap = new Autopilot();
+    input.centerStick();
+    input.releaseLatch();
+    hud.toast(`Autopilot: Kurs auf ${target.def.name}`);
+  };
+  /** T in flight: the planet nearest to the middle of the view becomes the target */
+  const pickTarget = () => {
+    const fwd = camera.getWorldDirection(new Vector3());
+    let best: Body | null = null, bestScore = 0.1;
+    for (const bd of system.bodies) {
+      const rel = bd.position.clone().sub(curBody.position).sub(ship.pos).sub(camera.position);
+      const dist = rel.length();
+      const score = rel.angleTo(fwd) - Math.asin(Math.min(1, bd.def.radius / dist));
+      if (score < bestScore) {
+        best = bd;
+        bestScore = score;
+      }
+    }
+    if (!best) return hud.toast('Kein Planet in der Bildmitte');
+    if (best === target) {
+      setTarget(null);
+      hud.toast('Ziel aufgehoben');
+    } else {
+      setTarget(best);
+      hud.toast(`Ziel: ${best.def.name}`);
+    }
+  };
+
   loading.classList.add('hidden');
   if (!autostart) menu.show('start');
 
   // ---------- loop ----------
   const up = new Vector3(), camPos = new Vector3(), sunDir = new Vector3(), relV = new Vector3();
-  const targetInfo: TargetInfo = { name: '', rel: new Vector3(), dist: 0, closing: 0 };
+  const targetInfo: TargetInfo = { name: '', rel: new Vector3(), dist: 0, closing: 0, side: 0 };
+  const navVel = new Vector3();
   const mapInfo = $('mapInfo');
   const controls = noControls();
   let last = performance.now();
@@ -386,22 +530,64 @@ async function start() {
         map.zoom(input.takeWheel());
         if (input.took(b.mapNext)) map.nextFocus(target);
         if (input.took(b.target) && map.focus && map.focus !== system.sun) {
-          target = target === map.focus ? null : map.focus;
+          setTarget(target === map.focus ? null : map.focus);
           map.setFocus(map.focus, target);
         }
       } else {
         chase.look(lk.dx * LOOK, lk.dy * LOOK);
         chase.zoom(input.takeWheel());
+        if (input.took(b.target)) pickTarget();
       }
+      if (input.took(b.autopilot)) toggleAutopilot();
+      if (input.took(b.navRef)) {
+        if (!target) hud.toast('Navball: erst ein Ziel wählen');
+        else {
+          navTarget = !navTarget;
+          hud.toast(navTarget ? `Navball relativ zu ${target.def.name}` : `Navball: Bahn um ${curBody.def.name}`);
+        }
+      }
+      if (input.took(b.matchTarget) && !target) hud.toast('Abgleich: erst ein Ziel wählen');
+      if (input.took(b.warpUp)) changeWarp(1);
+      if (input.took(b.warpDown)) changeWarp(-1);
       if (input.took(b.rescue)) respawn('Notruf · zurück am Landeplatz');
       if (input.took(b.centerStick)) input.centerStick();
       const request = modeRequest(ship.mode, input.took(b.toggleFlight), input.took(b.toggleFull), lastFly);
-      acc += dt;
+      const pilotInput = () =>
+        controls.move.lengthSq() > 0 || controls.throttle !== 0 || controls.match || input.isDown(b.matchTarget);
+      if (warp) {
+        // any thrust ends the time warp (turning is fine)
+        readControls(ship.mode, (c) => input.isDown(c), b, stick, settings.invertStick, controls);
+        if (pilotInput() || request) stopWarp('Zeitraffer aus · Schub');
+      }
+      if (warp) {
+        warpStep(dt);
+        acc = 0;
+      } else acc += dt;
       let first = true;
       while (acc >= DT) {
         readControls(ship.mode, (c) => input.isDown(c), b, stick, settings.invertStick, controls);
         controls.request = first ? request : null;
+        if (ap && (pilotInput() || controls.turn.lengthSq() > 0 || controls.request)) apStop('Autopilot aus · Steuerung übernommen');
         first = false;
+        if (target && input.isDown(b.matchTarget)) {
+          controls.match = true;
+          controls.matchVel.copy(target.velocity).sub(curBody.velocity);
+        }
+        // while burning it looks ahead; gliding it does not (that is the point)
+        const block = ap && target && ap.phase === 'burn' ? inTheWay(target) : null;
+        if (block) apStop(`Autopilot aus · ${block.def.name} ist im Weg`);
+        if (ap && target) {
+          apView.rel.copy(target.position).sub(curBody.position).sub(ship.pos);
+          apView.relVel.copy(ship.vel).add(curBody.velocity).sub(target.velocity);
+          apView.stop = stopDist(target);
+          apView.forward.set(0, 0, 1).applyQuaternion(ship.rot);
+          if (ap.step(apView, FALKE, controls) === 'arrived') {
+            const los = apView.rel.clone().normalize();
+            const side = apView.relVel.clone().addScaledVector(los, -apView.relVel.dot(los)).length();
+            apStop();
+            hud.toast(`Angekommen bei ${target.def.name} · seitlich ${side.toFixed(1)} m/s · ${keyName(b.matchTarget)} gleicht ab`);
+          } else if (ship.mode !== 'flight') controls.request = 'flight';
+        }
         obstacles[0].center.copy(curBody.position).negate();
         for (const e of step(ship, controls, planet, FALKE, DT, obstacles)) onEvent(e);
         t += DT;
@@ -474,24 +660,42 @@ async function start() {
       targetInfo.dist = Math.max(0, targetInfo.rel.length() - target.def.radius);
       relV.copy(ship.vel).add(curBody.velocity).sub(target.velocity);
       targetInfo.closing = relV.dot(up.copy(targetInfo.rel).normalize());
+      targetInfo.side = relV.clone().addScaledVector(up, -targetInfo.closing).length();
       tInfo = targetInfo;
     }
     const hint = map.open
-      ? `Ziehen drehen · Rad zoomen · ${keyName(b.mapNext)} nächster Körper · ${keyName(b.target)} Ziel · ${keyName(b.map)} zurück`
+      ? `Ziehen drehen · Rad zoomen · ${keyName(b.mapNext)} nächster Körper · ${keyName(b.target)} oder Klick auf Namen: Ziel · ${keyName(b.warpDown)} ${keyName(b.warpUp)} Zeit · ${keyName(b.map)} zurück`
+      : ap ? `Autopilot · ${keyName(b.autopilot)} aus · jede Steuerung übernimmt · ${keyName(b.map)} Karte`
       : hintFor(ship.mode, b, stick !== null, keyName);
-    hud.update(ship, planet, FALKE, camera, dt, hint, stick, tInfo);
-    if (map.open) {
-      // the path changes with every burn: recompute a few times a second (it costs a few milliseconds)
+    // navball and velocity markers: relative to the current body, or to the target when switched to it
+    const navToTarget = navTarget && target !== null;
+    if (navToTarget) navVel.copy(ship.vel).add(curBody.velocity).sub(target!.velocity);
+    else navVel.copy(ship.vel);
+    navball.update({
+      rot: ship.rot,
+      pos: ship.pos,
+      vel: navVel,
+      toTarget: tInfo ? tInfo.rel : null,
+      targetMode: navToTarget,
+      label: navToTarget ? `Ziel ${target!.def.name}` : `Bahn ${curBody.def.name}`,
+    });
+    hud.setStatus([ap && target ? `Autopilot → ${target.def.name} · ${PHASE[ap.phase]}` : '', warp ? `Zeitraffer ${WARP[warp]}×` : ''].filter(Boolean).join(' · '));
+    hud.update(ship, planet, FALKE, camera, dt, hint, stick, tInfo, navVel);
+    // the path changes with every burn: recompute a few times a second (it costs a few milliseconds).
+    // Also needed in the time warp, which stops at the closest approach.
+    if (map.open || (warp && target)) {
       predTimer -= dt;
       if (predTimer <= 0) {
         pred = ship.mode === 'landed' ? null : predict(system, curBody, ship.pos, ship.vel, t, target === curBody ? null : target);
         predTimer = 0.2;
       }
+    }
+    if (map.open) {
       const a = pred?.approach;
       mapInfo.innerHTML = [
-        `Zeit ${fmtTime(t)}`,
+        `Zeit ${fmtTime(t)}${warp ? ` · Zeitraffer ${WARP[warp]}×` : ''}`,
         `Bezug: ${curBody.def.name}${curBody === system.sun ? '' : ` (Einfluss bis ${(curBody.def.soi / 1000).toFixed(1)} km)`}`,
-        ship.mode === 'landed' ? 'Gelandet: keine Bahn' : 'Bahn ohne Schub und ohne Luftwiderstand',
+        ship.mode === 'landed' ? 'Gelandet: keine Bahn' : 'Bahn ohne Schub · <span style="color:#ff5a4a">rot: in der Atmosphäre, dort bremst die Luft</span>',
         target ? `Ziel: ${target.def.name}${a ? ` · nächste Annäherung ${(Math.max(0, a.dist - target.def.radius) / 1000).toFixed(2)} km in ${fmtTime(a.t - t)}` : ''}` : 'Kein Ziel: in der Liste „Ziel“ wählen',
       ].join('<br>');
       map.update(renderer, t, curBody, ship.pos, pred, target);

@@ -13,6 +13,8 @@ import { clamp } from '../world/noise';
 const COLOR: Record<string, number> = { sun: 0xffc860, home: 0x4f9a5a, glut: 0xb0482a, duene: 0xd09a5e, frost: 0xdde8f2 };
 const SEG_COLOR = [0x5fe0ff, 0xffb04a, 0xc78bff, 0x9fffb0];
 const MAX_POINTS = 6000;
+/** path inside an atmosphere: the drag there is not in the prediction */
+const AIR_COLOR = new Color(0xff5a4a);
 
 const fmtDist = (m: number) => (m >= 10000 ? `${(m / 1000).toFixed(1)} km` : m >= 1000 ? `${(m / 1000).toFixed(2)} km` : `${Math.round(m)} m`);
 export const fmtTime = (s: number) => {
@@ -55,6 +57,8 @@ export class MapView {
   private panel = document.getElementById('mapPanel') as HTMLDivElement;
   private labels = new Map<string, Label>();
   private focusPos = new Vector3();
+  private target: Body | null = null;
+  private col = new Color();
   private v = new Vector3();
 
   constructor(private sys: StarSystem, private onTarget: (b: Body | null) => void) {
@@ -69,6 +73,7 @@ export class MapView {
       g.add(new Mesh(new SphereGeometry(b.def.radius, 48, 32), mat));
       if (b !== sys.sun) {
         g.add(circle(b.def.soi, 0x6a8aaa, 0.35, 128));
+        if (b.def.atmosphere) g.add(circle(b.def.radius + (b.def.seaLevel ?? 0) + b.def.atmosphere.top, 0xff5a4a, 0.45, 96));
         this.root.add(circle(b.orbit!.a, 0x3a5a7a, 0.55));
       }
       this.root.add(g);
@@ -77,10 +82,20 @@ export class MapView {
     for (let i = 0; i < 4; i++) {
       const g = new BufferGeometry();
       g.setAttribute('position', new BufferAttribute(new Float32Array(MAX_POINTS * 3), 3));
-      const line = new Line(g, new LineBasicMaterial({ color: SEG_COLOR[i], transparent: true, opacity: 0.95 }));
+      g.setAttribute('color', new BufferAttribute(new Float32Array(MAX_POINTS * 3), 3));
+      const line = new Line(g, new LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.95 }));
       line.frustumCulled = false;
       this.paths.push(line);
       this.root.add(line);
+    }
+    // a click on a planet's name makes it the target (again: no target)
+    for (const b of sys.bodies) {
+      const l = this.label(b.def.id, 'body');
+      l.el.addEventListener('click', () => {
+        const next = this.target === b ? null : b;
+        this.onTarget(next);
+        this.renderPanel(next);
+      });
     }
     this.ghost = circle(1, 0xffb04a, 0.8, 64);
     this.root.add(this.ghost);
@@ -123,6 +138,7 @@ export class MapView {
   }
 
   private renderPanel(target: Body | null) {
+    this.target = target;
     this.panel.replaceChildren();
     const row = (name: string, b: Body | null) => {
       const r = document.createElement('div');
@@ -183,6 +199,7 @@ export class MapView {
   }
 
   update(renderer: WebGLRenderer, t: number, shipBody: Body, shipPos: Vector3, pred: Prediction | null, target: Body | null) {
+    this.target = target;
     const shipHelio = this.v.copy(shipPos).add(shipBody.position).clone();
     if (this.focus) this.focusPos.copy(this.focus.position);
     else this.focusPos.copy(shipHelio);
@@ -208,9 +225,19 @@ export class MapView {
       if (!s) return;
       const anchor = i === 0 ? s.body.position : positionAt(s.body, s.times[0], new Vector3());
       const attr = line.geometry.attributes.position as BufferAttribute;
+      const colors = line.geometry.attributes.color as BufferAttribute;
       const n = Math.min(s.points.length, MAX_POINTS);
-      for (let k = 0; k < n; k++) attr.setXYZ(k, s.points[k].x + anchor.x, s.points[k].y + anchor.y, s.points[k].z + anchor.z);
+      const p = s.body.def;
+      const air = p.atmosphere ? p.radius + (p.seaLevel ?? 0) + p.atmosphere.top : 0;
+      const base = new Color(SEG_COLOR[i]);
+      for (let k = 0; k < n; k++) {
+        const q = s.points[k];
+        attr.setXYZ(k, q.x + anchor.x, q.y + anchor.y, q.z + anchor.z);
+        this.col.copy(q.length() < air ? AIR_COLOR : base);
+        colors.setXYZ(k, this.col.r, this.col.g, this.col.b);
+      }
       attr.needsUpdate = true;
+      colors.needsUpdate = true;
       line.geometry.setDrawRange(0, n);
     });
 

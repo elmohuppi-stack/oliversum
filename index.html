@@ -38,25 +38,46 @@
   #prograde { position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; border: 1px solid #ffcc4d; border-radius: 50%; display: none; }
   #prograde::before { content: ''; position: absolute; left: 50%; top: -8px; height: 7px; border-left: 1px solid #ffcc4d; }
   #prograde::after { content: ''; position: absolute; left: 50%; top: 50%; width: 3px; height: 3px; margin: -1.5px; background: #ffcc4d; border-radius: 50%; }
-  #stick { position: absolute; left: 50%; bottom: 70px; width: 110px; height: 110px; margin-left: -55px; border: 1px solid rgba(120,200,255,.35); border-radius: 50%; display: none; background: rgba(2,10,18,.3); }
+  #stick { position: absolute; left: 50%; bottom: 80px; width: 110px; height: 110px; margin-left: -260px; border: 1px solid rgba(120,200,255,.35); border-radius: 50%; display: none; background: rgba(2,10,18,.3); }
   #stick::before { content: ''; position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px; border: 1px solid rgba(120,200,255,.35); border-radius: 50%; }
   #stickDot { position: absolute; left: 50%; top: 50%; width: 12px; height: 12px; margin: -6px; background: #4fe3ff; border-radius: 50%; box-shadow: 0 0 8px #4fe3ff; }
-  #keys { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); font-size: 11px; opacity: .8; white-space: nowrap; padding: 4px 12px; max-width: calc(100vw - 600px); overflow: hidden; text-overflow: ellipsis; }
+  #keys { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); font-size: 11px; opacity: .8; padding: 4px 12px; max-width: calc(100vw - 600px); text-align: center; }
   #toast { position: absolute; left: 50%; top: 22%; transform: translateX(-50%); padding: 8px 18px; font-size: 14px; color: #4fe3ff; border-color: #4fe3ff; opacity: 0; transition: opacity .3s; }
   #toast.on { opacity: 1; }
   #toast.warn { color: #ffcc4d; border-color: #ffcc4d; }
   #fps { position: absolute; right: 18px; bottom: 56px; font-size: 10px; opacity: .45; }
   #targetMark { position: absolute; width: 26px; height: 26px; margin: -13px 0 0 -13px; border: 1px solid #c78bff; transform: rotate(45deg); display: none; }
   #targetMark span { position: absolute; left: 30px; top: -4px; transform: rotate(-45deg); transform-origin: left; color: #c78bff; font-size: 11px; white-space: nowrap; }
+  #hStatus { display: none; margin-top: 8px; color: #9fffb0; font-size: 12px; }
+  #retrograde { position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; border: 1px solid #ffcc4d; border-radius: 50%; display: none; }
+  #retrograde::before, #retrograde::after { content: ''; position: absolute; left: 50%; top: 50%; width: 22px; height: 1px; margin: -0.5px 0 0 -11px; background: #ffcc4d; transform: rotate(45deg); }
+  #retrograde::after { transform: rotate(-45deg); }
+  #navball { position: absolute; left: 50%; bottom: 62px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  #navball .spd, #navball .head { font-size: 11px; padding: 2px 10px; background: rgba(2,10,18,.6); border: 1px solid rgba(120,200,255,.35); white-space: nowrap; }
+  #navball .spd { color: #4fe3ff; font-size: 13px; }
+  #navball.tgtMode .spd { color: #c78bff; border-color: #c78bff; }
+  #navball .ball { position: relative; width: 180px; height: 180px; border-radius: 50%; box-shadow: 0 0 0 2px rgba(120,200,255,.45), 0 0 18px rgba(0,0,0,.6); overflow: hidden; }
+  #navball canvas { display: block; }
+  #navball .nm, #navball .nc { position: absolute; left: 50%; top: 50%; width: 20px; height: 20px; margin: -10px 0 0 -10px; text-align: center; line-height: 20px; font-style: normal; display: none; text-shadow: 0 0 3px #000, 0 0 2px #000; }
+  #navball .nm { font-size: 17px; }
+  #navball .nc { font-size: 11px; color: #fff; opacity: .85; }
+  #navball .pro, #navball .retro { color: #ffd84d; }
+  #navball .normal, #navball .anti { color: #e07bff; font-size: 13px; }
+  #navball .radOut, #navball .radIn { color: #5fe0ff; }
+  #navball .tgt, #navball .antiTgt { color: #ff6ad5; }
+  #navball .nose { position: absolute; left: 50%; top: 50%; width: 46px; height: 12px; margin: -2px 0 0 -23px; border: 2px solid #ffb020; border-top: none; z-index: 2; pointer-events: none; }
+  #navball .nose::before { content: ''; position: absolute; left: 50%; top: -6px; width: 4px; height: 4px; margin-left: -2px; background: #ffb020; border-radius: 50%; }
   #hTarget { display: none; }
   #hTarget .v { color: #c78bff; font-size: 15px; }
-  body.mapOpen #reticle, body.mapOpen #prograde, body.mapOpen #stick, body.mapOpen #targetMark, body.mapOpen #heat { display: none !important; }
+  body.mapOpen #reticle, body.mapOpen #prograde, body.mapOpen #retrograde, body.mapOpen #stick, body.mapOpen #targetMark, body.mapOpen #heat { display: none !important; }
 
   /* ---------- map ---------- */
   #mapOverlay { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
   .mapLabel { position: absolute; left: 0; top: 0; pointer-events: none; white-space: nowrap; font-size: 11px; letter-spacing: 1px; }
   .mapLabel span { position: absolute; left: 12px; top: -7px; }
   .mapLabel.body::before { content: ''; position: absolute; width: 14px; height: 14px; margin: -8px 0 0 -8px; border: 1px solid #cfefff; border-radius: 50%; }
+  .mapLabel.body { pointer-events: auto; cursor: pointer; }
+  .mapLabel.body::after { content: ''; position: absolute; left: -10px; top: -10px; width: 100px; height: 20px; }
   .mapLabel.body span { color: #fff; text-transform: uppercase; }
   .mapLabel.body.target::before { border-color: #c78bff; box-shadow: 0 0 6px #c78bff; }
   .mapLabel.body.target span { color: #c78bff; }
@@ -119,17 +140,24 @@
     <div class="hp"><div class="k">Vertikal</div><div class="v" id="hVs">0.0 m/s</div></div>
     <div class="hp"><div class="k">Geschwindigkeit · waagerecht</div><div class="v"><span id="hSpd">0.0 m/s</span> · <span id="hHs">0.0</span></div></div>
     <div class="hp"><div class="k" id="hApPeK">Apoapsis · Periapsis</div><div class="v" id="hApPe">–</div></div>
-    <div class="hp" id="hTarget"><div class="k">Ziel · Abstand · Annäherung</div><div class="v" id="hTargetV">–</div></div>
+    <div class="hp" id="hTarget"><div class="k">Ziel · Abstand · Annäherung · seitlich</div><div class="v" id="hTargetV">–</div></div>
   </div>
   <div class="hp" id="hShip">
     <div class="k">Modus</div><div id="hMode">Gelandet</div>
     <div class="k">Schub</div><div class="bar"><i id="hThrustBar"></i></div>
     <div id="hLatch"></div>
+    <div id="hStatus"></div>
   </div>
   <div id="heat">Hitze · zu nah an der Sonne</div>
   <div class="hp" id="hHull"><span class="k">Hülle</span><i></i><i></i><i></i></div>
   <div id="reticle"></div>
   <div id="prograde"></div>
+  <div id="retrograde"></div>
+  <div id="navball">
+    <div class="spd">Bahn · 0.0 m/s</div>
+    <div class="ball"><div class="nose"></div></div>
+    <div class="head">Kurs 000°</div>
+  </div>
   <div id="targetMark"><span></span></div>
   <div id="stick"><div id="stickDot"></div></div>
   <div id="toast"></div>

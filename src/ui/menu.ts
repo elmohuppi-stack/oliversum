@@ -84,8 +84,8 @@ export class Menu {
       choice('Planetengröße', s.planetSize, (Object.keys(SIZE_NAME) as PlanetSize[]).map((v) => [v, SIZE_NAME[v]]), (v) => (s.planetSize = v)),
       el('p', {
         className: 'note',
-        textContent: 'Klein: Grünhafen hat 260 m Radius, die Nachbarplaneten sind 2,4 bis 4,3 km entfernt, alles ist schnell erreicht. '
-          + 'Mittel: 910 m Radius, 8 bis 15 km. Groß: 2,6 km Radius, die Nachbarplaneten sind 24 bis 43 km entfernt. '
+        textContent: 'Ein kleines bisschen kleiner: Grünhafen hat 65 m Radius, man fliegt mit Schweben fast schon davon. Klein: Grünhafen hat 260 m Radius, die Nachbarplaneten sind 2,4 bis 4,3 km entfernt, alles ist schnell erreicht. '
+          + 'Mittel: 910 m Radius, 8 bis 15 km. Groß: 2,6 km Radius, die Nachbarplaneten sind 24 bis 43 km entfernt. Ein kleines bisschen größer: 26 km Radius, 240 bis 430 km. '
           + 'Schwerkraft und Schiff bleiben gleich. Ein Wechsel baut die Welt neu auf, du startest wieder am Landeplatz.',
       }),
       el('h2', { textContent: 'Steuerung' }),

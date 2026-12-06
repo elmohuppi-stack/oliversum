@@ -9,9 +9,12 @@ import { Vector3 } from 'three';
 import { angDist, clamp, dot, fbm, mix, normalize, randDir, ridges, rng, simplex3, smooth, type Dir } from '../world/noise';
 import type { Atmosphere, PlanetDef, RGB } from '../world/types';
 
-export type PlanetSize = 'klein' | 'mittel' | 'gross';
-export const SIZE_SCALE: Record<PlanetSize, number> = { klein: 0.1, mittel: 0.35, gross: 1 };
-export const SIZE_NAME: Record<PlanetSize, string> = { klein: 'Klein', mittel: 'Mittel', gross: 'Groß' };
+export type PlanetSize = 'kleiner' | 'klein' | 'mittel' | 'gross' | 'groesser';
+/** scale factor against "Groß"; the two outer sizes are for experiments (the names are ironic on purpose) */
+export const SIZE_SCALE: Record<PlanetSize, number> = { kleiner: 0.025, klein: 0.1, mittel: 0.35, gross: 1, groesser: 10 };
+export const SIZE_NAME: Record<PlanetSize, string> = {
+  kleiner: 'Ein kleines bisschen kleiner', klein: 'Klein', mittel: 'Mittel', gross: 'Groß', groesser: 'Ein kleines bisschen größer',
+};
 
 const hex = (h: number): RGB => [((h >> 16) & 255) / 255, ((h >> 8) & 255) / 255, (h & 255) / 255];
 const lerp3 = (a: RGB, b: RGB, t: number): RGB => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];

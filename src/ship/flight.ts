@@ -20,8 +20,13 @@ export interface Controls {
   turn: Vector3;
   /** flight: main engine, -1 (reverse) .. 1 */
   throttle: number;
-  /** brake relative to the planet */
+  /** brake: cancel the velocity relative to matchVel (zero: relative to the planet) */
   match: boolean;
+  /** velocity to match when braking, planet frame (a target's velocity for the velocity match) */
+  matchVel: Vector3;
+  /** flight and full control: the attitude control turns the nose towards this world direction
+   *  (unit vector) instead of following the turn keys; used by the autopilot */
+  aim: Vector3 | null;
   /** switch to this mode */
   request: FlyMode | null;
 }
@@ -33,7 +38,7 @@ export interface Obstacle {
   hot: boolean;
 }
 
-export const noControls = (): Controls => ({ move: new Vector3(), turn: new Vector3(), throttle: 0, match: false, request: null });
+export const noControls = (): Controls => ({ move: new Vector3(), turn: new Vector3(), throttle: 0, match: false, matchVel: new Vector3(), aim: null, request: null });
 
 export interface ShipState {
   pos: Vector3;
@@ -166,6 +171,18 @@ function limitControl(a: Vector3, spec: ShipSpec): Vector3 {
   return a;
 }
 
+/** PD control towards the attitude q, as an angular acceleration in the ship frame (written to out) */
+function attitudePD(s: ShipState, spec: ShipSpec, q: Quaternion, out: Vector3) {
+  qe.copy(q).multiply(qInv);
+  if (qe.w < 0) qe.set(-qe.x, -qe.y, -qe.z, -qe.w);
+  const sinHalf = Math.sqrt(Math.max(0, 1 - qe.w * qe.w));
+  const angle = 2 * Math.acos(clamp(qe.w, -1, 1));
+  out.set(qe.x, qe.y, qe.z);
+  if (sinHalf > 1e-6) out.multiplyScalar(angle / sinHalf);
+  else out.multiplyScalar(2);
+  out.multiplyScalar(spec.attitudeKp).addScaledVector(s.spin, -spec.attitudeKd).applyQuaternion(qInv);
+}
+
 /** advances the ship by dt seconds; returns what happened */
 export function step(s: ShipState, c: Controls, p: PlanetDef, spec: ShipSpec, dt: number, obstacles: Obstacle[] = []): ShipEvent[] {
   const ev: ShipEvent[] = [];
@@ -249,21 +266,21 @@ export function step(s: ShipState, c: Controls, p: PlanetDef, spec: ShipSpec, dt
       }
       thrust.copy(tmp).multiplyScalar(Math.min(spec.hoverAccel, mag * Math.max(0, tmp.dot(dHat))));
     }
-    // PD control towards that attitude, as an angular acceleration in the ship frame
-    qe.copy(qa).multiply(qInv);
-    if (qe.w < 0) qe.set(-qe.x, -qe.y, -qe.z, -qe.w);
-    const sinHalf = Math.sqrt(Math.max(0, 1 - qe.w * qe.w));
-    const angle = 2 * Math.acos(clamp(qe.w, -1, 1));
-    tmp.set(qe.x, qe.y, qe.z);
-    if (sinHalf > 1e-6) tmp.multiplyScalar(angle / sinHalf);
-    else tmp.multiplyScalar(2);
-    ctrl.copy(tmp).multiplyScalar(spec.attitudeKp).addScaledVector(s.spin, -spec.attitudeKd).applyQuaternion(qInv);
+    attitudePD(s, spec, qa, ctrl);
   } else if (s.mode === 'flight' || s.mode === 'full') {
-    // the pilot sets turn rates, the control holds them (and stops the spin without input)
-    ctrl
-      .set(-c.turn.x * spec.maxRate.x, -c.turn.y * spec.maxRate.y, c.turn.z * spec.maxRate.z)
-      .sub(wB)
-      .multiplyScalar(4);
+    if (c.aim) {
+      // nose towards the wanted direction, keeping the ship's up as far as possible
+      tmp2.copy(shipUp).addScaledVector(c.aim, -shipUp.dot(c.aim));
+      if (tmp2.lengthSq() < 1e-6) tmp2.set(0, 1, 0).addScaledVector(c.aim, -c.aim.y);
+      basisQuat(tmp2.normalize(), c.aim, qa);
+      attitudePD(s, spec, qa, ctrl);
+    } else {
+      // the pilot sets turn rates, the control holds them (and stops the spin without input)
+      ctrl
+        .set(-c.turn.x * spec.maxRate.x, -c.turn.y * spec.maxRate.y, c.turn.z * spec.maxRate.z)
+        .sub(wB)
+        .multiplyScalar(4);
+    }
     if (s.mode === 'flight') tb.set(0, 0, c.throttle > 0 ? c.throttle * spec.mainAccel : c.throttle * spec.rcsAccel);
     else
       tb.set(
@@ -278,8 +295,9 @@ export function step(s: ShipState, c: Controls, p: PlanetDef, spec: ShipSpec, dt
   s.control.copy(ctrl);
 
   if (c.match && s.mode !== 'landed') {
-    const v = s.vel.length();
-    if (v > 1e-3) thrust.addScaledVector(s.vel, -Math.min(spec.rcsAccel, v / dt) / v);
+    tmp.copy(s.vel).sub(c.matchVel);
+    const v = tmp.length();
+    if (v > 1e-3) thrust.addScaledVector(tmp, -Math.min(spec.rcsAccel, v / dt) / v);
   }
 
   // engine swivel follows the thrust in the ship frame
