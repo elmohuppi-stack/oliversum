@@ -161,6 +161,38 @@ export class Sound {
     o.stop(t + 0.5);
   }
 
+  /** the ship blows up: a crash, then a long low rumble */
+  explosion() {
+    this.impact(40);
+    if (!this.ctx || this.mode === 'off') return;
+    const ctx = this.ctx, t = ctx.currentTime;
+    const src = ctx.createBufferSource();
+    src.buffer = this.noise;
+    src.loop = true;
+    src.playbackRate.value = 0.35;
+    const f = ctx.createBiquadFilter();
+    f.type = 'lowpass';
+    f.frequency.setValueAtTime(1800, t);
+    f.frequency.exponentialRampToValueAtTime(120, t + 2.2);
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(1, t + 0.03);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 2.4);
+    src.connect(f).connect(g).connect(this.sfx);
+    src.start(t, Math.random());
+    src.stop(t + 2.5);
+    const o = ctx.createOscillator();
+    o.frequency.setValueAtTime(70, t);
+    o.frequency.exponentialRampToValueAtTime(22, t + 1.2);
+    const og = ctx.createGain();
+    og.gain.setValueAtTime(0.0001, t);
+    og.gain.exponentialRampToValueAtTime(0.9, t + 0.02);
+    og.gain.exponentialRampToValueAtTime(0.0001, t + 1.4);
+    o.connect(og).connect(this.sfx);
+    o.start(t);
+    o.stop(t + 1.5);
+  }
+
   /** gear touching the ground */
   touch(speed: number) {
     this.impact(Math.min(4, speed) * 0.8);

@@ -2,7 +2,7 @@
 
 export type Action =
   // general
-  | 'toggleFlight' | 'toggleFull' | 'brake' | 'rescue' | 'centerStick' | 'latch' | 'toggleNavball' | 'toggleHints'
+  | 'toggleFlight' | 'toggleFull' | 'brake' | 'rescue' | 'centerStick' | 'latch' | 'toggleNavball' | 'toggleHints' | 'quickSave' | 'quickLoad' | 'cameraMode'
   // map and navigation
   | 'map' | 'mapNext' | 'target' | 'autopilot' | 'matchTarget' | 'navRef' | 'warpUp' | 'warpDown'
   // hover
@@ -16,7 +16,7 @@ export type Action =
 export type Bindings = Record<Action, string>;
 
 export const DEFAULT_BINDINGS: Bindings = {
-  toggleFlight: 'Space', toggleFull: 'KeyV', brake: 'KeyF', rescue: 'KeyN', centerStick: 'KeyX', latch: 'CapsLock', toggleNavball: 'KeyC', toggleHints: 'KeyH',
+  toggleFlight: 'Space', toggleFull: 'KeyV', brake: 'KeyF', rescue: 'KeyN', centerStick: 'KeyP', latch: 'CapsLock', toggleNavball: 'KeyC', toggleHints: 'KeyH', quickSave: 'F5', quickLoad: 'F9', cameraMode: 'KeyX',
   map: 'KeyM', mapNext: 'Tab', target: 'KeyT', autopilot: 'KeyR', matchTarget: 'KeyG', navRef: 'KeyB', warpUp: 'Period', warpDown: 'Comma',
   hFwd: 'KeyW', hBack: 'KeyS', hLeft: 'KeyA', hRight: 'KeyD', hUp: 'ShiftLeft', hDown: 'ControlLeft', hTurnLeft: 'KeyQ', hTurnRight: 'KeyE',
   fThrust: 'ShiftLeft', fReverse: 'ControlLeft', fPitchDown: 'KeyW', fPitchUp: 'KeyS', fYawLeft: 'KeyA', fYawRight: 'KeyD', fRollLeft: 'KeyQ', fRollRight: 'KeyE',
@@ -32,10 +32,13 @@ export const GROUPS: { title: string; actions: [Action, string][] }[] = [
       ['toggleFull', 'Ganzkontrolle an/aus'],
       ['brake', 'Bremsen (relativ zum Planeten)'],
       ['rescue', 'Notruf: zurück zum Landeplatz'],
+      ['cameraMode', 'Kamera: festgebunden → mitgeführt → frei'],
       ['centerStick', 'Maus-Knüppel zentrieren'],
       ['latch', 'Gedrückte Tasten festhalten · allein: loslassen'],
       ['toggleNavball', 'Navball ein/aus'],
       ['toggleHints', 'Tastenhinweise auf/zu'],
+      ['quickSave', 'Schnellspeichern'],
+      ['quickLoad', 'Schnellladen'],
     ],
   },
   {

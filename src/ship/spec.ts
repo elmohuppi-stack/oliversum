@@ -73,7 +73,7 @@ export const FALKE: ShipSpec = {
   thrustVectoring: 0.35,
   mainAccel: 20,
   rcsAccel: 8,
-  destroySpeed: 25,
+  destroySpeed: 30,
   waterHitSpeed: 15,
   waterDestroySpeed: 40,
   waterDrag: 1.5,
@@ -93,8 +93,8 @@ export const FALKE: ShipSpec = {
   hullBounce: 0.15,
   hullFriction: 0.5,
   // a light touch does no harm; a hard one does
-  safeGearSpeed: 8,
-  safeHullSpeed: 6,
+  safeGearSpeed: 11,
+  safeHullSpeed: 9,
   landSpeed: 2.5,
   gearPoints: [new Vector3(0, -2.82, 4.6), new Vector3(-2.2, -2.82, -2.8), new Vector3(2.2, -2.82, -2.8)],
   // lift 9 m/s² (level flight) at about 100 m/s and 5°, stall at 16° (about 56 m/s);

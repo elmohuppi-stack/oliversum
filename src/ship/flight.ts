@@ -28,6 +28,8 @@ export interface Controls {
   /** flight and full control: the attitude control turns the nose towards this world direction
    *  (unit vector) instead of following the turn keys; used by the autopilot */
   aim: Vector3 | null;
+  /** with aim: where the ship's up should point (wings level); null keeps the ship's own up */
+  aimUp: Vector3 | null;
   /** switch to this mode */
   request: FlyMode | null;
 }
@@ -39,7 +41,7 @@ export interface Obstacle {
   hot: boolean;
 }
 
-export const noControls = (): Controls => ({ move: new Vector3(), turn: new Vector3(), throttle: 0, match: false, matchVel: new Vector3(), aim: null, request: null });
+export const noControls = (): Controls => ({ move: new Vector3(), turn: new Vector3(), throttle: 0, match: false, matchVel: new Vector3(), aim: null, aimUp: null, request: null });
 
 export interface ShipState {
   pos: Vector3;
@@ -284,7 +286,8 @@ export function step(s: ShipState, c: Controls, p: PlanetDef, spec: ShipSpec, dt
   } else if (s.mode === 'flight' || s.mode === 'full') {
     if (c.aim) {
       // nose towards the wanted direction, keeping the ship's up as far as possible
-      tmp2.copy(shipUp).addScaledVector(c.aim, -shipUp.dot(c.aim));
+      tmp2.copy(c.aimUp ?? shipUp);
+      tmp2.addScaledVector(c.aim, -tmp2.dot(c.aim));
       if (tmp2.lengthSq() < 1e-6) tmp2.set(0, 1, 0).addScaledVector(c.aim, -c.aim.y);
       basisQuat(tmp2.normalize(), c.aim, qa);
       attitudePD(s, spec, qa, ctrl);

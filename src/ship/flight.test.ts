@@ -233,7 +233,7 @@ describe('flight', () => {
 
   it('a crash at speed sends the ship tumbling', () => {
     const s = placed(4, 'flight');
-    s.vel.copy(s.heading).multiplyScalar(35).addScaledVector(s.pos.clone().normalize(), -6);
+    s.vel.copy(s.heading).multiplyScalar(35).addScaledVector(s.pos.clone().normalize(), -12);
     // nose down a bit, so it digs in
     let maxSpin = 0;
     const ev = run(s, 2, undefined, (st) => (maxSpin = Math.max(maxSpin, st.spin.length())));

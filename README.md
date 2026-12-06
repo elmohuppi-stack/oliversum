@@ -2,7 +2,7 @@
 
 Ein kleines Sonnensystem zum Erkunden, in 3D im Browser. Eine Sonne, dicht darum kreisende kleine Planeten und ein VTOL-Raumschiff. Man startet auf dem Heimatplaneten Grünhafen, hebt ab und fliegt überall hin. Die Schwerkraft folgt Einflusssphären wie in Kerbal Space Program, und eine Karte zeigt die vorhergesagte Flugbahn.
 
-**Stand:** Stufe 2, der Flugprototyp, ist gebaut: Grünhafen und drei weitere Planeten (Glutstein, Dünenkamm, Frostkern), der Falke, Schweben und Flug, Schwerkraft mit Einflussbereichen, Landen und Schäden. Dazu aus Stufe 3 die Karte und das Sonnensystem: Die Planeten kreisen um die Sonne, außerhalb der Einflussbereiche zieht die Sonne, und die Karte zeigt die vorhergesagte Flugbahn mit Ziel und nächster Annäherung. Navball, Autopilot, Abgleich und Zeitraffer helfen bei der Orientierung. Die Planetengröße (von „Ein kleines bisschen kleiner“ bis „Ein kleines bisschen größer“) steht in den Einstellungen. Was entschieden ist und wie es weitergeht, steht in [plan.md](plan.md), der Plan für Stufe 2 in [stufen/2-flugprototyp.md](stufen/2-flugprototyp.md).
+**Stand:** Stufe 2, der Flugprototyp, ist gebaut: Grünhafen und drei weitere Planeten (Glutstein, Dünenkamm, Frostkern), der Falke, Schweben und Flug, Schwerkraft mit Einflussbereichen, Landen und Schäden, Spielstände. Dazu aus Stufe 3 die Karte und das Sonnensystem: Die Planeten kreisen um die Sonne, außerhalb der Einflussbereiche zieht die Sonne, und die Karte zeigt die vorhergesagte Flugbahn mit Ziel und nächster Annäherung. Navball, Autopilot, Abgleich und Zeitraffer helfen bei der Orientierung. Die Planetengröße (von „Ein kleines bisschen kleiner“ bis „Ein kleines bisschen größer“) steht in den Einstellungen. Was entschieden ist und wie es weitergeht, steht in [plan.md](plan.md), der Plan für Stufe 2 in [stufen/2-flugprototyp.md](stufen/2-flugprototyp.md).
 
 ## Spiel starten
 
@@ -13,7 +13,7 @@ npm test           # Tests für Flugmodell und Bahnmechanik
 npm run build      # Typprüfung und Build nach dist/
 ```
 
-Im Browser auf „Starten“ klicken. Esc pausiert und öffnet das Menü. Unter „Einstellungen“ lassen sich Eingabe (nur Tastatur oder Maus als Steuerknüppel), alle Tasten sowie Geräusche und Musik einstellen. Die Einstellungen bleiben im Browser gespeichert. Mit `?autostart` an der Adresse startet das Spiel ohne Menü (für automatische Prüfungen).
+Im Browser auf „Starten“ klicken. Esc pausiert und öffnet das Menü. Unter „Einstellungen“ lassen sich Eingabe (nur Tastatur oder Maus als Steuerknüppel), alle Tasten sowie Geräusche und Musik einstellen. Die Einstellungen bleiben im Browser gespeichert. Unter „Spielstände“ wird gespeichert und geladen (auch als `.json`-Datei); das Spiel speichert außerdem alle 30 Sekunden und beim Pausieren selbst, „Fortsetzen“ im Startmenü macht dort weiter. Mit `?autostart` an der Adresse startet das Spiel ohne Menü (für automatische Prüfungen).
 
 Standardtasten:
 
@@ -25,7 +25,7 @@ Standardtasten:
 | Shift / Strg | steigen / sinken | Schub vor / zurück | – |
 | I K J L U O | – | – | bewegen vor, zurück, links, rechts, hoch, runter |
 
-Caps Lock zusammen mit gedrückten Tasten hält diese fest, zum Beispiel Shift für Dauerschub. Caps Lock allein lässt wieder los. Leertaste: im Stand rollen (Flugmodus auf den Rädern), sonst Schweben ⇄ Flug. Shift im Stand: senkrecht abheben. Am Boden lenken A/D das Bugrad, F bremst die Räder. V: Ganzkontrolle an/aus. F: bremsen. N: Notruf zurück zum Landeplatz. Maus ziehen: Kamera drehen, Mausrad: Zoom. M: Karte. T: Ziel wählen (Planet in der Bildmitte; in der Karte der Körper in der Mitte oder ein Klick auf den Namen). R: Autopilot zum Ziel. G halten: Abgleich, relativ zum Ziel stehen bleiben. B: Navball relativ zum Ziel. C: Navball ein/aus, H: Tastenhinweise (auch über die Knöpfe neben der Navball). Komma und Punkt: Zeitraffer (nur ohne Schub). In der Karte wechselt Tab den Körper in der Mitte.
+Caps Lock zusammen mit gedrückten Tasten hält diese fest, zum Beispiel Shift für Dauerschub. Caps Lock allein lässt wieder los. Leertaste: im Stand rollen (Flugmodus auf den Rädern), sonst Schweben ⇄ Flug. Shift im Stand: senkrecht abheben. Am Boden lenken A/D das Bugrad, F bremst die Räder. V: Ganzkontrolle an/aus. F: bremsen. N: Notruf zurück zum Landeplatz. Maus ziehen: Kamera drehen, Mausrad: Zoom. M: Karte. T: Ziel wählen (Planet in der Bildmitte; in der Karte der Körper in der Mitte oder ein Klick auf den Namen). R: Autopilot zum Ziel; ohne Ziel in der Luft: Kurs halten (Richtung, Höhe, Tempo). G halten: Abgleich, relativ zum Ziel stehen bleiben. B: Navball relativ zum Ziel. C: Navball ein/aus, H: Tastenhinweise (auch über die Knöpfe neben der Navball). Komma und Punkt: Zeitraffer (nur ohne Schub). In der Karte wechselt Tab den Körper in der Mitte. F5: schnell speichern, F9: schnell laden. X: Kamera umschalten (festgebunden: dreht und rollt sofort mit dem Schiff · mitgeführt: folgt mit etwas Verzögerung und schwingt hinter das Schiff zurück · frei: waagerecht, nur die Maus dreht sie). P: Maus-Knüppel zentrieren.
 
 ## Veröffentlichen
 

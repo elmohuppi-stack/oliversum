@@ -16,8 +16,10 @@ import { coast } from './orbit/warp';
 import { predict, type Prediction } from './orbit/predict';
 import { airDensity } from './physics/gravity';
 import { surfaceRadius } from './physics/ground';
+import { loadStore, makeSave, parseSave, restoreShip, writeStore, type SaveGame } from './save';
 import { loadSettings, saveSettings } from './settings';
 import { Autopilot, type AutopilotPhase, type AutopilotView } from './ship/autopilot';
+import { CourseHold } from './ship/hold';
 import { buildFalke } from './ship/falke-model';
 import { basisQuat, HULL_MAX, noControls, spawnOnPad, step, type FlyMode, type Obstacle, type ShipEvent, type ShipState } from './ship/flight';
 import { FALKE } from './ship/spec';
@@ -26,7 +28,8 @@ import { Hud, MODE_NAME, type TargetInfo } from './ui/hud';
 import { fmtTime, MapView } from './ui/map';
 import { Menu } from './ui/menu';
 import { Navball } from './ui/navball';
-import { ChaseCamera } from './view/camera';
+import { CAMERA_NAME, ChaseCamera } from './view/camera';
+import { Explosion } from './view/explosion';
 import { angDist, clamp, smooth } from './world/noise';
 import { base, beacon, iceNeedles, rocks, runway, sea, trees } from './world/props';
 import { atmosphereRim, skyDome, stars, sun } from './world/sky';
@@ -51,6 +54,8 @@ declare global {
       teleport: (i: number, height: number) => void;
       /** puts the ship on the start of Grünhafen's runway, nose along it */
       toRunway: () => void;
+      /** hover over the home planet at a point (planet frame), nose towards another point */
+      lookFrom: (pos: Vector3, at: Vector3) => void;
     };
   }
 }
@@ -182,6 +187,8 @@ async function start() {
 
   const view = buildFalke();
   scene.add(view.group);
+  const boom = new Explosion();
+  scene.add(boom.group);
 
   const composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
@@ -199,6 +206,7 @@ async function start() {
   const input = new Input(renderer.domElement);
   const sound = new Sound();
   const chase = new ChaseCamera();
+  chase.mode = settings.cameraMode;
   const hud = new Hud();
   let ship = spawn;
   let lastFly: FlyMode = 'hover';
@@ -241,21 +249,26 @@ async function start() {
   showDock();
   /** autopilot to the target, while it flies */
   let ap: Autopilot | null = null;
+  /** R in the air without a target: holds heading, height and speed */
+  let hold: CourseHold | null = null;
+  /** the ship has blown up: the picture stays at the wreck this long, then back to the pad */
+  let wreck: { timer: number; msg: string; distance: number } | null = null;
   const apView: AutopilotView = { rel: new Vector3(), relVel: new Vector3(), stop: 0, forward: new Vector3() };
   /** index into WARP */
   let warp = 0;
   /** navball relative to the target instead of the current body */
   let navTarget = false;
   const apStop = (msg?: string) => {
-    if (ap && msg) hud.toast(msg);
+    if ((ap || hold) && msg) hud.toast(msg);
     ap = null;
+    hold = null;
   };
   const stopWarp = (msg?: string) => {
     if (warp && msg) hud.toast(msg);
     warp = 0;
   };
   const setTarget = (b: Body | null) => {
-    if (b !== target) apStop(ap ? 'Autopilot aus · neues Ziel' : undefined);
+    if (b !== target && ap) apStop('Autopilot aus · neues Ziel');
     target = b;
     if (!b) navTarget = false;
     pred = null;
@@ -326,6 +339,22 @@ async function start() {
       apStop();
       stopWarp();
     },
+    lookFrom: (pos, at) => {
+      setFrame(home.body);
+      const s = spawnOnPad(home.body.def, FALKE);
+      s.pos.copy(pos);
+      const up = pos.clone().normalize();
+      const fwd = at.clone().sub(pos).addScaledVector(up, -at.clone().sub(pos).dot(up)).normalize();
+      basisQuat(up, fwd, s.rot);
+      s.heading.copy(fwd);
+      s.mode = 'hover';
+      s.asleep = false;
+      s.gearContact.fill(false);
+      home.terrain.prebuild(s.pos);
+      ship = s;
+      apStop();
+      stopWarp();
+    },
   };
 
   const applySettings = () => {
@@ -342,7 +371,10 @@ async function start() {
   applySettings();
   const mouseMode = () => settings.inputMode === 'mouse';
 
+  /** a game has been started (the start menu was left) */
+  let started = autostart;
   const resume = () => {
+    started = true;
     sound.init();
     applySettings();
     menu.hide();
@@ -351,9 +383,98 @@ async function start() {
   };
   const pause = () => {
     running = false;
+    autosave();
     menu.show('pause');
   };
-  const menu = new Menu(settings, input, applySettings, resume);
+
+  // ---------- saved games ----------
+  /** a save from another planet size is loaded after the reload that rebuilds the world */
+  const PENDING = 'oliversum.pendingLoad';
+  const store = loadStore();
+  const persist = () => {
+    if (!writeStore(store)) hud.toast('Speichern ging nicht: der Browser-Speicher ist voll oder gesperrt', true);
+  };
+  const snapshot = (name: string): SaveGame | null =>
+    wreck || ship.hull === 0 || !started
+      ? null
+      : makeSave({
+          name, size: loadedSize, t, body: curBody.def.id, where: `${curBody.def.name} · ${MODE_NAME[ship.mode]}`,
+          ship, target: target?.def.id ?? null, navTarget, lastFly,
+        });
+  const autosave = () => {
+    const g = snapshot('Automatisch');
+    if (!g) return;
+    store.auto = g;
+    persist();
+  };
+  let autoTimer = 30;
+  addEventListener('pagehide', () => running && autosave());
+  const bodyById = (id: string) => (id === system.sun.def.id ? system.sun : system.bodies.find((b) => b.def.id === id) ?? null);
+  /** puts the game into the state of a save; false if it could not */
+  const applySave = (g: SaveGame): boolean => {
+    if (g.size !== loadedSize) {
+      settings.planetSize = g.size;
+      saveSettings(settings);
+      try {
+        sessionStorage.setItem(PENDING, JSON.stringify(g));
+      } catch {
+        hud.toast('Laden ging nicht: der Browser-Speicher ist gesperrt', true);
+        return false;
+      }
+      location.reload();
+      return false;
+    }
+    const b = bodyById(g.body);
+    if (!b) {
+      hud.toast('Laden ging nicht: unbekannter Himmelskörper im Spielstand', true);
+      return false;
+    }
+    if (wreck) chase.distance = wreck.distance;
+    wreck = null;
+    boom.stop();
+    view.group.visible = true;
+    apStop();
+    stopWarp();
+    t = g.t;
+    setTime(system, t);
+    setFrame(b);
+    ship = restoreShip(g, spawnOnPad(home.body.def, FALKE));
+    places.find((pl) => pl.body === b)?.terrain.prebuild(ship.pos);
+    setTarget(g.target ? bodyById(g.target) : null);
+    navTarget = g.navTarget;
+    lastFly = g.lastFly;
+    pred = null;
+    acc = 0;
+    autoTimer = 30;
+    input.centerStick();
+    input.releaseLatch();
+    return true;
+  };
+  const menu = new Menu(settings, input, applySettings, resume, {
+    store: () => store,
+    canSave: () => snapshot('') !== null,
+    suggestName: () => `${curBody.def.name}, ${MODE_NAME[ship.mode]}`,
+    save: (name) => {
+      const g = snapshot(name);
+      if (!g) return;
+      store.slots.unshift(g);
+      persist();
+    },
+    load: (g) => {
+      if (applySave(g)) {
+        resume();
+        hud.toast(`Geladen: ${g.name}`);
+      }
+    },
+    remove: (i) => {
+      store.slots.splice(i, 1);
+      persist();
+    },
+    add: (g) => {
+      store.slots.unshift(g);
+      persist();
+    },
+  });
   // Esc: pause, or back from the settings, or resume
   addEventListener('keydown', (e) => {
     if (e.code !== 'Escape' || input.grab) return;
@@ -380,6 +501,10 @@ async function start() {
     sound.beep('mode');
   };
   const respawn = (msg: string) => {
+    if (wreck) chase.distance = wreck.distance;
+    wreck = null;
+    boom.stop();
+    view.group.visible = true;
     apStop();
     stopWarp();
     setFrame(home.body);
@@ -413,14 +538,25 @@ async function start() {
       case 'touch':
         sound.touch(e.speed);
         break;
-      case 'destroyed':
-        sound.impact(Math.max(30, e.speed));
-        respawn(
-          e.cause === 'sun' ? 'In der Sonne verglüht · Neustart am Landeplatz'
+      case 'destroyed': {
+        sound.explosion();
+        apStop();
+        stopWarp();
+        const r = ship.pos.length();
+        boom.start(up.copy(ship.pos).normalize(), ship.vel, planet.gm / (r * r));
+        view.group.visible = false;
+        // step back from the blast
+        const distance = chase.distance;
+        chase.distance = Math.max(distance, 55);
+        wreck = {
+          distance,
+          timer: 1.6,
+          msg: e.cause === 'sun' ? 'In der Sonne verglüht · Neustart am Landeplatz'
             : e.cause === 'lava' && e.speed < 1 ? 'In der Lava verbrannt · Neustart am Landeplatz'
             : `Schiff zerstört (${e.speed.toFixed(0)} m/s${CAUSE[e.cause] ?? ''}) · Neustart am Landeplatz`,
-        );
+        };
         break;
+      }
       case 'mode':
         if (e.mode !== 'landed') {
           if (e.mode !== 'full') lastFly = e.mode;
@@ -512,7 +648,18 @@ async function start() {
   };
   const toggleAutopilot = () => {
     if (ap) return apStop('Autopilot aus');
-    if (!target) return hud.toast('Autopilot: erst ein Ziel wählen', true);
+    if (hold) return apStop('Kurs halten aus');
+    if (!target) {
+      const atm = planet.atmosphere;
+      const inAir = atm && ship.pos.length() - planet.radius < atm.top;
+      if (!inAir) return hud.toast('Autopilot: erst ein Ziel wählen', true);
+      if (ship.mode === 'landed') return hud.toast('Kurs halten: erst abheben', true);
+      if (ship.vel.length() < 40) return hud.toast('Kurs halten: erst schneller fliegen (über 40 m/s)', true);
+      hold = new CourseHold(ship.pos, ship.vel, ship.rot);
+      input.centerStick();
+      input.releaseLatch();
+      return hud.toast(`Kurs halten · ${Math.round(ship.vel.length())} m/s · Höhe ${Math.round(ship.pos.length() - planet.radius - (planet.seaLevel ?? 0))} m`);
+    }
     if (ship.mode === 'landed') return hud.toast('Autopilot: erst abheben', true);
     const block = inTheWay(target);
     if (block) return hud.toast(`Autopilot: ${block.def.name} ist im Weg`, true);
@@ -546,7 +693,22 @@ async function start() {
   };
 
   loading.classList.add('hidden');
-  if (!autostart) menu.show('start');
+  const pending = sessionStorage.getItem(PENDING);
+  sessionStorage.removeItem(PENDING);
+  let loadedPending = false;
+  if (pending) {
+    try {
+      started = true;
+      loadedPending = applySave(parseSave(pending));
+      if (loadedPending) hud.toast('Spielstand geladen · Weiter drücken');
+    } catch {
+      started = autostart;
+    }
+  }
+  if (loadedPending) {
+    running = false;
+    menu.show('pause');
+  } else if (!autostart) menu.show('start');
 
   // ---------- loop ----------
   const up = new Vector3(), camPos = new Vector3(), sunDir = new Vector3(), relV = new Vector3();
@@ -562,7 +724,18 @@ async function start() {
     const b = settings.bindings;
     const stick = mouseMode() && input.locked ? input.stick : null;
 
-    if (running) {
+    if (running && wreck) {
+      // the wreck: nothing moves but the explosion, the camera can still look around
+      const lk = input.look();
+      chase.look(lk.dx * LOOK, lk.dy * LOOK);
+      const quick = input.took(b.quickLoad) && store.quick;
+      input.clearPresses();
+      acc = 0;
+      wreck.timer -= dt;
+      if (quick) {
+        if (applySave(quick)) hud.toast('Schnellspeicher geladen');
+      } else if (wreck.timer <= 0) respawn(wreck.msg);
+    } else if (running) {
       const lk = input.look();
       if (input.took(b.map)) toggleMap();
       if (map.open) {
@@ -592,7 +765,30 @@ async function start() {
       if (input.took(b.warpUp)) changeWarp(1);
       if (input.took(b.warpDown)) changeWarp(-1);
       if (input.took(b.rescue)) respawn('Notruf · zurück am Landeplatz');
+      if (input.took(b.quickSave)) {
+        const g = snapshot('Schnellspeicher');
+        if (g) {
+          store.quick = g;
+          persist();
+          hud.toast(`Schnell gespeichert · ${keyName(b.quickLoad)} lädt`);
+        }
+      }
+      if (input.took(b.quickLoad)) {
+        if (store.quick) {
+          if (applySave(store.quick)) hud.toast('Schnellspeicher geladen');
+        } else hud.toast(`Noch nichts schnell gespeichert (${keyName(b.quickSave)})`);
+      }
+      autoTimer -= dt;
+      if (autoTimer <= 0) {
+        autoTimer = 30;
+        autosave();
+      }
       if (input.took(b.centerStick)) input.centerStick();
+      if (input.took(b.cameraMode)) {
+        settings.cameraMode = chase.cycle();
+        saveSettings(settings);
+        hud.toast(`Kamera: ${CAMERA_NAME[settings.cameraMode]}`);
+      }
       const request = modeRequest(ship.mode, input.took(b.toggleFlight), input.took(b.toggleFull), lastFly);
       const pilotInput = () =>
         controls.move.lengthSq() > 0 || controls.throttle !== 0 || controls.match || input.isDown(b.matchTarget);
@@ -606,10 +802,15 @@ async function start() {
         acc = 0;
       } else acc += dt;
       let first = true;
-      while (acc >= DT) {
+      while (acc >= DT && !wreck) {
         readControls(ship.mode, (c) => input.isDown(c), b, stick, settings.invertStick, controls);
         controls.request = first ? request : null;
-        if (ap && (pilotInput() || controls.turn.lengthSq() > 0 || controls.request)) apStop('Autopilot aus · Steuerung übernommen');
+        if ((ap || hold) && (pilotInput() || controls.turn.lengthSq() > 0 || controls.request))
+          apStop(`${ap ? 'Autopilot' : 'Kurs halten'} aus · Steuerung übernommen`);
+        if (hold) {
+          hold.step(ship.pos, ship.vel, DT, controls);
+          if (ship.mode !== 'flight') controls.request = 'flight';
+        }
         first = false;
         if (target && input.isDown(b.matchTarget)) {
           controls.match = true;
@@ -650,6 +851,7 @@ async function start() {
     view.group.quaternion.copy(ship.rot);
     const maxA = ship.mode === 'flight' ? FALKE.mainAccel : FALKE.hoverAccel;
     const engine = ship.mode === 'landed' ? 0 : Math.min(1, ship.thrust.length() / maxA + (ship.mode === 'hover' ? 0.12 : 0));
+    boom.update(running ? dt : 0);
     view.update(dt, time, { nacelle: ship.nacelle, level: engine, gear: ship.gearDown || ship.mode === 'landed' });
     chase.update(camera, ship, planet, dt, input.looking, obstacles);
     camPos.copy(helio).add(camera.position);
@@ -708,7 +910,7 @@ async function start() {
     }
     const hint = map.open
       ? `Ziehen drehen · Rad zoomen · ${keyName(b.mapNext)} nächster Körper · ${keyName(b.target)} oder Klick auf Namen: Ziel · ${keyName(b.warpDown)} ${keyName(b.warpUp)} Zeit · ${keyName(b.map)} zurück`
-      : ap ? `Autopilot · ${keyName(b.autopilot)} aus · jede Steuerung übernimmt · ${keyName(b.map)} Karte`
+      : ap || hold ? `${ap ? 'Autopilot' : 'Kurs halten'} · ${keyName(b.autopilot)} aus · jede Steuerung übernimmt · ${keyName(b.map)} Karte`
       : hintFor(ship.mode, b, stick !== null, keyName);
     // navball and velocity markers: relative to the current body, or to the target when switched to it
     const navToTarget = navTarget && target !== null;
@@ -725,6 +927,7 @@ async function start() {
     const stall = ship.stalled && air > 0.05 && ship.mode === 'flight' && !ship.touching && ship.vel.length() > 15;
     hud.setStatus([
       ap && target ? `Autopilot → ${target.def.name} · ${PHASE[ap.phase]}` : '',
+      hold ? 'Kurs halten' : '',
       warp ? `Zeitraffer ${WARP[warp]}×` : '',
       stall ? 'Strömungsabriss' : '',
     ].filter(Boolean).join(' · '));

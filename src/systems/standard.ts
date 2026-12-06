@@ -184,15 +184,20 @@ function placeRunway(r: Recipe, k: number, radius: number, pad: Dir, padHeight: 
 
 // ---------- Grünhafen: seas, forests, mountains, the base ----------
 function gruenhafenRecipe(): Recipe {
-  const n1 = simplex3(11), n2 = simplex3(12), n3 = simplex3(13), n4 = simplex3(14), nf = simplex3(15), nm = simplex3(17);
-  // Slopes stay realistic: steepest about 40°, 99 % of the land under 34°. Slope grows with height ×
-  // noise frequency, so tall mountains need to be broad, and the mask that says where mountains are
-  // must change slowly; tying it to the coastline made 70° walls.
+  const n1 = simplex3(11), n2 = simplex3(12), n3 = simplex3(13), n4 = simplex3(14), nf = simplex3(15), nm = simplex3(17), nd = simplex3(18);
+  // Real ranges with peaks up to about 1000 m, but no needles: 99 % of the land under about 44°, the
+  // steepest about 52°. Slope grows with height × noise frequency, so tall mountains need to be broad,
+  // and the mask that says where mountains are must change slowly; a sharper mask or tying it to the
+  // coastline made 60–70° walls. Raising the ridges to a power keeps the foothills gentle and the peaks
+  // pointed.
   const terrain = (d: Dir) => {
     const c = fbm(n1, d.x, d.y, d.z, 5, 0.9, 0.35) + 0.12;
     const land = smooth(0.0, 0.22, c);
     const range = smooth(0, 0.8, fbm(nm, d.x, d.y, d.z, 3, 0.4, 0.4) + 0.1);
-    const mtn = ridges(n2, d.x, d.y, d.z, 5, 0.5) * 700 * range;
+    const r = Math.pow(ridges(n2, d.x, d.y, d.z, 4, 0.65, 0.25, 0.22), 1.8);
+    // side ridges and gullies on the flanks, so a mountain reads as one up close too
+    const detail = ridges(nd, d.x, d.y, d.z, 3, 5, 0.35, 0.25) * 100 * smooth(0.05, 0.4, r);
+    const mtn = (r * 1050 + 80 + detail) * range;
     const hills = fbm(n3, d.x, d.y, d.z, 3, 9, 0.35) * 6 * land;
     return { h: c * 120 + mtn + hills, c, mtn };
   };
@@ -213,11 +218,11 @@ function gruenhafenRecipe(): Recipe {
       else if (h < 12) col = hex(0xe8d39a);
       else {
         col = lerp3(hex(0x7fc95a), hex(0x3d8a42), smooth(-0.05, 0.25, forest(d)));
-        col = lerp3(col, hex(0x9fae5a), smooth(220, 380, h) * 0.6);
+        col = lerp3(col, hex(0x9fae5a), smooth(250, 450, h) * 0.6);
       }
-      col = lerp3(col, hex(0x8a8274), Math.max(smooth(0.25, 0.5, slope), smooth(380, 520, h) * 0.8));
+      col = lerp3(col, hex(0x8a8274), Math.max(smooth(0.11, 0.22, slope) * smooth(150, 350, h), smooth(0.2, 0.35, slope), smooth(480, 680, h) * 0.8));
       const nn = fbm(n4, d.x, d.y, d.z, 2, 6) * 50;
-      col = lerp3(col, hex(0xf4f7fb), Math.max(smooth(540, 620, h + nn), smooth(0.9, 0.95, Math.abs(d.y))));
+      col = lerp3(col, hex(0xf4f7fb), Math.max(smooth(760, 860, h + nn), smooth(0.9, 0.95, Math.abs(d.y))));
       if (padDist < 60) col = lerp3(col, hex(0x9a9a86), 0.35 * (1 - padDist / 60));
       return col;
     },

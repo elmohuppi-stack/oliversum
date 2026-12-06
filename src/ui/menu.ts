@@ -1,6 +1,7 @@
-// Start and pause menu with the settings: input, key bindings, sound and music.
+// Start and pause menu with the settings (input, key bindings, sound and music) and the saved games.
 import { DEFAULT_BINDINGS, GROUPS, keyName, type Action } from '../input/bindings';
 import type { Input } from '../input/input';
+import { fileName, parseSave, type SaveGame, type SaveStore } from '../save';
 import { saveSettings, type Settings } from '../settings';
 import { SIZE_NAME, type PlanetSize } from '../systems/standard';
 
@@ -10,6 +11,26 @@ const el = <K extends keyof HTMLElementTagNameMap>(tag: K, props: Record<string,
   return e;
 };
 
+/** what the menu needs from the game for the saved games */
+export interface SavesApi {
+  store(): SaveStore;
+  /** a game is running that can be saved */
+  canSave(): boolean;
+  /** suggested name for a new save */
+  suggestName(): string;
+  /** saves the running game in a new slot */
+  save(name: string): void;
+  /** loads a save and goes on playing */
+  load(g: SaveGame): void;
+  /** removes a named slot */
+  remove(i: number): void;
+  /** adds a save read from a file as a slot */
+  add(g: SaveGame): void;
+}
+
+const fmtDate = (ms: number) =>
+  ms ? new Date(ms).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
+
 export class Menu {
   private root = document.getElementById('overlay')!;
   private title = document.getElementById('menuTitle')!;
@@ -18,11 +39,19 @@ export class Menu {
   private settingsBtn = document.getElementById('menuSettings') as HTMLButtonElement;
   private panel = document.getElementById('settingsPanel')!;
   private main = document.getElementById('menuMain')!;
+  private savesPanel = document.getElementById('savesPanel')!;
+  private continueBtn = document.getElementById('menuContinue') as HTMLButtonElement;
+  private error = '';
   open = false;
 
-  constructor(private settings: Settings, private input: Input, private onChange: () => void, onGo: () => void) {
+  constructor(private settings: Settings, private input: Input, private onChange: () => void, onGo: () => void, private saves: SavesApi) {
     this.go.addEventListener('click', onGo);
     this.settingsBtn.addEventListener('click', () => this.showSettings(true));
+    (document.getElementById('menuSaves') as HTMLButtonElement).addEventListener('click', () => this.showSaves(true));
+    this.continueBtn.addEventListener('click', () => {
+      const g = this.saves.store().auto;
+      if (g) this.saves.load(g);
+    });
   }
 
   show(kind: 'start' | 'pause') {
@@ -30,7 +59,10 @@ export class Menu {
     this.root.classList.remove('hidden');
     this.title.textContent = kind === 'start' ? 'Oliversum' : 'Pause';
     this.intro.classList.toggle('hidden', kind !== 'start');
-    this.go.textContent = kind === 'start' ? 'Starten' : 'Weiter';
+    this.go.textContent = kind === 'start' ? 'Neues Spiel' : 'Weiter';
+    const auto = kind === 'start' ? this.saves.store().auto : null;
+    this.continueBtn.classList.toggle('hidden', !auto);
+    if (auto) this.continueBtn.textContent = `Fortsetzen · ${auto.where} · ${fmtDate(auto.savedAt)}`;
     this.showSettings(false);
   }
 
@@ -40,15 +72,105 @@ export class Menu {
     this.input.grab = null;
   }
 
+  /** the settings or the saves are open (Esc goes back from them) */
   get settingsOpen() {
-    return !this.panel.classList.contains('hidden');
+    return !this.panel.classList.contains('hidden') || !this.savesPanel.classList.contains('hidden');
   }
 
   showSettings(on: boolean) {
     this.panel.classList.toggle('hidden', !on);
+    this.savesPanel.classList.add('hidden');
     this.main.classList.toggle('hidden', on);
     this.input.grab = null;
     if (on) this.render();
+  }
+
+  showSaves(on: boolean) {
+    this.savesPanel.classList.toggle('hidden', !on);
+    this.panel.classList.add('hidden');
+    this.main.classList.toggle('hidden', on);
+    this.error = '';
+    if (on) this.renderSaves();
+  }
+
+  private renderSaves() {
+    const api = this.saves, st = api.store();
+    const p = this.savesPanel;
+    p.replaceChildren(el('h2', { textContent: 'Spielstände' }));
+    if (api.canSave()) {
+      const name = el('input', { type: 'text', value: api.suggestName(), maxLength: 60 });
+      const save = el('button', { textContent: 'Speichern' });
+      const doSave = () => {
+        api.save(name.value.trim() || api.suggestName());
+        this.renderSaves();
+      };
+      save.addEventListener('click', doSave);
+      name.addEventListener('keydown', (e) => {
+        e.stopPropagation();
+        if (e.key === 'Enter') doSave();
+      });
+      p.append(el('div', { className: 'saveNew' }, name, save));
+    } else p.append(el('p', { className: 'note', textContent: 'Speichern kannst du, sobald ein Spiel läuft.' }));
+    p.append(el('p', {
+      className: 'note',
+      textContent: `Gespeichert wird überall, auch im Flug: Ort, Tempo, Lage und die Stellung der Planeten. Automatisch alle 30 Sekunden und beim Pausieren. ${keyName(this.settings.bindings.quickSave)} speichert schnell, ${keyName(this.settings.bindings.quickLoad)} lädt den Schnellspeicher. Die Spielstände liegen nur in diesem Browser; als Datei kannst du sie sichern oder auf einen anderen Rechner mitnehmen.`,
+    }));
+
+    const list = el('div', { className: 'saves' });
+    const row = (g: SaveGame, label: string, remove: (() => void) | null) => {
+      const info = el('div', { className: 'info' }, el('b', { textContent: label }),
+        el('span', { textContent: [g.where, SIZE_NAME[g.size], fmtDate(g.savedAt)].filter(Boolean).join(' · ') }));
+      const load = el('button', { className: 'load', textContent: 'Laden' });
+      load.addEventListener('click', () => api.load(g));
+      const file = el('button', { textContent: 'Datei', title: 'Als .json-Datei herunterladen' });
+      file.addEventListener('click', () => this.download(g));
+      const acts = el('div', { className: 'acts' }, load, file);
+      if (remove) {
+        const del = el('button', { textContent: 'Löschen' });
+        del.addEventListener('click', () => {
+          if (del.textContent === 'Sicher?') {
+            remove();
+            this.renderSaves();
+          } else del.textContent = 'Sicher?';
+        });
+        acts.append(del);
+      }
+      list.append(info, acts);
+    };
+    if (st.auto) row(st.auto, 'Automatisch', null);
+    if (st.quick) row(st.quick, 'Schnellspeicher', null);
+    st.slots.forEach((g, i) => row(g, g.name, () => api.remove(i)));
+    if (!st.auto && !st.quick && !st.slots.length) list.append(el('span', { className: 'note', textContent: 'Noch keine Spielstände.' }));
+    p.append(list);
+
+    const pick = el('input', { type: 'file', accept: '.json,application/json', className: 'hidden' });
+    pick.addEventListener('change', async () => {
+      const f = pick.files?.[0];
+      if (!f) return;
+      try {
+        api.add(parseSave(await f.text()));
+        this.error = '';
+      } catch (e) {
+        this.error = (e as Error).message;
+      }
+      this.renderSaves();
+    });
+    const imp = el('button', { className: 'small', textContent: 'Spielstand aus Datei laden …' });
+    imp.addEventListener('click', () => pick.click());
+    p.append(pick, imp);
+    if (this.error) p.append(el('p', { className: 'note err', textContent: this.error }));
+    const back = el('button', { className: 'go', textContent: 'Zurück' });
+    back.addEventListener('click', () => this.showSaves(false));
+    p.append(back);
+  }
+
+  private download(g: SaveGame) {
+    const url = URL.createObjectURL(new Blob([JSON.stringify(g, null, 1)], { type: 'application/json' }));
+    const a = el('a', { href: url, download: fileName(g) });
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
   private changed() {

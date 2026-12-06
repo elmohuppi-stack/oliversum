@@ -1,6 +1,7 @@
 // Player settings, kept in localStorage.
 import { DEFAULT_BINDINGS, type Bindings } from './input/bindings';
 import type { PlanetSize } from './systems/standard';
+import type { CameraMode } from './view/camera';
 
 export type InputMode = 'keyboard' | 'mouse';
 /** off: no effects. fun: always. realistic: silent outside an atmosphere, except impacts. */
@@ -23,6 +24,8 @@ export interface Settings {
   showNavball: boolean;
   /** key hints unfolded next to the navball */
   showHints: boolean;
+  /** chase camera: fixed to the ship, following it, or free */
+  cameraMode: CameraMode;
 }
 
 const KEY = 'oliversum.settings.v1';
@@ -39,6 +42,7 @@ export const defaultSettings = (): Settings => ({
   planetSize: 'gross',
   showNavball: true,
   showHints: false,
+  cameraMode: 'chase',
 });
 
 export function loadSettings(): Settings {
@@ -47,6 +51,9 @@ export function loadSettings(): Settings {
     const raw = localStorage.getItem(KEY);
     if (!raw) return d;
     const s = JSON.parse(raw) as Partial<Settings>;
+    // X used to centre the mouse stick; now it switches the camera
+    if (s.bindings && s.bindings.centerStick === 'KeyX' && !s.bindings.cameraMode) s.bindings.centerStick = 'KeyP';
+    if (s.cameraMode !== 'fixed' && s.cameraMode !== 'chase' && s.cameraMode !== 'free') delete s.cameraMode;
     return { ...d, ...s, bindings: { ...d.bindings, ...(s.bindings ?? {}) } };
   } catch {
     return d;

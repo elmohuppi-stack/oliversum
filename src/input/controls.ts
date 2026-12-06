@@ -27,6 +27,7 @@ export function readControls(mode: Mode, isDown: (code: string) => boolean, b: B
   c.match = k('brake') === 1;
   c.matchVel.set(0, 0, 0);
   c.aim = null;
+  c.aimUp = null;
   if (mode === 'hover' || mode === 'landed') {
     c.move.set(k('hRight') - k('hLeft'), k('hUp') - k('hDown'), clamp(k('hFwd') - k('hBack') - sy, -1, 1));
     c.turn.y = clamp(k('hTurnRight') - k('hTurnLeft') + sx, -1, 1);
@@ -60,7 +61,7 @@ export function modeRequest(mode: Mode, toggleFlight: boolean, toggleFull: boole
 export function hintFor(mode: Mode, b: Bindings, mouse: boolean, name: (code: string) => string): string {
   const n = (a: Action) => name(b[a]);
   const pair = (a: Action, z: Action) => `${n(a)}/${n(z)}`;
-  const nav = `${n('target')} Ziel · ${n('autopilot')} Autopilot · ${n('matchTarget')} Abgleich · ${n('warpDown')} ${n('warpUp')} Zeit · ${n('map')} Karte · ${n('toggleNavball')} Navball`;
+  const nav = `${n('target')} Ziel · ${n('autopilot')} Autopilot (ohne Ziel in der Luft: Kurs halten) · ${n('matchTarget')} Abgleich · ${n('warpDown')} ${n('warpUp')} Zeit · ${n('map')} Karte · ${n('toggleNavball')} Navball · ${n('cameraMode')} Kamera`;
   const general = `${n('toggleFlight')} ${mode === 'flight' ? 'Schweben' : mode === 'landed' ? 'Abheben' : 'Flug'} · ${n('toggleFull')} Ganzkontrolle · ${n('brake')} bremsen · ${nav}`;
   if (mode === 'landed') return `${n('hUp')} senkrecht abheben · ${n('toggleFlight')} rollen · ${n('toggleFull')} Ganzkontrolle · ${n('target')} Ziel · ${n('warpDown')} ${n('warpUp')} Zeit · ${n('map')} Karte · ${n('rescue')} Notruf`;
   if (mode === 'hover')
