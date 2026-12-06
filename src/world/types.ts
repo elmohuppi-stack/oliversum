@@ -2,6 +2,19 @@ import type { Dir } from './noise';
 
 export type RGB = [number, number, number];
 
+/** a straight runway on the surface, flat at the pad height */
+export interface Runway {
+  /** unit direction of its middle, and unit tangents there along it and across it */
+  center: Dir;
+  along: Dir;
+  side: Dir;
+  /** metres */
+  length: number;
+  width: number;
+  /** thickness of the concrete over the flattened ground */
+  top: number;
+}
+
 export interface Atmosphere {
   /** rim colour seen from space and at sunset */
   color: number;
@@ -43,6 +56,8 @@ export interface PlanetDef {
   padHeight: number;
   padRadius: number;
   padTop: number;
+  /** runway next to the base, or null */
+  runway: Runway | null;
   /** terrain height over the base radius in the unit direction d */
   height(d: Dir): number;
   /** surface colour, linear 0..1 sRGB components */

@@ -18,7 +18,13 @@ export interface TargetInfo {
   closing: number;
   /** speed across the line of sight, m/s: what makes you miss */
   side: number;
+  /** ship velocity relative to the target, render frame */
+  relVel: Vector3;
 }
+
+/** bar length for a speed: logarithmic, 1 m/s is short, 1000 m/s long */
+const barLen = (v: number) => Math.min(70, 18 * Math.log10(1 + Math.abs(v)));
+const fmtV = (v: number) => (Math.abs(v) >= 100 ? Math.abs(v).toFixed(0) : Math.abs(v).toFixed(1));
 
 export const MODE_NAME: Record<Mode, string> = { landed: 'Gelandet', hover: 'Schweben', flight: 'Flug', full: 'Ganzkontrolle' };
 
@@ -36,6 +42,15 @@ export class Hud {
   private tgtPanel = $('hTarget');
   private tgtV = $('hTargetV');
   private tgtMark = $('targetMark');
+  private tv = $('tgtVel');
+  private tvH = this.tv.querySelector('.h') as HTMLElement;
+  private tvV = this.tv.querySelector('.v') as HTMLElement;
+  private tvHN = this.tv.querySelector('.hn') as HTMLElement;
+  private tvVN = this.tv.querySelector('.vn') as HTMLElement;
+  private tvC = this.tv.querySelector('.cn') as HTMLElement;
+  private tvN = this.tv.querySelector('.nm') as HTMLElement;
+  private camR = new Vector3();
+  private camU = new Vector3();
   private thrust = $('hThrustBar');
   private hull = Array.from($('hHull').querySelectorAll('i'));
   private keys = $('keys');
@@ -73,6 +88,49 @@ export class Hud {
     this.status.style.display = text ? 'block' : 'none';
   }
 
+  /**
+   * After Outer Wilds: around the target symbol, how the ship moves relative to the target, as seen
+   * on the screen: right/left and up/down as bars (logarithmic) with numbers, the closing speed below.
+   * Off screen it waits at the edge, on the side where the target is.
+   */
+  private targetVelocity(target: TargetInfo, cam: PerspectiveCamera, onScreen: boolean) {
+    const W = innerWidth, H = innerHeight;
+    let x = ((this.v.x + 1) / 2) * W, y = ((1 - this.v.y) / 2) * H;
+    if (!onScreen) {
+      // behind the camera the projection mirrors: flip it, then push to the edge
+      let dx = this.v.x, dy = this.v.y;
+      if (this.v.z > 1) {
+        dx = -dx;
+        dy = -dy;
+      }
+      const m = Math.max(Math.abs(dx), Math.abs(dy), 1e-6);
+      x = ((dx / m + 1) / 2) * W;
+      y = ((1 - dy / m) / 2) * H;
+    }
+    x = Math.min(W - 110, Math.max(110, x));
+    y = Math.min(H - 110, Math.max(110, y));
+    this.tv.style.display = 'block';
+    this.tv.style.transform = `translate(${x}px, ${y}px)`;
+    this.camR.setFromMatrixColumn(cam.matrixWorld, 0);
+    this.camU.setFromMatrixColumn(cam.matrixWorld, 1);
+    const vx = target.relVel.dot(this.camR), vy = target.relVel.dot(this.camU);
+    const lx = barLen(vx), ly = barLen(vy);
+    this.tvH.style.width = `${lx}px`;
+    this.tvH.style.left = vx >= 0 ? '20px' : `${-20 - lx}px`;
+    this.tvHN.style.left = vx >= 0 ? `${26 + lx}px` : `${-26 - lx}px`;
+    this.tvHN.style.transform = vx >= 0 ? 'translateY(-50%)' : 'translate(-100%, -50%)';
+    this.tvHN.textContent = `${vx >= 0 ? '→' : '←'} ${fmtV(vx)}`;
+    this.tvV.style.height = `${ly}px`;
+    this.tvV.style.top = vy >= 0 ? `${-20 - ly}px` : '20px';
+    this.tvVN.style.top = vy >= 0 ? `${-26 - ly}px` : `${26 + ly}px`;
+    this.tvVN.style.transform = vy >= 0 ? 'translate(-50%, -100%)' : 'translateX(-50%)';
+    this.tvVN.textContent = `${vy >= 0 ? '↑' : '↓'} ${fmtV(vy)}`;
+    this.tvC.textContent = `${target.closing >= 0 ? 'nähert' : 'entfernt'} ${fmtV(target.closing)} m/s`;
+    // off screen the target symbol is missing: name it in the middle of the cross
+    this.tvN.style.display = onScreen ? 'none' : 'block';
+    if (!onScreen) this.tvN.textContent = target.name;
+  }
+
   /** puts a screen marker in a world direction; hidden when behind the camera */
   private marker(el: HTMLElement, dir: Vector3, cam: PerspectiveCamera) {
     this.v.copy(dir).normalize().multiplyScalar(1000).add(cam.position).project(cam);
@@ -92,7 +150,11 @@ export class Hud {
       this.tgtMark.style.left = `${((this.v.x + 1) / 2) * innerWidth}px`;
       this.tgtMark.style.top = `${((1 - this.v.y) / 2) * innerHeight}px`;
       (this.tgtMark.firstChild as HTMLElement).textContent = target.name;
-    } else this.tgtMark.style.display = 'none';
+      this.targetVelocity(target, cam, visible);
+    } else {
+      this.tgtMark.style.display = 'none';
+      this.tv.style.display = 'none';
+    }
     this.tgtPanel.style.display = target ? 'block' : 'none';
     this.heat.style.opacity = String(Math.min(1, s.heat * 1.6));
     this.heat.style.display = s.heat > 0.05 ? 'block' : 'none';

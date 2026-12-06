@@ -1,9 +1,9 @@
 // Autopilot to a target, after Outer Wilds: burn towards the target until flying straight at it at a
-// cruise speed, glide, turn around and brake to a stop in front of it. While burning and braking it
-// steers out any sideways speed relative to the target. What it does not know about is gravity: it
-// plans as if space were empty, and while gliding it does not correct at all. In a small system that
-// works; in a big one the long glide lets the sun bend the path, and the pilot has to understand
-// orbits to sort out what is left over. Pure: no DOM, no WebGL.
+// cruise speed, glide, turn around and brake to a stop in front of it. Only while burning does it steer
+// out sideways speed; braking it only looks along the line of sight. What it does not know about is
+// gravity: it plans as if space were empty and does not correct while gliding. In a small system that
+// works; in a big one the long glide lets the sun bend the path, the drift is still there on arrival,
+// and the pilot has to understand orbits to sort it out. Pure: no DOM, no WebGL.
 import { Vector3 } from 'three';
 import type { Controls } from './flight';
 import type { ShipSpec } from './spec';
@@ -53,7 +53,7 @@ export class Autopilot {
     c.move.set(0, 0, 0);
     c.match = false;
 
-    if (left < view.stop * 0.15 && view.relVel.length() < 1.5) return 'arrived';
+    if (left < view.stop * 0.15 && Math.abs(closing) < 1.5) return 'arrived';
 
     if (this.phase === 'burn' && this.cruise === 0) this.cruise = Math.max(2, Math.sqrt(plan * Math.max(left, 0)));
     if (this.phase === 'coast') {
@@ -66,7 +66,7 @@ export class Autopilot {
     if (this.phase === 'burn') {
       this.want.copy(this.los).multiplyScalar(Math.min(this.cruise, stopSpeed));
       this.err.copy(this.want).sub(view.relVel);
-      if (this.err.length() < Math.max(0.5, this.cruise * 0.03) || stopSpeed < closing) this.phase = 'coast';
+      if (this.err.length() < Math.max(0.5, this.cruise * 0.01) || stopSpeed < closing) this.phase = 'coast';
     }
     if (this.phase === 'coast') {
       // no thrust; turn around already, ready to brake
@@ -75,8 +75,8 @@ export class Autopilot {
       return 'running';
     }
     if (this.phase === 'brake') {
-      this.want.copy(this.los).multiplyScalar(stopSpeed * 0.9);
-      this.err.copy(this.want).sub(view.relVel);
+      // along the line of sight only: sideways drift stays
+      this.err.copy(this.los).multiplyScalar(stopSpeed * 0.9 - closing);
     }
     // steer the velocity error to zero with the main engine
     const e = this.err.length();

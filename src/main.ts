@@ -19,7 +19,7 @@ import { surfaceRadius } from './physics/ground';
 import { loadSettings, saveSettings } from './settings';
 import { Autopilot, type AutopilotPhase, type AutopilotView } from './ship/autopilot';
 import { buildFalke } from './ship/falke-model';
-import { HULL_MAX, noControls, spawnOnPad, step, type FlyMode, type Obstacle, type ShipEvent, type ShipState } from './ship/flight';
+import { basisQuat, HULL_MAX, noControls, spawnOnPad, step, type FlyMode, type Obstacle, type ShipEvent, type ShipState } from './ship/flight';
 import { FALKE } from './ship/spec';
 import { setTime, standardSystem, type Body, type StarSystem } from './systems/standard';
 import { Hud, MODE_NAME, type TargetInfo } from './ui/hud';
@@ -28,7 +28,7 @@ import { Menu } from './ui/menu';
 import { Navball } from './ui/navball';
 import { ChaseCamera } from './view/camera';
 import { angDist, clamp, smooth } from './world/noise';
-import { base, beacon, iceNeedles, rocks, sea, trees } from './world/props';
+import { base, beacon, iceNeedles, rocks, runway, sea, trees } from './world/props';
 import { atmosphereRim, skyDome, stars, sun } from './world/sky';
 import { Terrain } from './world/terrain';
 
@@ -49,6 +49,8 @@ declare global {
       terrain: () => ReturnType<Terrain['stats']>;
       /** puts the ship at rest at a height over the landing spot of planet i */
       teleport: (i: number, height: number) => void;
+      /** puts the ship on the start of Grünhafen's runway, nose along it */
+      toRunway: () => void;
     };
   }
 }
@@ -99,6 +101,7 @@ function buildPlace(body: Body, k: number): Place {
       forest = trees(p, k);
       group.add(forest, rocks(p, 1400, 0x8a8274, 3000 * k));
       add(base(p));
+      if (p.runway) group.add(runway(p));
       break;
     case 'glut':
       group.add(rocks(p, 900, 0x3a3532, 2500 * k));
@@ -303,6 +306,22 @@ async function start() {
         s.gearContact.fill(false);
       }
       pl.terrain.prebuild(s.pos);
+      ship = s;
+      apStop();
+      stopWarp();
+    },
+    toRunway: () => {
+      const p = home.body.def, rw = p.runway!;
+      setFrame(home.body);
+      const s = spawnOnPad(p, FALKE);
+      const c = new Vector3(rw.center.x, rw.center.y, rw.center.z), al = new Vector3(rw.along.x, rw.along.y, rw.along.z);
+      const d = c.clone().addScaledVector(al, -Math.tan((rw.length / 2 - 30) / p.radius)).normalize();
+      const r = s.pos.length() - p.padTop + rw.top;
+      s.pos.copy(d).multiplyScalar(r);
+      const fwd = al.clone().addScaledVector(d, -al.dot(d)).normalize();
+      basisQuat(d, fwd, s.rot);
+      s.heading.copy(fwd);
+      home.terrain.prebuild(s.pos);
       ship = s;
       apStop();
       stopWarp();
@@ -531,7 +550,7 @@ async function start() {
 
   // ---------- loop ----------
   const up = new Vector3(), camPos = new Vector3(), sunDir = new Vector3(), relV = new Vector3();
-  const targetInfo: TargetInfo = { name: '', rel: new Vector3(), dist: 0, closing: 0, side: 0 };
+  const targetInfo: TargetInfo = { name: '', rel: new Vector3(), dist: 0, closing: 0, side: 0, relVel: new Vector3() };
   const navVel = new Vector3();
   const mapInfo = $('mapInfo');
   const controls = noControls();
@@ -684,6 +703,7 @@ async function start() {
       relV.copy(ship.vel).add(curBody.velocity).sub(target.velocity);
       targetInfo.closing = relV.dot(up.copy(targetInfo.rel).normalize());
       targetInfo.side = relV.clone().addScaledVector(up, -targetInfo.closing).length();
+      targetInfo.relVel.copy(relV);
       tInfo = targetInfo;
     }
     const hint = map.open
@@ -702,7 +722,12 @@ async function start() {
       targetMode: navToTarget,
       label: navToTarget ? `Ziel ${target!.def.name}` : `Bahn ${curBody.def.name}`,
     });
-    hud.setStatus([ap && target ? `Autopilot → ${target.def.name} · ${PHASE[ap.phase]}` : '', warp ? `Zeitraffer ${WARP[warp]}×` : ''].filter(Boolean).join(' · '));
+    const stall = ship.stalled && air > 0.05 && ship.mode === 'flight' && !ship.touching && ship.vel.length() > 15;
+    hud.setStatus([
+      ap && target ? `Autopilot → ${target.def.name} · ${PHASE[ap.phase]}` : '',
+      warp ? `Zeitraffer ${WARP[warp]}×` : '',
+      stall ? 'Strömungsabriss' : '',
+    ].filter(Boolean).join(' · '));
     hud.update(ship, planet, FALKE, camera, dt, hint, stick, tInfo, navVel);
     // the path changes with every burn: recompute a few times a second (it costs a few milliseconds).
     // Also needed in the time warp, which stops at the closest approach.

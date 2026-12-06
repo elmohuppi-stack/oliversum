@@ -41,8 +41,8 @@ describe('default keys', () => {
 });
 
 describe('mode keys', () => {
-  it('space: landed → hover → flight → hover', () => {
-    expect(modeRequest('landed', true, false, 'hover')).toBe('hover');
+  it('space: landed → flight (rolling), hover → flight → hover', () => {
+    expect(modeRequest('landed', true, false, 'hover')).toBe('flight');
     expect(modeRequest('hover', true, false, 'hover')).toBe('flight');
     expect(modeRequest('flight', true, false, 'flight')).toBe('hover');
   });

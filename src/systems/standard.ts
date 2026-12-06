@@ -7,7 +7,8 @@
 // slopes and flight feel stay the same at every size.
 import { Vector3 } from 'three';
 import { angDist, clamp, dot, fbm, mix, normalize, randDir, ridges, rng, simplex3, smooth, type Dir } from '../world/noise';
-import type { Atmosphere, PlanetDef, RGB } from '../world/types';
+import { runwayDistance } from '../physics/ground';
+import type { Atmosphere, PlanetDef, RGB, Runway } from '../world/types';
 
 export type PlanetSize = 'kleiner' | 'klein' | 'mittel' | 'gross' | 'groesser';
 /** scale factor against "Groß"; the two outer sizes are for experiments (the names are ironic on purpose) */
@@ -113,7 +114,13 @@ function build(r: Recipe, k: number, sunDir: Dir): PlanetDef {
   const padHeight = r.raw(pad).h * k;
   // flat around the landing spot (the base keeps its real size), blending into the land
   const inner = Math.max(70 * k, 40), outer = Math.max(600 * k, 120);
-  const height = (d: Dir) => mix(padHeight, r.raw(d).h * k, smooth(inner, outer, angDist(d, pad, radius)));
+  const runway = r.base ? placeRunway(r, k, radius, pad, padHeight) : null;
+  const blend = Math.max(40, 250 * k);
+  const height = (d: Dir) => {
+    let f = smooth(inner, outer, angDist(d, pad, radius));
+    if (runway) f = Math.min(f, smooth(4, blend, runwayDistance(runway, radius, d)));
+    return f === 0 ? padHeight : mix(padHeight, r.raw(d).h * k, f);
+  };
   const atmosphere = r.atmosphere && { ...r.atmosphere, scaleHeight: r.atmosphere.scaleHeight * k, top: r.atmosphere.top * k };
   return {
     id: r.id,
@@ -130,10 +137,49 @@ function build(r: Recipe, k: number, sunDir: Dir): PlanetDef {
     padHeight,
     padRadius: r.base ? 15 : 0,
     padTop: r.base ? 0.9 : 0,
+    runway,
     height,
     color: (d, h, slope) => r.color(d, h / k, slope, angDist(d, pad, radius)),
     forest: r.forest ?? (() => -1),
   };
+}
+
+/**
+ * A runway beside the base, real metres long (1 km, shorter on small planets), turned to where the land
+ * is flattest, so little has to be levelled. The ground under it is flattened to the pad height.
+ */
+function placeRunway(r: Recipe, k: number, radius: number, pad: Dir, padHeight: number): Runway {
+  const length = Math.min(1000, radius * 0.5), width = 30, offset = Math.min(75, radius * 0.2);
+  const p = new Vector3(pad.x, pad.y, pad.z);
+  const e1 = new Vector3(0, 1, 0).cross(p);
+  if (e1.lengthSq() < 1e-6) e1.set(1, 0, 0);
+  e1.normalize();
+  const e2 = p.clone().cross(e1);
+  const toDir = (v: Vector3): Dir => ({ x: v.x, y: v.y, z: v.z });
+  let best: Runway | null = null, bestScore = Infinity;
+  for (let i = 0; i < 24; i++) {
+    const th = (i / 24) * Math.PI;
+    const along = e1.clone().multiplyScalar(Math.cos(th)).addScaledVector(e2, Math.sin(th));
+    const side = p.clone().cross(along);
+    const center = p.clone().addScaledVector(side, offset / radius).normalize();
+    const al = along.clone().addScaledVector(center, -along.dot(center)).normalize();
+    const sd = center.clone().cross(al);
+    let worst = 0;
+    for (let a = -0.6; a <= 0.6; a += 0.05) {
+      for (const b of [-1, 0, 1]) {
+        const d = center.clone().addScaledVector(al, (a * length) / radius).addScaledVector(sd, (b * width) / radius).normalize();
+        const v = r.raw(toDir(d));
+        const h = v.h * k;
+        const wet = r.seaLevel !== null && v.h < r.seaLevel ? 1000 : 0;
+        worst = Math.max(worst, Math.abs(h - padHeight) + wet);
+      }
+    }
+    if (worst < bestScore) {
+      bestScore = worst;
+      best = { center: toDir(center), along: toDir(al), side: toDir(sd), length, width, top: 0.25 };
+    }
+  }
+  return best!;
 }
 
 // ---------- Grünhafen: seas, forests, mountains, the base ----------
@@ -313,7 +359,7 @@ export function standardSystem(size: PlanetSize = 'gross'): StarSystem {
   });
   const sunDef: PlanetDef = {
     id: 'sun', name: 'Sonne', kind: 'Stern', radius: sunRadius, g: SUN_G, gm: sunGm, seaLevel: null, liquid: 'water',
-    soi: Infinity, atmosphere: null, pad: { x: 0, y: 1, z: 0 }, padHeight: 0, padRadius: 0, padTop: 0,
+    soi: Infinity, atmosphere: null, pad: { x: 0, y: 1, z: 0 }, padHeight: 0, padRadius: 0, padTop: 0, runway: null,
     height: () => 0, color: () => [1, 0.8, 0.4], forest: () => -1, star: true,
   };
   const sys: StarSystem = { scale: k, sun: { def: sunDef, orbit: null, position: new Vector3(), velocity: new Vector3() }, bodies };

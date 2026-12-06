@@ -45,16 +45,51 @@ describe('autopilot', () => {
       expect(arrived).toBe(true);
       expect(s.hull).toBe(3);
       expect(Math.abs(s.pos.length() - stop)).toBeLessThan(stop * 0.2);
+      // straight in: nothing sideways to begin with, so it stops
       expect(s.vel.length()).toBeLessThan(3);
     });
   }
 
-  it('steers out sideways speed while burning and braking', () => {
+  it('steers out sideways speed while burning', () => {
     const p = standardSystem('klein').bodies[3].def;
     const stop = p.radius * 1.6;
     const s = far(p, p.soi * 0.9, new Vector3(40, 0, -10));
-    const { arrived } = fly(s, p, stop);
+    const ap = new Autopilot();
+    const forward = new Vector3();
+    for (let t = 0; t < 200 && ap.phase !== 'coast'; t += DT) {
+      const c = noControls();
+      forward.set(0, 0, 1).applyQuaternion(s.rot);
+      ap.step({ rel: s.pos.clone().negate(), relVel: s.vel, stop, forward }, FALKE, c);
+      step(s, c, p, FALKE, DT);
+    }
+    expect(ap.phase).toBe('coast');
+    const los = s.pos.clone().negate().normalize();
+    const sideways = s.vel.clone().addScaledVector(los, -s.vel.dot(los)).length();
+    expect(sideways).toBeLessThan(2);
+  });
+
+  it('brakes only along the line of sight: drift picked up while gliding is still there', () => {
+    const p = standardSystem('gross').bodies[3].def;
+    const stop = p.radius * 1.6;
+    const s = far(p, p.soi * 0.9);
+    const ap = new Autopilot();
+    const forward = new Vector3();
+    let kicked = false, arrived = false;
+    for (let t = 0; t < 400 && !arrived; t += DT) {
+      const c = noControls();
+      forward.set(0, 0, 1).applyQuaternion(s.rot);
+      arrived = ap.step({ rel: s.pos.clone().negate(), relVel: s.vel, stop, forward }, FALKE, c) === 'arrived';
+      // a push sideways while gliding, as the sun would give over a long glide
+      if (ap.phase === 'coast' && !kicked) {
+        s.vel.add(new Vector3(4, 0, 0));
+        kicked = true;
+      }
+      step(s, c, p, FALKE, DT);
+    }
+    expect(kicked).toBe(true);
     expect(arrived).toBe(true);
-    expect(s.vel.length()).toBeLessThan(3);
+    const radial = s.pos.clone().normalize();
+    const sideways = s.vel.clone().addScaledVector(radial, -s.vel.dot(radial)).length();
+    expect(sideways).toBeGreaterThan(2);
   });
 });

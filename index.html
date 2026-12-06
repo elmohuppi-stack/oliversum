@@ -74,9 +74,17 @@
   #navball .tgt, #navball .antiTgt { color: #ff6ad5; }
   #navball .nose { position: absolute; left: 50%; top: 50%; width: 32px; height: 9px; margin: -2px 0 0 -16px; border: 2px solid #ffb020; border-top: none; z-index: 2; pointer-events: none; }
   #navball .nose::before { content: ''; position: absolute; left: 50%; top: -6px; width: 4px; height: 4px; margin-left: -2px; background: #ffb020; border-radius: 50%; }
+  #tgtVel { position: absolute; left: 0; top: 0; width: 0; height: 0; display: none; color: #c78bff; font-size: 11px; white-space: nowrap; }
+  #tgtVel .h, #tgtVel .v { position: absolute; background: #c78bff; box-shadow: 0 0 4px rgba(199,139,255,.7); }
+  #tgtVel .h { top: -1.5px; height: 3px; }
+  #tgtVel .v { left: -1.5px; width: 3px; }
+  #tgtVel .hn, #tgtVel .vn { position: absolute; top: 0; left: 0; text-shadow: 0 0 3px #000; }
+  #tgtVel .cn { position: absolute; top: 12px; left: 22px; opacity: .8; text-shadow: 0 0 3px #000; }
+  #tgtVel .nm { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); text-shadow: 0 0 3px #000; }
+  #tgtVel .nm::before { content: '◇ '; }
   #hTarget { display: none; }
   #hTarget .v { color: #c78bff; font-size: 15px; }
-  body.mapOpen #reticle, body.mapOpen #prograde, body.mapOpen #retrograde, body.mapOpen #stick, body.mapOpen #targetMark, body.mapOpen #heat { display: none !important; }
+  body.mapOpen #reticle, body.mapOpen #prograde, body.mapOpen #retrograde, body.mapOpen #stick, body.mapOpen #targetMark, body.mapOpen #tgtVel, body.mapOpen #heat { display: none !important; }
 
   /* ---------- map ---------- */
   #mapOverlay { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
@@ -175,6 +183,7 @@
     </div>
   </div>
   <div id="targetMark"><span></span></div>
+  <div id="tgtVel"><i class="h"></i><i class="v"></i><b class="hn"></b><b class="vn"></b><b class="cn"></b><b class="nm"></b></div>
   <div id="stick"><div id="stickDot"></div></div>
   <div id="toast"></div>
   <div id="fps"></div>

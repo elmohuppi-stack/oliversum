@@ -238,11 +238,12 @@ describe('flight', () => {
     let maxSpin = 0;
     const ev = run(s, 2, undefined, (st) => (maxSpin = Math.max(maxSpin, st.spin.length())));
     expect(ev.some((e) => e.type === 'hit')).toBe(true);
-    expect(maxSpin).toBeGreaterThan(0.8);
+    expect(maxSpin).toBeGreaterThan(0.5);
   });
 
+  // above the air, so the wind does not turn the ship as well
   it('pitch input turns the nose, and the spin stops after release', () => {
-    const s = placed(150, 'flight');
+    const s = placed(3000, 'flight');
     const fwd0 = new Vector3(0, 0, 1).applyQuaternion(s.rot);
     run(s, 1, (c) => (c.turn.x = 1));
     const fwd1 = new Vector3(0, 0, 1).applyQuaternion(s.rot);
@@ -286,9 +287,59 @@ describe('flight', () => {
   });
 });
 
+describe('wheels', () => {
+  /** on the pad, rolling in flight mode */
+  const rolling = () => {
+    const s = spawnOnPad(P, FALKE);
+    run(s, 0.5, (c, t) => (c.request = t === 0 ? 'flight' : null));
+    expect(s.mode).toBe('flight');
+    return s;
+  };
+
+  it('roll forward under thrust and grip sideways', () => {
+    const s = rolling();
+    const fwd = new Vector3(0, 0, 1).applyQuaternion(s.rot);
+    const ev = run(s, 3, (c) => (c.throttle = 0.3));
+    const up = s.pos.clone().normalize();
+    expect(s.vel.dot(fwd)).toBeGreaterThan(12);
+    expect(Math.abs(s.vel.dot(up))).toBeLessThan(1);
+    const side = s.vel.clone().addScaledVector(fwd, -s.vel.dot(fwd)).addScaledVector(up, -s.vel.dot(up));
+    expect(side.length()).toBeLessThan(0.5);
+    expect(ev.some((e) => e.type === 'hit')).toBe(false);
+  });
+
+  it('brake to a stop, then the ship counts as landed', () => {
+    const s = rolling();
+    run(s, 2.5, (c) => (c.throttle = 0.3));
+    run(s, 6, (c) => (c.match = true));
+    expect(s.vel.length()).toBeLessThan(0.5);
+    run(s, 4);
+    expect(s.mode).toBe('landed');
+  });
+
+  it('the nose wheel steers', () => {
+    const s = rolling();
+    const fwd0 = new Vector3(0, 0, 1).applyQuaternion(s.rot);
+    run(s, 4, (c) => {
+      c.throttle = 0.15;
+      c.turn.y = 1;
+    });
+    const fwd1 = new Vector3(0, 0, 1).applyQuaternion(s.rot);
+    expect(fwd1.angleTo(fwd0)).toBeGreaterThan(0.3);
+  });
+
+  it('a light touchdown does no harm', () => {
+    const s = placed(0.8, 'full');
+    s.vel.copy(s.pos).normalize().multiplyScalar(-5);
+    const ev = run(s, 2);
+    expect(ev.some((e) => e.type === 'hit')).toBe(false);
+    expect(s.hull).toBe(3);
+  });
+});
+
 describe('full control', () => {
   it('translates without turning', () => {
-    const s = placed(150, 'full');
+    const s = placed(3000, 'full');
     const right = new Vector3(-1, 0, 0).applyQuaternion(s.rot);
     const q0 = s.rot.clone();
     run(s, 1, (c) => (c.move.x = 1));

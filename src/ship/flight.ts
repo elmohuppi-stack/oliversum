@@ -3,6 +3,7 @@
 // Gear legs are springs, hull points take impulses at their lever arm. Planet frame, no DOM, no WebGL.
 import { Matrix4, Quaternion, Vector3 } from 'three';
 import { airDensity, gravityAt } from '../physics/gravity';
+import { aero, newAeroResult } from './aero';
 import { groundNormal, groundRadius, seaRadius, surfaceRadius } from '../physics/ground';
 import { clamp, rng } from '../world/noise';
 import type { PlanetDef } from '../world/types';
@@ -76,6 +77,12 @@ export interface ShipState {
   scrape: number;
   /** 0..1, how close the ship is to a hot obstacle (1 = touching) */
   heat: number;
+  /** rolling: seconds standing still without input; after a while the ship counts as landed */
+  parked: number;
+  /** in the air: angle of attack (rad), stalled wings, lift (m/s²) */
+  aoa: number;
+  stalled: boolean;
+  lift: number;
 }
 
 export type ShipEvent =
@@ -143,6 +150,10 @@ export function spawnOnPad(p: PlanetDef, spec: ShipSpec): ShipState {
     touching: true,
     scrape: 0,
     heat: 0,
+    parked: 0,
+    aoa: 0,
+    stalled: false,
+    lift: 0,
   };
 }
 
@@ -151,6 +162,8 @@ const up = new Vector3(), right = new Vector3(), g = new Vector3(), cmd = new Ve
 const shipUp = new Vector3(), dHat = new Vector3(), tb = new Vector3(), ctrl = new Vector3(), wB = new Vector3();
 const arm = new Vector3(), wp = new Vector3(), dir = new Vector3(), n = new Vector3(), vp = new Vector3(), vt = new Vector3();
 const F = new Vector3(), tmp = new Vector3(), tmp2 = new Vector3(), corrN = new Vector3();
+const fwdW = new Vector3(), roll = new Vector3(), side = new Vector3();
+const aeroOut = newAeroResult();
 const qa = new Quaternion(), qb = new Quaternion(), qInv = new Quaternion(), qe = new Quaternion(), ident = new Quaternion();
 const kick = rng(7);
 
@@ -196,7 +209,8 @@ export function step(s: ShipState, c: Controls, p: PlanetDef, spec: ShipSpec, dt
   if (s.mode === 'landed' && !req && c.move.y > 0.1) req = 'hover';
   if (req && req !== s.mode) {
     const wasLanded = s.mode === 'landed';
-    s.mode = wasLanded && req === 'flight' ? 'hover' : req;
+    // from the ground, flight mode means rolling on the wheels
+    s.mode = req;
     if (s.mode === 'hover') tangent(s.heading.set(0, 0, 1).applyQuaternion(s.rot), up);
     if (wasLanded) {
       s.asleep = false;
@@ -309,17 +323,21 @@ export function step(s: ShipState, c: Controls, p: PlanetDef, spec: ShipSpec, dt
   // ---------- integrate (semi-implicit Euler keeps orbits stable) ----------
   const seaAlt = s.pos.length() - p.radius - (p.seaLevel ?? 0);
   const rho = airDensity(p, seaAlt);
-  const drag = p.atmosphere ? p.atmosphere.drag * rho : 0;
-  acc.copy(thrust).add(g).addScaledVector(s.vel, -drag);
+  // thicker or thinner air than on Grünhafen (whose drag value is 0.06)
+  const air = p.atmosphere ? (rho * p.atmosphere.drag) / 0.06 : 0;
+  aero(spec.aero, s.vel, s.rot, s.spin, air, aeroOut);
+  s.aoa = aeroOut.alpha;
+  s.stalled = aeroOut.stalled;
+  s.lift = aeroOut.lift;
+  acc.copy(thrust).add(g).add(aeroOut.force);
   s.vel.addScaledVector(acc, dt);
-  s.spin.addScaledVector(tmp.copy(ctrl).applyQuaternion(s.rot), dt);
-  s.spin.multiplyScalar(1 - 0.1 * rho * dt);
+  s.spin.addScaledVector(tmp.copy(ctrl).add(aeroOut.torque).applyQuaternion(s.rot), dt);
 
-  s.gearDown = s.mode !== 'flight' && s.altitude < spec.gearAltitude;
+  s.gearDown = s.altitude < spec.gearAltitude;
   s.touching = false;
   s.scrape = 0;
   let gearTouch = 0;
-  if (!p.star && groundAlt < 40) gearTouch = collide(s, p, spec, ev, dt);
+  if (!p.star && groundAlt < 40) gearTouch = collide(s, p, spec, ev, dt, c);
   else s.gearContact.fill(false);
   s.heat = 0;
   for (const o of obstacles) collideSphere(s, spec, o, ev);
@@ -331,8 +349,12 @@ export function step(s: ShipState, c: Controls, p: PlanetDef, spec: ShipSpec, dt
 
   // ---------- landing and rest ----------
   const noInput = c.move.lengthSq() === 0 && c.throttle === 0;
-  const wantsDown = s.mode === 'hover' ? c.move.y <= 0 : s.mode === 'full' && noInput;
-  if (wantsDown && s.liftTimer === 0 && gearTouch >= 2 && s.vel.length() < spec.landSpeed) {
+  // hover and full control settle down below the landing speed, a rolling ship once it stands still
+  const wantsDown = s.mode === 'hover' ? c.move.y <= 0 : noInput;
+  const slowEnough = s.mode === 'flight' ? 0.4 : spec.landSpeed;
+  const settling = wantsDown && s.liftTimer === 0 && gearTouch >= 2 && s.vel.length() < slowEnough;
+  s.parked = settling && s.mode === 'flight' ? s.parked + dt : 0;
+  if (settling && (s.mode !== 'flight' || s.parked > 3)) {
     s.mode = 'landed';
     ev.push({ type: 'landed' }, { type: 'mode', mode: 'landed' });
   }
@@ -424,8 +446,14 @@ function impulse(s: ShipState, spec: ShipSpec, vn: number, bounce: number, mu: n
   return vtl;
 }
 
-/** ground contact of gear and hull; returns how many gear legs touch */
-function collide(s: ShipState, p: PlanetDef, spec: ShipSpec, ev: ShipEvent[], dt: number): number {
+/** ground contact of gear and hull; returns how many gear legs touch.
+ *  The legs end in wheels: in flight and full control they roll along the ship's nose direction (the
+ *  nose wheel turns with the yaw input) and grip sideways; braking or standing (landed, hover) holds them. */
+function collide(s: ShipState, p: PlanetDef, spec: ShipSpec, ev: ShipEvent[], dt: number, c: Controls): number {
+  const rolling = s.mode === 'flight' || s.mode === 'full';
+  const rollFriction = c.match ? spec.wheelBrake : spec.wheelRoll;
+  fwdW.set(0, 0, 1).applyQuaternion(s.rot);
+  const steer = rolling ? (c.turn.y * spec.steerAngle) / (1 + s.vel.length() / 25) : 0;
   let gearTouch = 0, deepest = 0;
   const pointVel = () => vp.crossVectors(s.spin, arm).add(s.vel);
   const probe = (lp: Vector3) => {
@@ -468,7 +496,21 @@ function collide(s: ShipState, p: PlanetDef, spec: ShipSpec, ev: ShipEvent[], dt
     F.copy(n).multiplyScalar(fn);
     vt.copy(vp).addScaledVector(n, -vn2);
     const vtl = vt.length();
-    if (vtl > 1e-4) F.addScaledVector(vt, -Math.min(spec.gearFriction * fn, vtl * 8) / vtl);
+    if (vtl > 1e-4) {
+      if (rolling) {
+        // wheel direction on the ground; the nose wheel (the first leg) steers, to the right for +yaw
+        roll.copy(fwdW).addScaledVector(n, -fwdW.dot(n));
+        if (roll.lengthSq() > 1e-6) {
+          roll.normalize();
+          if (i === 0 && steer !== 0) roll.applyAxisAngle(n, -steer);
+          const along = vt.dot(roll);
+          side.copy(vt).addScaledVector(roll, -along);
+          const sl = side.length();
+          F.addScaledVector(roll, -Math.sign(along) * Math.min(rollFriction * fn, Math.abs(along) * 8));
+          if (sl > 1e-4) F.addScaledVector(side, -Math.min(spec.gearFriction * fn, sl * 8) / sl);
+        }
+      } else F.addScaledVector(vt, -Math.min(spec.gearFriction * fn, vtl * 8) / vtl);
+    }
     s.vel.addScaledVector(F, dt);
     s.spin.addScaledVector(invInertia(s, spec, tmp.crossVectors(arm, F), tmp2), dt);
   });

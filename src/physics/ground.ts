@@ -2,12 +2,23 @@
 // The landing pad counts as ground, the sea does not (the sea floor does).
 import { Vector3 } from 'three';
 import { angDist, type Dir } from '../world/noise';
-import type { PlanetDef } from '../world/types';
+import type { PlanetDef, Runway } from '../world/types';
 
 /** distance from the planet centre to the solid ground (sea floor under water) in the unit direction d */
 export function groundRadius(p: PlanetDef, d: Dir): number {
   const r = p.radius + p.height(d);
-  return angDist(d, p.pad, p.radius) < p.padRadius ? r + p.padTop : r;
+  if (angDist(d, p.pad, p.radius) < p.padRadius) return r + p.padTop;
+  if (p.runway && runwayDistance(p.runway, p.radius, d) === 0) return r + p.runway.top;
+  return r;
+}
+
+/** metres from the unit direction d to the runway strip over the surface, 0 on it */
+export function runwayDistance(rw: Runway, radius: number, d: Dir): number {
+  const c = d.x * rw.center.x + d.y * rw.center.y + d.z * rw.center.z;
+  if (c <= 0) return Infinity;
+  const u = radius * Math.atan2(d.x * rw.along.x + d.y * rw.along.y + d.z * rw.along.z, c);
+  const w = radius * Math.atan2(d.x * rw.side.x + d.y * rw.side.y + d.z * rw.side.z, c);
+  return Math.hypot(Math.max(0, Math.abs(u) - rw.length / 2), Math.max(0, Math.abs(w) - rw.width / 2));
 }
 
 /** distance from the planet centre to the sea surface, or -Infinity without sea */

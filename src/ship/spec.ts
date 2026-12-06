@@ -1,6 +1,7 @@
 // Flight values and contact points of a ship. Later ships only need a new spec and a model.
 // Ship frame: +Z forward, +Y up, +X left (so right is -X). All forces are per unit mass (m/s²).
 import { Vector3 } from 'three';
+import type { AeroSpec } from './aero';
 
 export interface ShipSpec {
   name: string;
@@ -54,6 +55,12 @@ export interface ShipSpec {
   landSpeed: number;
   gearPoints: Vector3[];
   hullPoints: Vector3[];
+  /** wings, drag cube, turning into the wind */
+  aero: AeroSpec;
+  /** wheels: rolling friction, friction with the brakes on, most nose wheel angle (rad) */
+  wheelRoll: number;
+  wheelBrake: number;
+  steerAngle: number;
 }
 
 export const FALKE: ShipSpec = {
@@ -85,10 +92,17 @@ export const FALKE: ShipSpec = {
   gearFriction: 0.9,
   hullBounce: 0.15,
   hullFriction: 0.5,
-  safeGearSpeed: 5,
-  safeHullSpeed: 3,
+  // a light touch does no harm; a hard one does
+  safeGearSpeed: 8,
+  safeHullSpeed: 6,
   landSpeed: 2.5,
   gearPoints: [new Vector3(0, -2.82, 4.6), new Vector3(-2.2, -2.82, -2.8), new Vector3(2.2, -2.82, -2.8)],
+  // lift 9 m/s² (level flight) at about 100 m/s and 5°, stall at 16° (about 56 m/s);
+  // nose first it falls at over 350 m/s, belly first at about 60 m/s
+  aero: { k: 0.0045, liftSlope: 4.5, stall: 0.28, dragFront: 0.03, dragBelly: 1.1, dragSide: 0.5, induced: 0.06, weathervane: 0.35, damping: 0.15 },
+  wheelRoll: 0.03,
+  wheelBrake: 0.7,
+  steerAngle: 0.45,
   hullPoints: [
     new Vector3(0, -0.1, 7.4), // nose
     new Vector3(0, 0, -6.6), // tail

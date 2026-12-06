@@ -1,10 +1,11 @@
 // Things on the surface: sea or lava, trees, rocks, ice needles, the base and landing beacons.
 // Original designs, all primitives. k is the size of the world (1 = "Groß"); the things keep their real size.
 import {
-  BoxGeometry, Color, ConeGeometry, CylinderGeometry, DodecahedronGeometry, Group, InstancedMesh, Mesh, MeshBasicMaterial,
+  BoxGeometry, BufferGeometry, Color, Float32BufferAttribute, ConeGeometry, CylinderGeometry, DodecahedronGeometry, Group, InstancedMesh, Mesh, MeshBasicMaterial,
   MeshStandardMaterial, Object3D, SphereGeometry, TorusGeometry, Vector3,
 } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { runwayDistance } from '../physics/ground';
 import { angDist, normalize, randDir, rng, type Dir, type Rng } from './noise';
 import type { PlanetDef } from './types';
 
@@ -27,6 +28,9 @@ function near(p: PlanetDef, c: Dir, maxDist: number, rr: Rng): Dir {
   const u = Math.cos(a) * Math.tan(r), v = Math.sin(a) * Math.tan(r);
   return normalize(c.x + t1.x * u + t2.x * v, c.y + t1.y * u + t2.y * v, c.z + t1.z * u + t2.z * v);
 }
+
+/** keeps trees and rocks off the runway and its edges */
+const onRunway = (p: PlanetDef, d: Dir, margin: number) => p.runway !== null && runwayDistance(p.runway, p.radius, d) < margin;
 
 /** height difference over 2 m in two directions: about the slope (1 ≈ 27°) */
 function roughness(p: PlanetDef, d: Dir): number {
@@ -68,6 +72,7 @@ export function trees(p: PlanetDef, k: number): Group {
     if (h < 3 || h > 300) continue;
     if (p.forest(d) < -0.05 && rr() < 0.85) continue;
     if (angDist(d, p.pad, p.radius) < 50) continue;
+    if (onRunway(p, d, 45)) continue;
     if (roughness(p, d) > 1) continue;
     placeOnSurface(o, p, d, -0.6, rr() * 6.28);
     o.scale.setScalar(0.7 + rr() * 0.7);
@@ -97,6 +102,7 @@ export function rocks(p: PlanetDef, count: number, color: number, spread: number
     const d = rr() < 0.8 ? near(p, p.pad, spread, rr) : randDir(rr);
     if (p.seaLevel !== null && p.height(d) < p.seaLevel + 1) continue;
     if (angDist(d, p.pad, p.radius) < 48) continue;
+    if (onRunway(p, d, 35)) continue;
     placeOnSurface(o, p, d, -0.3, rr() * 6.28);
     o.scale.set(1 + rr() * 2.5, 0.8 + rr() * 1.6, 1 + rr() * 2.5);
     o.updateMatrix();
@@ -155,6 +161,71 @@ export function beacon(p: PlanetDef, color: number): { group: Group; update(t: n
   g.add(blink);
   placeOnSurface(g, p, p.pad, 0, 0.3);
   return { group: g, update: (t) => { blink.visible = t % 1.2 < 0.3; } };
+}
+
+/**
+ * The runway: a strip of concrete following the curve of the planet, a dashed centre line, threshold
+ * bars and edge lights. Built around its middle, so the numbers stay small.
+ */
+export function runway(p: PlanetDef): Group {
+  const rw = p.runway!;
+  const g = new Group();
+  const c = new Vector3(rw.center.x, rw.center.y, rw.center.z), al = new Vector3(rw.along.x, rw.along.y, rw.along.z);
+  const sd = new Vector3(rw.side.x, rw.side.y, rw.side.z);
+  const R = p.radius + p.height(rw.center) + rw.top;
+  const mid = c.clone().multiplyScalar(R);
+  g.position.copy(mid);
+  /** point on the strip at u along, w across, h over the concrete; relative to the middle */
+  const at = (u: number, w: number, h = 0) =>
+    c.clone().addScaledVector(al, Math.tan(u / p.radius)).addScaledVector(sd, Math.tan(w / p.radius)).normalize().multiplyScalar(R + h).sub(mid);
+  /** a flat band from u0 to u1, w0 to w1, in segments along */
+  const band = (u0: number, u1: number, w0: number, w1: number, h: number, color: number, seg: number) => {
+    const pos: number[] = [], idx: number[] = [];
+    for (let i = 0; i <= seg; i++) {
+      const u = u0 + ((u1 - u0) * i) / seg;
+      for (const w of [w0, w1]) {
+        const q = at(u, w, h);
+        pos.push(q.x, q.y, q.z);
+      }
+      if (i < seg) idx.push(i * 2, i * 2 + 2, i * 2 + 1, i * 2 + 1, i * 2 + 2, i * 2 + 3);
+    }
+    const geo = new BufferGeometry();
+    geo.setAttribute('position', new Float32BufferAttribute(pos, 3));
+    geo.setIndex(idx);
+    geo.computeVertexNormals();
+    const m = new Mesh(geo, mat(color, 0.95));
+    m.receiveShadow = true;
+    return m;
+  };
+  const L = rw.length, W = rw.width;
+  const concrete = band(-L / 2, L / 2, -W / 2, W / 2, 0, 0x55585c, Math.ceil(L / 8));
+  // make sure the normals point up (the winding depends on the direction of along × side)
+  const nrm = concrete.geometry.attributes.normal;
+  if (nrm.getX(0) * c.x + nrm.getY(0) * c.y + nrm.getZ(0) * c.z < 0) concrete.geometry.index!.array.reverse();
+  concrete.geometry.computeVertexNormals();
+  g.add(concrete);
+  const paint = (m: Mesh) => {
+    if (m.geometry.attributes.normal.getX(0) * c.x + m.geometry.attributes.normal.getY(0) * c.y + m.geometry.attributes.normal.getZ(0) * c.z < 0) {
+      m.geometry.index!.array.reverse();
+      m.geometry.computeVertexNormals();
+    }
+    g.add(m);
+  };
+  for (let u = -L / 2 + 40; u < L / 2 - 40; u += 30) paint(band(u, u + 15, -0.6, 0.6, 0.04, 0xdedad0, 1));
+  for (const end of [-1, 1]) {
+    for (let w = -W / 2 + 3; w < W / 2 - 2; w += 3) paint(band(end * (L / 2 - 18), end * (L / 2 - 6), w, w + 1.5, 0.04, 0xdedad0, 1));
+  }
+  const lampMat = new MeshBasicMaterial({ color: new Color(0xffd27a).multiplyScalar(2.2) });
+  const endMat = new MeshBasicMaterial({ color: new Color(0x7aff9a).multiplyScalar(2.2) });
+  const lamp = new SphereGeometry(0.3, 8, 6);
+  for (let u = -L / 2; u <= L / 2 + 0.1; u += 50) {
+    for (const w of [-W / 2 - 1, W / 2 + 1]) {
+      const l = new Mesh(lamp, Math.abs(u) > L / 2 - 1 ? endMat : lampMat);
+      l.position.copy(at(u, w, 0.3));
+      g.add(l);
+    }
+  }
+  return g;
 }
 
 /** landing pad, fuel station, habitat domes, antenna */

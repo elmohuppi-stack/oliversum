@@ -91,7 +91,8 @@ Die Tabelle gilt für die Größe „Groß“; „Mittel“ (×0,35) und „Klei
 - *Navball* (KSP): Horizont, Kurs und Neigung, Marker für prograd, retrograd, normal, radial und das Ziel. Bezug ist der Körper, in dessen Einflussbereich man ist; B schaltet auf das Ziel um. Pro- und Retrograd erscheinen auch im Bild.
 - *Ziel anklicken* (Outer Wilds): T wählt den Planeten in der Bildmitte, in der Karte auch ein Klick auf den Namen. Das HUD zeigt Abstand, Annäherung und die seitliche Geschwindigkeit.
 - *Abgleich* (G halten): bleibt relativ zum Ziel stehen.
-- *Autopilot* (R) wie in Outer Wilds: beschleunigen, gleiten, bremsen, vor dem Ziel anhalten. Er plant, als gäbe es keine Schwerkraft, und korrigiert beim Gleiten nicht. Liegt ein Körper auf der Linie, startet er nicht.
+- *Ziel-Anzeige* (Outer Wilds): um das Zielsymbol Balken und Zahlen für die eigene Bewegung relativ zum Ziel nach links/rechts und oben/unten, dazu die Annäherung.
+- *Autopilot* (R) wie in Outer Wilds: beschleunigen, gleiten, bremsen, vor dem Ziel anhalten. Er plant, als gäbe es keine Schwerkraft. Seitliche Abweichung gleicht er nur beim Beschleunigen aus; beim Gleiten korrigiert er nicht, beim Bremsen nur entlang der Sichtlinie. Drift durch die Sonne bleibt also bei der Ankunft übrig. Liegt ein Körper auf der Linie, startet er nicht.
 - *Zeitraffer* (Komma, Punkt: 1×, 5×, 25×, 100×, 1000×): nur ohne Schub, nicht im Schweben und nicht in der Atmosphäre. Er hält beim Wechsel des Einflussbereichs, vor der Atmosphäre, nah am Boden und bei einer nahen Begegnung mit dem Ziel.
 
 ## 5. Schiff und Flugmodell
@@ -165,8 +166,9 @@ Jede Stufe bekommt vor dem Bauen einen eigenen, kurzen Plan.
 3. **Grundlagen** (neu geordnet am 6. Dezember 2026). Die Trennung in Standard und Multiversum ergibt erst Sinn, wenn diese Bausteine stehen. Einiges aus dem Generator wird deshalb vorgezogen, weil das Ausprobieren von Planeten in verschiedenen Größen viel wert ist:
    1. ✅ **Karte und Sonnensystem:** Planeten kreisen um die Sonne, die Sonne zieht außerhalb aller Einflussbereiche, Übertritte zwischen den Bereichen, Karte mit Vorhersage und Ziel. Der Mond um Grünhafen ist bewusst weggelassen.
    2. ✅ **Orientierung und Flughilfen:** Navball, Ziel im Bild wählen, Abgleich, Autopilot, Zeitraffer (vorgezogen aus Stufe 4).
-   3. **Spielstände speichern.**
-   4. **Planeten und Systeme erzeugen,** mit fließendem Übergang zwischen zufällig und von Hand gebaut.
+   3. ✅ **Flugmodell in der Atmosphäre** (eingeschoben am 6. Dezember 2026, weil „Groß“ die wichtigste Größe ist und dort der Flug in der Luft viel vom Spielen ausmacht): Der Falke ist ein SSTO-Flugzeug mit VTOL. Flügel mit Auftrieb und Strömungsabriss, Widerstand je Achse („Drag-Würfel“ wie in KSP), das Schiff dreht sich in den Fahrtwind. Räder: rollen, lenken, bremsen. Eine 1 km lange Startbahn neben der Basis. Leichte Berührungen schaden nicht mehr.
+   4. **Spielstände speichern.**
+   5. **Planeten und Systeme erzeugen,** mit fließendem Übergang zwischen zufällig und von Hand gebaut.
 4. **Standard-System und Multiversum trennen**, je nach Entscheidung in Abschnitt 1a. Dazu Tag und Nacht (mit der Drehung der Planeten), Logbuch.
 5. **Treibstoff und Stationen** mit eigenem Vorrat, Notruf.
 6. **Astronaut zu Fuß:** feinere Detailstufen, Ein- und Aussteigen.

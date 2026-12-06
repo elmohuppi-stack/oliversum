@@ -2,10 +2,10 @@ import { Vector3 } from 'three';
 import { describe, expect, it } from 'vitest';
 import { bodyAt, switchFrame } from '../orbit/frames';
 import { gravityAt } from '../physics/gravity';
-import { groundNormal } from '../physics/ground';
+import { groundNormal, groundRadius } from '../physics/ground';
 import { noControls, spawnOnPad, step, type ShipEvent } from '../ship/flight';
 import { FALKE } from '../ship/spec';
-import { randDir, rng } from '../world/noise';
+import { angDist, randDir, rng } from '../world/noise';
 import { allPlanets, gruenhafen, positionAt, setTime, standardSystem, velocityAt } from './standard';
 
 describe('planets', () => {
@@ -38,6 +38,24 @@ describe('planets', () => {
       expect(groundNormal(p, d).dot(d), p.name).toBeGreaterThan(0.999);
       if (p.seaLevel !== null) expect(p.padHeight, p.name).toBeGreaterThan(p.seaLevel + 5);
     }
+  });
+});
+
+describe('runway', () => {
+  it('lies beside the base, flat and dry, 1 km long at size Groß', () => {
+    const p = standardSystem('gross').bodies[0].def;
+    const rw = p.runway!;
+    expect(rw.length).toBe(1000);
+    const c = new Vector3(rw.center.x, rw.center.y, rw.center.z), al = new Vector3(rw.along.x, rw.along.y, rw.along.z);
+    for (let u = -500; u <= 500; u += 25) {
+      const d = c.clone().addScaledVector(al, Math.tan(u / p.radius)).normalize();
+      expect(p.height(d)).toBeCloseTo(p.padHeight, 6);
+      expect(p.height(d)).toBeGreaterThan(p.seaLevel ?? -Infinity);
+      // the concrete is ground to land and roll on
+      expect(groundRadius(p, d)).toBeCloseTo(p.radius + p.padHeight + rw.top, 6);
+    }
+    // not on top of the base
+    expect(angDist(rw.center, p.pad, p.radius)).toBeGreaterThan(40);
   });
 });
 
