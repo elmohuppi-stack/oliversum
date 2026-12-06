@@ -4,7 +4,7 @@ export type Action =
   // general
   | 'toggleFlight' | 'toggleFull' | 'brake' | 'rescue' | 'centerStick' | 'latch' | 'toggleNavball' | 'toggleHints' | 'quickSave' | 'quickLoad' | 'cameraMode'
   // map and navigation
-  | 'map' | 'mapNext' | 'target' | 'autopilot' | 'matchTarget' | 'navRef' | 'warpUp' | 'warpDown'
+  | 'map' | 'mapNext' | 'target' | 'autopilot' | 'matchTarget' | 'navRef' | 'warpUp' | 'warpDown' | 'alignNode'
   // hover
   | 'hFwd' | 'hBack' | 'hLeft' | 'hRight' | 'hUp' | 'hDown' | 'hTurnLeft' | 'hTurnRight'
   // flight
@@ -17,7 +17,7 @@ export type Bindings = Record<Action, string>;
 
 export const DEFAULT_BINDINGS: Bindings = {
   toggleFlight: 'Space', toggleFull: 'KeyV', brake: 'KeyF', rescue: 'KeyN', centerStick: 'KeyP', latch: 'CapsLock', toggleNavball: 'KeyC', toggleHints: 'KeyH', quickSave: 'F5', quickLoad: 'F9', cameraMode: 'KeyX',
-  map: 'KeyM', mapNext: 'Tab', target: 'KeyT', autopilot: 'KeyR', matchTarget: 'KeyG', navRef: 'KeyB', warpUp: 'Period', warpDown: 'Comma',
+  map: 'KeyM', mapNext: 'Tab', target: 'KeyT', autopilot: 'KeyR', matchTarget: 'KeyG', navRef: 'KeyB', warpUp: 'Period', warpDown: 'Comma', alignNode: 'Enter',
   hFwd: 'KeyW', hBack: 'KeyS', hLeft: 'KeyA', hRight: 'KeyD', hUp: 'ShiftLeft', hDown: 'ControlLeft', hTurnLeft: 'KeyQ', hTurnRight: 'KeyE',
   fThrust: 'ShiftLeft', fReverse: 'ControlLeft', fPitchDown: 'KeyW', fPitchUp: 'KeyS', fYawLeft: 'KeyA', fYawRight: 'KeyD', fRollLeft: 'KeyQ', fRollRight: 'KeyE',
   gPitchDown: 'KeyW', gPitchUp: 'KeyS', gYawLeft: 'KeyA', gYawRight: 'KeyD', gRollLeft: 'KeyQ', gRollRight: 'KeyE',
@@ -52,6 +52,7 @@ export const GROUPS: { title: string; actions: [Action, string][] }[] = [
       ['navRef', 'Navball: Bezug Bahn ⇄ Ziel'],
       ['warpUp', 'Zeitraffer schneller (nur ohne Schub)'],
       ['warpDown', 'Zeitraffer langsamer'],
+      ['alignNode', 'Aufs Manöver ausrichten an/aus (Knoten setzen: Klick auf die Bahn in der Karte)'],
     ],
   },
   {

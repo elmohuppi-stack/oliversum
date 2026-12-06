@@ -6,7 +6,8 @@ import { positionAt, velocityAt, type Body, type StarSystem } from '../systems/s
 import { bodyAt } from './frames';
 import { orbitFromState, period, propagate } from './kepler';
 
-export type SegmentEnd = 'exit' | 'enter' | 'impact' | 'horizon';
+/** node: stopped at the time asked for (a maneuver node) */
+export type SegmentEnd = 'exit' | 'enter' | 'impact' | 'horizon' | 'node';
 
 export interface Segment {
   /** the body the points are relative to */
@@ -33,12 +34,16 @@ export interface Approach {
 export interface Prediction {
   segments: Segment[];
   approach: Approach | null;
+  /** with `until`: where the ship is at that time, or null if it never gets there (impact) */
+  final: { body: Body; pos: Vector3; vel: Vector3; t: number } | null;
 }
 
 export interface PredictOptions {
   /** most points per segment */
   maxPoints?: number;
   maxSegments?: number;
+  /** stop at this time (game time) instead of after an orbit */
+  until?: number;
 }
 
 const tmpR = new Vector3(), tmpV = new Vector3(), bp = new Vector3(), tp = new Vector3();
@@ -62,7 +67,8 @@ function horizon(sys: StarSystem, body: Body, r: Vector3, v: Vector3): number {
  * With a target, also finds the closest approach between ship and target centre.
  */
 export function predict(sys: StarSystem, body: Body, pos: Vector3, vel: Vector3, t: number, target: Body | null, opts: PredictOptions = {}): Prediction {
-  const maxPoints = opts.maxPoints ?? 1500, maxSegments = opts.maxSegments ?? 4;
+  const maxPoints = opts.maxPoints ?? 1500, maxSegments = opts.maxSegments ?? 4, until = opts.until;
+  let final: Prediction['final'] = null;
   const segments: Segment[] = [];
   let approach: Approach | null = null;
   const r = pos.clone(), v = vel.clone();
@@ -88,7 +94,7 @@ export function predict(sys: StarSystem, body: Body, pos: Vector3, vel: Vector3,
     const mu = body.def.gm;
     const isSun = body === sys.sun;
     const surface = body.def.radius + (body.def.seaLevel ?? 0);
-    const T = horizon(sys, body, r, v);
+    const T = until !== undefined ? Math.max(0, until - t) : horizon(sys, body, r, v);
     // around the sun the path is long and the spheres are small: more points
     const pts = isSun ? maxPoints * 4 : maxPoints;
     // step: a fraction of the local turning time, and short enough not to jump over a sphere of influence
@@ -104,7 +110,7 @@ export function predict(sys: StarSystem, body: Body, pos: Vector3, vel: Vector3,
     track(body, r, t);
     const t0 = t;
     let next: Body | null = null;
-    while (t - t0 < T && seg.points.length < pts) {
+    while (t - t0 < T && seg.points.length <= pts + 1) {
       const dt = Math.min(stepFor(r, v), T - (t - t0));
       propagate(mu, r, v, dt, tmpR, tmpV);
       const t1 = t + dt;
@@ -152,6 +158,10 @@ export function predict(sys: StarSystem, body: Body, pos: Vector3, vel: Vector3,
       break;
     }
     // closest and farthest point inside the segment
+    if (until !== undefined && seg.end === 'horizon' && t >= until - 1e-6) {
+      seg.end = 'node';
+      final = { body, pos: r.clone(), vel: v.clone(), t };
+    }
     let pi = 0, ai = 0;
     seg.points.forEach((p, i) => {
       if (p.length() < seg.points[pi].length()) pi = i;
@@ -167,5 +177,5 @@ export function predict(sys: StarSystem, body: Body, pos: Vector3, vel: Vector3,
     v.add(velocityAt(body, t, bp)).sub(velocityAt(next, t, tp));
     body = next;
   }
-  return { segments, approach };
+  return { segments, approach, final };
 }

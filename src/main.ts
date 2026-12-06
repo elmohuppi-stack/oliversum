@@ -13,7 +13,7 @@ import { hintFor, modeRequest, readControls } from './input/controls';
 import { Input } from './input/input';
 import { switchFrame } from './orbit/frames';
 import { coast } from './orbit/warp';
-import { predict, type Prediction } from './orbit/predict';
+import { burnLeft, plan, type ManeuverNode, type Plan } from './orbit/maneuver';
 import { airDensity } from './physics/gravity';
 import { surfaceRadius } from './physics/ground';
 import { loadStore, makeSave, parseSave, restoreShip, writeStore, type SaveGame } from './save';
@@ -222,9 +222,19 @@ async function start() {
   const curPlace = () => places.find((pl) => pl.body === curBody) ?? null;
   const obstacles: Obstacle[] = [{ center: new Vector3(), radius: system.sun.def.radius, hot: true }];
   let target: Body | null = null;
-  let pred: Prediction | null = null;
+  let pred: Plan | null = null;
   let predTimer = 0;
-  const map = new MapView(system, (b) => setTarget(b));
+  /** planned maneuver nodes, in time order */
+  const nodes: ManeuverNode[] = [];
+  /** Enter: the ship turns to the next node's burn and holds it */
+  let aligning = false;
+  const nodeLeft = new Vector3(), nodeDir = new Vector3();
+  const map = new MapView(system, (b) => setTarget(b), renderer.domElement, {
+    nodes: () => nodes,
+    changed: () => (predTimer = 0),
+    now: () => t,
+    accel: () => FALKE.mainAccel,
+  });
   const navball = new Navball($('navball'));
   // navball and key hints, bottom right: each with a button and a key, remembered
   const btnNavball = $('btnNavball'), btnHints = $('btnHints');
@@ -400,6 +410,7 @@ async function start() {
       : makeSave({
           name, size: loadedSize, t, body: curBody.def.id, where: `${curBody.def.name} · ${MODE_NAME[ship.mode]}`,
           ship, target: target?.def.id ?? null, navTarget, lastFly,
+          nodes: nodes.map((n) => ({ t: n.t, body: n.body.def.id, vPost: n.vPost, dv: n.dv })),
         });
   const autosave = () => {
     const g = snapshot('Automatisch');
@@ -443,6 +454,12 @@ async function start() {
     setTarget(g.target ? bodyById(g.target) : null);
     navTarget = g.navTarget;
     lastFly = g.lastFly;
+    nodes.length = 0;
+    for (const n of g.nodes) {
+      const nb = bodyById(n.body);
+      if (nb) nodes.push({ t: n.t, body: nb, vPost: new Vector3().fromArray(n.vPost), dv: new Vector3().fromArray(n.dv) });
+    }
+    aligning = false;
     pred = null;
     acc = 0;
     autoTimer = 30;
@@ -507,6 +524,8 @@ async function start() {
     view.group.visible = true;
     apStop();
     stopWarp();
+    nodes.length = 0;
+    aligning = false;
     setFrame(home.body);
     ship = spawnOnPad(home.body.def, FALKE);
     home.terrain.prebuild(ship.pos);
@@ -608,6 +627,16 @@ async function start() {
       dtw = a.t - t;
       atApproach = true;
     }
+    // stop 10 s before the next burn starts
+    let atNode = false;
+    const nx = nodes[0];
+    if (nx && nx.dv.length() > 0.1) {
+      const startAt = nx.t - nx.dv.length() / FALKE.mainAccel / 2 - 10;
+      if (t < startAt && t + dtw >= startAt) {
+        dtw = startAt - t;
+        atNode = true;
+      }
+    }
     if (ship.mode === 'landed') {
       t += dtw;
       setTime(system, t);
@@ -628,6 +657,7 @@ async function start() {
       if (res.stop) stopWarp(res.stop === 'atmosphere' ? `Zeitraffer aus · Atmosphäre von ${planet.name}` : `Zeitraffer aus · nah am Boden von ${planet.name}`);
     }
     if (atApproach && warp && target) stopWarp(`Zeitraffer aus · nächste Annäherung an ${target.def.name}`);
+    if (atNode && warp) stopWarp('Zeitraffer aus · Manöver in 10 s');
   };
   /** a body (other than the target) on the straight line from the ship to the target, or null */
   const inTheWay = (tg: Body): Body | null => {
@@ -754,6 +784,18 @@ async function start() {
       if (input.took(b.toggleNavball)) toggleNavball();
       if (input.took(b.toggleHints)) toggleHints();
       if (input.took(b.autopilot)) toggleAutopilot();
+      if (input.took(b.alignNode)) {
+        if (aligning) {
+          aligning = false;
+          hud.toast('Ausrichten aus');
+        } else if (!nodes.length) hud.toast('Ausrichten: erst in der Karte einen Manöverknoten setzen (Klick auf die Bahn)', true);
+        else if (ship.mode === 'landed' || ship.mode === 'hover') hud.toast('Ausrichten: nur im Flug oder in Ganzkontrolle', true);
+        else {
+          apStop();
+          aligning = true;
+          hud.toast('Ausrichten aufs Manöver · Schub gibst du selbst');
+        }
+      }
       if (input.took(b.navRef)) {
         if (!target) hud.toast('Navball: erst ein Ziel wählen');
         else {
@@ -805,6 +847,12 @@ async function start() {
       while (acc >= DT && !wreck) {
         readControls(ship.mode, (c) => input.isDown(c), b, stick, settings.invertStick, controls);
         controls.request = first ? request : null;
+        if (aligning) {
+          if (controls.turn.lengthSq() > 0 || !nodes.length || ship.mode === 'hover' || ship.mode === 'landed') {
+            aligning = false;
+            hud.toast('Ausrichten aus');
+          } else if (nodeLeft.lengthSq() > 1e-4) controls.aim = nodeDir;
+        }
         if ((ap || hold) && (pilotInput() || controls.turn.lengthSq() > 0 || controls.request))
           apStop(`${ap ? 'Autopilot' : 'Kurs halten'} aus · Steuerung übernommen`);
         if (hold) {
@@ -916,7 +964,30 @@ async function start() {
     const navToTarget = navTarget && target !== null;
     if (navToTarget) navVel.copy(ship.vel).add(curBody.velocity).sub(target!.velocity);
     else navVel.copy(ship.vel);
+    // the next maneuver node: what is left to burn and when to start
+    let nodeMsg = '';
+    let nodeMark: Vector3 | null = null;
+    const nx = nodes[0];
+    if (nx && ship.mode !== 'landed') {
+      const planned = pred?.nodes.find((i) => i.node === nx);
+      const left = burnLeft(nx, curBody, ship.pos, ship.vel, t, nodeLeft) ?? (planned ? nodeLeft.copy(planned.burn) : null);
+      if (left) {
+        const dvl = left.length(), burnT = dvl / FALKE.mainAccel, start = nx.t - burnT / 2 - t;
+        nodeMark = dvl > 0.05 ? nodeDir.copy(left).normalize() : null;
+        nodeMsg = start > 0
+          ? `Manöver: Zündung in ${fmtTime(start)} · Δv ${dvl.toFixed(1)} m/s · ${burnT.toFixed(1)} s`
+          : `Manöver: jetzt brennen · noch ${dvl.toFixed(1)} m/s`;
+        // done: hardly anything left, around the node's time (a node with no burn set is just a marker)
+        if (nx.dv.length() > 0.1 && dvl < 0.15 && t > nx.t - burnT - 30) {
+          nodes.shift();
+          aligning = false;
+          predTimer = 0;
+          hud.toast(`Manöver ausgeführt${nodes.length ? ` · nächstes in ${fmtTime(nodes[0].t - t)}` : ''}`);
+        }
+      } else nodeMsg = `Manöver bei ${nx.body.def.name} in ${fmtTime(nx.t - t)}`;
+    }
     if (settings.showNavball) navball.update({
+      node: nodeMark,
       rot: ship.rot,
       pos: ship.pos,
       vel: navVel,
@@ -930,14 +1001,16 @@ async function start() {
       hold ? 'Kurs halten' : '',
       warp ? `Zeitraffer ${WARP[warp]}×` : '',
       stall ? 'Strömungsabriss' : '',
+      aligning ? 'Ausrichten aufs Manöver' : '',
+      nodeMsg,
     ].filter(Boolean).join(' · '));
     hud.update(ship, planet, FALKE, camera, dt, hint, stick, tInfo, navVel);
     // the path changes with every burn: recompute a few times a second (it costs a few milliseconds).
     // Also needed in the time warp, which stops at the closest approach.
-    if (map.open || (warp && target)) {
+    if (map.open || (warp && target) || nodes.length) {
       predTimer -= dt;
       if (predTimer <= 0) {
-        pred = ship.mode === 'landed' ? null : predict(system, curBody, ship.pos, ship.vel, t, target === curBody ? null : target);
+        pred = ship.mode === 'landed' ? null : plan(system, curBody, ship.pos, ship.vel, t, target === curBody ? null : target, nodes);
         predTimer = 0.2;
       }
     }
@@ -949,7 +1022,7 @@ async function start() {
         ship.mode === 'landed' ? 'Gelandet: keine Bahn' : 'Bahn ohne Schub · <span style="color:#ff5a4a">rot: in der Atmosphäre, dort bremst die Luft</span>',
         target ? `Ziel: ${target.def.name}${a ? ` · nächste Annäherung ${(Math.max(0, a.dist - target.def.radius) / 1000).toFixed(2)} km in ${fmtTime(a.t - t)}` : ''}` : 'Kein Ziel: in der Liste „Ziel“ wählen',
       ].join('<br>');
-      map.update(renderer, t, curBody, ship.pos, pred, target);
+      map.update(renderer, t, dt, curBody, ship.pos, pred, target);
     } else composer.render();
     requestAnimationFrame(frame);
   };

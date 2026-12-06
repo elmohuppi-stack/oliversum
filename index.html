@@ -70,6 +70,7 @@
   #navball .nc { font-size: 9px; color: #fff; opacity: .85; }
   #navball .pro, #navball .retro { color: #ffd84d; }
   #navball .normal, #navball .anti { color: #e07bff; font-size: 10px; }
+  #navball .node { color: #4d9fff; font-size: 15px; font-weight: bold; }
   #navball .radOut, #navball .radIn { color: #5fe0ff; }
   #navball .tgt, #navball .antiTgt { color: #ff6ad5; }
   #navball .nose { position: absolute; left: 50%; top: 50%; width: 32px; height: 9px; margin: -2px 0 0 -16px; border: 2px solid #ffb020; border-top: none; z-index: 2; pointer-events: none; }
@@ -105,6 +106,25 @@
   #mapPanel, #mapInfo { position: absolute; left: 18px; pointer-events: auto; background: rgba(2,10,18,.7); border: 1px solid rgba(120,200,255,.35); padding: 8px; }
   #mapPanel { top: 18px; display: grid; gap: 4px; }
   #mapInfo { bottom: 160px; font-size: 11px; line-height: 1.6; opacity: .85; max-width: 300px; }
+  /* maneuver nodes */
+  .mapLabel.node { pointer-events: auto; cursor: grab; }
+  .mapLabel.node::before { content: ''; position: absolute; width: 12px; height: 12px; margin: -7px 0 0 -7px; border: 2px solid #4d9fff; border-radius: 50%; background: rgba(77,159,255,.25); }
+  .mapLabel.node::after { content: ''; position: absolute; left: -10px; top: -10px; width: 20px; height: 20px; }
+  .mapLabel.node span { color: #8cc2ff; left: 14px; }
+  .mapLabel.node.sel::before { background: #4d9fff; box-shadow: 0 0 8px #4d9fff; }
+  .mh { position: absolute; left: 0; top: 0; width: 22px; height: 22px; margin: -11px 0 0 -11px; line-height: 22px; text-align: center; font-size: 15px; pointer-events: auto; cursor: grab; border-radius: 50%; background: rgba(2,10,18,.55); text-shadow: 0 0 3px #000; user-select: none; }
+  .mh.on { background: rgba(255,255,255,.2); cursor: grabbing; }
+  .mh.pro, .mh.retro { color: #ffd84d; }
+  .mh.normal, .mh.anti { color: #e07bff; }
+  .mh.radOut, .mh.radIn { color: #4fe3ff; }
+  #mapNode { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); pointer-events: auto; background: rgba(2,10,18,.8); border: 1px solid #4d9fff; padding: 8px 10px; font-size: 11px; display: grid; gap: 5px; }
+  #mapNode .nhead { color: #8cc2ff; letter-spacing: .5px; }
+  #mapNode .nrow { display: flex; align-items: center; gap: 4px; }
+  #mapNode .nrow span { width: 64px; opacity: .8; }
+  #mapNode button { font: inherit; font-size: 11px; color: #cfefff; background: none; border: 1px solid rgba(120,200,255,.4); padding: 2px 7px; cursor: pointer; }
+  #mapNode button:hover { border-color: #4fe3ff; color: #fff; }
+  #mapNode input { width: 76px; font: inherit; color: #fff; background: rgba(0,0,0,.4); border: 1px solid rgba(120,200,255,.4); padding: 2px 5px; text-align: right; }
+  #mapNode .foot { justify-content: flex-end; margin-top: 2px; }
   .mapRow { display: flex; gap: 4px; }
   .mapRow button { font: inherit; font-size: 12px; color: #cfefff; background: none; border: 1px solid rgba(120,200,255,.3); padding: 3px 10px; cursor: pointer; text-align: left; }
   .mapRow button:first-child { width: 120px; }

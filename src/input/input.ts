@@ -27,6 +27,8 @@ export class Input {
 
   constructor(private canvas: HTMLElement) {
     addEventListener('keydown', (e) => {
+      // typing in a field (a number, a save's name) is not flying
+      if (e.target instanceof HTMLInputElement && !this.grab) return;
       const code = normalizeCode(e.code);
       if (this.grab) {
         e.preventDefault();

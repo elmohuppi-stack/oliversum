@@ -1,18 +1,51 @@
 // The map (key M): the whole system in true scale, seen from a camera that circles a focus. Small bodies
 // stay visible as rings with names (HTML on top of the canvas). Shows the planets' orbits and spheres of
 // influence, the predicted flight path, and, with a target, the closest approach: where the ship and
-// the target will be at that moment.
+// the target will be at that moment. Maneuver nodes (after KSP): a click on the path puts a node there;
+// six handles on the node pull the burn prograde/retrograde, normal/antinormal, radial in/out (the
+// further pulled, the faster it changes), the node itself can be dragged along the path, and a panel
+// sets the numbers exactly. The path after each node is drawn in its own colours.
 import {
   AmbientLight, BufferAttribute, BufferGeometry, Color, Group, Line, LineBasicMaterial, LineLoop, Mesh, MeshBasicMaterial,
   MeshLambertMaterial, PerspectiveCamera, PointLight, Scene, SphereGeometry, Vector3, type WebGLRenderer,
 } from 'three';
-import type { Prediction } from '../orbit/predict';
+import { orbitFromState, period } from '../orbit/kepler';
+import { setBurn, type ManeuverNode, type NodeInfo, type Plan } from '../orbit/maneuver';
+import type { Segment } from '../orbit/predict';
 import { positionAt, type Body, type StarSystem } from '../systems/standard';
 import { clamp } from '../world/noise';
 
 const COLOR: Record<string, number> = { sun: 0xffc860, home: 0x4f9a5a, glut: 0xb0482a, duene: 0xd09a5e, frost: 0xdde8f2 };
 const SEG_COLOR = [0x5fe0ff, 0xffb04a, 0xc78bff, 0x9fffb0];
+/** the path after a maneuver node */
+const PLAN_COLOR = [0xffe066, 0xff9a4a, 0xff7ad0, 0x9fffb0];
 const MAX_POINTS = 6000;
+const MAX_LINES = 16;
+/** the six handles: direction (axis, sign), symbol, name */
+const HANDLES: [number, number, string, string, string][] = [
+  [0, 1, '◉', 'pro', 'Prograd: schneller'], [0, -1, '⊗', 'retro', 'Retrograd: langsamer'],
+  [1, 1, '▲', 'normal', 'Normal: Bahnebene kippen'], [1, -1, '▼', 'anti', 'Antinormal'],
+  [2, 1, '◈', 'radOut', 'Radial nach außen'], [2, -1, '◇', 'radIn', 'Radial nach innen'],
+];
+const AXIS_NAME = ['Prograd', 'Normal', 'Radial'];
+
+/** what the map needs from the game for maneuver nodes */
+export interface NodeApi {
+  nodes(): ManeuverNode[];
+  /** the nodes changed: plan the path again at once */
+  changed(): void;
+  /** game time now */
+  now(): number;
+  /** main engine acceleration, m/s² (for the burn time) */
+  accel(): number;
+}
+
+interface FlatSeg {
+  seg: Segment;
+  leg: number;
+  index: number;
+  anchor: Vector3;
+}
 /** path inside an atmosphere: the drag there is not in the prediction */
 const AIR_COLOR = new Color(0xff5a4a);
 
@@ -60,8 +93,24 @@ export class MapView {
   private target: Body | null = null;
   private col = new Color();
   private v = new Vector3();
+  // maneuver nodes
+  private plan: Plan | null = null;
+  private flat: FlatSeg[] = [];
+  /** selected node (index into the nodes), or -1 */
+  private sel = -1;
+  private nodeEls: HTMLDivElement[] = [];
+  private handleEls: HTMLDivElement[] = [];
+  private handleDir: Vector3[] = HANDLES.map(() => new Vector3());
+  private handleScreen: { x: number; y: number }[] = HANDLES.map(() => ({ x: 0, y: 0 }));
+  private pull: { h: number; x0: number; y0: number; px: number } | null = null;
+  private dragNode = -1;
+  private nodePanel: HTMLDivElement;
+  private panelFor: ManeuverNode | null = null;
+  private fields: HTMLInputElement[] = [];
+  private nodeHead!: HTMLDivElement;
+  private down: { x: number; y: number } | null = null;
 
-  constructor(private sys: StarSystem, private onTarget: (b: Body | null) => void) {
+  constructor(private sys: StarSystem, private onTarget: (b: Body | null) => void, canvas: HTMLElement, private api: NodeApi) {
     this.scene.background = new Color(0x02030a);
     this.scene.add(this.root);
     this.scene.add(new AmbientLight(0xffffff, 0.35));
@@ -97,9 +146,300 @@ export class MapView {
         this.renderPanel(next);
       });
     }
+    for (let i = 4; i < MAX_LINES; i++) {
+      const g = new BufferGeometry();
+      g.setAttribute('position', new BufferAttribute(new Float32Array(MAX_POINTS * 3), 3));
+      g.setAttribute('color', new BufferAttribute(new Float32Array(MAX_POINTS * 3), 3));
+      const line = new Line(g, new LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.95 }));
+      line.frustumCulled = false;
+      this.paths.push(line);
+      this.root.add(line);
+    }
     this.ghost = circle(1, 0xffb04a, 0.8, 64);
     this.root.add(this.ghost);
     this.distance = sys.bodies[0].orbit!.a * 1.2;
+
+    // maneuver nodes: a click (not a drag) on the path makes one
+    canvas.addEventListener('pointerdown', (e) => {
+      if (this.open) this.down = { x: e.clientX, y: e.clientY };
+    });
+    canvas.addEventListener('pointerup', (e) => {
+      const d = this.down;
+      this.down = null;
+      if (!this.open || !d || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 5 || e.button !== 0) return;
+      const hit = this.pick(e.clientX, e.clientY, 14);
+      if (hit === null) {
+        this.select(-1);
+        return;
+      }
+      this.addNode(hit);
+    });
+    addEventListener('pointermove', (e) => {
+      if (this.pull) {
+        const h = this.pull, sc = this.handleScreen[h.h];
+        h.px = Math.max(0, (e.clientX - h.x0) * sc.x + (e.clientY - h.y0) * sc.y);
+      } else if (this.dragNode >= 0) this.moveNode(this.dragNode, e.clientX, e.clientY);
+    });
+    addEventListener('pointerup', () => {
+      this.pull = null;
+      this.dragNode = -1;
+    });
+    HANDLES.forEach(([, , glyph, cls, title], h) => {
+      const el = document.createElement('div');
+      el.className = `mh ${cls}`;
+      el.textContent = glyph;
+      el.title = `${title} · ziehen: je weiter, desto schneller`;
+      el.style.display = 'none';
+      el.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        this.pull = { h, x0: e.clientX, y0: e.clientY, px: 0 };
+      });
+      this.overlay.append(el);
+      this.handleEls.push(el);
+    });
+    this.nodePanel = document.createElement('div');
+    this.nodePanel.id = 'mapNode';
+    this.nodePanel.className = 'hidden';
+    this.overlay.append(this.nodePanel);
+  }
+
+  // ---------- maneuver nodes ----------
+
+  private select(i: number) {
+    this.sel = i;
+    if (i < 0) this.panelFor = null;
+  }
+
+  /** a node at time t on the path, with no burn yet */
+  private addNode(t: number) {
+    const nodes = this.api.nodes();
+    const n: ManeuverNode = { t, body: this.sys.sun, vPost: new Vector3(), dv: new Vector3(), retime: true };
+    nodes.push(n);
+    nodes.sort((a, b) => a.t - b.t);
+    this.select(nodes.indexOf(n));
+    this.api.changed();
+  }
+
+  /** nearest point of the path to a screen point (within maxPx): its time, or null */
+  private pick(x: number, y: number, maxPx: number, minT = this.api.now() + 2, maxT = Infinity): number | null {
+    let best: number | null = null, bestD = maxPx * maxPx;
+    const w = innerWidth, h = innerHeight;
+    for (const f of this.flat) {
+      const { points, times } = f.seg;
+      for (let k = 0; k < points.length; k++) {
+        if (times[k] <= minT || times[k] >= maxT) continue;
+        this.v.copy(points[k]).add(f.anchor).sub(this.focusPos).project(this.camera);
+        if (this.v.z > 1) continue;
+        const dx = ((this.v.x + 1) / 2) * w - x, dy = ((1 - this.v.y) / 2) * h - y;
+        const d = dx * dx + dy * dy;
+        if (d < bestD) {
+          bestD = d;
+          best = times[k];
+        }
+      }
+    }
+    return best;
+  }
+
+  private moveNode(i: number, x: number, y: number) {
+    const nodes = this.api.nodes(), n = nodes[i];
+    if (!n) return;
+    const t = this.pick(x, y, 80, Math.max(this.api.now() + 2, nodes[i - 1]?.t ?? -Infinity), nodes[i + 1]?.t ?? Infinity);
+    if (t === null || t === n.t) return;
+    n.t = t;
+    n.retime = true;
+    this.api.changed();
+  }
+
+  private info(i: number): NodeInfo | null {
+    return this.plan?.nodes.find((x) => x.node === this.api.nodes()[i]) ?? null;
+  }
+
+  private setAxis(axis: number, value: number) {
+    const i = this.info(this.sel);
+    if (!i) return;
+    const dv = i.dv.clone();
+    dv.setComponent(axis, Math.round(value * 100) / 100);
+    setBurn(i.node, i, dv);
+    i.dv.copy(dv);
+    this.api.changed();
+  }
+
+  private shiftTime(dt: number) {
+    const nodes = this.api.nodes(), n = nodes[this.sel];
+    if (!n) return;
+    const lo = Math.max(this.api.now() + 2, nodes[this.sel - 1]?.t ?? -Infinity), hi = nodes[this.sel + 1]?.t ?? Infinity;
+    n.t = clamp(n.t + dt, lo + 0.01, hi - 0.01);
+    n.retime = true;
+    this.api.changed();
+  }
+
+  /** builds the panel for the selected node (once per selection) */
+  private buildPanel(i: NodeInfo) {
+    this.panelFor = i.node;
+    const p = this.nodePanel;
+    p.replaceChildren();
+    const btn = (text: string, title: string, on: () => void) => {
+      const b = document.createElement('button');
+      b.textContent = text;
+      b.title = title;
+      b.addEventListener('click', on);
+      return b;
+    };
+    this.nodeHead = document.createElement('div');
+    this.nodeHead.className = 'nhead';
+    p.append(this.nodeHead);
+    this.fields = [];
+    for (let a = 0; a < 3; a++) {
+      const row = document.createElement('div');
+      row.className = 'nrow';
+      const name = document.createElement('span');
+      name.textContent = AXIS_NAME[a];
+      const f = document.createElement('input');
+      f.type = 'number';
+      f.step = '0.1';
+      f.addEventListener('change', () => this.setAxis(a, Number(f.value) || 0));
+      f.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        const cur = this.info(this.sel)?.dv.getComponent(a) ?? 0;
+        this.setAxis(a, cur - Math.sign(e.deltaY) * (e.shiftKey ? 1 : 0.1));
+      }, { passive: false });
+      this.fields.push(f);
+      const step = (d: number) => () => this.setAxis(a, (this.info(this.sel)?.dv.getComponent(a) ?? 0) + d);
+      row.append(name, btn('−10', '10 m/s weniger', step(-10)), btn('−1', '1 m/s weniger', step(-1)), f,
+        btn('+1', '1 m/s mehr', step(1)), btn('+10', '10 m/s mehr', step(10)));
+      p.append(row);
+    }
+    const o = orbitFromState(i.body.def.gm, i.pos, i.vel);
+    const T = o.bound ? period(i.body.def.gm, o.a) : 0;
+    const trow = document.createElement('div');
+    trow.className = 'nrow time';
+    const tl = document.createElement('span');
+    tl.textContent = 'Zeitpunkt';
+    trow.append(tl);
+    if (T) trow.append(btn('−Umlauf', 'eine Umlaufzeit früher', () => this.shiftTime(-T)));
+    trow.append(btn('−10 s', '', () => this.shiftTime(-10)), btn('−1 s', '', () => this.shiftTime(-1)),
+      btn('+1 s', '', () => this.shiftTime(1)), btn('+10 s', '', () => this.shiftTime(10)));
+    if (T) trow.append(btn('+Umlauf', 'eine Umlaufzeit später', () => this.shiftTime(T)));
+    p.append(trow);
+    const nodes = this.api.nodes();
+    const foot = document.createElement('div');
+    foot.className = 'nrow foot';
+    foot.append(
+      btn('◀', 'vorheriger Knoten', () => this.select(Math.max(0, this.sel - 1))),
+      btn('▶', 'nächster Knoten', () => this.select(Math.min(nodes.length - 1, this.sel + 1))),
+      btn('Löschen', 'Knoten löschen', () => {
+        nodes.splice(this.sel, 1);
+        this.select(-1);
+        this.api.changed();
+      }),
+      btn('Alle löschen', 'alle Knoten löschen', () => {
+        nodes.length = 0;
+        this.select(-1);
+        this.api.changed();
+      }),
+    );
+    p.append(foot);
+  }
+
+  /** node markers, handles and panel; also turns the pulled handle into a change of the burn */
+  private updateNodes(t: number, dt: number) {
+    const nodes = this.api.nodes();
+    if (this.sel >= nodes.length) this.select(nodes.length - 1);
+    // markers
+    nodes.forEach((n, k) => {
+      let el = this.nodeEls[k];
+      if (!el) {
+        el = document.createElement('div');
+        el.className = 'mapLabel node';
+        el.append(document.createElement('span'));
+        el.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          this.select(k);
+          this.dragNode = k;
+        });
+        this.overlay.append(el);
+        this.nodeEls[k] = el;
+      }
+      const i = this.plan?.nodes.find((x) => x.node === n);
+      const at = i && this.nodeHelio(i);
+      el.classList.toggle('sel', k === this.sel);
+      if (!at) {
+        el.style.display = 'none';
+        return;
+      }
+      this.v.copy(at).sub(this.focusPos).project(this.camera);
+      if (this.v.z > 1) {
+        el.style.display = 'none';
+        return;
+      }
+      el.style.display = 'block';
+      el.style.transform = `translate(${((this.v.x + 1) / 2) * innerWidth}px, ${((1 - this.v.y) / 2) * innerHeight}px)`;
+      (el.firstChild as HTMLElement).textContent = `Manöver ${k + 1} · ${i.dv.length().toFixed(1)} m/s · in ${fmtTime(n.t - t)}`;
+    });
+    for (let k = nodes.length; k < this.nodeEls.length; k++) this.nodeEls[k].style.display = 'none';
+
+    const info = this.sel >= 0 ? this.info(this.sel) : null;
+    const at = info && this.nodeHelio(info);
+    this.nodePanel.classList.toggle('hidden', !info);
+    if (!info || !at) {
+      this.handleEls.forEach((el) => (el.style.display = 'none'));
+      return;
+    }
+    // handles: a fixed distance on screen from the node, along each direction as it looks from here
+    this.v.copy(at).sub(this.focusPos).project(this.camera);
+    const cx = ((this.v.x + 1) / 2) * innerWidth, cy = ((1 - this.v.y) / 2) * innerHeight;
+    const len = Math.max(1, this.camera.position.length()) * 0.02;
+    const dirs = [info.pro, info.nor, info.rad];
+    HANDLES.forEach(([axis, sign], h) => {
+      const d = this.handleDir[h].copy(dirs[axis]).multiplyScalar(sign);
+      this.v.copy(at).addScaledVector(d, len).sub(this.focusPos).project(this.camera);
+      const sx = ((this.v.x + 1) / 2) * innerWidth - cx, sy = ((1 - this.v.y) / 2) * innerHeight - cy;
+      const l = Math.hypot(sx, sy);
+      const el = this.handleEls[h];
+      if (this.v.z > 1 || l < 1e-3) {
+        el.style.display = 'none';
+        return;
+      }
+      const sc = this.handleScreen[h];
+      // looked at end-on, a handle comes closer to the node
+      const reach = 28 + 40 * Math.min(1, l / 30);
+      sc.x = sx / l;
+      sc.y = sy / l;
+      const pulled = this.pull?.h === h ? Math.min(this.pull.px, 120) : 0;
+      el.style.display = 'block';
+      el.style.transform = `translate(${cx + sc.x * (reach + pulled)}px, ${cy + sc.y * (reach + pulled)}px)`;
+      el.classList.toggle('on', pulled > 0);
+    });
+    // a pulled handle changes the burn, faster the further it is pulled
+    if (this.pull && this.pull.px > 2) {
+      const [axis, sign] = HANDLES[this.pull.h];
+      const rate = Math.min(300, 40 * (this.pull.px / 60) ** 2);
+      const dv = info.dv.clone();
+      dv.setComponent(axis, dv.getComponent(axis) + sign * rate * dt);
+      setBurn(info.node, info, dv);
+      info.dv.copy(dv);
+      this.api.changed();
+    }
+    // the panel
+    if (this.panelFor !== info.node) this.buildPanel(info);
+    const burn = info.dv.length();
+    const k = this.sel;
+    this.nodeHead.textContent = `Manöver ${k + 1} von ${nodes.length} · in ${fmtTime(info.node.t - t)} · Δv ${burn.toFixed(1)} m/s · Brenndauer ${(burn / this.api.accel()).toFixed(1)} s`;
+    this.fields.forEach((f, a) => {
+      if (document.activeElement !== f) f.value = info.dv.getComponent(a).toFixed(1);
+    });
+  }
+
+  /** where a node is drawn, relative to the sun (its leg's segment anchor) */
+  private nodeHelio(i: NodeInfo): Vector3 | null {
+    for (const f of this.flat) {
+      if (f.seg.end === 'node' && f.seg.body === i.body && Math.abs(f.seg.times.at(-1)! - i.node.t) < 1e-6) return f.seg.points.at(-1)!.clone().add(f.anchor);
+    }
+    // a node the ship is already past: around the body where it is now
+    return i.pos.clone().add(i.body.position);
   }
 
   /** shows or hides the map; the list of bodies on the side is rebuilt each time */
@@ -198,7 +538,7 @@ export class MapView {
     if (l.text.textContent !== text) l.text.textContent = text;
   }
 
-  update(renderer: WebGLRenderer, t: number, shipBody: Body, shipPos: Vector3, pred: Prediction | null, target: Body | null) {
+  update(renderer: WebGLRenderer, t: number, dt: number, shipBody: Body, shipPos: Vector3, plan: Plan | null, target: Body | null) {
     this.target = target;
     const shipHelio = this.v.copy(shipPos).add(shipBody.position).clone();
     if (this.focus) this.focusPos.copy(this.focus.position);
@@ -218,18 +558,28 @@ export class MapView {
 
     // predicted path, segment by segment: around a planet relative to where that planet is at the start
     // of the segment (so an encounter is drawn around the planet as it will be then), else around the sun
-    const segs = pred?.segments ?? [];
+    this.plan = plan;
+    this.flat = [];
+    plan?.legs.forEach((leg, l) =>
+      leg.segments.forEach((seg, index) => {
+        if (this.flat.length >= MAX_LINES) return;
+        const first = l === 0 && index === 0;
+        this.flat.push({ seg, leg: l, index, anchor: first ? seg.body.position.clone() : positionAt(seg.body, seg.times[0], new Vector3()) });
+      }),
+    );
+    const segs = this.flat.map((f) => f.seg);
     this.paths.forEach((line, i) => {
-      const s = segs[i];
+      const f = this.flat[i];
+      const s = f?.seg;
       line.visible = !!s;
       if (!s) return;
-      const anchor = i === 0 ? s.body.position : positionAt(s.body, s.times[0], new Vector3());
+      const anchor = f.anchor;
       const attr = line.geometry.attributes.position as BufferAttribute;
       const colors = line.geometry.attributes.color as BufferAttribute;
       const n = Math.min(s.points.length, MAX_POINTS);
       const p = s.body.def;
       const air = p.atmosphere ? p.radius + (p.seaLevel ?? 0) + p.atmosphere.top : 0;
-      const base = new Color(SEG_COLOR[i]);
+      const base = new Color((f.leg === 0 ? SEG_COLOR : PLAN_COLOR)[f.index % 4]);
       for (let k = 0; k < n; k++) {
         const q = s.points[k];
         attr.setXYZ(k, q.x + anchor.x, q.y + anchor.y, q.z + anchor.z);
@@ -251,22 +601,22 @@ export class MapView {
     const mark = (key: string, i: number, idx: number, text: string) => {
       const s = segs[i];
       if (!s || idx < 0) return this.put(key, 'mark', null);
-      const anchor = i === 0 ? s.body.position : positionAt(s.body, s.times[0], new Vector3());
+      const anchor = this.flat[i].anchor;
       const alt = s.points[idx].length() - s.body.def.radius;
       this.put(key, 'mark', s.points[idx].clone().add(anchor), `${text} ${fmtDist(alt)}`);
     };
-    for (let i = 0; i < 4; i++) {
+    for (let i = 0; i < MAX_LINES; i++) {
       const s = segs[i];
       mark(`pe${i}`, i, s ? s.peri : -1, 'Pe');
       mark(`ap${i}`, i, s ? s.apo : -1, 'Ap');
-      const endText = s && { exit: `verlässt ${s.body.def.name}`, enter: segs[i + 1] ? `erreicht ${segs[i + 1].body.def.name}` : '', impact: 'Aufprall', horizon: '' }[s.end];
+      const endText = s && { exit: `verlässt ${s.body.def.name}`, enter: segs[i + 1] ? `erreicht ${segs[i + 1].body.def.name}` : '', impact: 'Aufprall', horizon: '', node: '' }[s.end];
       if (s && endText) {
-        const anchor = i === 0 ? s.body.position : positionAt(s.body, s.times[0], new Vector3());
+        const anchor = this.flat[i].anchor;
         this.put(`end${i}`, 'mark event', s.points.at(-1)!.clone().add(anchor), `${endText} · in ${fmtTime(s.times.at(-1)! - t)}`);
       } else this.put(`end${i}`, 'mark', null);
     }
     // target: where it is now (its own label) and where it will be at the closest approach
-    const a = pred?.approach;
+    const a = plan?.approach;
     if (target && a) {
       this.ghost.visible = true;
       this.ghost.position.copy(a.target);
@@ -278,6 +628,7 @@ export class MapView {
       this.put('ghost', 'mark', null);
       this.put('closest', 'mark', null);
     }
+    this.updateNodes(t, dt);
     renderer.render(this.scene, this.camera);
   }
 }

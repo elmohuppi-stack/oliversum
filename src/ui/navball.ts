@@ -40,7 +40,7 @@ const VERT = /* glsl */ `
   void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }
 `;
 
-type MarkerKey = 'pro' | 'retro' | 'normal' | 'anti' | 'radOut' | 'radIn' | 'tgt' | 'antiTgt';
+type MarkerKey = 'pro' | 'retro' | 'normal' | 'anti' | 'radOut' | 'radIn' | 'tgt' | 'antiTgt' | 'node';
 const MARKERS: [MarkerKey, string, string][] = [
   ['pro', '◉', 'Prograd: in Flugrichtung'],
   ['retro', '⊗', 'Retrograd: gegen die Flugrichtung'],
@@ -50,6 +50,7 @@ const MARKERS: [MarkerKey, string, string][] = [
   ['radIn', '◇', 'Radial: zum Körper hin'],
   ['tgt', '⊕', 'Zum Ziel'],
   ['antiTgt', '⊖', 'Vom Ziel weg'],
+  ['node', '✚', 'Manöver: in diese Richtung brennen'],
 ];
 
 const COMPASS: [string, Vector3][] = [
@@ -67,6 +68,8 @@ export interface NavInput {
   /** true: the velocity is relative to the target; normal and radial are left out */
   targetMode: boolean;
   label: string;
+  /** direction of the next maneuver burn, or null */
+  node: Vector3 | null;
 }
 
 export class Navball {
@@ -165,6 +168,7 @@ export class Navball {
     this.place(this.marks.get('radIn')!, radial && radial.clone().negate());
     this.place(this.marks.get('tgt')!, n.toTarget);
     this.place(this.marks.get('antiTgt')!, n.toTarget && n.toTarget.clone().negate());
+    this.place(this.marks.get('node')!, n.node);
     COMPASS.forEach(([, h], i) => {
       this.v.set(0, 0, 0).addScaledVector(this.east, h.x).addScaledVector(this.north, h.z);
       this.place(this.compass[i], this.v.clone());

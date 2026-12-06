@@ -184,20 +184,24 @@ function placeRunway(r: Recipe, k: number, radius: number, pad: Dir, padHeight: 
 
 // ---------- Grünhafen: seas, forests, mountains, the base ----------
 function gruenhafenRecipe(): Recipe {
-  const n1 = simplex3(11), n2 = simplex3(12), n3 = simplex3(13), n4 = simplex3(14), nf = simplex3(15), nm = simplex3(17), nd = simplex3(18);
-  // Real ranges with peaks up to about 1000 m, but no needles: 99 % of the land under about 44°, the
-  // steepest about 52°. Slope grows with height × noise frequency, so tall mountains need to be broad,
-  // and the mask that says where mountains are must change slowly; a sharper mask or tying it to the
-  // coastline made 60–70° walls. Raising the ridges to a power keeps the foothills gentle and the peaks
-  // pointed.
+  const n1 = simplex3(11), n2 = simplex3(12), n3 = simplex3(13), n4 = simplex3(14), nf = simplex3(15), nm = simplex3(17);
+  const nw = simplex3(19), nk = simplex3(20);
+  // Mountain chains: many smaller peaks in a row on a raised base, running into each other. The chains
+  // follow the zero lines of a slow noise, bent a little by a second one; a third noise lets pieces of
+  // the chains fade out, so they break off instead of closing into rings, and they stay mostly on land.
+  // On a planet of 2.6 km radius a slope grows with peak height × how close the peaks stand, so many
+  // peaks have to be low (up to about 350 m). 99 % of the land stays under about 53°, half the mountain
+  // slopes under 30°. Raising the chain mask to another power or warping harder made 70–80° walls.
   const terrain = (d: Dir) => {
     const c = fbm(n1, d.x, d.y, d.z, 5, 0.9, 0.35) + 0.12;
     const land = smooth(0.0, 0.22, c);
-    const range = smooth(0, 0.8, fbm(nm, d.x, d.y, d.z, 3, 0.4, 0.4) + 0.1);
-    const r = Math.pow(ridges(n2, d.x, d.y, d.z, 4, 0.65, 0.25, 0.22), 1.8);
-    // side ridges and gullies on the flanks, so a mountain reads as one up close too
-    const detail = ridges(nd, d.x, d.y, d.z, 3, 5, 0.35, 0.25) * 100 * smooth(0.05, 0.4, r);
-    const mtn = (r * 1050 + 80 + detail) * range;
+    const wx = d.x + 0.08 * fbm(nw, d.x, d.y, d.z, 1, 1);
+    const wy = d.y + 0.08 * fbm(nw, d.y + 5, d.z, d.x, 1, 1);
+    const wz = d.z + 0.08 * fbm(nw, d.z - 5, d.x, d.y, 1, 1);
+    const line = Math.abs(fbm(nm, wx, wy, wz, 2, 0.6, 0.35));
+    const chain = (1 - smooth(0, 0.3, line)) * smooth(-0.12, 0.18, fbm(nk, d.x, d.y, d.z, 2, 0.8)) * smooth(-0.15, 0.12, c);
+    const peaks = Math.pow(ridges(n2, wx, wy, wz, 4, 5.5, 0.33, 0.25), 1.15);
+    const mtn = chain * (130 + peaks * 140);
     const hills = fbm(n3, d.x, d.y, d.z, 3, 9, 0.35) * 6 * land;
     return { h: c * 120 + mtn + hills, c, mtn };
   };
@@ -218,11 +222,11 @@ function gruenhafenRecipe(): Recipe {
       else if (h < 12) col = hex(0xe8d39a);
       else {
         col = lerp3(hex(0x7fc95a), hex(0x3d8a42), smooth(-0.05, 0.25, forest(d)));
-        col = lerp3(col, hex(0x9fae5a), smooth(250, 450, h) * 0.6);
+        col = lerp3(col, hex(0x9fae5a), smooth(150, 260, h) * 0.6);
       }
-      col = lerp3(col, hex(0x8a8274), Math.max(smooth(0.11, 0.22, slope) * smooth(150, 350, h), smooth(0.2, 0.35, slope), smooth(480, 680, h) * 0.8));
+      col = lerp3(col, hex(0x8a8274), Math.max(smooth(0.11, 0.22, slope) * smooth(120, 220, h), smooth(0.2, 0.35, slope), smooth(200, 300, h) * 0.8));
       const nn = fbm(n4, d.x, d.y, d.z, 2, 6) * 50;
-      col = lerp3(col, hex(0xf4f7fb), Math.max(smooth(760, 860, h + nn), smooth(0.9, 0.95, Math.abs(d.y))));
+      col = lerp3(col, hex(0xf4f7fb), Math.max(smooth(345, 400, h + nn * 0.6), smooth(0.9, 0.95, Math.abs(d.y))));
       if (padDist < 60) col = lerp3(col, hex(0x9a9a86), 0.35 * (1 - padDist / 60));
       return col;
     },

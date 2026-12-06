@@ -18,7 +18,8 @@ export function runwayDistance(rw: Runway, radius: number, d: Dir): number {
   if (c <= 0) return Infinity;
   const u = radius * Math.atan2(d.x * rw.along.x + d.y * rw.along.y + d.z * rw.along.z, c);
   const w = radius * Math.atan2(d.x * rw.side.x + d.y * rw.side.y + d.z * rw.side.z, c);
-  return Math.hypot(Math.max(0, Math.abs(u) - rw.length / 2), Math.max(0, Math.abs(w) - rw.width / 2));
+  // a millimetre of slack, so the exact ends still count as on the strip
+  return Math.hypot(Math.max(0, Math.abs(u) - rw.length / 2 - 1e-3), Math.max(0, Math.abs(w) - rw.width / 2 - 1e-3));
 }
 
 /** distance from the planet centre to the sea surface, or -Infinity without sea */

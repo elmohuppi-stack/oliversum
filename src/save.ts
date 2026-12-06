@@ -37,6 +37,15 @@ export interface SaveGame {
   target: string | null;
   navTarget: boolean;
   lastFly: FlyMode;
+  /** planned maneuver nodes (body by id) */
+  nodes: SavedNode[];
+}
+
+export interface SavedNode {
+  t: number;
+  body: string;
+  vPost: V3;
+  dv: V3;
 }
 
 export interface SaveStore {
@@ -58,6 +67,7 @@ export interface SaveInput {
   target: string | null;
   navTarget: boolean;
   lastFly: FlyMode;
+  nodes?: { t: number; body: string; vPost: Vector3; dv: Vector3 }[];
   now?: number;
 }
 
@@ -78,6 +88,7 @@ export function makeSave(i: SaveInput): SaveGame {
     target: i.target,
     navTarget: i.navTarget,
     lastFly: i.lastFly,
+    nodes: (i.nodes ?? []).map((n) => ({ t: n.t, body: n.body, vPost: v3(n.vPost), dv: v3(n.dv) })),
   };
 }
 
@@ -132,6 +143,10 @@ export function checkSave(g: SaveGame): void {
   g.navTarget = g.navTarget === true;
   if (g.lastFly !== 'hover' && g.lastFly !== 'flight') g.lastFly = 'hover';
   w.gearDown = w.gearDown === true;
+  // saves from before the maneuver nodes have none; broken entries are dropped
+  g.nodes = Array.isArray(g.nodes)
+    ? g.nodes.filter((n) => n && isNum(n.t) && typeof n.body === 'string' && isVec(n.vPost, 3) && isVec(n.dv, 3))
+    : [];
 }
 
 /** a file name for the download, e.g. oliversum-mein-flug-2026-12-06.json */

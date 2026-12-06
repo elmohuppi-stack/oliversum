@@ -61,7 +61,7 @@ export function modeRequest(mode: Mode, toggleFlight: boolean, toggleFull: boole
 export function hintFor(mode: Mode, b: Bindings, mouse: boolean, name: (code: string) => string): string {
   const n = (a: Action) => name(b[a]);
   const pair = (a: Action, z: Action) => `${n(a)}/${n(z)}`;
-  const nav = `${n('target')} Ziel · ${n('autopilot')} Autopilot (ohne Ziel in der Luft: Kurs halten) · ${n('matchTarget')} Abgleich · ${n('warpDown')} ${n('warpUp')} Zeit · ${n('map')} Karte · ${n('toggleNavball')} Navball · ${n('cameraMode')} Kamera`;
+  const nav = `${n('target')} Ziel · ${n('autopilot')} Autopilot (ohne Ziel in der Luft: Kurs halten) · ${n('matchTarget')} Abgleich · ${n('warpDown')} ${n('warpUp')} Zeit · ${n('map')} Karte (Klick auf die Bahn: Manöver) · ${n('alignNode')} aufs Manöver ausrichten · ${n('toggleNavball')} Navball · ${n('cameraMode')} Kamera`;
   const general = `${n('toggleFlight')} ${mode === 'flight' ? 'Schweben' : mode === 'landed' ? 'Abheben' : 'Flug'} · ${n('toggleFull')} Ganzkontrolle · ${n('brake')} bremsen · ${nav}`;
   if (mode === 'landed') return `${n('hUp')} senkrecht abheben · ${n('toggleFlight')} rollen · ${n('toggleFull')} Ganzkontrolle · ${n('target')} Ziel · ${n('warpDown')} ${n('warpUp')} Zeit · ${n('map')} Karte · ${n('rescue')} Notruf`;
   if (mode === 'hover')
