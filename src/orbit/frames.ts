@@ -1,21 +1,38 @@
-// Which planet the ship is calculated relative to. Inside a planet's sphere of influence it is that
-// planet; outside all of them the ship keeps its last planet (which then no longer pulls).
-// The planets stand still, so switching only moves the origin, the velocity stays.
-import type { Vector3 } from 'three';
+// Which body the ship is calculated relative to (patched conics). Inside a planet's sphere of influence
+// it is that planet, outside of all of them the sun. Our system is dense, so two spheres can overlap
+// when planets pass each other; there the planet wins that is closer relative to the size of its sphere.
+// Switching keeps position and velocity seen from the sun unchanged: it only moves the origin and adds
+// or removes the planet's own motion.
+import { Vector3 } from 'three';
+import type { Body, StarSystem } from '../systems/standard';
 
-export interface FrameBody {
-  position: Vector3;
-  def: { soi: number };
-}
+const rel = new Vector3();
 
-/** index of the body whose sphere of influence holds `helio` (smallest sphere wins), else `current` */
-export function frameFor(bodies: FrameBody[], current: number, helio: Vector3): number {
-  let best = -1, bestSoi = Infinity;
-  bodies.forEach((b, i) => {
-    if (b.def.soi < bestSoi && helio.distanceTo(b.position) < b.def.soi) {
-      best = i;
-      bestSoi = b.def.soi;
+/** the body that pulls at a point given relative to the sun (body positions must be set for that time) */
+export function bodyAt(sys: StarSystem, p: Vector3, positions?: Vector3[]): Body {
+  let best: Body = sys.sun, bestRatio = 1;
+  sys.bodies.forEach((b, i) => {
+    const ratio = rel.copy(p).sub(positions ? positions[i] : b.position).length() / b.def.soi;
+    if (ratio < bestRatio) {
+      best = b;
+      bestRatio = ratio;
     }
   });
-  return best >= 0 ? best : current;
+  return best;
+}
+
+const helio = new Vector3();
+
+/**
+ * Checks whether the ship (pos, vel relative to `current`) belongs to another body now. Body positions
+ * must be set for the time in question. Returns the new body and rewrites pos and vel in place, or
+ * returns null when nothing changes.
+ */
+export function switchFrame(sys: StarSystem, current: Body, pos: Vector3, vel: Vector3): Body | null {
+  helio.copy(pos).add(current.position);
+  const next = bodyAt(sys, helio);
+  if (next === current) return null;
+  pos.copy(helio).sub(next.position);
+  vel.add(current.velocity).sub(next.velocity);
+  return next;
 }

@@ -3,6 +3,8 @@
 export type Action =
   // general
   | 'toggleFlight' | 'toggleFull' | 'brake' | 'rescue' | 'centerStick' | 'latch'
+  // map
+  | 'map' | 'mapNext' | 'target'
   // hover
   | 'hFwd' | 'hBack' | 'hLeft' | 'hRight' | 'hUp' | 'hDown' | 'hTurnLeft' | 'hTurnRight'
   // flight
@@ -15,6 +17,7 @@ export type Bindings = Record<Action, string>;
 
 export const DEFAULT_BINDINGS: Bindings = {
   toggleFlight: 'Space', toggleFull: 'KeyV', brake: 'KeyF', rescue: 'KeyN', centerStick: 'KeyX', latch: 'CapsLock',
+  map: 'KeyM', mapNext: 'Tab', target: 'KeyT',
   hFwd: 'KeyW', hBack: 'KeyS', hLeft: 'KeyA', hRight: 'KeyD', hUp: 'ShiftLeft', hDown: 'ControlLeft', hTurnLeft: 'KeyQ', hTurnRight: 'KeyE',
   fThrust: 'ShiftLeft', fReverse: 'ControlLeft', fPitchDown: 'KeyW', fPitchUp: 'KeyS', fYawLeft: 'KeyA', fYawRight: 'KeyD', fRollLeft: 'KeyQ', fRollRight: 'KeyE',
   gPitchDown: 'KeyW', gPitchUp: 'KeyS', gYawLeft: 'KeyA', gYawRight: 'KeyD', gRollLeft: 'KeyQ', gRollRight: 'KeyE',
@@ -31,6 +34,14 @@ export const GROUPS: { title: string; actions: [Action, string][] }[] = [
       ['rescue', 'Notruf: zurück zum Landeplatz'],
       ['centerStick', 'Maus-Knüppel zentrieren'],
       ['latch', 'Gedrückte Tasten festhalten · allein: loslassen'],
+    ],
+  },
+  {
+    title: 'Karte',
+    actions: [
+      ['map', 'Karte auf/zu'],
+      ['mapNext', 'Karte: nächster Körper in der Mitte'],
+      ['target', 'Karte: Körper in der Mitte als Ziel (nochmal: aufheben)'],
     ],
   },
   {

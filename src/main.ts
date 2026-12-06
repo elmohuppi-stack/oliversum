@@ -11,14 +11,16 @@ import { Sound } from './audio/sound';
 import { keyName } from './input/bindings';
 import { hintFor, modeRequest, readControls } from './input/controls';
 import { Input } from './input/input';
-import { frameFor } from './orbit/frames';
+import { switchFrame } from './orbit/frames';
+import { predict, type Prediction } from './orbit/predict';
 import { airDensity } from './physics/gravity';
 import { loadSettings } from './settings';
 import { buildFalke } from './ship/falke-model';
 import { HULL_MAX, noControls, spawnOnPad, step, type FlyMode, type Obstacle, type ShipEvent, type ShipState } from './ship/flight';
 import { FALKE } from './ship/spec';
-import { standardSystem, type Body, type StarSystem } from './systems/standard';
-import { Hud, MODE_NAME } from './ui/hud';
+import { setTime, standardSystem, type Body, type StarSystem } from './systems/standard';
+import { Hud, MODE_NAME, type TargetInfo } from './ui/hud';
+import { fmtTime, MapView } from './ui/map';
 import { Menu } from './ui/menu';
 import { ChaseCamera } from './view/camera';
 import { angDist, smooth } from './world/noise';
@@ -33,8 +35,13 @@ declare global {
       ship: () => ShipState;
       ready: boolean;
       system: StarSystem;
-      /** index of the planet the ship is calculated relative to */
+      /** index of the planet the ship is calculated relative to, -1 for the sun */
       frame: () => number;
+      /** game time, s */
+      time: () => number;
+      /** what the map shows */
+      map: () => MapView;
+      setTarget: (i: number) => void;
       terrain: () => ReturnType<Terrain['stats']>;
       /** puts the ship at rest at a height over the landing spot of planet i */
       teleport: (i: number, height: number) => void;
@@ -69,7 +76,6 @@ interface Place {
 function buildPlace(body: Body, k: number): Place {
   const p = body.def;
   const group = new Group();
-  group.position.copy(body.position);
   const terrain = new Terrain(p);
   group.add(terrain.group);
   if (p.seaLevel !== null) group.add(sea(p));
@@ -136,7 +142,8 @@ async function start() {
   const spawn = spawnOnPad(home.body.def, FALKE);
   home.terrain.prebuild(spawn.pos);
   for (const pl of places.slice(1)) pl.terrain.prebuild(spawn.pos.clone().add(home.body.position).sub(pl.body.position));
-  const theSun = sun(system.sun.radius);
+  for (const pl of places) pl.group.position.copy(pl.body.position);
+  const theSun = sun(system.sun.def.radius);
   world.add(theSun.group);
 
   const starField = stars();
@@ -188,41 +195,50 @@ async function start() {
   let time = 0;
   let running = autostart;
 
-  // the planet the ship is calculated relative to; the sun as a solid obstacle in that frame
-  let cur = 0;
-  let planet = home.body.def;
-  const obstacles: Obstacle[] = [{ center: new Vector3(), radius: system.sun.radius, hot: true }];
-  const setFrame = (i: number) => {
-    cur = i;
-    planet = places[i].body.def;
-    obstacles[0].center.copy(places[i].body.position).negate();
+  // game time; the planets move on their orbits with it
+  let t = 0;
+  // the body the ship is calculated relative to (a planet or the sun); the sun as a solid obstacle in that frame
+  let curBody: Body = home.body;
+  let planet = curBody.def;
+  const curPlace = () => places.find((pl) => pl.body === curBody) ?? null;
+  const obstacles: Obstacle[] = [{ center: new Vector3(), radius: system.sun.def.radius, hot: true }];
+  let target: Body | null = null;
+  let pred: Prediction | null = null;
+  let predTimer = 0;
+  const map = new MapView(system, (b) => (target = b));
+  const setFrame = (b: Body) => {
+    curBody = b;
+    planet = b.def;
+    obstacles[0].center.copy(b.position).negate();
     const a = planet.atmosphere;
     if (a) sky.colors(a.zenith, a.horizon);
     fogColor.set(a ? a.fog : 0x000000);
     hemi.color.set(a ? a.horizon : 0x8a96a8);
   };
-  setFrame(0);
+  setFrame(home.body);
   const helio = new Vector3();
-  /** switches the frame when the ship enters another planet's sphere of influence */
+  /** switches the frame when the ship leaves its sphere of influence or enters another one */
   const checkFrame = () => {
-    helio.copy(places[cur].body.position).add(ship.pos);
-    const next = frameFor(system.bodies, cur, helio);
-    if (next === cur) return;
-    ship.pos.copy(helio).sub(places[next].body.position);
+    const old = curBody;
+    const next = switchFrame(system, curBody, ship.pos, ship.vel);
+    if (!next) return;
     setFrame(next);
-    hud.toast(`Im Einflussbereich von ${planet.name}`);
+    hud.toast(next === system.sun ? `${old.def.name} verlassen · jetzt zieht die Sonne` : `Im Einflussbereich von ${next.def.name}`);
   };
 
   window.__oliversum = {
     ship: () => ship,
     ready: true,
     system,
-    frame: () => cur,
-    terrain: () => places[cur].terrain.stats(),
+    frame: () => system.bodies.indexOf(curBody),
+    time: () => t,
+    map: () => map,
+    setTarget: (i) => (target = i < 0 ? null : system.bodies[i]),
+    terrain: () => (curPlace() ?? home).terrain.stats(),
     teleport: (i, height) => {
       const pl = places[i];
       const p = pl.body.def;
-      setFrame(i);
+      setFrame(pl.body);
       const s = spawnOnPad(p, FALKE);
       s.pos.setLength(s.pos.length() + height);
       if (height > 0) {
@@ -270,15 +286,24 @@ async function start() {
   });
   // in mouse mode, Esc first releases the pointer; the browser eats that key press
   document.addEventListener('pointerlockchange', () => {
-    if (!input.locked && running && mouseMode()) pause();
+    if (!input.locked && running && mouseMode() && !map.open) pause();
   });
+  addEventListener('resize', () => map.resize());
+  const toggleMap = () => {
+    map.toggle(target);
+    if (map.open) {
+      input.unlock();
+      pred = null;
+      predTimer = 0;
+    } else if (mouseMode()) input.lock();
+  };
 
   input.onLatch = (codes) => {
     hud.setLatched(codes.map(keyName));
     sound.beep('mode');
   };
   const respawn = (msg: string) => {
-    setFrame(0);
+    setFrame(home.body);
     ship = spawnOnPad(home.body.def, FALKE);
     home.terrain.prebuild(ship.pos);
     input.centerStick();
@@ -331,7 +356,7 @@ async function start() {
           hud.toast('Gelandet am Landeplatz · Hülle repariert');
         } else if (onPad) hud.toast('Gelandet am Landeplatz');
         else if (planet.padRadius === 0 && dist < 20) hud.toast(`Gelandet an der Landestelle von ${planet.name}`);
-        else hud.toast(cur === 0 ? 'Gelandet' : `Gelandet auf ${planet.name}`);
+        else hud.toast(curBody === home.body ? 'Gelandet' : `Gelandet auf ${planet.name}`);
         break;
       }
     }
@@ -341,7 +366,9 @@ async function start() {
   if (!autostart) menu.show('start');
 
   // ---------- loop ----------
-  const up = new Vector3(), camPos = new Vector3(), sunDir = new Vector3();
+  const up = new Vector3(), camPos = new Vector3(), sunDir = new Vector3(), relV = new Vector3();
+  const targetInfo: TargetInfo = { name: '', rel: new Vector3(), dist: 0, closing: 0 };
+  const mapInfo = $('mapInfo');
   const controls = noControls();
   let last = performance.now();
   const frame = (now: number) => {
@@ -353,8 +380,19 @@ async function start() {
 
     if (running) {
       const lk = input.look();
-      chase.look(lk.dx * LOOK, lk.dy * LOOK);
-      chase.zoom(input.takeWheel());
+      if (input.took(b.map)) toggleMap();
+      if (map.open) {
+        map.look(lk.dx * LOOK, lk.dy * LOOK);
+        map.zoom(input.takeWheel());
+        if (input.took(b.mapNext)) map.nextFocus(target);
+        if (input.took(b.target) && map.focus && map.focus !== system.sun) {
+          target = target === map.focus ? null : map.focus;
+          map.setFocus(map.focus, target);
+        }
+      } else {
+        chase.look(lk.dx * LOOK, lk.dy * LOOK);
+        chase.zoom(input.takeWheel());
+      }
       if (input.took(b.rescue)) respawn('Notruf · zurück am Landeplatz');
       if (input.took(b.centerStick)) input.centerStick();
       const request = modeRequest(ship.mode, input.took(b.toggleFlight), input.took(b.toggleFull), lastFly);
@@ -364,7 +402,10 @@ async function start() {
         readControls(ship.mode, (c) => input.isDown(c), b, stick, settings.invertStick, controls);
         controls.request = first ? request : null;
         first = false;
+        obstacles[0].center.copy(curBody.position).negate();
         for (const e of step(ship, controls, planet, FALKE, DT, obstacles)) onEvent(e);
+        t += DT;
+        setTime(system, t);
         checkFrame();
         acc -= DT;
       }
@@ -375,7 +416,7 @@ async function start() {
     }
 
     // ---------- draw relative to the ship ----------
-    helio.copy(places[cur].body.position).add(ship.pos);
+    helio.copy(curBody.position).add(ship.pos);
     world.position.copy(helio).negate();
     sunDir.copy(helio).negate().normalize();
     view.group.quaternion.copy(ship.rot);
@@ -385,8 +426,10 @@ async function start() {
     chase.update(camera, ship, planet, dt, input.looking, obstacles);
     camPos.copy(helio).add(camera.position);
     for (const pl of places) {
-      pl.terrain.update(up.copy(camPos).sub(pl.body.position), pl === places[cur] ? 4 : 0.7);
+      pl.group.position.copy(pl.body.position);
+      pl.terrain.update(up.copy(camPos).sub(pl.body.position), pl.body === curBody ? 4 : 0.7);
       pl.rim?.setFade(1);
+      pl.rim?.setSun(up.copy(pl.body.position).negate().normalize());
       pl.update(time);
     }
 
@@ -396,9 +439,9 @@ async function start() {
     const air = atm ? 1 - smooth(atm.top * 0.12, atm.top * 0.85, seaAlt) : 0;
     const day = smooth(-0.25, 0.3, up.dot(sunDir));
     sky.set(up, sunDir, air, day);
-    if (atm) places[cur].rim?.setFade(smooth(atm.top * 0.23, atm.top, seaAlt));
+    if (atm) curPlace()?.rim?.setFade(smooth(atm.top * 0.23, atm.top, seaAlt));
     // from higher up the trees only flicker as single pixels
-    if (home.forest) home.forest.visible = cur === 0 && seaAlt < 1800 * k;
+    if (home.forest) home.forest.visible = curBody === home.body && seaAlt < 1800 * k;
     sky.mesh.position.copy(camera.position);
     starField.position.copy(camera.position);
     const thick = Math.max(air, 0.01), size = planet.radius / 2600;
@@ -423,8 +466,36 @@ async function start() {
           }
         : { engine: 0, rcs: 0, airSpeed: 0, air: 0, scrape: 0 },
     );
-    hud.update(ship, planet, FALKE, camera, dt, hintFor(ship.mode, b, stick !== null, keyName), stick);
-    composer.render();
+    // target: direction, distance to its surface, closing speed (relative to the sun frame)
+    let tInfo: TargetInfo | null = null;
+    if (target) {
+      targetInfo.name = target.def.name;
+      targetInfo.rel.copy(target.position).sub(helio);
+      targetInfo.dist = Math.max(0, targetInfo.rel.length() - target.def.radius);
+      relV.copy(ship.vel).add(curBody.velocity).sub(target.velocity);
+      targetInfo.closing = relV.dot(up.copy(targetInfo.rel).normalize());
+      tInfo = targetInfo;
+    }
+    const hint = map.open
+      ? `Ziehen drehen · Rad zoomen · ${keyName(b.mapNext)} nächster Körper · ${keyName(b.target)} Ziel · ${keyName(b.map)} zurück`
+      : hintFor(ship.mode, b, stick !== null, keyName);
+    hud.update(ship, planet, FALKE, camera, dt, hint, stick, tInfo);
+    if (map.open) {
+      // the path changes with every burn: recompute a few times a second (it costs a few milliseconds)
+      predTimer -= dt;
+      if (predTimer <= 0) {
+        pred = ship.mode === 'landed' ? null : predict(system, curBody, ship.pos, ship.vel, t, target === curBody ? null : target);
+        predTimer = 0.2;
+      }
+      const a = pred?.approach;
+      mapInfo.innerHTML = [
+        `Zeit ${fmtTime(t)}`,
+        `Bezug: ${curBody.def.name}${curBody === system.sun ? '' : ` (Einfluss bis ${(curBody.def.soi / 1000).toFixed(1)} km)`}`,
+        ship.mode === 'landed' ? 'Gelandet: keine Bahn' : 'Bahn ohne Schub und ohne Luftwiderstand',
+        target ? `Ziel: ${target.def.name}${a ? ` · nächste Annäherung ${(Math.max(0, a.dist - target.def.radius) / 1000).toFixed(2)} km in ${fmtTime(a.t - t)}` : ''}` : 'Kein Ziel: in der Liste „Ziel“ wählen',
+      ].join('<br>');
+      map.update(renderer, t, curBody, ship.pos, pred, target);
+    } else composer.render();
     requestAnimationFrame(frame);
   };
   requestAnimationFrame(frame);

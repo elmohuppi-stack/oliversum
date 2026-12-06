@@ -1,12 +1,12 @@
 import { Vector3 } from 'three';
 import { describe, expect, it } from 'vitest';
-import { frameFor } from '../orbit/frames';
+import { bodyAt, switchFrame } from '../orbit/frames';
 import { gravityAt } from '../physics/gravity';
 import { groundNormal } from '../physics/ground';
 import { noControls, spawnOnPad, step, type ShipEvent } from '../ship/flight';
 import { FALKE } from '../ship/spec';
 import { randDir, rng } from '../world/noise';
-import { allPlanets, gruenhafen, standardSystem } from './standard';
+import { allPlanets, gruenhafen, positionAt, setTime, standardSystem, velocityAt } from './standard';
 
 describe('planets', () => {
   const planets = allPlanets();
@@ -58,12 +58,12 @@ describe('sizes', () => {
     });
   });
 
-  it('spheres of influence hold their planet and do not overlap', () => {
+  it('spheres of influence hold their planet and are far from the sun', () => {
     for (const size of ['klein', 'gross'] as const) {
       const sys = standardSystem(size);
-      for (const [i, a] of sys.bodies.entries()) {
+      for (const a of sys.bodies) {
         expect(a.def.soi).toBeGreaterThan(a.def.radius * 3);
-        for (const b of sys.bodies.slice(i + 1)) expect(a.position.distanceTo(b.position)).toBeGreaterThan(a.def.soi + b.def.soi);
+        expect(a.orbit!.a - a.def.soi).toBeGreaterThan(sys.sun.def.radius * 2);
       }
     }
   });
@@ -77,14 +77,54 @@ describe('spheres of influence', () => {
     expect(gravityAt(p, new Vector3(p.soi * 1.01, 0, 0)).length()).toBe(0);
   });
 
-  it('the frame is the planet whose sphere holds the ship, else stays', () => {
+  it('leaving a sphere switches to the sun, keeping position and velocity seen from the sun', () => {
+    setTime(sys, 123);
+    const home = sys.bodies[0];
+    const pos = new Vector3(home.def.soi * 1.001, 0, 0), vel = new Vector3(3, 0, 1);
+    const helioP = pos.clone().add(home.position), helioV = vel.clone().add(home.velocity);
+    expect(switchFrame(sys, home, pos, vel)).toBe(sys.sun);
+    expect(pos.distanceTo(helioP)).toBeLessThan(1e-9);
+    expect(vel.distanceTo(helioV)).toBeLessThan(1e-9);
+    // and back in
+    pos.sub(new Vector3(home.def.soi * 0.01, 0, 0));
+    expect(switchFrame(sys, sys.sun, pos, vel)).toBe(home);
+    expect(pos.length()).toBeLessThan(home.def.soi);
+  });
+
+  it('where two spheres overlap, the planet that is relatively closer wins', () => {
     const [home, glut] = sys.bodies;
-    expect(frameFor(sys.bodies, 0, home.position.clone().add(new Vector3(300, 0, 0)))).toBe(0);
-    expect(frameFor(sys.bodies, 0, glut.position.clone().add(new Vector3(0, 200, 0)))).toBe(1);
-    // outside every sphere: keep the last frame
-    const away = home.position.clone().add(new Vector3(0, home.def.soi * 1.2, 0));
-    expect(frameFor(sys.bodies, 1, away)).toBe(1);
-    expect(frameFor(sys.bodies, 0, away)).toBe(0);
+    const p = home.position.clone();
+    home.def.soi *= 10; // make them overlap for the test
+    glut.def.soi *= 10;
+    try {
+      const nearGlut = glut.position.clone().lerp(p, 0.1);
+      expect(bodyAt(sys, nearGlut)).toBe(glut);
+      expect(bodyAt(sys, glut.position.clone().lerp(p, 0.9))).toBe(home);
+    } finally {
+      home.def.soi /= 10;
+      glut.def.soi /= 10;
+    }
+  });
+
+  it('inside a sphere nothing changes', () => {
+    const home = sys.bodies[0];
+    expect(switchFrame(sys, home, new Vector3(100, 0, 0), new Vector3())).toBeNull();
+    expect(switchFrame(sys, sys.sun, new Vector3(0, 1e9, 0), new Vector3())).toBeNull();
+  });
+});
+
+describe('orbits of the planets', () => {
+  it('circle the sun with the speed of a circular orbit, the period follows Kepler', () => {
+    const sys = standardSystem();
+    for (const b of sys.bodies) {
+      const v = Math.sqrt(sys.sun.def.gm / b.orbit!.a);
+      expect(velocityAt(b, 77).length()).toBeCloseTo(v, 6);
+      const T = (2 * Math.PI) / b.orbit!.n;
+      expect(positionAt(b, 50 + T).distanceTo(positionAt(b, 50))).toBeLessThan(1e-6);
+      expect(positionAt(b, 0).length()).toBeCloseTo(b.orbit!.a, 6);
+    }
+    // home: about 38 minutes per orbit at size "Groß"
+    expect((2 * Math.PI) / sys.bodies[0].orbit!.n / 60).toBeCloseTo(37.9, 0);
   });
 });
 

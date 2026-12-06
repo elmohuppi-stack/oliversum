@@ -1,5 +1,6 @@
-// The "Standard" system as data: the sun and four planets. Planets and sun stand still for now; each
-// planet pulls only inside its sphere of influence, the sun does not pull yet.
+// The "Standard" system as data: the sun and four planets on circular orbits around it, exactly from
+// the time ("on rails"). Each planet pulls only inside its sphere of influence, outside of all of them
+// the sun pulls (patched conics).
 //
 // All sizes are written for the size "Groß" in metres and scaled by k: radii, heights, orbits,
 // atmospheres. Ship, trees and buildings keep their real sizes, surface gravity stays the same, so
@@ -20,20 +21,54 @@ const HOME_PHASE = 0.55;
 /** unit direction from Grünhafen towards the sun */
 export const SUN_DIR: Dir = normalize(-Math.cos(HOME_PHASE), 0, -Math.sin(HOME_PHASE));
 const SUN_RADIUS = 5000;
-/** surface gravity of the sun, only used for the spheres of influence */
+/** surface gravity of the sun */
 const SUN_G = 22.56;
+
+/** a circular orbit around the sun in the x-z plane, counter-clockwise seen from +y */
+export interface Orbit {
+  /** radius, m */
+  a: number;
+  /** angle at time 0, rad */
+  phase: number;
+  /** angular speed, rad/s */
+  n: number;
+}
 
 export interface Body {
   def: PlanetDef;
-  /** centre, relative to the sun */
+  /** null for the sun, which stays at the origin */
+  orbit: Orbit | null;
+  /** centre and velocity relative to the sun at the time last set with setTime */
   position: Vector3;
+  velocity: Vector3;
 }
 
 export interface StarSystem {
   scale: number;
-  sun: { radius: number };
-  /** the home planet comes first */
+  sun: Body;
+  /** the planets; the home planet comes first */
   bodies: Body[];
+}
+
+/** centre of a body relative to the sun at time t */
+export function positionAt(b: Body, t: number, out = new Vector3()): Vector3 {
+  if (!b.orbit) return out.set(0, 0, 0);
+  const { a, phase, n } = b.orbit;
+  return out.set(Math.cos(phase + n * t) * a, 0, Math.sin(phase + n * t) * a);
+}
+
+export function velocityAt(b: Body, t: number, out = new Vector3()): Vector3 {
+  if (!b.orbit) return out.set(0, 0, 0);
+  const { a, phase, n } = b.orbit;
+  return out.set(-Math.sin(phase + n * t) * a * n, 0, Math.cos(phase + n * t) * a * n);
+}
+
+/** moves every body to where it is at time t */
+export function setTime(sys: StarSystem, t: number) {
+  for (const b of sys.bodies) {
+    positionAt(b, t, b.position);
+    velocityAt(b, t, b.velocity);
+  }
 }
 
 /** what makes a planet: heights and colours in "Groß" metres */
@@ -251,7 +286,7 @@ function frostkernRecipe(): Recipe {
   };
 }
 
-/** orbit radius (Groß metres) and phase of each planet; they stand still at these places for now */
+/** orbit radius (Groß metres) and phase at time 0 of each planet */
 const ORBITS: [() => Recipe, number, number][] = [
   [gruenhafenRecipe, 42000, HOME_PHASE],
   [glutsteinRecipe, 20000, HOME_PHASE + 0.35],
@@ -264,15 +299,23 @@ export function standardSystem(size: PlanetSize = 'gross'): StarSystem {
   const k = SIZE_SCALE[size];
   const sunRadius = SUN_RADIUS * k;
   const sunGm = SUN_G * sunRadius * sunRadius;
-  const bodies = ORBITS.map(([recipe, a, phase]) => {
-    const position = new Vector3(Math.cos(phase), 0, Math.sin(phase)).multiplyScalar(a * k);
-    const toSun = position.clone().negate().normalize();
+  const bodies = ORBITS.map(([recipe, a, phase]): Body => {
+    const orbit = { a: a * k, phase, n: Math.sqrt(sunGm / (a * k) ** 3) };
+    // the landing spot is chosen for the light at time 0
+    const toSun = normalize(-Math.cos(phase), 0, -Math.sin(phase));
     const def = build(recipe(), k, toSun);
     // sphere of influence: r = a · (m / M)^(2/5)
     def.soi = a * k * Math.pow(def.gm / sunGm, 0.4);
-    return { def, position };
+    return { def, orbit, position: new Vector3(), velocity: new Vector3() };
   });
-  return { scale: k, sun: { radius: sunRadius }, bodies };
+  const sunDef: PlanetDef = {
+    id: 'sun', name: 'Sonne', kind: 'Stern', radius: sunRadius, g: SUN_G, gm: sunGm, seaLevel: null, liquid: 'water',
+    soi: Infinity, atmosphere: null, pad: { x: 0, y: 1, z: 0 }, padHeight: 0, padRadius: 0, padTop: 0,
+    height: () => 0, color: () => [1, 0.8, 0.4], forest: () => -1, star: true,
+  };
+  const sys: StarSystem = { scale: k, sun: { def: sunDef, orbit: null, position: new Vector3(), velocity: new Vector3() }, bodies };
+  setTime(sys, 0);
+  return sys;
 }
 
 /** the home planet alone, pulling everywhere (for tests) */

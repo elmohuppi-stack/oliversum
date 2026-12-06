@@ -301,7 +301,7 @@ export function step(s: ShipState, c: Controls, p: PlanetDef, spec: ShipSpec, dt
   s.touching = false;
   s.scrape = 0;
   let gearTouch = 0;
-  if (groundAlt < 40) gearTouch = collide(s, p, spec, ev, dt);
+  if (!p.star && groundAlt < 40) gearTouch = collide(s, p, spec, ev, dt);
   else s.gearContact.fill(false);
   s.heat = 0;
   for (const o of obstacles) collideSphere(s, spec, o, ev);

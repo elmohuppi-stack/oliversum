@@ -10,6 +10,17 @@ Vorbilder für das Spielgefühl sind Outer Wilds (kleines, handgemachtes System,
 
 **Bewusst nicht dabei:** Zeitschleife, Sonnenexplosion, Alien-Geschichte und Kämpfe.
 
+## 1a. Seele des Spiels
+
+Jede neue Idee wird an diesem Abschnitt gemessen: Dient sie der Seele des Spiels, oder ist sie nur „schön zu haben“?
+
+- **Multiversum: Weite und Stille.** Man reist durch unendlich viele Sonnensysteme. Sie sind generiert, sollen sich aber anfühlen wie ein echtes, weites Universum. Man ist allein, es ist still, und jedes System ist ein Ort, an dem vorher niemand war.
+- **Standard-System: bewusst noch offen.** Zwei Richtungen ziehen, und die Entscheidung fällt später:
+  - *Heimathafen und Pionier:* ein vertrautes System, das man mit Stationen, Aufträgen und Versorgung nach und nach erschließt.
+  - *Neugier, Verstehen und Meisterschaft der Bahnen:* eine Mischung aus Outer Wilds und KSP. Man erkundet aus Neugier, versteht das System, und gute Bahnen sind die eigentliche Belohnung.
+
+  Die Spannung ist gewollt festgehalten. Bis sie aufgelöst ist, gilt: Bausteine, die **beiden** Richtungen dienen (Karte, Bahnen, Speichern, Generator), haben Vorrang. Was nur einer Richtung dient (zum Beispiel Aufträge oder eine Geschichte zum Entdecken), wartet.
+
 ## 2. Entscheidungen
 
 | Thema | Entscheidung |
@@ -19,9 +30,9 @@ Vorbilder für das Spielgefühl sind Outer Wilds (kleines, handgemachtes System,
 | Plattform | Desktop mit Maus und Tastatur, Gamepad optional. Keine Touch-Steuerung. |
 | Grafikstil | **C – Halbrealistisch**: feine Oberflächen, metallisches Schiff, Lichtstreuung am Planetenrand, schwarzer Weltraum mit dichtem Sternenhimmel, technisches HUD mit dünnen Linien |
 | Schwerkraft | Einflusssphären („patched conics“) wie in KSP. Es zieht immer genau ein Körper. |
-| Planetenbahnen | feste Bahnen, exakt aus der Zeit berechnet. Planeten bewegen sich, Monde kreisen um ihren Planeten. |
+| Planetenbahnen | feste Kreisbahnen, exakt aus der Zeit berechnet. Planeten bewegen sich. Monde kreisen um ihren Planeten (noch nicht gebaut). Planeten drehen sich noch nicht um sich selbst. |
 | Maßstab | echter Maßstab, auch in der Systemansicht. Ring und eigenes Symbol halten jeden Körper sichtbar. |
-| Spielmodi | *Standard*: ein von Hand gepflegtes System. *Multiversum*: System und Planeten aus einem Seed, jedes Mal neu. |
+| Spielmodi | *Standard*: ein von Hand gepflegtes System. *Multiversum*: System und Planeten aus einem Seed, jedes Mal neu. Die Trennung kommt erst, wenn die Grundlagen stehen (siehe Ausbaustufen). |
 | Zu Fuß | kommt später (Astronaut). Die Architektur ist von Anfang an darauf ausgelegt. |
 | Treibstoff | begrenzt. Stationen haben einen eigenen Vorrat, später auch Sammeln, Herstellung und Aufträge. |
 | Schiff | **Falke** ist das Hauptschiff. Weitere Schiffe (eigene Ideen) kommen später dazu. |
@@ -73,6 +84,8 @@ Die Tabelle gilt für die Größe „Groß“; „Mittel“ (×0,35) und „Klei
 - Markiert sind die nächste Annäherung, Ein- und Austritt aus den Sphären sowie Periapsis und Apoapsis. Das Ziel wird zweimal gezeigt: wo es jetzt ist und wo es bei der Ankunft sein wird. Genau das fehlt in Outer Wilds.
 - Ein Körper lässt sich als Ziel wählen. Bahn und Marker erscheinen dann auch im HUD.
 - Später: geplante Manöver wie in KSP und Zeitraffer, der nur ohne Schub möglich ist.
+
+**Stand der Karte (gebaut):** Systemansicht im echten Maßstab mit Symbolen, Bahnen und Einflussbereichen. Die Ansicht kreist um das Schiff oder einen Körper (Tab). Die Vorhersage läuft über bis zu vier Abschnitte und mehrere Einflussbereiche, mit Periapsis, Apoapsis, Austritt, Eintritt und Aufprall. Ein Ziel (T oder Liste) zeigt die nächste Annäherung, das Ziel jetzt und bei der Annäherung, und einen Ziel-Marker mit Abstand und Annäherungsgeschwindigkeit im HUD. Die Vorhersage rechnet ohne Schub und ohne Luftwiderstand.
 
 ## 5. Schiff und Flugmodell
 
@@ -142,9 +155,12 @@ Jede Stufe bekommt vor dem Bauen einen eigenen, kurzen Plan.
 
 1. ✅ **Stil-Mockups** (`mockups/`): drei Stile, fünf Ansichten, vier Schiffsentwürfe, Planeten-Markierungen. Stil C ist gewählt.
 2. ✅ **Flugprototyp:** Vite-Projekt, ein Planet, Schiff mit Schweben und Flug, Schwerkraft, Bodenkollision, Landen. Plan und Umfang: [stufen/2-flugprototyp.md](stufen/2-flugprototyp.md). Vorgezogen: Glutstein, Dünenkamm und Frostkern als feststehende Planeten mit Einflussbereichen, Planetengröße Klein/Mittel/Groß einstellbar.
-3. **Standard-System:** alle Körper mit Bahnen, Einflusssphären und Übertritten, Karte mit vorhergesagter Flugbahn, Tag und Nacht, HUD, Logbuch.
-4. **Treibstoff und Stationen** mit eigenem Vorrat, Notruf.
-5. **Multiversum-Generator.**
+3. **Grundlagen** (neu geordnet am 6. Dezember 2026). Die Trennung in Standard und Multiversum ergibt erst Sinn, wenn diese Bausteine stehen. Einiges aus dem Generator wird deshalb vorgezogen, weil das Ausprobieren von Planeten in verschiedenen Größen viel wert ist:
+   1. ✅ **Karte und Sonnensystem:** Planeten kreisen um die Sonne, die Sonne zieht außerhalb aller Einflussbereiche, Übertritte zwischen den Bereichen, Karte mit Vorhersage und Ziel. Der Mond um Grünhafen ist bewusst weggelassen. Zeitraffer kommt später.
+   2. **Spielstände speichern.**
+   3. **Planeten und Systeme erzeugen,** mit fließendem Übergang zwischen zufällig und von Hand gebaut.
+4. **Standard-System und Multiversum trennen**, je nach Entscheidung in Abschnitt 1a. Dazu Tag und Nacht, Logbuch, Zeitraffer.
+5. **Treibstoff und Stationen** mit eigenem Vorrat, Notruf.
 6. **Astronaut zu Fuß:** feinere Detailstufen, Ein- und Aussteigen.
 7. **Rohstoffe, Herstellung, Aufträge.**
 

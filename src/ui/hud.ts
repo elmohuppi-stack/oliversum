@@ -7,6 +7,17 @@ import type { PlanetDef } from '../world/types';
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 
+/** a target body as the HUD needs it */
+export interface TargetInfo {
+  name: string;
+  /** target centre relative to the ship, render frame */
+  rel: Vector3;
+  /** distance to the surface, m */
+  dist: number;
+  /** speed towards the target, m/s (negative: moving away) */
+  closing: number;
+}
+
 export const MODE_NAME: Record<Mode, string> = { landed: 'Gelandet', hover: 'Schweben', flight: 'Flug', full: 'Ganzkontrolle' };
 
 const fmtDist = (m: number) => (Math.abs(m) >= 10000 ? `${(m / 1000).toFixed(1)} km` : `${Math.round(m)} m`);
@@ -18,6 +29,11 @@ export class Hud {
   private spd = $('hSpd');
   private hs = $('hHs');
   private apPe = $('hApPe');
+  private altK = $('hAltK');
+  private apPeK = $('hApPeK');
+  private tgtPanel = $('hTarget');
+  private tgtV = $('hTargetV');
+  private tgtMark = $('targetMark');
   private thrust = $('hThrustBar');
   private hull = Array.from($('hHull').querySelectorAll('i'));
   private keys = $('keys');
@@ -47,7 +63,17 @@ export class Hud {
     this.latch.style.display = names.length ? 'block' : 'none';
   }
 
-  update(s: ShipState, p: PlanetDef, spec: ShipSpec, cam: PerspectiveCamera, dt: number, hint: string, stick: { x: number; y: number } | null) {
+  update(s: ShipState, p: PlanetDef, spec: ShipSpec, cam: PerspectiveCamera, dt: number, hint: string, stick: { x: number; y: number } | null, target: TargetInfo | null = null) {
+    // target: a marker in the direction of its centre, and distance and closing speed
+    if (target) {
+      this.v.copy(target.rel).add(cam.position).project(cam);
+      const visible = this.v.z < 1 && Math.abs(this.v.x) < 1 && Math.abs(this.v.y) < 1;
+      this.tgtMark.style.display = visible ? 'block' : 'none';
+      this.tgtMark.style.left = `${((this.v.x + 1) / 2) * innerWidth}px`;
+      this.tgtMark.style.top = `${((1 - this.v.y) / 2) * innerHeight}px`;
+      (this.tgtMark.firstChild as HTMLElement).textContent = target.name;
+    } else this.tgtMark.style.display = 'none';
+    this.tgtPanel.style.display = target ? 'block' : 'none';
     this.heat.style.opacity = String(Math.min(1, s.heat * 1.6));
     this.heat.style.display = s.heat > 0.05 ? 'block' : 'none';
     this.toastTimer -= dt;
@@ -81,7 +107,13 @@ export class Hud {
     const vH = Math.sqrt(Math.max(0, speed * speed - vUp * vUp));
     this.mode.textContent = MODE_NAME[s.mode];
     this.keys.textContent = hint;
+    this.altK.textContent = p.star ? 'Abstand zur Sonne' : 'Höhe über Grund';
     this.alt.textContent = fmtDist(Math.max(0, s.altitude - spec.groundOffset));
+    this.apPeK.textContent = `Bahn um ${p.name} · Apo · Peri`;
+    if (target) {
+      const c = target.closing;
+      this.tgtV.textContent = `${target.name} · ${fmtDist(target.dist)} · ${c >= 0 ? '→' : '←'} ${Math.abs(c).toFixed(1)} m/s`;
+    }
     this.vs.textContent = `${vUp >= 0 ? '↑' : '↓'} ${Math.abs(vUp).toFixed(1)} m/s`;
     this.spd.textContent = `${speed.toFixed(1)} m/s`;
     this.hs.textContent = `${vH.toFixed(1)} m/s`;

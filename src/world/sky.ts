@@ -116,7 +116,7 @@ export function skyDome(): { mesh: Mesh; set(up: Vector3, sunDir: Vector3, air: 
 }
 
 /** glowing rim of the atmosphere, lit from the sun direction */
-export function atmosphereRim(p: PlanetDef, sunDir: Vector3): { mesh: Mesh; setFade(f: number): void } {
+export function atmosphereRim(p: PlanetDef, sunDir: Vector3): { mesh: Mesh; setFade(f: number): void; setSun(dir: Vector3): void } {
   const a = p.atmosphere!;
   const mat = new ShaderMaterial({
     uniforms: {
@@ -147,5 +147,5 @@ export function atmosphereRim(p: PlanetDef, sunDir: Vector3): { mesh: Mesh; setF
     mat.uniforms.uStrength.value = 1.9 * f;
     m.visible = f > 0.01;
   };
-  return { mesh: m, setFade };
+  return { mesh: m, setFade, setSun: (dir) => mat.uniforms.uSunDir.value.copy(dir) };
 }

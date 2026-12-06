@@ -49,4 +49,6 @@ export interface PlanetDef {
   color(d: Dir, h: number, slope: number): RGB;
   /** forest density, about -1..1 */
   forest(d: Dir): number;
+  /** a star: solid and hot, no ground contact, the ship never lands */
+  star?: boolean;
 }

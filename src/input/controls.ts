@@ -57,8 +57,8 @@ export function modeRequest(mode: Mode, toggleFlight: boolean, toggleFull: boole
 export function hintFor(mode: Mode, b: Bindings, mouse: boolean, name: (code: string) => string): string {
   const n = (a: Action) => name(b[a]);
   const pair = (a: Action, z: Action) => `${n(a)}/${n(z)}`;
-  const general = `${n('toggleFlight')} ${mode === 'flight' ? 'Schweben' : mode === 'landed' ? 'Abheben' : 'Flug'} · ${n('toggleFull')} Ganzkontrolle · ${n('brake')} bremsen`;
-  if (mode === 'landed') return `${n('hUp')} oder ${n('toggleFlight')} abheben · ${n('toggleFull')} Ganzkontrolle · ${n('rescue')} Notruf`;
+  const general = `${n('toggleFlight')} ${mode === 'flight' ? 'Schweben' : mode === 'landed' ? 'Abheben' : 'Flug'} · ${n('toggleFull')} Ganzkontrolle · ${n('brake')} bremsen · ${n('map')} Karte`;
+  if (mode === 'landed') return `${n('hUp')} oder ${n('toggleFlight')} abheben · ${n('toggleFull')} Ganzkontrolle · ${n('map')} Karte · ${n('rescue')} Notruf`;
   if (mode === 'hover')
     return `${n('hFwd')}${n('hLeft')}${n('hBack')}${n('hRight')} bewegen · ${pair('hUp', 'hDown')} hoch/runter · ${pair('hTurnLeft', 'hTurnRight')} drehen${mouse ? ' · Maus drehen/vor' : ''} · ${general}`;
   if (mode === 'flight')
