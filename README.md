@@ -2,7 +2,40 @@
 
 Ein kleines Sonnensystem zum Erkunden, in 3D im Browser. Eine Sonne, dicht darum kreisende kleine Planeten und ein VTOL-Raumschiff. Man startet auf dem Heimatplaneten Grünhafen, hebt ab und fliegt überall hin. Die Schwerkraft folgt Einflusssphären wie in Kerbal Space Program, und eine Karte zeigt die vorhergesagte Flugbahn.
 
-**Stand:** Es gibt Stil-Mockups, das Spiel selbst ist noch nicht gebaut. Was entschieden ist und wie es weitergeht, steht in [plan.md](plan.md).
+**Stand:** Stufe 2, der Flugprototyp, ist gebaut: Grünhafen, der Falke, Schweben und Flug, Schwerkraft, Landen und Schäden. Was entschieden ist und wie es weitergeht, steht in [plan.md](plan.md), der Plan für Stufe 2 in [stufen/2-flugprototyp.md](stufen/2-flugprototyp.md).
+
+## Spiel starten
+
+```bash
+npm install
+npm run dev        # Entwicklungsserver, Adresse steht in der Ausgabe
+npm test           # Tests für Flugmodell und Bahnmechanik
+npm run build      # Typprüfung und Build nach dist/
+```
+
+Im Browser auf „Starten“ klicken. Esc pausiert und öffnet das Menü. Unter „Einstellungen“ lassen sich Eingabe (nur Tastatur oder Maus als Steuerknüppel), alle Tasten sowie Geräusche und Musik einstellen. Die Einstellungen bleiben im Browser gespeichert. Mit `?autostart` an der Adresse startet das Spiel ohne Menü (für automatische Prüfungen).
+
+Standardtasten:
+
+| | Schweben | Flug | Ganzkontrolle |
+|---|---|---|---|
+| W / S | vor / zurück | Nase runter / hoch | Nase runter / hoch |
+| A / D | links / rechts | gieren links / rechts | gieren links / rechts |
+| Q / E | drehen links / rechts | rollen links / rechts | rollen links / rechts |
+| Shift / Strg | steigen / sinken | Schub vor / zurück | – |
+| I K J L U O | – | – | bewegen vor, zurück, links, rechts, hoch, runter |
+
+Caps Lock zusammen mit gedrückten Tasten hält diese fest, zum Beispiel Shift für Dauerschub. Caps Lock allein lässt wieder los. Leertaste: abheben, Schweben ⇄ Flug. V: Ganzkontrolle an/aus. F: bremsen. N: Notruf zurück zum Landeplatz. Maus ziehen: Kamera drehen, Mausrad: Zoom.
+
+## Veröffentlichen
+
+Oliversum läuft online in der Spielesammlung unter `games.elmarhepp.de/games/oliversum/`. Die Spielesammlung (`../games`) hat keinen Build-Schritt, sie liefert eine fertig gebaute Kopie aus:
+
+```bash
+npm run to-games     # baut und kopiert dist/ nach ../games/games/oliversum/
+```
+
+Danach in `../games` committen, pushen und dort `./deploy.sh main elmarhepp` ausführen. Das Startmenü verlinkt deshalb relativ auf `../../index.html` (alle Spiele) und `../../datenschutz.html`; lokal mit `npm run dev` führen diese beiden Links ins Leere.
 
 ## Mockups ansehen
 
@@ -23,6 +56,9 @@ Die Mockups sind nur zum Anschauen. Es gibt keine Steuerung, keine Physik und ke
 ```
 .
 ├── plan.md                 Entscheidungen, Maßstab, Schwerkraftmodell, Architektur, Ausbaustufen
+├── stufen/                 kurzer Plan je Ausbaustufe
+├── index.html              Seite, HUD, Startbild
+├── src/                    das Spiel (TypeScript), Aufbau siehe stufen/2-flugprototyp.md
 └── mockups/
     ├── index.html          Seite, Bedienleiste, HUD, Karte, Stile (CSS)
     ├── js/

@@ -1,0 +1,500 @@
+// Flight model: the ship is a rigid body with spin and inertia. The attitude control only has limited
+// torque: it strives for the attitude the pilot wants, but impacts can throw the ship around.
+// Gear legs are springs, hull points take impulses at their lever arm. Planet frame, no DOM, no WebGL.
+import { Matrix4, Quaternion, Vector3 } from 'three';
+import { airDensity, gravityAt } from '../physics/gravity';
+import { groundNormal, groundRadius, seaRadius, surfaceRadius } from '../physics/ground';
+import { clamp, rng } from '../world/noise';
+import type { PlanetDef } from '../world/types';
+import type { ShipSpec } from './spec';
+
+/** landed: engines off. hover: autopilot holds height and attitude. flight: pilot turns, main engine pushes.
+ *  full: pilot turns and translates on all six axes, no autopilot. */
+export type Mode = 'landed' | 'hover' | 'flight' | 'full';
+export type FlyMode = Exclude<Mode, 'landed'>;
+
+export interface Controls {
+  /** hover: wanted motion; full: thrust. x right, y up, z forward, each -1..1 */
+  move: Vector3;
+  /** turn rate wanted, -1..1: x pitch (+ nose up), y yaw (+ right), z roll (+ right) */
+  turn: Vector3;
+  /** flight: main engine, -1 (reverse) .. 1 */
+  throttle: number;
+  /** brake relative to the planet */
+  match: boolean;
+  /** switch to this mode */
+  request: FlyMode | null;
+}
+
+/** a solid sphere in the planet frame, such as the sun; hot ones damage the ship on touch */
+export interface Obstacle {
+  center: Vector3;
+  radius: number;
+  hot: boolean;
+}
+
+export const noControls = (): Controls => ({ move: new Vector3(), turn: new Vector3(), throttle: 0, match: false, request: null });
+
+export interface ShipState {
+  pos: Vector3;
+  vel: Vector3;
+  rot: Quaternion;
+  /** angular velocity, world frame, rad/s */
+  spin: Vector3;
+  /** hover: wanted forward direction along the ground */
+  heading: Vector3;
+  mode: Mode;
+  gearDown: boolean;
+  gearContact: boolean[];
+  /** hull points left, 0 means destroyed */
+  hull: number;
+  hitCooldown: number;
+  /** seconds of automatic climb after a takeoff */
+  liftTimer: number;
+  /** seconds the attitude control is knocked out after a crash */
+  stun: number;
+  /** landed and at rest: the simulation pauses for the ship */
+  asleep: boolean;
+  still: number;
+  /** linear acceleration from the engines, world frame */
+  thrust: Vector3;
+  /** angular acceleration from the attitude control, ship frame */
+  control: Vector3;
+  /** engine swivel: 0 points back, π/2 points down */
+  nacelle: number;
+  /** height of the ship origin over the ground or the sea surface right below it */
+  altitude: number;
+  /** 0..1, how much of the ship is under water */
+  wet: number;
+  touching: boolean;
+  /** sliding speed of the hull over the ground, for sound */
+  scrape: number;
+  /** 0..1, how close the ship is to a hot obstacle (1 = touching) */
+  heat: number;
+}
+
+export type ShipEvent =
+  | { type: 'mode'; mode: Mode }
+  | { type: 'landed' }
+  | { type: 'takeoff' }
+  | { type: 'touch'; speed: number }
+  | { type: 'bump'; speed: number }
+  | { type: 'hit'; speed: number; hull: number; cause: Cause }
+  | { type: 'splash'; speed: number }
+  | { type: 'destroyed'; speed: number; cause: Cause };
+
+export type Cause = 'ground' | 'sun' | 'water';
+
+export const HULL_MAX = 3;
+
+const _m = new Matrix4();
+const _x = new Vector3();
+const _z = new Vector3();
+
+/** rotation whose local +Y is up and local +Z is fwd (fwd must be perpendicular to up) */
+export function basisQuat(up: Vector3, fwd: Vector3, out = new Quaternion()): Quaternion {
+  _x.crossVectors(up, fwd).normalize();
+  _z.crossVectors(_x, up);
+  _m.makeBasis(_x, up, _z);
+  return out.setFromRotationMatrix(_m);
+}
+
+/** removes the part of v along the unit vector up and normalises; falls back to any perpendicular */
+export function tangent(v: Vector3, up: Vector3): Vector3 {
+  v.addScaledVector(up, -v.dot(up));
+  if (v.lengthSq() < 1e-8) {
+    v.set(1, 0, 0).addScaledVector(up, -up.x);
+    if (v.lengthSq() < 1e-8) v.set(0, 0, 1).addScaledVector(up, -up.z);
+  }
+  return v.normalize();
+}
+
+/** a ship standing on the landing pad, at rest on its gear */
+export function spawnOnPad(p: PlanetDef, spec: ShipSpec): ShipState {
+  const up = new Vector3(p.pad.x, p.pad.y, p.pad.z);
+  const heading = tangent(new Vector3(0, 1, 0), up);
+  const sag = p.g / (spec.gearPoints.length * spec.gearSpring);
+  const pos = up.clone().multiplyScalar(groundRadius(p, up) + spec.groundOffset - sag);
+  return {
+    pos,
+    vel: new Vector3(),
+    rot: basisQuat(up, heading),
+    spin: new Vector3(),
+    heading,
+    mode: 'landed',
+    gearDown: true,
+    gearContact: spec.gearPoints.map(() => true),
+    hull: HULL_MAX,
+    hitCooldown: 0,
+    liftTimer: 0,
+    stun: 0,
+    asleep: true,
+    still: 0,
+    thrust: new Vector3(),
+    control: new Vector3(),
+    nacelle: Math.PI / 2,
+    altitude: spec.groundOffset - sag,
+    wet: 0,
+    touching: true,
+    scrape: 0,
+    heat: 0,
+  };
+}
+
+// scratch objects, so a step allocates nothing
+const up = new Vector3(), right = new Vector3(), g = new Vector3(), cmd = new Vector3(), horiz = new Vector3(), acc = new Vector3();
+const shipUp = new Vector3(), dHat = new Vector3(), tb = new Vector3(), ctrl = new Vector3(), wB = new Vector3();
+const arm = new Vector3(), wp = new Vector3(), dir = new Vector3(), n = new Vector3(), vp = new Vector3(), vt = new Vector3();
+const F = new Vector3(), tmp = new Vector3(), tmp2 = new Vector3(), corrN = new Vector3();
+const qa = new Quaternion(), qb = new Quaternion(), qInv = new Quaternion(), qe = new Quaternion(), ident = new Quaternion();
+const kick = rng(7);
+
+/** inverse inertia applied to a world-frame vector */
+function invInertia(s: ShipState, spec: ShipSpec, v: Vector3, out: Vector3): Vector3 {
+  out.copy(v).applyQuaternion(qInv);
+  out.x /= spec.inertia.x;
+  out.y /= spec.inertia.y;
+  out.z /= spec.inertia.z;
+  return out.applyQuaternion(s.rot);
+}
+
+/** limits an angular acceleration given in the ship frame to what the attitude control can do */
+function limitControl(a: Vector3, spec: ShipSpec): Vector3 {
+  a.x = clamp(a.x, -spec.controlAccel.x, spec.controlAccel.x);
+  a.y = clamp(a.y, -spec.controlAccel.y, spec.controlAccel.y);
+  a.z = clamp(a.z, -spec.controlAccel.z, spec.controlAccel.z);
+  return a;
+}
+
+/** advances the ship by dt seconds; returns what happened */
+export function step(s: ShipState, c: Controls, p: PlanetDef, spec: ShipSpec, dt: number, obstacles: Obstacle[] = []): ShipEvent[] {
+  const ev: ShipEvent[] = [];
+  s.hitCooldown = Math.max(0, s.hitCooldown - dt);
+  s.liftTimer = Math.max(0, s.liftTimer - dt);
+  s.stun = Math.max(0, s.stun - dt);
+  up.copy(s.pos).normalize();
+
+  // ---------- mode changes ----------
+  let req = c.request;
+  if (s.mode === 'landed' && !req && c.move.y > 0.1) req = 'hover';
+  if (req && req !== s.mode) {
+    const wasLanded = s.mode === 'landed';
+    s.mode = wasLanded && req === 'flight' ? 'hover' : req;
+    if (s.mode === 'hover') tangent(s.heading.set(0, 0, 1).applyQuaternion(s.rot), up);
+    if (wasLanded) {
+      s.asleep = false;
+      s.still = 0;
+      if (s.mode === 'hover') s.liftTimer = 1.2;
+      ev.push({ type: 'takeoff' });
+    }
+    ev.push({ type: 'mode', mode: s.mode });
+  }
+
+  s.thrust.set(0, 0, 0);
+  s.control.set(0, 0, 0);
+  if (s.asleep) return ev;
+
+  qInv.copy(s.rot).invert();
+  gravityAt(p, s.pos, g);
+  const groundAlt = s.pos.length() - groundRadius(p, up);
+  s.altitude = s.pos.length() - surfaceRadius(p, up);
+  const overWater = s.altitude < groundAlt - 1e-6;
+  const thrust = s.thrust;
+  ctrl.set(0, 0, 0); // ship frame
+  wB.copy(s.spin).applyQuaternion(qInv);
+  shipUp.set(0, 1, 0).applyQuaternion(s.rot);
+
+  if (s.mode === 'hover') {
+    s.heading.applyAxisAngle(up, -c.turn.y * spec.maxRate.y * dt);
+    tangent(s.heading, up);
+    right.crossVectors(s.heading, up);
+    const height = s.altitude - spec.groundOffset;
+    // landing aid: slower descent near the ground, settle gently when almost down
+    const maxDown = clamp(height * 0.5, 1.5, spec.climbSpeed);
+    let vy = c.move.y >= 0 ? c.move.y * spec.climbSpeed : c.move.y * maxDown;
+    if (c.move.y === 0 && s.liftTimer > 0) vy = 4;
+    else if (c.move.y === 0 && height < 0.6 && !overWater) vy = -0.8;
+    horiz
+      .copy(s.heading).multiplyScalar(c.move.z * spec.hoverSpeed)
+      .addScaledVector(right, c.move.x * spec.hoverSpeed)
+      .addScaledVector(up, vy);
+    // wanted thrust = velocity error · gain − gravity; vertical part first, the rest for the horizontal
+    cmd.copy(horiz).sub(s.vel).multiplyScalar(spec.hoverGain).sub(g);
+    const av = clamp(cmd.dot(up), 0, spec.hoverAccel);
+    horiz.copy(cmd).addScaledVector(up, -cmd.dot(up));
+    const maxH = Math.sqrt(spec.hoverAccel * spec.hoverAccel - av * av);
+    if (horiz.length() > maxH) horiz.setLength(maxH);
+    cmd.copy(up).multiplyScalar(av).add(horiz);
+
+    // attitude the autopilot strives for: level, heading, tilted along the wanted thrust.
+    // Once a leg touches while setting down it follows the slope, so the other legs reach the ground too.
+    if (s.gearContact.some(Boolean) && c.move.y <= 0 && s.liftTimer === 0) {
+      groundNormal(p, up, n);
+      basisQuat(n, tangent(tmp2.copy(s.heading), n), qa);
+    } else basisQuat(up, s.heading, qa);
+    const mag = cmd.length();
+    if (mag > 0.01) {
+      dHat.copy(cmd).divideScalar(mag);
+      qb.setFromUnitVectors(up, dHat);
+      const tilt = up.angleTo(dHat);
+      if (tilt > spec.maxTilt) qb.slerpQuaternions(ident, qb.clone(), spec.maxTilt / tilt);
+      qa.premultiply(qb);
+      // the engines push along the ship's up axis, swivelling a little towards the wanted direction
+      const off = shipUp.angleTo(dHat);
+      tmp.copy(dHat);
+      if (off > spec.thrustVectoring) {
+        qb.setFromUnitVectors(shipUp, dHat);
+        qb.slerpQuaternions(ident, qb.clone(), spec.thrustVectoring / off);
+        tmp.copy(shipUp).applyQuaternion(qb);
+      }
+      thrust.copy(tmp).multiplyScalar(Math.min(spec.hoverAccel, mag * Math.max(0, tmp.dot(dHat))));
+    }
+    // PD control towards that attitude, as an angular acceleration in the ship frame
+    qe.copy(qa).multiply(qInv);
+    if (qe.w < 0) qe.set(-qe.x, -qe.y, -qe.z, -qe.w);
+    const sinHalf = Math.sqrt(Math.max(0, 1 - qe.w * qe.w));
+    const angle = 2 * Math.acos(clamp(qe.w, -1, 1));
+    tmp.set(qe.x, qe.y, qe.z);
+    if (sinHalf > 1e-6) tmp.multiplyScalar(angle / sinHalf);
+    else tmp.multiplyScalar(2);
+    ctrl.copy(tmp).multiplyScalar(spec.attitudeKp).addScaledVector(s.spin, -spec.attitudeKd).applyQuaternion(qInv);
+  } else if (s.mode === 'flight' || s.mode === 'full') {
+    // the pilot sets turn rates, the control holds them (and stops the spin without input)
+    ctrl
+      .set(-c.turn.x * spec.maxRate.x, -c.turn.y * spec.maxRate.y, c.turn.z * spec.maxRate.z)
+      .sub(wB)
+      .multiplyScalar(4);
+    if (s.mode === 'flight') tb.set(0, 0, c.throttle > 0 ? c.throttle * spec.mainAccel : c.throttle * spec.rcsAccel);
+    else
+      tb.set(
+        -c.move.x * spec.rcsAccel,
+        c.move.y > 0 ? c.move.y * spec.hoverAccel : c.move.y * spec.rcsAccel,
+        c.move.z > 0 ? c.move.z * spec.mainAccel : c.move.z * spec.rcsAccel,
+      );
+    thrust.copy(tb).applyQuaternion(s.rot);
+  }
+  limitControl(ctrl, spec);
+  if (s.stun > 0) ctrl.multiplyScalar(0.12);
+  s.control.copy(ctrl);
+
+  if (c.match && s.mode !== 'landed') {
+    const v = s.vel.length();
+    if (v > 1e-3) thrust.addScaledVector(s.vel, -Math.min(spec.rcsAccel, v / dt) / v);
+  }
+
+  // engine swivel follows the thrust in the ship frame
+  tb.copy(thrust).applyQuaternion(qInv);
+  if (s.mode === 'landed') s.nacelle = Math.PI / 2;
+  else if (tb.lengthSq() > 0.25) s.nacelle = clamp(Math.atan2(tb.y, Math.max(0, tb.z)), 0, Math.PI / 2);
+  else if (s.mode === 'flight') s.nacelle = 0;
+
+  // ---------- integrate (semi-implicit Euler keeps orbits stable) ----------
+  const seaAlt = s.pos.length() - p.radius - (p.seaLevel ?? 0);
+  const rho = airDensity(p, seaAlt);
+  const drag = p.atmosphere ? p.atmosphere.drag * rho : 0;
+  acc.copy(thrust).add(g).addScaledVector(s.vel, -drag);
+  s.vel.addScaledVector(acc, dt);
+  s.spin.addScaledVector(tmp.copy(ctrl).applyQuaternion(s.rot), dt);
+  s.spin.multiplyScalar(1 - 0.1 * rho * dt);
+
+  s.gearDown = s.mode !== 'flight' && s.altitude < spec.gearAltitude;
+  s.touching = false;
+  s.scrape = 0;
+  let gearTouch = 0;
+  if (groundAlt < 40) gearTouch = collide(s, p, spec, ev, dt);
+  else s.gearContact.fill(false);
+  if (s.hull > 0 && p.seaLevel !== null) water(s, p, spec, ev, dt);
+  s.heat = 0;
+  for (const o of obstacles) collideSphere(s, spec, o, ev);
+
+  s.pos.addScaledVector(s.vel, dt);
+  const w = s.spin.length();
+  if (w > 1e-9) s.rot.premultiply(qa.setFromAxisAngle(tmp.copy(s.spin).divideScalar(w), w * dt)).normalize();
+
+  // ---------- landing and rest ----------
+  const noInput = c.move.lengthSq() === 0 && c.throttle === 0;
+  const wantsDown = s.mode === 'hover' ? c.move.y <= 0 : s.mode === 'full' && noInput;
+  if (wantsDown && s.liftTimer === 0 && gearTouch >= 2 && s.vel.length() < spec.landSpeed) {
+    s.mode = 'landed';
+    ev.push({ type: 'landed' }, { type: 'mode', mode: 'landed' });
+  }
+  if (s.mode === 'landed' && s.vel.length() < 0.12 && s.spin.length() < 0.05 && gearTouch >= 2) {
+    s.still += dt;
+    if (s.still > 0.8) {
+      s.asleep = true;
+      s.vel.set(0, 0, 0);
+      s.spin.set(0, 0, 0);
+    }
+  } else s.still = 0;
+  return ev;
+}
+
+/** a hard impact: costs a hull point, or the whole ship when it is too fast */
+function hit(s: ShipState, spec: ShipSpec, speed: number, ev: ShipEvent[], cause: Cause = 'ground', destroyAt = spec.destroySpeed) {
+  if (s.hull === 0) return;
+  if (speed >= destroyAt) {
+    s.hull = 0;
+    ev.push({ type: 'destroyed', speed, cause });
+    return;
+  }
+  if (s.hitCooldown > 0) return;
+  s.hull = Math.max(0, s.hull - 1);
+  s.hitCooldown = 1;
+  // knocked silly: the control is out for a moment and the ship tumbles
+  s.stun = Math.min(2.5, 0.2 * speed);
+  const k = Math.min(2.2, speed * 0.08);
+  s.spin.add(tmp2.set(kick() - 0.5, kick() - 0.5, kick() - 0.5).normalize().multiplyScalar(k));
+  ev.push({ type: 'hit', speed, hull: s.hull, cause });
+  if (s.hull === 0) ev.push({ type: 'destroyed', speed, cause });
+}
+
+/**
+ * The sea is no ground: it brakes like the air, only much harder (and harder the faster the ship is),
+ * for the part of the ship that is under water. Hitting the water fast still hurts.
+ */
+function water(s: ShipState, p: PlanetDef, spec: ShipSpec, ev: ShipEvent[], dt: number) {
+  const R = seaRadius(p);
+  if (s.pos.length() - R > 25) {
+    s.wet = 0;
+    return;
+  }
+  let under = 0, total = 0;
+  for (const lp of spec.hullPoints) {
+    total++;
+    if (arm.copy(lp).applyQuaternion(s.rot).add(s.pos).length() < R) under++;
+  }
+  for (const lp of spec.gearPoints) {
+    if (!s.gearDown) continue;
+    total++;
+    if (arm.copy(lp).applyQuaternion(s.rot).add(s.pos).length() < R) under++;
+  }
+  const wet = under / total;
+  if (wet > 0 && s.wet === 0) {
+    const down = -s.vel.dot(tmp.copy(s.pos).normalize());
+    if (down > spec.waterHitSpeed) hit(s, spec, down, ev, 'water', spec.waterDestroySpeed);
+    else if (down > 1) ev.push({ type: 'splash', speed: down });
+  }
+  s.wet = wet;
+  if (wet === 0) return;
+  const k = wet * (spec.waterDrag + spec.waterDragQuad * s.vel.length());
+  s.vel.divideScalar(1 + k * dt); // implicit, stays stable however strong
+  s.spin.divideScalar(1 + wet * 2.5 * dt);
+}
+
+/** impulse at the contact point (lever arm `arm`, normal `n`, point velocity `vp`); returns the sliding speed */
+function impulse(s: ShipState, spec: ShipSpec, vn: number, bounce: number, mu: number): number {
+  tmp.crossVectors(arm, n);
+  const k = 1 + n.dot(tmp2.crossVectors(invInertia(s, spec, tmp, tmp2), arm));
+  const j = (-(1 + bounce) * vn) / k;
+  F.copy(n).multiplyScalar(j);
+  vt.copy(vp).addScaledVector(n, -vn);
+  const vtl = vt.length();
+  if (vtl > 1e-4) {
+    vt.divideScalar(vtl);
+    tmp.crossVectors(arm, vt);
+    const kt = 1 + vt.dot(tmp2.crossVectors(invInertia(s, spec, tmp, tmp2), arm));
+    F.addScaledVector(vt, -Math.min(mu * j, vtl / kt));
+  }
+  s.vel.add(F);
+  s.spin.add(invInertia(s, spec, tmp.crossVectors(arm, F), tmp2));
+  return vtl;
+}
+
+/** ground contact of gear and hull; returns how many gear legs touch */
+function collide(s: ShipState, p: PlanetDef, spec: ShipSpec, ev: ShipEvent[], dt: number): number {
+  let gearTouch = 0, deepest = 0;
+  const pointVel = () => vp.crossVectors(s.spin, arm).add(s.vel);
+  const probe = (lp: Vector3) => {
+    arm.copy(lp).applyQuaternion(s.rot);
+    wp.copy(arm).add(s.pos);
+    const r = wp.length();
+    dir.copy(wp).divideScalar(r);
+    return groundRadius(p, dir) - r;
+  };
+
+  // gear legs: springs with damping and friction
+  spec.gearPoints.forEach((lp, i) => {
+    const pen = s.gearDown ? probe(lp) : -1;
+    if (pen <= 0) {
+      s.gearContact[i] = false;
+      return;
+    }
+    gearTouch++;
+    groundNormal(p, dir, n);
+    const vn = pointVel().dot(n);
+    if (!s.gearContact[i]) {
+      if (-vn > spec.safeGearSpeed) hit(s, spec, -vn, ev);
+      else if (-vn > 0.8) ev.push({ type: 'touch', speed: -vn });
+      s.gearContact[i] = true;
+    }
+    if (pen > spec.gearTravel) {
+      // bottomed out: the leg hits like the hull
+      if (vn < 0) {
+        if (-vn > spec.safeGearSpeed) hit(s, spec, -vn, ev);
+        impulse(s, spec, vn, 0.05, spec.gearFriction);
+      }
+      if (pen - spec.gearTravel > deepest) {
+        deepest = pen - spec.gearTravel;
+        corrN.copy(n);
+      }
+    }
+    pointVel();
+    const vn2 = vp.dot(n);
+    const fn = Math.max(0, spec.gearSpring * pen - spec.gearDamping * vn2);
+    F.copy(n).multiplyScalar(fn);
+    vt.copy(vp).addScaledVector(n, -vn2);
+    const vtl = vt.length();
+    if (vtl > 1e-4) F.addScaledVector(vt, -Math.min(spec.gearFriction * fn, vtl * 8) / vtl);
+    s.vel.addScaledVector(F, dt);
+    s.spin.addScaledVector(invInertia(s, spec, tmp.crossVectors(arm, F), tmp2), dt);
+  });
+
+  // hull: hard contacts with impulses at the lever arm, so a crash sets the ship spinning
+  for (const lp of spec.hullPoints) {
+    const pen = probe(lp);
+    if (pen <= 0) continue;
+    groundNormal(p, dir, n);
+    const vn = pointVel().dot(n);
+    if (pen > deepest) {
+      deepest = pen;
+      corrN.copy(n);
+    }
+    if (vn >= 0) continue;
+    if (-vn > spec.safeHullSpeed) hit(s, spec, -vn, ev);
+    else if (-vn > 1) ev.push({ type: 'bump', speed: -vn });
+    s.scrape = Math.max(s.scrape, impulse(s, spec, vn, spec.hullBounce, spec.hullFriction));
+  }
+  // push out of the ground
+  if (deepest > 0) s.pos.addScaledVector(corrN, deepest * 0.8);
+  s.touching = gearTouch > 0 || deepest > 0;
+  return gearTouch;
+}
+
+/** contact with a solid sphere: nothing passes through; a hot sphere burns the hull on every touch */
+function collideSphere(s: ShipState, spec: ShipSpec, o: Obstacle, ev: ShipEvent[]) {
+  const d = tmp.copy(s.pos).sub(o.center).length();
+  if (o.hot) s.heat = Math.max(s.heat, clamp(1 - (d - o.radius - 100) / 3000, 0, 1));
+  if (d > o.radius + 20) return;
+  let deepest = 0;
+  for (const lp of [...spec.hullPoints, ...spec.gearPoints]) {
+    arm.copy(lp).applyQuaternion(s.rot);
+    wp.copy(arm).add(s.pos).sub(o.center);
+    const dist = wp.length();
+    const pen = o.radius - dist;
+    if (pen <= 0) continue;
+    n.copy(wp).divideScalar(dist);
+    const vn = vp.crossVectors(s.spin, arm).add(s.vel).dot(n);
+    if (pen > deepest) {
+      deepest = pen;
+      corrN.copy(n);
+    }
+    if (vn < 0) {
+      if (-vn > spec.safeHullSpeed) hit(s, spec, -vn, ev, o.hot ? 'sun' : 'ground');
+      impulse(s, spec, vn, 0.3, 0.3);
+    }
+  }
+  if (deepest > 0) {
+    if (o.hot) hit(s, spec, Math.max(5, s.vel.length()), ev, 'sun');
+    s.pos.addScaledVector(corrN, deepest);
+  }
+}

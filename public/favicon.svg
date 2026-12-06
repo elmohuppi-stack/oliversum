@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1a3a" />
+      <stop offset="100%" stop-color="#02030c" />
+    </linearGradient>
+    <radialGradient id="planet" cx="0.38" cy="0.35" r="0.7">
+      <stop offset="0%" stop-color="#8fd46a" />
+      <stop offset="55%" stop-color="#3d8a42" />
+      <stop offset="100%" stop-color="#0f3f6e" />
+    </radialGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#bg)" />
+  <circle cx="12" cy="12" r="1" fill="#fff" opacity="0.8" />
+  <circle cx="52" cy="50" r="1" fill="#fff" opacity="0.6" />
+  <circle cx="54" cy="18" r="1.2" fill="#ffd27a" />
+  <circle cx="30" cy="36" r="17" fill="url(#planet)" />
+  <circle cx="30" cy="36" r="18.5" fill="none" stroke="#7cc0ff" stroke-opacity="0.45" stroke-width="2" />
+  <path d="M40 22 l10 -8 l-3 7 l7 1 z" fill="#d8b02a" />
+  <path d="M42 22 l6 -5" stroke="#cfd6de" stroke-width="2.4" stroke-linecap="round" />
+</svg>

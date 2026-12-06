@@ -24,10 +24,8 @@ Vorbilder für das Spielgefühl sind Outer Wilds (kleines, handgemachtes System,
 | Spielmodi | *Standard*: ein von Hand gepflegtes System. *Multiversum*: System und Planeten aus einem Seed, jedes Mal neu. |
 | Zu Fuß | kommt später (Astronaut). Die Architektur ist von Anfang an darauf ausgelegt. |
 | Treibstoff | begrenzt. Stationen haben einen eigenen Vorrat, später auch Sammeln, Herstellung und Aufträge. |
-
-**Noch offen:**
-- Welcher Schiffsentwurf? Zur Wahl stehen Falke, Kranich, Pfeil und Hornisse, siehe Mockups. Später ist auch mehr als ein Schiff denkbar.
-- JavaScript oder TypeScript für das Spiel. Die Empfehlung ist TypeScript, sobald die Bahnmechanik Tests bekommt.
+| Schiff | **Falke** ist das Hauptschiff. Weitere Schiffe (eigene Ideen) kommen später dazu. |
+| Sprache | **TypeScript** für das Spiel. Die Mockups bleiben JavaScript. |
 
 ## 3. Maßstab und System
 
@@ -35,25 +33,27 @@ Alle Zahlen sind Startwerte und werden beim Spielen nachgestimmt.
 
 | Größe | Wert |
 |---|---|
-| Sonne | Radius 500 m, GM = 5,64 · 10⁶ m³/s² |
-| Planeten | Radius 100–300 m, Oberflächenschwerkraft 5–12 m/s² |
-| Monde | Radius 40–80 m |
-| Bahnradien | etwa 2 bis 10,5 km |
-| Umlaufzeiten | etwa 4,5 Minuten (innen) bis 50 Minuten (außen) |
-| Flug zum Nachbarplaneten | 1–2 Minuten bei bis zu 200 m/s, Hohmann-Transfer Grünhafen → Dünenkamm: 8:16 |
+| Sonne | Radius 5 000 m, GM = 5,64 · 10⁸ m³/s² |
+| Planeten | Radius 1 000–3 000 m, Oberflächenschwerkraft 5–12 m/s² |
+| Monde | Radius 400–800 m |
+| Bahnradien | etwa 20 bis 105 km |
+| Umlaufzeiten | etwa 12,5 Minuten (innen) bis 2,5 Stunden (außen) |
+| Flug zum Nachbarplaneten | 20 km: knapp 2 Minuten bei 200 m/s; Hohmann-Transfer Grünhafen → Dünenkamm: etwa 26 Minuten, also nur mit Zeitraffer sinnvoll |
+
+Nach dem ersten Ausprobieren wurde alles zehnmal größer (6.12.2026). Schiff, Bäume und Gebäude behalten ihre echte Größe, die Schwerkraft an jeder Oberfläche bleibt gleich (GM also hundertmal größer). Damit werden Bahngeschwindigkeiten etwa dreimal, Umlaufzeiten etwa dreimal so groß. Für Stufe 3 heißt das: Zeitraffer oder schnellere Antriebe einplanen.
 
 **Das Standard-System** (Arbeitsstand, in den Mockups so umgesetzt):
 
 | Körper | Art | Radius | Bahn | Besonderheit |
 |---|---|---|---|---|
-| Sonne | Stern | 500 m | – | leuchtend, zu nah heran beschädigt das Schiff |
-| Glutstein | Vulkanplanet | 110 m | 2,0 km | Lavaseen, drei Vulkane, rauchige Atmosphäre |
-| Grünhafen | Heimatplanet | 260 m | 4,2 km | Meere, Wälder, Berge, Landeplatz mit Tankstation, Wohnkuppeln, Antenne |
-| Kiesel | Mond von Grünhafen | 55 m | 650 m um Grünhafen | Kraterlandschaft |
-| Dünenkamm | Wüstenplanet | 200 m | 6,2 km | Tafelberge mit Gesteinsschichten, Canyons, Dünenfelder |
-| Frostkern | Eisplanet | 170 m | 8,2 km | Gletscherspalten, Eisnadeln, sechs Geysire |
-| Ringfels | Ringplanet | 240 m | 10,5 km | Hochebenen, Ringsystem mit Lücke |
-| Wanderer | Komet | 30 m | Ellipse, a = 6,8 km, e = 0,66, geneigt | Schweif zeigt von der Sonne weg |
+| Sonne | Stern | 5 000 m | – | leuchtend, zu nah heran beschädigt das Schiff |
+| Glutstein | Vulkanplanet | 1 100 m | 20 km | Lavaseen, drei Vulkane, rauchige Atmosphäre |
+| Grünhafen | Heimatplanet | 2 600 m | 42 km | Meere, Wälder, Berge, Landeplatz mit Tankstation, Wohnkuppeln, Antenne |
+| Kiesel | Mond von Grünhafen | 550 m | 6,5 km um Grünhafen | Kraterlandschaft |
+| Dünenkamm | Wüstenplanet | 2 000 m | 62 km | Tafelberge mit Gesteinsschichten, Canyons, Dünenfelder |
+| Frostkern | Eisplanet | 1 700 m | 82 km | Gletscherspalten, Eisnadeln, sechs Geysire |
+| Ringfels | Ringplanet | 2 400 m | 105 km | Hochebenen, Ringsystem mit Lücke |
+| Wanderer | Komet | 300 m | Ellipse, a = 68 km, e = 0,66, geneigt | Schweif zeigt von der Sonne weg |
 
 ## 4. Schwerkraft und Bahnen
 
@@ -64,8 +64,8 @@ Alle Zahlen sind Startwerte und werden beim Spielen nachgestimmt.
 - Das Schiff rechnet immer im Bezugssystem seines aktuellen Körpers. Beim Übertritt werden Position und Geschwindigkeit umgerechnet, ohne Sprung.
 - Ohne Schub läuft das Schiff „auf Schienen“ auf seinem Kegelschnitt, ohne Drift. Mit Schub oder in Bodennähe wird numerisch integriert und danach die Bahn neu bestimmt.
 - Rechenschwäche großer Zahlen wird vermieden: gerechnet wird relativ zum aktuellen Körper, gezeichnet relativ zur Kamera („floating origin“).
-- Planeten mit Atmosphäre bremsen mit etwas Luftwiderstand. Das hilft beim Landen.
-- Bekannter Nachteil: Am Rand einer Sphäre springt die Beschleunigung. Bei unseren Größen fällt das kaum auf.
+- Planeten mit Atmosphäre bremsen mit etwas Luftwiderstand. Das hilft beim Landen. Wasser bremst genauso, nur viel stärker; es ist kein Boden.
+- Bekannter Nachteil: Am Rand einer Sphäre springt die Beschleunigung, weil die Anziehung des einen Körpers wegfällt und die des anderen dazukommt. Position und Geschwindigkeit bleiben dabei stetig, nur die Krümmung der Bahn knickt. Bei Grünhafen (Sphäre etwa 17 km) beträgt der Sprung etwa 0,2 bis 0,5 m/s², also 1 bis 3 % des Haupttriebwerks. Das ist relativ mehr als in KSP, weil unser System so dicht ist, im Spiel aber nicht zu spüren. Und weil Spiel und Vorhersage dasselbe Modell rechnen, stimmt die Vorhersage trotzdem exakt.
 
 **Karte (Taste M):**
 - Draufsicht auf das System mit Planetenbahnen und Einflusssphären.
@@ -83,11 +83,13 @@ Alle Zahlen sind Startwerte und werden beim Spielen nachgestimmt.
 - **Schäden:** Eine harte Landung oder ein Flug in die Sonne beschädigt die Hülle. Nach drei Treffern startet man am letzten Landeplatz neu. Es gibt kein Game Over.
 - **Treibstoff:** begrenzter Tank. Schub verbraucht Treibstoff, Schweben in Bodennähe wenig. Eine kleine Notreserve und ein Notruf (zurück zur Basis, Entdeckungen bleiben erhalten) verhindern, dass man hilflos treibt. Begrenzter Treibstoff lässt sich in den Einstellungen abschalten.
 - **Entwürfe in den Mockups:**
-  - **Falke** (Mehrzweck): Deltaflügel, zwei schwenkbare Gondeln
+  - **Falke** (Mehrzweck, **Hauptschiff**): Deltaflügel, zwei schwenkbare Gondeln
   - **Kranich** (Transport und Rettung): hoher gerader Flügel, Mantelpropeller, T-Leitwerk, Laderampe
   - **Pfeil** (Abfangjäger): Nurflügler mit Hubgebläsen und Haupttriebwerk, V-Leitwerk
   - **Hornisse** (kompakt): vier schwenkbare Gondeln, Kufen
-- **Steuerung (Entwurf):** W/S Schub, Maus lenken, Q/E rollen, Leertaste wechselt Schweben und Flug, F gleicht die Geschwindigkeit an, M Karte.
+- Gebaut wird zuerst nur der Falke. Kranich, Pfeil und Hornisse bleiben Entwürfe. Weitere Schiffe kommen später, das Flugmodell soll dafür Werte je Schiff (Masse, Schub, Gondeln) aus Daten lesen.
+- **Steuerung (Stand Stufe 2, noch zum Ausprobieren):** Standard ist nur Tastatur, wahlweise Maus als Steuerknüppel. Alle Tasten sind änderbar. Belegung siehe README. Drei Modi: Schweben (Autopilot), Flug (Pilot) und Ganzkontrolle (sechs Achsen von Hand). F bremst (später: Geschwindigkeit an das Ziel angleichen), N Notruf, später M Karte. Hinweis: Unter Windows schließt Strg+W den Browser-Tab. Wer dort spielt, sollte „sinken“ umbelegen.
+- **Physik des Schiffs:** Starrkörper mit Trägheit. Die Lageregelung strebt die gewünschte Lage an, ist aber nicht daran gekoppelt: Stöße wirbeln das Schiff herum, das Fahrwerk federt.
 
 ## 6. Oberflächen
 
@@ -116,8 +118,8 @@ So angelegt, dass spätere Stufen nichts umbauen müssen:
 - **Bahnmechanik als reine Funktionen** (Kepler, Einflussradien, Kegelschnitt aus Zustand und zurück, Vorhersage), damit sie sich gut testen lassen.
 
 **Technik:**
-- Vite als Entwicklungsserver und für das Build, Three.js aus npm, ES-Module.
-- Vitest für die Bahnmechanik.
+- Vite als Entwicklungsserver und für das Build, Three.js aus npm, ES-Module, TypeScript (strict).
+- Vitest für die Bahnmechanik. `tsc --noEmit` prüft die Typen, Vite selbst übersetzt nur.
 - Nichts von fremden Servern laden: Schriften und Bibliotheken werden mit ausgeliefert. Das gilt auch, wenn das Spiel in der Spielesammlung erscheint.
 - Speichern (Entdeckungen, Einstellungen) im `localStorage`.
 
@@ -125,13 +127,13 @@ Mögliche Ordnerstruktur:
 
 ```
 src/
-  main.js            Start, Schleife
+  main.ts            Start, Schleife
   orbit/             Kepler, SOI, Vorhersage (getestet)
   world/             System-Daten, Generator (Multiversum), Planeten-Meshes, Kacheln
   physics/           Bezugssysteme, Integration, Bodenkollision
   ship/              Modell, Flugmodell, Treibstoff
   ui/                HUD, Karte, Logbuch, Menüs
-  systems/standard.js
+  systems/standard.ts
 ```
 
 ## 10. Ausbaustufen
@@ -139,7 +141,7 @@ src/
 Jede Stufe bekommt vor dem Bauen einen eigenen, kurzen Plan.
 
 1. ✅ **Stil-Mockups** (`mockups/`): drei Stile, fünf Ansichten, vier Schiffsentwürfe, Planeten-Markierungen. Stil C ist gewählt.
-2. **Flugprototyp:** Vite-Projekt, ein Planet, Schiff mit Schweben und Flug, Schwerkraft, Bodenkollision, Landen.
+2. ✅ **Flugprototyp:** Vite-Projekt, ein Planet, Schiff mit Schweben und Flug, Schwerkraft, Bodenkollision, Landen. Plan und Umfang: [stufen/2-flugprototyp.md](stufen/2-flugprototyp.md).
 3. **Standard-System:** alle Körper mit Bahnen, Einflusssphären und Übertritten, Karte mit vorhergesagter Flugbahn, Tag und Nacht, HUD, Logbuch.
 4. **Treibstoff und Stationen** mit eigenem Vorrat, Notruf.
 5. **Multiversum-Generator.**

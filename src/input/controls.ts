@@ -1,0 +1,67 @@
+// Turns pressed keys and the mouse stick into ship controls, depending on the ship's mode.
+import { clamp } from '../world/noise';
+import type { Controls, FlyMode, Mode } from '../ship/flight';
+import type { Action, Bindings } from './bindings';
+
+export interface Stick {
+  x: number;
+  /** + = pulled back */
+  y: number;
+}
+
+const DEAD = 0.06;
+const dead = (v: number) => (Math.abs(v) < DEAD ? 0 : (v - Math.sign(v) * DEAD) / (1 - DEAD));
+
+/**
+ * Fills c from the keys (and the mouse stick, if given).
+ * Hover / landed: keys move the ship, the stick turns it (x) and moves it forward and back (y).
+ * Flight and full control: the stick is a pilot's stick, x rolls, pulling back raises the nose.
+ */
+export function readControls(mode: Mode, isDown: (code: string) => boolean, b: Bindings, stick: Stick | null, invert: boolean, c: Controls): Controls {
+  const k = (a: Action) => (isDown(b[a]) ? 1 : 0);
+  const sx = stick ? dead(stick.x) : 0;
+  const sy = stick ? dead(stick.y) * (invert ? -1 : 1) : 0;
+  c.move.set(0, 0, 0);
+  c.turn.set(0, 0, 0);
+  c.throttle = 0;
+  c.match = k('brake') === 1;
+  if (mode === 'hover' || mode === 'landed') {
+    c.move.set(k('hRight') - k('hLeft'), k('hUp') - k('hDown'), clamp(k('hFwd') - k('hBack') - sy, -1, 1));
+    c.turn.y = clamp(k('hTurnRight') - k('hTurnLeft') + sx, -1, 1);
+  } else if (mode === 'flight') {
+    c.throttle = k('fThrust') - k('fReverse');
+    c.turn.set(
+      clamp(k('fPitchUp') - k('fPitchDown') + sy, -1, 1),
+      k('fYawRight') - k('fYawLeft'),
+      clamp(k('fRollRight') - k('fRollLeft') + sx, -1, 1),
+    );
+  } else {
+    c.move.set(k('gRight') - k('gLeft'), k('gUp') - k('gDown'), k('gFwd') - k('gBack'));
+    c.turn.set(
+      clamp(k('gPitchUp') - k('gPitchDown') + sy, -1, 1),
+      k('gYawRight') - k('gYawLeft'),
+      clamp(k('gRollRight') - k('gRollLeft') + sx, -1, 1),
+    );
+  }
+  return c;
+}
+
+/** the mode a mode key asks for, or null */
+export function modeRequest(mode: Mode, toggleFlight: boolean, toggleFull: boolean, lastFly: FlyMode): FlyMode | null {
+  if (toggleFull) return mode === 'full' ? (lastFly === 'full' ? 'hover' : lastFly) : 'full';
+  if (toggleFlight) return mode === 'flight' ? 'hover' : mode === 'full' ? 'hover' : mode === 'landed' ? 'hover' : 'flight';
+  return null;
+}
+
+/** short key hint for the HUD */
+export function hintFor(mode: Mode, b: Bindings, mouse: boolean, name: (code: string) => string): string {
+  const n = (a: Action) => name(b[a]);
+  const pair = (a: Action, z: Action) => `${n(a)}/${n(z)}`;
+  const general = `${n('toggleFlight')} ${mode === 'flight' ? 'Schweben' : mode === 'landed' ? 'Abheben' : 'Flug'} · ${n('toggleFull')} Ganzkontrolle · ${n('brake')} bremsen`;
+  if (mode === 'landed') return `${n('hUp')} oder ${n('toggleFlight')} abheben · ${n('toggleFull')} Ganzkontrolle · ${n('rescue')} Notruf`;
+  if (mode === 'hover')
+    return `${n('hFwd')}${n('hLeft')}${n('hBack')}${n('hRight')} bewegen · ${pair('hUp', 'hDown')} hoch/runter · ${pair('hTurnLeft', 'hTurnRight')} drehen${mouse ? ' · Maus drehen/vor' : ''} · ${general}`;
+  if (mode === 'flight')
+    return `${pair('fThrust', 'fReverse')} Schub · ${pair('fPitchDown', 'fPitchUp')} nicken · ${pair('fYawLeft', 'fYawRight')} gieren · ${pair('fRollLeft', 'fRollRight')} rollen${mouse ? ' · Maus Knüppel' : ''} · ${general}`;
+  return `${n('gPitchDown')}${n('gYawLeft')}${n('gPitchUp')}${n('gYawRight')}${n('gRollLeft')}${n('gRollRight')} drehen · ${n('gFwd')}${n('gLeft')}${n('gBack')}${n('gRight')}${n('gUp')}${n('gDown')} bewegen · ${general}`;
+}

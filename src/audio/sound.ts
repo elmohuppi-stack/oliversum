@@ -1,0 +1,188 @@
+// Sound effects, synthesised with Web Audio: engines, thrusters, wind, scraping, impacts and cockpit beeps.
+// "realistic" mutes everything that needs air to travel when there is no air; impacts travel through the hull.
+import type { SoundMode } from '../settings';
+import { Music } from './music';
+
+export interface SoundFrame {
+  /** main engines 0..1 */
+  engine: number;
+  /** attitude thrusters 0..1 */
+  rcs: number;
+  /** speed through the air, m/s */
+  airSpeed: number;
+  /** relative air density at the ship 0..1 */
+  air: number;
+  /** hull sliding over ground, m/s */
+  scrape: number;
+}
+
+export class Sound {
+  private ctx: AudioContext | null = null;
+  private master!: GainNode;
+  private sfx!: GainNode;
+  private noise!: AudioBuffer;
+  private engine!: { gain: GainNode; filter: BiquadFilterNode; hum: OscillatorNode; humGain: GainNode };
+  private rcs!: GainNode;
+  private wind!: { gain: GainNode; filter: BiquadFilterNode };
+  private scrapeGain!: GainNode;
+  private music: Music | null = null;
+  mode: SoundMode = 'fun';
+  private sfxVolume = 0.7;
+  private musicOn = true;
+  private musicVolume = 0.35;
+
+  /** must run from a user gesture */
+  init() {
+    if (this.ctx) {
+      void this.ctx.resume();
+      return;
+    }
+    const AC = window.AudioContext;
+    if (!AC) return;
+    const ctx = (this.ctx = new AC());
+    this.master = ctx.createGain();
+    this.master.connect(ctx.destination);
+    this.sfx = ctx.createGain();
+    this.sfx.connect(this.master);
+
+    // two seconds of white noise, shared by all noisy sounds
+    this.noise = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
+    const d = this.noise.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+
+    const loop = (filterType: BiquadFilterType, freq: number, q = 0.7) => {
+      const src = ctx.createBufferSource();
+      src.buffer = this.noise;
+      src.loop = true;
+      src.playbackRate.value = 0.7 + Math.random() * 0.6;
+      const filter = ctx.createBiquadFilter();
+      filter.type = filterType;
+      filter.frequency.value = freq;
+      filter.Q.value = q;
+      const gain = ctx.createGain();
+      gain.gain.value = 0;
+      src.connect(filter).connect(gain).connect(this.sfx);
+      src.start();
+      return { gain, filter };
+    };
+    const eng = loop('lowpass', 300, 1.2);
+    const hum = ctx.createOscillator();
+    hum.type = 'sawtooth';
+    hum.frequency.value = 45;
+    const humFilter = ctx.createBiquadFilter();
+    humFilter.type = 'lowpass';
+    humFilter.frequency.value = 220;
+    const humGain = ctx.createGain();
+    humGain.gain.value = 0;
+    hum.connect(humFilter).connect(humGain).connect(this.sfx);
+    hum.start();
+    this.engine = { ...eng, hum, humGain };
+    this.rcs = loop('highpass', 2600).gain;
+    this.wind = loop('lowpass', 400, 0.5);
+    this.scrapeGain = loop('bandpass', 900, 1.8).gain;
+
+    const musicBus = ctx.createGain();
+    musicBus.connect(this.master);
+    this.music = new Music(ctx, musicBus);
+    this.apply();
+  }
+
+  configure(mode: SoundMode, sfxVolume: number, music: boolean, musicVolume: number) {
+    this.mode = mode;
+    this.sfxVolume = sfxVolume;
+    this.musicOn = music;
+    this.musicVolume = musicVolume;
+    this.apply();
+  }
+
+  private apply() {
+    if (!this.ctx) return;
+    const t = this.ctx.currentTime;
+    this.sfx.gain.setTargetAtTime(this.mode === 'off' ? 0 : this.sfxVolume, t, 0.05);
+    this.music?.setVolume(this.musicOn ? this.musicVolume : 0);
+    if (this.musicOn) this.music?.start();
+    else this.music?.stop();
+  }
+
+  /** pause or resume all audio */
+  setPaused(paused: boolean) {
+    if (!this.ctx) return;
+    void (paused ? this.ctx.suspend() : this.ctx.resume());
+  }
+
+  update(f: SoundFrame) {
+    if (!this.ctx) return;
+    const t = this.ctx.currentTime, k = 0.08;
+    // how much of the sound reaches the pilot through the air
+    const carry = this.mode === 'realistic' ? Math.min(1, Math.sqrt(f.air) * 1.4) : 1;
+    const e = f.engine;
+    this.engine.gain.gain.setTargetAtTime(e * 0.45 * carry, t, k);
+    this.engine.filter.frequency.setTargetAtTime(250 + e * 1700, t, k);
+    this.engine.hum.frequency.setTargetAtTime(40 + e * 55, t, k);
+    this.engine.humGain.gain.setTargetAtTime(e * 0.1 * carry, t, k);
+    this.rcs.gain.setTargetAtTime(Math.min(1, f.rcs) * 0.1 * carry, t, 0.03);
+    // wind needs air in every mode
+    const w = Math.min(1, f.airSpeed / 45);
+    this.wind.gain.gain.setTargetAtTime(w * w * 0.4 * Math.min(1, f.air * 1.5), t, 0.2);
+    this.wind.filter.frequency.setTargetAtTime(250 + f.airSpeed * 18, t, 0.2);
+    // scraping travels through the hull
+    this.scrapeGain.gain.setTargetAtTime(Math.min(1, f.scrape / 8) * 0.5, t, 0.05);
+  }
+
+  /** a crash or a bump; travels through the hull, so it is heard everywhere */
+  impact(speed: number) {
+    if (!this.ctx || this.mode === 'off') return;
+    const ctx = this.ctx, t = ctx.currentTime;
+    const strength = Math.min(1, speed / 15);
+    // crunch
+    const src = ctx.createBufferSource();
+    src.buffer = this.noise;
+    src.playbackRate.value = 0.5 + Math.random() * 0.3;
+    const f = ctx.createBiquadFilter();
+    f.type = 'lowpass';
+    f.frequency.value = 600 + strength * 2400;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.25 + strength * 0.75, t + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.25 + strength * 0.6);
+    src.connect(f).connect(g).connect(this.sfx);
+    src.start(t, Math.random());
+    src.stop(t + 1.2);
+    // thump
+    const o = ctx.createOscillator();
+    o.frequency.setValueAtTime(110, t);
+    o.frequency.exponentialRampToValueAtTime(35, t + 0.35);
+    const og = ctx.createGain();
+    og.gain.setValueAtTime(0.0001, t);
+    og.gain.exponentialRampToValueAtTime(0.3 + strength * 0.6, t + 0.01);
+    og.gain.exponentialRampToValueAtTime(0.0001, t + 0.45);
+    o.connect(og).connect(this.sfx);
+    o.start(t);
+    o.stop(t + 0.5);
+  }
+
+  /** gear touching the ground */
+  touch(speed: number) {
+    this.impact(Math.min(4, speed) * 0.8);
+  }
+
+  /** cockpit beep: mode changes and warnings; heard in every mode except off */
+  beep(kind: 'mode' | 'warn' | 'land') {
+    if (!this.ctx || this.mode === 'off') return;
+    const ctx = this.ctx, t = ctx.currentTime;
+    const notes = kind === 'mode' ? [880, 1175] : kind === 'land' ? [660, 880, 1320] : [520, 390, 520, 390];
+    notes.forEach((hz, i) => {
+      const o = ctx.createOscillator();
+      o.type = kind === 'warn' ? 'square' : 'sine';
+      o.frequency.value = hz;
+      const g = ctx.createGain();
+      const s = t + i * (kind === 'warn' ? 0.16 : 0.09);
+      g.gain.setValueAtTime(0.0001, s);
+      g.gain.exponentialRampToValueAtTime(kind === 'warn' ? 0.06 : 0.12, s + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, s + 0.14);
+      o.connect(g).connect(this.sfx);
+      o.start(s);
+      o.stop(s + 0.16);
+    });
+  }
+}

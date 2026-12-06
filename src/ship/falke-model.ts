@@ -1,0 +1,185 @@
+// 3D model of the Falke, built from primitives. Forward = +Z, up = +Y, length about 15 m.
+import {
+  AdditiveBlending, BoxGeometry, BufferGeometry, CapsuleGeometry, CircleGeometry, Color, ConeGeometry, CylinderGeometry,
+  DoubleSide, ExtrudeGeometry, Float32BufferAttribute, Group, Material, Mesh, MeshBasicMaterial, MeshPhysicalMaterial,
+  MeshStandardMaterial, Shape, SphereGeometry, TorusGeometry, Vector3,
+} from 'three';
+
+interface Section { z: number; w: number; t: number; b: number; y?: number }
+
+/** rings of a 7-sided cross-section along Z, closed with caps */
+function loft(sections: Section[]): BufferGeometry {
+  const pos: number[] = [];
+  const ring = (s: Section) =>
+    [[0, s.t], [-s.w * 0.62, s.t * 0.78], [-s.w, 0.05 * s.t], [-s.w * 0.78, -s.b], [s.w * 0.78, -s.b], [s.w, 0.05 * s.t], [s.w * 0.62, s.t * 0.78]]
+      .map(([x, y]) => [x, y + (s.y ?? 0), s.z]);
+  const rings = sections.map(ring), n = rings[0].length;
+  for (let k = 0; k < rings.length - 1; k++) {
+    const A = rings[k], B = rings[k + 1];
+    for (let i = 0; i < n; i++) {
+      const j = (i + 1) % n;
+      pos.push(...A[i], ...B[i], ...B[j], ...A[i], ...B[j], ...A[j]);
+    }
+  }
+  const cap = (R: number[][], flip: boolean) => {
+    const c = R.reduce((a, p) => [a[0] + p[0] / n, a[1] + p[1] / n, a[2] + p[2] / n], [0, 0, 0]);
+    for (let i = 0; i < n; i++) {
+      const j = (i + 1) % n;
+      if (flip) pos.push(...c, ...R[j], ...R[i]);
+      else pos.push(...c, ...R[i], ...R[j]);
+    }
+  };
+  cap(rings[0], false);
+  cap(rings[rings.length - 1], true);
+  const g = new BufferGeometry();
+  g.setAttribute('position', new Float32BufferAttribute(pos, 3));
+  g.computeVertexNormals();
+  return g;
+}
+
+/** flat plate from a top-view outline (x, z), lying in the XZ plane */
+function plate(pts: number[][], th: number): BufferGeometry {
+  const sh = new Shape();
+  pts.forEach(([x, z], i) => (i ? sh.lineTo(x, -z) : sh.moveTo(x, -z)));
+  const g = new ExtrudeGeometry(sh, { depth: th, bevelEnabled: true, bevelThickness: th * 0.3, bevelSize: th * 0.35, bevelSegments: 1 });
+  g.rotateX(-Math.PI / 2);
+  g.translate(0, -th / 2, 0);
+  return g;
+}
+
+/** mirror image in X with the winding flipped so faces stay outward */
+function mirrorX(g: BufferGeometry): BufferGeometry {
+  const m = g.clone();
+  m.scale(-1, 1, 1);
+  const idx = m.index;
+  if (idx) {
+    for (let i = 0; i < idx.count; i += 3) {
+      const a = idx.getX(i + 1);
+      idx.setX(i + 1, idx.getX(i + 2));
+      idx.setX(i + 2, a);
+    }
+  } else {
+    const p = m.attributes.position;
+    for (let i = 0; i < p.count; i += 3) {
+      for (let c = 0; c < 3; c++) {
+        const a = p.getComponent(i + 1, c);
+        p.setComponent(i + 1, c, p.getComponent(i + 2, c));
+        p.setComponent(i + 2, c, a);
+      }
+    }
+  }
+  m.computeVertexNormals();
+  return m;
+}
+
+interface Thruster { pivot: Group; glow: Mesh; flame: Mesh; len: number; level: number }
+
+export interface ShipView {
+  group: Group;
+  /** nacelle: engine swivel, 0 points back, π/2 points down. level: 0..1 thrust. */
+  update(dt: number, time: number, o: { nacelle: number; level: number; gear: boolean }): void;
+}
+
+const COL = { main: 0x7f8891, accent: 0xd8b02a, dark: 0x1b1f24, glass: 0x10202e, flame: 0x9fd2ff };
+
+export function buildFalke(): ShipView {
+  const std = (color: number, rough: number, metal: number) => new MeshStandardMaterial({ color, roughness: rough, metalness: metal, flatShading: true });
+  const mMain = std(COL.main, 0.55, 0.35);
+  const mAcc = std(COL.accent, 0.5, 0.18);
+  const mDark = std(COL.dark, 0.6, 0.2);
+  const mGlass = new MeshPhysicalMaterial({ color: COL.glass, roughness: 0.15, metalness: 0.2, clearcoat: 0.6, emissive: 0x0a1a28 });
+  const seg = 28;
+  const flameCol = new Color(COL.flame).multiplyScalar(1.9);
+
+  const ship = new Group();
+  const thrusters: Thruster[] = [];
+  const add = (geo: BufferGeometry, mat: Material, parent: Group = ship) => {
+    const m = new Mesh(geo, mat);
+    m.castShadow = true;
+    m.receiveShadow = true;
+    parent.add(m);
+    return m;
+  };
+  const both = (fn: (s: number) => void) => [-1, 1].forEach(fn);
+  const plateLR = (pts: number[][], th: number, mat: Material, y = 0, z = 0, zrot = 0) => {
+    const g = plate(pts, th);
+    const r = add(g, mat); r.position.set(0, y, z); r.rotation.z = -zrot;
+    const l = add(mirrorX(g), mat); l.position.set(0, y, z); l.rotation.z = zrot;
+  };
+  const fin = (pts: number[][], th: number, mat: Material, x: number, y: number, z: number, cant: number, accPts: number[][]) => {
+    const fg = new Group(); fg.position.set(x, y, z); fg.rotation.z = cant; ship.add(fg);
+    add(plate(pts, th), mat, fg).rotation.z = Math.PI / 2;
+    add(plate(accPts, th + 0.02), mAcc, fg).rotation.z = Math.PI / 2;
+  };
+  // swivelling engine; exhaust leaves along the pivot's -Z
+  const engine = (pos: Vector3, r: number, len: number, flameLen: number) => {
+    const pivot = new Group(); pivot.position.copy(pos); ship.add(pivot);
+    const body = new CylinderGeometry(r, r * 0.83, len, seg); body.rotateX(Math.PI / 2);
+    add(body, mMain, pivot);
+    add(new TorusGeometry(r, 0.13, 6, seg), mAcc, pivot).position.z = len / 2;
+    add(new CircleGeometry(r * 0.86, seg), mDark, pivot).position.z = len / 2 - 0.02;
+    const noz = new CylinderGeometry(r * 0.83, r * 0.66, 0.7, seg, 1, true); noz.rotateX(Math.PI / 2);
+    add(noz, mDark, pivot).position.z = -len / 2 - 0.3;
+    const fr = r * 0.6, fz = -len / 2 - 0.4;
+    const glow = new Mesh(new CircleGeometry(fr, seg), new MeshBasicMaterial({ color: flameCol, side: DoubleSide }));
+    glow.position.z = fz + 0.05; pivot.add(glow);
+    const fl = new ConeGeometry(fr * 0.95, 1, seg, 1, true); fl.rotateX(-Math.PI / 2); fl.translate(0, 0, -0.5);
+    const flame = new Mesh(fl, new MeshBasicMaterial({ color: flameCol, transparent: true, opacity: 0.75, blending: AdditiveBlending, depthWrite: false }));
+    flame.position.z = fz; pivot.add(flame);
+    thrusters.push({ pivot, glow, flame, len: flameLen, level: 0 });
+  };
+
+  const gear = new Group(); ship.add(gear);
+  const legs = (pts: number[][], top: number, foot: number) => pts.forEach(([x, z]) => {
+    add(new CylinderGeometry(0.12, 0.12, top - foot, 6), mDark, gear).position.set(x, (top + foot) / 2, z);
+    add(new CylinderGeometry(0.45, 0.5, 0.15, 16), mDark, gear).position.set(x, foot, z);
+  });
+
+  // fuselage, nose, canopy, spine
+  add(loft([
+    { z: 7.4, w: 0.06, t: 0.06, b: 0.06, y: -0.05 }, { z: 6.2, w: 0.5, t: 0.42, b: 0.32, y: -0.05 },
+    { z: 4.4, w: 0.95, t: 0.78, b: 0.55 }, { z: 2.0, w: 1.3, t: 0.98, b: 0.72 }, { z: -1.5, w: 1.4, t: 0.95, b: 0.75 },
+    { z: -4.6, w: 1.05, t: 0.72, b: 0.62 }, { z: -6.6, w: 0.75, t: 0.5, b: 0.48 },
+  ]), mMain);
+  const nose = loft([{ z: 7.5, w: 0.03, t: 0.03, b: 0.03, y: -0.05 }, { z: 6.6, w: 0.37, t: 0.31, b: 0.24, y: -0.05 }, { z: 6.25, w: 0.5, t: 0.43, b: 0.33, y: -0.05 }]);
+  nose.scale(1.02, 1.02, 1); add(nose, mDark);
+  const can = new SphereGeometry(1, seg, 16, 0, Math.PI * 2, 0, Math.PI / 2); can.scale(0.68, 0.62, 2.3);
+  add(can, mGlass).position.set(0, 0.72, 3.3);
+  add(new BoxGeometry(0.7, 0.5, 5.5), mMain).position.set(0, 0.95, -2.2);
+  both((s) => { const ib = add(new BoxGeometry(0.5, 0.7, 2.2), mDark); ib.position.set(s * 1.25, 0.25, 1.4); ib.rotation.y = s * 0.12; });
+  // delta wing with accent tips, canards
+  plateLR([[1.0, 1.4], [5.9, -2.4], [6.2, -3.8], [1.0, -5.4]], 0.22, mMain, -0.15, 0, 0.04);
+  plateLR([[5.2, -1.9], [5.95, -2.45], [6.2, -3.8], [5.2, -3.95]], 0.24, mAcc, -0.15, 0, 0.04);
+  plateLR([[1.0, 4.4], [2.3, 3.4], [2.3, 2.9], [1.0, 3.2]], 0.12, mMain, 0.15);
+  // twin fins, sensor pods, stripes
+  both((s) => fin([[0, 0], [2.6, -2.2], [2.7, -3.4], [0, -2.8]], 0.16, mMain, s * 0.9, 0.9, -3.6, s * -0.38, [[2.1, -1.8], [2.6, -2.2], [2.7, -3.4], [2.1, -3.2]]));
+  both((s) => { const pod = new CapsuleGeometry(0.28, 2.2, 4, 12); pod.rotateX(Math.PI / 2); add(pod, mDark).position.set(s * 4.6, -0.55, -2.2); });
+  both((s) => { const st = add(new BoxGeometry(0.06, 0.18, 6), mAcc); st.position.set(s * 1.36, 0.25, 0.4); st.rotation.y = s * 0.03; });
+  // two swivelling nacelles
+  both((s) => {
+    engine(new Vector3(s * 3.4, 0.1, -1.9), 0.72, 3.8, 4);
+    add(new BoxGeometry(0.3, 0.5, 1.6), mDark).position.set(s * 3.4, -0.05, -1.9);
+  });
+  legs([[0, 4.6], [-2.2, -2.8], [2.2, -2.8]], -0.5, -2.75);
+
+  let tilt = -Math.PI / 2;
+  let gearOut = 1;
+  return {
+    group: ship,
+    update(dt, time, o) {
+      tilt += (-o.nacelle - tilt) * Math.min(1, dt * 4);
+      gearOut += ((o.gear ? 1 : 0) - gearOut) * Math.min(1, dt * 4);
+      gear.scale.y = Math.max(0.05, gearOut);
+      gear.position.y = (1 - gearOut) * -0.5;
+      gear.visible = gearOut > 0.06;
+      thrusters.forEach((t, i) => {
+        t.pivot.rotation.x = tilt;
+        t.level += (o.level - t.level) * Math.min(1, dt * 6);
+        const flick = 1 + Math.sin(time * 40 + i * 2) * 0.06 + Math.sin(time * 23 + i) * 0.05;
+        t.flame.scale.set(1, 1, Math.max(0.001, t.level * t.len * flick));
+        t.flame.visible = t.level > 0.02;
+        (t.glow.material as MeshBasicMaterial).color.copy(flameCol).multiplyScalar(0.2 + t.level * 0.8);
+      });
+    },
+  };
+}

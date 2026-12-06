@@ -1,0 +1,98 @@
+// HUD: height, speeds, orbit, mode and thrust, hull, velocity marker, mouse stick and short messages.
+import { PerspectiveCamera, Vector3 } from 'three';
+import { orbitFromState } from '../orbit/kepler';
+import { HULL_MAX, type Mode, type ShipState } from '../ship/flight';
+import type { ShipSpec } from '../ship/spec';
+import type { PlanetDef } from '../world/types';
+
+const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
+
+export const MODE_NAME: Record<Mode, string> = { landed: 'Gelandet', hover: 'Schweben', flight: 'Flug', full: 'Ganzkontrolle' };
+
+const fmtDist = (m: number) => (Math.abs(m) >= 10000 ? `${(m / 1000).toFixed(1)} km` : `${Math.round(m)} m`);
+
+export class Hud {
+  private mode = $('hMode');
+  private alt = $('hAlt');
+  private vs = $('hVs');
+  private spd = $('hSpd');
+  private hs = $('hHs');
+  private apPe = $('hApPe');
+  private thrust = $('hThrustBar');
+  private hull = Array.from($('hHull').querySelectorAll('i'));
+  private keys = $('keys');
+  private pro = $('prograde');
+  private stick = $('stick');
+  private latch = $('hLatch');
+  private heat = $('heat');
+  private stickDot = $('stickDot');
+  private toastEl = $('toast');
+  private fpsEl = $('fps');
+  private toastTimer = 0;
+  private textTimer = 0;
+  private frames = 0;
+  private fpsTime = 0;
+  private v = new Vector3();
+
+  toast(text: string, warn = false) {
+    this.toastEl.textContent = text;
+    this.toastEl.classList.toggle('warn', warn);
+    this.toastEl.classList.add('on');
+    this.toastTimer = 2.6;
+  }
+
+  /** names of the keys held on with the latch key, empty to hide */
+  setLatched(names: string[]) {
+    this.latch.textContent = names.length ? `Festgehalten: ${names.join(' + ')}` : '';
+    this.latch.style.display = names.length ? 'block' : 'none';
+  }
+
+  update(s: ShipState, p: PlanetDef, spec: ShipSpec, cam: PerspectiveCamera, dt: number, hint: string, stick: { x: number; y: number } | null) {
+    this.heat.style.opacity = String(Math.min(1, s.heat * 1.6));
+    this.heat.style.display = s.heat > 0.05 ? 'block' : 'none';
+    this.toastTimer -= dt;
+    if (this.toastTimer <= 0) this.toastEl.classList.remove('on');
+    this.frames++;
+    this.fpsTime += dt;
+    if (this.fpsTime >= 0.5) {
+      this.fpsEl.textContent = `${Math.round(this.frames / this.fpsTime)} fps`;
+      this.frames = 0;
+      this.fpsTime = 0;
+    }
+
+    // markers every frame, numbers ten times a second
+    const speed = s.vel.length();
+    if (speed > 0.5) {
+      this.v.copy(s.vel).normalize().multiplyScalar(1000).add(cam.position).project(cam);
+      const visible = this.v.z < 1 && Math.abs(this.v.x) < 1.1 && Math.abs(this.v.y) < 1.1;
+      this.pro.style.display = visible ? 'block' : 'none';
+      this.pro.style.left = `${((this.v.x + 1) / 2) * innerWidth}px`;
+      this.pro.style.top = `${((1 - this.v.y) / 2) * innerHeight}px`;
+    } else this.pro.style.display = 'none';
+    this.stick.style.display = stick ? 'block' : 'none';
+    if (stick) this.stickDot.style.transform = `translate(${stick.x * 50}px, ${stick.y * 50}px)`;
+
+    this.textTimer -= dt;
+    if (this.textTimer > 0) return;
+    this.textTimer = 0.1;
+
+    const up = s.pos.clone().normalize();
+    const vUp = s.vel.dot(up);
+    const vH = Math.sqrt(Math.max(0, speed * speed - vUp * vUp));
+    this.mode.textContent = MODE_NAME[s.mode];
+    this.keys.textContent = hint;
+    this.alt.textContent = fmtDist(Math.max(0, s.altitude - spec.groundOffset));
+    this.vs.textContent = `${vUp >= 0 ? '↑' : '↓'} ${Math.abs(vUp).toFixed(1)} m/s`;
+    this.spd.textContent = `${speed.toFixed(1)} m/s`;
+    this.hs.textContent = `${vH.toFixed(1)} m/s`;
+    const sea = p.radius + (p.seaLevel ?? 0);
+    const o = orbitFromState(p.gm, s.pos, s.vel);
+    if (s.mode === 'landed') this.apPe.textContent = '–';
+    else if (!o.bound) this.apPe.textContent = `Flucht · ${fmtDist(o.periapsis - sea)}`;
+    else this.apPe.textContent = `${fmtDist(o.apoapsis - sea)} · ${fmtDist(o.periapsis - sea)}`;
+    const maxA = s.mode === 'flight' ? spec.mainAccel : spec.hoverAccel;
+    this.thrust.style.width = `${Math.min(100, (s.thrust.length() / maxA) * 100)}%`;
+    this.hull.forEach((el, i) => el.classList.toggle('off', i >= s.hull));
+    if (this.hull.length !== HULL_MAX) console.warn('HUD hull segments do not match HULL_MAX');
+  }
+}
