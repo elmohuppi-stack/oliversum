@@ -2,6 +2,7 @@
 import { DEFAULT_BINDINGS, GROUPS, keyName, type Action } from '../input/bindings';
 import type { Input } from '../input/input';
 import { saveSettings, type Settings } from '../settings';
+import { SIZE_NAME, type PlanetSize } from '../systems/standard';
 
 const el = <K extends keyof HTMLElementTagNameMap>(tag: K, props: Record<string, unknown> = {}, ...kids: (Node | string)[]): HTMLElementTagNameMap[K] => {
   const e = Object.assign(document.createElement(tag), props) as HTMLElementTagNameMap[K];
@@ -79,6 +80,14 @@ export class Menu {
     };
 
     this.panel.append(
+      el('h2', { textContent: 'Welt' }),
+      choice('Planetengröße', s.planetSize, (Object.keys(SIZE_NAME) as PlanetSize[]).map((v) => [v, SIZE_NAME[v]]), (v) => (s.planetSize = v)),
+      el('p', {
+        className: 'note',
+        textContent: 'Klein: Grünhafen hat 260 m Radius, die Nachbarplaneten sind 2,4 bis 4,3 km entfernt, alles ist schnell erreicht. '
+          + 'Mittel: 910 m Radius, 8 bis 15 km. Groß: 2,6 km Radius, die Nachbarplaneten sind 24 bis 43 km entfernt. '
+          + 'Schwerkraft und Schiff bleiben gleich. Ein Wechsel baut die Welt neu auf, du startest wieder am Landeplatz.',
+      }),
       el('h2', { textContent: 'Steuerung' }),
       choice('Eingabe', s.inputMode, [['keyboard', 'Nur Tastatur'], ['mouse', 'Maus und Tastatur']], (v) => (s.inputMode = v)),
       el('p', {

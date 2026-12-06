@@ -2,7 +2,7 @@
 
 Ein kleines Sonnensystem zum Erkunden, in 3D im Browser. Eine Sonne, dicht darum kreisende kleine Planeten und ein VTOL-Raumschiff. Man startet auf dem Heimatplaneten Grünhafen, hebt ab und fliegt überall hin. Die Schwerkraft folgt Einflusssphären wie in Kerbal Space Program, und eine Karte zeigt die vorhergesagte Flugbahn.
 
-**Stand:** Stufe 2, der Flugprototyp, ist gebaut: Grünhafen, der Falke, Schweben und Flug, Schwerkraft, Landen und Schäden. Was entschieden ist und wie es weitergeht, steht in [plan.md](plan.md), der Plan für Stufe 2 in [stufen/2-flugprototyp.md](stufen/2-flugprototyp.md).
+**Stand:** Stufe 2, der Flugprototyp, ist gebaut: Grünhafen und drei weitere Planeten (Glutstein, Dünenkamm, Frostkern), der Falke, Schweben und Flug, Schwerkraft mit Einflussbereichen, Landen und Schäden. Die Planetengröße (Klein, Mittel, Groß) steht in den Einstellungen. Was entschieden ist und wie es weitergeht, steht in [plan.md](plan.md), der Plan für Stufe 2 in [stufen/2-flugprototyp.md](stufen/2-flugprototyp.md).
 
 ## Spiel starten
 

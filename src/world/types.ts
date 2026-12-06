@@ -14,6 +14,10 @@ export interface Atmosphere {
   top: number;
   /** linear drag at sea level, 1/s */
   drag: number;
+  /** sky seen from the ground: zenith, horizon, haze */
+  zenith: number;
+  horizon: number;
+  fog: number;
 }
 
 /** A planet as data. Mesh and collision are both built from `height`. */
@@ -28,8 +32,13 @@ export interface PlanetDef {
   gm: number;
   /** height of the sea surface over the base radius, null without sea */
   seaLevel: number | null;
+  /** what the sea is made of: water brakes, lava brakes harder and burns */
+  liquid: 'water' | 'lava';
+  /** sphere of influence: only inside it does the planet pull; Infinity when alone */
+  soi: number;
   atmosphere: Atmosphere | null;
-  /** landing pad: unit direction, terrain height there, collision radius and top of the pad slab */
+  /** landing pad: unit direction, terrain height there, collision radius and top of the pad slab.
+   *  Planets without a base have a flat landing spot with padRadius 0. */
   pad: Dir;
   padHeight: number;
   padRadius: number;

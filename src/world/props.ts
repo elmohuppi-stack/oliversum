@@ -1,4 +1,5 @@
-// Things on the surface: sea, trees, rocks and the base at the landing pad. Original designs, all primitives.
+// Things on the surface: sea or lava, trees, rocks, ice needles, the base and landing beacons.
+// Original designs, all primitives. k is the size of the world (1 = "Groß"); the things keep their real size.
 import {
   BoxGeometry, Color, ConeGeometry, CylinderGeometry, DodecahedronGeometry, Group, InstancedMesh, Mesh, MeshBasicMaterial,
   MeshStandardMaterial, Object3D, SphereGeometry, TorusGeometry, Vector3,
@@ -38,32 +39,32 @@ function roughness(p: PlanetDef, d: Dir): number {
 }
 
 export function sea(p: PlanetDef): Mesh {
-  const m = new Mesh(
-    new SphereGeometry(p.radius + (p.seaLevel ?? 0), 320, 200),
-    new MeshStandardMaterial({ color: 0x0f3f6e, transparent: true, opacity: 0.86, roughness: 0.12, metalness: 0.05 }),
-  );
+  const material = p.liquid === 'lava'
+    ? new MeshStandardMaterial({ color: 0x3a0a02, emissive: 0xff4a10, emissiveIntensity: 1.4, roughness: 0.6 })
+    : new MeshStandardMaterial({ color: 0x0f3f6e, transparent: true, opacity: 0.86, roughness: 0.12, metalness: 0.05 });
+  const m = new Mesh(new SphereGeometry(p.radius + (p.seaLevel ?? 0), 320, 200), material);
   m.receiveShadow = true;
   return m;
 }
 
-export function trees(p: PlanetDef): Group {
+export function trees(p: PlanetDef, k: number): Group {
   const a = new ConeGeometry(2.2, 5, 9); a.translate(0, 4.5, 0);
   const b = new ConeGeometry(1.6, 4, 9); b.translate(0, 7, 0);
   const topG = mergeGeometries([a, b]);
   const trunkG = new CylinderGeometry(0.25, 0.35, 3, 6); trunkG.translate(0, 1.5, 0);
-  const count = 14000, rr = rng(404);
+  const count = Math.round(14000 * Math.max(k, 0.25)), rr = rng(404);
   const leafCols = [0x2f5d34, 0x3b6b3a, 0x284f2e];
   const tops = new InstancedMesh(topG, mat(0xffffff), count);
   const trunks = new InstancedMesh(trunkG, mat(0x6b4a33), count);
   tops.castShadow = trunks.castShadow = true;
   tops.receiveShadow = true;
   const o = new Object3D(), c = new Color();
-  let k = 0, tries = 0;
-  while (k < count && tries < 200000) {
+  let n = 0, tries = 0;
+  while (n < count && tries < 200000) {
     tries++;
     // the forests around the base; further out the terrain colour stands for them
-    const d = near(p, p.pad, rr() < 0.6 ? 1500 : 3500, rr);
-    const h = p.height(d);
+    const d = near(p, p.pad, (rr() < 0.6 ? 1500 : 3500) * k, rr);
+    const h = p.height(d) / k;
     if (h < 3 || h > 300) continue;
     if (p.forest(d) < -0.05 && rr() < 0.85) continue;
     if (angDist(d, p.pad, p.radius) < 50) continue;
@@ -71,18 +72,19 @@ export function trees(p: PlanetDef): Group {
     placeOnSurface(o, p, d, -0.6, rr() * 6.28);
     o.scale.setScalar(0.7 + rr() * 0.7);
     o.updateMatrix();
-    tops.setMatrixAt(k, o.matrix);
-    trunks.setMatrixAt(k, o.matrix);
-    tops.setColorAt(k, c.setHex(leafCols[(rr() * leafCols.length) | 0]));
-    k++;
+    tops.setMatrixAt(n, o.matrix);
+    trunks.setMatrixAt(n, o.matrix);
+    tops.setColorAt(n, c.setHex(leafCols[(rr() * leafCols.length) | 0]));
+    n++;
   }
-  tops.count = trunks.count = k;
+  tops.count = trunks.count = n;
   const g = new Group();
   g.add(tops, trunks);
   return g;
 }
 
-export function rocks(p: PlanetDef, count: number, color: number): InstancedMesh {
+/** rocks, most of them within `spread` metres of the landing spot */
+export function rocks(p: PlanetDef, count: number, color: number, spread: number): InstancedMesh {
   const geo = new DodecahedronGeometry(1, 1);
   const pa = geo.attributes.position, r0 = rng(9);
   for (let i = 0; i < pa.count; i++) pa.setXYZ(i, pa.getX(i) * (0.8 + r0() * 0.4), pa.getY(i) * (0.6 + r0() * 0.3), pa.getZ(i) * (0.8 + r0() * 0.4));
@@ -92,7 +94,7 @@ export function rocks(p: PlanetDef, count: number, color: number): InstancedMesh
   const rr = rng(p.radius * 7), o = new Object3D();
   let i = 0;
   while (i < count) {
-    const d = rr() < 0.8 ? near(p, p.pad, 3000, rr) : randDir(rr);
+    const d = rr() < 0.8 ? near(p, p.pad, spread, rr) : randDir(rr);
     if (p.seaLevel !== null && p.height(d) < p.seaLevel + 1) continue;
     if (angDist(d, p.pad, p.radius) < 48) continue;
     placeOnSurface(o, p, d, -0.3, rr() * 6.28);
@@ -101,6 +103,58 @@ export function rocks(p: PlanetDef, count: number, color: number): InstancedMesh
     mesh.setMatrixAt(i++, o.matrix);
   }
   return mesh;
+}
+
+/** ice needles on Frostkern: tall pale crystals, alone or in groups */
+export function iceNeedles(p: PlanetDef, k: number): InstancedMesh {
+  const geo = new ConeGeometry(1, 1, 5);
+  geo.translate(0, 0.5, 0);
+  const count = Math.round(5000 * Math.max(k, 0.25));
+  const mesh = new InstancedMesh(geo, new MeshStandardMaterial({ color: 0xbfe4ff, emissive: 0x1a3a5a, roughness: 0.2, metalness: 0.1, flatShading: true }), count);
+  mesh.castShadow = true;
+  const rr = rng(808), o = new Object3D();
+  let i = 0, tries = 0;
+  while (i < count && tries < 100000) {
+    tries++;
+    const centre = near(p, p.pad, 4000 * k, rr);
+    if (angDist(centre, p.pad, p.radius) < 45) continue;
+    // a group of 1 to 6 needles around a centre
+    const group = 1 + Math.floor(rr() * 6);
+    for (let j = 0; j < group && i < count; j++) {
+      const d = j === 0 ? centre : near(p, centre, 6, rr);
+      if (roughness(p, d) > 1.2) continue;
+      placeOnSurface(o, p, d, -0.5, rr() * 6.28);
+      o.rotateX((rr() - 0.5) * 0.4);
+      o.rotateZ((rr() - 0.5) * 0.4);
+      const h = 3 + rr() * rr() * 16;
+      o.scale.set(0.4 + h * 0.06, h, 0.4 + h * 0.06);
+      o.updateMatrix();
+      mesh.setMatrixAt(i++, o.matrix);
+    }
+  }
+  mesh.count = i;
+  return mesh;
+}
+
+/** landing spot without a base: a ring of lamps and a mast with a blinking light, seen from far away */
+export function beacon(p: PlanetDef, color: number): { group: Group; update(t: number): void } {
+  const g = new Group();
+  const lampMat = new MeshBasicMaterial({ color: new Color(color).multiplyScalar(2.5) });
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * Math.PI * 2;
+    const l = new Mesh(new SphereGeometry(0.4, 8, 6), lampMat);
+    l.position.set(Math.cos(a) * 12, 0.3, Math.sin(a) * 12);
+    g.add(l);
+  }
+  const mast = new Mesh(new CylinderGeometry(0.2, 0.35, 10, 6), mat(0xb9bec4, 0.6, 0.3));
+  mast.position.set(16, 5, 0);
+  mast.castShadow = true;
+  g.add(mast);
+  const blink = new Mesh(new SphereGeometry(0.7, 10, 8), new MeshBasicMaterial({ color: new Color(color).multiplyScalar(4) }));
+  blink.position.set(16, 10.3, 0);
+  g.add(blink);
+  placeOnSurface(g, p, p.pad, 0, 0.3);
+  return { group: g, update: (t) => { blink.visible = t % 1.2 < 0.3; } };
 }
 
 /** landing pad, fuel station, habitat domes, antenna */

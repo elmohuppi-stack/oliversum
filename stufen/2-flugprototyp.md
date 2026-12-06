@@ -36,7 +36,22 @@ Ein Planet (Grünhafen) und der Falke. Man startet auf dem Landeplatz, hebt im S
 - **Wasser ist kein Boden:** Unter Wasser bremst es wie Luft, nur viel stärker, und zwar mit dem Anteil des Schiffs, der eintaucht. Boden ist erst der Meeresgrund. Ohne Auftrieb sinkt das Schiff langsam (etwa 6 m/s). Ab 15 m/s senkrecht aufs Wasser kostet es einen Hüllenpunkt.
 - Beim Aufsetzen am Hang folgt die Lage dem Boden, sobald ein Bein aufsetzt, damit auch die anderen den Boden erreichen.
 
-**Noch nicht dabei:** weitere Körper, Bahnen und Einflusssphären, Karte, Tag und Nacht (Planet dreht sich nicht), Treibstoff, Gamepad, Kollision mit Gebäuden und Bäumen, Auftrieb im Wasser.
+**Nachgereicht, dritte Runde (6.12.2026):**
+- **Planetengröße einstellbar:** Klein (×0,1, Grünhafen 260 m), Mittel (×0,35, 910 m), Groß (×1, 2 600 m). Es skaliert alles mit: Radien, Höhen, Bahnen, Atmosphären, Einflussbereiche. Schiff, Bäume und Gebäude bleiben gleich groß, die Schwerkraft am Boden auch. Ein Wechsel baut die Welt neu auf.
+- **Drei weitere Planeten**, erreichbar im Flug:
+
+  | Planet | Radius (Groß) | Schwerkraft | Luft | Gelände |
+  |---|---|---|---|---|
+  | Glutstein | 1 100 m | 7 m/s² | rauchig, dicht am Boden | Basalt, drei Vulkane mit glühendem Krater, Lavaseen |
+  | Dünenkamm | 2 000 m | 6 m/s² | dünn, staubig | Tafelberge mit Gesteinsschichten, Canyons, Dünen |
+  | Frostkern | 1 700 m | 4 m/s² | keine | Eisebenen, blaue Gletscherspalten, Eisnadeln |
+
+  Jeder hat eine Landestelle mit Lampenring und Blinkmast. Repariert wird nur am Landeplatz von Grünhafen.
+- **Einflussbereiche:** Ein Planet zieht nur in seinem Einflussbereich (r = a · (m/M)^(2/5)). Das Schiff wird relativ zum Planeten gerechnet, in dessen Bereich es ist; beim Eintritt in einen anderen wechselt der Bezug. Planeten und Sonne stehen noch still, die Sonne zieht noch nicht. Dazwischen fliegt man also ohne Schwerkraft geradeaus.
+- **Lava** bremst dreimal so stark wie Wasser und verbrennt jede Sekunde einen Hüllenpunkt.
+- Steigungen gemessen: auf allen Planeten 99 % unter 40°, vereinzelt bis etwa 50°.
+
+**Noch nicht dabei:** Planeten auf Bahnen, Anziehung der Sonne, Karte, Tag und Nacht (Planet dreht sich nicht), Treibstoff, Gamepad, Kollision mit Gebäuden und Bäumen, Auftrieb im Wasser, Monde, Komet und Ringfels.
 
 ## Flugmodell
 

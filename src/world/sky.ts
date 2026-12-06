@@ -15,7 +15,7 @@ const LOGDEPTH_FM = '\n#include <logdepthbuf_fragment>\n';
 export function sun(radius: number): { group: Group; update(t: number): void } {
   const g = new Group();
   const mat = new ShaderMaterial({
-    uniforms: { uTime: { value: 0 }, uHot: { value: 3.4 } },
+    uniforms: { uTime: { value: 0 }, uHot: { value: 2.0 } },
     vertexShader: `${LOGDEPTH_V} varying vec3 vP; varying vec3 vN; varying vec3 vW;
       void main(){ vP = position; vec4 w = modelMatrix*vec4(position,1.0); vW=w.xyz; vN = normalize(mat3(modelMatrix)*normal);
       gl_Position = projectionMatrix*viewMatrix*w; ${LOGDEPTH_VM} }`,
@@ -74,7 +74,7 @@ export function stars(): Points {
 }
 
 /** blue sky around the camera near the ground; uAir fades it out with height */
-export function skyDome(): { mesh: Mesh; set(up: Vector3, sunDir: Vector3, air: number, day: number): void } {
+export function skyDome(): { mesh: Mesh; set(up: Vector3, sunDir: Vector3, air: number, day: number): void; colors(zenith: number, horizon: number): void } {
   const mat = new ShaderMaterial({
     uniforms: {
       uUp: { value: new Vector3(0, 1, 0) }, uSun: { value: new Vector3(1, 0, 0) },
@@ -102,6 +102,10 @@ export function skyDome(): { mesh: Mesh; set(up: Vector3, sunDir: Vector3, air: 
   mesh.frustumCulled = false;
   return {
     mesh,
+    colors(zenith, horizon) {
+      mat.uniforms.uZen.value.set(zenith);
+      mat.uniforms.uHor.value.set(horizon);
+    },
     set(up, sunDir, air, day) {
       mat.uniforms.uUp.value.copy(up);
       mat.uniforms.uSun.value.copy(sunDir);

@@ -87,7 +87,7 @@ export class Hud {
     this.hs.textContent = `${vH.toFixed(1)} m/s`;
     const sea = p.radius + (p.seaLevel ?? 0);
     const o = orbitFromState(p.gm, s.pos, s.vel);
-    if (s.mode === 'landed') this.apPe.textContent = '–';
+    if (s.mode === 'landed' || s.pos.length() > p.soi) this.apPe.textContent = '–';
     else if (!o.bound) this.apPe.textContent = `Flucht · ${fmtDist(o.periapsis - sea)}`;
     else this.apPe.textContent = `${fmtDist(o.apoapsis - sea)} · ${fmtDist(o.periapsis - sea)}`;
     const maxA = s.mode === 'flight' ? spec.mainAccel : spec.hoverAccel;

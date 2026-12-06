@@ -40,7 +40,7 @@ Alle Zahlen sind Startwerte und werden beim Spielen nachgestimmt.
 | Umlaufzeiten | etwa 12,5 Minuten (innen) bis 2,5 Stunden (außen) |
 | Flug zum Nachbarplaneten | 20 km: knapp 2 Minuten bei 200 m/s; Hohmann-Transfer Grünhafen → Dünenkamm: etwa 26 Minuten, also nur mit Zeitraffer sinnvoll |
 
-Nach dem ersten Ausprobieren wurde alles zehnmal größer (6.12.2026). Schiff, Bäume und Gebäude behalten ihre echte Größe, die Schwerkraft an jeder Oberfläche bleibt gleich (GM also hundertmal größer). Damit werden Bahngeschwindigkeiten etwa dreimal, Umlaufzeiten etwa dreimal so groß. Für Stufe 3 heißt das: Zeitraffer oder schnellere Antriebe einplanen.
+Die Tabelle gilt für die Größe „Groß“; „Mittel“ (×0,35) und „Klein“ (×0,1) skalieren alles mit, die Schwerkraft am Boden bleibt. Nach dem ersten Ausprobieren wurde alles zehnmal größer (6.12.2026). Schiff, Bäume und Gebäude behalten ihre echte Größe, die Schwerkraft an jeder Oberfläche bleibt gleich (GM also hundertmal größer). Damit werden Bahngeschwindigkeiten etwa dreimal, Umlaufzeiten etwa dreimal so groß. Für Stufe 3 heißt das: Zeitraffer oder schnellere Antriebe einplanen.
 
 **Das Standard-System** (Arbeitsstand, in den Mockups so umgesetzt):
 
@@ -141,7 +141,7 @@ src/
 Jede Stufe bekommt vor dem Bauen einen eigenen, kurzen Plan.
 
 1. ✅ **Stil-Mockups** (`mockups/`): drei Stile, fünf Ansichten, vier Schiffsentwürfe, Planeten-Markierungen. Stil C ist gewählt.
-2. ✅ **Flugprototyp:** Vite-Projekt, ein Planet, Schiff mit Schweben und Flug, Schwerkraft, Bodenkollision, Landen. Plan und Umfang: [stufen/2-flugprototyp.md](stufen/2-flugprototyp.md).
+2. ✅ **Flugprototyp:** Vite-Projekt, ein Planet, Schiff mit Schweben und Flug, Schwerkraft, Bodenkollision, Landen. Plan und Umfang: [stufen/2-flugprototyp.md](stufen/2-flugprototyp.md). Vorgezogen: Glutstein, Dünenkamm und Frostkern als feststehende Planeten mit Einflussbereichen, Planetengröße Klein/Mittel/Groß einstellbar.
 3. **Standard-System:** alle Körper mit Bahnen, Einflusssphären und Übertritten, Karte mit vorhergesagter Flugbahn, Tag und Nacht, HUD, Logbuch.
 4. **Treibstoff und Stationen** mit eigenem Vorrat, Notruf.
 5. **Multiversum-Generator.**

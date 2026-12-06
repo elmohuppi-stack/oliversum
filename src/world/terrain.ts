@@ -47,8 +47,8 @@ export class Terrain {
   private mat = new MeshStandardMaterial({ vertexColors: true, roughness: 0.88, metalness: 0 });
   private col = new Color();
 
-  /** maxLevel 7: chunks of about 32 m on Grünhafen, 1 m between vertices */
-  constructor(private p: PlanetDef, private maxLevel = 7) {
+  /** by default splits down to about 1 m between vertices (level 7 on the big Grünhafen) */
+  constructor(private p: PlanetDef, private maxLevel = Math.max(2, Math.round(Math.log2((p.radius * Math.PI) / 2 / N)))) {
     this.roots = FACES.map((_, f) => this.chunk(f, 0, -1, -1, 2));
   }
 

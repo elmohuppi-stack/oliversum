@@ -83,7 +83,7 @@ export type ShipEvent =
   | { type: 'splash'; speed: number }
   | { type: 'destroyed'; speed: number; cause: Cause };
 
-export type Cause = 'ground' | 'sun' | 'water';
+export type Cause = 'ground' | 'sun' | 'water' | 'lava';
 
 export const HULL_MAX = 3;
 
@@ -303,9 +303,9 @@ export function step(s: ShipState, c: Controls, p: PlanetDef, spec: ShipSpec, dt
   let gearTouch = 0;
   if (groundAlt < 40) gearTouch = collide(s, p, spec, ev, dt);
   else s.gearContact.fill(false);
-  if (s.hull > 0 && p.seaLevel !== null) water(s, p, spec, ev, dt);
   s.heat = 0;
   for (const o of obstacles) collideSphere(s, spec, o, ev);
+  if (s.hull > 0 && p.seaLevel !== null) water(s, p, spec, ev, dt);
 
   s.pos.addScaledVector(s.vel, dt);
   const w = s.spin.length();
@@ -369,14 +369,20 @@ function water(s: ShipState, p: PlanetDef, spec: ShipSpec, ev: ShipEvent[], dt: 
     if (arm.copy(lp).applyQuaternion(s.rot).add(s.pos).length() < R) under++;
   }
   const wet = under / total;
+  const lava = p.liquid === 'lava';
   if (wet > 0 && s.wet === 0) {
     const down = -s.vel.dot(tmp.copy(s.pos).normalize());
-    if (down > spec.waterHitSpeed) hit(s, spec, down, ev, 'water', spec.waterDestroySpeed);
+    if (down > spec.waterHitSpeed) hit(s, spec, down, ev, lava ? 'lava' : 'water', spec.waterDestroySpeed);
     else if (down > 1) ev.push({ type: 'splash', speed: down });
   }
   s.wet = wet;
   if (wet === 0) return;
-  const k = wet * (spec.waterDrag + spec.waterDragQuad * s.vel.length());
+  // lava is thick and burns: a hull point for every second in it
+  if (lava) {
+    s.heat = 1;
+    hit(s, spec, 0, ev, 'lava');
+  }
+  const k = wet * (spec.waterDrag + spec.waterDragQuad * s.vel.length()) * (lava ? 3 : 1);
   s.vel.divideScalar(1 + k * dt); // implicit, stays stable however strong
   s.spin.divideScalar(1 + wet * 2.5 * dt);
 }
@@ -473,7 +479,7 @@ function collide(s: ShipState, p: PlanetDef, spec: ShipSpec, ev: ShipEvent[], dt
 /** contact with a solid sphere: nothing passes through; a hot sphere burns the hull on every touch */
 function collideSphere(s: ShipState, spec: ShipSpec, o: Obstacle, ev: ShipEvent[]) {
   const d = tmp.copy(s.pos).sub(o.center).length();
-  if (o.hot) s.heat = Math.max(s.heat, clamp(1 - (d - o.radius - 100) / 3000, 0, 1));
+  if (o.hot) s.heat = Math.max(s.heat, clamp(1 - (d - o.radius * 1.02) / (o.radius * 0.6), 0, 1));
   if (d > o.radius + 20) return;
   let deepest = 0;
   for (const lp of [...spec.hullPoints, ...spec.gearPoints]) {

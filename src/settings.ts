@@ -1,5 +1,6 @@
 // Player settings, kept in localStorage.
 import { DEFAULT_BINDINGS, type Bindings } from './input/bindings';
+import type { PlanetSize } from './systems/standard';
 
 export type InputMode = 'keyboard' | 'mouse';
 /** off: no effects. fun: always. realistic: silent outside an atmosphere, except impacts. */
@@ -16,6 +17,8 @@ export interface Settings {
   music: boolean;
   musicVolume: number;
   bindings: Bindings;
+  /** size of planets and orbits; changing it rebuilds the world */
+  planetSize: PlanetSize;
 }
 
 const KEY = 'oliversum.settings.v1';
@@ -29,6 +32,7 @@ export const defaultSettings = (): Settings => ({
   music: true,
   musicVolume: 0.35,
   bindings: { ...DEFAULT_BINDINGS },
+  planetSize: 'gross',
 });
 
 export function loadSettings(): Settings {
