@@ -19,6 +19,10 @@ export interface Settings {
   bindings: Bindings;
   /** size of planets and orbits; changing it rebuilds the world */
   planetSize: PlanetSize;
+  /** navball shown (bottom right) */
+  showNavball: boolean;
+  /** key hints unfolded next to the navball */
+  showHints: boolean;
 }
 
 const KEY = 'oliversum.settings.v1';
@@ -33,6 +37,8 @@ export const defaultSettings = (): Settings => ({
   musicVolume: 0.35,
   bindings: { ...DEFAULT_BINDINGS },
   planetSize: 'gross',
+  showNavball: true,
+  showHints: false,
 });
 
 export function loadSettings(): Settings {

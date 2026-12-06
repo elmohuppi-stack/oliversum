@@ -16,7 +16,7 @@ import { coast } from './orbit/warp';
 import { predict, type Prediction } from './orbit/predict';
 import { airDensity } from './physics/gravity';
 import { surfaceRadius } from './physics/ground';
-import { loadSettings } from './settings';
+import { loadSettings, saveSettings } from './settings';
 import { Autopilot, type AutopilotPhase, type AutopilotView } from './ship/autopilot';
 import { buildFalke } from './ship/falke-model';
 import { HULL_MAX, noControls, spawnOnPad, step, type FlyMode, type Obstacle, type ShipEvent, type ShipState } from './ship/flight';
@@ -215,6 +215,27 @@ async function start() {
   let predTimer = 0;
   const map = new MapView(system, (b) => setTarget(b));
   const navball = new Navball($('navball'));
+  // navball and key hints, bottom right: each with a button and a key, remembered
+  const btnNavball = $('btnNavball'), btnHints = $('btnHints');
+  const showDock = () => {
+    $('navball').classList.toggle('hidden', !settings.showNavball);
+    btnNavball.classList.toggle('on', settings.showNavball);
+    $('hintBox').classList.toggle('hidden', !settings.showHints);
+    btnHints.classList.toggle('on', settings.showHints);
+  };
+  const toggleNavball = () => {
+    settings.showNavball = !settings.showNavball;
+    saveSettings(settings);
+    showDock();
+  };
+  const toggleHints = () => {
+    settings.showHints = !settings.showHints;
+    saveSettings(settings);
+    showDock();
+  };
+  btnNavball.addEventListener('click', toggleNavball);
+  btnHints.addEventListener('click', toggleHints);
+  showDock();
   /** autopilot to the target, while it flies */
   let ap: Autopilot | null = null;
   const apView: AutopilotView = { rel: new Vector3(), relVel: new Vector3(), stop: 0, forward: new Vector3() };
@@ -538,6 +559,8 @@ async function start() {
         chase.zoom(input.takeWheel());
         if (input.took(b.target)) pickTarget();
       }
+      if (input.took(b.toggleNavball)) toggleNavball();
+      if (input.took(b.toggleHints)) toggleHints();
       if (input.took(b.autopilot)) toggleAutopilot();
       if (input.took(b.navRef)) {
         if (!target) hud.toast('Navball: erst ein Ziel wählen');
@@ -671,7 +694,7 @@ async function start() {
     const navToTarget = navTarget && target !== null;
     if (navToTarget) navVel.copy(ship.vel).add(curBody.velocity).sub(target!.velocity);
     else navVel.copy(ship.vel);
-    navball.update({
+    if (settings.showNavball) navball.update({
       rot: ship.rot,
       pos: ship.pos,
       vel: navVel,

@@ -25,7 +25,7 @@ Standardtasten:
 | Shift / Strg | steigen / sinken | Schub vor / zurück | – |
 | I K J L U O | – | – | bewegen vor, zurück, links, rechts, hoch, runter |
 
-Caps Lock zusammen mit gedrückten Tasten hält diese fest, zum Beispiel Shift für Dauerschub. Caps Lock allein lässt wieder los. Leertaste: abheben, Schweben ⇄ Flug. V: Ganzkontrolle an/aus. F: bremsen. N: Notruf zurück zum Landeplatz. Maus ziehen: Kamera drehen, Mausrad: Zoom. M: Karte. T: Ziel wählen (Planet in der Bildmitte; in der Karte der Körper in der Mitte oder ein Klick auf den Namen). R: Autopilot zum Ziel. G halten: Abgleich, relativ zum Ziel stehen bleiben. B: Navball relativ zum Ziel. Komma und Punkt: Zeitraffer (nur ohne Schub). In der Karte wechselt Tab den Körper in der Mitte.
+Caps Lock zusammen mit gedrückten Tasten hält diese fest, zum Beispiel Shift für Dauerschub. Caps Lock allein lässt wieder los. Leertaste: abheben, Schweben ⇄ Flug. V: Ganzkontrolle an/aus. F: bremsen. N: Notruf zurück zum Landeplatz. Maus ziehen: Kamera drehen, Mausrad: Zoom. M: Karte. T: Ziel wählen (Planet in der Bildmitte; in der Karte der Körper in der Mitte oder ein Klick auf den Namen). R: Autopilot zum Ziel. G halten: Abgleich, relativ zum Ziel stehen bleiben. B: Navball relativ zum Ziel. C: Navball ein/aus, H: Tastenhinweise (auch über die Knöpfe neben der Navball). Komma und Punkt: Zeitraffer (nur ohne Schub). In der Karte wechselt Tab den Körper in der Mitte.
 
 ## Veröffentlichen
 

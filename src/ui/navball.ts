@@ -7,7 +7,7 @@ import {
   Matrix3, Matrix4, Mesh, OrthographicCamera, PlaneGeometry, Quaternion, Scene, ShaderMaterial, Vector3, WebGLRenderer,
 } from 'three';
 
-const SIZE = 180;
+const SIZE = 120;
 
 const FRAG = /* glsl */ `
   uniform mat3 uRot;

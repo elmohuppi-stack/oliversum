@@ -126,7 +126,8 @@ export class Hud {
     const vUp = s.vel.dot(up);
     const vH = Math.sqrt(Math.max(0, speed * speed - vUp * vUp));
     this.mode.textContent = MODE_NAME[s.mode];
-    this.keys.textContent = hint;
+    // one hint per line in the fold-out box
+    this.keys.textContent = hint.split(' · ').join('\n');
     this.altK.textContent = p.star ? 'Abstand zur Sonne' : 'Höhe über Grund';
     this.alt.textContent = fmtDist(Math.max(0, s.altitude - spec.groundOffset));
     this.apPeK.textContent = `Bahn um ${p.name} · Apo · Peri`;
