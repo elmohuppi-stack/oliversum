@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oliversum · Stil-Mockups</title>
+<link rel="stylesheet" href="vendor/baloo2.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; overflow: hidden; background: #07081a; color: #eef3ff; font-family: "Baloo 2", system-ui, sans-serif; }
+  .app { height: 100%; display: grid; grid-template-rows: auto 1fr auto; }
+
+  /* ---------- top bar ---------- */
+  header { display: flex; align-items: center; gap: 14px; padding: 10px 16px; background: #0d0f26; border-bottom: 1px solid rgba(255,255,255,.08); flex-wrap: wrap; }
+  header h1 { font-size: 18px; font-weight: 700; letter-spacing: .2px; margin-right: 6px; }
+  header h1 small { font-weight: 500; opacity: .55; font-size: 13px; margin-left: 6px; }
+  .seg { display: flex; gap: 4px; background: rgba(255,255,255,.05); padding: 3px; border-radius: 10px; }
+  .seg button { font: inherit; font-size: 14px; color: #c9d0f0; background: none; border: 0; padding: 5px 12px; border-radius: 8px; cursor: pointer; white-space: nowrap; }
+  .seg button:hover { color: #fff; }
+  .seg button.on { background: #eef3ff; color: #0d0f26; font-weight: 700; }
+  .seg button kbd { font: 11px ui-monospace, Menlo, monospace; opacity: .5; margin-left: 5px; }
+  #fps { margin-left: auto; font: 12px ui-monospace, Menlo, monospace; opacity: .5; }
+
+  /* ---------- stage ---------- */
+  .stageWrap { position: relative; overflow: hidden; }
+  #stage { position: absolute; inset: 0; }
+  #stage canvas { display: block; }
+  #labels { position: absolute; inset: 0; pointer-events: none; }
+  .marker { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+  .marker .ring { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); border-radius: 50%;
+    border: 1.5px solid color-mix(in srgb, var(--c) 70%, white); background: color-mix(in srgb, var(--c) 10%, transparent);
+    box-shadow: 0 0 10px color-mix(in srgb, var(--c) 35%, transparent); pointer-events: none; }
+  .marker .sym { position: absolute; left: -10px; width: 20px; height: 20px; fill: none; stroke: color-mix(in srgb, var(--c) 75%, white);
+    stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; pointer-events: auto; cursor: pointer; filter: drop-shadow(0 0 3px rgba(0,0,0,.8)); }
+  .marker.sun .sym { width: 26px; height: 26px; left: -13px; }
+  .marker.on .ring { border-width: 2px; }
+  .label { position: absolute; pointer-events: auto; cursor: pointer; border: 0; font: inherit; text-align: left;
+    padding: 3px 9px 4px; display: flex; flex-direction: column; line-height: 1.1; white-space: nowrap; }
+  .label b { font-size: 13px; } .label span { font-size: 11px; opacity: .7; }
+  body:not([data-view="system"]) #labels { display: none; }
+
+  #loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(5,6,20,.75); font-size: 18px; z-index: 20; }
+  .hidden { display: none !important; }
+
+  footer { display: flex; gap: 16px; align-items: center; padding: 8px 16px 10px; background: #0d0f26; border-top: 1px solid rgba(255,255,255,.08); font-size: 14px; line-height: 1.35; }
+  footer #styleBlurb { flex: 1; opacity: .85; }
+  footer #hint { flex: 1.4; opacity: .85; }
+  footer b { color: #fff; }
+
+  /* ship mode buttons */
+  #shipModes { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); display: none; }
+  body[data-view="ship"] #shipModes { display: flex; }
+  #designBox { position: absolute; left: 18px; top: 18px; width: 330px; display: none; gap: 10px; flex-direction: column; }
+  body[data-view="ship"] #designBox, body[data-view="home"] #designBox { display: flex; }
+  #designBox .seg { flex-wrap: wrap; background: rgba(5,10,18,.6); }
+  #designInfo { font-size: 13px; line-height: 1.4; padding: 10px 12px; background: rgba(5,10,18,.6); border: 1px solid rgba(120,200,255,.25); border-radius: 8px; }
+
+  /* ---------- HUD (flight view) ---------- */
+  #hud { position: absolute; inset: 0; pointer-events: none; display: none; }
+  body[data-view="flight"] #hud { display: block; }
+  .hp { position: absolute; padding: 10px 14px; }
+  .hp .k { font-size: 11px; opacity: .7; } .hp .v { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.05; }
+  #hTL { left: 18px; top: 18px; display: flex; gap: 8px; align-items: center; }
+  .pill { padding: 4px 12px; font-weight: 700; font-size: 13px; }
+  #hFuel { left: 18px; bottom: 18px; width: 260px; }
+  .bar { position: relative; height: 12px; margin-top: 6px; overflow: hidden; }
+  .bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 64%; }
+  .bar u { position: absolute; left: 12%; top: -2px; bottom: -2px; width: 2px; }
+  #hR { position: absolute; right: 18px; top: 18px; display: grid; gap: 8px; text-align: right; }
+  #hR .hp { position: relative; }
+  #hHull { right: 18px; bottom: 18px; display: flex; gap: 6px; align-items: center; }
+  #hHull i { width: 18px; height: 10px; display: inline-block; }
+  #reticle { position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; }
+  #prograde { position: absolute; left: calc(50% + 70px); top: calc(50% - 40px); width: 26px; height: 26px; }
+  #target { position: absolute; display: none; }
+  #target .tl { position: absolute; left: 100%; top: -4px; margin-left: 10px; white-space: nowrap; padding: 3px 9px; }
+  #target .tl b { display: block; font-size: 13px; } #target .tl span { font-size: 12px; opacity: .85; }
+  #keys { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); font-size: 12px; opacity: .75; white-space: nowrap; padding: 4px 12px; }
+
+  /* ---------- map ---------- */
+  #mapWrap { position: absolute; inset: 0; display: none; }
+  body[data-view="map"] #mapWrap { display: block; }
+  #map { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+  #mapPanel { position: absolute; right: 18px; top: 18px; width: 270px; padding: 14px 16px; display: grid; gap: 8px; font-size: 14px; }
+  #mapPanel h3 { font-size: 15px; margin-bottom: 2px; }
+  #mapPanel .row { display: flex; justify-content: space-between; gap: 10px; }
+  #mapPanel .row span:first-child { opacity: .7; }
+  #mapPanel .legend { display: grid; gap: 4px; font-size: 12px; margin-top: 4px; }
+  #mapPanel .legend div { display: flex; align-items: center; gap: 8px; }
+  #mapPanel .legend em { display: inline-block; width: 26px; height: 0; border-top: 3px solid; }
+  #mapReset { justify-self: start; font: inherit; font-size: 13px; padding: 3px 10px; cursor: pointer; }
+
+  /* ================= style A: low-poly, chunky pastel ================= */
+  .style-a .label { background: rgba(255,255,255,.14); color: #fff; border-radius: 10px; }
+  .style-a .marker.on .label { background: #ffd166; color: #1b2147; }
+  .style-a .hp, .style-a .pill, .style-a #keys, .style-a #target .tl, .style-a #mapPanel { background: rgba(27,33,71,.72); border: 2px solid rgba(255,255,255,.22); border-radius: 14px; color: #fff; }
+  .style-a .pill.mode { background: #ff9a3d; border-color: #ff9a3d; color: #1b2147; }
+  .style-a .bar { background: rgba(0,0,0,.35); border-radius: 99px; } .style-a .bar i { background: linear-gradient(90deg, #ffb347, #ffe08a); border-radius: 99px; }
+  .style-a .bar u { background: #fff; }
+  .style-a #hHull i { background: #7ee08a; border-radius: 4px; } .style-a #hHull i.off { background: rgba(255,255,255,.2); }
+  .style-a #reticle { border: 3px solid rgba(255,255,255,.85); border-radius: 50%; }
+  .style-a #reticle::after { content: ''; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin: -4px; background: #fff; border-radius: 50%; }
+  .style-a #prograde { border: 3px solid #ffd166; border-radius: 50%; }
+  .style-a #prograde::before { content: ''; position: absolute; left: 50%; top: -9px; height: 8px; border-left: 3px solid #ffd166; margin-left: -1.5px; }
+  .style-a #target { border: 3px dashed #ffd166; border-radius: 50%; } .style-a #target .tl b { color: #ffd166; }
+  .style-a #mapReset { background: #ffd166; color: #1b2147; border: 0; border-radius: 8px; font-weight: 700; }
+
+  /* ================= style B: soft, warm ================= */
+  .style-b #mapPanel { --t1: #5ff0d8; --t2: #ffb07a; }
+  .style-b header, .style-b footer { background: #1a1129; }
+  .style-b .label { background: rgba(255,236,214,.14); color: #fff4e6; border-radius: 20px; backdrop-filter: blur(4px); }
+  .style-b .marker.on .label { background: #5ff0d8; color: #1a1129; }
+  .style-b .hp, .style-b .pill, .style-b #keys, .style-b #target .tl, .style-b #mapPanel { background: rgba(40,24,60,.55); backdrop-filter: blur(8px); border-radius: 22px; color: #fff4e6; box-shadow: 0 8px 30px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.15); }
+  .style-b .pill.mode { background: #5ff0d8; color: #1a1129; }
+  .style-b .bar { background: rgba(0,0,0,.3); border-radius: 99px; } .style-b .bar i { background: linear-gradient(90deg, #ff7a59, #ffc27a); border-radius: 99px; box-shadow: 0 0 12px rgba(255,160,100,.7); }
+  .style-b .bar u { background: rgba(255,255,255,.7); }
+  .style-b #hHull i { background: #5ff0d8; border-radius: 99px; box-shadow: 0 0 8px #5ff0d8; } .style-b #hHull i.off { background: rgba(255,255,255,.18); box-shadow: none; }
+  .style-b #reticle { border: 2px solid rgba(255,244,230,.8); border-radius: 50%; box-shadow: 0 0 12px rgba(255,220,180,.5); }
+  .style-b #reticle::after { content: ''; position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px; background: #fff4e6; border-radius: 50%; }
+  .style-b #prograde { border: 2px solid #5ff0d8; border-radius: 50%; box-shadow: 0 0 10px #5ff0d8; }
+  .style-b #target { border: 2px solid #ffb07a; border-radius: 50%; box-shadow: 0 0 16px rgba(255,176,122,.6); } .style-b #target .tl b { color: #ffb07a; }
+  .style-b #mapReset { background: #5ff0d8; color: #1a1129; border: 0; border-radius: 99px; font-weight: 700; }
+
+  /* ================= style C: technical, thin lines ================= */
+  .style-c #mapPanel { --t1: #4fe3ff; --t2: #ffcc4d; width: 320px; }
+  .style-c header, .style-c footer { background: #04070d; }
+  .style-c .label { background: rgba(4,14,22,.75); color: #cfefff; border: 1px solid rgba(120,200,255,.35); border-radius: 1px; font-family: ui-monospace, Menlo, monospace; text-transform: uppercase; letter-spacing: .5px; }
+  .style-c .label b { font-size: 11px; font-weight: 500; } .style-c .label span { font-size: 9px; }
+  .style-c .marker.on .label { border-color: #ffcc4d; color: #ffcc4d; }
+  .style-c #hud, .style-c #mapPanel { font-family: ui-monospace, Menlo, monospace; text-transform: uppercase; letter-spacing: .6px; }
+  .style-c .hp, .style-c .pill, .style-c #keys, .style-c #target .tl, .style-c #mapPanel { background: rgba(2,10,18,.55); border: 1px solid rgba(120,200,255,.35); border-radius: 0; color: #cfefff; }
+  .style-c .hp .v { font-weight: 500; font-size: 20px; }
+  .style-c .pill.mode { color: #4fe3ff; border-color: #4fe3ff; }
+  .style-c .bar { background: rgba(120,200,255,.1); border: 1px solid rgba(120,200,255,.4); height: 10px; }
+  .style-c .bar i { background: repeating-linear-gradient(90deg, #4fe3ff 0 6px, transparent 6px 8px); }
+  .style-c .bar u { background: #ffcc4d; }
+  .style-c #hHull i { border: 1px solid #4fe3ff; background: rgba(79,227,255,.45); } .style-c #hHull i.off { background: none; opacity: .4; }
+  .style-c #reticle { border: 1px solid rgba(160,230,255,.8); }
+  .style-c #reticle::before, .style-c #reticle::after { content: ''; position: absolute; background: rgba(160,230,255,.9); }
+  .style-c #reticle::before { left: 50%; top: -10px; bottom: -10px; width: 1px; } .style-c #reticle::after { top: 50%; left: -10px; right: -10px; height: 1px; }
+  .style-c #prograde { border: 1px solid #ffcc4d; border-radius: 50%; }
+  .style-c #prograde::before { content: ''; position: absolute; left: 50%; top: -8px; height: 7px; border-left: 1px solid #ffcc4d; }
+  .style-c #target { border: 1px solid #ffcc4d; } .style-c #target::before { content: ''; position: absolute; inset: -6px; border: 1px solid rgba(255,204,77,.35); }
+  .style-c #target .tl b { color: #ffcc4d; font-weight: 500; }
+  .style-c #mapReset { background: none; color: #4fe3ff; border: 1px solid #4fe3ff; border-radius: 0; font-family: ui-monospace, Menlo, monospace; text-transform: uppercase; }
+</style>
+</head>
+<body class="style-c" data-view="system">
+<div class="app">
+  <header>
+    <h1>Oliversum <small>Stil-Mockups · nur zum Anschauen, kein Spiel</small></h1>
+    <div class="seg">
+      <button data-s="a">A Low-Poly</button>
+      <button data-s="b">B Weich</button>
+      <button data-s="c" class="on">C Halbrealistisch</button>
+    </div>
+    <div class="seg">
+      <button data-v="system" class="on">System<kbd>1</kbd></button>
+      <button data-v="home">Heimatplanet<kbd>2</kbd></button>
+      <button data-v="ship">Schiff<kbd>3</kbd></button>
+      <button data-v="flight">Flugansicht<kbd>4</kbd></button>
+      <button data-v="map">Karte<kbd>5</kbd></button>
+    </div>
+    <span id="fps"></span>
+  </header>
+
+  <div class="stageWrap">
+    <div id="stage"></div>
+    <div id="labels"></div>
+
+    <div id="hud">
+      <div id="hTL"><span class="pill mode">FLUG</span><span class="pill">Einfluss: Grünhafen</span></div>
+      <div id="hR">
+        <div class="hp"><div class="k">Geschw. relativ zu Kiesel</div><div class="v">84 m/s ↘</div></div>
+        <div class="hp"><div class="k">Höhe über Grünhafen</div><div class="v" id="hAlt">–</div></div>
+        <div class="hp"><div class="k">Nächste Annäherung</div><div class="v">32 m · 0:41</div></div>
+      </div>
+      <div id="hFuel" class="hp"><div class="k">Treibstoff · Reserve markiert</div><div class="v">64 %</div><div class="bar"><i></i><u></u></div></div>
+      <div id="hHull" class="hp"><span class="k">Hülle</span><i></i><i></i><i class="off"></i></div>
+      <div id="reticle"></div>
+      <div id="prograde" title="Flugrichtung"></div>
+      <div id="target"><div class="tl"><b>Kiesel · Ziel</b><span id="tDist">–</span></div></div>
+      <div id="keys" class="pill">W/S Schub · Maus lenken · Q/E rollen · Leertaste Schweben ↔ Flug · F Geschw. an Ziel angleichen · M Karte</div>
+    </div>
+
+    <div id="designBox">
+      <div class="seg">
+        <button data-d="falke" class="on">Falke</button>
+        <button data-d="kranich">Kranich</button>
+        <button data-d="pfeil">Pfeil</button>
+        <button data-d="hornisse">Hornisse</button>
+      </div>
+      <div id="designInfo"></div>
+    </div>
+
+    <div id="shipModes" class="seg">
+      <button data-m="landed">Gelandet</button>
+      <button data-m="hover" class="on">Schweben</button>
+      <button data-m="flight">Flug</button>
+    </div>
+
+    <div id="mapWrap">
+      <canvas id="map"></canvas>
+      <div id="mapPanel">
+        <h3>Ziel: Dünenkamm</h3>
+        <div class="row"><span>Ankunft</span><span id="mArrive">–</span></div>
+        <div class="row"><span>Eintritt Einfluss</span><span id="mEntry">–</span></div>
+        <div class="row"><span>Nächste Annäherung</span><span>140 m</span></div>
+        <div class="row"><span>Einfluss jetzt</span><span>Grünhafen</span></div>
+        <div class="row"><span>Bahn um Sonne</span><span><span id="mPe">–</span> – <span id="mAp">–</span></span></div>
+        <div class="legend">
+          <div><em style="border-color: var(--t1, #ff9a3d)"></em>Flugbahn (vorhergesagt)</div>
+          <div><em style="border-color: var(--t2, #ffd166)"></em>Bahn im Einfluss des Ziels</div>
+          <div><em style="border-top-style: dashed; border-color: rgba(255,255,255,.5)"></em>Einflusssphäre</div>
+        </div>
+        <button id="mapReset">Ansicht zurücksetzen</button>
+      </div>
+    </div>
+
+    <div id="loading">Erzeuge Sonnensystem …</div>
+  </div>
+
+  <footer>
+    <div id="styleBlurb"></div>
+    <div id="hint"></div>
+  </footer>
+</div>
+
+<script src="vendor/three-0.187.0.min.js"></script>
+<script src="js/noise.js"></script>
+<script src="js/styles.js"></script>
+<script src="js/system.js"></script>
+<script src="js/planet.js"></script>
+<script src="js/symbols.js"></script>
+<script src="js/ship.js"></script>
+<script src="js/map.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
