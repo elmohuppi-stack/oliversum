@@ -69,19 +69,7 @@ export function buildBody(b: BodyData, k: number, sunDir: Dir = toStar(b.orbit.p
   const arch = ARCHETYPES[b.type];
   const r = arch.surface(b, paramsOf(b));
   const radius = b.radius * k;
-  let pad: Dir = { x: 0, y: 1, z: 0 };
-  let best = -Infinity;
-  const rr = rng(77);
-  for (let i = 0; i < 6000; i++) {
-    const d = randDir(rr);
-    const v = r.raw(d);
-    if (!v.ok) continue;
-    const score = r.padScore(d, v.h, sunDir);
-    if (score > best) {
-      best = score;
-      pad = d;
-    }
-  }
+  const { pad } = findPad(r, sunDir);
   const padHeight = r.raw(pad).h * k;
   // flat around the landing spot (the base keeps its real size), blending into the land
   const inner = Math.max(70 * k, 40), outer = Math.max(600 * k, 120);
@@ -114,6 +102,25 @@ export function buildBody(b: BodyData, k: number, sunDir: Dir = toStar(b.orbit.p
     color: (d, h, slope) => r.color(d, h / k, slope, angDist(d, pad, radius)),
     forest: r.forest ?? (() => -1),
   };
+}
+
+/** the best landing spot among fixed random directions; found is false when no direction allows one */
+export function findPad(r: Surface, sunDir: Dir): { pad: Dir; found: boolean } {
+  let pad: Dir = { x: 0, y: 1, z: 0 };
+  let best = -Infinity, found = false;
+  const rr = rng(77);
+  for (let i = 0; i < 6000; i++) {
+    const d = randDir(rr);
+    const v = r.raw(d);
+    if (!v.ok) continue;
+    found = true;
+    const score = r.padScore(d, v.h, sunDir);
+    if (score > best) {
+      best = score;
+      pad = d;
+    }
+  }
+  return { pad, found };
 }
 
 /** the gravitational parameter of a body or star from the data, at scale k */
