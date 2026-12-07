@@ -35,7 +35,7 @@ export interface Derived {
 }
 
 export interface Problem {
-  level: 'error' | 'warning';
+  level: 'error' | 'warning' | 'info';
   /** body id, or null for the whole system */
   body: string | null;
   text: string;
@@ -84,6 +84,7 @@ export function checkSystem(data: SystemData): Report {
   const problems: Problem[] = [];
   const err = (body: string | null, text: string) => problems.push({ level: 'error', body, text });
   const warn = (body: string | null, text: string) => problems.push({ level: 'warning', body, text });
+  const info = (body: string | null, text: string) => problems.push({ level: 'info', body, text });
 
   const starR = data.star.radius * k;
   const starGm = data.star.g * starR * starR;
@@ -139,7 +140,7 @@ export function checkSystem(data: SystemData): Report {
     if (d.orbitRadius - d.radius < starR * 1.5) err(b.id, `${b.name} kreist zu nah an ${data.star.name} oder in ihr.`);
     if (d.soi < 2 * d.radius) err(b.id, `${b.name}: Der Einflussbereich (${fmt(d.soi)}) ist kleiner als der doppelte Radius. Weiter weg vom Stern oder mehr Schwerkraft.`);
     else if (b.atmosphere && d.radius + top > d.soi) err(b.id, `${b.name}: Die Atmosphäre reicht über den Einflussbereich hinaus.`);
-    if (d.steepShare > 0.01) warn(b.id, `${b.name}: ${(d.steepShare * 100).toFixed(1)} % der Fläche ist steiler als 50°.`);
+    if (d.steepShare > 0.03) warn(b.id, `${b.name}: ${(d.steepShare * 100).toFixed(1)} % der Fläche ist steiler als 50°.`);
     if (b.g < 5) warn(b.id, `${b.name}: Schwerkraft ${b.g} m/s², unter 5 m/s². Fluchtgeschwindigkeit ${d.vEscape.toFixed(0)} m/s.`);
     if (d.radius < 60) warn(b.id, `${b.name} ist mit ${fmt(d.radius)} Radius kaum größer als das Schiff.`);
     for (let j = i + 1; j < data.bodies.length; j++) {
@@ -148,7 +149,7 @@ export function checkSystem(data: SystemData): Report {
       if (gap < d.radius + e.radius + top + (o.atmosphere ? o.atmosphere.top * k : 0)) {
         err(b.id, `${b.name} und ${o.name} kreisen so dicht, dass sie zusammenstoßen.`);
       } else if (gap < d.soi + e.soi) {
-        warn(b.id, `Die Einflussbereiche von ${b.name} und ${o.name} überlappen; dort zieht der relativ nähere Körper.`);
+        info(b.id, `Die Einflussbereiche von ${b.name} und ${o.name} überlappen; dort zieht der relativ nähere Körper.`);
       }
     }
   });

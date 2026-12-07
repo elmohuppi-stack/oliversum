@@ -27,6 +27,8 @@ export interface ParamSpec {
   /** what the generator draws from */
   gen: [number, number];
   int?: boolean;
+  /** a length: the generator scales it with radius / refRadius, so slopes stay alike on every size */
+  len?: boolean;
 }
 
 export interface Archetype {
@@ -44,6 +46,8 @@ export interface Archetype {
   props: { trees: boolean; rocks: [number, number, number]; iceNeedles: boolean; beacon: number };
   /** reasonable sizes (Groß metres) and gravity for the generator */
   radius: [number, number];
+  /** the radius the length parameters were made for */
+  refRadius: number;
   g: [number, number];
   surface(b: BodyData, p: Record<string, number>): Surface;
 }
@@ -56,16 +60,16 @@ const erde: Archetype = {
   id: 'erde', label: 'Erdähnlich',
   params: [
     { key: 'landBias', label: 'Landanteil', def: 0.12, min: -0.5, max: 0.6, step: 0.01, gen: [-0.05, 0.3] },
-    { key: 'continent', label: 'Höhe der Kontinente', def: 120, min: 0, max: 600, step: 5, gen: [60, 200] },
-    { key: 'chainBase', label: 'Sockel der Gebirge', def: 130, min: 0, max: 600, step: 5, gen: [60, 200] },
-    { key: 'peaks', label: 'Höhe der Gipfel', def: 140, min: 0, max: 800, step: 5, gen: [60, 220] },
-    { key: 'hills', label: 'Hügel', def: 6, min: 0, max: 60, step: 1, gen: [2, 14] },
-    { key: 'snow', label: 'Schneegrenze', def: 345, min: 0, max: 1500, step: 5, gen: [250, 450] },
+    { key: 'continent', label: 'Höhe der Kontinente', def: 120, min: 0, max: 600, step: 5, gen: [70, 140], len: true },
+    { key: 'chainBase', label: 'Sockel der Gebirge', def: 130, min: 0, max: 600, step: 5, gen: [70, 140], len: true },
+    { key: 'peaks', label: 'Höhe der Gipfel', def: 140, min: 0, max: 800, step: 5, gen: [60, 140], len: true },
+    { key: 'hills', label: 'Hügel', def: 6, min: 0, max: 60, step: 1, gen: [2, 14], len: true },
+    { key: 'snow', label: 'Schneegrenze', def: 345, min: 0, max: 1500, step: 5, gen: [250, 450], len: true },
   ],
   atmosphere: { color: 0x7cc0ff, sunset: 0xffa36b, scale: 1.13, scaleHeight: 450, top: 2600, drag: 0.06, zenith: 0x1d3f7a, horizon: 0x9cc6f0, fog: 0xa9c8e8 },
   defaultAir: true, sea: 0, defaultSea: true, liquid: 'water',
   props: { trees: true, rocks: [1400, 0x8a8274, 3000], iceNeedles: false, beacon: 0x9fffb0 },
-  radius: [1200, 3200], g: [6, 11],
+  radius: [1200, 3200], g: [6, 11], refRadius: 2600,
   surface(b, P) {
     const s = b.seed;
     const n1 = simplex3(s + 1), n2 = simplex3(s + 2), n3 = simplex3(s + 3), n4 = simplex3(s + 4), nf = simplex3(s + 5), nm = simplex3(s + 7);
@@ -122,17 +126,17 @@ const erde: Archetype = {
 const vulkan: Archetype = {
   id: 'vulkan', label: 'Vulkanplanet',
   params: [
-    { key: 'plains', label: 'Höhe der Ebenen', def: 90, min: 0, max: 400, step: 5, gen: [50, 140] },
-    { key: 'rough', label: 'Schroffes Gelände', def: 70, min: 0, max: 400, step: 5, gen: [30, 120] },
+    { key: 'plains', label: 'Höhe der Ebenen', def: 90, min: 0, max: 400, step: 5, gen: [50, 140], len: true },
+    { key: 'rough', label: 'Schroffes Gelände', def: 70, min: 0, max: 400, step: 5, gen: [30, 80], len: true },
     { key: 'volcanoes', label: 'Zahl der Vulkane', def: 3, min: 0, max: 12, step: 1, gen: [1, 5], int: true },
-    { key: 'cone', label: 'Höhe der Vulkane', def: 360, min: 0, max: 1500, step: 10, gen: [200, 500] },
-    { key: 'footprint', label: 'Breite der Vulkane', def: 900, min: 100, max: 3000, step: 10, gen: [500, 1100] },
-    { key: 'crater', label: 'Tiefe der Krater', def: 80, min: 0, max: 400, step: 5, gen: [40, 120] },
+    { key: 'cone', label: 'Höhe der Vulkane', def: 360, min: 0, max: 1500, step: 10, gen: [200, 500], len: true },
+    { key: 'footprint', label: 'Breite der Vulkane', def: 900, min: 100, max: 3000, step: 10, gen: [500, 1100], len: true },
+    { key: 'crater', label: 'Tiefe der Krater', def: 80, min: 0, max: 400, step: 5, gen: [40, 120], len: true },
   ],
   atmosphere: { color: 0xd9894a, sunset: 0xff5a2a, scale: 1.12, scaleHeight: 300, top: 1400, drag: 0.08, zenith: 0x2a1a14, horizon: 0x7a5040, fog: 0x5a4034 },
   defaultAir: true, sea: 0, defaultSea: true, liquid: 'lava',
   props: { trees: false, rocks: [900, 0x3a3532, 2500], iceNeedles: false, beacon: 0xff8a3a },
-  radius: [800, 1600], g: [5, 9],
+  radius: [800, 1600], g: [5, 9], refRadius: 1100,
   surface(b, P) {
     const s = b.seed;
     const n1 = simplex3(s + 1), n2 = simplex3(s + 2), n3 = simplex3(s + 3), n4 = simplex3(s + 4);
@@ -177,16 +181,16 @@ const vulkan: Archetype = {
 const wueste: Archetype = {
   id: 'wueste', label: 'Wüstenplanet',
   params: [
-    { key: 'base', label: 'Grundhöhe', def: 150, min: 0, max: 600, step: 5, gen: [80, 200] },
-    { key: 'mesa', label: 'Höhe der Tafelberge', def: 110, min: 10, max: 500, step: 5, gen: [70, 160] },
-    { key: 'mesaTop', label: 'Zweite Stufe', def: 50, min: 0, max: 300, step: 5, gen: [20, 80] },
-    { key: 'canyon', label: 'Tiefe der Canyons', def: 55, min: 0, max: 300, step: 5, gen: [30, 90] },
-    { key: 'dunes', label: 'Höhe der Dünen', def: 9, min: 0, max: 40, step: 1, gen: [4, 14] },
+    { key: 'base', label: 'Grundhöhe', def: 150, min: 0, max: 600, step: 5, gen: [80, 200], len: true },
+    { key: 'mesa', label: 'Höhe der Tafelberge', def: 110, min: 10, max: 500, step: 5, gen: [70, 160], len: true },
+    { key: 'mesaTop', label: 'Zweite Stufe', def: 50, min: 0, max: 300, step: 5, gen: [20, 80], len: true },
+    { key: 'canyon', label: 'Tiefe der Canyons', def: 55, min: 0, max: 300, step: 5, gen: [30, 90], len: true },
+    { key: 'dunes', label: 'Höhe der Dünen', def: 9, min: 0, max: 40, step: 1, gen: [4, 14], len: true },
   ],
   atmosphere: { color: 0xe8b07a, sunset: 0xff8a5a, scale: 1.08, scaleHeight: 350, top: 1600, drag: 0.03, zenith: 0x6a4a3a, horizon: 0xe0b890, fog: 0xd8b090 },
   defaultAir: true, sea: 0, defaultSea: false, liquid: 'water',
   props: { trees: false, rocks: [900, 0xb0703e, 3000], iceNeedles: false, beacon: 0x9fffe0 },
-  radius: [1200, 2800], g: [4, 8],
+  radius: [1200, 2800], g: [4, 8], refRadius: 2000,
   surface(b, P) {
     const s = b.seed;
     const n1 = simplex3(s + 1), n2 = simplex3(s + 2), n3 = simplex3(s + 3), n4 = simplex3(s + 4);
@@ -230,14 +234,14 @@ const wueste: Archetype = {
 const eis: Archetype = {
   id: 'eis', label: 'Eisplanet',
   params: [
-    { key: 'base', label: 'Grundhöhe', def: 120, min: 0, max: 600, step: 5, gen: [60, 180] },
-    { key: 'hills', label: 'Höhe der Eisrücken', def: 300, min: 0, max: 1200, step: 10, gen: [150, 400] },
-    { key: 'crevasse', label: 'Tiefe der Spalten', def: 10, min: 0, max: 80, step: 1, gen: [5, 25] },
+    { key: 'base', label: 'Grundhöhe', def: 120, min: 0, max: 600, step: 5, gen: [60, 180], len: true },
+    { key: 'hills', label: 'Höhe der Eisrücken', def: 300, min: 0, max: 1200, step: 10, gen: [150, 400], len: true },
+    { key: 'crevasse', label: 'Tiefe der Spalten', def: 10, min: 0, max: 80, step: 1, gen: [5, 25], len: true },
   ],
   atmosphere: { color: 0xbfe0ff, sunset: 0xffc8a0, scale: 1.06, scaleHeight: 300, top: 1200, drag: 0.02, zenith: 0x2a4a7a, horizon: 0xc8dcf0, fog: 0xd0e0f0 },
   defaultAir: false, sea: 0, defaultSea: false, liquid: 'water',
   props: { trees: false, rocks: [500, 0x6a7280, 3000], iceNeedles: true, beacon: 0x9fd8ff },
-  radius: [900, 2400], g: [2.5, 6],
+  radius: [900, 2400], g: [2.5, 6], refRadius: 1700,
   surface(b, P) {
     const s = b.seed;
     const n1 = simplex3(s + 1), n2 = simplex3(s + 2), n3 = simplex3(s + 3), n4 = simplex3(s + 4);
@@ -272,7 +276,7 @@ const eis: Archetype = {
 const krater: Archetype = {
   id: 'krater', label: 'Kraterkörper',
   params: [
-    { key: 'rough', label: 'Unebenheit', def: 25, min: 0, max: 200, step: 1, gen: [8, 40] },
+    { key: 'rough', label: 'Unebenheit', def: 25, min: 0, max: 200, step: 1, gen: [8, 40], len: true },
     { key: 'craters', label: 'Zahl der Krater', def: 40, min: 0, max: 120, step: 1, gen: [15, 70], int: true },
     { key: 'craterSize', label: 'Größter Krater (Anteil am Radius)', def: 0.35, min: 0.02, max: 0.8, step: 0.01, gen: [0.15, 0.5] },
     { key: 'craterDepth', label: 'Kratertiefe (Anteil am Kraterradius)', def: 0.22, min: 0, max: 0.5, step: 0.01, gen: [0.12, 0.3] },
@@ -280,7 +284,7 @@ const krater: Archetype = {
   atmosphere: { color: 0xc8c8d0, sunset: 0xffb890, scale: 1.05, scaleHeight: 200, top: 600, drag: 0.02, zenith: 0x30343c, horizon: 0xa0a4ac, fog: 0xa8acb4 },
   defaultAir: false, sea: 0, defaultSea: false, liquid: 'water',
   props: { trees: false, rocks: [600, 0x77726c, 3000], iceNeedles: false, beacon: 0xffe08a },
-  radius: [150, 900], g: [0.3, 3],
+  radius: [150, 900], g: [0.3, 3], refRadius: 500,
   surface(b, P) {
     const s = b.seed;
     const n1 = simplex3(s + 1), n2 = simplex3(s + 2);

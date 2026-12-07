@@ -1,0 +1,65 @@
+import { describe, expect, it } from 'vitest';
+import { addBodies, bodyLockPaths, generate } from './generator';
+import { STANDARD } from './standard';
+
+describe('generator', () => {
+  it('makes the same system from the same seed, and another from another seed', () => {
+    expect(generate({ seed: 7 }).data).toEqual(generate({ seed: 7 }).data);
+    expect(generate({ seed: 8 }).data).not.toEqual(generate({ seed: 7 }).data);
+  });
+
+  it('makes working systems: 40 seeds, each passes the check, with one home planet', () => {
+    for (let seed = 1; seed <= 40; seed++) {
+      const g = generate({ seed });
+      expect(g.report.problems.filter((p) => p.level === 'error'), `seed ${seed}`).toEqual([]);
+      expect(g.data.bodies.filter((b) => b.base).length).toBe(1);
+      expect(g.data.bodies.length).toBeGreaterThanOrEqual(3);
+    }
+  }, 60000);
+
+  it('keeps locked values when it draws again', () => {
+    const first = generate({ seed: 3 }).data;
+    const b = first.bodies[1];
+    const locks = new Set([`${b.id}.radius`, `${b.id}.orbit`, `${b.id}.type`, 'star.g']);
+    const again = generate({ seed: 99, base: first, locks }).data;
+    const b2 = again.bodies.find((x) => x.id === b.id)!;
+    expect(b2.radius).toBe(b.radius);
+    expect(b2.orbit.a).toBe(b.orbit.a);
+    expect(b2.type).toBe(b.type);
+    expect(again.star.g).toBe(first.star.g);
+    expect(again.star.radius).not.toBe(first.star.radius);
+  });
+
+  it('locking one value changes nothing else', () => {
+    // find a seed that needs no mending, so both runs draw every value exactly once
+    for (let seed = 10; seed < 40; seed++) {
+      const base = generate({ seed }).data;
+      const a = generate({ seed: seed + 1000, base });
+      const target = base.bodies[0];
+      const b = generate({ seed: seed + 1000, base, locks: new Set([`${target.id}.g`]) });
+      if (a.attempts || b.attempts) continue;
+      const strip = (d: typeof a.data) => ({ ...d, bodies: d.bodies.map((x) => (x.id === target.id ? { ...x, g: 0 } : x)) });
+      expect(strip(b.data)).toEqual(strip(a.data));
+      expect(b.data.bodies.find((x) => x.id === target.id)!.g).toBe(target.g);
+      return;
+    }
+    throw new Error('no seed without mending found');
+  });
+
+  it('with everything locked, the standard system stays as it is', () => {
+    const locks = new Set(['star.radius', 'star.g', 'count', 'name']);
+    for (const b of STANDARD.bodies) for (const l of bodyLockPaths(b)) locks.add(l);
+    const g = generate({ seed: 5, base: STANDARD, locks });
+    const norm = (bs: typeof STANDARD.bodies) => bs.map((b) => ({ ...b, params: {} }));
+    expect(norm(g.data.bodies)).toEqual(norm(STANDARD.bodies));
+    expect(g.data.star).toEqual(STANDARD.star);
+  });
+
+  it('adds a few bodies and keeps the ones there are', () => {
+    const g = addBodies(STANDARD, 12, 2);
+    expect(g.data.bodies.length).toBe(STANDARD.bodies.length + 2);
+    const norm = (bs: typeof STANDARD.bodies) => bs.map((b) => ({ ...b, params: {} }));
+    expect(norm(g.data.bodies.slice(0, 4))).toEqual(norm(STANDARD.bodies));
+    expect(g.report.ok).toBe(true);
+  });
+});
