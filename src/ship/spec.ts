@@ -2,6 +2,7 @@
 // Ship frame: +Z forward, +Y up, +X left (so right is -X). Engine and air forces are given per unit mass
 // (m/s²) for a full tank; as the fuel burns the ship gets lighter and the same force pushes harder.
 import { Vector3 } from 'three';
+import type { Box } from '../physics/rigid';
 import type { AeroSpec } from './aero';
 
 export interface ShipSpec {
@@ -64,6 +65,8 @@ export interface ShipSpec {
   landSpeed: number;
   gearPoints: Vector3[];
   hullPoints: Vector3[];
+  /** solid parts others bump into (the astronaut, other ships), body frame; the hull points hit them */
+  boxes: Box[];
   /** wings, drag cube, turning into the wind */
   aero: AeroSpec;
   /** wheels: rolling friction, friction with the brakes on, most nose wheel angle (rad) */
@@ -130,5 +133,10 @@ export const FALKE: ShipSpec = {
     new Vector3(-6.2, -0.15, -3.8),
     new Vector3(3.4, -0.7, -1.9), // engine pods
     new Vector3(-3.4, -0.7, -1.9),
+  ],
+  boxes: [
+    { center: new Vector3(0, 0.25, 0.4), half: new Vector3(1.5, 1.05, 7) }, // fuselage, the back at 1.3 m
+    { center: new Vector3(0, -0.3, -3), half: new Vector3(6.2, 0.35, 2) }, // wings and engine pods
+    { center: new Vector3(0, 1.9, -6.1), half: new Vector3(1.9, 0.75, 0.55) }, // fins
   ],
 };

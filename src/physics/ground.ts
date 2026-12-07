@@ -40,6 +40,26 @@ function groundPoint(p: PlanetDef, d: Vector3): Vector3 {
   return d.multiplyScalar(groundRadius(p, d));
 }
 
+/**
+ * how the ground slopes where one stands, as an outward normal: flat on the landing pad and the runway,
+ * else the natural terrain alone, so the edge of the pad is a step and not a slope
+ */
+export function slopeNormal(p: PlanetDef, d: Dir, out = new Vector3()): Vector3 {
+  if (groundRadius(p, d) !== p.radius + p.height(d)) return out.set(d.x, d.y, d.z);
+  const dv = q.set(d.x, d.y, d.z);
+  t1.set(0, 1, 0);
+  if (Math.abs(dv.y) > 0.9) t1.set(1, 0, 0);
+  t1.cross(dv).normalize();
+  t2.crossVectors(dv, t1);
+  const e = 0.6 / p.radius;
+  const nat = (v: Vector3) => v.normalize().multiplyScalar(p.radius + p.height(v));
+  const du = nat(a.copy(dv).addScaledVector(t1, e)).sub(nat(b.copy(dv).addScaledVector(t1, -e)));
+  const dw = nat(c.copy(dv).addScaledVector(t2, e)).sub(nat(b.copy(dv).addScaledVector(t2, -e)));
+  out.crossVectors(du, dw).normalize();
+  if (out.dot(dv) < 0) out.negate();
+  return out;
+}
+
 /** outward ground normal in the unit direction d, from central differences about 0.6 m wide */
 export function groundNormal(p: PlanetDef, d: Dir, out = new Vector3()): Vector3 {
   const dv = q.set(d.x, d.y, d.z);

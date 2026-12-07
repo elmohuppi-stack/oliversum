@@ -34,9 +34,33 @@ Stand: 7. Dezember 2026. Kurzer Plan und Stand für Stufe 5 aus [plan.md](../pla
 
 Von keinem der vier Körper kommt er mit dem Jetpack allein weg. Das ändert sich mit den kleinen Monden aus Stufe 6.
 
+## Teil 2: Physikkörper und mehrere Fahrzeuge (0.5.2)
+
+Entscheidungen vom 7. Dezember 2026: Der Astronaut wird ein starrer Körper, der umfallen kann, wie ein Kerbal. Für mehrere Fahrzeuge kommt jetzt der Unterbau, die Inhalte später. Zusammenstöße rechnen eigene einfache Formen, eine Physik-Bibliothek erst mit Gelenken oder Andocken.
+
+- **Starre Körper** (`src/physics/rigid.ts`): Stoß an einem Hebelarm, Kontakt zwischen zwei Körpern mit Rückprall und Reibung, Kugel gegen Quader. Schiff und Astronaut nutzen dieselben Bausteine.
+- **Astronaut:** 100 kg mit Trägheit und drei Kontaktkugeln (Füße, Körper, Kopf). Er hat vier Haltungen: steht, in der Luft, liegt, steht auf.
+  - **Stehen:** Die Beine halten ihn aufrecht, gehen und springen wie bisher.
+  - **In der Luft** ist er ein freier Körper und behält seinen Drall. Der Jetpack hat kleine Drehdüsen (4 rad/s², Hebelarm 0,4 m). Sie richten ihn auf oder drehen ihn dorthin, wohin die Maus will, und kosten Vorrat. Ohne Vorrat taumelt er weiter.
+  - **Umfallen:** bei einer Landung über 8 m/s, schräger als 34°, mit Drall, auf einem Hang über 46° (nach 0,3 s) oder wenn ein Schiff mit über 3 m/s in ihn fährt. Er kippt in Bewegungsrichtung, rollt aus, bleibt 1 s liegen und steht in 0,7 s wieder auf.
+  - Die Hangneigung zählt nur das natürliche Gelände. Plattform und Startbahn sind flach, ihre Kanten sind Stufen.
+- **Falke als Körper:** drei Quader (Rumpf, Flügel, Leitwerk). Der Astronaut stößt dagegen, kann auf Rücken und Flügeln stehen und gehen, auch wenn sich das Schiff bewegt. Unter dem gelandeten Falken geht er hindurch, die Beine sind 2,8 m hoch. Ein gelandetes, ruhendes Schiff gibt nicht nach.
+- **Schiff gegen Schiff** (`src/ship/contacts.ts`): Die Rumpfpunkte des einen treffen die Quader des anderen. Es gibt Stöße mit Masse und Hebelarm, Schaden wie am Boden (ab 9 m/s), und ein ruhendes Schiff wird bei einem echten Stoß geweckt.
+- **Mehrere Schiffe:** Jedes Schiff rechnet in seinem eigenen Bezugssystem, jeden Schritt voll, auch weit weg. Bei einer Handvoll ist das billig. Im Zeitraffer fliegen alle auf ihrer Bahn, gelandete bleiben stehen. Einsteigen geht ins nächste Schiff in Reichweite, so wechselt man auch das Schiff. Ein zerstörtes Schiff verschwindet. Ist es das eigene, wartet daheim ein neues.
+- **Zum Ausprobieren:** Entwickler-Panel (F2) → „Weiteren Falken holen (Test)“ stellt einen zweiten Falken 25 m neben dich.
+- **Triebwerke:** Nur Schwebe- und Haupttriebwerk atmen Luft. Rückwärts- und Seitenschub laufen über Steuerdüsen mit Rakete. Drehen kostet Treibstoff über den Hebelarm der Steuerdüsen (5 m): eine Nick-Bewegung mit Anhalten etwa 0,8 % des Tanks.
+
+**Noch nicht:** Spielstände halten nur das geflogene Schiff fest, andere Schiffe und der Astronaut gehen beim Laden verloren. Wechseln ohne Aussteigen und Andocken kommen mit den Stationen.
+
+## Nächster Schritt: Triebwerke sichtbar machen (entschieden am 7. Dezember 2026)
+
+- Die beiden großen Triebwerke drehen sich **rundum (360°)** und brauchen dafür Zeit (etwa 1 s für eine halbe Drehung). Sie schieben **vor, zurück, hoch und runter**: stark und in der Luft sparsam. Bis sie gedreht sind, helfen die Steuerdüsen.
+- **Kleine Steuerdüsen mit Flammen** an Nase, Flügelspitzen und Heck zeigen seitlichen Schub und das Drehen. Beides läuft immer mit Rakete.
+- Damit ist die Regel von oben („rückwärts immer Rakete“) für den Falken überholt: Rückwärts schieben dann die gedrehten Gondeln.
+- Heute stehen die Gondeln nur zwischen „nach hinten“ und „nach unten“, und jeder andere Schub springt auf „unten“. Das ist das Glitchen.
+
 ## Nicht gebaut, bewusst
 
-- **Zusammenstöße zwischen Astronaut und Schiff.** Er läuft durch den Falken hindurch, und das Schiff weicht ihm nicht aus.
 - **Spielstand zu Fuß.** Speichern hält nur das Schiff fest. Wer zu Fuß speichert, lädt im Schiff.
 - **Flamme in Schubrichtung.** Sie zeigt immer nach unten.
 - **Feinere Detailstufen fürs Gelände aus Augenhöhe.** Gras, Steine und Spuren kommen mit dem Inhalt in Stufe 6.

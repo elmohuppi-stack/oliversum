@@ -15,6 +15,8 @@ export interface DevPanelApi {
   apply(d: SystemData | null): void;
   /** the panel was closed */
   closed(): void;
+  /** for testing several ships: puts another Falke next to the player; returns a message */
+  addShip?(): string;
 }
 
 const el = <K extends keyof HTMLElementTagNameMap>(tag: K, props: Record<string, unknown> = {}, ...kids: (Node | string)[]): HTMLElementTagNameMap[K] => {
@@ -77,6 +79,11 @@ export class DevPanel {
       el('button', { textContent: 'Zurück zum Standard-System', onclick: () => this.api.apply(null) }),
       el('button', { textContent: 'Verwerfen', onclick: () => this.load(this.api.current()) }),
       el('button', { textContent: 'JSON', onclick: () => this.showJson() }),
+      ...(this.api.addShip ? [el('button', {
+        textContent: 'Weiteren Falken holen (Test)',
+        title: 'Stellt einen zweiten Falken neben dich: gelandet daneben, im All 25 m daneben mit deinem Tempo',
+        onclick: () => { this.probs.textContent = this.api.addShip!(); },
+      })] : []),
       el('button', { textContent: 'Schließen (F2)', onclick: () => this.close() }),
     ));
     this.root = el('div', { id: 'dev', className: 'hidden' }, this.scroll, foot);

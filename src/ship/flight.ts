@@ -132,7 +132,13 @@ export function tangent(v: Vector3, up: Vector3): Vector3 {
 /** a ship standing on the landing pad, at rest on its gear */
 export function spawnOnPad(p: PlanetDef, spec: ShipSpec): ShipState {
   const up = new Vector3(p.pad.x, p.pad.y, p.pad.z);
-  const heading = tangent(new Vector3(0, 1, 0), up);
+  return landedAt(p, spec, up, tangent(new Vector3(0, 1, 0), up));
+}
+
+/** a ship standing on the ground in the unit direction up, nose along heading, at rest on its gear */
+export function landedAt(p: PlanetDef, spec: ShipSpec, upDir: Vector3, heading: Vector3): ShipState {
+  const up = upDir.clone().normalize();
+  heading = tangent(heading.clone(), up);
   const sag = p.g / (spec.gearPoints.length * spec.gearSpring);
   const pos = up.clone().multiplyScalar(groundRadius(p, up) + spec.groundOffset - sag);
   return {
@@ -426,7 +432,7 @@ export function step(s: ShipState, c: Controls, p: PlanetDef, spec: ShipSpec, dt
 }
 
 /** a hard impact: costs a hull point, or the whole ship when it is too fast */
-function hit(s: ShipState, spec: ShipSpec, speed: number, ev: ShipEvent[], cause: Cause = 'ground', destroyAt = spec.destroySpeed) {
+export function hit(s: ShipState, spec: ShipSpec, speed: number, ev: ShipEvent[], cause: Cause = 'ground', destroyAt = spec.destroySpeed) {
   if (s.hull === 0) return;
   if (speed >= destroyAt) {
     s.hull = 0;

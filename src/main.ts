@@ -7,7 +7,7 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
-import { ASTRONAUT, floating, look, newAstronaut, noFootInput, stepAstronaut, type Astronaut, type FootEvent } from './astro/astronaut';
+import { ASTRONAUT, floating, look, newAstronaut, noFootInput, standUp, stepAstronaut, type Astronaut, type FootEvent } from './astro/astronaut';
 import { Sound } from './audio/sound';
 import { keyName, loadKeyLayout, normalizeCode, type Action } from './input/bindings';
 import { hintFor, modeRequest, readControls } from './input/controls';
@@ -22,7 +22,8 @@ import { loadSettings, saveSettings } from './settings';
 import { Autopilot, type AutopilotPhase, type AutopilotView } from './ship/autopilot';
 import { CourseHold } from './ship/hold';
 import { buildFalke } from './ship/falke-model';
-import { basisQuat, HULL_MAX, noControls, spawnOnPad, step, tangent, type FlyMode, type Obstacle, type ShipEvent, type ShipState } from './ship/flight';
+import { basisQuat, HULL_MAX, landedAt, noControls, spawnOnPad, step, tangent, type FlyMode, type Obstacle, type ShipEvent, type ShipState } from './ship/flight';
+import { shipContacts, shipSolid } from './ship/contacts';
 import { lightness } from './ship/fuel';
 import { FALKE } from './ship/spec';
 import { ARCHETYPES } from './systems/archetypes';
@@ -230,6 +231,28 @@ async function start() {
   const hud = new Hud();
   void loadKeyLayout();
   let ship = spawn;
+  /** a ship in the game; each is calculated in the frame of the body it belongs to */
+  interface Craft {
+    s: ShipState;
+    frame: Body;
+    view: ReturnType<typeof buildFalke>;
+    lastFly: FlyMode;
+    name: string;
+  }
+  /** every ship; cur is the one flown, or the one the astronaut last got out of */
+  const fleet: Craft[] = [{ s: spawn, frame: home.body, view, lastFly: 'hover', name: 'Falke' }];
+  let cur = fleet[0];
+  /** the flown ship gets a new state (teleport, respawn, loading) */
+  const setShip = (s: ShipState, frame: Body) => {
+    ship = s;
+    cur.s = s;
+    cur.frame = frame;
+  };
+  /** the explosion stays where it happened, in the frame of that body */
+  let boomFrame: Body = home.body;
+  const boomPos = new Vector3();
+  /** the sun as an obstacle for a ship in another frame */
+  const craftSun: Obstacle = { center: new Vector3(), radius: 0, hot: true };
   /** the astronaut, while he is out of the ship */
   let astro: Astronaut | null = null;
   /** jetpack delta-v he takes along when he gets out, m/s */
@@ -329,14 +352,11 @@ async function start() {
   /** switches the frame when the ship leaves its sphere of influence or enters another one */
   const checkFrame = () => {
     const old = curBody;
-    // the one the camera follows decides; the other is carried over into the new frame
+    // the one the camera follows decides; the other ships switch their own frames
     const f = astro ?? ship;
     const next = switchFrame(system, curBody, f.pos, f.vel);
     if (!next) return;
-    if (astro) {
-      ship.pos.add(old.position).sub(next.position);
-      ship.vel.add(old.velocity).sub(next.velocity);
-    }
+    if (!astro) cur.frame = next;
     setFrame(next);
     frameToast(old, next);
   };
@@ -365,7 +385,7 @@ async function start() {
         s.gearContact.fill(false);
       }
       pl.terrain.prebuild(s.pos);
-      ship = s;
+      setShip(s, pl.body);
       astro = null;
       apStop();
       stopWarp();
@@ -382,7 +402,7 @@ async function start() {
       basisQuat(d, fwd, s.rot);
       s.heading.copy(fwd);
       home.terrain.prebuild(s.pos);
-      ship = s;
+      setShip(s, home.body);
       astro = null;
       apStop();
       stopWarp();
@@ -399,7 +419,7 @@ async function start() {
       s.asleep = false;
       s.gearContact.fill(false);
       home.terrain.prebuild(s.pos);
-      ship = s;
+      setShip(s, home.body);
       astro = null;
       apStop();
       stopWarp();
@@ -509,15 +529,19 @@ async function start() {
     if (wreck) chase.distance = wreck.distance;
     wreck = null;
     boom.stop();
-    view.group.visible = true;
     astro = null;
     pack = ASTRONAUT.jetDv;
+    // a save holds one ship: the others belong to another story
+    for (const c of fleet) if (c !== cur) scene.remove(c.view.group);
+    fleet.length = 0;
+    fleet.push(cur);
+    cur.view.group.visible = true;
     apStop();
     stopWarp();
     t = g.t;
     setTime(system, t);
     setFrame(b);
-    ship = restoreShip(g, spawnOnPad(home.body.def, FALKE));
+    setShip(restoreShip(g, spawnOnPad(home.body.def, FALKE)), b);
     places.find((pl) => pl.body === b)?.terrain.prebuild(ship.pos);
     setTarget(g.target ? bodyById(g.target) : null);
     navTarget = g.navTarget;
@@ -591,7 +615,7 @@ async function start() {
     if (wreck) chase.distance = wreck.distance;
     wreck = null;
     boom.stop();
-    view.group.visible = true;
+    cur.view.group.visible = true;
     astro = null;
     pack = ASTRONAUT.jetDv;
     apStop();
@@ -599,7 +623,7 @@ async function start() {
     nodes.length = 0;
     aligning = false;
     setFrame(home.body);
-    ship = spawnOnPad(home.body.def, FALKE);
+    setShip(spawnOnPad(home.body.def, FALKE), home.body);
     home.terrain.prebuild(ship.pos);
     input.centerStick();
     input.releaseLatch();
@@ -638,8 +662,10 @@ async function start() {
         apStop();
         stopWarp();
         const r = ship.pos.length();
+        boomFrame = curBody;
+        boomPos.copy(ship.pos);
         boom.start(up.copy(ship.pos).normalize(), ship.vel, planet.gm / (r * r));
-        view.group.visible = false;
+        cur.view.group.visible = false;
         // step back from the blast
         const distance = chase.distance;
         chase.distance = Math.max(distance, 55);
@@ -714,6 +740,14 @@ async function start() {
         atNode = true;
       }
     }
+    // the other ships on their paths (those at rest stay where they are)
+    const t0 = t;
+    for (const c of fleet) {
+      if (c === cur || c.s.mode === 'landed') continue;
+      c.frame = coast(system, c.frame, c.s.pos, c.s.vel, t0, dtw).body;
+      c.s.spin.set(0, 0, 0);
+    }
+    setTime(system, t0);
     if (ship.mode === 'landed') {
       t += dtw;
       setTime(system, t);
@@ -793,7 +827,7 @@ async function start() {
       const gr = groundRadius(planet, dir);
       if (planet.seaLevel !== null && gr < seaRadius(planet) - 0.5) continue;
       const a = newAstronaut(dir.clone().multiplyScalar(gr), ship.vel, basisQuat(dir, tangent(fwd.clone(), dir), new Quaternion()));
-      a.onGround = true;
+      standUp(a);
       a.jet = jet;
       return a;
     }
@@ -817,10 +851,30 @@ async function start() {
     sound.beep('mode');
     hud.toast(`Ausgestiegen · ${keyName(b.board)} am Schiff steigt wieder ein`);
   };
+  /** the ship nearest to the astronaut (in his frame) and how far it is */
+  const nearestCraft = (): { c: Craft | null; d: number } => {
+    let best: Craft | null = null, d = Infinity;
+    if (!astro) return { c: null, d };
+    for (const c of fleet) {
+      if (c.frame !== curBody) continue;
+      const dc = astro.pos.distanceTo(c.s.pos);
+      if (dc < d) {
+        best = c;
+        d = dc;
+      }
+    }
+    return { c: best, d };
+  };
   const getIn = () => {
     if (!astro) return;
-    const d = astro.pos.distanceTo(ship.pos);
-    if (d > ASTRONAUT.reach) return hud.toast(`Einsteigen: näher ans Schiff (${d.toFixed(0)} m)`, true);
+    const near = nearestCraft();
+    if (!near.c) return hud.toast('Einsteigen: kein Schiff in der Nähe', true);
+    if (near.d > ASTRONAUT.reach) return hud.toast(`Einsteigen: näher ans Schiff (${near.d.toFixed(0)} m)`, true);
+    // into that one: it becomes the ship flown
+    cur.lastFly = lastFly;
+    cur = near.c;
+    ship = cur.s;
+    lastFly = cur.lastFly;
     // the jetpack is filled up from the ship's tank
     const need = ASTRONAUT.jetDv - astro.jet;
     if (settings.limitedFuel) {
@@ -830,7 +884,7 @@ async function start() {
     } else pack = ASTRONAUT.jetDv;
     astro = null;
     sound.beep('mode');
-    hud.toast(pack < ASTRONAUT.jetDv - 0.5 ? 'Eingestiegen · Tank leer, Jetpack nicht voll' : 'Eingestiegen · Jetpack aufgefüllt');
+    hud.toast(`${fleet.length > 1 ? `In ${cur.name} eingestiegen` : 'Eingestiegen'} · ${pack < ASTRONAUT.jetDv - 0.5 ? 'Tank leer, Jetpack nicht voll' : 'Jetpack aufgefüllt'}`);
   };
   const onFoot = (e: FootEvent) => {
     if (!astro) return;
@@ -838,15 +892,18 @@ async function start() {
       case 'landed':
         sound.touch(e.speed);
         break;
+      case 'fell':
+        sound.impact(Math.max(2, e.speed));
+        break;
       case 'empty':
         sound.beep('warn');
         hud.toast('Jetpack leer · im Schiff wird er aufgefüllt', true);
         break;
       case 'lost': {
-        const back = besideShip(astro.jet);
+        const back = cur.frame === curBody ? besideShip(astro.jet) : 'far';
         if (typeof back === 'string') {
           astro = null;
-          hud.toast('Zurück im Schiff', true);
+          setFrame(cur.frame);
         } else astro = back;
         sound.beep('warn');
         hud.toast(e.cause === 'sun' ? 'Zu nah an der Sonne · zurück am Schiff' : e.cause === 'lava' ? 'In die Lava gestiegen · zurück am Schiff' : 'Ins Wasser gefallen · zurück am Schiff', true);
@@ -859,6 +916,92 @@ async function start() {
     footIn.move.set(k('aRight') - k('aLeft'), k('aUp') - k('aDown'), k('aFwd') - k('aBack'));
     footIn.turn = k('aTurnRight') - k('aTurnLeft');
     footIn.jump = jump;
+  };
+
+  /** 0..1, how hard a ship's engines push (for the flames and the sound) */
+  const engineLevel = (s: ShipState) => {
+    const maxA = (s.mode === 'flight' ? FALKE.mainAccel : FALKE.hoverAccel) * lightness(FALKE, s.fuel);
+    return s.mode === 'landed' ? 0 : Math.min(1, s.thrust.length() / maxA + (s.mode === 'hover' ? 0.12 : 0));
+  };
+  /** what happens to a ship nobody flies (or the one the astronaut left) */
+  const onCraftEvent = (c: Craft, e: ShipEvent) => {
+    const near = (c.frame === curBody ? c.s.pos.distanceTo(astro?.pos ?? ship.pos) : Infinity) < 2000;
+    if (e.type === 'bump' && near) sound.impact(e.speed);
+    if (e.type === 'hit' && near) hud.toast(`${c.name} beschädigt · Hülle ${e.hull}/3`, true);
+    if (e.type !== 'destroyed') return;
+    if (near) {
+      sound.explosion();
+      const r = c.s.pos.length();
+      boomFrame = c.frame;
+      boomPos.copy(c.s.pos);
+      boom.start(c.s.pos.clone().normalize(), c.s.vel, c.frame.def.gm / (r * r));
+    }
+    hud.toast(`${c.name} zerstört`, true);
+    scene.remove(c.view.group);
+    fleet.splice(fleet.indexOf(c), 1);
+    if (c !== cur) return;
+    // the astronaut's own ship is gone: the next one is his, or a new one waits on the pad at home
+    if (fleet.length) cur = fleet[0];
+    else {
+      const v = buildFalke();
+      scene.add(v.group);
+      cur = { s: spawnOnPad(home.body.def, FALKE), frame: home.body, view: v, lastFly: 'hover', name: 'Falke' };
+      fleet.push(cur);
+      hud.toast(`${c.name} zerstört · ein neuer Falke steht am Landeplatz daheim (${keyName(settings.bindings.rescue)})`, true);
+    }
+    ship = cur.s;
+  };
+  /** one step for every ship nobody flies (skip: the one flown), each in its own frame, and their bumps */
+  const stepFleet = (skip: Craft | null) => {
+    const opts = { infiniteFuel: !settings.limitedFuel };
+    for (const c of [...fleet]) {
+      if (c === skip) continue;
+      craftSun.radius = system.sun.def.radius;
+      craftSun.center.copy(c.frame.position).negate();
+      const ev = step(c.s, idle, c.frame.def, FALKE, DT, [craftSun], opts);
+      const nx = switchFrame(system, c.frame, c.s.pos, c.s.vel);
+      if (nx) c.frame = nx;
+      for (const e of ev) onCraftEvent(c, e);
+    }
+    for (let i = 0; i < fleet.length; i++) {
+      for (let j = i + 1; j < fleet.length; j++) {
+        const a = fleet[i], bb = fleet[j];
+        if (a.frame !== bb.frame) continue;
+        const evA: ShipEvent[] = [], evB: ShipEvent[] = [];
+        shipContacts(a.s, FALKE, evA, bb.s, FALKE, evB);
+        for (const [c, ev] of [[a, evA], [bb, evB]] as [Craft, ShipEvent[]][]) {
+          for (const e of ev) {
+            if (c === cur && !astro) onEvent(e);
+            else onCraftEvent(c, e);
+          }
+        }
+      }
+    }
+  };
+  /** developer panel: another Falke next to the player, to try several ships */
+  const addShip = (): string => {
+    const f = astro ?? ship;
+    const fUp = f.pos.clone().normalize();
+    const side = tangent(new Vector3(1, 0, 0).applyQuaternion(f.rot), fUp);
+    const fwd = tangent(new Vector3(0, 0, 1).applyQuaternion(f.rot), fUp);
+    const grounded = astro ? astro.onGround : ship.mode === 'landed';
+    let s: ShipState;
+    if (grounded && !planet.star) s = landedAt(planet, FALKE, fUp.clone().addScaledVector(side, 25 / f.pos.length()), fwd);
+    else {
+      s = spawnOnPad(home.body.def, FALKE);
+      s.pos.copy(f.pos).addScaledVector(side, 25);
+      s.vel.copy(f.vel);
+      s.rot.copy(f.rot);
+      s.mode = 'flight';
+      s.asleep = false;
+      s.gearContact.fill(false);
+      s.gearDown = false;
+    }
+    const v = buildFalke();
+    scene.add(v.group);
+    const name = `Falke ${fleet.length + 1}`;
+    fleet.push({ s, frame: curBody, view: v, lastFly: 'hover', name });
+    return `${name} steht 25 m links von dir${grounded ? '' : ' und fliegt mit deinem Tempo'} · aussteigen, hinüber, ${keyName(settings.bindings.board)} steigt ein`;
   };
 
   const footHint = () => {
@@ -924,6 +1067,7 @@ async function start() {
       if (started) resume();
       else menu.show('start');
     },
+    addShip,
   }, loadLocks());
   addEventListener('keydown', (e) => {
     if (!settings.devPanel || e.repeat || normalizeCode(e.code) !== settings.bindings.devPanel) return;
@@ -1071,9 +1215,10 @@ async function start() {
         if (astro) {
           readFoot(first && jump);
           first = false;
-          for (const e of stepAstronaut(astro, footIn, planet, DT, { infiniteFuel: !settings.limitedFuel })) onFoot(e);
-          obstacles[0].center.copy(curBody.position).negate();
-          for (const e of step(ship, idle, planet, FALKE, DT, obstacles, { infiniteFuel: !settings.limitedFuel })) onEvent(e);
+          // the ships near him are solid: he bumps into them and can stand on them
+          const solids = fleet.filter((c) => c.frame === curBody && c.s.pos.distanceToSquared(astro!.pos) < 80 * 80).map((c) => shipSolid(c.s, FALKE));
+          for (const e of stepAstronaut(astro, footIn, planet, DT, { infiniteFuel: !settings.limitedFuel, solids })) onFoot(e);
+          stepFleet(null);
           t += DT;
           setTime(system, t);
           checkFrame();
@@ -1116,6 +1261,7 @@ async function start() {
         }
         obstacles[0].center.copy(curBody.position).negate();
         for (const e of step(ship, controls, planet, FALKE, DT, obstacles, { infiniteFuel: !settings.limitedFuel })) onEvent(e);
+        stepFleet(cur);
         // filling up: landed on the pad at home, a full tank in about 15 s
         if (ship.mode === 'landed' && curBody === home.body && ship.fuel < FALKE.fuelMass
           && angDist(ship.pos.clone().normalize(), planet.pad, planet.radius) < planet.padRadius) {
@@ -1139,18 +1285,20 @@ async function start() {
     helio.copy(curBody.position).add(fPos);
     world.position.copy(helio).negate();
     sunDir.copy(helio).negate().normalize();
-    view.group.position.copy(ship.pos).sub(fPos);
-    boom.group.position.copy(view.group.position);
-    view.group.quaternion.copy(ship.rot);
+    boom.group.position.copy(boomFrame.position).add(boomPos).sub(helio);
+    for (const c of fleet) {
+      c.view.group.position.copy(c.frame.position).add(c.s.pos).sub(helio);
+      c.view.group.quaternion.copy(c.s.rot);
+      if (c !== cur) c.view.update(dt, time, { nacelle: c.s.nacelle, level: engineLevel(c.s), gear: c.s.gearDown || c.s.mode === 'landed' });
+    }
     astroView.group.visible = astro !== null && foot.view === 'third';
     if (astro) {
       astroView.group.quaternion.copy(astro.rot);
       astroView.update(astro.thrust.length() / ASTRONAUT.jetAccel, time);
     }
-    const maxA = (ship.mode === 'flight' ? FALKE.mainAccel : FALKE.hoverAccel) * lightness(FALKE, ship.fuel);
-    const engine = ship.mode === 'landed' ? 0 : Math.min(1, ship.thrust.length() / maxA + (ship.mode === 'hover' ? 0.12 : 0));
+    const engine = engineLevel(ship);
     boom.update(running ? dt : 0);
-    view.update(dt, time, { nacelle: ship.nacelle, level: engine, gear: ship.gearDown || ship.mode === 'landed' });
+    cur.view.update(dt, time, { nacelle: ship.nacelle, level: engine, gear: ship.gearDown || ship.mode === 'landed' });
     if (astro) foot.update(camera, astro, planet, obstacles);
     else chase.update(camera, ship, planet, dt, input.looking, obstacles);
     camPos.copy(helio).add(camera.position);
@@ -1250,9 +1398,9 @@ async function start() {
       label: navToTarget ? `Ziel ${target!.def.name}` : `Bahn ${curBody.def.name}`,
     });
     const stall = ship.stalled && air > 0.05 && ship.mode === 'flight' && !ship.touching && ship.vel.length() > 15;
-    const shipDist = astro ? astro.pos.distanceTo(ship.pos) : 0;
+    const shipDist = astro ? nearestCraft().d : 0;
     hud.setStatus([
-      astro ? `Schiff ${shipDist < 10000 ? `${shipDist.toFixed(0)} m` : `${(shipDist / 1000).toFixed(1)} km`}${shipDist <= ASTRONAUT.reach ? ` · ${keyName(b.board)} einsteigen` : ''}` : '',
+      astro && shipDist === Infinity ? 'Kein Schiff in der Nähe' : astro ? `Schiff ${shipDist < 10000 ? `${shipDist.toFixed(0)} m` : `${(shipDist / 1000).toFixed(1)} km`}${shipDist <= ASTRONAUT.reach ? ` · ${keyName(b.board)} einsteigen` : ''}` : '',
       ap && target ? `Autopilot → ${target.def.name} · ${PHASE[ap.phase]}` : '',
       hold ? 'Kurs halten' : '',
       warp ? `Zeitraffer ${WARP[warp]}×` : '',
@@ -1263,7 +1411,8 @@ async function start() {
     let footHud: FootHud | null = null;
     if (astro) {
       footHud = {
-        mode: astro.onGround ? 'Zu Fuß' : astro.thrust.lengthSq() > 0.01 ? 'Jetpack' : floating(astro) ? 'Schwebt' : 'In der Luft',
+        mode: astro.pose === 'down' ? 'Liegt' : astro.pose === 'rise' ? 'Steht auf' : astro.onGround ? 'Zu Fuß'
+          : astro.thrust.lengthSq() > 0.01 ? 'Jetpack' : floating(astro) ? 'Schwebt' : 'In der Luft',
         pos: astro.pos, vel: astro.vel, altitude: astro.altitude, onGround: astro.onGround,
         thrust: astro.thrust.length() / ASTRONAUT.jetAccel, jet: astro.jet, jetMax: ASTRONAUT.jetDv,
       };

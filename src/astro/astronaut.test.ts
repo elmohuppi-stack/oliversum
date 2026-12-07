@@ -4,7 +4,12 @@ import { groundRadius, seaRadius } from '../physics/ground';
 import { buildBody } from '../systems/system';
 import { gruenhafen } from '../systems/standard';
 import type { PlanetDef } from '../world/types';
-import { ASTRONAUT, newAstronaut, noFootInput, stepAstronaut, type Astronaut, type FootEvent } from './astronaut';
+import { slopeNormal } from '../physics/ground';
+import type { Solid } from '../physics/rigid';
+import { massOf } from '../ship/fuel';
+import { basisQuat, spawnOnPad, tangent } from '../ship/flight';
+import { FALKE } from '../ship/spec';
+import { ASTRONAUT, newAstronaut, noFootInput, standUp, stepAstronaut, type Astronaut, type FootEvent } from './astronaut';
 
 const DT = 1 / 120;
 
@@ -12,11 +17,11 @@ const DT = 1 / 120;
 function standing(p: PlanetDef): Astronaut {
   const up = new Vector3(p.pad.x, p.pad.y, p.pad.z);
   const a = newAstronaut(up.clone().multiplyScalar(groundRadius(p, up)), new Vector3(), new Quaternion());
-  a.onGround = true;
+  standUp(a);
   return a;
 }
 
-function run(a: Astronaut, p: PlanetDef, seconds: number, set: (i: ReturnType<typeof noFootInput>, t: number) => void = () => undefined) {
+function run(a: Astronaut, p: PlanetDef, seconds: number, set: (i: ReturnType<typeof noFootInput>, t: number) => void = () => undefined, solids: Solid[] = [], infiniteFuel = false) {
   const ev: FootEvent[] = [];
   const inp = noFootInput();
   for (let i = 0; i < seconds / DT; i++) {
@@ -24,10 +29,18 @@ function run(a: Astronaut, p: PlanetDef, seconds: number, set: (i: ReturnType<ty
     inp.jump = false;
     inp.turn = 0;
     set(inp, i * DT);
-    ev.push(...stepAstronaut(a, inp, p, DT));
+    ev.push(...stepAstronaut(a, inp, p, DT, { solids, infiniteFuel }));
   }
   return ev;
 }
+
+/** the Falke landed on Grünhafen's pad as a solid; fixed: at rest, nothing moves it */
+function falke(fixed = true): Solid {
+  const s = spawnOnPad(gruenhafen('gross'), FALKE);
+  return { state: s, mass: massOf(FALKE, s.fuel), inertia: FALKE.inertia, boxes: FALKE.boxes, fixed };
+}
+
+const upOf = (v: Vector3) => v.clone().normalize();
 
 /** a small grey moon: radius in m, surface gravity in m/s² */
 const moon = (radius: number, g: number) =>
@@ -111,6 +124,118 @@ describe('astronaut', () => {
     run(a, p, 1.5, (i, t) => { i.move.set(0, 0, -1); i.jump = t < 0.01; });
     run(a, p, 1, (i) => i.move.set(0, 0, -1));
     expect(a.pos.length()).toBeGreaterThan(below + 0.6);
+  });
+
+  it('a hard landing throws him down; he comes to rest and gets up again', () => {
+    const p = gruenhafen('gross');
+    const a = standing(p);
+    a.pos.setLength(a.pos.length() + 12);
+    a.pose = 'air';
+    const ev = run(a, p, 1.8);
+    expect(ev.some((e) => e.type === 'fell' && e.speed > ASTRONAUT.fallSpeed)).toBe(true);
+    expect(['down', 'rise']).toContain(a.pose as string);
+    run(a, p, 6);
+    expect(a.pose).toBe('stand');
+    expect(upOf(a.pos).angleTo(new Vector3(0, 1, 0).applyQuaternion(a.rot))).toBeLessThan(0.01);
+  });
+
+  it('coming down tilted he falls over, upright he lands on his feet', () => {
+    const p = gruenhafen('gross');
+    const a = standing(p);
+    a.pos.setLength(a.pos.length() + 0.5);
+    a.pose = 'air';
+    a.rot.premultiply(new Quaternion().setFromAxisAngle(new Vector3(1, 0, 0).applyQuaternion(a.rot), 0.9));
+    a.jet = 0; // no jetpack to right him
+    expect(run(a, p, 1).some((e) => e.type === 'fell')).toBe(true);
+    const b = standing(p);
+    b.pos.setLength(b.pos.length() + 0.5);
+    b.pose = 'air';
+    run(b, p, 1);
+    expect(b.pose).toBe('stand');
+  });
+
+  it('on ground steeper than about 46° he slips, falls and slides down', () => {
+    const p = gruenhafen('gross');
+    const d = new Vector3(), n = new Vector3();
+    let found = false;
+    for (let i = 0; i < 40000 && !found; i++) {
+      d.set(Math.sin(i * 12.9898) * 43758.5453 % 1, Math.sin(i * 78.233) * 12345.678 % 1, Math.sin(i * 39.425) * 24634.634 % 1).normalize();
+      const slope = Math.acos(slopeNormal(p, d, n).dot(d));
+      found = groundRadius(p, d) > seaRadius(p) + 20 && slope > 0.9 && slope < 1.2;
+    }
+    expect(found).toBe(true);
+    const a = newAstronaut(d.clone().multiplyScalar(groundRadius(p, d)), new Vector3(), new Quaternion());
+    standUp(a);
+    const r0 = a.pos.length();
+    const ev = run(a, p, 3);
+    expect(ev.some((e) => e.type === 'fell')).toBe(true);
+    expect(a.pos.length()).toBeLessThan(r0 - 1);
+  });
+
+  it('in space the jetpack stops a tumble (and that costs some of it); empty, he keeps tumbling', () => {
+    const p = { ...moon(100, 0.05), soi: 1 };
+    const a = newAstronaut(new Vector3(0, 1e5, 0), new Vector3(), new Quaternion());
+    a.spin.set(1.5, 0.5, 0);
+    run(a, p, 4);
+    expect(a.spin.length()).toBeLessThan(0.05);
+    expect(a.jet).toBeLessThan(ASTRONAUT.jetDv);
+    expect(a.jet).toBeGreaterThan(ASTRONAUT.jetDv - 5);
+    const b = newAstronaut(new Vector3(0, 1e5, 0), new Vector3(), new Quaternion());
+    b.spin.set(1.5, 0.5, 0);
+    b.jet = 0;
+    run(b, p, 4);
+    expect(b.spin.length()).toBeGreaterThan(1.4);
+  });
+
+  it('he can stand and walk on the back of the Falke', () => {
+    const p = gruenhafen('gross');
+    const ship = falke();
+    const up = upOf(ship.state.pos);
+    // drop him from 2 m over the ship's back
+    const a = newAstronaut(ship.state.pos.clone().addScaledVector(up, 1.3 + 2), new Vector3(), ship.state.rot);
+    run(a, p, 1.5, undefined, [ship]);
+    expect(a.pose).toBe('stand');
+    expect(a.pos.distanceTo(ship.state.pos)).toBeGreaterThan(1.2);
+    expect(a.pos.distanceTo(ship.state.pos)).toBeLessThan(1.45);
+    // walking along the spine he stays up there
+    run(a, p, 0.8, (i) => i.move.set(0, 0, 1), [ship]);
+    expect(a.pose).toBe('stand');
+    expect(a.pos.length() - groundRadius(p, upOf(a.pos))).toBeGreaterThan(3.5);
+  });
+
+  it('the side of a landed ship stops him; a ship running into him knocks him down', () => {
+    const p = gruenhafen('gross');
+    // the Falke stands on 2.8 m legs and he walks under it; lying on its belly it is a wall
+    const ship = falke();
+    const up = upOf(ship.state.pos);
+    ship.state.pos.setLength(groundRadius(p, up) + 0.9);
+    const left = new Vector3(1, 0, 0).applyQuaternion(ship.state.rot);
+    left.addScaledVector(up, -left.dot(up)).normalize();
+    // 8 m to the ship's left on the ground, facing it: walk into the wing and fuselage
+    const at = up.clone().addScaledVector(left, 8 / ship.state.pos.length()).normalize();
+    const a = newAstronaut(at.clone().multiplyScalar(groundRadius(p, at)), new Vector3(), new Quaternion());
+    const toShip = left.clone().negate();
+    basisQuat(upOf(a.pos), tangent(toShip.clone(), upOf(a.pos)), a.rot);
+    standUp(a);
+    run(a, p, 4, (i) => i.move.set(0, 0, 1), [ship]);
+    expect(a.pose).toBe('stand');
+    // the fuselage is 1.5 m wide each side; the wing (6.2 m) is in the way first
+    const across = a.pos.clone().sub(ship.state.pos).dot(left);
+    expect(Math.abs(across)).toBeGreaterThan(1.5);
+
+    const moving = falke(false);
+    moving.state.pos.setLength(groundRadius(p, up) + 0.9);
+    moving.state.vel.copy(left).multiplyScalar(6);
+    const b = newAstronaut(at.clone().multiplyScalar(groundRadius(p, at)), new Vector3(), new Quaternion());
+    standUp(b);
+    // the ship slides towards him at 6 m/s (the test moves it by hand)
+    let fell = false;
+    for (let i = 0; i < 2 / DT && !fell; i++) {
+      moving.state.pos.addScaledVector(moving.state.vel, DT);
+      fell = stepAstronaut(b, noFootInput(), p, DT, { solids: [moving] }).some((e) => e.type === 'fell');
+    }
+    expect(fell).toBe(true);
+    expect(b.vel.length()).toBeGreaterThan(3);
   });
 
   it('the jetpack holds about 150 m/s and then stops', () => {

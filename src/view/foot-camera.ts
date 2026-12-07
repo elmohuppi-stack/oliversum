@@ -2,7 +2,7 @@
 // where he looks. Third person: behind and a little above him, looking at his head; never below the
 // ground or the sea, nor inside the sun.
 import { PerspectiveCamera, Quaternion, Vector3 } from 'three';
-import { ASTRONAUT, type Astronaut } from '../astro/astronaut';
+import { ASTRONAUT, centre, viewFrame, type Astronaut } from '../astro/astronaut';
 import { groundRadius, seaRadius } from '../physics/ground';
 import type { Obstacle } from '../ship/flight';
 import { clamp } from '../world/noise';
@@ -29,16 +29,19 @@ export class FootCamera {
   }
 
   update(cam: PerspectiveCamera, a: Astronaut, p: PlanetDef, obstacles: Obstacle[] = []) {
-    bodyUp.copy(Y).applyQuaternion(a.rot);
+    // upright near the ground (also while he lies or tumbles), the body itself when floating
+    viewFrame(a, q);
+    bodyUp.copy(Y).applyQuaternion(q);
     // the body faces +Z, a camera looks along -Z
-    q.copy(a.rot).multiply(q2.setFromAxisAngle(Y, Math.PI));
+    q.multiply(q2.setFromAxisAngle(Y, Math.PI));
     if (this.view === 'first') {
       cam.quaternion.copy(q).multiply(q2.setFromAxisAngle(X, a.pitch));
-      cam.position.copy(bodyUp).multiplyScalar(ASTRONAUT.eye);
+      // the eyes: in the helmet, wherever the head is
+      cam.position.set(0, ASTRONAUT.eye, 0.08).applyQuaternion(a.rot);
       return;
     }
     q.multiply(q2.setFromAxisAngle(X, a.pitch - 0.3));
-    head.copy(bodyUp).multiplyScalar(1.4);
+    head.copy(centre(a, off).sub(a.pos)).addScaledVector(bodyUp, 0.45);
     off.set(0, 0, this.distance).applyQuaternion(q).add(head);
     if (!p.star) {
       world.copy(a.pos).add(off);
