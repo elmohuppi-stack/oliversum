@@ -4,6 +4,7 @@
 import { Matrix4, Quaternion, Vector3 } from 'three';
 import { airDensity, gravityAt } from '../physics/gravity';
 import { aero, newAeroResult } from './aero';
+import { airThrust, burn, lightness } from './fuel';
 import { groundNormal, groundRadius, seaRadius, surfaceRadius } from '../physics/ground';
 import { clamp, rng } from '../world/noise';
 import type { PlanetDef } from '../world/types';
@@ -85,6 +86,10 @@ export interface ShipState {
   aoa: number;
   stalled: boolean;
   lift: number;
+  /** fuel left, kg */
+  fuel: number;
+  /** 0..1: share of the engine thrust that came from breathing air in the last step */
+  airShare: number;
 }
 
 export type ShipEvent =
@@ -95,7 +100,8 @@ export type ShipEvent =
   | { type: 'bump'; speed: number }
   | { type: 'hit'; speed: number; hull: number; cause: Cause }
   | { type: 'splash'; speed: number }
-  | { type: 'destroyed'; speed: number; cause: Cause };
+  | { type: 'destroyed'; speed: number; cause: Cause }
+  | { type: 'empty' };
 
 export type Cause = 'ground' | 'sun' | 'water' | 'lava';
 
@@ -156,6 +162,8 @@ export function spawnOnPad(p: PlanetDef, spec: ShipSpec): ShipState {
     aoa: 0,
     stalled: false,
     lift: 0,
+    fuel: spec.fuelMass,
+    airShare: 0,
   };
 }
 
@@ -198,8 +206,13 @@ function attitudePD(s: ShipState, spec: ShipSpec, q: Quaternion, out: Vector3) {
   out.multiplyScalar(spec.attitudeKp).addScaledVector(s.spin, -spec.attitudeKd).applyQuaternion(qInv);
 }
 
+export interface StepOptions {
+  /** the tank never empties (a setting) */
+  infiniteFuel?: boolean;
+}
+
 /** advances the ship by dt seconds; returns what happened */
-export function step(s: ShipState, c: Controls, p: PlanetDef, spec: ShipSpec, dt: number, obstacles: Obstacle[] = []): ShipEvent[] {
+export function step(s: ShipState, c: Controls, p: PlanetDef, spec: ShipSpec, dt: number, obstacles: Obstacle[] = [], opts: StepOptions = {}): ShipEvent[] {
   const ev: ShipEvent[] = [];
   s.hitCooldown = Math.max(0, s.hitCooldown - dt);
   s.liftTimer = Math.max(0, s.liftTimer - dt);
@@ -225,7 +238,12 @@ export function step(s: ShipState, c: Controls, p: PlanetDef, spec: ShipSpec, dt
 
   s.thrust.set(0, 0, 0);
   s.control.set(0, 0, 0);
+  s.airShare = 0;
   if (s.asleep) return ev;
+
+  // the engines push with the force of a full tank; a lighter ship gets more out of it
+  const k = lightness(spec, s.fuel);
+  const hoverMax = spec.hoverAccel * k, mainMax = spec.mainAccel * k, rcsMax = spec.rcsAccel * k;
 
   qInv.copy(s.rot).invert();
   gravityAt(p, s.pos, g);
@@ -253,9 +271,9 @@ export function step(s: ShipState, c: Controls, p: PlanetDef, spec: ShipSpec, dt
       .addScaledVector(up, vy);
     // wanted thrust = velocity error · gain − gravity; vertical part first, the rest for the horizontal
     cmd.copy(horiz).sub(s.vel).multiplyScalar(spec.hoverGain).sub(g);
-    const av = clamp(cmd.dot(up), 0, spec.hoverAccel);
+    const av = clamp(cmd.dot(up), 0, hoverMax);
     horiz.copy(cmd).addScaledVector(up, -cmd.dot(up));
-    const maxH = Math.sqrt(spec.hoverAccel * spec.hoverAccel - av * av);
+    const maxH = Math.sqrt(hoverMax * hoverMax - av * av);
     if (horiz.length() > maxH) horiz.setLength(maxH);
     cmd.copy(up).multiplyScalar(av).add(horiz);
 
@@ -280,7 +298,7 @@ export function step(s: ShipState, c: Controls, p: PlanetDef, spec: ShipSpec, dt
         qb.slerpQuaternions(ident, qb.clone(), spec.thrustVectoring / off);
         tmp.copy(shipUp).applyQuaternion(qb);
       }
-      thrust.copy(tmp).multiplyScalar(Math.min(spec.hoverAccel, mag * Math.max(0, tmp.dot(dHat))));
+      thrust.copy(tmp).multiplyScalar(Math.min(hoverMax, mag * Math.max(0, tmp.dot(dHat))));
     }
     attitudePD(s, spec, qa, ctrl);
   } else if (s.mode === 'flight' || s.mode === 'full') {
@@ -298,12 +316,12 @@ export function step(s: ShipState, c: Controls, p: PlanetDef, spec: ShipSpec, dt
         .sub(wB)
         .multiplyScalar(4);
     }
-    if (s.mode === 'flight') tb.set(0, 0, c.throttle > 0 ? c.throttle * spec.mainAccel : c.throttle * spec.rcsAccel);
+    if (s.mode === 'flight') tb.set(0, 0, c.throttle > 0 ? c.throttle * mainMax : c.throttle * rcsMax);
     else
       tb.set(
-        -c.move.x * spec.rcsAccel,
-        c.move.y > 0 ? c.move.y * spec.hoverAccel : c.move.y * spec.rcsAccel,
-        c.move.z > 0 ? c.move.z * spec.mainAccel : c.move.z * spec.rcsAccel,
+        -c.move.x * rcsMax,
+        c.move.y > 0 ? c.move.y * hoverMax : c.move.y * rcsMax,
+        c.move.z > 0 ? c.move.z * mainMax : c.move.z * rcsMax,
       );
     thrust.copy(tb).applyQuaternion(s.rot);
   }
@@ -311,10 +329,31 @@ export function step(s: ShipState, c: Controls, p: PlanetDef, spec: ShipSpec, dt
   if (s.stun > 0) ctrl.multiplyScalar(0.12);
   s.control.copy(ctrl);
 
+  const engine = thrust.length();
+  let rcs = 0;
   if (c.match && s.mode !== 'landed') {
     tmp.copy(s.vel).sub(c.matchVel);
     const v = tmp.length();
-    if (v > 1e-3) thrust.addScaledVector(tmp, -Math.min(spec.rcsAccel, v / dt) / v);
+    if (v > 1e-3) {
+      rcs = Math.min(rcsMax, v / dt);
+      thrust.addScaledVector(tmp, -rcs / v);
+    }
+  }
+
+  // ---------- fuel: breathing air where there is some, the rocket for the rest ----------
+  const seaAlt = s.pos.length() - p.radius - (p.seaLevel ?? 0);
+  const rho = airDensity(p, seaAlt);
+  // thicker or thinner air than on Grünhafen (whose drag value is 0.06)
+  const air = p.atmosphere ? (rho * p.atmosphere.drag) / 0.06 : 0;
+  if (engine + rcs > 0) {
+    const b = burn(spec, s.fuel, engine, rcs, airThrust(air), dt);
+    s.airShare = b.airShare;
+    if (!opts.infiniteFuel) {
+      const had = s.fuel > 0;
+      s.fuel = Math.max(0, s.fuel - b.used);
+      if (b.given < 1) thrust.multiplyScalar(b.given);
+      if (had && s.fuel === 0) ev.push({ type: 'empty' });
+    }
   }
 
   // engine swivel follows the thrust in the ship frame
@@ -324,11 +363,10 @@ export function step(s: ShipState, c: Controls, p: PlanetDef, spec: ShipSpec, dt
   else if (s.mode === 'flight') s.nacelle = 0;
 
   // ---------- integrate (semi-implicit Euler keeps orbits stable) ----------
-  const seaAlt = s.pos.length() - p.radius - (p.seaLevel ?? 0);
-  const rho = airDensity(p, seaAlt);
-  // thicker or thinner air than on Grünhafen (whose drag value is 0.06)
-  const air = p.atmosphere ? (rho * p.atmosphere.drag) / 0.06 : 0;
   aero(spec.aero, s.vel, s.rot, s.spin, air, aeroOut);
+  // the air's force is the same; a lighter ship feels more of it
+  aeroOut.force.multiplyScalar(k);
+  aeroOut.torque.multiplyScalar(k);
   s.aoa = aeroOut.alpha;
   s.stalled = aeroOut.stalled;
   s.lift = aeroOut.lift;

@@ -28,6 +28,8 @@ export interface Settings {
   cameraMode: CameraMode;
   /** the developer panel (system as data, generator) opens with its key */
   devPanel: boolean;
+  /** the tank can run dry; off: endless fuel */
+  limitedFuel: boolean;
 }
 
 const KEY = 'oliversum.settings.v1';
@@ -46,6 +48,7 @@ export const defaultSettings = (): Settings => ({
   showHints: false,
   cameraMode: 'chase',
   devPanel: false,
+  limitedFuel: true,
 });
 
 export function loadSettings(): Settings {

@@ -38,6 +38,8 @@ export interface SaveGame {
     gearDown: boolean;
     hull: number;
     nacelle: number;
+    /** kg; saves from before the fuel have a full tank */
+    fuel?: number;
   };
   target: string | null;
   navTarget: boolean;
@@ -90,7 +92,7 @@ export function makeSave(i: SaveInput): SaveGame {
     where: i.where,
     ship: {
       pos: v3(s.pos), vel: v3(s.vel), rot: [s.rot.x, s.rot.y, s.rot.z, s.rot.w], spin: v3(s.spin), heading: v3(s.heading),
-      mode: s.mode, gearDown: s.gearDown, hull: s.hull, nacelle: s.nacelle,
+      mode: s.mode, gearDown: s.gearDown, hull: s.hull, nacelle: s.nacelle, fuel: s.fuel,
     },
     target: i.target,
     navTarget: i.navTarget,
@@ -111,6 +113,7 @@ export function restoreShip(g: SaveGame, s: ShipState): ShipState {
   s.gearDown = w.gearDown;
   s.hull = w.hull;
   s.nacelle = w.nacelle;
+  if (typeof w.fuel === 'number' && Number.isFinite(w.fuel)) s.fuel = Math.max(0, w.fuel);
   // let the physics settle it again, also a landed ship
   s.asleep = false;
   s.gearContact.fill(false);

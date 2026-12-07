@@ -22,6 +22,7 @@ import { Autopilot, type AutopilotPhase, type AutopilotView } from './ship/autop
 import { CourseHold } from './ship/hold';
 import { buildFalke } from './ship/falke-model';
 import { basisQuat, HULL_MAX, noControls, spawnOnPad, step, type FlyMode, type Obstacle, type ShipEvent, type ShipState } from './ship/flight';
+import { lightness } from './ship/fuel';
 import { FALKE } from './ship/spec';
 import { ARCHETYPES } from './systems/archetypes';
 import { activeSystem, loadLocks, sameSystem, saveOwnSystem, withSize } from './systems/active';
@@ -241,7 +242,7 @@ async function start() {
     nodes: () => nodes,
     changed: () => (predTimer = 0),
     now: () => t,
-    accel: () => FALKE.mainAccel,
+    accel: () => FALKE.mainAccel * lightness(FALKE, ship.fuel),
   });
   const navball = new Navball($('navball'));
   // navball and key hints, bottom right: each with a button and a key, remembered
@@ -570,6 +571,10 @@ async function start() {
       case 'touch':
         sound.touch(e.speed);
         break;
+      case 'empty':
+        sound.beep('warn');
+        hud.toast(`Tank leer · ${keyName(settings.bindings.rescue)}: Notruf zum Landeplatz`, true);
+        break;
       case 'destroyed': {
         sound.explosion();
         apStop();
@@ -644,7 +649,7 @@ async function start() {
     let atNode = false;
     const nx = nodes[0];
     if (nx && nx.dv.length() > 0.1) {
-      const startAt = nx.t - nx.dv.length() / FALKE.mainAccel / 2 - 10;
+      const startAt = nx.t - nx.dv.length() / (FALKE.mainAccel * lightness(FALKE, ship.fuel)) / 2 - 10;
       if (t < startAt && t + dtw >= startAt) {
         dtw = startAt - t;
         atNode = true;
@@ -925,7 +930,13 @@ async function start() {
           } else if (ship.mode !== 'flight') controls.request = 'flight';
         }
         obstacles[0].center.copy(curBody.position).negate();
-        for (const e of step(ship, controls, planet, FALKE, DT, obstacles)) onEvent(e);
+        for (const e of step(ship, controls, planet, FALKE, DT, obstacles, { infiniteFuel: !settings.limitedFuel })) onEvent(e);
+        // filling up: landed on the pad at home, a full tank in about 15 s
+        if (ship.mode === 'landed' && curBody === home.body && ship.fuel < FALKE.fuelMass
+          && angDist(ship.pos.clone().normalize(), planet.pad, planet.radius) < planet.padRadius) {
+          ship.fuel = Math.min(FALKE.fuelMass, ship.fuel + (FALKE.fuelMass / 15) * DT);
+          if (ship.fuel === FALKE.fuelMass) hud.toast('Vollgetankt');
+        }
         t += DT;
         setTime(system, t);
         checkFrame();
@@ -942,7 +953,7 @@ async function start() {
     world.position.copy(helio).negate();
     sunDir.copy(helio).negate().normalize();
     view.group.quaternion.copy(ship.rot);
-    const maxA = ship.mode === 'flight' ? FALKE.mainAccel : FALKE.hoverAccel;
+    const maxA = (ship.mode === 'flight' ? FALKE.mainAccel : FALKE.hoverAccel) * lightness(FALKE, ship.fuel);
     const engine = ship.mode === 'landed' ? 0 : Math.min(1, ship.thrust.length() / maxA + (ship.mode === 'hover' ? 0.12 : 0));
     boom.update(running ? dt : 0);
     view.update(dt, time, { nacelle: ship.nacelle, level: engine, gear: ship.gearDown || ship.mode === 'landed' });
@@ -1017,7 +1028,7 @@ async function start() {
       const planned = pred?.nodes.find((i) => i.node === nx);
       const left = burnLeft(nx, curBody, ship.pos, ship.vel, t, nodeLeft) ?? (planned ? nodeLeft.copy(planned.burn) : null);
       if (left) {
-        const dvl = left.length(), burnT = dvl / FALKE.mainAccel, start = nx.t - burnT / 2 - t;
+        const dvl = left.length(), burnT = dvl / (FALKE.mainAccel * lightness(FALKE, ship.fuel)), start = nx.t - burnT / 2 - t;
         nodeMark = dvl > 0.05 ? nodeDir.copy(left).normalize() : null;
         nodeMsg = start > 0
           ? `Manöver: Zündung in ${fmtTime(start)} · Δv ${dvl.toFixed(1)} m/s · ${burnT.toFixed(1)} s`

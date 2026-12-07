@@ -1,5 +1,6 @@
 // HUD: height, speeds, orbit, mode and thrust, hull, velocity marker, mouse stick and short messages.
 import { PerspectiveCamera, Vector3 } from 'three';
+import { deltaV, lightness } from '../ship/fuel';
 import { orbitFromState } from '../orbit/kepler';
 import { HULL_MAX, type Mode, type ShipState } from '../ship/flight';
 import type { ShipSpec } from '../ship/spec';
@@ -52,6 +53,9 @@ export class Hud {
   private camR = new Vector3();
   private camU = new Vector3();
   private thrust = $('hThrustBar');
+  private air = $('hAir');
+  private fuelK = $('hFuelK');
+  private fuelBar = $('hFuelBar');
   private hull = Array.from($('hHull').querySelectorAll('i'));
   private keys = $('keys');
   private pro = $('prograde');
@@ -205,8 +209,14 @@ export class Hud {
     if (s.mode === 'landed' || s.pos.length() > p.soi) this.apPe.textContent = '–';
     else if (!o.bound) this.apPe.textContent = `Flucht · ${fmtDist(o.periapsis - sea)}`;
     else this.apPe.textContent = `${fmtDist(o.apoapsis - sea)} · ${fmtDist(o.periapsis - sea)}`;
-    const maxA = s.mode === 'flight' ? spec.mainAccel : spec.hoverAccel;
+    const maxA = (s.mode === 'flight' ? spec.mainAccel : spec.hoverAccel) * lightness(spec, s.fuel);
     this.thrust.style.width = `${Math.min(100, (s.thrust.length() / maxA) * 100)}%`;
+    const pushing = s.thrust.lengthSq() > 0.01;
+    this.air.textContent = pushing ? (s.airShare > 0.995 ? '· Luft' : s.airShare > 0.005 ? `· Luft ${Math.round(s.airShare * 100)} %` : '· Rakete') : '';
+    const share = s.fuel / spec.fuelMass;
+    this.fuelBar.style.width = `${Math.max(0, Math.min(100, share * 100))}%`;
+    this.fuelBar.parentElement!.classList.toggle('low', share < 0.15);
+    this.fuelK.textContent = `Treibstoff · Δv ${deltaV(spec, s.fuel).toFixed(0)} m/s`;
     this.hull.forEach((el, i) => el.classList.toggle('off', i >= s.hull));
     if (this.hull.length !== HULL_MAX) console.warn('HUD hull segments do not match HULL_MAX');
   }

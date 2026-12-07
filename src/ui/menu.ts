@@ -210,6 +210,12 @@ export class Menu {
           + 'Mittel: 910 m Radius, 8 bis 15 km. Groß: 2,6 km Radius, die Nachbarplaneten sind 24 bis 43 km entfernt. Ein kleines bisschen größer: 26 km Radius, 240 bis 430 km. '
           + 'Schwerkraft und Schiff bleiben gleich. Ein Wechsel baut die Welt neu auf, du startest wieder am Landeplatz.',
       }),
+      check('Begrenzter Treibstoff', s.limitedFuel, (v) => (s.limitedFuel = v)),
+      el('p', {
+        className: 'note',
+        textContent: 'Der Tank des Falken reicht für etwa 1 200 m/s mit der Rakete. In der Luft atmen die Triebwerke und sind etwa zehnmal sparsamer, '
+          + 'aber nur so stark, wie die Luft trägt. Aufgetankt wird gelandet auf dem Landeplatz daheim. Leer: Notruf.',
+      }),
       check('Entwickler-Panel', s.devPanel, (v) => (s.devPanel = v)),
       el('p', {
         className: 'note',

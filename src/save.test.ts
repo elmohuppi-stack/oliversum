@@ -19,6 +19,7 @@ const flying = () => {
   s.gearDown = false;
   s.hull = 2;
   s.nacelle = 0.3;
+  s.fuel = 1234.5;
   return s;
 };
 const input = (name = 'Mein Flug') => ({
@@ -42,6 +43,11 @@ describe('saves', () => {
     const old = { ...makeSave(input()) } as Partial<ReturnType<typeof makeSave>>;
     delete old.nodes;
     expect(parseSave(JSON.stringify(old)).nodes).toEqual([]);
+    // fuel comes back; saves from before the fuel have a full tank
+    expect(s.fuel).toBe(1234.5);
+    const noFuel = makeSave(input());
+    delete noFuel.ship.fuel;
+    expect(restoreShip(parseSave(JSON.stringify(noFuel)), spawnOnPad(P, FALKE)).fuel).toBe(FALKE.fuelMass);
   });
 
   it('carry an own system, and saves without one mean the standard system (format 1)', () => {

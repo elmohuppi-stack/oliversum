@@ -1,11 +1,18 @@
 // Flight values and contact points of a ship. Later ships only need a new spec and a model.
-// Ship frame: +Z forward, +Y up, +X left (so right is -X). All forces are per unit mass (m/s²).
+// Ship frame: +Z forward, +Y up, +X left (so right is -X). Engine and air forces are given per unit mass
+// (m/s²) for a full tank; as the fuel burns the ship gets lighter and the same force pushes harder.
 import { Vector3 } from 'three';
 import type { AeroSpec } from './aero';
 
 export interface ShipSpec {
   name: string;
-  /** most thrust of the swivelling engines pointing down, m/s² */
+  /** mass without fuel and the fuel of a full tank, kg */
+  dryMass: number;
+  fuelMass: number;
+  /** specific impulse of the rocket and of the engines breathing air (about ten times thriftier), s */
+  isp: number;
+  ispAir: number;
+  /** most thrust of the swivelling engines pointing down, m/s² with a full tank */
   hoverAccel: number;
   /** hover: horizontal speed at full input, climb rate at full input, m/s */
   hoverSpeed: number;
@@ -65,6 +72,11 @@ export interface ShipSpec {
 
 export const FALKE: ShipSpec = {
   name: 'Falke',
+  // 1 200 m/s with the rocket: 320 s · g0 · ln(14 660 / 10 000). Generous on purpose (7.12.2026), tuned while playing.
+  dryMass: 10000,
+  fuelMass: 4660,
+  isp: 320,
+  ispAir: 3200,
   hoverAccel: 22,
   hoverSpeed: 40,
   climbSpeed: 14,

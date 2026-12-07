@@ -25,6 +25,9 @@
   #hMode { color: #4fe3ff; font-size: 17px; margin-bottom: 8px; }
   .bar { position: relative; height: 10px; margin-top: 4px; background: rgba(120,200,255,.1); border: 1px solid rgba(120,200,255,.4); }
   .bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: repeating-linear-gradient(90deg, #4fe3ff 0 6px, transparent 6px 8px); }
+  .bar.fuel i { background: repeating-linear-gradient(90deg, #ffcc4d 0 6px, transparent 6px 8px); }
+  .bar.fuel.low i { background: repeating-linear-gradient(90deg, #ff6a4d 0 6px, transparent 6px 8px); }
+  #hFuelK { margin-top: 6px; }
   #hLatch { display: none; margin-top: 8px; color: #ffcc4d; font-size: 11px; }
   #heat { display: none; position: absolute; left: 50%; top: 14%; transform: translateX(-50%); padding: 6px 16px; color: #ff6a4d; border: 1px solid #ff6a4d; background: rgba(40,6,0,.55); font-size: 14px; letter-spacing: 2px; }
   #hHull { display: flex; gap: 6px; align-items: center; margin-top: 8px; }
@@ -189,7 +192,8 @@
   </div>
   <div class="hp" id="hShip">
     <div class="k">Modus</div><div id="hMode">Gelandet</div>
-    <div class="k">Schub</div><div class="bar"><i id="hThrustBar"></i></div>
+    <div class="k">Schub <span id="hAir"></span></div><div class="bar"><i id="hThrustBar"></i></div>
+    <div class="k" id="hFuelK">Treibstoff</div><div class="bar fuel"><i id="hFuelBar"></i></div>
     <div id="hLatch"></div>
     <div id="hStatus"></div>
     <div id="hHull"><span class="k">Hülle</span><i></i><i></i><i></i></div>

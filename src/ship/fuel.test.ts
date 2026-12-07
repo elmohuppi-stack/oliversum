@@ -1,0 +1,98 @@
+import { describe, expect, it } from 'vitest';
+import { allPlanets, gruenhafen } from '../systems/standard';
+import { noControls, spawnOnPad, step, type ShipState } from './flight';
+import { deltaV, lightness } from './fuel';
+import { FALKE } from './spec';
+import type { PlanetDef } from '../world/types';
+
+const DT = 1 / 120;
+
+/** a ship in empty space: far from the planet and outside its pull */
+function inSpace(p: PlanetDef): { s: ShipState; p: PlanetDef } {
+  const far = { ...p, soi: 1 };
+  const s = spawnOnPad(p, FALKE);
+  s.pos.set(0, 1e6, 0);
+  s.mode = 'flight';
+  s.asleep = false;
+  s.gearContact.fill(false);
+  return { s, p: far };
+}
+
+/** a ship hovering 20 m over the landing spot */
+function hovering(p: PlanetDef): ShipState {
+  const s = spawnOnPad(p, FALKE);
+  s.pos.setLength(s.pos.length() + 20);
+  s.mode = 'hover';
+  s.asleep = false;
+  s.gearContact.fill(false);
+  return s;
+}
+
+const frost = () => allPlanets('gross').find((p) => p.id === 'frost')!;
+
+describe('fuel', () => {
+  it('a full tank holds about 1 200 m/s with the rocket', () => {
+    expect(deltaV(FALKE, FALKE.fuelMass)).toBeGreaterThan(1190);
+    expect(deltaV(FALKE, FALKE.fuelMass)).toBeLessThan(1210);
+    expect(deltaV(FALKE, 0)).toBe(0);
+  });
+
+  it('burning the main engine until the tank is dry gives that delta-v, and the ship gets lighter', () => {
+    const { s, p } = inSpace(frost());
+    const c = noControls();
+    c.throttle = 1;
+    const v0 = s.vel.clone();
+    let firstAccel = 0, lastAccel = 0, empty = 0;
+    for (let i = 0; i < 120 * 200 && s.fuel > 0; i++) {
+      const ev = step(s, c, p, FALKE, DT);
+      if (i === 0) firstAccel = s.thrust.length();
+      if (s.fuel > 0) lastAccel = s.thrust.length();
+      empty += ev.filter((e) => e.type === 'empty').length;
+    }
+    const dv = s.vel.distanceTo(v0);
+    expect(dv).toBeGreaterThan(1180);
+    expect(dv).toBeLessThan(1215);
+    expect(firstAccel).toBeCloseTo(FALKE.mainAccel, 1);
+    expect(lastAccel / firstAccel).toBeCloseTo(lightness(FALKE, 0), 1);
+    expect(empty).toBe(1);
+    // dry: no more thrust
+    const v1 = s.vel.clone();
+    for (let i = 0; i < 120; i++) step(s, c, p, FALKE, DT);
+    expect(s.vel.distanceTo(v1)).toBeLessThan(1e-9);
+  });
+
+  it('hovering in thick air costs little, without air ten times more', () => {
+    const minute = (p: PlanetDef) => {
+      const s = hovering(p);
+      const c = noControls();
+      for (let i = 0; i < 120 * 60; i++) step(s, c, p, FALKE, DT);
+      return { used: (FALKE.fuelMass - s.fuel) / FALKE.fuelMass, air: s.airShare, alt: s.altitude };
+    };
+    const home = minute(gruenhafen('gross'));
+    const ice = minute(frost());
+    expect(home.air).toBeGreaterThan(0.99);
+    expect(home.used).toBeLessThan(0.08);
+    expect(ice.air).toBe(0);
+    // Frostkern pulls with 4 m/s² instead of 9, and still the rocket burns far more
+    expect(ice.used).toBeGreaterThan(home.used * 3);
+    expect(ice.used).toBeGreaterThan(0.2);
+  });
+
+  it('high up the air carries less, and the rocket takes over', () => {
+    const p = gruenhafen('gross');
+    const s = hovering(p);
+    s.pos.setLength(p.radius + 1500);
+    const c = noControls();
+    for (let i = 0; i < 120 * 2; i++) step(s, c, p, FALKE, DT);
+    expect(s.airShare).toBeGreaterThan(0);
+    expect(s.airShare).toBeLessThan(0.3);
+  });
+
+  it('with the setting for endless fuel nothing is used', () => {
+    const { s, p } = inSpace(frost());
+    const c = noControls();
+    c.throttle = 1;
+    for (let i = 0; i < 120 * 5; i++) step(s, c, p, FALKE, DT, [], { infiniteFuel: true });
+    expect(s.fuel).toBe(FALKE.fuelMass);
+  });
+});
