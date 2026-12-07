@@ -172,6 +172,7 @@ export function generate(opts: GenerateOptions): Generated {
       const a = fi >= 0 ? freeSlots[fi] : b.orbit.a;
       return drawBody(attempt === 0 ? seed : hash(`${seed}#${attempt}`), b, locks, place(a), a);
     });
+    uniqueNames(data, locks);
     chooseHome(data, locks);
   };
 
@@ -185,6 +186,16 @@ export function generate(opts: GenerateOptions): Generated {
     report = checkSystem(data);
   }
   return { data, report, attempts };
+}
+
+/** two bodies with the same drawn name: the later ones get II, III … */
+function uniqueNames(data: SystemData, locks: Locks) {
+  const seen = new Map<string, number>();
+  for (const b of data.bodies) {
+    const n = (seen.get(b.name) ?? 0) + 1;
+    seen.set(b.name, n);
+    if (n > 1 && !locks.has(`${b.id}.name`)) b.name = `${b.name} ${['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'][n] ?? n}`;
+  }
 }
 
 /** exactly one base: keep a locked or existing one, else the earth-like body nearest the middle */

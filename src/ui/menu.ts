@@ -210,6 +210,12 @@ export class Menu {
           + 'Mittel: 910 m Radius, 8 bis 15 km. Groß: 2,6 km Radius, die Nachbarplaneten sind 24 bis 43 km entfernt. Ein kleines bisschen größer: 26 km Radius, 240 bis 430 km. '
           + 'Schwerkraft und Schiff bleiben gleich. Ein Wechsel baut die Welt neu auf, du startest wieder am Landeplatz.',
       }),
+      check('Entwickler-Panel', s.devPanel, (v) => (s.devPanel = v)),
+      el('p', {
+        className: 'note',
+        textContent: 'Mit F2 (änderbar): das Sternsystem als Daten, mit Reglern, Schlössern und Würfeln für jeden Wert. '
+          + 'Ein eigenes System ersetzt das Standard-System, bis du im Panel zurückschaltest. Die Planetengröße gilt dann für das eigene System.',
+      }),
       el('h2', { textContent: 'Steuerung' }),
       choice('Eingabe', s.inputMode, [['keyboard', 'Nur Tastatur'], ['mouse', 'Maus und Tastatur']], (v) => (s.inputMode = v)),
       el('p', {

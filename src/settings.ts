@@ -26,6 +26,8 @@ export interface Settings {
   showHints: boolean;
   /** chase camera: fixed to the ship, following it, or free */
   cameraMode: CameraMode;
+  /** the developer panel (system as data, generator) opens with its key */
+  devPanel: boolean;
 }
 
 const KEY = 'oliversum.settings.v1';
@@ -43,6 +45,7 @@ export const defaultSettings = (): Settings => ({
   showNavball: true,
   showHints: false,
   cameraMode: 'chase',
+  devPanel: false,
 });
 
 export function loadSettings(): Settings {

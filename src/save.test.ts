@@ -3,7 +3,9 @@ import { describe, expect, it } from 'vitest';
 import { fileName, loadStore, makeSave, parseSave, restoreShip, writeStore } from './save';
 import { spawnOnPad } from './ship/flight';
 import { FALKE } from './ship/spec';
-import { gruenhafen } from './systems/standard';
+import { sameSystem } from './systems/active';
+import { generate } from './systems/generator';
+import { gruenhafen, standardData } from './systems/standard';
 
 const P = gruenhafen('klein');
 const flying = () => {
@@ -40,6 +42,26 @@ describe('saves', () => {
     const old = { ...makeSave(input()) } as Partial<ReturnType<typeof makeSave>>;
     delete old.nodes;
     expect(parseSave(JSON.stringify(old)).nodes).toEqual([]);
+  });
+
+  it('carry an own system, and saves without one mean the standard system (format 1)', () => {
+    const own = generate({ seed: 4 }).data;
+    const g = parseSave(JSON.stringify(makeSave({ ...input(), system: own })));
+    expect(g.v).toBe(2);
+    expect(sameSystem(g.system!, own)).toBe(true);
+    const plain = parseSave(JSON.stringify(makeSave(input())));
+    expect(plain.system).toBeUndefined();
+    const v1 = { ...makeSave(input()), v: 1 };
+    expect(parseSave(JSON.stringify(v1)).system).toBeUndefined();
+    const broken = { ...makeSave(input()), system: { format: 1, bodies: 'nein' } };
+    expect(() => parseSave(JSON.stringify(broken))).toThrow(/Sternsystem/);
+  });
+
+  it('compare systems by content, not by the order of their fields', () => {
+    const a = standardData('gross');
+    const c = { ...a, bodies: a.bodies.map((x) => Object.fromEntries(Object.entries(x).reverse())) };
+    expect(sameSystem(a, c as typeof a)).toBe(true);
+    expect(sameSystem(a, standardData('klein'))).toBe(false);
   });
 
   it('refuse what is not a save, with a message', () => {

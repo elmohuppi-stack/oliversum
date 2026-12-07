@@ -65,6 +65,16 @@ Jeder Schritt passt in ein bis zwei Sitzungen und lässt das Spiel spielbar.
 5. **Entwickler-Panel und Spielstand.**
 6. **Ausprobieren und messen:** zehn zufällige Systeme anspielen, die Zeit pro Bild bei „Groß“ messen wie in plan.md, Abschnitt 11.
 
+## Stand (7. Dezember 2026): gebaut
+
+- **Planetenarten** `erde`, `vulkan`, `wueste`, `eis` und neu `krater` in `src/systems/archetypes.ts`, Daten in `data.ts`, Bau in `system.ts`, das Standard-System als Datei in `standard.ts`. Bäume, Steine, Basis und Leuchtmast kommen aus der Art.
+- **Schnappschuss-Test** (`snapshot.test.ts`): Das Standard-System ist in allen fünf Größen Zahl für Zahl dieselbe Welt wie vorher.
+- **Prüfung** (`check.ts`): Fehler, Warnungen und Hinweise, dazu je Körper Orbit am Boden, Flucht, Einflussbereich, Umlauf, Δv und Flugzeit von daheim, Dichte (als Vielfaches der Erde: unsere kleinen Welten sind 1 500- bis 4 000-mal dichter), Meeresanteil und Anteil über 50°. Überlappende Einflussbereiche sind nur ein Hinweis; in kompakten Systemen sind sie normal. Steilhänge warnen ab 3 % der Fläche, knapp über Grünhafen (2,6 %).
+- **Generator** (`generator.ts`): 3–7 Körper, Bahnen als geometrische Reihe, Art nach Abstand zum Stern, Höhen mit dem Radius skaliert (sonst werden kleine Körper zu steil), Namen aus Silben ohne Doppelte. Schlösser für jeden Wert, auch für Heimat und Zahl der Körper. Bei Fehlern werden nur die betroffenen Körper neu gewürfelt; von 40 Seeds brauchten 34 keine Nachbesserung, einer fünf Runden.
+- **Entwickler-Panel** (`src/ui/devpanel.ts`): in den Einstellungen einschalten, dann F2. System würfeln, Körper würfeln oder von Hand anlegen, Schloss je Wert, Prüfung live, JSON zum Kopieren und Einfügen, Anwenden lädt neu, Zurück zum Standard-System.
+- **Spielstand** Format 2: Ein eigenes System reist im Spielstand mit. Format-1-Stände laden weiter (Standard-System). Die Planetengröße im Menü setzt beim eigenen System dessen Maßstab.
+- **Gemessen** im Wechsel mit dem Stand vor dem Umbau (dreimal je, bei „Groß“): Landeplatz 8,2–8,4 ms vorher, 7,9–8,0 ms nachher; 20 km Höhe gleich. Der Umbau kostet nichts. Dass beide Werte höher liegen als morgens (4,7 ms), kommt vom Zustand des Rechners (warm, Last um 3,8), nicht vom Code.
+
 ## Prüfen (Abnahme)
 
 - Das Standard-System ist in allen fünf Größen **unverändert**: Der Schnappschuss-Test ist grün, Landeplätze und Startbahn liegen am selben Ort, alte Spielstände laden.

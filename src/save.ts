@@ -5,22 +5,27 @@
 // functions: no DOM, no WebGL.
 import { Quaternion, Vector3 } from 'three';
 import type { FlyMode, ShipState } from './ship/flight';
+import { checkSystemData } from './systems/active';
+import type { SystemData } from './systems/data';
 import { SIZE_SCALE, type PlanetSize } from './systems/standard';
 
-export const SAVE_VERSION = 1;
+/** 2: an own system travels in the save (7.12.2026) */
+export const SAVE_VERSION = 2;
 const KEY = 'oliversum.saves.v1';
 
 type V3 = [number, number, number];
 type Q4 = [number, number, number, number];
 
 export interface SaveGame {
-  /** format version; later versions can add a generator seed and such */
+  /** format version */
   v: number;
   name: string;
   /** when it was saved, ms since 1970 */
   savedAt: number;
-  /** the world: planet size (and, later, the system's seed) */
+  /** the world: planet size of the standard system */
   size: PlanetSize;
+  /** an own system (from the developer panel) instead of the standard system */
+  system?: SystemData;
   /** game time, s: where the planets are on their orbits */
   t: number;
   /** id of the body the ship is calculated relative to */
@@ -60,6 +65,7 @@ const v3 = (v: Vector3): V3 => [v.x, v.y, v.z];
 export interface SaveInput {
   name: string;
   size: PlanetSize;
+  system?: SystemData;
   t: number;
   body: string;
   where: string;
@@ -78,6 +84,7 @@ export function makeSave(i: SaveInput): SaveGame {
     name: i.name,
     savedAt: i.now ?? Date.now(),
     size: i.size,
+    ...(i.system ? { system: JSON.parse(JSON.stringify(i.system)) as SystemData } : {}),
     t: i.t,
     body: i.body,
     where: i.where,
@@ -131,6 +138,7 @@ export function checkSave(g: SaveGame): void {
   if (!g || typeof g !== 'object' || typeof g.v !== 'number') throw new Error('Das ist kein Oliversum-Spielstand.');
   if (g.v > SAVE_VERSION) throw new Error('Der Spielstand ist von einer neueren Version des Spiels.');
   if (!(g.size in SIZE_SCALE)) throw new Error('Unbekannte Planetengröße im Spielstand.');
+  if (g.system !== undefined) checkSystemData(g.system);
   const w = g.ship;
   if (!isNum(g.t) || typeof g.body !== 'string' || !w || !isVec(w.pos, 3) || !isVec(w.vel, 3) || !isVec(w.rot, 4)
     || !isVec(w.spin, 3) || !isVec(w.heading, 3) || !MODES.includes(w.mode) || !isNum(w.hull) || !isNum(w.nacelle)) {

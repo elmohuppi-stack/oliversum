@@ -8,7 +8,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { Sound } from './audio/sound';
-import { keyName } from './input/bindings';
+import { keyName, normalizeCode } from './input/bindings';
 import { hintFor, modeRequest, readControls } from './input/controls';
 import { Input } from './input/input';
 import { switchFrame } from './orbit/frames';
@@ -24,7 +24,9 @@ import { buildFalke } from './ship/falke-model';
 import { basisQuat, HULL_MAX, noControls, spawnOnPad, step, type FlyMode, type Obstacle, type ShipEvent, type ShipState } from './ship/flight';
 import { FALKE } from './ship/spec';
 import { ARCHETYPES } from './systems/archetypes';
-import { setTime, standardSystem, type Body, type StarSystem } from './systems/standard';
+import { activeSystem, loadLocks, sameSystem, saveOwnSystem, withSize } from './systems/active';
+import { buildSystem, setTime, standardData, standardSystem, type Body, type StarSystem } from './systems/standard';
+import { DevPanel } from './ui/devpanel';
 import { Hud, MODE_NAME, type TargetInfo } from './ui/hud';
 import { fmtTime, MapView } from './ui/map';
 import { Menu } from './ui/menu';
@@ -121,7 +123,18 @@ function buildPlace(body: Body, k: number): Place {
 
 async function start() {
   const settings = loadSettings();
-  const system = standardSystem(settings.planetSize);
+  // the standard system, or one's own from the developer panel; if that cannot be built, back to the standard
+  const active = activeSystem(settings.planetSize);
+  let system: StarSystem;
+  let ownFailed = false;
+  try {
+    system = buildSystem(active.data);
+  } catch {
+    saveOwnSystem(null);
+    system = standardSystem(settings.planetSize);
+    ownFailed = true;
+  }
+  const ownSystem = active.own && !ownFailed;
   const k = system.scale;
 
   // ---------- renderer and scene ----------
@@ -363,8 +376,11 @@ async function start() {
   };
 
   const applySettings = () => {
-    // a new planet size needs a new world
-    if (settings.planetSize !== loadedSize) location.reload();
+    // a new planet size needs a new world; with an own system it sets that system's scale
+    if (settings.planetSize !== loadedSize) {
+      if (ownSystem) saveOwnSystem(withSize(system.data, settings.planetSize));
+      location.reload();
+    }
     input.stickRange = settings.stickRange;
     if (input.latchCode !== settings.bindings.latch) input.releaseLatch();
     input.latchCode = settings.bindings.latch;
@@ -403,7 +419,7 @@ async function start() {
     wreck || ship.hull === 0 || !started
       ? null
       : makeSave({
-          name, size: loadedSize, t, body: curBody.def.id, where: `${curBody.def.name} · ${MODE_NAME[ship.mode]}`,
+          name, size: loadedSize, system: ownSystem ? system.data : undefined, t, body: curBody.def.id, where: `${curBody.def.name} · ${MODE_NAME[ship.mode]}`,
           ship, target: target?.def.id ?? null, navTarget, lastFly,
           nodes: nodes.map((n) => ({ t: n.t, body: n.body.def.id, vPost: n.vPost, dv: n.dv })),
         });
@@ -418,9 +434,11 @@ async function start() {
   const bodyById = (id: string) => (id === system.sun.def.id ? system.sun : system.bodies.find((b) => b.def.id === id) ?? null);
   /** puts the game into the state of a save; false if it could not */
   const applySave = (g: SaveGame): boolean => {
-    if (g.size !== loadedSize) {
+    // a save from another world (another size or another system) is loaded after the reload that builds it
+    if (!sameSystem(g.system ?? standardData(g.size), system.data)) {
       settings.planetSize = g.size;
       saveSettings(settings);
+      saveOwnSystem(g.system ?? null);
       try {
         sessionStorage.setItem(PENDING, JSON.stringify(g));
       } catch {
@@ -734,6 +752,38 @@ async function start() {
     running = false;
     menu.show('pause');
   } else if (!autostart) menu.show('start');
+  if (ownFailed) hud.toast('Das eigene Sternsystem ließ sich nicht bauen · zurück zum Standard-System', true);
+
+  // ---------- developer panel ----------
+  const dev = new DevPanel({
+    current: () => system.data,
+    apply: (d) => {
+      if (!saveOwnSystem(d)) {
+        hud.toast('Anwenden ging nicht: der Browser-Speicher ist gesperrt', true);
+        return;
+      }
+      location.reload();
+    },
+    closed: () => {
+      if (started) resume();
+      else menu.show('start');
+    },
+  }, loadLocks());
+  addEventListener('keydown', (e) => {
+    if (!settings.devPanel || e.repeat || normalizeCode(e.code) !== settings.bindings.devPanel) return;
+    e.preventDefault();
+    if (dev.isOpen) {
+      dev.close();
+      return;
+    }
+    if (running) {
+      running = false;
+      autosave();
+    }
+    input.unlock();
+    menu.hide();
+    dev.open();
+  });
 
   // ---------- loop ----------
   const up = new Vector3(), camPos = new Vector3(), sunDir = new Vector3(), relV = new Vector3();

@@ -14,6 +14,7 @@ describe('generator', () => {
       expect(g.report.problems.filter((p) => p.level === 'error'), `seed ${seed}`).toEqual([]);
       expect(g.data.bodies.filter((b) => b.base).length).toBe(1);
       expect(g.data.bodies.length).toBeGreaterThanOrEqual(3);
+      expect(new Set(g.data.bodies.map((b) => b.name)).size).toBe(g.data.bodies.length);
     }
   }, 60000);
 
