@@ -3,6 +3,7 @@
 // far away a whole face is one chunk. The heights come from the same function the collision uses.
 // Chunks of different levels meet with small cracks; skirts hanging down under every edge hide them.
 import { BufferAttribute, BufferGeometry, Color, Group, Mesh, MeshStandardMaterial, SRGBColorSpace, Vector3 } from 'three';
+import type { FarMaps } from './bakePool';
 import type { PlanetDef } from './types';
 
 const FACES: [number[], number[], number[]][] = [
@@ -16,6 +17,43 @@ const N = 32;
 /** a chunk splits when the camera is closer than SPLIT × its edge length, and merges again beyond MERGE × */
 const SPLIT = 2.0;
 const MERGE = 2.3;
+/** the coarsest chunks split earlier, so a planet seen from far away has a round outline */
+const splitAt = (level: number) => (level < 2 ? 6 : level < 3 ? 3.5 : SPLIT);
+
+/**
+ * The far look (bake.ts): from about FAR_NEAR texels away the colour and normal come from the baked cube
+ * maps instead of the vertices, fully from FAR_FULL on. Further out the ground under the sea is lifted to
+ * just over the sea, so the coast is where the baked map says, not where a coarse cell happens to cut it.
+ */
+const FAR_NEAR = 40, FAR_FULL = 110, LIFT_NEAR = 150, LIFT_FULL = 450;
+
+const VERT_HEAD = `
+attribute vec3 ppos;
+varying vec3 vPDir;
+varying vec3 vAx; varying vec3 vAy; varying vec3 vAz;
+uniform float uFar, uSeaR, uLiftNear, uLiftFull;
+`;
+const VERT_BODY = `
+vPDir = ppos;
+vAx = normalize(normalMatrix * vec3(1.0, 0.0, 0.0));
+vAy = normalize(normalMatrix * vec3(0.0, 1.0, 0.0));
+vAz = normalize(normalMatrix * vec3(0.0, 0.0, 1.0));
+if (uFar > 0.5 && uSeaR > 0.0) {
+  float r = length(ppos);
+  float dist = length((modelViewMatrix * vec4(transformed, 1.0)).xyz);
+  float lf = smoothstep(uLiftNear, uLiftFull, dist);
+  float top = uSeaR + 0.0015 * dist;
+  transformed += (ppos / r) * max(0.0, top - r) * lf;
+}
+`;
+const FRAG_HEAD = `
+varying vec3 vPDir;
+varying vec3 vAx; varying vec3 vAy; varying vec3 vAz;
+uniform samplerCube uColorMap;
+uniform samplerCube uNormalMap;
+uniform float uFar, uNear, uFull;
+uniform vec3 uLava;
+`;
 
 /** unit direction for face coordinates a, b in -1..1; the tan warp gives more even cells than a plain cube */
 function dirAt(face: number, a: number, b: number, out: Vector3): Vector3 {
@@ -46,10 +84,55 @@ export class Terrain {
   private cam = new Vector3();
   private mat = new MeshStandardMaterial({ vertexColors: true, roughness: 0.88, metalness: 0 });
   private col = new Color();
+  private far = {
+    uFar: { value: 0 }, uNear: { value: 0 }, uFull: { value: 1 }, uSeaR: { value: 0 }, uLiftNear: { value: 0 }, uLiftFull: { value: 1 },
+    uColorMap: { value: null as FarMaps['color'] | null }, uNormalMap: { value: null as FarMaps['normal'] | null }, uLava: { value: new Color(0, 0, 0) },
+  };
+  private maps: FarMaps | null = null;
 
   /** by default splits down to about 1 m between vertices (level 7 on the big Grünhafen) */
   constructor(private p: PlanetDef, private maxLevel = Math.max(2, Math.round(Math.log2((p.radius * Math.PI) / 2 / N)))) {
     this.roots = FACES.map((_, f) => this.chunk(f, 0, -1, -1, 2));
+    this.mat.onBeforeCompile = (sh) => {
+      Object.assign(sh.uniforms, this.far);
+      sh.vertexShader = VERT_HEAD + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n' + VERT_BODY);
+      sh.fragmentShader = FRAG_HEAD + sh.fragmentShader
+        .replace('#include <color_fragment>', `#include <color_fragment>
+          float fFar = uFar * smoothstep(uNear, uFull, length(vViewPosition));
+          vec4 farC = texture(uColorMap, vPDir);
+          diffuseColor.rgb = mix(diffuseColor.rgb, farC.rgb, fFar);
+          float farWet = (1.0 - farC.a) * fFar;`)
+        .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, 0.22, farWet);')
+        .replace('#include <normal_fragment_begin>', `#include <normal_fragment_begin>
+          if (fFar > 0.0) {
+            vec3 farN = normalize(mat3(vAx, vAy, vAz) * (texture(uNormalMap, vPDir).xyz * 2.0 - 1.0));
+            normal = normalize(mix(normal, farN, fFar));
+          }`)
+        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += uLava * farWet;');
+    };
+  }
+
+  /** the baked far look, or null for the vertex colours only */
+  setFar(maps: FarMaps | null) {
+    this.maps?.color.dispose();
+    this.maps?.normal.dispose();
+    this.maps = maps;
+    const u = this.far, p = this.p;
+    u.uFar.value = maps ? 1 : 0;
+    if (!maps) return;
+    u.uColorMap.value = maps.color;
+    u.uNormalMap.value = maps.normal;
+    u.uNear.value = FAR_NEAR * maps.texel;
+    u.uFull.value = FAR_FULL * maps.texel;
+    u.uLiftNear.value = LIFT_NEAR * maps.texel;
+    u.uLiftFull.value = LIFT_FULL * maps.texel;
+    u.uSeaR.value = p.seaLevel === null ? 0 : p.radius + p.seaLevel;
+    if (p.liquid === 'lava') u.uLava.value.setRGB(1, 0.29, 0.06).multiplyScalar(1.4);
+  }
+
+  /** whether the far look is on; for the workshop and checks */
+  get hasFar() {
+    return !!this.maps;
   }
 
   /** number of chunks with a mesh, and the finest level drawn; for checks */
@@ -101,7 +184,8 @@ export class Terrain {
   /** decides what to draw; returns whether the chunk's area is covered by visible meshes */
   private resolve(c: Chunk): boolean {
     const dist = c.center.distanceTo(this.cam);
-    const split = c.level < this.maxLevel && dist < c.edge * (c.children ? MERGE : SPLIT);
+    const k = splitAt(c.level);
+    const split = c.level < this.maxLevel && dist < c.edge * (c.children ? k * (MERGE / SPLIT) : k);
     if (split) {
       if (!c.children) {
         const h = c.size / 2;
@@ -191,6 +275,7 @@ export class Terrain {
     }
     const G = N + 1, skirt = 4 * N, count = G * G + skirt;
     const pos = new Float32Array(count * 3), nor = new Float32Array(count * 3), col = new Float32Array(count * 3);
+    const pp = new Float32Array(count * 3);
     const ox = c.center.x, oy = c.center.y, oz = c.center.z;
     for (let j = 0; j <= N; j++) {
       for (let i = 0; i <= N; i++) {
@@ -202,6 +287,7 @@ export class Terrain {
         const l = Math.hypot(nx, ny, nz) * (nx * dx + ny * dy + nz * dz < 0 ? -1 : 1);
         nx /= l; ny /= l; nz /= l;
         pos[o] = P[k * 3] - ox; pos[o + 1] = P[k * 3 + 1] - oy; pos[o + 2] = P[k * 3 + 2] - oz;
+        pp[o] = P[k * 3]; pp[o + 1] = P[k * 3 + 1]; pp[o + 2] = P[k * 3 + 2];
         nor[o] = nx; nor[o + 1] = ny; nor[o + 2] = nz;
         d.set(dx, dy, dz);
         const rgb = p.color(d, H[k], 1 - Math.max(0, nx * dx + ny * dy + nz * dz));
@@ -231,6 +317,7 @@ export class Terrain {
         pos[o + a] = pos[s + a] - ((pos[s + a] + w) / len) * depth;
         nor[o + a] = nor[s + a];
         col[o + a] = col[s + a];
+        pp[o + a] = pos[o + a] + w;
       }
     });
     for (let b = 0; b < skirt; b++) {
@@ -241,6 +328,7 @@ export class Terrain {
     geo.setAttribute('position', new BufferAttribute(pos, 3));
     geo.setAttribute('normal', new BufferAttribute(nor, 3));
     geo.setAttribute('color', new BufferAttribute(col, 3));
+    geo.setAttribute('ppos', new BufferAttribute(pp, 3));
     geo.setIndex(idx);
     geo.computeBoundingSphere();
     const m = new Mesh(geo, this.mat);

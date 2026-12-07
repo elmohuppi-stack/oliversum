@@ -1,5 +1,7 @@
 // The standard system must stay exactly the same world while it moves from code to data.
 // This test compares it with a snapshot taken from the hand-written recipes (7.12.2026).
+// Grünhafen was taken again on purpose on 7.12.2026 (0.6.6: new mountains and colours); the other planets
+// did not change.
 // To take the snapshot again: SNAPSHOT_WRITE=1 npx vitest run src/systems/snapshot.test.ts
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';

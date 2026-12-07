@@ -61,10 +61,14 @@ const erde: Archetype = {
   params: [
     { key: 'landBias', label: 'Landanteil', def: 0.12, min: -0.5, max: 0.6, step: 0.01, gen: [-0.05, 0.3] },
     { key: 'continent', label: 'Höhe der Kontinente', def: 120, min: 0, max: 600, step: 5, gen: [70, 140], len: true },
-    { key: 'chainBase', label: 'Sockel der Gebirge', def: 130, min: 0, max: 600, step: 5, gen: [70, 140], len: true },
-    { key: 'peaks', label: 'Höhe der Gipfel', def: 140, min: 0, max: 800, step: 5, gen: [60, 140], len: true },
+    { key: 'chains', label: 'Dichte der Ketten', def: 0.9, min: 0.4, max: 3, step: 0.05, gen: [0.9, 1.6] },
+    { key: 'chainShare', label: 'Anteil der Ketten', def: 0.45, min: 0, max: 1, step: 0.01, gen: [0.4, 0.75] },
+    { key: 'chainWidth', label: 'Breite der Ketten', def: 380, min: 60, max: 900, step: 10, gen: [200, 320], len: true },
+    { key: 'chainBase', label: 'Sockel der Gebirge', def: 80, min: 0, max: 600, step: 5, gen: [70, 140], len: true },
+    { key: 'peaks', label: 'Höhe der Gipfel', def: 75, min: 0, max: 800, step: 5, gen: [60, 120], len: true },
+    { key: 'crags', label: 'Zacken und Rinnen', def: 22, min: 0, max: 120, step: 1, gen: [14, 30], len: true },
     { key: 'hills', label: 'Hügel', def: 6, min: 0, max: 60, step: 1, gen: [2, 14], len: true },
-    { key: 'snow', label: 'Schneegrenze', def: 345, min: 0, max: 1500, step: 5, gen: [250, 450], len: true },
+    { key: 'snow', label: 'Schneegrenze', def: 185, min: 0, max: 1500, step: 5, gen: [160, 230], len: true },
   ],
   atmosphere: { color: 0x7cc0ff, sunset: 0xffa36b, scale: 1.13, scaleHeight: 450, top: 2600, drag: 0.06, zenith: 0x1d3f7a, horizon: 0x9cc6f0, fog: 0xa9c8e8 },
   defaultAir: true, sea: 0, defaultSea: true, liquid: 'water',
@@ -72,25 +76,64 @@ const erde: Archetype = {
   radius: [1200, 3200], g: [6, 11], refRadius: 2600,
   surface(b, P) {
     const s = b.seed;
-    const n1 = simplex3(s + 1), n2 = simplex3(s + 2), n3 = simplex3(s + 3), n4 = simplex3(s + 4), nf = simplex3(s + 5), nm = simplex3(s + 7);
-    const nw = simplex3(s + 9), nk = simplex3(s + 10);
-    const sea = b.seaLevel ?? 0;
-    // Mountain chains: many smaller peaks in a row on a raised base, running into each other. The chains
-    // follow the zero lines of a slow noise, bent a little by a second one; a third noise lets pieces of
-    // the chains fade out, so they break off instead of closing into rings, and they stay mostly on land.
-    // On a planet of 2.6 km radius a slope grows with peak height × how close the peaks stand, so many
-    // peaks have to be low (up to about 350 m). 99 % of the land stays under about 53°, half the mountain
-    // slopes under 30°. Raising the chain mask to another power or warping harder made 70–80° walls.
+    const n1 = simplex3(s + 1), n2 = simplex3(s + 2), n3 = simplex3(s + 3), n4 = simplex3(s + 4), nf = simplex3(s + 5);
+    const nw = simplex3(s + 9), nk = simplex3(s + 10), nv = simplex3(s + 12);
+    const sea = b.seaLevel ?? 0, R = b.radius;
+    // Mountain chains: long bands along the zero lines of two slow noises (a second net crossing the first
+    // gives branches). The distance to a line is the noise value divided by its slope, so it is a true
+    // distance in metres and a chain keeps its width; where the noise only grazes zero, a chain does not
+    // swell into a massif. A third noise lets stretches of the chains fade out, so they break off instead
+    // of closing into rings. Many smaller peaks with ridges between them sit on the raised band.
+    const na = simplex3(s + 7), nb = simplex3(s + 11);
+    const fa = P.chains, fb = P.chains * 1.45, eps = 1e-3;
+    /** slope of noise n along the surface at w (per unit of the sphere) */
+    const slopeOf = (n: (x: number, y: number, z: number) => number, f: number, w: Dir, v: number): number => {
+      const x = w.x * f, y = w.y * f, z = w.z * f;
+      let gx = (n(x + eps, y, z) - v) / eps, gy = (n(x, y + eps, z) - v) / eps, gz = (n(x, y, z + eps) - v) / eps;
+      const r = gx * w.x + gy * w.y + gz * w.z;
+      gx -= r * w.x; gy -= r * w.y; gz -= r * w.z;
+      return Math.hypot(gx, gy, gz) * f;
+    };
+    // the typical slope of a noise: the local one alone bends the distance where it changes quickly,
+    // a fixed one would swell the bands where the noise only grazes zero; their geometric mean does neither
+    const typical = (n: (x: number, y: number, z: number) => number, f: number) => {
+      const r = rng(s + 13);
+      let sum = 0;
+      for (let i = 0; i < 300; i++) {
+        const w = randDir(r);
+        sum += slopeOf(n, f, w, n(w.x * f, w.y * f, w.z * f));
+      }
+      return sum / 300;
+    };
+    const ga = typical(na, fa), gb = typical(nb, fb);
+    /** 0..1 across the band around the zero line of noise n at frequency f, 1 on the line */
+    const band = (n: (x: number, y: number, z: number) => number, f: number, w: Dir, g0: number): number => {
+      const v = n(w.x * f, w.y * f, w.z * f);
+      const g = Math.sqrt(slopeOf(n, f, w, v) * g0);
+      const dist = (Math.abs(v) / Math.max(g, 1e-6)) * R / P.chainWidth;
+      return dist > 2.2 ? 0 : Math.exp(-dist * dist * 1.6);
+    };
+    const share = (P.chainShare - 0.5) * 0.8;
+    const chainAt = (w: Dir, d: Dir): number => {
+      const keepA = smooth(-0.45, 0.45, fbm(nk, d.x, d.y, d.z, 2, 1.2) + share);
+      const keepB = smooth(-0.45, 0.45, fbm(nk, d.y + 9, d.z, d.x, 2, 1.2) + share - 0.15);
+      return Math.max(keepA > 0 ? band(na, fa, w, ga) * keepA : 0, keepB > 0 ? band(nb, fb, w, gb) * keepB : 0);
+    };
     const terrain = (d: Dir) => {
       const c = fbm(n1, d.x, d.y, d.z, 5, 0.9, 0.35) + P.landBias;
       const land = smooth(0.0, 0.22, c);
-      const wx = d.x + 0.08 * fbm(nw, d.x, d.y, d.z, 1, 1);
-      const wy = d.y + 0.08 * fbm(nw, d.y + 5, d.z, d.x, 1, 1);
-      const wz = d.z + 0.08 * fbm(nw, d.z - 5, d.x, d.y, 1, 1);
-      const line = Math.abs(fbm(nm, wx, wy, wz, 2, 0.6, 0.35));
-      const chain = (1 - smooth(0, 0.3, line)) * smooth(-0.12, 0.18, fbm(nk, d.x, d.y, d.z, 2, 0.8)) * smooth(-0.15, 0.12, c);
-      const peaks = Math.pow(ridges(n2, wx, wy, wz, 4, 5.5, 0.33, 0.25), 1.15);
-      const mtn = chain * (P.chainBase + peaks * P.peaks);
+      // bent course: a slow, strong bend and a quicker, small one
+      const w = normalize(
+        d.x + 0.07 * nw(d.x * 1.3, d.y * 1.3, d.z * 1.3) + 0.012 * nv(d.x * 7, d.y * 7, d.z * 7),
+        d.y + 0.07 * nw(d.y * 1.3 + 5, d.z * 1.3, d.x * 1.3) + 0.012 * nv(d.y * 7 + 5, d.z * 7, d.x * 7),
+        d.z + 0.07 * nw(d.z * 1.3 - 5, d.x * 1.3, d.y * 1.3) + 0.012 * nv(d.z * 7 - 5, d.x * 7, d.y * 7),
+      );
+      // the chains reach a little out to sea as islands
+      const prof = chainAt(w, d) * smooth(-0.55, 0.25, c);
+      const peaks = ridges(n2, w.x, w.y, w.z, 3, 5, 0.3, 0.3);
+      // crags: short ridges and gullies, low but many, so the mountains look rugged without steep walls
+      const crags = ridges(n4, w.x + 3, w.y, w.z, 2, 14, 0.4, 0.12) - 0.55;
+      const mtn = prof * P.chainBase + smooth(0.3, 0.9, prof) * peaks ** 1.5 * P.peaks + smooth(0.1, 0.6, prof) * crags * P.crags;
       const hills = fbm(n3, d.x, d.y, d.z, 3, 9, 0.35) * P.hills * land;
       return { h: c * P.continent + mtn + hills, c, mtn };
     };
@@ -103,18 +146,32 @@ const erde: Archetype = {
       // solid lowland on the day side, near the terminator for warm light
       padScore: (d, h, sun) => -Math.abs(dot(d, sun) - 0.5) * 3 - Math.abs(d.y - 0.25) - Math.abs(h - 60) * 0.005 + (terrain(d).c > 0.3 ? 0.4 : 0),
       forest,
+      // natural colours by height and steepness: forest and meadows below, alpine meadows over the tree
+      // line, rock on steep slopes and high up, snow on the peaks but not on walls too steep to hold it
       color: (d, h, slope, padDist) => {
         let col: RGB;
         const hs = h - sea;
-        if (hs < 0) col = lerp3(hex(0x2e6b6e), hex(0xd7c48e), smooth(-140, -10, hs));
-        else if (hs < 12) col = hex(0xe8d39a);
+        const deg = (Math.acos(clamp(1 - slope, -1, 1)) * 180) / Math.PI;
+        const fine = fbm(n4, d.x * 3, d.y * 3, d.z * 3, 2, 6);
+        const finer = fbm(n4, d.x * 9 + 7, d.y * 9, d.z * 9, 2, 7);
+        if (hs < 0) col = lerp3(hex(0x2e6b6e), hex(0xd7c48e), smooth(-140, -4, hs));
+        else if (hs < 2.5 + fine * 2) col = hex(0xe3cf96);
         else {
-          col = lerp3(hex(0x7fc95a), hex(0x3d8a42), smooth(-0.05, 0.25, forest(d)));
-          col = lerp3(col, hex(0x9fae5a), smooth(150, 260, h) * 0.6);
+          const meadow = lerp3(hex(0x86c25a), hex(0xaab45e), smooth(0.15, 0.55, fbm(nf, d.x + 4, d.y, d.z, 3, 5) + fine * 0.35 + finer * 0.15));
+          const woods = lerp3(hex(0x2c6a36), hex(0x41803d), smooth(-0.3, 0.3, fine + finer * 0.5));
+          // forest edges sharp and frayed, with clearings; no forest above the tree line
+          const f = smooth(-0.02, 0.05, forest(d) + fine * 0.25 + finer * 0.14) * (1 - smooth(95, 125, h + fine * 20));
+          col = lerp3(meadow, woods, f);
+          col = lerp3(col, hex(0x9aa66a), smooth(105, 140, h + fine * 15) * (1 - f));
         }
-        col = lerp3(col, hex(0x8a8274), Math.max(smooth(0.11, 0.22, slope) * smooth(120, 220, h), smooth(0.2, 0.35, slope), smooth(200, 300, h) * 0.8));
-        const nn = fbm(n4, d.x, d.y, d.z, 2, 6) * 50;
-        col = lerp3(col, hex(0xf4f7fb), Math.max(smooth(P.snow, P.snow + 55, h + nn * 0.6), smooth(0.9, 0.95, Math.abs(d.y))));
+        if (hs >= 0) {
+          const rockCol = lerp3(hex(0x6f685f), hex(0x948b7c), smooth(-0.3, 0.4, fbm(n3, d.x, d.y, d.z, 2, 22)));
+          const rock = Math.max(smooth(30, 40, deg), smooth(150, 185, h + fine * 15) * smooth(8, 20, deg));
+          col = lerp3(col, rockCol, rock);
+          const snowLine = P.snow + fine * 18;
+          const snowAmt = smooth(snowLine, snowLine + 12, h) * (1 - smooth(42, 52, deg));
+          col = lerp3(col, hex(0xf2f6fa), Math.max(snowAmt, smooth(0.9, 0.93, Math.abs(d.y) + fine * 0.02)));
+        }
         if (padDist < 60) col = lerp3(col, hex(0x9a9a86), 0.35 * (1 - padDist / 60));
         return col;
       },

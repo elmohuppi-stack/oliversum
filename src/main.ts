@@ -29,6 +29,7 @@ import { lightness } from './ship/fuel';
 import { FALKE } from './ship/spec';
 import { ARCHETYPES } from './systems/archetypes';
 import { cometGlow } from './world/comet';
+import { bakeBody } from './world/bakePool';
 import { activeSystem, isStandard, loadLocks, olderStandard, sameSystem, saveOwnSystem, withSize } from './systems/active';
 import { buildSystem, setTime, standardData, standardSystem, type Body, type StarSystem } from './systems/standard';
 import { DevPanel } from './ui/devpanel';
@@ -177,6 +178,16 @@ async function start() {
   await nextFrame();
   const places = system.bodies.map((b) => buildPlace(b, k));
   for (const pl of places) world.add(pl.group);
+  // the far look (colour and light for every pixel from orbit), baked in workers, the home planet first
+  void (async () => {
+    for (const pl of places) {
+      try {
+        pl.terrain.setFar(await bakeBody(system.data, pl.body.def.id, pl.body.def.radius));
+      } catch (e) {
+        console.warn('Fernbild', pl.body.def.name, e);
+      }
+    }
+  })();
   const home = places[0];
   const spawn = spawnOnPad(home.body.def, FALKE);
   home.terrain.prebuild(spawn.pos);
@@ -577,7 +588,20 @@ async function start() {
     t = g.t;
     setTime(system, t);
     setFrame(b);
-    setShip(restoreShip(g, spawnOnPad(home.body.def, FALKE)), b);
+    const s = restoreShip(g, spawnOnPad(home.body.def, FALKE));
+    // the ground may have changed since the save (a new look of the planet): a landed ship stands on the
+    // new ground, and nothing starts inside it
+    const up = s.pos.clone().normalize();
+    if (s.mode === 'landed' || s.pos.length() < groundRadius(b.def, up)) {
+      const l = landedAt(b.def, FALKE, up, s.heading);
+      s.pos.copy(l.pos);
+      s.rot.copy(l.rot);
+      s.vel.set(0, 0, 0);
+      s.spin.set(0, 0, 0);
+      s.mode = 'landed';
+      s.gearDown = true;
+    }
+    setShip(s, b);
     places.find((pl) => pl.body === b)?.terrain.prebuild(ship.pos);
     setTarget(g.target ? bodyById(g.target) : null);
     navTarget = g.navTarget;

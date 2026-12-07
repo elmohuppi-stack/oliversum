@@ -15,6 +15,7 @@ Stand: 7. Dezember 2026. Kurzer Plan und Stand für Stufe 6 aus [plan.md](../pla
 1. **Monde und Kiesel** (0.6.0): Einflussbereiche in drei Ebenen (Sonne → Planet → Mond), Vorhersage, Zeitraffer und Karte mit Monden, Kiesel als Kratermond.
 2. ~~Orte und Logbuch~~: wandert hinter die Module (Stufe 7), davor ein kleiner Test mit einem Instrument. Konzept: [erkundung.md](erkundung.md).
 3. **Wanderer**, der Komet mit Schweif (0.6.5).
+   - Danach eingeschoben: **Planetenwerkstatt und Fernbild** (0.6.6).
 4. **Asteroidengürtel**, dicht, mit Instancing.
 5. **Gelände im Worker**, danach größere Außenplaneten und **Ringfels** mit Ringen.
 6. **Tag und Nacht** mit echter Drehung.
@@ -85,3 +86,52 @@ Vorbereitung für das modulare Schiff, Entscheidungen in [plan.md](../plan.md) A
 **Aufgefallen, noch offen:**
 
 - Der Kern dreht sich nicht. Das kommt mit „Tag und Nacht“; dann blasen die Fontänen nur noch auf der jeweils hellen Seite.
+
+## Eingeschoben: Planetenwerkstatt und Fernbild (0.6.6)
+
+### Anlass und Entscheidungen (7. Dezember 2026)
+
+Der Spieler verglich Grünhafen aus der Umlaufbahn mit einem anderen Spiel: verwaschen, Berge als Klumpen. Er hatte sich schon zweimal über die Berge beschwert (über 50° unnatürlich, dann zu flach, dann „Bergketten statt einem riesigen Ding“). Sein Vorschlag: erst Werkzeuge bauen, dann gestalten.
+
+| Frage | Entscheidung |
+|---|---|
+| Welcher Look? | **Natürlicher, nur schärfer als bisher.** Zuerst zählt der Blick aus der Umlaufbahn und von weit weg. |
+| Editor für den Spieler | Später, nach dem **Mittelweg**: Regler, dazu einzelne Dinge setzen, nur im Standard-System. |
+| Wo? | Vorerst **nur zum Entwickeln**, als Werkzeug für Claude. Für den Spieler und live später, ohne Eile. |
+
+**Ursache, gemessen:** Zwei Dinge zusammen. (1) Aus der Ferne ist jede Würfelseite ein Netz aus 32 × 32 Zellen, bei Grünhafen 130 m groß, und Farbe gab es nur an den Ecken. (2) Farbe und Höhen selbst waren zu weich: Die Ketten waren ein über 1 km breites Band um die Nullstelle eines Rauschens, das dort, wo das Rauschen flach ist, zu Massiven anschwoll. 3 % des Landes waren steiler als 50°.
+
+### Gebaut
+
+- **Fernbild** (`src/world/bake.ts`, `bakePool.ts`, `bake.worker.ts`): Farbe und Oberflächenrichtung jedes Körpers werden in eine Würfeltextur gebacken, bei Grünhafen 1024² je Seite, gut 4 m je Bildpunkt. Das geschieht in mehreren Workern, für Grünhafen in 2–3 s, während das Spiel schon läuft. Aus der Ferne nimmt das Gelände Farbe, Licht und Schatten pro Bildpunkt daraus, nah wie bisher von den Ecken; der Übergang liegt bei Grünhafen bei 160–440 m Abstand. Das Meer bekommt eine Tiefe: hell an der Küste, dunkel draußen. Weit weg wird der Boden unter dem Meer bis knapp über die Oberfläche gehoben, damit die Küste dort liegt, wo das Fernbild sie hat, nicht wo eine grobe Zelle sie schneidet. Lava leuchtet auch aus der Ferne. Die gröbsten Geländestücke teilen sich früher, damit der Umriss rund bleibt.
+- **Planetenwerkstatt** (`werkstatt.html`, `src/tools/werkstatt.ts`, nur im Entwicklungsserver): ein Körper allein, aus fünf festen Blicken (weit weg, Umlaufbahn, hoch, Tiefflug, Boden), mit allen Werten als Regler, Falschfarben für Höhe und Steilheit und Messwerten (`src/tools/relief.ts`: Landanteil, Höhen, Steilheit, Anteil über 30°, 45°, 50°). Alles lässt sich auch über die Adresse setzen. `node scripts/werkstatt.mjs bild.png "body=home&layer=slope&p.peaks=90"` fotografiert alle Blicke auf ein Blatt.
+- **Neue Gebirge auf Grünhafen:** Ketten folgen den Nulllinien zweier langsamer Rauschen (das zweite Netz gibt Verzweigungen). Der Abstand zur Linie ist der Rauschwert geteilt durch seine Steigung, also ein echter Abstand in Metern; so behält eine Kette ihre Breite und schwillt nirgends zum Massiv an. Ein drittes Rauschen lässt Stücke auslaufen. Gipfel mit Graten sitzen auf dem Kamm, nicht auf den Flanken; feine Zacken und Rinnen machen die Hänge schroff, ohne sie steil zu machen. Neue Regler: Dichte, Anteil und Breite der Ketten, Zacken.
+  - Gemessen: 99 % des Landes flacher als 47°, 0,5 % steiler als 50° (vorher 3 %), höchster Gipfel 254 m, 11 % steiler als 30°.
+  - Versucht und verworfen: Ketten an Plattengrenzen wie auf der Erde. Bei vielen Platten sind die Grenzen kürzer als eine Kette breit, und jede Art, Ketten an den Ecken auslaufen zu lassen, schnitt Steilwände in die Flanken.
+  - Ein Test hält die Regeln fest: kaum etwas über 50°, aber Gipfel über 200 m und genug schroffes Gelände.
+- **Neue Farben auf Grünhafen:** Wald mit ausgefransten Rändern und Lichtungen, Wiesen in zwei Tönen, über der Baumgrenze Almwiesen, Fels auf steilen Hängen und weit oben, Schnee auf den Gipfeln (Schneegrenze jetzt 185 m), aber nicht auf Wänden über 45°, schmale Strände.
+- **Landeplatz:** Weil das Gelände neu ist, sucht sich die Basis einen neuen Platz. Ein alter Spielstand mit gelandetem Schiff stellt es auf den neuen Boden; nichts beginnt mehr im Berg.
+- Die anderen drei Planeten sind unverändert, der Vergleich mit dem Schnappschuss bestätigt das; nur Grünhafen wurde neu aufgenommen.
+
+**Aufgefallen, noch offen:**
+
+- Nah am Boden (unter etwa 400 m Abstand) gilt weiter die Eckpunktfarbe; dort sind die Berge weicher als aus der Ferne.
+- Die anderen Körper haben das Fernbild, aber noch ihre alten Formen. Frostkern ist sehr klumpig.
+- Grafikspeicher: Das Fernbild aller Körper belegt etwa 170 MB. Auf schwachen Geräten könnte das zu viel sein.
+
+## Teil 4: Asteroidengürtel (noch nicht gebaut)
+
+### Entscheidungen (7. Dezember 2026)
+
+Brocken haben dieselbe Dichte wie Kiesel, die Schwerkraft wächst also mit dem Radius (0,4 m/s² × r / 550 m). Größen gelten als Radius bei Groß.
+
+| Stufe | Radius | Schwerkraft | Karte und Vorhersage |
+|---|---|---|---|
+| groß | über 200 m | eigener Einflussbereich, 3–5 Körper mit Namen | wie Kiesel: auf der Karte, als Ziel wählbar, in der Vorhersage |
+| mittel | 70–200 m | eigener Einflussbereich, **unsichtbar**: Drinnen wechselt das Bezugssystem (Landen, Gehen, Zeitraffer wie bei Kiesel), von außen sagt die Vorhersage nichts | erst auf der Karte, wenn man dort war |
+| klein | unter 70 m | keine, nur Hindernisse | nein |
+
+- **Ausreißer:** Wenige kleine Brocken sind besonders dicht und haben doch Schwerkraft (technisch die mittlere Stufe). Später ein Fund für „Schwerkraft und Bahnen“.
+- **Lage:** außerhalb von Frostkern, etwa 100–110 km. Zwischen Dünenkamm und Frostkern überlappen deren Einflussbereiche, dort ist kein freier Streifen. Wanderer kreuzt den Gürtel am fernsten Punkt.
+- **Dicht** wie im Film, bewusst gegen die echte Leere.
+- Verworfen: beide Schwerkräfte zugleich ohne Vorhersage. Das hätte einen neuen Bodenkontakt gebraucht, Zeitraffer in der Nähe verhindert, und eine Bahn um den Brocken wäre nicht zu sehen gewesen.

@@ -16,8 +16,9 @@ describe('terrain level of detail', () => {
     expect(near.visible).toBeLessThan(600);
     t.prebuild(pad.clone().setLength(P.radius + 20000));
     const far = t.stats();
-    expect(far.finest).toBe(0);
-    expect(far.visible).toBe(6);
+    // from far away the coarsest chunks still split once, so the outline stays round
+    expect(far.finest).toBe(1);
+    expect(far.visible).toBe(24);
   });
 
   it('puts its vertices on the same heights the collision uses', () => {

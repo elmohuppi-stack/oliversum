@@ -13,6 +13,8 @@ npm test           # Tests für Flugmodell und Bahnmechanik
 npm run build      # Typprüfung und Build nach dist/
 ```
 
+**Planetenwerkstatt** (nur im Entwicklungsserver): `werkstatt.html` zeigt einen Körper allein aus fünf festen Blicken, mit seinen Werten als Regler, Falschfarben für Höhe und Steilheit und Messwerten. Einstellungen gehen auch über die Adresse, zum Beispiel `werkstatt.html?body=home&layer=slope&p.peaks=90`; mit `&sheet` erscheinen alle Blicke auf einem Blatt. `node scripts/werkstatt.mjs bild.png "body=home"` startet den Server, fotografiert dieses Blatt im Chrome ohne Fenster und gibt die Messwerte aus.
+
 Im Browser auf „Starten“ klicken. Esc pausiert und öffnet das Menü. Unter „Einstellungen“ lassen sich Eingabe (nur Tastatur oder Maus als Steuerknüppel), alle Tasten sowie Geräusche und Musik einstellen. Die Einstellungen bleiben im Browser gespeichert. Unter „Spielstände“ wird gespeichert und geladen (auch als `.json`-Datei); das Spiel speichert außerdem alle 30 Sekunden und beim Pausieren selbst, „Fortsetzen“ im Startmenü macht dort weiter. Mit `?autostart` an der Adresse startet das Spiel ohne Menü (für automatische Prüfungen).
 
 Standardtasten:
@@ -60,6 +62,8 @@ Die Mockups sind nur zum Anschauen. Es gibt keine Steuerung, keine Physik und ke
 ├── plan.md                 Entscheidungen, Maßstab, Schwerkraftmodell, Architektur, Ausbaustufen
 ├── stufen/                 kurzer Plan je Ausbaustufe
 ├── index.html              Seite, HUD, Startbild
+├── werkstatt.html          Planetenwerkstatt (nur Entwicklung)
+├── scripts/werkstatt.mjs   fotografiert die Werkstatt
 ├── src/                    das Spiel (TypeScript), Aufbau siehe stufen/2-flugprototyp.md
 └── mockups/
     ├── index.html          Seite, Bedienleiste, HUD, Karte, Stile (CSS)
