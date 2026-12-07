@@ -14,9 +14,10 @@ import { orbitFromState, period } from '../orbit/kepler';
 import { setBurn, type ManeuverNode, type NodeInfo, type Plan } from '../orbit/maneuver';
 import type { Segment } from '../orbit/predict';
 import { positionAt, type Body, type StarSystem } from '../systems/standard';
+import { orbitPoint, type Orbit } from '../systems/kepler';
 import { clamp } from '../world/noise';
 
-const COLOR: Record<string, number> = { sun: 0xffc860, home: 0x4f9a5a, glut: 0xb0482a, duene: 0xd09a5e, frost: 0xdde8f2, kiesel: 0x8f8b86 };
+const COLOR: Record<string, number> = { sun: 0xffc860, home: 0x4f9a5a, glut: 0xb0482a, duene: 0xd09a5e, frost: 0xdde8f2, kiesel: 0x8f8b86, wanderer: 0x9fc8e0 };
 const SEG_COLOR = [0x5fe0ff, 0xffb04a, 0xc78bff, 0x9fffb0];
 /** the path after a maneuver node */
 const PLAN_COLOR = [0xffe066, 0xff9a4a, 0xff7ad0, 0x9fffb0];
@@ -63,6 +64,21 @@ function circle(radius: number, color: number, opacity: number, n = 256): LineLo
     const a = (i / n) * Math.PI * 2;
     pos[i * 3] = Math.cos(a) * radius;
     pos[i * 3 + 2] = Math.sin(a) * radius;
+  }
+  const g = new BufferGeometry();
+  g.setAttribute('position', new BufferAttribute(pos, 3));
+  return new LineLoop(g, new LineBasicMaterial({ color, transparent: true, opacity, depthWrite: false }));
+}
+
+/** a whole orbit (any ellipse, tilted or not) around its centre */
+function orbitRing(o: Orbit, color: number, opacity: number, n = 256): LineLoop {
+  const pos = new Float32Array(n * 3);
+  const p = new Vector3();
+  for (let i = 0; i < n; i++) {
+    orbitPoint(o, (i / n) * Math.PI * 2, p);
+    pos[i * 3] = p.x;
+    pos[i * 3 + 1] = p.y;
+    pos[i * 3 + 2] = p.z;
   }
   const g = new BufferGeometry();
   g.setAttribute('position', new BufferAttribute(pos, 3));
@@ -126,7 +142,7 @@ export class MapView {
         g.add(circle(b.def.soi, 0x6a8aaa, 0.35, 128));
         if (b.def.atmosphere) g.add(circle(b.def.radius + (b.def.seaLevel ?? 0) + b.def.atmosphere.top, 0xff5a4a, 0.45, 96));
         // a moon's orbit goes with its planet
-        const ring = circle(b.orbit!.a, 0x3a5a7a, 0.55);
+        const ring = orbitRing(b.orbit!, 0x3a5a7a, 0.55);
         this.root.add(ring);
         if (b.parent && b.parent !== sys.sun) this.moonRings.push({ ring, parent: b.parent });
       }

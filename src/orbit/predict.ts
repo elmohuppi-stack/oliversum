@@ -54,7 +54,7 @@ function horizon(sys: StarSystem, body: Body, r: Vector3, v: Vector3): number {
   const mu = body.def.gm;
   const o = orbitFromState(mu, r, v);
   if (body === sys.sun) {
-    const outer = Math.max(...sys.bodies.filter((b) => b.parent === sys.sun).map((b) => b.orbit!.a));
+    const outer = Math.max(...sys.bodies.filter((b) => b.parent === sys.sun).map((b) => b.orbit!.ap));
     const cap = period(mu, outer * 1.1);
     return o.bound ? Math.min(period(mu, o.a), cap) : cap;
   }

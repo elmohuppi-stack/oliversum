@@ -53,6 +53,14 @@ export const STANDARD: SystemData = {
       orbit: { a: 15000, phase: 1.2 }, parent: 'home', seaLevel: null, base: false, params: {},
       atmosphere: null,
     },
+    {
+      // the comet: from near Glutstein (23 km) out past Frostkern (113 km), tilted 20°, once in 78 min.
+      // The periapsis lies on the node, which keeps it at least 14 km off Grünhafen's orbit and 3 km off
+      // Glutstein's. It starts 53 km out, 7 minutes before the periapsis, falling in: the tail is just waking up.
+      id: 'wanderer', name: 'Wanderer', kind: 'Komet', type: 'komet', seed: 60, radius: 300, g: 0.1,
+      orbit: { a: 68000, e: 0.66, i: 0.35, node: HOME_PHASE + 1.0, peri: 0, phase: HOME_PHASE + 1.0 - 0.6 },
+      seaLevel: null, base: false, params: {}, atmosphere: null,
+    },
   ],
 };
 
@@ -73,9 +81,14 @@ export function gruenhafen(size: PlanetSize = 'gross'): PlanetDef {
   return buildBody(STANDARD.bodies[0], SIZE_SCALE[size], SUN_DIR);
 }
 
-/** every planet alone, without the moons (for tests) */
+/** every planet alone, without moons and comets (for tests) */
 export function allPlanets(size: PlanetSize = 'gross'): PlanetDef[] {
-  return STANDARD.bodies.filter((b) => !b.parent).map((b) => buildBody(b, SIZE_SCALE[size]));
+  return STANDARD.bodies.filter((b) => !b.parent && b.type !== 'komet').map((b) => buildBody(b, SIZE_SCALE[size]));
+}
+
+/** the comet Wanderer alone, pulling everywhere (for tests) */
+export function wanderer(size: PlanetSize = 'gross'): PlanetDef {
+  return buildBody(STANDARD.bodies.find((b) => b.id === 'wanderer')!, SIZE_SCALE[size]);
 }
 
 /** the moon Kiesel alone, pulling everywhere (for tests) */

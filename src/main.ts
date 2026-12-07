@@ -28,6 +28,7 @@ import { shipContacts, shipSolid } from './ship/contacts';
 import { lightness } from './ship/fuel';
 import { FALKE } from './ship/spec';
 import { ARCHETYPES } from './systems/archetypes';
+import { cometGlow } from './world/comet';
 import { activeSystem, isStandard, loadLocks, olderStandard, sameSystem, saveOwnSystem, withSize } from './systems/active';
 import { buildSystem, setTime, standardData, standardSystem, type Body, type StarSystem } from './systems/standard';
 import { DevPanel } from './ui/devpanel';
@@ -58,6 +59,8 @@ declare global {
       frame: () => number;
       /** game time, s */
       time: () => number;
+      /** sets the game time; the ship keeps its place relative to its body (for tests) */
+      jumpTime: (t: number) => void;
       /** what the map shows */
       map: () => MapView;
       setTarget: (i: number) => void;
@@ -128,6 +131,7 @@ function buildPlace(body: Body, k: number): Place {
       add(base(p));
       if (p.runway) group.add(runway(p));
     } else add(beacon(p, props.beacon));
+    if (p.archetype === 'komet') add(cometGlow(body, k));
   }
   return { body, group, terrain, rim, forest, update: (t) => updates.forEach((u) => u(t)) };
 }
@@ -165,7 +169,7 @@ async function start() {
   const fog = new Fog(new Color(), FOG_NEAR, FOG_FAR);
   scene.fog = fog;
   // far enough for the whole system at every planet size
-  const camera = new PerspectiveCamera(60, innerWidth / innerHeight, 0.5, Math.max(200000, 2.5 * Math.max(...system.bodies.map((b) => b.orbit!.a))));
+  const camera = new PerspectiveCamera(60, innerWidth / innerHeight, 0.5, Math.max(200000, 2.5 * Math.max(...system.bodies.map((b) => b.orbit!.ap))));
 
   // the system frame with the sun at its origin; moved every frame so the ship stays at the render origin
   const world = new Group();
@@ -398,6 +402,10 @@ async function start() {
     system,
     frame: () => system.bodies.indexOf(curBody),
     time: () => t,
+    jumpTime: (to) => {
+      t = to;
+      setTime(system, t);
+    },
     map: () => map,
     setTarget: (i) => setTarget(i < 0 ? null : system.bodies[i]),
     terrain: () => (curPlace() ?? home).terrain.stats(),

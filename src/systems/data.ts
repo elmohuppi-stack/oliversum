@@ -3,7 +3,7 @@
 // (radii, heights, orbits, atmospheres), surface gravity stays.
 import type { Atmosphere } from '../world/types';
 
-export type ArchetypeId = 'erde' | 'vulkan' | 'wueste' | 'eis' | 'krater';
+export type ArchetypeId = 'erde' | 'vulkan' | 'wueste' | 'eis' | 'krater' | 'komet';
 
 export interface BodyData {
   /** unique in the system; saves refer to bodies by it */
@@ -18,8 +18,12 @@ export interface BodyData {
   radius: number;
   /** surface gravity, m/s² */
   g: number;
-  /** circular orbit: radius (m, Groß) and angle at time 0 (rad) */
-  orbit: { a: number; phase: number };
+  /**
+   * Kepler orbit: semi-major axis (m, Groß) and mean longitude at time 0 (rad); optional eccentricity,
+   * inclination, direction of the ascending node and argument of periapsis (rad), see kepler.ts.
+   * Without them it is a circle in the reference plane.
+   */
+  orbit: { a: number; phase: number; e?: number; i?: number; node?: number; peri?: number };
   /** the planet it circles (its id) for a moon; null or missing for a planet, which circles the star */
   parent?: string | null;
   atmosphere: Atmosphere | null;

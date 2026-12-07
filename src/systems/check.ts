@@ -4,7 +4,8 @@ import { randDir, rng, type Dir } from '../world/noise';
 import type { PlanetDef } from '../world/types';
 import { ARCHETYPES, paramsOf } from './archetypes';
 import type { BodyData, SystemData } from './data';
-import { buildBody, findPad, toStar } from './system';
+import { orbitGap, orbitOf } from './kepler';
+import { buildBody, findPad, sunDirOf } from './system';
 
 /** real gravitational constant and Earth's density, only to show the density */
 const G_REAL = 6.674e-11;
@@ -101,6 +102,7 @@ export function checkSystem(data: SystemData): Report {
     ids.add(b.id);
     if (!ARCHETYPES[b.type]) err(b.id, `${b.name}: unbekannte Art „${b.type}“.`);
     if (!(b.radius > 0) || !(b.g > 0) || !(b.orbit.a > 0)) err(b.id, `${b.name}: Radius, Schwerkraft und Bahnradius müssen größer als null sein.`);
+    if ((b.orbit.e ?? 0) < 0 || (b.orbit.e ?? 0) > 0.95) err(b.id, `${b.name}: Die Exzentrizität muss zwischen 0 und 0,95 liegen.`);
   }
   const byId = new Map(data.bodies.map((b) => [b.id, b]));
   for (const b of data.bodies) {
@@ -118,17 +120,20 @@ export function checkSystem(data: SystemData): Report {
   /** gravitational parameter of what the body circles */
   const centreGm = (b: BodyData) => (b.parent ? gm(parentOf(b)!) : starGm);
   const soi = (b: BodyData) => b.orbit.a * k * Math.pow(gm(b) / centreGm(b), 0.4);
+  /** the orbit at this scale, around its centre */
+  const orbitAt = (b: BodyData) => orbitOf({ ...b.orbit, a: b.orbit.a * k }, centreGm(b));
 
   const derived: Derived[] = data.bodies.map((b) => {
     const R = b.radius * k, a = b.orbit.a * k, mu = gm(b);
     const arch = ARCHETYPES[b.type];
     const surface = arch.surface(b, paramsOf(b));
-    const sunDir = toStar((parentOf(b) ?? b).orbit.phase);
+    const sunDir = sunDirOf(b, byId);
     if (!findPad(surface, sunDir).found) err(b.id, `${b.name}: kein Platz zum Landen gefunden (Gelände zu wild oder alles unter Wasser).`);
     const def = buildBody(b, k, sunDir);
     const shares = surfaceShares(def);
     let hohmannDv: number | null = null, hohmannTime: number | null = null;
-    if (b !== home && !b.parent) {
+    // Hohmann numbers only make sense between near-circular orbits
+    if (b !== home && !b.parent && (b.orbit.e ?? 0) < 0.2) {
       const r1 = home.orbit.a * k, r2 = a, at = (r1 + r2) / 2;
       const vinf1 = Math.abs(Math.sqrt(starGm * (2 / r1 - 1 / at)) - Math.sqrt(starGm / r1));
       const vinf2 = Math.abs(Math.sqrt(starGm / r2) - Math.sqrt(starGm * (2 / r2 - 1 / at)));
@@ -149,12 +154,13 @@ export function checkSystem(data: SystemData): Report {
     const d = derived[i];
     const top = b.atmosphere ? b.atmosphere.top * k : 0;
     const par = parentOf(b);
-    if (!par && d.orbitRadius - d.radius < starR * 1.5) err(b.id, `${b.name} kreist zu nah an ${data.star.name} oder in ihr.`);
+    const ob = orbitAt(b);
+    if (!par && ob.pe - d.radius < starR * 1.5) err(b.id, `${b.name} kreist zu nah an ${data.star.name} oder in ihr.`);
     if (par) {
       const pd = derived[data.bodies.indexOf(par)];
       const pTop = par.atmosphere ? par.atmosphere.top * k : 0;
-      if (d.orbitRadius - d.radius < pd.radius + pTop + 100) err(b.id, `${b.name} kreist zu nah an ${par.name}, durch die Luft oder in den Boden.`);
-      else if (d.orbitRadius + d.soi > pd.soi) err(b.id, `${b.name}: Bahn und Einflussbereich reichen über den Einflussbereich von ${par.name} (${fmt(pd.soi)}) hinaus. Näher heran oder leichter.`);
+      if (ob.pe - d.radius < pd.radius + pTop + 100) err(b.id, `${b.name} kreist zu nah an ${par.name}, durch die Luft oder in den Boden.`);
+      else if (ob.ap + d.soi > pd.soi) err(b.id, `${b.name}: Bahn und Einflussbereich reichen über den Einflussbereich von ${par.name} (${fmt(pd.soi)}) hinaus. Näher heran oder leichter.`);
     }
     if (d.soi < 2 * d.radius) err(b.id, `${b.name}: Der Einflussbereich (${fmt(d.soi)}) ist kleiner als der doppelte Radius. Weiter weg vom Stern oder mehr Schwerkraft.`);
     else if (b.atmosphere && d.radius + top > d.soi) err(b.id, `${b.name}: Die Atmosphäre reicht über den Einflussbereich hinaus.`);
@@ -165,7 +171,8 @@ export function checkSystem(data: SystemData): Report {
       const o = data.bodies[j], e = derived[j];
       // only bodies circling the same centre can meet on their orbits
       if ((o.parent ?? null) !== (b.parent ?? null)) continue;
-      const gap = Math.abs(d.orbitRadius - e.orbitRadius);
+      // the smallest distance between the two orbits, in space (an inclined orbit may pass over another)
+      const gap = orbitGap(ob, orbitAt(o));
       if (gap < d.radius + e.radius + top + (o.atmosphere ? o.atmosphere.top * k : 0)) {
         err(b.id, `${b.name} und ${o.name} kreisen so dicht, dass sie zusammenstoßen.`);
       } else if (gap < d.soi + e.soi) {

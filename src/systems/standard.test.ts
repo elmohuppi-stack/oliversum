@@ -71,6 +71,8 @@ describe('sizes', () => {
       expect(s.position.length()).toBeCloseTo(b.position.length() / 10, 3);
       expect(s.def.soi).toBeCloseTo(b.def.soi / 10, 3);
       expect(s.def.pad).toEqual(b.def.pad);
+      // the comet is 30 m at "Klein": the flat spot around the landing place (40 m at least) covers it
+      if (b.def.archetype === 'komet') return;
       const d = randDir(rng(i + 1));
       expect(s.def.height(d)).toBeCloseTo(b.def.height(d) / 10, 0);
     });
@@ -80,7 +82,11 @@ describe('sizes', () => {
     for (const size of ['kleiner', 'klein', 'gross', 'groesser'] as const) {
       const sys = standardSystem(size);
       for (const a of sys.bodies) {
-        if (a.parent === sys.sun) {
+        if (a.def.archetype === 'komet') {
+          // tiny and light: its sphere reaches a little over the ground, and it never comes near the sun
+          expect(a.def.soi).toBeGreaterThan(a.def.radius * 2);
+          expect(a.orbit!.pe - a.def.soi).toBeGreaterThan(sys.sun.def.radius * 2);
+        } else if (a.parent === sys.sun) {
           expect(a.def.soi).toBeGreaterThan(a.def.radius * 3);
           expect(a.orbit!.a - a.def.soi).toBeGreaterThan(sys.sun.def.radius * 2);
         } else {
@@ -141,7 +147,7 @@ describe('spheres of influence', () => {
 describe('orbits of the planets', () => {
   it('circle the sun with the speed of a circular orbit, the period follows Kepler', () => {
     const sys = standardSystem();
-    for (const b of sys.bodies.filter((x) => x.parent === sys.sun)) {
+    for (const b of sys.bodies.filter((x) => x.parent === sys.sun && x.orbit!.e === 0)) {
       const v = Math.sqrt(sys.sun.def.gm / b.orbit!.a);
       expect(velocityAt(b, 77).length()).toBeCloseTo(v, 6);
       const T = (2 * Math.PI) / b.orbit!.n;

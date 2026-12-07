@@ -258,6 +258,10 @@ export class DevPanel {
       this.num('Schwerkraft (m/s²)', () => b.g, (v) => (b.g = v), { min: 0.05, max: 30, step: 0.05, lock: L('g') }),
       this.num('Bahnradius (m)', () => b.orbit.a, (v) => (b.orbit.a = v), { min: 2000, max: 400000, step: 100, lock: L('orbit') }),
       this.num('Stellung auf der Bahn (rad)', () => b.orbit.phase, (v) => (b.orbit.phase = v), { min: 0, max: 6.28, step: 0.01, lock: L('phase') }),
+      this.num('Exzentrizität (0 = Kreis)', () => b.orbit.e ?? 0, (v) => (b.orbit.e = v), { min: 0, max: 0.95, step: 0.01 }),
+      this.num('Neigung (rad)', () => b.orbit.i ?? 0, (v) => (b.orbit.i = v), { min: 0, max: 1.57, step: 0.01 }),
+      this.num('Richtung des aufsteigenden Knotens (rad)', () => b.orbit.node ?? 0, (v) => (b.orbit.node = v), { min: 0, max: 6.28, step: 0.01 }),
+      this.num('Lage des sonnennächsten Punkts (rad)', () => b.orbit.peri ?? 0, (v) => (b.orbit.peri = v), { min: 0, max: 6.28, step: 0.01 }),
       this.num('Seed der Oberfläche', () => b.seed, (v) => (b.seed = Math.round(v)), { step: 1, lock: L('seed') }),
       this.check('Atmosphäre', !!b.atmosphere, (v) => {
         b.atmosphere = v ? { ...arch.atmosphere, top: Math.round(b.radius), scaleHeight: Math.round(b.radius * 0.17) } : null;
@@ -334,7 +338,7 @@ export class DevPanel {
 
   private addManual() {
     const d = this.data;
-    const outer = Math.max(20000, ...d.bodies.map((b) => b.orbit.a));
+    const outer = Math.max(20000, ...d.bodies.map((b) => b.orbit.a * (1 + (b.orbit.e ?? 0))));
     let i = 1;
     while (d.bodies.some((b) => b.id === `h${i}`)) i++;
     d.bodies.push({

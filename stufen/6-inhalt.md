@@ -13,8 +13,8 @@ Stand: 7. Dezember 2026. Kurzer Plan und Stand für Stufe 6 aus [plan.md](../pla
 ## Teile, in dieser Reihenfolge
 
 1. **Monde und Kiesel** (0.6.0): Einflussbereiche in drei Ebenen (Sonne → Planet → Mond), Vorhersage, Zeitraffer und Karte mit Monden, Kiesel als Kratermond.
-2. **Orte und Logbuch:** 3–5 Lockrufe je Körper, von Weitem sichtbar, Logbuch mit „gesehen“ und „besucht“.
-3. **Wanderer**, der Komet mit Schweif.
+2. ~~Orte und Logbuch~~: wandert hinter die Module (Stufe 7), davor ein kleiner Test mit einem Instrument. Konzept: [erkundung.md](erkundung.md).
+3. **Wanderer**, der Komet mit Schweif (0.6.5).
 4. **Asteroidengürtel**, dicht, mit Instancing.
 5. **Gelände im Worker**, danach größere Außenplaneten und **Ringfels** mit Ringen.
 6. **Tag und Nacht** mit echter Drehung.
@@ -62,3 +62,26 @@ Vorbereitung für das modulare Schiff, Entscheidungen in [plan.md](../plan.md) A
 - **Notruf** als Knopf SOS neben der Navball, mit Nachfrage (zweimal drücken), weil er den Flug verwirft. Notruf und Navball haben keine Taste mehr; wer sie noch auf N und C hatte, verliert sie beim Laden, sonst stieße N mit „Schub null“ zusammen.
 - **Konfliktprüfung über alle Gruppen** (`clashes` in `src/input/bindings.ts`): Jede Aktion gilt in bestimmten Lagen (Schweben, Flug, Ganzkontrolle, zu Fuß). Rot wird eine Taste nur, wenn zwei Aktionen sie in derselben Lage brauchen; Shift darf also beim Schweben steigen und im Flug die Stufe heben. Entf macht eine Belegung frei. Ein Test prüft, dass die Standardtasten nie zusammenstoßen.
 - **Noch nicht:** Ziffern 1–0 als Aktionsgruppen und die Alt-Ebene kommen mit den ersten Modulen.
+
+## Teil 3: Wanderer (0.6.5)
+
+### Entscheidungen (7. Dezember 2026)
+
+| Frage | Entscheidung |
+|---|---|
+| Bahn | **Wie im Plan:** echte Kepler-Ellipse mit Neigung. Dafür kann jetzt jeder Körper auf einer Ellipse kreisen. |
+| Schwerkraft | **0,1 m/s², fast schwerelos**, wie echte Kometen. Ab knapp 8 m/s fliegt man weg. |
+| Schweif | **Sichtbar, je nach Sonnennähe**, ohne Kräfte aufs Schiff. |
+
+### Gebaut
+
+- **Ellipsenbahnen** (`src/systems/kepler.ts`): Jeder Körper kann außer Bahnradius und Stellung auch Exzentrizität, Neigung, aufsteigenden Knoten und die Lage des sonnennächsten Punkts haben. Ohne diese Werte bleibt es der alte Kreis; die vier Planeten sind unverändert, der Vergleich mit dem Schnappschuss bestätigt das. Vorhersage, Zeitraffer, Karte und Prüfung rechnen mit den Ellipsen. Die Prüfung misst den kleinsten Abstand zweier Bahnen im Raum. Der Generator reicht Körper mit Ellipse oder Neigung vorerst unverändert durch, wie die Monde. Im Entwickler-Panel gibt es die vier neuen Werte als Regler.
+- **Wanderer:** 300 m Radius, 0,1 m/s², Einflussbereich 820 m. Die Bahn führt von 23 km (nahe Glutstein) bis 113 km (hinter Frostkern), ist 20° geneigt und dauert 78 Minuten. Am sonnennächsten Punkt fliegt er 200 m/s, ganz draußen 40 m/s. Das Spiel beginnt 7 Minuten vor dem sonnennächsten Punkt, der Schweif wächst gerade.
+  - **Lage der Bahn:** Der sonnennächste Punkt liegt auf dem Knoten. So bleibt die Bahn mindestens 14 km von der Bahn Grünhafens und 3 km von der Glutsteins entfernt. Den Einflussbereichen der großen Planeten (je gut 17 km) kann eine Bahn quer durchs System nicht ganz ausweichen. Ob es eine nahe Begegnung gibt, hängt wie bei echten Kometen davon ab, wann er vorbeikommt.
+  - **Kern:** neuer Archetyp „Komet“, dunkel, unförmig, mit einer Taille wie eine Erdnuss, mit Senken, in denen helles Eis liegt.
+  - **Schweif** (`src/world/comet.ts`): wacht ab 60 km Sonnenabstand auf und ist ab 26 km ganz wach. Er besteht aus einer Koma um den Kern, einem weißen Staubschweif (bis 9 km), der sich hinter der Bahn krümmt, einem geraden, bläulichen Ionenschweif (bis 13 km) und Gasfontänen auf der Sonnenseite. Ganz draußen ist er ein kahler, dunkler Brocken.
+  - Im Browser gemessen: Landen, Aussteigen und Springen gehen; ein Sprung steigt nach 8 s noch, 34 m hoch. Von Grünhafen aus sieht man ihn mit Schweif neben der Sonne.
+
+**Aufgefallen, noch offen:**
+
+- Der Kern dreht sich nicht. Das kommt mit „Tag und Nacht“; dann blasen die Fontänen nur noch auf der jeweils hellen Seite.

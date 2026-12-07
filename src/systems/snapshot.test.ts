@@ -14,15 +14,15 @@ function capture() {
   for (const size of Object.keys(SIZE_SCALE) as PlanetSize[]) {
     const sys = standardSystem(size);
     const sun = sys.sun.def;
-    // the planets only: moons came later (Kiesel, 7.12.2026) and must not change them
-    const planets = sys.bodies.filter((b) => b.parent === sys.sun).map((b) => {
+    // the planets only: moons and the comet came later (7.12.2026) and must not change them
+    const planets = sys.bodies.filter((b) => b.parent === sys.sun && b.def.archetype !== 'komet').map((b) => {
       const p = b.def;
       const r = rng(4242);
       const dirs = Array.from({ length: SAMPLES }, () => randDir(r));
       return {
         id: p.id, name: p.name, kind: p.kind, radius: p.radius, g: p.g, gm: p.gm, seaLevel: p.seaLevel, liquid: p.liquid,
         soi: p.soi, atmosphere: p.atmosphere, pad: p.pad, padHeight: p.padHeight, padRadius: p.padRadius, padTop: p.padTop,
-        runway: p.runway, orbit: b.orbit,
+        runway: p.runway, orbit: { a: b.orbit!.a, phase: b.orbit!.phase, n: b.orbit!.n },
         height: dirs.map((d) => p.height(d)),
         forest: dirs.map((d) => p.forest(d)),
         color: dirs.map((d, i) => p.color(d, p.height(d), (i % 7) / 6)),

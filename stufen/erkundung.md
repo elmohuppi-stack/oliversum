@@ -90,7 +90,7 @@ So bleibt **Können** der Weg und **Wissen** der Lohn.
 5. **Sichtbare Orte ohne Messung:** ein Felsbogen oder ein Wrack, einfach zum Hinsehen. Vorschlag: Die gibt es weiterhin. Sie ziehen das Auge an, die Messungen die Neugier.
 6. **Phänomene brauchen Physik, die es noch nicht gibt:** Magnetfelder, Strahlungsgürtel, Vulkanmonde. Polarlichter und die Drehung der Planeten brauchen außerdem Pole, und die echte Drehung kommt erst mit „Tag und Nacht“ in Stufe 6.
 
-## Vorschlag zur Reihenfolge (noch nicht entschieden)
+## Reihenfolge (entschieden am 7. Dezember 2026)
 
 1. **Stufe 6 ohne „Orte und Logbuch“ weiter:** Wanderer, Asteroidengürtel, Gelände im Worker mit den Außenplaneten und Ringfels, Tag und Nacht. Die Funde brauchen diese Körper und die Drehung.
 2. **Früher, kleiner Test:** Ein fest eingebautes Instrument im Falken, etwa ein Teilchenzähler. Dazu **eine einzige Kette** über Grünhafen und Kiesel, ohne Punkte und ohne Freischalten. Prüfen: Macht das Spaß?

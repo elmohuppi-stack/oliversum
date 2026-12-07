@@ -1,4 +1,4 @@
-// A star system built from data: the star, its planets and their moons on circular orbits, exactly from
+// A star system built from data: the star, its planets and their moons on Kepler orbits, exactly from
 // the time ("on rails"). Each body pulls only inside its sphere of influence; a moon's lies inside its
 // planet's, and outside of all of them the star pulls (patched conics).
 //
@@ -11,16 +11,9 @@ import { angDist, mix, normalize, randDir, rng, smooth, type Dir } from '../worl
 import type { PlanetDef, Runway } from '../world/types';
 import { ARCHETYPES, paramsOf, type Surface } from './archetypes';
 import type { ArchetypeId, BodyData, SystemData } from './data';
+import { addOrbitPos, addOrbitVel, orbitOf, type Orbit } from './kepler';
 
-/** a circular orbit around the parent (star or planet) in the x-z plane, counter-clockwise seen from +y */
-export interface Orbit {
-  /** radius, m */
-  a: number;
-  /** angle at time 0, rad */
-  phase: number;
-  /** angular speed, rad/s */
-  n: number;
-}
+export type { Orbit } from './kepler';
 
 export interface Body {
   def: PlanetDef;
@@ -45,22 +38,16 @@ export interface StarSystem {
 /** centre of a body relative to the star at time t */
 export function positionAt(b: Body, t: number, out = new Vector3()): Vector3 {
   if (!b.orbit) return out.set(0, 0, 0);
-  const { a, phase, n } = b.orbit;
   if (b.parent) positionAt(b.parent, t, out);
   else out.set(0, 0, 0);
-  out.x += Math.cos(phase + n * t) * a;
-  out.z += Math.sin(phase + n * t) * a;
-  return out;
+  return addOrbitPos(b.orbit, t, out);
 }
 
 export function velocityAt(b: Body, t: number, out = new Vector3()): Vector3 {
   if (!b.orbit) return out.set(0, 0, 0);
-  const { a, phase, n } = b.orbit;
   if (b.parent) velocityAt(b.parent, t, out);
   else out.set(0, 0, 0);
-  out.x += -Math.sin(phase + n * t) * a * n;
-  out.z += Math.cos(phase + n * t) * a * n;
-  return out;
+  return addOrbitVel(b.orbit, t, out);
 }
 
 /** how deep a body sits: 0 the star, 1 a planet, 2 a moon */
@@ -72,12 +59,12 @@ export const depthOf = (b: Body): number => (b.parent ? depthOf(b.parent) + 1 : 
  * size over the speed at which ship and sphere can approach.
  */
 export function soiStep(sys: StarSystem, body: Body, v: number, fraction: number): number {
-  const own = body.orbit ? body.orbit.a * body.orbit.n : 0;
+  const own = body.orbit ? body.orbit.vMax : 0;
   let h = (fraction * body.def.soi) / Math.max(v, 1e-3);
   for (const b of sys.bodies) {
     let rel: number;
-    if (b.parent === body) rel = b.orbit!.a * b.orbit!.n;
-    else if (b !== body && b.parent === body.parent) rel = b.orbit!.a * b.orbit!.n + own;
+    if (b.parent === body) rel = b.orbit!.vMax;
+    else if (b !== body && b.parent === body.parent) rel = b.orbit!.vMax + own;
     else if (b === body.parent) rel = own;
     else continue;
     h = Math.min(h, (fraction * b.def.soi) / (v + rel));
@@ -93,11 +80,17 @@ export function setTime(sys: StarSystem, t: number) {
   }
 }
 
-/** unit direction from a body towards the star at time 0 */
+/** unit direction from a body towards the star at time 0, for a circle in the reference plane */
 export const toStar = (phase: number): Dir => normalize(-Math.cos(phase), 0, -Math.sin(phase));
 
+/** unit direction towards the star at time 0 from where a planet or comet starts (any orbit) */
+export function toStarFrom(o: BodyData['orbit'], gm = 1): Dir {
+  const p = addOrbitPos(orbitOf(o, gm), 0, new Vector3());
+  return normalize(-p.x, -p.y, -p.z);
+}
+
 /** one body's surface and numbers at scale k; the sphere of influence is set by buildSystem */
-export function buildBody(b: BodyData, k: number, sunDir: Dir = toStar(b.orbit.phase)): PlanetDef {
+export function buildBody(b: BodyData, k: number, sunDir: Dir = toStarFrom(b.orbit)): PlanetDef {
   const arch = ARCHETYPES[b.type];
   const r = arch.surface(b, paramsOf(b));
   const radius = b.radius * k;
@@ -155,6 +148,12 @@ export function findPad(r: Surface, sunDir: Dir): { pad: Dir; found: boolean } {
   return { pad, found };
 }
 
+/** where the sun is seen from a body at time 0 (a moon sees it from its planet's place) */
+export function sunDirOf(b: BodyData, byId: Map<string, BodyData>): Dir {
+  const p = b.parent ? byId.get(b.parent) : null;
+  return toStarFrom((p ?? b).orbit);
+}
+
 /** the gravitational parameter of a body or star from the data, at scale k */
 export const gmOf = (x: { radius: number; g: number }, k: number) => x.g * (x.radius * k) ** 2;
 
@@ -172,12 +171,13 @@ export function buildSystem(data: SystemData): StarSystem {
   const planets = data.bodies.filter((b) => !b.parent).sort((a, b) => Number(b.base) - Number(a.base));
   const moons = data.bodies.filter((b) => b.parent);
   const byId = new Map<string, Body>();
+  const byData = new Map(data.bodies.map((b) => [b.id, b]));
   const bodies: Body[] = [];
   const make = (bd: BodyData, parent: Body) => {
     const a = bd.orbit.a * k;
-    const orbit = { a, phase: bd.orbit.phase, n: Math.sqrt(parent.def.gm / a ** 3) };
+    const orbit: Orbit = orbitOf({ ...bd.orbit, a }, parent.def.gm);
     // the landing spot is chosen for the light at time 0; a moon sees the sun from its planet's place
-    const def = buildBody(bd, k, toStar(parent.orbit ? parent.orbit.phase : bd.orbit.phase));
+    const def = buildBody(bd, k, sunDirOf(bd, byData));
     // sphere of influence: r = a · (m / M)^(2/5)
     def.soi = a * Math.pow(def.gm / parent.def.gm, 0.4);
     const b: Body = { def, orbit, parent, position: new Vector3(), velocity: new Vector3() };

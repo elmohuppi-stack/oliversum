@@ -325,7 +325,66 @@ const krater: Archetype = {
   },
 };
 
-export const ARCHETYPES: Record<ArchetypeId, Archetype> = { erde, vulkan, wueste, eis, krater };
+// ---------- Komet (Wanderer): a dark, lumpy nucleus with a waist, pits with bright ice ----------
+const komet: Archetype = {
+  id: 'komet', label: 'Komet',
+  params: [
+    { key: 'lumps', label: 'Unförmigkeit (Anteil am Radius)', def: 0.16, min: 0, max: 0.35, step: 0.01, gen: [0.08, 0.25] },
+    { key: 'waist', label: 'Taille (Anteil am Radius)', def: 0.22, min: 0, max: 0.45, step: 0.01, gen: [0, 0.35] },
+    { key: 'pits', label: 'Zahl der Senken', def: 30, min: 0, max: 80, step: 1, gen: [10, 50], int: true },
+    { key: 'pitSize', label: 'Größte Senke (Anteil am Radius)', def: 0.22, min: 0.02, max: 0.5, step: 0.01, gen: [0.1, 0.3] },
+    { key: 'rough', label: 'Unebenheit', def: 8, min: 0, max: 60, step: 1, gen: [3, 15], len: true },
+  ],
+  atmosphere: { color: 0xc8d4e0, sunset: 0xc8d4e0, scale: 1.05, scaleHeight: 100, top: 300, drag: 0.01, zenith: 0x20242c, horizon: 0x8890a0, fog: 0x9098a8 },
+  defaultAir: false, sea: 0, defaultSea: false, liquid: 'water',
+  props: { trees: false, rocks: [250, 0x4a4642, 400], iceNeedles: false, beacon: 0x9fe8ff },
+  radius: [100, 1500], g: [0.05, 0.5], refRadius: 300,
+  surface(b, P) {
+    const s = b.seed;
+    const n1 = simplex3(s + 1), n2 = simplex3(s + 2), n3 = simplex3(s + 3);
+    const pr = rng(s + 5);
+    const R = b.radius;
+    // sublimation pits: round, steep, flat-floored, with ice at the bottom
+    const pits = Array.from({ length: Math.round(P.pits) }, () => {
+      const u = pr();
+      const r = R * P.pitSize * (0.15 + 0.85 * u * u);
+      return { d: randDir(pr), r, cos: Math.cos(Math.min(Math.PI, (1.3 * r) / R)) };
+    });
+    const shape = (d: Dir) => {
+      // a lumpy body pinched in the middle, two lobes like a peanut
+      let h = fbm(n1, d.x, d.y, d.z, 2, 0.9, 0.5) * P.lumps * R;
+      h -= P.waist * R * Math.exp(-((d.x / 0.38) ** 2));
+      h += fbm(n2, d.x, d.y, d.z, 4, 5, 0.5) * P.rough;
+      let ice = 0;
+      for (const c of pits) {
+        if (dot(d, c.d) < c.cos) continue;
+        const t = angDist(d, c.d, R) / c.r;
+        const depth = 0.35 * c.r;
+        h -= depth * (1 - smooth(0.55, 1, t));
+        ice = Math.max(ice, 1 - smooth(0.3, 0.7, t));
+      }
+      return { h, ice };
+    };
+    return {
+      raw: (d) => {
+        const v = shape(d);
+        return { h: v.h, ok: v.ice < 0.05 };
+      },
+      // where it stays light and level enough: high on a lobe, facing the sun
+      padScore: (d, h, sun) => dot(d, sun) + h / R,
+      color: (d, _h, slope, padDist) => {
+        const v = shape(d);
+        let col = lerp3(hex(0x3c3935), hex(0x2c2a28), smooth(-0.3, 0.4, fbm(n3, d.x, d.y, d.z, 2, 9)));
+        col = lerp3(col, hex(0x5a5650), smooth(0.35, 0.7, slope) * 0.6); // bare cliffs a little lighter
+        col = lerp3(col, hex(0xb8c8d8), v.ice * 0.85); // ice in the pits
+        if (padDist < 20) col = lerp3(col, hex(0x6a6660), 0.4 * (1 - padDist / 20));
+        return col;
+      },
+    };
+  },
+};
+
+export const ARCHETYPES: Record<ArchetypeId, Archetype> = { erde, vulkan, wueste, eis, krater, komet };
 
 /** the body's parameters with the archetype's defaults filled in */
 export function paramsOf(b: BodyData): Record<string, number> {
