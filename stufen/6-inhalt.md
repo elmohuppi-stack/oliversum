@@ -129,6 +129,11 @@ Vier Schalter in den Einstellungen: Kamera waagerecht und senkrecht umkehren (gi
 - Die Navball ist 1,5-mal so groß (180 statt 120 Bildpunkte).
 - Neben der Navball stehen jetzt die senkrechte Geschwindigkeit und, mit Ziel, Abstand zur Oberfläche, Geschwindigkeit relativ zum Ziel (→ nähert, ← entfernt) und die nächste Annäherung mit Zeit. Rechts oben sind diese Felder weg. Die Bahn wird dafür mit Ziel immer berechnet, fünfmal je Sekunde.
 
+### Zwischendurch 0.6.9: Schiff im Zeitraffer unsichtbar
+
+- Fehler behoben: Wechselte das Schiff im Bahn-Zeitraffer den Einflussbereich, blieb es an den alten Körper gebunden gezeichnet, also weit weg und unsichtbar. Speichern und Laden half, weil das den Bezug neu setzt.
+- Die Zielangaben stehen jetzt rechts neben der Navball, die senkrechte Geschwindigkeit links. Der Platz rechts bleibt auch ohne Ziel frei, damit die Navball nicht springt; sie sitzt dadurch etwas weiter links.
+
 ## Teil 4: Asteroidengürtel (noch nicht gebaut)
 
 ### Entscheidungen (7. Dezember 2026)

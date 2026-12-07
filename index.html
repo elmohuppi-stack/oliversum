@@ -94,11 +94,13 @@
   #tgtVel .nm { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); text-shadow: 0 0 3px #000; }
   #tgtVel .nm::before { content: '◇ '; }
   #hTarget { display: none; }
-  #navSide { align-self: center; padding: 6px 10px; background: rgba(2,10,18,.55); border: 1px solid rgba(120,200,255,.35); text-align: right; white-space: nowrap; }
-  #navSide .k { font-size: 9px; opacity: .7; margin-top: 3px; }
-  #navSide .k:first-child { margin-top: 0; }
-  #navSide .v { font-size: 13px; font-variant-numeric: tabular-nums; line-height: 1.15; }
-  #nTgt { display: none; margin-top: 6px; padding-top: 4px; border-top: 1px solid rgba(199,139,255,.35); }
+  #navSide, #nTgt { align-self: center; padding: 6px 10px; background: rgba(2,10,18,.55); border: 1px solid rgba(120,200,255,.35); white-space: nowrap; }
+  #navSide { text-align: right; }
+  #navSide .k, #nTgt .k { font-size: 9px; opacity: .7; margin-top: 3px; }
+  #navSide .k:first-child, #nTgt .k:first-child { margin-top: 0; }
+  #navSide .v, #nTgt .v { font-size: 13px; font-variant-numeric: tabular-nums; line-height: 1.15; }
+  /* right of the navball; keeps its place without a target, so the ball does not jump */
+  #nTgt { visibility: hidden; min-width: 150px; border-color: rgba(199,139,255,.45); }
   #nTgt .v { color: #c78bff; }
   #nTgt .nName { color: #c78bff; opacity: 1; font-size: 10px; }
   body.mapOpen #reticle, body.mapOpen #prograde, body.mapOpen #retrograde, body.mapOpen #stick, body.mapOpen #targetMark, body.mapOpen #tgtVel, body.mapOpen #heat { display: none !important; }
@@ -224,17 +226,17 @@
       </div>
       <div id="navSide">
         <div class="k">Vertikal</div><div class="v" id="nVs">0.0 m/s</div>
-        <div id="nTgt">
-          <div class="k nName" id="nTName">Ziel</div>
-          <div class="k">Abstand</div><div class="v" id="nTDist">–</div>
-          <div class="k">Relativ · → nähert, ← entfernt</div><div class="v" id="nTRel">–</div>
-          <div class="k">Nächste Annäherung</div><div class="v" id="nTApp">–</div>
-        </div>
       </div>
       <div id="navball">
         <div class="spd">Bahn · 0.0 m/s</div>
         <div class="ball"><div class="nose"></div></div>
         <div class="head">Kurs 000°</div>
+      </div>
+      <div id="nTgt">
+        <div class="k nName" id="nTName">Ziel</div>
+        <div class="k">Abstand</div><div class="v" id="nTDist">–</div>
+        <div class="k">Relativ · → nähert, ← entfernt</div><div class="v" id="nTRel">–</div>
+        <div class="k">Nächste Annäherung</div><div class="v" id="nTApp">–</div>
       </div>
     </div>
   </div>

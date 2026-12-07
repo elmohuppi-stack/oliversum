@@ -842,7 +842,9 @@ async function start() {
       ship.altitude = ship.pos.length() - surfaceRadius(planet, up.copy(ship.pos).normalize());
       if (res.switched.length) {
         const old = curBody;
-        setFrame(res.switched.at(-1)!);
+        // the flown ship changes its frame with the view; else it is drawn relative to the old body, far away
+        cur.frame = res.switched.at(-1)!;
+        setFrame(cur.frame);
         frameToast(old, curBody);
         ship.altitude = ship.pos.length() - surfaceRadius(planet, up.copy(ship.pos).normalize());
         warp = 0;

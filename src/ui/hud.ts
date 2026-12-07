@@ -180,7 +180,7 @@ export class Hud {
       this.tgtMark.style.display = 'none';
       this.tv.style.display = 'none';
     }
-    this.tgtPanel.style.display = target ? 'block' : 'none';
+    this.tgtPanel.style.visibility = target ? 'visible' : 'hidden';
     this.heat.style.opacity = String(Math.min(1, s.heat * 1.6));
     this.heat.style.display = s.heat > 0.05 ? 'block' : 'none';
     this.toastTimer -= dt;
