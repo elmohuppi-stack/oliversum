@@ -2,6 +2,7 @@
 import { DEFAULT_BINDINGS, type Bindings } from './input/bindings';
 import type { PlanetSize } from './systems/standard';
 import type { CameraMode } from './view/camera';
+import type { FootView } from './view/foot-camera';
 
 export type InputMode = 'keyboard' | 'mouse';
 /** off: no effects. fun: always. realistic: silent outside an atmosphere, except impacts. */
@@ -26,6 +27,8 @@ export interface Settings {
   showHints: boolean;
   /** chase camera: fixed to the ship, following it, or free */
   cameraMode: CameraMode;
+  /** on foot: through the helmet or from behind */
+  footView: FootView;
   /** the developer panel (system as data, generator) opens with its key */
   devPanel: boolean;
   /** the tank can run dry; off: endless fuel */
@@ -47,6 +50,7 @@ export const defaultSettings = (): Settings => ({
   showNavball: true,
   showHints: false,
   cameraMode: 'chase',
+  footView: 'third',
   devPanel: false,
   limitedFuel: true,
 });
@@ -59,6 +63,7 @@ export function loadSettings(): Settings {
     const s = JSON.parse(raw) as Partial<Settings>;
     // X used to centre the mouse stick; now it switches the camera
     if (s.bindings && s.bindings.centerStick === 'KeyX' && !s.bindings.cameraMode) s.bindings.centerStick = 'KeyP';
+    if (s.footView !== 'first' && s.footView !== 'third') delete s.footView;
     if (s.cameraMode !== 'fixed' && s.cameraMode !== 'chase' && s.cameraMode !== 'free') delete s.cameraMode;
     return { ...d, ...s, bindings: { ...d.bindings, ...(s.bindings ?? {}) } };
   } catch {

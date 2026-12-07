@@ -27,6 +27,20 @@ export interface TargetInfo {
 const barLen = (v: number) => Math.min(70, 18 * Math.log10(1 + Math.abs(v)));
 const fmtV = (v: number) => (Math.abs(v) >= 100 ? Math.abs(v).toFixed(0) : Math.abs(v).toFixed(1));
 
+/** on foot the HUD shows the astronaut instead of the ship */
+export interface FootHud {
+  mode: string;
+  pos: Vector3;
+  vel: Vector3;
+  /** feet over the ground, m */
+  altitude: number;
+  onGround: boolean;
+  /** jetpack: 0..1 of its push, and delta-v left of a full pack */
+  thrust: number;
+  jet: number;
+  jetMax: number;
+}
+
 export const MODE_NAME: Record<Mode, string> = { landed: 'Gelandet', hover: 'Schweben', flight: 'Flug', full: 'Ganzkontrolle' };
 
 const fmtDist = (m: number) => (Math.abs(m) >= 10000 ? `${(m / 1000).toFixed(1)} km` : `${Math.round(m)} m`);
@@ -145,7 +159,7 @@ export class Hud {
   }
 
   /** refVel: the velocity the pro- and retrograde markers show (relative to the body or the target) */
-  update(s: ShipState, p: PlanetDef, spec: ShipSpec, cam: PerspectiveCamera, dt: number, hint: string, stick: { x: number; y: number } | null, target: TargetInfo | null = null, refVel: Vector3 = s.vel) {
+  update(s: ShipState, p: PlanetDef, spec: ShipSpec, cam: PerspectiveCamera, dt: number, hint: string, stick: { x: number; y: number } | null, target: TargetInfo | null = null, refVel: Vector3 = s.vel, foot: FootHud | null = null) {
     // target: a marker in the direction of its centre, and distance and closing speed
     if (target) {
       this.v.copy(target.rel).add(cam.position).project(cam);
@@ -173,7 +187,8 @@ export class Hud {
     }
 
     // markers every frame, numbers ten times a second
-    const speed = s.vel.length();
+    const pos = foot?.pos ?? s.pos, vel = foot?.vel ?? s.vel;
+    const speed = vel.length();
     if (refVel.length() > 0.5) {
       this.marker(this.pro, refVel, cam);
       this.marker(this.retro, this.v.copy(refVel).negate(), cam);
@@ -188,14 +203,14 @@ export class Hud {
     if (this.textTimer > 0) return;
     this.textTimer = 0.1;
 
-    const up = s.pos.clone().normalize();
-    const vUp = s.vel.dot(up);
+    const up = pos.clone().normalize();
+    const vUp = vel.dot(up);
     const vH = Math.sqrt(Math.max(0, speed * speed - vUp * vUp));
-    this.mode.textContent = MODE_NAME[s.mode];
+    this.mode.textContent = foot ? foot.mode : MODE_NAME[s.mode];
     // one hint per line in the fold-out box
     this.keys.textContent = hint.split(' · ').join('\n');
     this.altK.textContent = p.star ? 'Abstand zur Sonne' : 'Höhe über Grund';
-    this.alt.textContent = fmtDist(Math.max(0, s.altitude - spec.groundOffset));
+    this.alt.textContent = fmtDist(Math.max(0, foot ? foot.altitude : s.altitude - spec.groundOffset));
     this.apPeK.textContent = `Bahn um ${p.name} · Apo · Peri`;
     if (target) {
       const c = target.closing;
@@ -205,10 +220,20 @@ export class Hud {
     this.spd.textContent = `${speed.toFixed(1)} m/s`;
     this.hs.textContent = `${vH.toFixed(1)} m/s`;
     const sea = p.radius + (p.seaLevel ?? 0);
-    const o = orbitFromState(p.gm, s.pos, s.vel);
-    if (s.mode === 'landed' || s.pos.length() > p.soi) this.apPe.textContent = '–';
+    const o = orbitFromState(p.gm, pos, vel);
+    if ((foot ? foot.onGround : s.mode === 'landed') || pos.length() > p.soi) this.apPe.textContent = '–';
     else if (!o.bound) this.apPe.textContent = `Flucht · ${fmtDist(o.periapsis - sea)}`;
     else this.apPe.textContent = `${fmtDist(o.apoapsis - sea)} · ${fmtDist(o.periapsis - sea)}`;
+    this.hull.forEach((el, i) => el.classList.toggle('off', i >= s.hull));
+    if (foot) {
+      this.thrust.style.width = `${Math.min(100, foot.thrust * 100)}%`;
+      this.air.textContent = '';
+      const share = foot.jet / foot.jetMax;
+      this.fuelBar.style.width = `${Math.max(0, Math.min(100, share * 100))}%`;
+      this.fuelBar.parentElement!.classList.toggle('low', share < 0.15);
+      this.fuelK.textContent = `Jetpack · Δv ${foot.jet.toFixed(0)} m/s`;
+      return;
+    }
     const maxA = (s.mode === 'flight' ? spec.mainAccel : spec.hoverAccel) * lightness(spec, s.fuel);
     this.thrust.style.width = `${Math.min(100, (s.thrust.length() / maxA) * 100)}%`;
     const pushing = s.thrust.lengthSq() > 0.01;
@@ -217,7 +242,6 @@ export class Hud {
     this.fuelBar.style.width = `${Math.max(0, Math.min(100, share * 100))}%`;
     this.fuelBar.parentElement!.classList.toggle('low', share < 0.15);
     this.fuelK.textContent = `Treibstoff · Δv ${deltaV(spec, s.fuel).toFixed(0)} m/s`;
-    this.hull.forEach((el, i) => el.classList.toggle('off', i >= s.hull));
     if (this.hull.length !== HULL_MAX) console.warn('HUD hull segments do not match HULL_MAX');
   }
 }

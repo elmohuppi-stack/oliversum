@@ -4,6 +4,8 @@ export type Action =
   // general
   | 'toggleFlight' | 'toggleFull' | 'brake' | 'rescue' | 'centerStick' | 'latch' | 'toggleNavball' | 'toggleHints' | 'quickSave' | 'quickLoad' | 'cameraMode' | 'devPanel'
   // map and navigation
+  // on foot
+  | 'board' | 'aFwd' | 'aBack' | 'aLeft' | 'aRight' | 'aJump' | 'aUp' | 'aDown' | 'aTurnLeft' | 'aTurnRight'
   | 'map' | 'mapNext' | 'target' | 'autopilot' | 'matchTarget' | 'navRef' | 'warpUp' | 'warpDown' | 'alignNode'
   // hover
   | 'hFwd' | 'hBack' | 'hLeft' | 'hRight' | 'hUp' | 'hDown' | 'hTurnLeft' | 'hTurnRight'
@@ -16,12 +18,13 @@ export type Action =
 export type Bindings = Record<Action, string>;
 
 export const DEFAULT_BINDINGS: Bindings = {
-  toggleFlight: 'Space', toggleFull: 'KeyV', brake: 'KeyF', rescue: 'KeyN', centerStick: 'KeyP', latch: 'CapsLock', toggleNavball: 'KeyC', toggleHints: 'KeyH', quickSave: 'F5', quickLoad: 'F9', cameraMode: 'KeyX', devPanel: 'F2',
+  toggleFlight: 'Space', toggleFull: 'KeyV', brake: 'KeyF', rescue: 'KeyN', centerStick: 'KeyP', latch: 'CapsLock', toggleNavball: 'KeyC', toggleHints: 'KeyH', quickSave: 'F5', quickLoad: 'F9', cameraMode: 'KeyX', devPanel: 'F2', board: 'KeyZ',
   map: 'KeyM', mapNext: 'Tab', target: 'KeyT', autopilot: 'KeyR', matchTarget: 'KeyG', navRef: 'KeyB', warpUp: 'Period', warpDown: 'Comma', alignNode: 'Enter',
   hFwd: 'KeyW', hBack: 'KeyS', hLeft: 'KeyA', hRight: 'KeyD', hUp: 'ShiftLeft', hDown: 'ControlLeft', hTurnLeft: 'KeyQ', hTurnRight: 'KeyE',
   fThrust: 'ShiftLeft', fReverse: 'ControlLeft', fPitchDown: 'KeyW', fPitchUp: 'KeyS', fYawLeft: 'KeyA', fYawRight: 'KeyD', fRollLeft: 'KeyQ', fRollRight: 'KeyE',
   gPitchDown: 'KeyW', gPitchUp: 'KeyS', gYawLeft: 'KeyA', gYawRight: 'KeyD', gRollLeft: 'KeyQ', gRollRight: 'KeyE',
   gFwd: 'KeyI', gBack: 'KeyK', gLeft: 'KeyJ', gRight: 'KeyL', gUp: 'KeyU', gDown: 'KeyO',
+  aFwd: 'KeyW', aBack: 'KeyS', aLeft: 'KeyA', aRight: 'KeyD', aJump: 'Space', aUp: 'ShiftLeft', aDown: 'ControlLeft', aTurnLeft: 'KeyQ', aTurnRight: 'KeyE',
 };
 
 export const GROUPS: { title: string; actions: [Action, string][] }[] = [
@@ -32,7 +35,8 @@ export const GROUPS: { title: string; actions: [Action, string][] }[] = [
       ['toggleFull', 'Ganzkontrolle an/aus'],
       ['brake', 'Bremsen (relativ zum Planeten)'],
       ['rescue', 'Notruf: zurück zum Landeplatz'],
-      ['cameraMode', 'Kamera: festgebunden → mitgeführt → frei'],
+      ['board', 'Aussteigen (gelandet oder im All) · Einsteigen (nah am Schiff)'],
+      ['cameraMode', 'Kamera: festgebunden → mitgeführt → frei · zu Fuß: 1. ⇄ 3. Person'],
       ['centerStick', 'Maus-Knüppel zentrieren'],
       ['latch', 'Gedrückte Tasten festhalten · allein: loslassen'],
       ['toggleNavball', 'Navball ein/aus'],
@@ -79,6 +83,13 @@ export const GROUPS: { title: string; actions: [Action, string][] }[] = [
       ['gUp', 'bewegen hoch'], ['gDown', 'bewegen runter'],
     ],
   },
+  {
+    title: 'Zu Fuß',
+    actions: [
+      ['aFwd', 'vorwärts'], ['aBack', 'rückwärts'], ['aLeft', 'links'], ['aRight', 'rechts'], ['aJump', 'springen'],
+      ['aUp', 'Jetpack hoch'], ['aDown', 'Jetpack runter'], ['aTurnLeft', 'drehen links'], ['aTurnRight', 'drehen rechts'],
+    ],
+  },
 ];
 
 /** left and right Shift, Ctrl, Alt count as the same key */
@@ -91,9 +102,24 @@ const NAMES: Record<string, string> = {
   Backspace: 'Rück', ArrowUp: '↑', ArrowDown: '↓', ArrowLeft: '←', ArrowRight: '→', CapsLock: 'Feststell', Period: '.', Comma: ',',
 };
 
+/** what the letter and digit keys show on the player's keyboard (Z and Y swap on a German one) */
+let layout: Map<string, string> | null = null;
+
+/** asks the browser for the keyboard layout; where it cannot tell, names stay those of a US keyboard */
+export async function loadKeyLayout(): Promise<void> {
+  const kb = (navigator as Navigator & { keyboard?: { getLayoutMap?: () => Promise<Map<string, string>> } }).keyboard;
+  try {
+    if (kb?.getLayoutMap) layout = await kb.getLayoutMap();
+  } catch {
+    // not allowed here (an iframe, an old browser): keep the US names
+  }
+}
+
 /** short readable name of a key code */
 export function keyName(code: string): string {
   if (NAMES[code]) return NAMES[code];
+  const shown = layout?.get(code);
+  if (shown && (code.startsWith('Key') || code.startsWith('Digit'))) return shown.toUpperCase();
   if (code.startsWith('Key')) return code.slice(3);
   if (code.startsWith('Digit')) return code.slice(5);
   if (code.startsWith('Numpad')) return 'Num ' + code.slice(6);

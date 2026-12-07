@@ -282,7 +282,7 @@ Jede Stufe bekommt vor dem Bauen einen eigenen, kurzen Plan.
    4. ✅ **Spielstände speichern:** überall, auch im Flug (Spielzeit und damit die Stellung der Planeten, Bezugskörper, Ort, Tempo, Lage, Drehung, Modus, Hülle, Ziel). Automatisch alle 30 Sekunden und beim Pausieren, „Fortsetzen“ im Startmenü, benannte Spielstände im Menü, Schnellspeichern mit F5 und F9, Herunterladen und Einlesen als `.json`. Ein Spielstand einer anderen Planetengröße baut die Welt in dieser Größe neu auf. Das Format hat eine Versionsnummer, damit später der Samen des Generators dazukommen kann.
    5. ✅ **System als Daten und Generator als Werkzeug** (neu geordnet am 7. Dezember 2026): Ein System ist reine Daten (Körper, Parameter, Seed). Dazu ein Entwickler-Panel mit Reglern, Schlössern je Parameter, einem Würfel-Knopf und der Prüfung auf unmögliche Systeme. Kein Hauptmenü, keine schematische Ansicht, kein Anmalen. Plan: [stufen/3-5-system-als-daten.md](stufen/3-5-system-als-daten.md).
 4. ✅ **Treibstoff** (7. Dezember 2026): Masse, Schub und Verbrauch in der Spec, Tank mit etwa 1 200 m/s, Raketengleichung, Anzeige, luftatmender Antrieb automatisch je nach Luft, Auftanken auf dem Landeplatz daheim, Einstellung für endlosen Treibstoff. Plan und Messwerte: [stufen/4-treibstoff.md](stufen/4-treibstoff.md).
-5. **Astronaut zu Fuß, mit Jetpack** (vorgezogen): feinere Detailstufen, Ein- und Aussteigen, Laufen auf der Kugel, eigene Kamera, Jetpack mit eigenem Treibstoff im Vakuum und in der Luft.
+5. ✅ **Astronaut zu Fuß, mit Jetpack** (vorgezogen, 7. Dezember 2026): Ein- und Aussteigen (gelandet und im All), Gehen und Springen auf der Kugel mit Griff je nach Schwerkraft, Wände ab 0,5 m, Jetpack mit 150 m/s aus dem Schiffstank, 1. und 3. Person mit X. Feinere Detailstufen fürs Gelände wandern in Stufe 6. Plan und Stand: [stufen/5-astronaut.md](stufen/5-astronaut.md).
 6. **Inhalt des Standard-Systems** (das Wichtigste): innen kleine Monde (Kiesel, zum Abhüpfen), außen größere Planeten (vorher Gelände im Worker), Ringfels mit Ringen, ein dichter Asteroidengürtel, Wanderer. Orte als Lockrufe, Logbuch der Orte. Tag und Nacht mit der Drehung der Planeten.
 7. **Module für den Falken:** Tanks, Triebwerke, Scanner; Masse, Schwerpunkt und Trägheit als Summe der Teile.
 8. **Stationen, Rohstoffe, Herstellung**, Aufträge als Beiwerk.
@@ -304,5 +304,6 @@ Jede Stufe bekommt vor dem Bauen einen eigenen, kurzen Plan.
 | 3 | Was kostet die Reise zu anderen Sternen, damit die Entfernung zählt? | offen: kein Rückweg, nur das Mitgenommene, die Heimat verändert sich |
 | 4 | Wie reist man zu anderen Sternen, langsamer als das Licht? | offen; erst wenn das Standard-System spielbar ist |
 | 5 | Wie klein dürfen Monde und Asteroiden werden, und darf ihre Schwerkraft unter 5 m/s² fallen? | Vorschlag: ja, für Körper zum Abhüpfen |
-| 6 | Astronaut in der Ich-Perspektive oder von außen? | offen, vor Stufe 5 |
+| 6 | Astronaut in der Ich-Perspektive oder von außen? | **beides**, X wechselt (7. Dezember 2026) |
+| 8 | Soll der Jetpack auf Grünhafen abheben (wie Outer Wilds) oder nur auf leichteren Körpern (wie KSP)? | vorerst KSP: 8 m/s² gegen 9 m/s² auf Grünhafen, der Heimatplanet gehört dem Schiff |
 | 7 | Wie groß werden die äußeren Planeten? | offen; über 3 km Radius erst nach dem Gelände-Umbau |

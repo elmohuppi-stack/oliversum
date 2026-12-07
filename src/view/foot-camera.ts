@@ -1,0 +1,59 @@
+// Camera on foot. The astronaut's feet sit at the render origin. First person: at eye height, looking
+// where he looks. Third person: behind and a little above him, looking at his head; never below the
+// ground or the sea, nor inside the sun.
+import { PerspectiveCamera, Quaternion, Vector3 } from 'three';
+import { ASTRONAUT, type Astronaut } from '../astro/astronaut';
+import { groundRadius, seaRadius } from '../physics/ground';
+import type { Obstacle } from '../ship/flight';
+import { clamp } from '../world/noise';
+import type { PlanetDef } from '../world/types';
+
+export type FootView = 'first' | 'third';
+export const FOOT_VIEW_NAME: Record<FootView, string> = { first: '1. Person', third: '3. Person' };
+
+const X = new Vector3(1, 0, 0), Y = new Vector3(0, 1, 0);
+const q = new Quaternion(), q2 = new Quaternion(), bodyUp = new Vector3(), off = new Vector3(), world = new Vector3(), head = new Vector3();
+
+export class FootCamera {
+  view: FootView = 'third';
+  /** third person: distance behind, m */
+  distance = 7;
+
+  toggle(): FootView {
+    this.view = this.view === 'first' ? 'third' : 'first';
+    return this.view;
+  }
+
+  zoom(steps: number) {
+    this.distance = clamp(this.distance * Math.pow(1.12, steps), 2.5, 80);
+  }
+
+  update(cam: PerspectiveCamera, a: Astronaut, p: PlanetDef, obstacles: Obstacle[] = []) {
+    bodyUp.copy(Y).applyQuaternion(a.rot);
+    // the body faces +Z, a camera looks along -Z
+    q.copy(a.rot).multiply(q2.setFromAxisAngle(Y, Math.PI));
+    if (this.view === 'first') {
+      cam.quaternion.copy(q).multiply(q2.setFromAxisAngle(X, a.pitch));
+      cam.position.copy(bodyUp).multiplyScalar(ASTRONAUT.eye);
+      return;
+    }
+    q.multiply(q2.setFromAxisAngle(X, a.pitch - 0.3));
+    head.copy(bodyUp).multiplyScalar(1.4);
+    off.set(0, 0, this.distance).applyQuaternion(q).add(head);
+    if (!p.star) {
+      world.copy(a.pos).add(off);
+      let minR = groundRadius(p, world.clone().normalize()) + 0.6;
+      if (a.pos.length() > seaRadius(p)) minR = Math.max(minR, seaRadius(p) + 0.5);
+      const r = world.length();
+      if (r < minR) off.addScaledVector(world.normalize(), minR - r);
+    }
+    for (const o of obstacles) {
+      world.copy(a.pos).add(off).sub(o.center);
+      const d = world.length();
+      if (d < o.radius + 3) off.addScaledVector(world.divideScalar(d), o.radius + 3 - d);
+    }
+    cam.position.copy(off);
+    cam.up.copy(bodyUp);
+    cam.lookAt(head);
+  }
+}

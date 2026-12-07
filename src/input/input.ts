@@ -9,6 +9,8 @@ export class Input {
   stick = { x: 0, y: 0 };
   /** right mouse button held in mouse mode, or any button dragged in keyboard mode: the mouse moves the camera */
   looking = false;
+  /** on foot with the pointer locked: the mouse looks around instead of moving the stick */
+  mouseLook = false;
   private lookX = 0;
   private lookY = 0;
   private wheel = 0;
@@ -57,7 +59,7 @@ export class Input {
     });
     addEventListener('mouseup', () => (this.looking = false));
     addEventListener('mousemove', (e) => {
-      if (this.looking) {
+      if (this.looking || (this.mouseLook && this.locked)) {
         this.lookX += e.movementX;
         this.lookY += e.movementY;
       } else if (this.locked) {

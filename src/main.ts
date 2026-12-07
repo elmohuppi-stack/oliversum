@@ -1,38 +1,41 @@
 // Oliversum: flight prototype in the Standard system (Grünhafen and three more planets).
 import {
   ACESFilmicToneMapping, AmbientLight, Color, DirectionalLight, Fog, Group, HemisphereLight, Object3D, PCFShadowMap,
-  PerspectiveCamera, Scene, Vector2, Vector3, WebGLRenderer,
+  PerspectiveCamera, Quaternion, Scene, Vector2, Vector3, WebGLRenderer,
 } from 'three';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { ASTRONAUT, floating, look, newAstronaut, noFootInput, stepAstronaut, type Astronaut, type FootEvent } from './astro/astronaut';
 import { Sound } from './audio/sound';
-import { keyName, normalizeCode } from './input/bindings';
+import { keyName, loadKeyLayout, normalizeCode, type Action } from './input/bindings';
 import { hintFor, modeRequest, readControls } from './input/controls';
 import { Input } from './input/input';
 import { switchFrame } from './orbit/frames';
 import { coast } from './orbit/warp';
 import { burnLeft, plan, type ManeuverNode, type Plan } from './orbit/maneuver';
 import { airDensity } from './physics/gravity';
-import { surfaceRadius } from './physics/ground';
+import { groundRadius, seaRadius, surfaceRadius } from './physics/ground';
 import { loadStore, makeSave, parseSave, restoreShip, writeStore, type SaveGame } from './save';
 import { loadSettings, saveSettings } from './settings';
 import { Autopilot, type AutopilotPhase, type AutopilotView } from './ship/autopilot';
 import { CourseHold } from './ship/hold';
 import { buildFalke } from './ship/falke-model';
-import { basisQuat, HULL_MAX, noControls, spawnOnPad, step, type FlyMode, type Obstacle, type ShipEvent, type ShipState } from './ship/flight';
+import { basisQuat, HULL_MAX, noControls, spawnOnPad, step, tangent, type FlyMode, type Obstacle, type ShipEvent, type ShipState } from './ship/flight';
 import { lightness } from './ship/fuel';
 import { FALKE } from './ship/spec';
 import { ARCHETYPES } from './systems/archetypes';
 import { activeSystem, loadLocks, sameSystem, saveOwnSystem, withSize } from './systems/active';
 import { buildSystem, setTime, standardData, standardSystem, type Body, type StarSystem } from './systems/standard';
 import { DevPanel } from './ui/devpanel';
-import { Hud, MODE_NAME, type TargetInfo } from './ui/hud';
+import { Hud, MODE_NAME, type FootHud, type TargetInfo } from './ui/hud';
 import { fmtTime, MapView } from './ui/map';
 import { Menu } from './ui/menu';
 import { Navball } from './ui/navball';
+import { buildAstronaut } from './view/astronaut-model';
 import { CAMERA_NAME, ChaseCamera } from './view/camera';
+import { FOOT_VIEW_NAME, FootCamera } from './view/foot-camera';
 import { Explosion } from './view/explosion';
 import { angDist, clamp, smooth } from './world/noise';
 import { base, beacon, iceNeedles, rocks, runway, sea, trees } from './world/props';
@@ -44,6 +47,8 @@ declare global {
     /** for automated checks */
     __oliversum?: {
       ship: () => ShipState;
+      /** the astronaut while he is out, else null */
+      astro: () => Astronaut | null;
       ready: boolean;
       system: StarSystem;
       /** index of the planet the ship is calculated relative to, -1 for the sun */
@@ -69,6 +74,8 @@ const DT = 1 / 120;
 const WARP = [1, 5, 25, 100, 1000];
 const PHASE: Record<AutopilotPhase, string> = { burn: 'beschleunigen', coast: 'gleiten', brake: 'bremsen' };
 const LOOK = 0.005; // camera: rad per pixel dragged
+/** ship fuel for one m/s of the jetpack when it is filled up on boarding, kg */
+const PACK_FUEL = 0.15;
 /** haze at sea level on the big Grünhafen, m; scaled with the planet and thinner with height */
 const FOG_NEAR = 1500;
 const FOG_FAR = 9000;
@@ -198,6 +205,9 @@ async function start() {
   scene.add(view.group);
   const boom = new Explosion();
   scene.add(boom.group);
+  const astroView = buildAstronaut();
+  astroView.group.visible = false;
+  scene.add(astroView.group);
 
   const composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
@@ -217,7 +227,16 @@ async function start() {
   const chase = new ChaseCamera();
   chase.mode = settings.cameraMode;
   const hud = new Hud();
+  void loadKeyLayout();
   let ship = spawn;
+  /** the astronaut, while he is out of the ship */
+  let astro: Astronaut | null = null;
+  /** jetpack delta-v he takes along when he gets out, m/s */
+  let pack = ASTRONAUT.jetDv;
+  const foot = new FootCamera();
+  foot.view = settings.footView;
+  const footIn = noFootInput();
+  const idle = noControls();
   let lastFly: FlyMode = 'hover';
   let acc = 0;
   let time = 0;
@@ -309,8 +328,14 @@ async function start() {
   /** switches the frame when the ship leaves its sphere of influence or enters another one */
   const checkFrame = () => {
     const old = curBody;
-    const next = switchFrame(system, curBody, ship.pos, ship.vel);
+    // the one the camera follows decides; the other is carried over into the new frame
+    const f = astro ?? ship;
+    const next = switchFrame(system, curBody, f.pos, f.vel);
     if (!next) return;
+    if (astro) {
+      ship.pos.add(old.position).sub(next.position);
+      ship.vel.add(old.velocity).sub(next.velocity);
+    }
     setFrame(next);
     frameToast(old, next);
   };
@@ -319,6 +344,7 @@ async function start() {
 
   window.__oliversum = {
     ship: () => ship,
+    astro: () => astro,
     ready: true,
     system,
     frame: () => system.bodies.indexOf(curBody),
@@ -339,6 +365,7 @@ async function start() {
       }
       pl.terrain.prebuild(s.pos);
       ship = s;
+      astro = null;
       apStop();
       stopWarp();
     },
@@ -355,6 +382,7 @@ async function start() {
       s.heading.copy(fwd);
       home.terrain.prebuild(s.pos);
       ship = s;
+      astro = null;
       apStop();
       stopWarp();
     },
@@ -371,6 +399,7 @@ async function start() {
       s.gearContact.fill(false);
       home.terrain.prebuild(s.pos);
       ship = s;
+      astro = null;
       apStop();
       stopWarp();
     },
@@ -458,6 +487,8 @@ async function start() {
     wreck = null;
     boom.stop();
     view.group.visible = true;
+    astro = null;
+    pack = ASTRONAUT.jetDv;
     apStop();
     stopWarp();
     t = g.t;
@@ -536,6 +567,8 @@ async function start() {
     wreck = null;
     boom.stop();
     view.group.visible = true;
+    astro = null;
+    pack = ASTRONAUT.jetDv;
     apStop();
     stopWarp();
     nodes.length = 0;
@@ -618,6 +651,7 @@ async function start() {
 
   /** why the time warp cannot run now, or null */
   const noWarp = (): string | null => {
+    if (astro) return 'Kein Zeitraffer zu Fuß';
     if (ap) return 'Kein Zeitraffer mit Autopilot';
     if (ship.mode === 'landed') return ship.asleep ? null : 'Erst ganz zur Ruhe kommen';
     if (ship.mode === 'hover') return 'Kein Zeitraffer im Schweben · erst in den Flug';
@@ -717,6 +751,96 @@ async function start() {
     input.releaseLatch();
     hud.toast(`Autopilot: Kurs auf ${target.def.name}`);
   };
+  // ---------- getting out and in ----------
+  /** where the astronaut stands up next to the ship: on the ground beside it, or floating beside it */
+  const besideShip = (jet: number): Astronaut | string => {
+    const shipUp = ship.pos.clone().normalize();
+    const left = new Vector3(1, 0, 0).applyQuaternion(ship.rot);
+    const fwd = tangent(new Vector3(0, 0, 1).applyQuaternion(ship.rot), shipUp);
+    if (ship.mode !== 'landed' || planet.star) {
+      const a = newAstronaut(ship.pos.clone().addScaledVector(left, 5), ship.vel, ship.rot);
+      a.jet = jet;
+      return a;
+    }
+    tangent(left, shipUp);
+    for (const side of [1, -1]) {
+      const dir = shipUp.clone().addScaledVector(left, (side * 7) / ship.pos.length()).normalize();
+      const gr = groundRadius(planet, dir);
+      if (planet.seaLevel !== null && gr < seaRadius(planet) - 0.5) continue;
+      const a = newAstronaut(dir.clone().multiplyScalar(gr), ship.vel, basisQuat(dir, tangent(fwd.clone(), dir), new Quaternion()));
+      a.onGround = true;
+      a.jet = jet;
+      return a;
+    }
+    return 'Aussteigen: ringsum nur Wasser';
+  };
+  const getOut = () => {
+    const b = settings.bindings;
+    if (wreck) return;
+    const seaAlt = ship.pos.length() - planet.radius - (planet.seaLevel ?? 0);
+    if (ship.mode !== 'landed') {
+      if (!planet.star && airDensity(planet, seaAlt) > 0) return hud.toast('Aussteigen: nur gelandet oder im All (ohne Luft)', true);
+      if (ship.mode === 'hover') return hud.toast(`Aussteigen: nicht im Schweben · erst landen oder ${keyName(b.toggleFlight)} Flug`, true);
+    }
+    const a = besideShip(pack);
+    if (typeof a === 'string') return hud.toast(a, true);
+    astro = a;
+    apStop();
+    stopWarp();
+    aligning = false;
+    input.releaseLatch();
+    sound.beep('mode');
+    hud.toast(`Ausgestiegen · ${keyName(b.board)} am Schiff steigt wieder ein`);
+  };
+  const getIn = () => {
+    if (!astro) return;
+    const d = astro.pos.distanceTo(ship.pos);
+    if (d > ASTRONAUT.reach) return hud.toast(`Einsteigen: näher ans Schiff (${d.toFixed(0)} m)`, true);
+    // the jetpack is filled up from the ship's tank
+    const need = ASTRONAUT.jetDv - astro.jet;
+    if (settings.limitedFuel) {
+      const take = Math.min(need * PACK_FUEL, ship.fuel);
+      ship.fuel -= take;
+      pack = astro.jet + take / PACK_FUEL;
+    } else pack = ASTRONAUT.jetDv;
+    astro = null;
+    sound.beep('mode');
+    hud.toast(pack < ASTRONAUT.jetDv - 0.5 ? 'Eingestiegen · Tank leer, Jetpack nicht voll' : 'Eingestiegen · Jetpack aufgefüllt');
+  };
+  const onFoot = (e: FootEvent) => {
+    if (!astro) return;
+    switch (e.type) {
+      case 'landed':
+        sound.touch(e.speed);
+        break;
+      case 'empty':
+        sound.beep('warn');
+        hud.toast('Jetpack leer · im Schiff wird er aufgefüllt', true);
+        break;
+      case 'lost': {
+        const back = besideShip(astro.jet);
+        if (typeof back === 'string') {
+          astro = null;
+          hud.toast('Zurück im Schiff', true);
+        } else astro = back;
+        sound.beep('warn');
+        hud.toast(e.cause === 'sun' ? 'Zu nah an der Sonne · zurück am Schiff' : e.cause === 'lava' ? 'In die Lava gestiegen · zurück am Schiff' : 'Ins Wasser gefallen · zurück am Schiff', true);
+        break;
+      }
+    }
+  };
+  const readFoot = (jump: boolean) => {
+    const k = (a: Action) => (input.isDown(settings.bindings[a]) ? 1 : 0);
+    footIn.move.set(k('aRight') - k('aLeft'), k('aUp') - k('aDown'), k('aFwd') - k('aBack'));
+    footIn.turn = k('aTurnRight') - k('aTurnLeft');
+    footIn.jump = jump;
+  };
+
+  const footHint = () => {
+    const b = settings.bindings, n = (a: Action) => keyName(b[a]);
+    return `${n('aFwd')}${n('aLeft')}${n('aBack')}${n('aRight')} gehen · ${n('aJump')} springen · ${n('aUp')}/${n('aDown')} Jetpack · ${n('aTurnLeft')}/${n('aTurnRight')} drehen · ${mouseMode() ? 'Maus' : 'Ziehen'} schauen · ${n('board')} einsteigen (bis ${ASTRONAUT.reach} m am Schiff) · ${n('cameraMode')} 1./3. Person · ${n('map')} Karte · ${n('rescue')} Notruf`;
+  };
+
   /** T in flight: the planet nearest to the middle of the view becomes the target */
   const pickTarget = () => {
     const fwd = camera.getWorldDirection(new Vector3());
@@ -802,7 +926,8 @@ async function start() {
     last = now;
     time += dt;
     const b = settings.bindings;
-    const stick = mouseMode() && input.locked ? input.stick : null;
+    const stick = mouseMode() && input.locked && !astro ? input.stick : null;
+    input.mouseLook = astro !== null;
 
     if (running && wreck) {
       // the wreck: nothing moves but the explosion, the camera can still look around
@@ -827,15 +952,28 @@ async function start() {
           map.setFocus(map.focus, target);
         }
       } else {
-        chase.look(lk.dx * LOOK, lk.dy * LOOK);
-        chase.zoom(input.takeWheel());
+        if (astro) {
+          look(astro, lk.dx * LOOK, lk.dy * LOOK);
+          foot.zoom(input.takeWheel());
+        } else {
+          chase.look(lk.dx * LOOK, lk.dy * LOOK);
+          chase.zoom(input.takeWheel());
+        }
         if (input.took(b.target)) pickTarget();
+      }
+      if (input.took(b.board)) {
+        if (astro) getIn();
+        else getOut();
       }
       if (input.took(b.toggleNavball)) toggleNavball();
       if (input.took(b.toggleHints)) toggleHints();
-      if (input.took(b.autopilot)) toggleAutopilot();
+      if (input.took(b.autopilot)) {
+        if (astro) hud.toast('Zu Fuß kein Autopilot', true);
+        else toggleAutopilot();
+      }
       if (input.took(b.alignNode)) {
-        if (aligning) {
+        if (astro) hud.toast('Zu Fuß: erst einsteigen', true);
+        else if (aligning) {
           aligning = false;
           hud.toast('Ausrichten aus');
         } else if (!nodes.length) hud.toast('Ausrichten: erst in der Karte einen Manöverknoten setzen (Klick auf die Bahn)', true);
@@ -877,11 +1015,19 @@ async function start() {
       }
       if (input.took(b.centerStick)) input.centerStick();
       if (input.took(b.cameraMode)) {
-        settings.cameraMode = chase.cycle();
+        if (astro) {
+          settings.footView = foot.toggle();
+          hud.toast(`Ansicht: ${FOOT_VIEW_NAME[settings.footView]}`);
+        } else {
+          settings.cameraMode = chase.cycle();
+          hud.toast(`Kamera: ${CAMERA_NAME[settings.cameraMode]}`);
+        }
         saveSettings(settings);
-        hud.toast(`Kamera: ${CAMERA_NAME[settings.cameraMode]}`);
       }
-      const request = modeRequest(ship.mode, input.took(b.toggleFlight), input.took(b.toggleFull), lastFly);
+      // on foot Space jumps; the ship's mode keys do nothing (and are not kept for later)
+      const jump = astro ? input.took(b.aJump) : false;
+      const flightKey = input.took(b.toggleFlight), fullKey = input.took(b.toggleFull);
+      const request = astro ? null : modeRequest(ship.mode, flightKey, fullKey, lastFly);
       const pilotInput = () =>
         controls.move.lengthSq() > 0 || controls.throttle !== 0 || controls.match || input.isDown(b.matchTarget);
       if (warp) {
@@ -895,6 +1041,18 @@ async function start() {
       } else acc += dt;
       let first = true;
       while (acc >= DT && !wreck) {
+        if (astro) {
+          readFoot(first && jump);
+          first = false;
+          for (const e of stepAstronaut(astro, footIn, planet, DT, { infiniteFuel: !settings.limitedFuel })) onFoot(e);
+          obstacles[0].center.copy(curBody.position).negate();
+          for (const e of step(ship, idle, planet, FALKE, DT, obstacles, { infiniteFuel: !settings.limitedFuel })) onEvent(e);
+          t += DT;
+          setTime(system, t);
+          checkFrame();
+          acc -= DT;
+          continue;
+        }
         readControls(ship.mode, (c) => input.isDown(c), b, stick, settings.invertStick, controls);
         controls.request = first ? request : null;
         if (aligning) {
@@ -949,15 +1107,25 @@ async function start() {
     }
 
     // ---------- draw relative to the ship ----------
-    helio.copy(curBody.position).add(ship.pos);
+    // the render origin is the one the camera follows: the ship, or the astronaut while he is out
+    const fPos = astro ? astro.pos : ship.pos, fVel = astro ? astro.vel : ship.vel;
+    helio.copy(curBody.position).add(fPos);
     world.position.copy(helio).negate();
     sunDir.copy(helio).negate().normalize();
+    view.group.position.copy(ship.pos).sub(fPos);
+    boom.group.position.copy(view.group.position);
     view.group.quaternion.copy(ship.rot);
+    astroView.group.visible = astro !== null && foot.view === 'third';
+    if (astro) {
+      astroView.group.quaternion.copy(astro.rot);
+      astroView.update(astro.thrust.length() / ASTRONAUT.jetAccel, time);
+    }
     const maxA = (ship.mode === 'flight' ? FALKE.mainAccel : FALKE.hoverAccel) * lightness(FALKE, ship.fuel);
     const engine = ship.mode === 'landed' ? 0 : Math.min(1, ship.thrust.length() / maxA + (ship.mode === 'hover' ? 0.12 : 0));
     boom.update(running ? dt : 0);
     view.update(dt, time, { nacelle: ship.nacelle, level: engine, gear: ship.gearDown || ship.mode === 'landed' });
-    chase.update(camera, ship, planet, dt, input.looking, obstacles);
+    if (astro) foot.update(camera, astro, planet, obstacles);
+    else chase.update(camera, ship, planet, dt, input.looking, obstacles);
     camPos.copy(helio).add(camera.position);
     for (const pl of places) {
       pl.group.position.copy(pl.body.position);
@@ -967,8 +1135,8 @@ async function start() {
       pl.update(time);
     }
 
-    up.copy(ship.pos).normalize();
-    const seaAlt = ship.pos.length() - planet.radius - (planet.seaLevel ?? 0);
+    up.copy(fPos).normalize();
+    const seaAlt = fPos.length() - planet.radius - (planet.seaLevel ?? 0);
     const atm = planet.atmosphere;
     const air = atm ? 1 - smooth(atm.top * 0.12, atm.top * 0.85, seaAlt) : 0;
     const day = smooth(-0.25, 0.3, up.dot(sunDir));
@@ -990,7 +1158,9 @@ async function start() {
 
     const c = ship.control;
     sound.update(
-      running
+      running && astro
+        ? { engine: 0, rcs: astro.thrust.length() / ASTRONAUT.jetAccel, airSpeed: astro.vel.length(), air: airDensity(planet, seaAlt), scrape: 0 }
+        : running
         ? {
             engine,
             rcs: Math.abs(c.x) / FALKE.controlAccel.x + Math.abs(c.y) / FALKE.controlAccel.y + Math.abs(c.z) / FALKE.controlAccel.z,
@@ -1006,7 +1176,7 @@ async function start() {
       targetInfo.name = target.def.name;
       targetInfo.rel.copy(target.position).sub(helio);
       targetInfo.dist = Math.max(0, targetInfo.rel.length() - target.def.radius);
-      relV.copy(ship.vel).add(curBody.velocity).sub(target.velocity);
+      relV.copy(fVel).add(curBody.velocity).sub(target.velocity);
       targetInfo.closing = relV.dot(up.copy(targetInfo.rel).normalize());
       targetInfo.side = relV.clone().addScaledVector(up, -targetInfo.closing).length();
       targetInfo.relVel.copy(relV);
@@ -1015,11 +1185,12 @@ async function start() {
     const hint = map.open
       ? `Ziehen drehen · Rad zoomen · ${keyName(b.mapNext)} nächster Körper · ${keyName(b.target)} oder Klick auf Namen: Ziel · ${keyName(b.warpDown)} ${keyName(b.warpUp)} Zeit · ${keyName(b.map)} zurück`
       : ap || hold ? `${ap ? 'Autopilot' : 'Kurs halten'} · ${keyName(b.autopilot)} aus · jede Steuerung übernimmt · ${keyName(b.map)} Karte`
+      : astro ? footHint()
       : hintFor(ship.mode, b, stick !== null, keyName);
     // navball and velocity markers: relative to the current body, or to the target when switched to it
     const navToTarget = navTarget && target !== null;
-    if (navToTarget) navVel.copy(ship.vel).add(curBody.velocity).sub(target!.velocity);
-    else navVel.copy(ship.vel);
+    if (navToTarget) navVel.copy(fVel).add(curBody.velocity).sub(target!.velocity);
+    else navVel.copy(fVel);
     // the next maneuver node: what is left to burn and when to start
     let nodeMsg = '';
     let nodeMark: Vector3 | null = null;
@@ -1044,15 +1215,17 @@ async function start() {
     }
     if (settings.showNavball) navball.update({
       node: nodeMark,
-      rot: ship.rot,
-      pos: ship.pos,
+      rot: astro ? astro.rot : ship.rot,
+      pos: fPos,
       vel: navVel,
       toTarget: tInfo ? tInfo.rel : null,
       targetMode: navToTarget,
       label: navToTarget ? `Ziel ${target!.def.name}` : `Bahn ${curBody.def.name}`,
     });
     const stall = ship.stalled && air > 0.05 && ship.mode === 'flight' && !ship.touching && ship.vel.length() > 15;
+    const shipDist = astro ? astro.pos.distanceTo(ship.pos) : 0;
     hud.setStatus([
+      astro ? `Schiff ${shipDist < 10000 ? `${shipDist.toFixed(0)} m` : `${(shipDist / 1000).toFixed(1)} km`}${shipDist <= ASTRONAUT.reach ? ` · ${keyName(b.board)} einsteigen` : ''}` : '',
       ap && target ? `Autopilot → ${target.def.name} · ${PHASE[ap.phase]}` : '',
       hold ? 'Kurs halten' : '',
       warp ? `Zeitraffer ${WARP[warp]}×` : '',
@@ -1060,7 +1233,15 @@ async function start() {
       aligning ? 'Ausrichten aufs Manöver' : '',
       nodeMsg,
     ].filter(Boolean).join(' · '));
-    hud.update(ship, planet, FALKE, camera, dt, hint, stick, tInfo, navVel);
+    let footHud: FootHud | null = null;
+    if (astro) {
+      footHud = {
+        mode: astro.onGround ? 'Zu Fuß' : astro.thrust.lengthSq() > 0.01 ? 'Jetpack' : floating(astro) ? 'Schwebt' : 'In der Luft',
+        pos: astro.pos, vel: astro.vel, altitude: astro.altitude, onGround: astro.onGround,
+        thrust: astro.thrust.length() / ASTRONAUT.jetAccel, jet: astro.jet, jetMax: ASTRONAUT.jetDv,
+      };
+    }
+    hud.update(ship, planet, FALKE, camera, dt, hint, stick, tInfo, navVel, footHud);
     // the path changes with every burn: recompute a few times a second (it costs a few milliseconds).
     // Also needed in the time warp, which stops at the closest approach.
     if (map.open || (warp && target) || nodes.length) {

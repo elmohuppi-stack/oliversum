@@ -1,0 +1,136 @@
+import { Quaternion, Vector3 } from 'three';
+import { describe, expect, it } from 'vitest';
+import { groundRadius, seaRadius } from '../physics/ground';
+import { buildBody } from '../systems/system';
+import { gruenhafen } from '../systems/standard';
+import type { PlanetDef } from '../world/types';
+import { ASTRONAUT, newAstronaut, noFootInput, stepAstronaut, type Astronaut, type FootEvent } from './astronaut';
+
+const DT = 1 / 120;
+
+/** standing on the ground at the landing spot */
+function standing(p: PlanetDef): Astronaut {
+  const up = new Vector3(p.pad.x, p.pad.y, p.pad.z);
+  const a = newAstronaut(up.clone().multiplyScalar(groundRadius(p, up)), new Vector3(), new Quaternion());
+  a.onGround = true;
+  return a;
+}
+
+function run(a: Astronaut, p: PlanetDef, seconds: number, set: (i: ReturnType<typeof noFootInput>, t: number) => void = () => undefined) {
+  const ev: FootEvent[] = [];
+  const inp = noFootInput();
+  for (let i = 0; i < seconds / DT; i++) {
+    inp.move.set(0, 0, 0);
+    inp.jump = false;
+    inp.turn = 0;
+    set(inp, i * DT);
+    ev.push(...stepAstronaut(a, inp, p, DT));
+  }
+  return ev;
+}
+
+/** a small grey moon: radius in m, surface gravity in m/s² */
+const moon = (radius: number, g: number) =>
+  buildBody({ id: 'm', name: 'Mond', type: 'krater', seed: 5, radius, g, orbit: { a: 50000, phase: 0 }, atmosphere: null, seaLevel: null, base: false, params: { craters: 0, rough: 0 } }, 1);
+
+describe('astronaut', () => {
+  it('stands still on the ground', () => {
+    const p = gruenhafen('gross');
+    const a = standing(p);
+    const start = a.pos.clone();
+    run(a, p, 3);
+    expect(a.onGround).toBe(true);
+    expect(a.pos.distanceTo(start)).toBeLessThan(0.05);
+  });
+
+  it('walks at walking speed and stays on the ground of a big planet', () => {
+    const p = gruenhafen('gross');
+    const a = standing(p);
+    run(a, p, 3, (i) => i.move.set(0, 0, 1)); // ~13 m: still on the pad, whose edge is a 0.9 m step
+    expect(a.onGround).toBe(true);
+    expect(a.vel.length()).toBeGreaterThan(ASTRONAUT.walk * 0.95);
+    expect(a.vel.length()).toBeLessThan(ASTRONAUT.walk * 1.05);
+  });
+
+  it('a jump on Grünhafen comes down after about 2·v/g', () => {
+    const p = gruenhafen('gross');
+    const a = standing(p);
+    let landedAt = -1;
+    const inp = noFootInput();
+    for (let i = 0; i < 3 / DT; i++) {
+      inp.jump = i === 0;
+      stepAstronaut(a, inp, p, DT);
+      if (i > 5 && a.onGround && landedAt < 0) landedAt = i * DT;
+    }
+    // 2 · 4.5 / 8.8 ≈ 1.02 s
+    expect(landedAt).toBeGreaterThan(0.85);
+    expect(landedAt).toBeLessThan(1.1);
+  });
+
+  it('on a tiny moon a jump leaves it for good, and a fast walk lifts off by itself', () => {
+    const tiny = moon(100, 0.05); // escape speed √(2·0.05·100) ≈ 3.2 m/s, less than a jump
+    const a = standing(tiny);
+    run(a, tiny, 60, (i, t) => (i.jump = t === 0));
+    expect(a.altitude).toBeGreaterThan(100);
+
+    const b = standing(tiny);
+    // grip 1.2 · 0.05 m/s²: about 37 s to reach the orbital speed √(g·r) ≈ 2.2 m/s
+    run(b, tiny, 60, (i) => i.move.set(0, 0, 1));
+    expect(b.onGround).toBe(false);
+  });
+
+  it('on a small moon walking holds, but gripping is slow', () => {
+    const small = moon(240, 1.4);
+    const a = standing(small);
+    run(a, small, 1, (i) => i.move.set(0, 0, 1));
+    // grip 1.2 · 1.4 m/s² for one second
+    expect(a.vel.length()).toBeLessThan(1.8);
+    run(a, small, 6, (i) => i.move.set(0, 0, 1));
+    expect(a.onGround).toBe(true);
+  });
+
+  it('a jump forward costs no jetpack; with the jetpack on, the move keys push', () => {
+    const p = gruenhafen('gross');
+    const a = standing(p);
+    run(a, p, 1.2, (i, t) => { i.move.set(0, 0, 1); i.jump = t > 0.6 && t < 0.62; });
+    expect(a.jet).toBe(ASTRONAUT.jetDv);
+    const b = standing(p);
+    run(b, p, 0.5, (i) => i.move.set(0, 1, 1));
+    expect(b.jet).toBeLessThan(ASTRONAUT.jetDv - 3);
+  });
+
+  it('the edge of the landing pad is a wall from below, but he can jump up onto it', () => {
+    const p = gruenhafen('gross');
+    // walk off the pad (it is about 0.9 m high), turn round, walk back
+    const a = standing(p);
+    run(a, p, 6, (i) => i.move.set(0, 0, 1));
+    const below = a.pos.length();
+    run(a, p, 5, (i) => i.move.set(0, 0, -1));
+    expect(a.pos.length()).toBeLessThan(below + 0.1);
+    expect(a.onGround).toBe(true);
+    run(a, p, 1.5, (i, t) => { i.move.set(0, 0, -1); i.jump = t < 0.01; });
+    run(a, p, 1, (i) => i.move.set(0, 0, -1));
+    expect(a.pos.length()).toBeGreaterThan(below + 0.6);
+  });
+
+  it('the jetpack holds about 150 m/s and then stops', () => {
+    const p = { ...moon(100, 0.05), soi: 1 }; // empty space: no pull
+    const a = newAstronaut(new Vector3(0, 1e5, 0), new Vector3(), new Quaternion());
+    const v0 = a.vel.clone();
+    const ev = run(a, p, 30, (i) => i.move.set(0, 0, 1));
+    expect(a.vel.distanceTo(v0)).toBeGreaterThan(ASTRONAUT.jetDv - 1);
+    expect(a.vel.distanceTo(v0)).toBeLessThan(ASTRONAUT.jetDv + 1);
+    expect(a.jet).toBe(0);
+    expect(ev.filter((e) => e.type === 'empty').length).toBe(1);
+  });
+
+  it('walking into the sea sends him back (no harm done)', () => {
+    const p = gruenhafen('gross');
+    // somewhere under the sea surface
+    const up = new Vector3(0, 0, 1);
+    for (let i = 0; i < 500 && groundRadius(p, up) > seaRadius(p) - 5; i++) up.set(Math.sin(i), Math.cos(i * 1.7), Math.sin(i * 0.3)).normalize();
+    const a = newAstronaut(up.clone().multiplyScalar(seaRadius(p) - 2), new Vector3(), new Quaternion());
+    const ev = run(a, p, 0.1);
+    expect(ev.some((e) => e.type === 'lost' && e.cause === 'water')).toBe(true);
+  });
+});
