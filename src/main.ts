@@ -29,6 +29,7 @@ import { ARCHETYPES } from './systems/archetypes';
 import { activeSystem, loadLocks, sameSystem, saveOwnSystem, withSize } from './systems/active';
 import { buildSystem, setTime, standardData, standardSystem, type Body, type StarSystem } from './systems/standard';
 import { DevPanel } from './ui/devpanel';
+import { VERSION_LONG } from './version';
 import { Hud, MODE_NAME, type FootHud, type TargetInfo } from './ui/hud';
 import { fmtTime, MapView } from './ui/map';
 import { Menu } from './ui/menu';
@@ -864,6 +865,7 @@ async function start() {
     }
   };
 
+  $('menuVersion').textContent = `Version ${VERSION_LONG}`;
   loading.classList.add('hidden');
   const pending = sessionStorage.getItem(PENDING);
   sessionStorage.removeItem(PENDING);

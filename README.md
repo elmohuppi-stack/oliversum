@@ -35,7 +35,9 @@ Oliversum läuft online in der Spielesammlung unter `games.elmarhepp.de/games/ol
 npm run to-games     # baut und kopiert dist/ nach ../games/games/oliversum/
 ```
 
-Danach in `../games` committen, pushen und dort `./deploy.sh main elmarhepp` ausführen. Das Startmenü verlinkt deshalb relativ auf `../../index.html` (alle Spiele) und `../../datenschutz.html`; lokal mit `npm run dev` führen diese beiden Links ins Leere.
+Danach in `../games` committen, pushen und dort `./deploy.sh main elmarhepp` ausführen.
+
+**Version:** steht in `package.json` und erscheint im Menü unter dem Titel sowie unten rechts neben den FPS, zusammen mit Commit und Baudatum (ein `+` am Commit heißt: mit nicht committeten Änderungen gebaut). Die mittlere Zahl ist die Ausbaustufe aus [plan.md](plan.md) (0.5 = Astronaut), die letzte zählt Korrekturen innerhalb einer Stufe. Vor jedem `npm run to-games` die Version erhöhen. Das Startmenü verlinkt deshalb relativ auf `../../index.html` (alle Spiele) und `../../datenschutz.html`; lokal mit `npm run dev` führen diese beiden Links ins Leere.
 
 ## Mockups ansehen
 

@@ -5,6 +5,7 @@ import { orbitFromState } from '../orbit/kepler';
 import { HULL_MAX, type Mode, type ShipState } from '../ship/flight';
 import type { ShipSpec } from '../ship/spec';
 import type { PlanetDef } from '../world/types';
+import { VERSION } from '../version';
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 
@@ -181,7 +182,7 @@ export class Hud {
     this.frames++;
     this.fpsTime += dt;
     if (this.fpsTime >= 0.5) {
-      this.fpsEl.textContent = `${Math.round(this.frames / this.fpsTime)} fps`;
+      this.fpsEl.textContent = `v${VERSION} · ${Math.round(this.frames / this.fpsTime)} fps`;
       this.frames = 0;
       this.fpsTime = 0;
     }
