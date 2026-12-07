@@ -67,6 +67,10 @@ export interface ShipSpec {
   hullPoints: Vector3[];
   /** solid parts others bump into (the astronaut, other ships), body frame; the hull points hit them */
   boxes: Box[];
+  /** what turns with the engines, given with the engines pointing forward (nacelle 0): the pivot (only y
+   *  and z count, the axis runs along x), hull points and boxes of the engines and outer wings, and how
+   *  much inertia (m², per unit mass) moves from the yaw to the roll axis when they stand upright */
+  swivel: { pivot: Vector3; hullPoints: Vector3[]; boxes: Box[]; spread: number };
   /** wings, drag cube, turning into the wind */
   aero: AeroSpec;
   /** flaps: angular acceleration per axis (pitch, yaw, roll) per unit of dynamic pressure · aero.k, so per
@@ -123,7 +127,8 @@ export const FALKE: ShipSpec = {
   // a few hundred metres over Grünhafen (half the air of the sea) from about 80 m/s as strong as the
   // thrusters, at 50 m/s about 40 %, at 30 m/s 15 %; higher up the air thins and they need more speed
   flapAccel: new Vector3(0.36, 0.25, 0.5),
-  aero: { k: 0.0045, liftSlope: 4.5, stall: 0.28, dragFront: 0.03, dragBelly: 1.1, dragSide: 0.5, induced: 0.06, weathervane: 0.35, damping: 0.15 },
+  // the outer wings carry about a third of the lift and an eighth of the belly's drag area
+  aero: { k: 0.0045, liftSlope: 4.5, stall: 0.28, dragFront: 0.03, dragBelly: 1.1, dragSide: 0.5, induced: 0.06, weathervane: 0.35, damping: 0.15, outerLift: 0.35, outerBelly: 0.13 },
   wheelRoll: 0.03,
   wheelBrake: 0.7,
   steerAngle: 0.45,
@@ -135,14 +140,35 @@ export const FALKE: ShipSpec = {
     new Vector3(0, 1.3, 3.3), // canopy
     new Vector3(1.9, 2.6, -6.4), // fin tips
     new Vector3(-1.9, 2.6, -6.4),
-    new Vector3(6.2, -0.15, -3.8), // wing tips
-    new Vector3(-6.2, -0.15, -3.8),
-    new Vector3(3.4, -0.7, -1.9), // engine pods
-    new Vector3(-3.4, -0.7, -1.9),
+    new Vector3(2.6, -0.2, -4.9), // ends of the inner wings
+    new Vector3(-2.6, -0.2, -4.9),
   ],
   boxes: [
     { center: new Vector3(0, 0.25, 0.4), half: new Vector3(1.5, 1.05, 7) }, // fuselage, the back at 1.3 m
-    { center: new Vector3(0, -0.3, -3), half: new Vector3(6.2, 0.35, 2) }, // wings and engine pods
+    { center: new Vector3(0, -0.3, -3), half: new Vector3(2.6, 0.35, 2) }, // inner wings
     { center: new Vector3(0, 1.9, -6.1), half: new Vector3(1.9, 0.75, 0.55) }, // fins
   ],
+  swivel: {
+    pivot: new Vector3(0, 0.1, -2.7),
+    hullPoints: [
+      new Vector3(6.2, -0.15, -3.8), // outer wing tips
+      new Vector3(-6.2, -0.15, -3.8),
+      new Vector3(4.2, -0.15, -4.4), // outer wing roots, trailing edge
+      new Vector3(-4.2, -0.15, -4.4),
+      new Vector3(3.4, 0.1, -0.8), // engine intakes and nozzles
+      new Vector3(-3.4, 0.1, -0.8),
+      new Vector3(3.4, 0.1, -5.0),
+      new Vector3(-3.4, 0.1, -5.0),
+    ],
+    boxes: [
+      { center: new Vector3(3.4, 0.1, -2.7), half: new Vector3(0.72, 0.72, 1.9) }, // engines
+      { center: new Vector3(-3.4, 0.1, -2.7), half: new Vector3(0.72, 0.72, 1.9) },
+      { center: new Vector3(5.2, -0.15, -2.05), half: new Vector3(1.05, 0.15, 0.65) }, // outer wings, front and back half
+      { center: new Vector3(-5.2, -0.15, -2.05), half: new Vector3(1.05, 0.15, 0.65) },
+      { center: new Vector3(5.2, -0.15, -3.45), half: new Vector3(1.05, 0.15, 0.75) },
+      { center: new Vector3(-5.2, -0.15, -3.45), half: new Vector3(1.05, 0.15, 0.75) },
+    ],
+    // engines (about a fifth of the mass, 3.8 m long) and outer wings: spread of their length, m²
+    spread: 0.3,
+  },
 };

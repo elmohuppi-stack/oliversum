@@ -9,6 +9,7 @@ import { groundNormal, groundRadius, seaRadius, surfaceRadius } from '../physics
 import { clamp, rng } from '../world/noise';
 import type { PlanetDef } from '../world/types';
 import type { ShipSpec } from './spec';
+import { shapeOf } from './shape';
 
 /** landed: engines off. hover: autopilot holds height and attitude. flight: pilot turns, main engine pushes.
  *  full: pilot turns and translates on all six axes, no autopilot. */
@@ -117,8 +118,8 @@ export type ShipEvent =
 export type Cause = 'ground' | 'sun' | 'water' | 'lava';
 
 export const HULL_MAX = 3;
-/** how fast the engines swivel, rad/s: half a turn in a second */
-export const NACELLE_RATE = Math.PI;
+/** how fast the engines swivel, rad/s: half a turn in half a second */
+export const NACELLE_RATE = 2 * Math.PI;
 
 /** angle a − b, wrapped into (−π, π] */
 export const angleDiff = (a: number, b: number) => {
@@ -218,10 +219,11 @@ const kick = rng(7);
 
 /** inverse inertia applied to a world-frame vector */
 function invInertia(s: ShipState, spec: ShipSpec, v: Vector3, out: Vector3): Vector3 {
+  const I = shapeOf(s, spec).inertia;
   out.copy(v).applyQuaternion(qInv);
-  out.x /= spec.inertia.x;
-  out.y /= spec.inertia.y;
-  out.z /= spec.inertia.z;
+  out.x /= I.x;
+  out.y /= I.y;
+  out.z /= I.z;
   return out.applyQuaternion(s.rot);
 }
 
@@ -400,25 +402,38 @@ export function step(s: ShipState, c: Controls, p: PlanetDef, spec: ShipSpec, dt
   // flaps on wings, canards and fins: free, as strong as the air streaming over them (dynamic pressure)
   if (air > 0.01 && s.mode !== 'landed') s.flaps.copy(ctrl).divide(spec.controlAccel);
   const qs = 0.5 * air * s.vel.lengthSq() * spec.aero.k * k;
+  // the ailerons on the outer wings only roll while those lie flat in the air stream
+  const cn = Math.cos(s.nacelle), qr = qs * spec.flapAccel.z * (0.6 + 0.4 * cn * cn);
   surf.set(
     clamp(ctrl.x, -qs * spec.flapAccel.x, qs * spec.flapAccel.x),
     clamp(ctrl.y, -qs * spec.flapAccel.y, qs * spec.flapAccel.y),
-    clamp(ctrl.z, -qs * spec.flapAccel.z, qs * spec.flapAccel.z),
+    clamp(ctrl.z, -qr, qr),
   );
   // what the flaps cannot do: in hover the engines (thrust difference and swivel), otherwise the thrusters,
   // if they are switched on. Turning costs fuel through their lever arm: angular accel · (inertia / mass) / arm
   const hovering = s.mode === 'hover';
   if (!hovering && !s.rcsOn) ctrl.copy(surf);
-  const turnCost =
-    (Math.abs(ctrl.x - surf.x) * spec.inertia.x + Math.abs(ctrl.y - surf.y) * spec.inertia.y + Math.abs(ctrl.z - surf.z) * spec.inertia.z) / spec.rcsArm;
+  const I = shapeOf(s, spec).inertia;
+  const turnCost = (Math.abs(ctrl.x - surf.x) * I.x + Math.abs(ctrl.y - surf.y) * I.y + Math.abs(ctrl.z - surf.z) * I.z) / spec.rcsArm;
   s.control.copy(ctrl);
 
   if (s.mode === 'hover') {
-    engine = thrust.length();
-    s.engine = hoverMax > 0 ? engine / hoverMax : 0;
-    // the autopilot's thrust is instant; the engines only show where it goes
+    // the autopilot asks for a thrust; the engines turn towards it and give what lies along where they
+    // point (plus a little sideways by steering their nozzles), the thrusters help with the rest
     tb.copy(thrust).applyQuaternion(qInv);
     swivel(s, tb.lengthSq() > 0.25 ? Math.atan2(tb.y, tb.z) : null, dt);
+    const dy = Math.sin(s.nacelle), dz = Math.cos(s.nacelle);
+    const e = clamp(tb.y * dy + tb.z * dz, 0, mainMax * dz * dz + hoverMax * dy * dy);
+    const sideMax = Math.tan(spec.thrustVectoring) * e;
+    const ex = clamp(tb.x, -sideMax, sideMax);
+    if (s.rcsOn) {
+      s.rcs.set(tb.x - ex, tb.y - e * dy, tb.z - e * dz);
+      if (s.rcs.length() > rcsMax) s.rcs.setLength(rcsMax);
+      rcs += s.rcs.length();
+    }
+    engine = Math.hypot(e, ex);
+    s.engine = hoverMax > 0 ? Math.min(1, engine / hoverMax) : 0;
+    thrust.set(ex, e * dy, e * dz).add(s.rcs).applyQuaternion(s.rot);
   } else if (s.mode === 'landed') swivel(s, Math.PI / 2, dt);
   if (hovering) engine += turnCost;
   else {
@@ -457,7 +472,7 @@ export function step(s: ShipState, c: Controls, p: PlanetDef, spec: ShipSpec, dt
   }
 
   // ---------- integrate (semi-implicit Euler keeps orbits stable) ----------
-  aero(spec.aero, s.vel, s.rot, s.spin, air, aeroOut);
+  aero(spec.aero, s.vel, s.rot, s.spin, air, aeroOut, s.nacelle);
   // the air's force is the same; a lighter ship feels more of it
   aeroOut.force.multiplyScalar(k);
   aeroOut.torque.multiplyScalar(k);
@@ -534,7 +549,7 @@ function water(s: ShipState, p: PlanetDef, spec: ShipSpec, ev: ShipEvent[], dt: 
     return;
   }
   let under = 0, total = 0;
-  for (const lp of spec.hullPoints) {
+  for (const lp of shapeOf(s, spec).hullPoints) {
     total++;
     if (arm.copy(lp).applyQuaternion(s.rot).add(s.pos).length() < R) under++;
   }
@@ -651,7 +666,7 @@ function collide(s: ShipState, p: PlanetDef, spec: ShipSpec, ev: ShipEvent[], dt
   });
 
   // hull: hard contacts with impulses at the lever arm, so a crash sets the ship spinning
-  for (const lp of spec.hullPoints) {
+  for (const lp of shapeOf(s, spec).hullPoints) {
     const pen = probe(lp);
     if (pen <= 0) continue;
     groundNormal(p, dir, n);
@@ -677,7 +692,7 @@ function collideSphere(s: ShipState, spec: ShipSpec, o: Obstacle, ev: ShipEvent[
   if (o.hot) s.heat = Math.max(s.heat, clamp(1 - (d - o.radius * 1.02) / (o.radius * 0.6), 0, 1));
   if (d > o.radius + 20) return;
   let deepest = 0;
-  for (const lp of [...spec.hullPoints, ...spec.gearPoints]) {
+  for (const lp of [...shapeOf(s, spec).hullPoints, ...spec.gearPoints]) {
     arm.copy(lp).applyQuaternion(s.rot);
     wp.copy(arm).add(s.pos).sub(o.center);
     const dist = wp.length();

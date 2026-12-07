@@ -22,6 +22,9 @@ export interface AeroSpec {
   /** turning into the wind (angular acceleration per dynamic pressure·k, per unit of sin angle) and spin damping */
   weathervane: number;
   damping: number;
+  /** share of the lift and of the belly drag on the outer wings, which turn with the engines */
+  outerLift?: number;
+  outerBelly?: number;
 }
 
 export interface AeroResult {
@@ -37,6 +40,7 @@ export interface AeroResult {
 }
 
 const u = new Vector3(), liftDir = new Vector3(), yUp = new Vector3(), vHat = new Vector3(), q = new Quaternion();
+const oUp = new Vector3();
 
 /** lift coefficient at an angle of attack; forward = the air comes mostly from ahead */
 export function liftCoefficient(a: AeroSpec, alpha: number, forward: boolean): number {
@@ -48,8 +52,9 @@ export function liftCoefficient(a: AeroSpec, alpha: number, forward: boolean): n
 /**
  * Aerodynamic forces on a ship moving with vel (world frame, relative to the air) at attitude rot,
  * with spin (world frame), in air of relative density rho (1 at sea level on a standard planet).
+ * swivel: how far the outer wings are turned with the engines (rad, the ship's nacelle angle; 0 = flat).
  */
-export function aero(a: AeroSpec, vel: Vector3, rot: Quaternion, spin: Vector3, rho: number, out: AeroResult): AeroResult {
+export function aero(a: AeroSpec, vel: Vector3, rot: Quaternion, spin: Vector3, rho: number, out: AeroResult, swivel = 0): AeroResult {
   out.force.set(0, 0, 0);
   out.torque.set(0, 0, 0);
   out.alpha = 0;
@@ -64,9 +69,14 @@ export function aero(a: AeroSpec, vel: Vector3, rot: Quaternion, spin: Vector3, 
   // angle of attack: the air from below the wings is positive
   const alpha = Math.asin(Math.max(-1, Math.min(1, -u.y)));
   const forward = u.z > 0;
+  const fo = a.outerLift ?? 0, bo = a.outerBelly ?? 0;
   const cl = liftCoefficient(a, alpha, forward);
   out.alpha = alpha;
   out.stalled = !forward || Math.abs(alpha) >= a.stall;
+  // the outer wings, turned by −swivel about x: the air as they see it
+  const cs = Math.cos(swivel), ss = Math.sin(swivel);
+  const uy = u.y * cs - u.z * ss, uz = u.y * ss + u.z * cs;
+  const clo = fo > 0 ? liftCoefficient(a, Math.asin(Math.max(-1, Math.min(1, -uy))), uz > 0) : 0;
 
   // lift: across the flow, in the plane of the flow and the wing normal (ship up)
   yUp.set(0, 1, 0).applyQuaternion(rot);
@@ -75,11 +85,21 @@ export function aero(a: AeroSpec, vel: Vector3, rot: Quaternion, spin: Vector3, 
   const ll = liftDir.length();
   if (ll > 1e-4) {
     liftDir.divideScalar(ll);
-    out.force.addScaledVector(liftDir, qk * cl);
-    out.lift = qk * cl;
+    out.force.addScaledVector(liftDir, qk * cl * (1 - fo));
+    out.lift = qk * cl * (1 - fo);
+  }
+  if (fo > 0) {
+    oUp.set(0, cs, -ss).applyQuaternion(rot);
+    oUp.addScaledVector(vHat, -oUp.dot(vHat));
+    const ol = oUp.length();
+    if (ol > 1e-4) {
+      out.force.addScaledVector(oUp, (qk * clo * fo) / ol);
+      out.lift += qk * clo * fo;
+    }
   }
   // drag: the drag cube weighted by the direction of the air, plus induced drag
-  const cd = a.dragFront * u.z * u.z + a.dragBelly * u.y * u.y + a.dragSide * u.x * u.x + a.induced * cl * cl;
+  const clAll = cl * (1 - fo) + clo * fo;
+  const cd = a.dragFront * u.z * u.z + a.dragBelly * ((1 - bo) * u.y * u.y + bo * uy * uy) + a.dragSide * u.x * u.x + a.induced * clAll * clAll;
   out.force.addScaledVector(vel, (-qk * cd) / speed);
 
   // turn the nose into the wind (axis forward × air direction), damp the spin

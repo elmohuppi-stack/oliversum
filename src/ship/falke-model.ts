@@ -143,6 +143,7 @@ export function buildFalke(): ShipView {
     const flame = new Mesh(fl, new MeshBasicMaterial({ color: flameCol, transparent: true, opacity: 0.75, blending: AdditiveBlending, depthWrite: false }));
     flame.position.z = fz; pivot.add(flame);
     thrusters.push({ pivot, glow, flame, len: flameLen, level: 0 });
+    return pivot;
   };
 
   const gear = new Group(); ship.add(gear);
@@ -163,18 +164,29 @@ export function buildFalke(): ShipView {
   add(can, mGlass).position.set(0, 0.72, 3.3);
   add(new BoxGeometry(0.7, 0.5, 5.5), mMain).position.set(0, 0.95, -2.2);
   both((s) => { const ib = add(new BoxGeometry(0.5, 0.7, 2.2), mDark); ib.position.set(s * 1.25, 0.25, 1.4); ib.rotation.y = s * 0.12; });
-  // delta wing with accent tips, canards
-  plateLR([[1.0, 1.4], [5.9, -2.4], [6.2, -3.8], [1.0, -5.4]], 0.22, mMain, -0.15, 0, 0.04);
-  plateLR([[5.2, -1.9], [5.95, -2.45], [6.2, -3.8], [5.2, -3.95]], 0.24, mAcc, -0.15, 0, 0.04);
+  // inner delta wing up to the engines (the outer wings swivel with them, below), canards
+  plateLR([[1.0, 1.4], [2.6, 0.16], [2.6, -4.91], [1.0, -5.4]], 0.22, mMain, -0.15, 0, 0.04);
   plateLR([[1.0, 4.4], [2.3, 3.4], [2.3, 2.9], [1.0, 3.2]], 0.12, mMain, 0.15);
   // twin fins, sensor pods, stripes
   both((s) => fin([[0, 0], [2.6, -2.2], [2.7, -3.4], [0, -2.8]], 0.16, mMain, s * 0.9, 0.9, -3.6, s * -0.38, [[2.1, -1.8], [2.6, -2.2], [2.7, -3.4], [2.1, -3.2]]));
-  both((s) => { const pod = new CapsuleGeometry(0.28, 2.2, 4, 12); pod.rotateX(Math.PI / 2); add(pod, mDark).position.set(s * 4.6, -0.55, -2.2); });
   both((s) => { const st = add(new BoxGeometry(0.06, 0.18, 6), mAcc); st.position.set(s * 1.36, 0.25, 0.4); st.rotation.y = s * 0.03; });
-  // two swivelling nacelles
+  // two swivelling nacelles, each carrying its outer wing (with accent tip and sensor pod): they point
+  // where the engine points. Shapes are given in the ship frame with the engines forward, then moved
+  // into the pivot (at x ±3.4, y 0.1, z -2.7; must match FALKE.swivel.pivot).
+  const outerWing = plate([[4.15, -1.04], [5.9, -2.4], [6.2, -3.8], [4.15, -4.43]], 0.22);
+  const outerTip = plate([[5.2, -1.9], [5.95, -2.45], [6.2, -3.8], [5.2, -3.95]], 0.24);
+  const pivots: Group[] = [];
   both((s) => {
-    engine(new Vector3(s * 3.4, 0.1, -1.9), 0.72, 3.8, 4);
-    add(new BoxGeometry(0.3, 0.5, 1.6), mDark).position.set(s * 3.4, -0.05, -1.9);
+    const pv = engine(new Vector3(s * 3.4, 0.1, -2.7), 0.72, 3.8, 4);
+    pivots.push(pv);
+    const into = (g: BufferGeometry) => (s > 0 ? g.clone() : mirrorX(g)).translate(-s * 3.4, -0.25, 2.7);
+    add(into(outerWing), mMain, pv);
+    add(into(outerTip), mAcc, pv);
+    const pod = new CapsuleGeometry(0.28, 2.2, 4, 12); pod.rotateX(Math.PI / 2);
+    add(pod, mDark, pv).position.set(s * 1.2, -0.65, 0.5);
+    // axle into the inner wing
+    const ax = new CylinderGeometry(0.24, 0.24, 0.5, 12); ax.rotateZ(Math.PI / 2);
+    add(ax, mDark).position.set(s * 2.62, 0.1, -2.7);
   });
   legs([[0, 4.6], [-2.2, -2.8], [2.2, -2.8]], -0.5, -2.75);
 
@@ -199,9 +211,9 @@ export function buildFalke(): ShipView {
     puff([s * 0.82, 0, -6.1], [-s, 0, 0]);
     puff([0, s * 0.5, 5.6], [0, -s, 0]);
     puff([0, s * 0.55, -6.3], [0, -s, 0]);
-    // wing tips: up and down (roll)
-    puff([s * 6.15, -0.4, -3.8], [0, 1, 0]);
-    puff([s * 6.15, -0.4, -3.8], [0, -1, 0]);
+    // ends of the inner wings: up and down (roll)
+    puff([s * 2.45, -0.3, -4.5], [0, 1, 0]);
+    puff([s * 2.45, -0.3, -4.5], [0, -1, 0]);
     // braking at the nose, pushing at the tail
     puff([s * 0.75, -0.25, 5.0], [0, 0, -1]);
     puff([s * 0.45, -0.1, -6.6], [0, 0, 1]);
@@ -228,8 +240,10 @@ export function buildFalke(): ShipView {
     flaps.push({ pivot, mix: new Vector3(...mix), angle: 0 });
   };
   both((s) => {
-    // elevons on the delta wing: pitch and roll (nose down = positive pitch: trailing edges down)
-    flap(ship, [s * 2.4, -0.15 - 0.04 * 2.4, -4.4], [s * 5.4, -0.15 - 0.04 * 5.4, -3.48], 0.65, 0.26, [0, 0, -1], [0, 1, 0], [-1, 0, -s]);
+    // elevons on the inner wing: pitch and roll (nose down = positive pitch: trailing edges down)
+    flap(ship, [s * 1.2, -0.2, -4.85], [s * 2.5, -0.2, -4.45], 0.5, 0.26, [0, 0, -1], [0, 1, 0], [-1, 0, -s]);
+    // ailerons on the outer wing, turning with it: roll
+    flap(pivots[s > 0 ? 1 : 0], [s * 1.0, -0.25, -1.25], [s * 2.5, -0.25, -0.8], 0.45, 0.26, [0, 0, -1], [0, 1, 0], [0, 0, -s]);
     // canard flaps: pitch the other way round
     flap(ship, [s * 1.1, 0.15, 3.45], [s * 2.2, 0.15, 3.2], 0.4, 0.16, [0, 0, -1], [0, 1, 0], [1, 0, 0]);
   });

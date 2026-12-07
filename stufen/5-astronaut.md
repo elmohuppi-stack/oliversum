@@ -73,6 +73,17 @@ Wunsch vom 7. Dezember 2026: Klappen an Trag- und Steuerflügeln, die in der Luf
 - **Schweben:** Hier halten die Triebwerke selbst die Lage, über Schubunterschied und Schwenken, mit Luftatmung. Das geht auch bei RCS aus, sonst könnte der Falke nicht schweben.
 - **Leerer Tank:** Die Klappen steuern weiter, der Falke kann also gleiten.
 
+## Teil 5: Außenflügel an den Gondeln, schnellere Drehung (0.5.5)
+
+Wunsch vom 7. Dezember 2026, gegen das Glitchen der Gondeln durch den Flügel.
+
+- **Zweigeteilte Flügel:** Der innere Flügel endet dort, wo die Gondeln anfangen (2,6 m von der Mitte). Die Außenflügel samt Spitze, Sensor und Querruder sitzen an den Gondeln und drehen sich mit ihnen. Gelandet und im Schweben stehen sie senkrecht, im Flug liegen sie flach. Die Höhenruder sitzen jetzt am inneren Flügel.
+- **Drehzeit:** eine halbe Drehung in 0,5 s (vorher 1 s).
+- **Auch im Schweben** gilt die Drehzeit. Die Gondeln geben nur den Schub in ihre Richtung, die Steuerdüsen den Rest. Beim Umschalten von Flug auf Schweben sackt der Falke deshalb kurz durch, mit RCS aus mehr.
+- **Auftrieb und Luftwiderstand:** Die Außenflügel tragen etwa 35 % des Auftriebs. Stehen sie quer, fällt dieser Teil weg, und sie bremsen wie eine Wand. Die Gondeln im Flug hochzuschwenken ist also auch eine Luftbremse.
+- **Form und Trägheit:** Rumpfpunkte und Kollisionsquader von Gondeln und Außenflügeln drehen sich mit, der Astronaut kann also auch auf den gedrehten Flügeln stehen. Die Trägheit ändert sich nur wenig (etwa 1 bis 2 %). Die Drehung läuft um die Querachse, der Abstand zu dieser Achse bleibt also gleich. Nur Sehnenlänge und Gondellänge wandern von der Gier- zur Rollachse.
+- Die Roll-Düsen sitzen jetzt am Ende der inneren Flügel. Die Querruder rollen nur, solange die Außenflügel flach liegen.
+
 ## Nicht gebaut, bewusst
 
 - **Spielstand zu Fuß.** Speichern hält nur das Schiff fest. Wer zu Fuß speichert, lädt im Schiff.

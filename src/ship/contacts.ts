@@ -5,11 +5,13 @@ import { Vector3 } from 'three';
 import { contact, newHit, sphereVsSolid, type Solid } from '../physics/rigid';
 import { hit, type ShipEvent, type ShipState } from './flight';
 import { massOf } from './fuel';
+import { shapeOf } from './shape';
 import type { ShipSpec } from './spec';
 
 /** a ship as a solid for others to bump into (and to stand on); at rest it does not move */
 export function shipSolid(s: ShipState, spec: ShipSpec): Solid {
-  return { state: s, mass: massOf(spec, s.fuel), inertia: spec.inertia, boxes: spec.boxes, fixed: s.asleep };
+  const sh = shapeOf(s, spec);
+  return { state: s, mass: massOf(spec, s.fuel), inertia: sh.inertia, boxes: sh.boxes, fixed: s.asleep };
 }
 
 /** radius of the hull points as probes, m */
@@ -25,7 +27,7 @@ export function shipContacts(a: ShipState, specA: ShipSpec, evA: ShipEvent[], b:
 }
 
 function probe(a: ShipState, specA: ShipSpec, evA: ShipEvent[], b: ShipState, specB: ShipSpec, evB: ShipEvent[]) {
-  for (const lp of specA.hullPoints) {
+  for (const lp of shapeOf(a, specA).hullPoints) {
     const sa = shipSolid(a, specA), sb = shipSolid(b, specB);
     if (sa.fixed && sb.fixed) return;
     c.copy(lp).applyQuaternion(a.rot).add(a.pos);
