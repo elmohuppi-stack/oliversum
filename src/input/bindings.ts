@@ -55,7 +55,7 @@ export const GROUPS: { title: string; actions: [Action, string][] }[] = [
       ['autopilot', 'Autopilot zum Ziel an/aus (geradeaus, ohne Bahnkräfte)'],
       ['matchTarget', 'Abgleich: relativ zum Ziel stehen bleiben (halten)'],
       ['navRef', 'Navball: Bezug Bahn ⇄ Ziel'],
-      ['warpUp', 'Zeitraffer schneller (nur ohne Schub)'],
+      ['warpUp', 'Zeitraffer schneller (bis 4× auch mit Schub und in der Luft)'],
       ['warpDown', 'Zeitraffer langsamer'],
       ['alignNode', 'Aufs Manöver ausrichten an/aus (Knoten setzen: Klick auf die Bahn in der Karte)'],
     ],

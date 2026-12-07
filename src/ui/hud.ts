@@ -22,6 +22,8 @@ export interface TargetInfo {
   side: number;
   /** ship velocity relative to the target, render frame */
   relVel: Vector3;
+  /** closest approach on the current path, as text ("2.40 km in 3:10"), or '' when unknown */
+  approach: string;
 }
 
 /** bar length for a speed: logarithmic, 1 m/s is short, 1000 m/s long */
@@ -44,19 +46,22 @@ export interface FootHud {
 
 export const MODE_NAME: Record<Mode, string> = { landed: 'Gelandet', hover: 'Schweben', flight: 'Flug', full: 'Ganzkontrolle' };
 
-const fmtDist = (m: number) => (Math.abs(m) >= 10000 ? `${(m / 1000).toFixed(1)} km` : `${Math.round(m)} m`);
+export const fmtDist = (m: number) => (Math.abs(m) >= 10000 ? `${(m / 1000).toFixed(1)} km` : `${Math.round(m)} m`);
 
 export class Hud {
   private mode = $('hMode');
   private alt = $('hAlt');
-  private vs = $('hVs');
+  private vs = $('nVs');
   private spd = $('hSpd');
   private hs = $('hHs');
   private apPe = $('hApPe');
   private altK = $('hAltK');
   private apPeK = $('hApPeK');
-  private tgtPanel = $('hTarget');
-  private tgtV = $('hTargetV');
+  private tgtPanel = $('nTgt');
+  private tgtName = $('nTName');
+  private tgtDist = $('nTDist');
+  private tgtRel = $('nTRel');
+  private tgtApp = $('nTApp');
   private tgtMark = $('targetMark');
   private tv = $('tgtVel');
   private tvH = this.tv.querySelector('.h') as HTMLElement;
@@ -216,7 +221,10 @@ export class Hud {
     this.apPeK.textContent = `Bahn um ${p.name} · Apo · Peri`;
     if (target) {
       const c = target.closing;
-      this.tgtV.textContent = `${target.name} · ${fmtDist(target.dist)} · ${c >= 0 ? '→' : '←'} ${Math.abs(c).toFixed(1)} · ⟂ ${target.side.toFixed(1)} m/s`;
+      this.tgtName.textContent = `Ziel ${target.name}`;
+      this.tgtDist.textContent = fmtDist(target.dist);
+      this.tgtRel.textContent = `${fmtV(target.relVel.length())} m/s · ${c >= 0 ? '→' : '←'} ${fmtV(c)}`;
+      this.tgtApp.textContent = target.approach || '–';
     }
     this.vs.textContent = `${vUp >= 0 ? '↑' : '↓'} ${Math.abs(vUp).toFixed(1)} m/s`;
     this.spd.textContent = `${speed.toFixed(1)} m/s`;

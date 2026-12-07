@@ -34,7 +34,7 @@ import { activeSystem, isStandard, loadLocks, olderStandard, sameSystem, saveOwn
 import { buildSystem, setTime, standardData, standardSystem, type Body, type StarSystem } from './systems/standard';
 import { DevPanel } from './ui/devpanel';
 import { VERSION_LONG } from './version';
-import { Hud, MODE_NAME, type FootHud, type TargetInfo } from './ui/hud';
+import { fmtDist, Hud, MODE_NAME, type FootHud, type TargetInfo } from './ui/hud';
 import { fmtTime, MapView } from './ui/map';
 import { Menu } from './ui/menu';
 import { Navball } from './ui/navball';
@@ -79,6 +79,8 @@ declare global {
 const DT = 1 / 120;
 /** time warp levels; only without thrust, on the conic */
 const WARP = [1, 5, 25, 100, 1000];
+/** the physics time warp goes up to this */
+const PHYS_MAX = 4;
 const PHASE: Record<AutopilotPhase, string> = { burn: 'beschleunigen', coast: 'gleiten', brake: 'bremsen' };
 const LOOK = 0.005; // camera: rad per pixel dragged
 /** ship fuel for one m/s of the jetpack when it is filled up on boarding, kg */
@@ -361,6 +363,8 @@ async function start() {
   const apView: AutopilotView = { rel: new Vector3(), relVel: new Vector3(), stop: 0, forward: new Vector3() };
   /** index into WARP */
   let warp = 0;
+  /** physics warp, 1..PHYS_MAX: more physics steps per frame, works with thrust and in the air */
+  let phys = 1;
   /** navball relative to the target instead of the current body */
   let navTarget = false;
   const apStop = (msg?: string) => {
@@ -369,8 +373,9 @@ async function start() {
     hold = null;
   };
   const stopWarp = (msg?: string) => {
-    if (warp && msg) hud.toast(msg);
+    if ((warp || phys > 1) && msg) hud.toast(msg);
     warp = 0;
+    phys = 1;
   };
   const setTarget = (b: Body | null) => {
     if (b !== target && ap) apStop('Autopilot aus · neues Ziel');
@@ -773,8 +778,25 @@ async function start() {
     if (alt < planet.radius * 0.1) return 'Zu nah am Boden für Zeitraffer';
     return null;
   };
+  // Two kinds, as in KSP: below 5× the physics runs more steps per frame (with thrust, in the air,
+  // near the ground); from 5× on the ship coasts on its path (no thrust, out of the air).
   const changeWarp = (d: number) => {
-    if (d > 0) {
+    if (d < 0 && !warp) {
+      if (phys > 1) {
+        phys--;
+        hud.toast(phys > 1 ? `Zeitraffer ${phys}× · Physik` : 'Zeitraffer aus');
+      }
+      return;
+    }
+    if (d > 0 && !warp) {
+      const why = noWarp();
+      if (phys < PHYS_MAX && (why || phys > 1)) {
+        phys++;
+        return hud.toast(`Zeitraffer ${phys}× · Physik`);
+      }
+      if (why) return hud.toast(`Physik-Zeitraffer höchstens ${PHYS_MAX}× · ${why}`, true);
+      phys = 1;
+    } else if (d > 0) {
       const why = noWarp();
       if (why) return hud.toast(why, true);
     }
@@ -1157,7 +1179,7 @@ async function start() {
 
   // ---------- loop ----------
   const up = new Vector3(), camPos = new Vector3(), sunDir = new Vector3(), relV = new Vector3();
-  const targetInfo: TargetInfo = { name: '', rel: new Vector3(), dist: 0, closing: 0, side: 0, relVel: new Vector3() };
+  const targetInfo: TargetInfo = { name: '', rel: new Vector3(), dist: 0, closing: 0, side: 0, relVel: new Vector3(), approach: '' };
   const navVel = new Vector3();
   const mapInfo = $('mapInfo');
   const controls = noControls();
@@ -1283,7 +1305,7 @@ async function start() {
       if (warp) {
         warpStep(dt);
         acc = 0;
-      } else acc += dt;
+      } else acc += dt * phys;
       let first = true;
       while (acc >= DT && !wreck) {
         if (astro) {
@@ -1437,6 +1459,9 @@ async function start() {
       targetInfo.closing = relV.dot(up.copy(targetInfo.rel).normalize());
       targetInfo.side = relV.clone().addScaledVector(up, -targetInfo.closing).length();
       targetInfo.relVel.copy(relV);
+      const a = pred?.approach;
+      // the closest point is now when the ship moves away
+      targetInfo.approach = a ? `${fmtDist(Math.max(0, a.dist - target.def.radius))} ${a.t - t < 1 ? 'jetzt · entfernt sich' : `in ${fmtTime(a.t - t)}`}` : '';
       tInfo = targetInfo;
     }
     const hint = map.open
@@ -1485,7 +1510,7 @@ async function start() {
       astro && shipDist === Infinity ? 'Kein Schiff in der Nähe' : astro ? `Schiff ${shipDist < 10000 ? `${shipDist.toFixed(0)} m` : `${(shipDist / 1000).toFixed(1)} km`}${shipDist <= ASTRONAUT.reach ? ` · ${keyName(b.board)} einsteigen` : ''}` : '',
       ap && target ? `Autopilot → ${target.def.name} · ${PHASE[ap.phase]}` : '',
       hold ? 'Kurs halten' : '',
-      warp ? `Zeitraffer ${WARP[warp]}×` : '',
+      warp ? `Zeitraffer ${WARP[warp]}×` : phys > 1 ? `Zeitraffer ${phys}× · Physik` : '',
       stall ? 'Strömungsabriss' : '',
       aligning ? 'Ausrichten aufs Manöver' : '',
       nodeMsg,
@@ -1502,7 +1527,7 @@ async function start() {
     hud.update(ship, planet, FALKE, camera, dt, hint, stick, tInfo, navVel, footHud);
     // the path changes with every burn: recompute a few times a second (it costs a few milliseconds).
     // Also needed in the time warp, which stops at the closest approach.
-    if (map.open || (warp && target) || nodes.length) {
+    if (map.open || target || nodes.length) {
       predTimer -= dt;
       if (predTimer <= 0) {
         pred = ship.mode === 'landed' ? null : plan(system, curBody, ship.pos, ship.vel, t, target === curBody ? null : target, nodes);
@@ -1512,7 +1537,7 @@ async function start() {
     if (map.open) {
       const a = pred?.approach;
       mapInfo.innerHTML = [
-        `Zeit ${fmtTime(t)}${warp ? ` · Zeitraffer ${WARP[warp]}×` : ''}`,
+        `Zeit ${fmtTime(t)}${warp ? ` · Zeitraffer ${WARP[warp]}×` : phys > 1 ? ` · Zeitraffer ${phys}× (Physik)` : ''}`,
         `Bezug: ${curBody.def.name}${curBody === system.sun ? '' : ` (Einfluss bis ${(curBody.def.soi / 1000).toFixed(1)} km)`}`,
         ship.mode === 'landed' ? 'Gelandet: keine Bahn' : 'Bahn ohne Schub · <span style="color:#ff5a4a">rot: in der Atmosphäre, dort bremst die Luft</span>',
         target ? `Ziel: ${target.def.name}${a ? ` · nächste Annäherung ${(Math.max(0, a.dist - target.def.radius) / 1000).toFixed(2)} km in ${fmtTime(a.t - t)}` : ''}` : 'Kein Ziel: in der Liste „Ziel“ wählen',

@@ -123,6 +123,12 @@ Der Spieler verglich Grünhafen aus der Umlaufbahn mit einem anderen Spiel: verw
 
 Vier Schalter in den Einstellungen: Kamera waagerecht und senkrecht umkehren (gilt für jede Kamera und die Karte, ausgehend von deren üblicher Richtung), Knüppel senkrecht (gab es schon) und seitlich umkehren (rollen im Flug, drehen beim Schweben). Die Knüppel-Schalter erscheinen nur bei Maus und Tastatur.
 
+### Zwischendurch 0.6.8: Physik-Zeitraffer und größere Navball
+
+- Zeitraffer wie in KSP in zwei Arten, auf denselben Tasten (Komma, Punkt). Wo der Bahn-Zeitraffer nicht geht (Schub, Luft, nah am Boden, Schweben, Autopilot, zu Fuß), schaltet Punkt den Physik-Zeitraffer 2×, 3×, 4× ein: Die Physik rechnet dann mehr Schritte je Bild, Schub, Luft und Landen verhalten sich wie sonst, nur schneller. Geht der Bahn-Zeitraffer, führt Punkt nach 4× weiter zu 5×. Ein Treffer, Aussteigen, Laden oder Notruf schalten ihn aus.
+- Die Navball ist 1,5-mal so groß (180 statt 120 Bildpunkte).
+- Neben der Navball stehen jetzt die senkrechte Geschwindigkeit und, mit Ziel, Abstand zur Oberfläche, Geschwindigkeit relativ zum Ziel (→ nähert, ← entfernt) und die nächste Annäherung mit Zeit. Rechts oben sind diese Felder weg. Die Bahn wird dafür mit Ziel immer berechnet, fünfmal je Sekunde.
+
 ## Teil 4: Asteroidengürtel (noch nicht gebaut)
 
 ### Entscheidungen (7. Dezember 2026)
