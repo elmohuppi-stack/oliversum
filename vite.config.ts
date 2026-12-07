@@ -23,5 +23,6 @@ export default defineConfig({
     __APP_COMMIT__: JSON.stringify(commit),
     __APP_BUILT__: JSON.stringify(new Date().toISOString().slice(0, 10)),
   },
-  test: { environment: 'node', include: ['src/**/*.test.ts'] },
+  // the terrain and system tests are heavy; on a hot laptop running them all at once takes longer than 5 s
+  test: { environment: 'node', include: ['src/**/*.test.ts'], testTimeout: 30000 },
 });
