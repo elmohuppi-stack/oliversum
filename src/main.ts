@@ -455,13 +455,35 @@ async function start() {
           nodes: nodes.map((n) => ({ t: n.t, body: n.body.def.id, vPost: n.vPost, dv: n.dv })),
         });
   const autosave = () => {
+    if (leaving) return;
     const g = snapshot('Automatisch');
     if (!g) return;
     store.auto = g;
     persist();
   };
   let autoTimer = 30;
-  addEventListener('pagehide', () => running && autosave());
+  /** the page is reloading into another system: nothing more is saved */
+  let leaving = false;
+  addEventListener('pagehide', () => running && !leaving && autosave());
+  /**
+   * back from one's own system to the standard system. The automatic save of the own system goes into
+   * the named saves, so "Fortsetzen" does not lead straight back into it.
+   */
+  const backToStandard = () => {
+    const auto = store.auto;
+    if (auto?.system) {
+      store.slots.unshift({ ...auto, name: `Automatisch · ${auto.system.name}` });
+      store.auto = null;
+      persist();
+    }
+    if (!saveOwnSystem(null)) {
+      hud.toast('Zurück ging nicht: der Browser-Speicher ist gesperrt', true);
+      return;
+    }
+    leaving = true;
+    running = false;
+    location.reload();
+  };
   const bodyById = (id: string) => (id === system.sun.def.id ? system.sun : system.bodies.find((b) => b.def.id === id) ?? null);
   /** puts the game into the state of a save; false if it could not */
   const applySave = (g: SaveGame): boolean => {
@@ -537,6 +559,8 @@ async function start() {
       store.slots.unshift(g);
       persist();
     },
+    system: () => ({ own: ownSystem, name: system.data.name }),
+    backToStandard: () => backToStandard(),
   });
   // Esc: pause, or back from the settings, or resume
   addEventListener('keydown', (e) => {
@@ -889,6 +913,7 @@ async function start() {
   const dev = new DevPanel({
     current: () => system.data,
     apply: (d) => {
+      if (!d) return backToStandard();
       if (!saveOwnSystem(d)) {
         hud.toast('Anwenden ging nicht: der Browser-Speicher ist gesperrt', true);
         return;
