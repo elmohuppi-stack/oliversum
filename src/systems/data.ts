@@ -1,0 +1,55 @@
+// A star system as plain data (JSON): what the standard system is written in, what the generator makes
+// and what a save carries. Lengths are "Groß" metres; `scale` shrinks or grows the whole system
+// (radii, heights, orbits, atmospheres), surface gravity stays.
+import type { Atmosphere } from '../world/types';
+
+export type ArchetypeId = 'erde' | 'vulkan' | 'wueste' | 'eis' | 'krater';
+
+export interface BodyData {
+  /** unique in the system; saves refer to bodies by it */
+  id: string;
+  name: string;
+  /** shown in the map and the HUD; the archetype's name when missing */
+  kind?: string;
+  type: ArchetypeId;
+  /** noise and placement seed of the surface */
+  seed: number;
+  /** m (Groß) */
+  radius: number;
+  /** surface gravity, m/s² */
+  g: number;
+  /** circular orbit: radius (m, Groß) and angle at time 0 (rad) */
+  orbit: { a: number; phase: number };
+  /** the body it circles; null or missing for the star. Moons come later. */
+  parent?: string | null;
+  atmosphere: Atmosphere | null;
+  /** height of the sea over the base radius (m, Groß), null without sea */
+  seaLevel: number | null;
+  liquid?: 'water' | 'lava';
+  /** the home planet with the base, the runway and repairs; exactly one body has it */
+  base: boolean;
+  /** shape of the surface; missing values take the archetype's defaults */
+  params: Record<string, number>;
+}
+
+export interface StarData {
+  name: string;
+  /** m (Groß) */
+  radius: number;
+  /** surface gravity, m/s² */
+  g: number;
+}
+
+export interface SystemData {
+  format: 1;
+  name: string;
+  /** seed the generator made it from; 0 for hand-made systems */
+  seed: number;
+  /** size factor against Groß */
+  scale: number;
+  star: StarData;
+  bodies: BodyData[];
+}
+
+/** a deep copy, so edits never touch a shared system */
+export const cloneSystem = (s: SystemData): SystemData => JSON.parse(JSON.stringify(s));

@@ -23,6 +23,7 @@ import { CourseHold } from './ship/hold';
 import { buildFalke } from './ship/falke-model';
 import { basisQuat, HULL_MAX, noControls, spawnOnPad, step, type FlyMode, type Obstacle, type ShipEvent, type ShipState } from './ship/flight';
 import { FALKE } from './ship/spec';
+import { ARCHETYPES } from './systems/archetypes';
 import { setTime, standardSystem, type Body, type StarSystem } from './systems/standard';
 import { Hud, MODE_NAME, type TargetInfo } from './ui/hud';
 import { fmtTime, MapView } from './ui/map';
@@ -101,25 +102,19 @@ function buildPlace(body: Body, k: number): Place {
     group.add(x.group);
     updates.push(x.update);
   };
-  switch (p.id) {
-    case 'home':
+  if (p.archetype) {
+    const props = ARCHETYPES[p.archetype].props;
+    if (props.trees) {
       forest = trees(p, k);
-      group.add(forest, rocks(p, 1400, 0x8a8274, 3000 * k));
+      group.add(forest);
+    }
+    if (props.iceNeedles) group.add(iceNeedles(p, k));
+    const [count, color, spread] = props.rocks;
+    group.add(rocks(p, count, color, spread * k));
+    if (p.padRadius > 0) {
       add(base(p));
       if (p.runway) group.add(runway(p));
-      break;
-    case 'glut':
-      group.add(rocks(p, 900, 0x3a3532, 2500 * k));
-      add(beacon(p, 0xff8a3a));
-      break;
-    case 'duene':
-      group.add(rocks(p, 900, 0xb0703e, 3000 * k));
-      add(beacon(p, 0x9fffe0));
-      break;
-    case 'frost':
-      group.add(iceNeedles(p, k), rocks(p, 500, 0x6a7280, 3000 * k));
-      add(beacon(p, 0x9fd8ff));
-      break;
+    } else add(beacon(p, props.beacon));
   }
   return { body, group, terrain, rim, forest, update: (t) => updates.forEach((u) => u(t)) };
 }

@@ -38,6 +38,8 @@ export interface PlanetDef {
   id: string;
   name: string;
   kind: string;
+  /** what kind of surface it has; the star has none */
+  archetype?: import('../systems/data').ArchetypeId;
   radius: number;
   /** surface gravity, m/s² */
   g: number;
