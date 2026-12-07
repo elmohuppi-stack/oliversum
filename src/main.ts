@@ -27,7 +27,7 @@ import { shipContacts, shipSolid } from './ship/contacts';
 import { lightness } from './ship/fuel';
 import { FALKE } from './ship/spec';
 import { ARCHETYPES } from './systems/archetypes';
-import { activeSystem, loadLocks, sameSystem, saveOwnSystem, withSize } from './systems/active';
+import { activeSystem, isStandard, loadLocks, olderStandard, sameSystem, saveOwnSystem, withSize } from './systems/active';
 import { buildSystem, setTime, standardData, standardSystem, type Body, type StarSystem } from './systems/standard';
 import { DevPanel } from './ui/devpanel';
 import { VERSION_LONG } from './version';
@@ -518,7 +518,7 @@ async function start() {
     if (!sameSystem(g.system ?? standardData(g.size), system.data)) {
       settings.planetSize = g.size;
       saveSettings(settings);
-      saveOwnSystem(g.system ?? null);
+      saveOwnSystem(g.system && !isStandard(g.system) ? g.system : null);
       try {
         sessionStorage.setItem(PENDING, JSON.stringify(g));
       } catch {
@@ -590,7 +590,7 @@ async function start() {
       store.slots.unshift(g);
       persist();
     },
-    system: () => ({ own: ownSystem, name: system.data.name }),
+    system: () => ({ own: ownSystem, name: system.data.name, missing: ownSystem ? olderStandard(system.data)?.missing : undefined }),
     backToStandard: () => backToStandard(),
   });
   // Esc: pause, or back from the settings, or resume
@@ -1068,7 +1068,8 @@ async function start() {
   const dev = new DevPanel({
     current: () => system.data,
     apply: (d) => {
-      if (!d) return backToStandard();
+      // the standard system itself is not an own system (else it would miss whatever the standard gains later)
+      if (!d || isStandard(d)) return backToStandard();
       if (!saveOwnSystem(d)) {
         hud.toast('Anwenden ging nicht: der Browser-Speicher ist gesperrt', true);
         return;

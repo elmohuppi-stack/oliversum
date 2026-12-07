@@ -27,7 +27,7 @@ export interface SavesApi {
   /** adds a save read from a file as a slot */
   add(g: SaveGame): void;
   /** the star system being played: the standard one, or one's own from the developer panel */
-  system(): { own: boolean; name: string };
+  system(): { own: boolean; name: string; missing?: string[] };
   /** leaves one's own system for the standard system (reloads) */
   backToStandard(): void;
 }
@@ -69,8 +69,14 @@ export class Menu {
     this.continueBtn.classList.toggle('hidden', !auto);
     if (auto) this.continueBtn.textContent = `Fortsetzen · ${auto.system ? `eigenes System „${auto.system.name}“ · ` : ''}${auto.where} · ${fmtDate(auto.savedAt)}`;
     const sys = this.saves.system();
-    this.systemLine.replaceChildren(sys.own ? `Sternsystem: eigenes System „${sys.name}“` : 'Sternsystem: Standard-System');
-    if (sys.own) this.systemLine.append(el('button', { textContent: 'Zurück zum Standard-System', onclick: () => this.saves.backToStandard() }));
+    if (sys.own && sys.missing) {
+      // a copy of the standard system from before it grew
+      this.systemLine.replaceChildren(`Sternsystem: eine ältere Kopie des Standard-Systems, ohne ${sys.missing.join(', ')}`);
+      this.systemLine.append(el('button', { textContent: 'Auf den neuen Stand wechseln', onclick: () => this.saves.backToStandard() }));
+    } else {
+      this.systemLine.replaceChildren(sys.own ? `Sternsystem: eigenes System „${sys.name}“` : 'Sternsystem: Standard-System');
+      if (sys.own) this.systemLine.append(el('button', { textContent: 'Zum Standard-System wechseln', onclick: () => this.saves.backToStandard() }));
+    }
     this.showSettings(false);
   }
 

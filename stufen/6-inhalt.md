@@ -38,3 +38,10 @@ Stand: 7. Dezember 2026. Kurzer Plan und Stand für Stufe 6 aus [plan.md](../pla
 
 - **Gehen auf Kiesel ist zäh.** Die Füße greifen mit dem 1,2-Fachen der Schwerkraft, also 0,48 m/s². Nach 2 s geht er erst 1 m/s, volle 4,5 m/s erreicht er nach etwa 9 s. Das ist physikalisch richtig (Reibung), fühlt sich aber träge an. Ein Mindestgriff wäre ein Zugeständnis ans Spiel.
 - **Grünhafen und Dünenkamm überholen sich** regelmäßig, ihre Einflussbereiche überlappen dann. Liegt Kiesel gerade im Überlappungsbereich, kann man zwischen Kiesel und Dünenkamm wechseln, ohne über Grünhafen zu gehen. Das gab es zwischen Planeten schon vorher.
+
+### Fix 0.6.1: alte Kopien des Standard-Systems
+
+Beim Spieler lag eine eigene Kopie des Standard-Systems von vor Kiesel im Browser, die ebenfalls „Standard-System“ hieß. Das Menü zeigte „eigenes System ‚Standard-System‘“ mit „Zurück zum Standard-System“, und Kiesel fehlte. Jetzt gilt:
+
+- Ein System, das genau dem Standard-System entspricht, wird nie als eigenes gespeichert, weder aus dem Panel noch aus einem Spielstand.
+- Eine unveränderte ältere Kopie erkennt das Menü: „eine ältere Kopie des Standard-Systems, ohne Kiesel“, mit dem Knopf „Auf den neuen Stand wechseln“. Das hilft auch bei allem, was später dazukommt.

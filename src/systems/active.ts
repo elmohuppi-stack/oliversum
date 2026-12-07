@@ -2,7 +2,7 @@
 // (from the developer panel), kept in localStorage. Changing it reloads the page.
 import { cloneSystem, type SystemData } from './data';
 import { ARCHETYPES } from './archetypes';
-import { SIZE_SCALE, standardData, type PlanetSize } from './standard';
+import { SIZE_SCALE, STANDARD, standardData, type PlanetSize } from './standard';
 
 const KEY = 'oliversum.system.v1';
 const LOCKS_KEY = 'oliversum.locks.v1';
@@ -81,6 +81,33 @@ function canonical(x: unknown): string {
 }
 
 export const sameSystem = (a: SystemData, b: SystemData) => canonical(a) === canonical(b);
+
+/** the standard system at the scale of d, or null when d's scale is none of the planet sizes */
+function standardAt(scale: number): SystemData | null {
+  const size = (Object.keys(SIZE_SCALE) as PlanetSize[]).find((s) => SIZE_SCALE[s] === scale);
+  return size ? standardData(size) : null;
+}
+
+/** d is exactly the standard system (at one of the sizes): nothing of one's own in it */
+export const isStandard = (d: SystemData): boolean => {
+  const std = standardAt(d.scale);
+  return !!std && sameSystem(d, std);
+};
+
+/**
+ * An own system that is an unchanged copy of an older standard system (same star, every body as in
+ * today's standard): the bodies the standard has gained since are missing. Null when it is not such a copy.
+ */
+export function olderStandard(d: SystemData): { missing: string[] } | null {
+  const std = standardAt(d.scale);
+  if (!std || d.name !== STANDARD.name || canonical(d.star) !== canonical(std.star)) return null;
+  for (const b of d.bodies) {
+    const s = std.bodies.find((x) => x.id === b.id);
+    if (!s || canonical(b) !== canonical(s)) return null;
+  }
+  const missing = std.bodies.filter((s) => !d.bodies.some((b) => b.id === s.id)).map((s) => s.name);
+  return missing.length ? { missing } : null;
+}
 
 /** the scale of a planet size, for the menu's size setting applied to an own system */
 export function withSize(d: SystemData, size: PlanetSize): SystemData {
