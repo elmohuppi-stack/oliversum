@@ -36,7 +36,7 @@ export const GROUPS: { title: string; actions: [Action, string][] }[] = [
       ['brake', 'Bremsen (relativ zum Planeten)'],
       ['rescue', 'Notruf: zurück zum Landeplatz'],
       ['board', 'Aussteigen (gelandet oder im All) · Einsteigen (nah am Schiff)'],
-      ['cameraMode', 'Kamera: festgebunden → mitgeführt → frei · zu Fuß: 1. ⇄ 3. Person'],
+      ['cameraMode', 'Kamera: festgebunden → mitgeführt → Normalkamera → Freikamera · zu Fuß: 1. ⇄ 3. Person'],
       ['centerStick', 'Maus-Knüppel zentrieren'],
       ['latch', 'Gedrückte Tasten festhalten · allein: loslassen'],
       ['toggleNavball', 'Navball ein/aus'],

@@ -45,3 +45,8 @@ Beim Spieler lag eine eigene Kopie des Standard-Systems von vor Kiesel im Browse
 
 - Ein System, das genau dem Standard-System entspricht, wird nie als eigenes gespeichert, weder aus dem Panel noch aus einem Spielstand.
 - Eine unveränderte ältere Kopie erkennt das Menü: „eine ältere Kopie des Standard-Systems, ohne Kiesel“, mit dem Knopf „Auf den neuen Stand wechseln“. Das hilft auch bei allem, was später dazukommt.
+
+### Zwischendurch 0.6.2: Kamera
+
+- **Maus vertikal umgedreht:** Maus runter heißt Kamera runter, Maus rechts heißt Kamera rechts. Das gilt für die Schiffskamera, die 3. Person zu Fuß und die Karte. Die 1. Person zu Fuß bleibt beim Üblichen: Maus runter heißt runterschauen.
+- **Vier Kameras** mit X: festgebunden → mitgeführt → **Normalkamera** (die bisherige „freie“, waagerecht zum Horizont) → **Freikamera** (neu). Die Freikamera hat kein Oben und Unten, wie ein orientierungsloser Astronaut. Die Maus dreht sie um ihre eigenen Achsen, über jeden Pol hinweg, und sie behält ihre Lage im Raum, egal was Schiff und Planet tun.

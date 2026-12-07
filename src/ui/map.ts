@@ -468,9 +468,10 @@ export class MapView {
     this.setFocus(all[(all.indexOf(this.focus) + 1) % all.length], target);
   }
 
+  /** mouse movement (rad): right turns the view to the right, down moves the camera down */
   look(dx: number, dy: number) {
     this.yaw -= dx;
-    this.pitch = clamp(this.pitch + dy, -1.5, 1.5);
+    this.pitch = clamp(this.pitch - dy, -1.5, 1.5);
   }
 
   zoom(steps: number) {

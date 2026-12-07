@@ -1,7 +1,7 @@
 // Player settings, kept in localStorage.
 import { DEFAULT_BINDINGS, type Bindings } from './input/bindings';
 import type { PlanetSize } from './systems/standard';
-import type { CameraMode } from './view/camera';
+import { CAMERA_MODES, type CameraMode } from './view/camera';
 import type { FootView } from './view/foot-camera';
 
 export type InputMode = 'keyboard' | 'mouse';
@@ -64,7 +64,9 @@ export function loadSettings(): Settings {
     // X used to centre the mouse stick; now it switches the camera
     if (s.bindings && s.bindings.centerStick === 'KeyX' && !s.bindings.cameraMode) s.bindings.centerStick = 'KeyP';
     if (s.footView !== 'first' && s.footView !== 'third') delete s.footView;
-    if (s.cameraMode !== 'fixed' && s.cameraMode !== 'chase' && s.cameraMode !== 'free') delete s.cameraMode;
+    // the old free camera is the normal camera now (7.12.2026); 'free' is no mode any more
+    if ((s.cameraMode as string) === 'free') s.cameraMode = 'normal';
+    if (!CAMERA_MODES.includes(s.cameraMode as CameraMode)) delete s.cameraMode;
     return { ...d, ...s, bindings: { ...d.bindings, ...(s.bindings ?? {}) } };
   } catch {
     return d;

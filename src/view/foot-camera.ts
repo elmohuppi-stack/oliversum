@@ -40,7 +40,8 @@ export class FootCamera {
       cam.position.set(0, ASTRONAUT.eye, 0.08).applyQuaternion(a.rot);
       return;
     }
-    q.multiply(q2.setFromAxisAngle(X, a.pitch - 0.3));
+    // behind him: mouse down moves the camera down (while in the first person it looks down)
+    q.multiply(q2.setFromAxisAngle(X, -a.pitch - 0.3));
     head.copy(centre(a, off).sub(a.pos)).addScaledVector(bodyUp, 0.45);
     off.set(0, 0, this.distance).applyQuaternion(q).add(head);
     if (!p.star) {
