@@ -52,6 +52,8 @@
   .dockBtns button { pointer-events: auto; width: 30px; height: 30px; font: inherit; font-size: 15px; line-height: 1; color: #cfefff; background: rgba(2,10,18,.6); border: 1px solid rgba(120,200,255,.4); cursor: pointer; }
   .dockBtns button:hover { border-color: #fff; }
   .dockBtns button.on { color: #4fe3ff; border-color: #4fe3ff; }
+  .dockBtns #btnSos { font-size: 9px; letter-spacing: .5px; color: #ff7a6b; border-color: rgba(255,122,107,.6); }
+  .dockBtns #btnSos.armed { color: #fff; background: rgba(255,90,70,.55); border-color: #ff7a6b; }
   .dockBtns #btnRcs { font-size: 9px; letter-spacing: .5px; color: #ffcc4d; border-color: rgba(255,204,77,.6); }
   .dockBtns #btnRcs.on { color: #4fe3ff; border-color: #4fe3ff; }
   #toast { position: absolute; left: 50%; top: 22%; transform: translateX(-50%); padding: 8px 18px; font-size: 14px; color: #4fe3ff; border-color: #4fe3ff; opacity: 0; transition: opacity .3s; }
@@ -197,7 +199,7 @@
   </div>
   <div class="hp" id="hShip">
     <div class="k">Modus</div><div id="hMode">Gelandet</div>
-    <div class="k">Schub <span id="hAir"></span></div><div class="bar"><i id="hThrustBar"></i></div>
+    <div class="k">Schub <span id="hLevel"></span> <span id="hAir"></span></div><div class="bar"><i id="hThrustBar"></i></div>
     <div class="k" id="hFuelK">Treibstoff</div><div class="bar fuel"><i id="hFuelBar"></i></div>
     <div id="hLatch"></div>
     <div id="hStatus"></div>
@@ -212,7 +214,8 @@
     <div class="dockRow">
       <div class="dockBtns">
         <button id="btnHints" title="Tastenhinweise auf/zu (H)">ⓘ</button>
-        <button id="btnNavball" class="on" title="Navball ein/aus (C)">◉</button>
+        <button id="btnNavball" class="on" title="Navball ein/aus">◉</button>
+        <button id="btnSos" title="Notruf: zurück zum Landeplatz daheim, mit einem neuen Falken. Fragt nach.">SOS</button>
         <button id="btnRcs" class="on" title="Steuerdüsen (RCS) ein/aus. Aus: Nur die Klappen drehen das Schiff, kostenlos, aber nur in der Luft und mit Fahrt.">RCS</button>
       </div>
       <div id="navball">

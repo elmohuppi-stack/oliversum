@@ -127,6 +127,20 @@ Die Tabelle gilt für die Größe „Groß“; „Mittel“ (×0,35) und „Klei
 - *Autopilot* (R) wie in Outer Wilds: beschleunigen, gleiten, bremsen, vor dem Ziel anhalten. Er plant, als gäbe es keine Schwerkraft. Seitliche Abweichung gleicht er nur beim Beschleunigen aus; beim Gleiten korrigiert er nicht, beim Bremsen nur entlang der Sichtlinie. Drift durch die Sonne bleibt also bei der Ankunft übrig. Liegt ein Körper auf der Linie, startet er nicht.
 - *Zeitraffer* (Komma, Punkt: 1×, 5×, 25×, 100×, 1000×): nur ohne Schub, nicht im Schweben und nicht in der Atmosphäre. Er hält beim Wechsel des Einflussbereichs, vor der Atmosphäre, nah am Boden und bei einer nahen Begegnung mit dem Ziel.
 
+## 4a. Lichtgeschwindigkeit und Schwarze Löcher (entschieden am 7. Dezember 2026)
+
+- Das Licht ist hier viel langsamer als in Wirklichkeit: **c = 300 km/s**, einstellbar (im System-Datenformat).
+- **Im Standard-System spürt man das nicht.** Quer durchs System braucht das Licht unter 1 s, der Falke schafft mit vollem Tank 0,4 % von c. c wirkt erst bei Reisen zu anderen Sternen und an Schwarzen Löchern.
+- **Was c bewirkt:**
+  - **Zeitdehnung:** Nahe c vergeht an Bord weniger Zeit als daheim, die Heimat verändert sich während der Reise (offene Frage 3).
+  - **Höchstgeschwindigkeit:** Nichts wird schneller als c.
+  - **Verzögerung:** Signale und Bilder ferner Sterne kommen verspätet an.
+  - **Größe Schwarzer Löcher:** Der Schwarzschild-Radius ist r = 2·GM/c². Bei unserer Sonne wären das gut 1 cm. Ein Schwarzes Loch mit 1 km Radius bräuchte etwa die 80 000-fache Masse der Sonne.
+- **Haken:**
+  - Für Fahrt nahe c braucht es einen eigenen Sternenantrieb, etwa 250-mal mehr Δv als der Falke heute hat.
+  - Nahe an einem Schwarzen Loch stimmen Kepler-Bahnen nicht mehr. Dort braucht es ein eigenes Schwerkraftmodell, etwa das Paczyński-Wiita-Potential, wie es Spiele oft nutzen.
+  - Beides kommt mit den Sternreisen, nicht vorher.
+
 ## 5. Schiff und Flugmodell
 
 - **Zwei Schubmodi:**
@@ -164,7 +178,14 @@ Die Tabelle gilt für die Größe „Groß“; „Mittel“ (×0,35) und „Klei
   - **Pfeil** (Abfangjäger): Nurflügler mit Hubgebläsen und Haupttriebwerk, V-Leitwerk
   - **Hornisse** (kompakt): vier schwenkbare Gondeln, Kufen
 - Gebaut wird zuerst nur der Falke. Kranich, Pfeil und Hornisse bleiben Entwürfe. Weitere Schiffe kommen später, das Flugmodell soll dafür Werte je Schiff (Masse, Schub, Gondeln) aus Daten lesen.
-- **Steuerung (Stand Stufe 2, noch zum Ausprobieren):** Standard ist nur Tastatur, wahlweise Maus als Steuerknüppel. Alle Tasten sind änderbar. Belegung siehe README. Drei Modi: Schweben (Autopilot), Flug (Pilot) und Ganzkontrolle (sechs Achsen von Hand). F bremst (später: Geschwindigkeit an das Ziel angleichen), N Notruf, später M Karte. Hinweis: Unter Windows schließt Strg+W den Browser-Tab. Wer dort spielt, sollte „sinken“ umbelegen.
+- **Steuerung (Stand Stufe 2, noch zum Ausprobieren):** Standard ist nur Tastatur, wahlweise Maus als Steuerknüppel. Alle Tasten sind änderbar. Belegung siehe README. Drei Modi: Schweben (Autopilot), Flug (Pilot) und Ganzkontrolle (sechs Achsen von Hand). F bremst (später: Geschwindigkeit an das Ziel angleichen), Notruf seit 0.6.4 als Knopf SOS, später M Karte. Hinweis: Unter Windows schließt Strg+W den Browser-Tab. Wer dort spielt, sollte „sinken“ umbelegen.
+- **Steuerung und Tasten neu ordnen** (entschieden am 7. Dezember 2026, weil Module und künftige Funktionen Tasten brauchen und fast alle Buchstaben belegt sind). Alle vier Teile wirken zusammen:
+  - **Schubstufe wie KSP:** Im Flug verstellen Shift und Strg eine Schubstufe von 0 bis 100 %, die stehen bleibt. Je eine Taste setzt voll und aus. Das ist nötig für lange Brenndauern, Schub im Zeitraffer und mehrere Triebwerke. Das Schweben bleibt, wie es ist.
+  - **Seltenes als Knöpfe** am Bildschirmrand, wie der RCS-Knopf: Navball, Hinweise, Notruf, Kamera-Modus, Entwickler-Panel. Ihre Tasten werden frei, lassen sich aber weiter belegen.
+  - **Ziffern 1–0 für Aktionsgruppen** wie in KSP: Stufen zünden, Fahrwerk, Lichter und frei belegbare Gruppen für Module.
+  - **Alt + Taste** als zweite Ebene für Seltenes.
+  - **Tastenverwaltung mit Konfliktprüfung:** Alle Aktionen sind nach Zusammenhang geordnet (Flug, Schweben, zu Fuß, Karte, später Bau). Die Einstellungen zeigen Doppelbelegungen innerhalb eines Zusammenhangs.
+  - **Stand 0.6.4:** Schubstufe (Y voll, N null), Notruf als Knopf SOS, Navball nur noch als Knopf (beide Tasten frei, belegbar), Konfliktprüfung über alle Gruppen nach Lage (Schweben, Flug, Ganzkontrolle, zu Fuß). Kamera (X) bleibt eine Taste, sie wird oft gebraucht; das Entwickler-Panel liegt auf F2, kein Buchstabe. **Ziffern und Alt-Ebene kommen mit den ersten Modulen**, die sie brauchen: Ohne etwas, das man in Gruppen legen kann, wäre eine Ziffernbelegung leer.
 - **Physik des Schiffs:** Starrkörper mit Trägheit. Die Lageregelung strebt die gewünschte Lage an, ist aber nicht daran gekoppelt: Stöße wirbeln das Schiff herum, das Fahrwerk federt.
 
 ## 6. Oberflächen
@@ -301,7 +322,7 @@ Jede Stufe bekommt vor dem Bauen einen eigenen, kurzen Plan.
 |---|---|---|
 | 1 | Was wächst am meisten: Können, Schiff oder Wissen? | Vorschlag: Können führt, das Schiff wächst mit, Wissen als Lockruf. Noch nicht endgültig entschieden. |
 | 2 | Wie groß ist der Tank? | vorerst großzügig, etwa 1 200 m/s (7. Dezember 2026); ~450 m/s wäre „knapp ein Nachbarplanet“, ~750 m/s „hin und zurück“ |
-| 3 | Was kostet die Reise zu anderen Sternen, damit die Entfernung zählt? | offen: kein Rückweg, nur das Mitgenommene, die Heimat verändert sich |
+| 3 | Was kostet die Reise zu anderen Sternen, damit die Entfernung zählt? | offen: kein Rückweg, nur das Mitgenommene, die Heimat verändert sich. Mit c = 300 km/s und Zeitdehnung (Abschnitt 4a) bekommt „die Heimat verändert sich“ eine physikalische Grundlage. |
 | 4 | Wie reist man zu anderen Sternen, langsamer als das Licht? | offen; erst wenn das Standard-System spielbar ist |
 | 5 | Wie klein dürfen Monde und Asteroiden werden, und darf ihre Schwerkraft unter 5 m/s² fallen? | **ja** (7. Dezember 2026): Kiesel hat 0,4 m/s², der Jetpack bringt in die Umlaufbahn |
 | 6 | Astronaut in der Ich-Perspektive oder von außen? | **beides**, X wechselt (7. Dezember 2026) |

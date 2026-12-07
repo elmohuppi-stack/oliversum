@@ -11,6 +11,7 @@ import { ASTRONAUT, floating, look, newAstronaut, noFootInput, standUp, stepAstr
 import { Sound } from './audio/sound';
 import { keyName, loadKeyLayout, normalizeCode, type Action } from './input/bindings';
 import { hintFor, modeRequest, readControls } from './input/controls';
+import { stepThrottle } from './input/throttle';
 import { Input } from './input/input';
 import { switchFrame } from './orbit/frames';
 import { coast } from './orbit/warp';
@@ -316,6 +317,26 @@ async function start() {
     ship.rcsOn = !ship.rcsOn;
     hud.toast(ship.rcsOn ? 'RCS an · Steuerdüsen drehen und schieben, mit Rakete' : 'RCS aus · nur die Klappen drehen, in der Luft und mit Fahrt', !ship.rcsOn);
   });
+  // emergency call: a button that asks twice, since it throws the flight away; the key (unbound by default) does not ask
+  const btnSos = $('btnSos');
+  let sosArmed = 0;
+  btnSos.addEventListener('click', () => {
+    btnSos.blur();
+    if (performance.now() < sosArmed) {
+      sosArmed = 0;
+      btnSos.classList.remove('armed');
+      respawn('Notruf · zurück am Landeplatz');
+      return;
+    }
+    sosArmed = performance.now() + 3000;
+    btnSos.classList.add('armed');
+    hud.toast('Notruf? Nochmal SOS drücken: zurück zum Landeplatz, dieser Flug ist dann vorbei', true);
+    setTimeout(() => { if (performance.now() >= sosArmed) btnSos.classList.remove('armed'); }, 3100);
+  });
+  /** how the player calls for rescue: the key if one is bound, else the button */
+  const sosName = () => (settings.bindings.rescue ? keyName(settings.bindings.rescue) : 'SOS-Knopf');
+  /** the throttle keys stop at zero once when crossing it; this remembers that a key is still held there */
+  let throttleHeld = false;
   /** autopilot to the target, while it flies */
   let ap: Autopilot | null = null;
   /** R in the air without a target: holds heading, height and speed */
@@ -662,7 +683,7 @@ async function start() {
         break;
       case 'empty':
         sound.beep('warn');
-        hud.toast(`Tank leer · ${keyName(settings.bindings.rescue)}: Notruf zum Landeplatz`, true);
+        hud.toast(`Tank leer · ${sosName()}: Notruf zum Landeplatz`, true);
         break;
       case 'destroyed': {
         sound.explosion();
@@ -713,6 +734,7 @@ async function start() {
     if (ap) return 'Kein Zeitraffer mit Autopilot';
     if (ship.mode === 'landed') return ship.asleep ? null : 'Erst ganz zur Ruhe kommen';
     if (ship.mode === 'hover') return 'Kein Zeitraffer im Schweben · erst in den Flug';
+    if (ship.mode === 'flight' && ship.throttle !== 0) return `Kein Zeitraffer mit Schub · ${keyName(settings.bindings.throttleCut)}: Schub auf null`;
     const alt = ship.pos.length() - planet.radius - (planet.seaLevel ?? 0);
     if (!planet.star && planet.atmosphere && alt < planet.atmosphere.top) return 'Kein Zeitraffer in der Atmosphäre';
     if (alt < planet.radius * 0.1) return 'Zu nah am Boden für Zeitraffer';
@@ -804,6 +826,7 @@ async function start() {
       if (ship.mode === 'landed') return hud.toast('Kurs halten: erst abheben', true);
       if (ship.vel.length() < 40) return hud.toast('Kurs halten: erst schneller fliegen (über 40 m/s)', true);
       hold = new CourseHold(ship.pos, ship.vel, ship.rot);
+      ship.throttle = 0;
       input.centerStick();
       input.releaseLatch();
       return hud.toast(`Kurs halten · ${Math.round(ship.vel.length())} m/s · Höhe ${Math.round(ship.pos.length() - planet.radius - (planet.seaLevel ?? 0))} m`);
@@ -813,6 +836,7 @@ async function start() {
     if (block) return hud.toast(`Autopilot: ${block.def.name} ist im Weg`, true);
     stopWarp();
     ap = new Autopilot();
+    ship.throttle = 0;
     input.centerStick();
     input.releaseLatch();
     hud.toast(`Autopilot: Kurs auf ${target.def.name}`);
@@ -959,7 +983,7 @@ async function start() {
       scene.add(v.group);
       cur = { s: spawnOnPad(home.body.def, FALKE), frame: home.body, view: v, lastFly: 'hover', name: 'Falke' };
       fleet.push(cur);
-      hud.toast(`${c.name} zerstört · ein neuer Falke steht am Landeplatz daheim (${keyName(settings.bindings.rescue)})`, true);
+      hud.toast(`${c.name} zerstört · ein neuer Falke steht am Landeplatz daheim (${sosName()})`, true);
     }
     ship = cur.s;
   };
@@ -1018,7 +1042,7 @@ async function start() {
 
   const footHint = () => {
     const b = settings.bindings, n = (a: Action) => keyName(b[a]);
-    return `${n('aFwd')}${n('aLeft')}${n('aBack')}${n('aRight')} gehen · ${n('aJump')} springen · ${n('aUp')}/${n('aDown')} Jetpack · ${n('aTurnLeft')}/${n('aTurnRight')} drehen · ${mouseMode() ? 'Maus' : 'Ziehen'} schauen · ${n('board')} einsteigen (bis ${ASTRONAUT.reach} m am Schiff) · ${n('cameraMode')} 1./3. Person · ${n('map')} Karte · ${n('rescue')} Notruf`;
+    return `${n('aFwd')}${n('aLeft')}${n('aBack')}${n('aRight')} gehen · ${n('aJump')} springen · ${n('aUp')}/${n('aDown')} Jetpack · ${n('aTurnLeft')}/${n('aTurnRight')} drehen · ${mouseMode() ? 'Maus' : 'Ziehen'} schauen · ${n('board')} einsteigen (bis ${ASTRONAUT.reach} m am Schiff) · ${n('cameraMode')} 1./3. Person · ${n('map')} Karte`;
   };
 
   /** T in flight: the planet nearest to the middle of the view becomes the target */
@@ -1212,12 +1236,16 @@ async function start() {
       const jump = astro ? input.took(b.aJump) : false;
       const flightKey = input.took(b.toggleFlight), fullKey = input.took(b.toggleFull);
       const request = astro ? null : modeRequest(ship.mode, flightKey, fullKey, lastFly);
+      // the throttle keys of this frame: Y and N count once, held keys every step
+      const thFull = input.took(b.throttleFull), thCut = input.took(b.throttleCut);
+      const throttleKeys = () => ship.mode === 'flight' && (input.isDown(b.fThrust) || input.isDown(b.fReverse) || thFull || thCut);
+      // touching the controls takes over from the autopilot; a set throttle alone does not
       const pilotInput = () =>
-        controls.move.lengthSq() > 0 || controls.throttle !== 0 || controls.match || input.isDown(b.matchTarget);
+        controls.move.lengthSq() > 0 || throttleKeys() || controls.match || input.isDown(b.matchTarget);
       if (warp) {
         // any thrust ends the time warp (turning is fine)
         readControls(ship.mode, (c) => input.isDown(c), b, stick, settings.invertStick, controls);
-        if (pilotInput() || request) stopWarp('Zeitraffer aus · Schub');
+        if (pilotInput() || request || (ship.mode === 'flight' && ship.throttle !== 0)) stopWarp('Zeitraffer aus · Schub');
       }
       if (warp) {
         warpStep(dt);
@@ -1239,6 +1267,13 @@ async function start() {
           continue;
         }
         readControls(ship.mode, (c) => input.isDown(c), b, stick, settings.invertStick, controls);
+        if (ship.mode === 'flight') {
+          const th = stepThrottle({ level: ship.throttle, held: throttleHeld },
+            { up: input.isDown(b.fThrust), down: input.isDown(b.fReverse), full: first && thFull, cut: first && thCut }, DT);
+          ship.throttle = th.level;
+          throttleHeld = th.held;
+          controls.throttle = ship.throttle;
+        } else ship.throttle = 0;
         controls.request = first ? request : null;
         if (aligning) {
           if (controls.turn.lengthSq() > 0 || !nodes.length || ship.mode === 'hover' || ship.mode === 'landed') {

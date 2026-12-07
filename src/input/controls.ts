@@ -16,6 +16,7 @@ const dead = (v: number) => (Math.abs(v) < DEAD ? 0 : (v - Math.sign(v) * DEAD) 
  * Fills c from the keys (and the mouse stick, if given).
  * Hover / landed: keys move the ship, the stick turns it (x) and moves it forward and back (y).
  * Flight and full control: the stick is a pilot's stick, x rolls, pulling back raises the nose.
+ * The throttle stays 0 here: in flight it is the ship's set level, stepped by the caller.
  */
 export function readControls(mode: Mode, isDown: (code: string) => boolean, b: Bindings, stick: Stick | null, invert: boolean, c: Controls): Controls {
   const k = (a: Action) => (isDown(b[a]) ? 1 : 0);
@@ -32,7 +33,7 @@ export function readControls(mode: Mode, isDown: (code: string) => boolean, b: B
     c.move.set(k('hRight') - k('hLeft'), k('hUp') - k('hDown'), clamp(k('hFwd') - k('hBack') - sy, -1, 1));
     c.turn.y = clamp(k('hTurnRight') - k('hTurnLeft') + sx, -1, 1);
   } else if (mode === 'flight') {
-    c.throttle = k('fThrust') - k('fReverse');
+    // the throttle is a set level that stays (src/input/throttle.ts); the caller fills it in
     c.turn.set(
       clamp(k('fPitchUp') - k('fPitchDown') + sy, -1, 1),
       k('fYawRight') - k('fYawLeft'),
@@ -61,12 +62,12 @@ export function modeRequest(mode: Mode, toggleFlight: boolean, toggleFull: boole
 export function hintFor(mode: Mode, b: Bindings, mouse: boolean, name: (code: string) => string): string {
   const n = (a: Action) => name(b[a]);
   const pair = (a: Action, z: Action) => `${n(a)}/${n(z)}`;
-  const nav = `${n('target')} Ziel · ${n('autopilot')} Autopilot (ohne Ziel in der Luft: Kurs halten) · ${n('matchTarget')} Abgleich · ${n('warpDown')} ${n('warpUp')} Zeit · ${n('map')} Karte (Klick auf die Bahn: Manöver) · ${n('alignNode')} aufs Manöver ausrichten · ${n('toggleNavball')} Navball · ${n('cameraMode')} Kamera`;
+  const nav = `${n('target')} Ziel · ${n('autopilot')} Autopilot (ohne Ziel in der Luft: Kurs halten) · ${n('matchTarget')} Abgleich · ${n('warpDown')} ${n('warpUp')} Zeit · ${n('map')} Karte (Klick auf die Bahn: Manöver) · ${n('alignNode')} aufs Manöver ausrichten · ${n('cameraMode')} Kamera`;
   const general = `${n('toggleFlight')} ${mode === 'flight' ? 'Schweben' : mode === 'landed' ? 'Abheben' : 'Flug'} · ${n('toggleFull')} Ganzkontrolle · ${n('brake')} bremsen · ${n('board')} aussteigen (im All) · ${nav}`;
-  if (mode === 'landed') return `${n('hUp')} senkrecht abheben · ${n('toggleFlight')} rollen · ${n('toggleFull')} Ganzkontrolle · ${n('target')} Ziel · ${n('warpDown')} ${n('warpUp')} Zeit · ${n('map')} Karte · ${n('board')} aussteigen · ${n('rescue')} Notruf`;
+  if (mode === 'landed') return `${n('hUp')} senkrecht abheben · ${n('toggleFlight')} rollen · ${n('toggleFull')} Ganzkontrolle · ${n('target')} Ziel · ${n('warpDown')} ${n('warpUp')} Zeit · ${n('map')} Karte · ${n('board')} aussteigen`;
   if (mode === 'hover')
     return `${n('hFwd')}${n('hLeft')}${n('hBack')}${n('hRight')} bewegen · ${pair('hUp', 'hDown')} hoch/runter · ${pair('hTurnLeft', 'hTurnRight')} drehen${mouse ? ' · Maus drehen/vor' : ''} · ${general}`;
   if (mode === 'flight')
-    return `${pair('fThrust', 'fReverse')} Schub · ${pair('fPitchDown', 'fPitchUp')} nicken · ${pair('fYawLeft', 'fYawRight')} gieren · ${pair('fRollLeft', 'fRollRight')} rollen${mouse ? ' · Maus Knüppel' : ''} · ${general}`;
+    return `${pair('fThrust', 'fReverse')} Schubstufe · ${n('throttleFull')} voll · ${n('throttleCut')} null · ${pair('fPitchDown', 'fPitchUp')} nicken · ${pair('fYawLeft', 'fYawRight')} gieren · ${pair('fRollLeft', 'fRollRight')} rollen${mouse ? ' · Maus Knüppel' : ''} · ${general}`;
   return `${n('gPitchDown')}${n('gYawLeft')}${n('gPitchUp')}${n('gYawRight')}${n('gRollLeft')}${n('gRollRight')} drehen · ${n('gFwd')}${n('gLeft')}${n('gBack')}${n('gRight')}${n('gUp')}${n('gDown')} bewegen · ${general}`;
 }

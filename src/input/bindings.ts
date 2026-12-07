@@ -10,7 +10,7 @@ export type Action =
   // hover
   | 'hFwd' | 'hBack' | 'hLeft' | 'hRight' | 'hUp' | 'hDown' | 'hTurnLeft' | 'hTurnRight'
   // flight
-  | 'fThrust' | 'fReverse' | 'fPitchDown' | 'fPitchUp' | 'fYawLeft' | 'fYawRight' | 'fRollLeft' | 'fRollRight'
+  | 'fThrust' | 'fReverse' | 'throttleFull' | 'throttleCut' | 'fPitchDown' | 'fPitchUp' | 'fYawLeft' | 'fYawRight' | 'fRollLeft' | 'fRollRight'
   // full control
   | 'gPitchDown' | 'gPitchUp' | 'gYawLeft' | 'gYawRight' | 'gRollLeft' | 'gRollRight'
   | 'gFwd' | 'gBack' | 'gLeft' | 'gRight' | 'gUp' | 'gDown';
@@ -18,10 +18,10 @@ export type Action =
 export type Bindings = Record<Action, string>;
 
 export const DEFAULT_BINDINGS: Bindings = {
-  toggleFlight: 'Space', toggleFull: 'KeyV', brake: 'KeyF', rescue: 'KeyN', centerStick: 'KeyP', latch: 'CapsLock', toggleNavball: 'KeyC', toggleHints: 'KeyH', quickSave: 'F5', quickLoad: 'F9', cameraMode: 'KeyX', devPanel: 'F2', board: 'KeyZ',
+  toggleFlight: 'Space', toggleFull: 'KeyV', brake: 'KeyF', rescue: '', centerStick: 'KeyP', latch: 'CapsLock', toggleNavball: '', toggleHints: 'KeyH', quickSave: 'F5', quickLoad: 'F9', cameraMode: 'KeyX', devPanel: 'F2', board: 'KeyZ',
   map: 'KeyM', mapNext: 'Tab', target: 'KeyT', autopilot: 'KeyR', matchTarget: 'KeyG', navRef: 'KeyB', warpUp: 'Period', warpDown: 'Comma', alignNode: 'Enter',
   hFwd: 'KeyW', hBack: 'KeyS', hLeft: 'KeyA', hRight: 'KeyD', hUp: 'ShiftLeft', hDown: 'ControlLeft', hTurnLeft: 'KeyQ', hTurnRight: 'KeyE',
-  fThrust: 'ShiftLeft', fReverse: 'ControlLeft', fPitchDown: 'KeyW', fPitchUp: 'KeyS', fYawLeft: 'KeyA', fYawRight: 'KeyD', fRollLeft: 'KeyQ', fRollRight: 'KeyE',
+  fThrust: 'ShiftLeft', fReverse: 'ControlLeft', throttleFull: 'KeyY', throttleCut: 'KeyN', fPitchDown: 'KeyW', fPitchUp: 'KeyS', fYawLeft: 'KeyA', fYawRight: 'KeyD', fRollLeft: 'KeyQ', fRollRight: 'KeyE',
   gPitchDown: 'KeyW', gPitchUp: 'KeyS', gYawLeft: 'KeyA', gYawRight: 'KeyD', gRollLeft: 'KeyQ', gRollRight: 'KeyE',
   gFwd: 'KeyI', gBack: 'KeyK', gLeft: 'KeyJ', gRight: 'KeyL', gUp: 'KeyU', gDown: 'KeyO',
   aFwd: 'KeyW', aBack: 'KeyS', aLeft: 'KeyA', aRight: 'KeyD', aJump: 'Space', aUp: 'ShiftLeft', aDown: 'ControlLeft', aTurnLeft: 'KeyQ', aTurnRight: 'KeyE',
@@ -34,12 +34,12 @@ export const GROUPS: { title: string; actions: [Action, string][] }[] = [
       ['toggleFlight', 'Abheben · Schweben ⇄ Flug'],
       ['toggleFull', 'Ganzkontrolle an/aus'],
       ['brake', 'Bremsen (relativ zum Planeten)'],
-      ['rescue', 'Notruf: zurück zum Landeplatz'],
+      ['rescue', 'Notruf: zurück zum Landeplatz (auch Knopf SOS)'],
       ['board', 'Aussteigen (gelandet oder im All) · Einsteigen (nah am Schiff)'],
       ['cameraMode', 'Kamera: festgebunden → mitgeführt → Normalkamera → Freikamera · zu Fuß: 1. ⇄ 3. Person'],
       ['centerStick', 'Maus-Knüppel zentrieren'],
       ['latch', 'Gedrückte Tasten festhalten · allein: loslassen'],
-      ['toggleNavball', 'Navball ein/aus'],
+      ['toggleNavball', 'Navball ein/aus (auch Knopf am Navball)'],
       ['toggleHints', 'Tastenhinweise auf/zu'],
       ['quickSave', 'Schnellspeichern'],
       ['quickLoad', 'Schnellladen'],
@@ -70,7 +70,7 @@ export const GROUPS: { title: string; actions: [Action, string][] }[] = [
   {
     title: 'Flug',
     actions: [
-      ['fThrust', 'Schub vorwärts'], ['fReverse', 'Schub rückwärts'], ['fPitchDown', 'Nicken: Nase runter'], ['fPitchUp', 'Nicken: Nase hoch'],
+      ['fThrust', 'Schubstufe hoch'], ['fReverse', 'Schubstufe runter (unter null: rückwärts)'], ['throttleFull', 'Schubstufe voll'], ['throttleCut', 'Schubstufe null'], ['fPitchDown', 'Nicken: Nase runter'], ['fPitchUp', 'Nicken: Nase hoch'],
       ['fYawLeft', 'Gieren links'], ['fYawRight', 'Gieren rechts'], ['fRollLeft', 'Rollen links'], ['fRollRight', 'Rollen rechts'],
     ],
   },
@@ -117,6 +117,7 @@ export async function loadKeyLayout(): Promise<void> {
 
 /** short readable name of a key code */
 export function keyName(code: string): string {
+  if (!code) return '–';
   if (NAMES[code]) return NAMES[code];
   const shown = layout?.get(code);
   if (shown && (code.startsWith('Key') || code.startsWith('Digit'))) return shown.toUpperCase();
@@ -124,4 +125,34 @@ export function keyName(code: string): string {
   if (code.startsWith('Digit')) return code.slice(5);
   if (code.startsWith('Numpad')) return 'Num ' + code.slice(6);
   return code;
+}
+
+/** where an action works: two actions may share a key only if they never work at the same time */
+export type Context = 'hover' | 'flight' | 'full' | 'foot';
+const SHIP: Context[] = ['hover', 'flight', 'full'];
+const ALL: Context[] = [...SHIP, 'foot'];
+const SHIP_ONLY = new Set<Action>(['toggleFlight', 'toggleFull', 'brake', 'centerStick', 'autopilot', 'matchTarget', 'navRef', 'alignNode']);
+
+export function contextsOf(a: Action): Context[] {
+  if (/^h[A-Z]/.test(a)) return ['hover'];
+  if (/^f[A-Z]/.test(a) || a === 'throttleFull' || a === 'throttleCut') return ['flight'];
+  if (/^g[A-Z]/.test(a)) return ['full'];
+  if (/^a[A-Z]/.test(a)) return ['foot'];
+  return SHIP_ONLY.has(a) ? SHIP : ALL;
+}
+
+const LABEL = new Map<Action, string>(GROUPS.flatMap((g) => g.actions.map(([a, l]) => [a, `${g.title}: ${l}`] as [Action, string])));
+export const labelOf = (a: Action): string => LABEL.get(a) ?? a;
+
+/** for each action, the others on the same key that work at the same time (unbound keys never clash) */
+export function clashes(b: Bindings): Map<Action, Action[]> {
+  const out = new Map<Action, Action[]>();
+  const actions = Object.keys(b) as Action[];
+  for (const a of actions) {
+    if (!b[a]) continue;
+    const ca = contextsOf(a);
+    const with_ = actions.filter((o) => o !== a && b[o] && normalizeCode(b[o]) === normalizeCode(b[a]) && contextsOf(o).some((c) => ca.includes(c)));
+    if (with_.length) out.set(a, with_);
+  }
+  return out;
 }

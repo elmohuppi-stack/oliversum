@@ -1,5 +1,5 @@
 // Start and pause menu with the settings (input, key bindings, sound and music) and the saved games.
-import { DEFAULT_BINDINGS, GROUPS, keyName, type Action } from '../input/bindings';
+import { DEFAULT_BINDINGS, GROUPS, clashes, keyName, labelOf, type Action } from '../input/bindings';
 import type { Input } from '../input/input';
 import { fileName, parseSave, type SaveGame, type SaveStore } from '../save';
 import { saveSettings, type Settings } from '../settings';
@@ -252,15 +252,15 @@ export class Menu {
       );
     }
 
-    this.panel.append(el('h2', { textContent: 'Tasten' }), el('p', { className: 'note', textContent: 'Auf eine Taste klicken, dann die neue Taste drücken. Esc bricht ab.' }));
+    this.panel.append(el('h2', { textContent: 'Tasten' }), el('p', { className: 'note', textContent: 'Auf eine Taste klicken, dann die neue Taste drücken. Esc bricht ab, Entf macht die Belegung frei. Rot: dieselbe Taste gilt zur selben Zeit für zwei Dinge. Auf verschiedene Lagen (Schweben, Flug, Ganzkontrolle, zu Fuß) darf eine Taste Verschiedenes tun.' }));
+    const clash = clashes(s.bindings);
     for (const group of GROUPS) {
       const table = el('div', { className: 'keys' });
-      const used = new Map<string, number>();
-      for (const [a] of group.actions) used.set(s.bindings[a], (used.get(s.bindings[a]) ?? 0) + 1);
       for (const [action, label] of group.actions) {
         const code = s.bindings[action];
-        const btn = el('button', { className: 'key' + ((used.get(code) ?? 0) > 1 ? ' clash' : ''), textContent: keyName(code) });
-        btn.title = (used.get(code) ?? 0) > 1 ? 'Diese Taste ist in der Gruppe doppelt belegt' : '';
+        const other = clash.get(action);
+        const btn = el('button', { className: 'key' + (other ? ' clash' : ''), textContent: keyName(code) });
+        btn.title = other ? `Gleiche Taste, gilt zur selben Zeit: ${other.map(labelOf).join(' · ')}` : '';
         btn.addEventListener('click', () => this.rebind(action, btn));
         table.append(el('span', { textContent: label }), btn);
       }
@@ -294,7 +294,7 @@ export class Menu {
     this.input.grab = (code) => {
       this.input.grab = null;
       if (code !== 'Escape') {
-        this.settings.bindings[action] = code;
+        this.settings.bindings[action] = code === 'Delete' ? '' : code;
         this.changed();
       }
       this.render();

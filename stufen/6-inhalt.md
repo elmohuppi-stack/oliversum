@@ -51,3 +51,14 @@ Beim Spieler lag eine eigene Kopie des Standard-Systems von vor Kiesel im Browse
 - **Maus vertikal umgedreht:** Maus runter heißt Kamera runter, Maus rechts heißt Kamera rechts. Das gilt für die Schiffskamera, die 3. Person zu Fuß und die Karte. Die 1. Person zu Fuß bleibt beim Üblichen: Maus runter heißt runterschauen.
 - **Vier Kameras** mit X: festgebunden → mitgeführt → **Normalkamera** (die bisherige „freie“, waagerecht zum Horizont) → **Freikamera** (neu). Die Freikamera hat kein Oben und Unten, wie ein orientierungsloser Astronaut. Die Maus dreht sie um ihre eigenen Achsen, über jeden Pol hinweg, und sie behält ihre Lage im Raum, egal was Schiff und Planet tun.
 - **0.6.3:** Die festgebundene Kamera bleibt, wo die Maus sie hinsetzt, relativ zum Schiff. Sie schwingt nicht mehr zurück und lässt sich rundum stellen, bis kurz vor senkrecht über oder unter das Schiff.
+
+### Zwischendurch 0.6.4: Schubstufe und Tasten
+
+Vorbereitung für das modulare Schiff, Entscheidungen in [plan.md](../plan.md) Abschnitt 5.
+
+- **Schubstufe wie KSP** (`src/input/throttle.ts`): Im Flug verstellen Shift und Strg eine Stufe, die stehen bleibt (in 1 s von 0 auf 100 %). Y (deutsch: Z) setzt voll, N auf null. Durch null hindurch hält sie einmal an, erst ein neuer Druck geht rückwärts. Die Anzeige zeigt „Schub · Stufe 40 %“. Schweben, Landen und Ganzkontrolle setzen die Stufe auf null, ebenso Autopilot und Kurs halten beim Start.
+- **Zeitraffer** nur mit Stufe null; eine laufende Stufe beendet ihn. Der Autopilot bricht nur ab, wenn man Schubtasten drückt, nicht wegen einer stehenden Stufe.
+- **Gelandet im Flugmodus** (rollen) parkt das Schiff erst mit Stufe null.
+- **Notruf** als Knopf SOS neben der Navball, mit Nachfrage (zweimal drücken), weil er den Flug verwirft. Notruf und Navball haben keine Taste mehr; wer sie noch auf N und C hatte, verliert sie beim Laden, sonst stieße N mit „Schub null“ zusammen.
+- **Konfliktprüfung über alle Gruppen** (`clashes` in `src/input/bindings.ts`): Jede Aktion gilt in bestimmten Lagen (Schweben, Flug, Ganzkontrolle, zu Fuß). Rot wird eine Taste nur, wenn zwei Aktionen sie in derselben Lage brauchen; Shift darf also beim Schweben steigen und im Flug die Stufe heben. Entf macht eine Belegung frei. Ein Test prüft, dass die Standardtasten nie zusammenstoßen.
+- **Noch nicht:** Ziffern 1–0 als Aktionsgruppen und die Alt-Ebene kommen mit den ersten Modulen.

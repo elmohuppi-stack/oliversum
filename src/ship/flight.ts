@@ -75,6 +75,8 @@ export interface ShipState {
   nacelle: number;
   /** 0..1: how hard the two big engines push */
   engine: number;
+  /** the set throttle level in flight, −1 (full reverse) … 1, as in KSP: it stays until changed */
+  throttle: number;
   /** linear acceleration from the small manoeuvring thrusters, ship frame (m/s²) */
   rcs: Vector3;
   /** the manoeuvring thrusters are switched on (the RCS button); off, only the flaps turn the ship */
@@ -189,6 +191,7 @@ export function landedAt(p: PlanetDef, spec: ShipSpec, upDir: Vector3, heading: 
     control: new Vector3(),
     nacelle: Math.PI / 2,
     engine: 0,
+    throttle: 0,
     rcs: new Vector3(),
     rcsOn: true,
     flaps: new Vector3(),

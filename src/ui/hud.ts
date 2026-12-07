@@ -68,6 +68,7 @@ export class Hud {
   private camR = new Vector3();
   private camU = new Vector3();
   private thrust = $('hThrustBar');
+  private level = $('hLevel');
   private air = $('hAir');
   private fuelK = $('hFuelK');
   private fuelBar = $('hFuelBar');
@@ -226,6 +227,8 @@ export class Hud {
     else if (!o.bound) this.apPe.textContent = `Flucht · ${fmtDist(o.periapsis - sea)}`;
     else this.apPe.textContent = `${fmtDist(o.apoapsis - sea)} · ${fmtDist(o.periapsis - sea)}`;
     this.hull.forEach((el, i) => el.classList.toggle('off', i >= s.hull));
+    this.level.textContent = !foot && s.mode === 'flight'
+      ? `· Stufe ${Math.round(Math.abs(s.throttle) * 100)} %${s.throttle < 0 ? ' rückwärts' : ''}` : '';
     if (foot) {
       this.thrust.style.width = `${Math.min(100, foot.thrust * 100)}%`;
       this.air.textContent = '';

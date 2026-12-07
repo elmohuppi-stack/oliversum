@@ -12,9 +12,9 @@ describe('default keys', () => {
     expect(c.throttle).toBe(0);
   });
 
-  it('flight: Shift thrust, W nose down, A yaw left, E roll right', () => {
+  it('flight: W nose down, A yaw left, E roll right; Shift leaves the throttle to its level', () => {
     const c = readControls('flight', keys('ShiftLeft', 'KeyW', 'KeyA', 'KeyE'), DEFAULT_BINDINGS, null, false, noControls());
-    expect(c.throttle).toBe(1);
+    expect(c.throttle).toBe(0);
     expect(c.turn.toArray()).toEqual([-1, -1, 1]);
     expect(c.move.length()).toBe(0);
   });
