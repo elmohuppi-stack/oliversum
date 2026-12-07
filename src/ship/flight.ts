@@ -251,6 +251,9 @@ export function step(s: ShipState, c: Controls, p: PlanetDef, spec: ShipSpec, dt
   s.altitude = s.pos.length() - surfaceRadius(p, up);
   const overWater = s.altitude < groundAlt - 1e-6;
   const thrust = s.thrust;
+  // the hover and main engines can breathe air; reverse and sideways thrust come from the manoeuvring
+  // thrusters, which always burn rocket fuel
+  let engine = 0, rcs = 0;
   ctrl.set(0, 0, 0); // ship frame
   wB.copy(s.spin).applyQuaternion(qInv);
   shipUp.set(0, 1, 0).applyQuaternion(s.rot);
@@ -316,27 +319,35 @@ export function step(s: ShipState, c: Controls, p: PlanetDef, spec: ShipSpec, dt
         .sub(wB)
         .multiplyScalar(4);
     }
-    if (s.mode === 'flight') tb.set(0, 0, c.throttle > 0 ? c.throttle * mainMax : c.throttle * rcsMax);
-    else
+    if (s.mode === 'flight') {
+      tb.set(0, 0, c.throttle > 0 ? c.throttle * mainMax : c.throttle * rcsMax);
+      if (c.throttle > 0) engine = tb.z;
+      else rcs = -tb.z;
+    } else {
       tb.set(
         -c.move.x * rcsMax,
         c.move.y > 0 ? c.move.y * hoverMax : c.move.y * rcsMax,
         c.move.z > 0 ? c.move.z * mainMax : c.move.z * rcsMax,
       );
+      engine = Math.hypot(Math.max(0, tb.y), Math.max(0, tb.z));
+      rcs = Math.hypot(tb.x, Math.min(0, tb.y), Math.min(0, tb.z));
+    }
     thrust.copy(tb).applyQuaternion(s.rot);
   }
   limitControl(ctrl, spec);
   if (s.stun > 0) ctrl.multiplyScalar(0.12);
   s.control.copy(ctrl);
 
-  const engine = thrust.length();
-  let rcs = 0;
+  if (s.mode === 'hover') engine = thrust.length();
+  // turning: the thrusters push at their lever arm; per axis angular acceleration · (inertia / mass) / arm
+  rcs += (Math.abs(ctrl.x) * spec.inertia.x + Math.abs(ctrl.y) * spec.inertia.y + Math.abs(ctrl.z) * spec.inertia.z) / spec.rcsArm;
   if (c.match && s.mode !== 'landed') {
     tmp.copy(s.vel).sub(c.matchVel);
     const v = tmp.length();
     if (v > 1e-3) {
-      rcs = Math.min(rcsMax, v / dt);
-      thrust.addScaledVector(tmp, -rcs / v);
+      const brake = Math.min(rcsMax, v / dt);
+      thrust.addScaledVector(tmp, -brake / v);
+      rcs += brake;
     }
   }
 
@@ -351,7 +362,11 @@ export function step(s: ShipState, c: Controls, p: PlanetDef, spec: ShipSpec, dt
     if (!opts.infiniteFuel) {
       const had = s.fuel > 0;
       s.fuel = Math.max(0, s.fuel - b.used);
-      if (b.given < 1) thrust.multiplyScalar(b.given);
+      if (b.given < 1) {
+        thrust.multiplyScalar(b.given);
+        ctrl.multiplyScalar(b.given);
+        s.control.copy(ctrl);
+      }
       if (had && s.fuel === 0) ev.push({ type: 'empty' });
     }
   }

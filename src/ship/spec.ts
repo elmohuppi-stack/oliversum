@@ -26,6 +26,8 @@ export interface ShipSpec {
   /** flight: main engine forward, manoeuvring thrusters in every other direction, m/s² */
   mainAccel: number;
   rcsAccel: number;
+  /** lever arm of the manoeuvring thrusters that turn the ship, m: turning costs fuel through it */
+  rcsArm: number;
   /** moments of inertia per unit mass around the ship axes x (pitch), y (yaw), z (roll), m² */
   inertia: Vector3;
   /** most angular acceleration the attitude control can give per axis (pitch, yaw, roll), rad/s² */
@@ -85,6 +87,7 @@ export const FALKE: ShipSpec = {
   thrustVectoring: 0.35,
   mainAccel: 20,
   rcsAccel: 8,
+  rcsArm: 5,
   destroySpeed: 30,
   waterHitSpeed: 15,
   waterDestroySpeed: 40,
