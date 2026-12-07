@@ -14,7 +14,8 @@ function capture() {
   for (const size of Object.keys(SIZE_SCALE) as PlanetSize[]) {
     const sys = standardSystem(size);
     const sun = sys.sun.def;
-    const planets = sys.bodies.map((b) => {
+    // the planets only: moons came later (Kiesel, 7.12.2026) and must not change them
+    const planets = sys.bodies.filter((b) => b.parent === sys.sun).map((b) => {
       const p = b.def;
       const r = rng(4242);
       const dirs = Array.from({ length: SAMPLES }, () => randDir(r));

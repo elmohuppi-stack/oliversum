@@ -8,6 +8,7 @@
 import {
   AmbientLight, BufferAttribute, BufferGeometry, Color, Group, Line, LineBasicMaterial, LineLoop, Mesh, MeshBasicMaterial,
   MeshLambertMaterial, PerspectiveCamera, PointLight, Scene, SphereGeometry, Vector3, type WebGLRenderer,
+  Object3D,
 } from 'three';
 import { orbitFromState, period } from '../orbit/kepler';
 import { setBurn, type ManeuverNode, type NodeInfo, type Plan } from '../orbit/maneuver';
@@ -15,7 +16,7 @@ import type { Segment } from '../orbit/predict';
 import { positionAt, type Body, type StarSystem } from '../systems/standard';
 import { clamp } from '../world/noise';
 
-const COLOR: Record<string, number> = { sun: 0xffc860, home: 0x4f9a5a, glut: 0xb0482a, duene: 0xd09a5e, frost: 0xdde8f2 };
+const COLOR: Record<string, number> = { sun: 0xffc860, home: 0x4f9a5a, glut: 0xb0482a, duene: 0xd09a5e, frost: 0xdde8f2, kiesel: 0x8f8b86 };
 const SEG_COLOR = [0x5fe0ff, 0xffb04a, 0xc78bff, 0x9fffb0];
 /** the path after a maneuver node */
 const PLAN_COLOR = [0xffe066, 0xff9a4a, 0xff7ad0, 0x9fffb0];
@@ -109,6 +110,7 @@ export class MapView {
   private fields: HTMLInputElement[] = [];
   private nodeHead!: HTMLDivElement;
   private down: { x: number; y: number } | null = null;
+  private moonRings: { ring: Object3D; parent: Body }[] = [];
 
   constructor(private sys: StarSystem, private onTarget: (b: Body | null) => void, canvas: HTMLElement, private api: NodeApi) {
     this.scene.background = new Color(0x02030a);
@@ -123,7 +125,10 @@ export class MapView {
       if (b !== sys.sun) {
         g.add(circle(b.def.soi, 0x6a8aaa, 0.35, 128));
         if (b.def.atmosphere) g.add(circle(b.def.radius + (b.def.seaLevel ?? 0) + b.def.atmosphere.top, 0xff5a4a, 0.45, 96));
-        this.root.add(circle(b.orbit!.a, 0x3a5a7a, 0.55));
+        // a moon's orbit goes with its planet
+        const ring = circle(b.orbit!.a, 0x3a5a7a, 0.55);
+        this.root.add(ring);
+        if (b.parent && b.parent !== sys.sun) this.moonRings.push({ ring, parent: b.parent });
       }
       this.root.add(g);
       this.bodyMeshes.set(b, g);
@@ -546,6 +551,7 @@ export class MapView {
     // floating origin: the focus sits at the render origin
     this.root.position.copy(this.focusPos).negate();
     for (const [b, g] of this.bodyMeshes) g.position.copy(b.position);
+    for (const m of this.moonRings) m.ring.position.copy(m.parent.position);
     this.camera.position.set(
       Math.cos(this.pitch) * Math.sin(this.yaw) * this.distance,
       Math.sin(this.pitch) * this.distance,

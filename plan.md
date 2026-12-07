@@ -84,7 +84,7 @@ Die Tabelle gilt für die Größe „Groß“; „Mittel“ (×0,35) und „Klei
 | Sonne | Stern | 5 000 m | – | leuchtend, zu nah heran beschädigt das Schiff |
 | Glutstein | Vulkanplanet | 1 100 m | 20 km | Lavaseen, drei Vulkane, rauchige Atmosphäre |
 | Grünhafen | Heimatplanet | 2 600 m | 42 km | Meere, Wälder, Berge, Landeplatz mit Tankstation, Wohnkuppeln, Antenne |
-| Kiesel | Mond von Grünhafen | 550 m | 6,5 km um Grünhafen | Kraterlandschaft |
+| Kiesel | Mond von Grünhafen | 550 m | 15 km um Grünhafen | Kraterlandschaft, 0,4 m/s² (gebaut 0.6.0, Bahn weiter außen als zuerst gedacht, siehe [stufen/6-inhalt.md](stufen/6-inhalt.md)) |
 | Dünenkamm | Wüstenplanet | 2 000 m | 62 km | Tafelberge mit Gesteinsschichten, Canyons, Dünenfelder |
 | Frostkern | Eisplanet | 1 700 m | 82 km | Gletscherspalten, Eisnadeln, sechs Geysire |
 | Ringfels | Ringplanet | 2 400 m | 105 km | Hochebenen, Ringsystem mit Lücke |
@@ -96,7 +96,7 @@ Die Tabelle gilt für die Größe „Groß“; „Mittel“ (×0,35) und „Klei
 - Haken 2: Große Außenplaneten kosten Leistung. „Ein kleines bisschen größer“ (26 km) ruckelt in Bodennähe schon leicht (Messung in Abschnitt 9). Außenplaneten deutlich über 3 km Radius brauchen vorher den Umbau, bei dem das Gelände in einem Web Worker entsteht.
 - Ob man von einem Körper zu Fuß abhüpfen kann, hängt nicht von der Größe des Systems ab, sondern von der Fluchtgeschwindigkeit v = √(2·g·r) des einzelnen Körpers. Grünhafen bei „Groß“: etwa 216 m/s. Kiesel (550 m) bräuchte etwa 0,02 m/s² Schwerkraft, damit man mit 5 m/s davonspringt. Dafür muss die Regel „Schwerkraft am Boden 5–12 m/s²“ für kleine Monde und Asteroiden fallen.
 
-**Ringe und ein dichter Asteroidengürtel** verbinden klein und groß: Weltraumspielplatz und Outer Wilds mit Rohstoffsammeln und KSP. Tausende Brocken lassen sich mit Instancing zeichnen, Kollision braucht nur die Brocken nahe am Schiff. Auf Brocken mit 20 m Radius entsteht das Spielplatz-Gefühl von selbst. Echte Gürtel sind fast leer, ein dichter ist eine bewusste Spiel-Entscheidung. Abbau setzt Rohstoffe und Inventar voraus. Ringfels, Kiesel und Wanderer stehen in der Tabelle, sind aber noch nicht gebaut.
+**Ringe und ein dichter Asteroidengürtel** verbinden klein und groß: Weltraumspielplatz und Outer Wilds mit Rohstoffsammeln und KSP. Tausende Brocken lassen sich mit Instancing zeichnen, Kollision braucht nur die Brocken nahe am Schiff. Auf Brocken mit 20 m Radius entsteht das Spielplatz-Gefühl von selbst. Echte Gürtel sind fast leer, ein dichter ist eine bewusste Spiel-Entscheidung. Abbau setzt Rohstoffe und Inventar voraus. Kiesel ist gebaut (0.6.0), Ringfels und Wanderer stehen in der Tabelle, sind aber noch nicht gebaut.
 
 ## 4. Schwerkraft und Bahnen
 
@@ -283,7 +283,7 @@ Jede Stufe bekommt vor dem Bauen einen eigenen, kurzen Plan.
    5. ✅ **System als Daten und Generator als Werkzeug** (neu geordnet am 7. Dezember 2026): Ein System ist reine Daten (Körper, Parameter, Seed). Dazu ein Entwickler-Panel mit Reglern, Schlössern je Parameter, einem Würfel-Knopf und der Prüfung auf unmögliche Systeme. Kein Hauptmenü, keine schematische Ansicht, kein Anmalen. Plan: [stufen/3-5-system-als-daten.md](stufen/3-5-system-als-daten.md).
 4. ✅ **Treibstoff** (7. Dezember 2026): Masse, Schub und Verbrauch in der Spec, Tank mit etwa 1 200 m/s, Raketengleichung, Anzeige, luftatmender Antrieb automatisch je nach Luft, Auftanken auf dem Landeplatz daheim, Einstellung für endlosen Treibstoff. Plan und Messwerte: [stufen/4-treibstoff.md](stufen/4-treibstoff.md).
 5. ✅ **Astronaut zu Fuß, mit Jetpack** (vorgezogen, 7. Dezember 2026): Ein- und Aussteigen (gelandet und im All), Gehen und Springen auf der Kugel mit Griff je nach Schwerkraft, Wände ab 0,5 m, Jetpack mit 150 m/s aus dem Schiffstank, 1. und 3. Person mit X. Feinere Detailstufen fürs Gelände wandern in Stufe 6. Plan und Stand: [stufen/5-astronaut.md](stufen/5-astronaut.md). Teil 2 (0.5.2): Astronaut als starrer Körper, der umfällt und aufsteht, Zusammenstöße mit dem Falken und zwischen Schiffen, Unterbau für mehrere Schiffe. 0.5.3: Die Triebwerke drehen sich rundum in 1 s je halbe Drehung und schieben vor, zurück, hoch und runter. Kleine Steuerdüsen mit Flammen übernehmen Seitenschub und Drehen. 0.5.4: Klappen an Flügeln und Leitwerk drehen in der Luft kostenlos, ein RCS-Knopf neben dem Navball schaltet die Steuerdüsen ab. 0.5.5: Außenflügel sitzen an den Gondeln und drehen mit (Auftrieb, Widerstand, Form), halbe Drehung in 0,5 s, auch im Schweben spürbar.
-6. **Inhalt des Standard-Systems** (das Wichtigste): innen kleine Monde (Kiesel, zum Abhüpfen), außen größere Planeten (vorher Gelände im Worker), Ringfels mit Ringen, ein dichter Asteroidengürtel, Wanderer. Orte als Lockrufe, Logbuch der Orte. Tag und Nacht mit der Drehung der Planeten.
+6. **Inhalt des Standard-Systems** (das Wichtigste, in Arbeit, Plan und Stand: [stufen/6-inhalt.md](stufen/6-inhalt.md); 0.6.0: Monde und Kiesel): innen kleine Monde (Kiesel, zum Abhüpfen), außen größere Planeten (vorher Gelände im Worker), Ringfels mit Ringen, ein dichter Asteroidengürtel, Wanderer. Orte als Lockrufe, Logbuch der Orte. Tag und Nacht mit der Drehung der Planeten.
 7. **Module für den Falken:** Tanks, Triebwerke, Scanner; Masse, Schwerpunkt und Trägheit als Summe der Teile.
 8. **Stationen, Rohstoffe, Herstellung**, Aufträge als Beiwerk.
 9. **Später:** Hauptmenü mit Systemliste, Trennung von Standard und Multiversum, schematische Bau-Ansicht, Oberfläche anmalen, ferne Sterne als Inseln mit Reisen langsamer als das Licht, eigene Basen, freier Schiffbau aus Teilen.
@@ -303,7 +303,7 @@ Jede Stufe bekommt vor dem Bauen einen eigenen, kurzen Plan.
 | 2 | Wie groß ist der Tank? | vorerst großzügig, etwa 1 200 m/s (7. Dezember 2026); ~450 m/s wäre „knapp ein Nachbarplanet“, ~750 m/s „hin und zurück“ |
 | 3 | Was kostet die Reise zu anderen Sternen, damit die Entfernung zählt? | offen: kein Rückweg, nur das Mitgenommene, die Heimat verändert sich |
 | 4 | Wie reist man zu anderen Sternen, langsamer als das Licht? | offen; erst wenn das Standard-System spielbar ist |
-| 5 | Wie klein dürfen Monde und Asteroiden werden, und darf ihre Schwerkraft unter 5 m/s² fallen? | Vorschlag: ja, für Körper zum Abhüpfen |
+| 5 | Wie klein dürfen Monde und Asteroiden werden, und darf ihre Schwerkraft unter 5 m/s² fallen? | **ja** (7. Dezember 2026): Kiesel hat 0,4 m/s², der Jetpack bringt in die Umlaufbahn |
 | 6 | Astronaut in der Ich-Perspektive oder von außen? | **beides**, X wechselt (7. Dezember 2026) |
 | 8 | Soll der Jetpack auf Grünhafen abheben (wie Outer Wilds) oder nur auf leichteren Körpern (wie KSP)? | vorerst KSP: 8 m/s² gegen 9 m/s² auf Grünhafen, der Heimatplanet gehört dem Schiff |
 | 7 | Wie groß werden die äußeren Planeten? | offen; über 3 km Radius erst nach dem Gelände-Umbau |

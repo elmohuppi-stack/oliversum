@@ -3,6 +3,7 @@
 // influence, and changes the frame like the game does. Pure: no DOM, no WebGL.
 import type { Vector3 } from 'three';
 import { setTime, type Body, type StarSystem } from '../systems/standard';
+import { soiStep } from '../systems/system';
 import { switchFrame } from './frames';
 import { propagate } from './kepler';
 
@@ -23,8 +24,6 @@ export interface CoastResult {
  * Stops early when the ship would come down among the mountains or enter an atmosphere.
  */
 export function coast(sys: StarSystem, body: Body, pos: Vector3, vel: Vector3, t: number, dt: number): CoastResult {
-  const minSoi = Math.min(...sys.bodies.map((b) => b.def.soi));
-  const maxPlanetSpeed = Math.max(...sys.bodies.map((b) => b.orbit!.a * b.orbit!.n));
   const end = t + dt;
   const switched: Body[] = [];
   const r1 = pos.clone(), v1 = vel.clone();
@@ -32,7 +31,7 @@ export function coast(sys: StarSystem, body: Body, pos: Vector3, vel: Vector3, t
     const mu = body.def.gm;
     const rl = pos.length(), vl = vel.length();
     let h = 0.02 * Math.min(rl / Math.max(vl, 1e-3), Math.sqrt((rl * rl * rl) / mu));
-    h = Math.min(h, (0.1 * minSoi) / (vl + maxPlanetSpeed), end - t);
+    h = Math.min(h, soiStep(sys, body, vl, 0.1), end - t);
     propagate(mu, pos, vel, h, r1, v1);
     const p = body.def;
     const alt = r1.length() - p.radius - (p.seaLevel ?? 0);

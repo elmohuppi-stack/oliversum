@@ -1,21 +1,26 @@
-// Which body the ship is calculated relative to (patched conics). Inside a planet's sphere of influence
-// it is that planet, outside of all of them the sun. Our system is dense, so two spheres can overlap
-// when planets pass each other; there the planet wins that is closer relative to the size of its sphere.
+// Which body the ship is calculated relative to (patched conics). Inside a moon's sphere of influence it
+// is that moon, else inside a planet's that planet, outside of all of them the sun: the deepest sphere
+// wins. Our system is dense, so two planets' spheres can overlap when they pass each other; there the
+// planet wins that is closer relative to the size of its sphere.
 // Switching keeps position and velocity seen from the sun unchanged: it only moves the origin and adds
 // or removes the planet's own motion.
 import { Vector3 } from 'three';
+import { depthOf } from '../systems/system';
 import type { Body, StarSystem } from '../systems/standard';
 
 const rel = new Vector3();
 
 /** the body that pulls at a point given relative to the sun (body positions must be set for that time) */
 export function bodyAt(sys: StarSystem, p: Vector3, positions?: Vector3[]): Body {
-  let best: Body = sys.sun, bestRatio = 1;
+  let best: Body = sys.sun, bestRatio = 1, bestDepth = 0;
   sys.bodies.forEach((b, i) => {
     const ratio = rel.copy(p).sub(positions ? positions[i] : b.position).length() / b.def.soi;
-    if (ratio < bestRatio) {
+    if (ratio >= 1) return;
+    const depth = depthOf(b);
+    if (depth > bestDepth || (depth === bestDepth && ratio < bestRatio)) {
       best = b;
       bestRatio = ratio;
+      bestDepth = depth;
     }
   });
   return best;

@@ -144,7 +144,9 @@ export function generate(opts: GenerateOptions): Generated {
   };
 
   // which bodies: those of the base, then new ones up to the count
-  const kept = base ? base.bodies : [];
+  // moons are not drawn (yet): they stay as they are and come after the planets
+  const kept = base ? base.bodies.filter((b) => !b.parent) : [];
+  const moons = base ? base.bodies.filter((b) => b.parent).map((b) => ({ ...b, orbit: { ...b.orbit }, params: { ...b.params } })) : [];
   let count = kept.length;
   if (opts.add) count += opts.add;
   else if (!locks.has('count')) count = Math.max(kept.length, Math.round(range(seed, 'count', [3, 7])));
@@ -168,12 +170,14 @@ export function generate(opts: GenerateOptions): Generated {
   const once = (attempt: number, only: Set<string> | null) => {
     data.bodies = bodies.map((b) => {
       if (only && !only.has(b.id)) return data.bodies.find((x) => x.id === b.id) ?? b;
+      if (b.parent) return b;
       const fi = free.indexOf(b);
       const a = fi >= 0 ? freeSlots[fi] : b.orbit.a;
       return drawBody(attempt === 0 ? seed : hash(`${seed}#${attempt}`), b, locks, place(a), a);
     });
     uniqueNames(data, locks);
     chooseHome(data, locks);
+    data.bodies.push(...moons);
   };
 
   once(0, null);

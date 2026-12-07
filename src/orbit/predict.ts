@@ -3,6 +3,7 @@
 // Drag in the atmosphere is left out. Pure: no DOM, no WebGL.
 import { Vector3 } from 'three';
 import { positionAt, velocityAt, type Body, type StarSystem } from '../systems/standard';
+import { soiStep } from '../systems/system';
 import { bodyAt } from './frames';
 import { orbitFromState, period, propagate } from './kepler';
 
@@ -53,7 +54,7 @@ function horizon(sys: StarSystem, body: Body, r: Vector3, v: Vector3): number {
   const mu = body.def.gm;
   const o = orbitFromState(mu, r, v);
   if (body === sys.sun) {
-    const outer = Math.max(...sys.bodies.map((b) => b.orbit!.a));
+    const outer = Math.max(...sys.bodies.filter((b) => b.parent === sys.sun).map((b) => b.orbit!.a));
     const cap = period(mu, outer * 1.1);
     return o.bound ? Math.min(period(mu, o.a), cap) : cap;
   }
@@ -72,8 +73,6 @@ export function predict(sys: StarSystem, body: Body, pos: Vector3, vel: Vector3,
   const segments: Segment[] = [];
   let approach: Approach | null = null;
   const r = pos.clone(), v = vel.clone();
-  const minSoi = Math.min(...sys.bodies.map((b) => b.def.soi));
-  const maxPlanetSpeed = Math.max(...sys.bodies.map((b) => b.orbit!.a * b.orbit!.n));
 
   const positions = sys.bodies.map(() => new Vector3()), hp = new Vector3();
   /** which body pulls at rr (relative to b) at that time */
@@ -102,7 +101,7 @@ export function predict(sys: StarSystem, body: Body, pos: Vector3, vel: Vector3,
       const rl = rr.length();
       // a fraction of the time to fly past or to fall in, whichever is shorter
       let dt = Math.min(rl / Math.max(vv.length(), 1e-3), Math.sqrt((rl * rl * rl) / mu)) * 0.05;
-      dt = Math.min(dt, (0.3 * minSoi) / (vv.length() + maxPlanetSpeed));
+      dt = Math.min(dt, soiStep(sys, body, vv.length(), 0.3));
       return Math.max(dt, T / pts);
     };
     const seg: Segment = { body, points: [r.clone()], times: [t], end: 'horizon', peri: -1, apo: -1 };

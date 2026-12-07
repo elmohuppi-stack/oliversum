@@ -224,7 +224,9 @@ export class DevPanel {
       this.num('Schwerkraft Stern (m/s²)', () => d.star.g, (v) => (d.star.g = v), { min: 1, max: 60, step: 0.1, lock: 'star.g' }),
       el('h2', { textContent: 'Körper (von innen nach außen)' }),
     ];
-    const order = [...d.bodies].sort((a, b) => a.orbit.a - b.orbit.a);
+    // planets from the inside out, each followed by its moons
+    const planets = d.bodies.filter((b) => !b.parent).sort((a, b) => a.orbit.a - b.orbit.a);
+    const order = planets.flatMap((p) => [p, ...d.bodies.filter((m) => m.parent === p.id).sort((a, b) => a.orbit.a - b.orbit.a)]);
     for (const b of order) kids.push(this.bodyCard(b));
     this.scroll.replaceChildren(...kids);
     this.changed(true);

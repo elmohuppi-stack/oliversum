@@ -56,7 +56,8 @@ describe('predicted path', () => {
   it('escaping leaves the sphere and continues around the sun, continuous seen from the sun', () => {
     const rr = home.def.radius + 200;
     const v = Math.sqrt((2 * home.def.gm) / rr) * 1.3;
-    const p = predict(sys, home, new Vector3(rr, 0, 0), new Vector3(0, 0, v), 0, null);
+    // on the side away from Kiesel, which would catch a path towards +x +z
+    const p = predict(sys, home, new Vector3(-rr, 0, 0), new Vector3(0, 0, -v), 0, null);
     expect(p.segments[0].end).toBe('exit');
     expect(p.segments[1].body).toBe(sys.sun);
     const s0 = p.segments[0], s1 = p.segments[1];

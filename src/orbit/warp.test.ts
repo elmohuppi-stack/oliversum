@@ -9,8 +9,9 @@ describe('time warp on rails', () => {
     const sys = standardSystem('klein');
     const home = sys.bodies[0];
     const rr = home.def.radius * 2;
-    const vel = new Vector3(0, 0, Math.sqrt((2 * home.def.gm) / rr) * 1.3);
-    const pos = new Vector3(rr, 0, 0);
+    // on the side away from Kiesel
+    const vel = new Vector3(0, 0, -Math.sqrt((2 * home.def.gm) / rr) * 1.3);
+    const pos = new Vector3(-rr, 0, 0);
     setTime(sys, 0);
     const p = predict(sys, home, pos, vel, 0, null);
     expect(p.segments[1].body).toBe(sys.sun);

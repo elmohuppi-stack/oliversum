@@ -1,4 +1,4 @@
-// The "Standard" system: the sun and four planets, written as data (see data.ts) and built like any
+// The "Standard" system: the sun, four planets and the moon Kiesel, written as data (see data.ts) and built like any
 // other system. The five planet sizes are the same system at five scales.
 import type { PlanetDef } from '../world/types';
 import type { Dir } from '../world/noise';
@@ -47,6 +47,12 @@ export const STANDARD: SystemData = {
       orbit: { a: 82000, phase: HOME_PHASE - 0.25 }, seaLevel: null, base: false, params: {},
       atmosphere: null,
     },
+    {
+      // a small moon for the astronaut: a jump goes 25 m high, the jetpack reaches orbit (about 15 m/s)
+      id: 'kiesel', name: 'Kiesel', kind: 'Mond', type: 'krater', seed: 50, radius: 550, g: 0.4,
+      orbit: { a: 15000, phase: 1.2 }, parent: 'home', seaLevel: null, base: false, params: {},
+      atmosphere: null,
+    },
   ],
 };
 
@@ -67,7 +73,12 @@ export function gruenhafen(size: PlanetSize = 'gross'): PlanetDef {
   return buildBody(STANDARD.bodies[0], SIZE_SCALE[size], SUN_DIR);
 }
 
-/** every planet alone (for tests) */
+/** every planet alone, without the moons (for tests) */
 export function allPlanets(size: PlanetSize = 'gross'): PlanetDef[] {
-  return STANDARD.bodies.map((b) => buildBody(b, SIZE_SCALE[size]));
+  return STANDARD.bodies.filter((b) => !b.parent).map((b) => buildBody(b, SIZE_SCALE[size]));
+}
+
+/** the moon Kiesel alone, pulling everywhere (for tests) */
+export function kiesel(size: PlanetSize = 'gross'): PlanetDef {
+  return buildBody(STANDARD.bodies.find((b) => b.id === 'kiesel')!, SIZE_SCALE[size], SUN_DIR);
 }

@@ -20,7 +20,7 @@ export interface BodyData {
   g: number;
   /** circular orbit: radius (m, Groß) and angle at time 0 (rad) */
   orbit: { a: number; phase: number };
-  /** the body it circles; null or missing for the star. Moons come later. */
+  /** the planet it circles (its id) for a moon; null or missing for a planet, which circles the star */
   parent?: string | null;
   atmosphere: Atmosphere | null;
   /** height of the sea over the base radius (m, Groß), null without sea */

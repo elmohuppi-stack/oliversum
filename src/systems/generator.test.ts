@@ -60,7 +60,10 @@ describe('generator', () => {
     const g = addBodies(STANDARD, 12, 2);
     expect(g.data.bodies.length).toBe(STANDARD.bodies.length + 2);
     const norm = (bs: typeof STANDARD.bodies) => bs.map((b) => ({ ...b, params: {} }));
-    expect(norm(g.data.bodies.slice(0, 4))).toEqual(norm(STANDARD.bodies));
+    const n = STANDARD.bodies.length;
+    const kept = g.data.bodies.filter((b) => STANDARD.bodies.some((s) => s.id === b.id));
+    expect(kept.length).toBe(n);
+    expect(norm(kept).sort((a, b) => a.id.localeCompare(b.id))).toEqual(norm(STANDARD.bodies).sort((a, b) => a.id.localeCompare(b.id)));
     expect(g.report.ok).toBe(true);
   });
 });

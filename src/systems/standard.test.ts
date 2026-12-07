@@ -80,8 +80,15 @@ describe('sizes', () => {
     for (const size of ['kleiner', 'klein', 'gross', 'groesser'] as const) {
       const sys = standardSystem(size);
       for (const a of sys.bodies) {
-        expect(a.def.soi).toBeGreaterThan(a.def.radius * 3);
-        expect(a.orbit!.a - a.def.soi).toBeGreaterThan(sys.sun.def.radius * 2);
+        if (a.parent === sys.sun) {
+          expect(a.def.soi).toBeGreaterThan(a.def.radius * 3);
+          expect(a.orbit!.a - a.def.soi).toBeGreaterThan(sys.sun.def.radius * 2);
+        } else {
+          // a moon: its sphere reaches well over the ground and stays inside its planet's
+          expect(a.def.soi).toBeGreaterThan(a.def.radius * 2);
+          expect(a.orbit!.a + a.def.soi).toBeLessThan(a.parent!.def.soi);
+          expect(a.orbit!.a - a.def.radius).toBeGreaterThan(a.parent!.def.radius + (a.parent!.def.atmosphere?.top ?? 0));
+        }
       }
     }
   });
@@ -134,7 +141,7 @@ describe('spheres of influence', () => {
 describe('orbits of the planets', () => {
   it('circle the sun with the speed of a circular orbit, the period follows Kepler', () => {
     const sys = standardSystem();
-    for (const b of sys.bodies) {
+    for (const b of sys.bodies.filter((x) => x.parent === sys.sun)) {
       const v = Math.sqrt(sys.sun.def.gm / b.orbit!.a);
       expect(velocityAt(b, 77).length()).toBeCloseTo(v, 6);
       const T = (2 * Math.PI) / b.orbit!.n;
@@ -177,5 +184,45 @@ describe('home planet', () => {
     const a = gruenhafen(), b = standardSystem().bodies[0].def;
     expect(a.pad).toEqual(b.pad);
     expect(a.padHeight).toBe(b.padHeight);
+  });
+});
+
+describe('Kiesel, the moon', () => {
+  const sys = standardSystem();
+  const home = sys.bodies[0];
+  const moon = sys.bodies.find((b) => b.def.id === 'kiesel')!;
+
+  it('circles Grünhafen, about 25 minutes per orbit, and travels with it around the sun', () => {
+    expect(moon.parent).toBe(home);
+    const rel = (t: number) => positionAt(moon, t).sub(positionAt(home, t));
+    const vrel = (t: number) => velocityAt(moon, t).sub(velocityAt(home, t));
+    expect(rel(123).length()).toBeCloseTo(15000, 6);
+    expect(vrel(123).length()).toBeCloseTo(Math.sqrt(home.def.gm / 15000), 6);
+    const T = (2 * Math.PI) / moon.orbit!.n;
+    expect(T / 60).toBeGreaterThan(22);
+    expect(T / 60).toBeLessThan(28);
+    expect(rel(40 + T).distanceTo(rel(40))).toBeLessThan(1e-6);
+  });
+
+  it('pulls inside its own small sphere, Grünhafen around it, the sun outside both', () => {
+    // at 300 s Grünhafen passes Dünenkamm and their spheres overlap; at 0 they are apart
+    setTime(sys, 0);
+    const near = moon.position.clone().add(new Vector3(0, moon.def.radius + 300, 0));
+    expect(bodyAt(sys, near)).toBe(moon);
+    const between = moon.position.clone().add(new Vector3(0, moon.def.soi * 1.2, 0));
+    expect(bodyAt(sys, between)).toBe(home);
+    // from Grünhafen's frame into Kiesel's: position and velocity seen from the sun stay the same
+    const pos = near.clone().sub(home.position), vel = new Vector3(3, 0, 0);
+    const helioV = vel.clone().add(home.velocity);
+    expect(switchFrame(sys, home, pos, vel)).toBe(moon);
+    expect(pos.clone().add(moon.position).distanceTo(near)).toBeLessThan(1e-6);
+    expect(vel.clone().add(moon.velocity).distanceTo(helioV)).toBeLessThan(1e-9);
+  });
+
+  it('is light enough for the jetpack: a jump goes about 25 m high, orbit at about 15 m/s, escape below 25 m/s', () => {
+    const p = moon.def;
+    expect(4.5 ** 2 / (2 * p.g)).toBeGreaterThan(22);
+    expect(Math.sqrt(p.gm / p.radius)).toBeLessThan(16);
+    expect(Math.sqrt((2 * p.gm) / p.radius)).toBeLessThan(25);
   });
 });
