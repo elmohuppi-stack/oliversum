@@ -309,6 +309,13 @@ async function start() {
   btnNavball.addEventListener('click', toggleNavball);
   btnHints.addEventListener('click', toggleHints);
   showDock();
+  // RCS: the small thrusters on or off, per ship and saved with it. Deliberately without a key.
+  const btnRcs = $('btnRcs');
+  btnRcs.addEventListener('click', () => {
+    btnRcs.blur();
+    ship.rcsOn = !ship.rcsOn;
+    hud.toast(ship.rcsOn ? 'RCS an · Steuerdüsen drehen und schieben, mit Rakete' : 'RCS aus · nur die Klappen drehen, in der Luft und mit Fahrt', !ship.rcsOn);
+  });
   /** autopilot to the target, while it flies */
   let ap: Autopilot | null = null;
   /** R in the air without a target: holds heading, height and speed */
@@ -925,8 +932,8 @@ async function start() {
   const viewInput = (s: ShipState) => {
     const k = lightness(FALKE, s.fuel);
     rcsView.copy(s.rcs).divideScalar(FALKE.rcsAccel * k);
-    turnView.copy(s.control).divide(FALKE.controlAccel);
-    return { nacelle: s.nacelle, level: engineLevel(s), gear: s.gearDown || s.mode === 'landed', rcs: rcsView, turn: turnView };
+    turnView.copy(s.rcsTurn).divide(FALKE.controlAccel);
+    return { nacelle: s.nacelle, level: engineLevel(s), gear: s.gearDown || s.mode === 'landed', rcs: rcsView, turn: turnView, flaps: s.flaps };
   };
   /** what happens to a ship nobody flies (or the one the astronaut left) */
   const onCraftEvent = (c: Craft, e: ShipEvent) => {
@@ -1302,6 +1309,7 @@ async function start() {
       astroView.update(astro.thrust.length() / ASTRONAUT.jetAccel, time);
     }
     const engine = engineLevel(ship);
+    btnRcs.classList.toggle('on', ship.rcsOn);
     boom.update(running ? dt : 0);
     cur.view.update(dt, time, viewInput(ship));
     if (astro) foot.update(camera, astro, planet, obstacles);
@@ -1336,7 +1344,7 @@ async function start() {
     lightTarget.position.set(0, 0, 0);
     theSun.update(time);
 
-    const c = ship.control;
+    const c = ship.rcsTurn;
     sound.update(
       running && astro
         ? { engine: 0, rcs: astro.thrust.length() / ASTRONAUT.jetAccel, airSpeed: astro.vel.length(), air: airDensity(planet, seaAlt), scrape: 0 }

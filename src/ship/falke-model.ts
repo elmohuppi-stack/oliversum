@@ -1,7 +1,7 @@
 // 3D model of the Falke, built from primitives. Forward = +Z, up = +Y, length about 15 m.
 import {
   AdditiveBlending, BoxGeometry, BufferGeometry, CapsuleGeometry, CircleGeometry, Color, ConeGeometry, CylinderGeometry,
-  DoubleSide, ExtrudeGeometry, Float32BufferAttribute, Group, Material, Mesh, MeshBasicMaterial, MeshPhysicalMaterial,
+  DoubleSide, ExtrudeGeometry, Float32BufferAttribute, Group, Material, Matrix4, Mesh, MeshBasicMaterial, MeshPhysicalMaterial,
   MeshStandardMaterial, Quaternion, Shape, SphereGeometry, TorusGeometry, Vector3,
 } from 'three';
 import { angleDiff } from './flight';
@@ -87,6 +87,8 @@ export interface ShipViewInput {
   rcs?: Vector3;
   /** turning, ship frame, in units of the maximum angular acceleration per axis */
   turn?: Vector3;
+  /** flap deflection per axis (pitch, yaw, roll), −1..1; zero without air */
+  flaps?: Vector3;
 }
 
 export interface ShipView {
@@ -198,11 +200,42 @@ export function buildFalke(): ShipView {
     puff([0, s * 0.5, 5.6], [0, -s, 0]);
     puff([0, s * 0.55, -6.3], [0, -s, 0]);
     // wing tips: up and down (roll)
-    puff([s * 6.15, -0.15, -3.8], [0, 1, 0]);
-    puff([s * 6.15, -0.15, -3.8], [0, -1, 0]);
+    puff([s * 6.15, -0.4, -3.8], [0, 1, 0]);
+    puff([s * 6.15, -0.4, -3.8], [0, -1, 0]);
     // braking at the nose, pushing at the tail
     puff([s * 0.75, -0.25, 5.0], [0, 0, -1]);
     puff([s * 0.45, -0.1, -6.6], [0, 0, 1]);
+  });
+
+  // flaps: each hinges along A→B and reaches len behind it (away from the hint aft); the deflection lifts the
+  // trailing edge towards side. mix turns (pitch, yaw, roll) into its angle.
+  const flaps: { pivot: Group; mix: Vector3; angle: number }[] = [];
+  const hinge = new Vector3(), aftV = new Vector3(), sideV = new Vector3(), basis = new Matrix4();
+  const flap = (parent: Group, a: number[], b: number[], len: number, th: number, aft: number[], side: number[], mix: number[]) => {
+    const A = new Vector3(...a), B = new Vector3(...b);
+    hinge.subVectors(B, A).normalize();
+    aftV.set(aft[0], aft[1], aft[2]).addScaledVector(hinge, -hinge.dot(aftV.set(aft[0], aft[1], aft[2]))).normalize();
+    // local x along the hinge, local -z aft, local y = z × x; flip x so local y leans towards side
+    sideV.crossVectors(aftV.clone().negate(), hinge);
+    if (sideV.dot(new Vector3(...side)) < 0) hinge.negate();
+    const zl = aftV.clone().negate(), yl = new Vector3().crossVectors(zl, hinge);
+    const g = new Group();
+    g.position.addVectors(A, B).multiplyScalar(0.5);
+    g.quaternion.setFromRotationMatrix(basis.makeBasis(hinge, yl, zl));
+    parent.add(g);
+    const pivot = new Group(); g.add(pivot);
+    add(new BoxGeometry(A.distanceTo(B), th, len), mAcc, pivot).position.z = -len / 2;
+    flaps.push({ pivot, mix: new Vector3(...mix), angle: 0 });
+  };
+  both((s) => {
+    // elevons on the delta wing: pitch and roll (nose down = positive pitch: trailing edges down)
+    flap(ship, [s * 2.4, -0.15 - 0.04 * 2.4, -4.4], [s * 5.4, -0.15 - 0.04 * 5.4, -3.48], 0.65, 0.26, [0, 0, -1], [0, 1, 0], [-1, 0, -s]);
+    // canard flaps: pitch the other way round
+    flap(ship, [s * 1.1, 0.15, 3.45], [s * 2.2, 0.15, 3.2], 0.4, 0.16, [0, 0, -1], [0, 1, 0], [1, 0, 0]);
+  });
+  // rudders on the canted fins (in the fin's own frame: span along y, chord along -z)
+  ship.children.filter((c) => c instanceof Group && c.position.z === -3.6 && c.position.y === 0.9).forEach((fg) => {
+    flap(fg as Group, [0, 0.35, -2.55], [0, 2.35, -2.95], 0.55, 0.2, [0, 0, -1], [1, 0, 0], [0, 1, 0]);
   });
 
   let tilt = -Math.PI / 2;
@@ -223,6 +256,11 @@ export function buildFalke(): ShipView {
         t.flame.scale.set(1, 1, Math.max(0.001, t.level * t.len * flick));
         t.flame.visible = t.level > 0.02;
         (t.glow.material as MeshBasicMaterial).color.copy(flameCol).multiplyScalar(0.2 + t.level * 0.8);
+      });
+      flaps.forEach((f) => {
+        const want = o.flaps ? Math.max(-1, Math.min(1, f.mix.dot(o.flaps))) * 0.45 : 0;
+        f.angle += (want - f.angle) * Math.min(1, dt * 10);
+        f.pivot.rotation.x = f.angle;
       });
       puffs.forEach((u, i) => {
         let want = 0;

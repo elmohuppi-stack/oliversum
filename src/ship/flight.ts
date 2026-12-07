@@ -76,6 +76,12 @@ export interface ShipState {
   engine: number;
   /** linear acceleration from the small manoeuvring thrusters, ship frame (m/s²) */
   rcs: Vector3;
+  /** the manoeuvring thrusters are switched on (the RCS button); off, only the flaps turn the ship */
+  rcsOn: boolean;
+  /** flap deflection the pilot asks for, ship frame per axis, −1..1; zero without air */
+  flaps: Vector3;
+  /** angular acceleration from the manoeuvring thrusters (what the flaps leave them), ship frame */
+  rcsTurn: Vector3;
   /** height of the ship origin over the ground or the sea surface right below it */
   altitude: number;
   /** 0..1, how much of the ship is under water */
@@ -183,6 +189,9 @@ export function landedAt(p: PlanetDef, spec: ShipSpec, upDir: Vector3, heading: 
     nacelle: Math.PI / 2,
     engine: 0,
     rcs: new Vector3(),
+    rcsOn: true,
+    flaps: new Vector3(),
+    rcsTurn: new Vector3(),
     altitude: spec.groundOffset - sag,
     wet: 0,
     touching: true,
@@ -199,7 +208,7 @@ export function landedAt(p: PlanetDef, spec: ShipSpec, upDir: Vector3, heading: 
 
 // scratch objects, so a step allocates nothing
 const up = new Vector3(), right = new Vector3(), g = new Vector3(), cmd = new Vector3(), horiz = new Vector3(), acc = new Vector3();
-const shipUp = new Vector3(), dHat = new Vector3(), tb = new Vector3(), ctrl = new Vector3(), wB = new Vector3();
+const shipUp = new Vector3(), dHat = new Vector3(), tb = new Vector3(), ctrl = new Vector3(), wB = new Vector3(), surf = new Vector3();
 const arm = new Vector3(), wp = new Vector3(), dir = new Vector3(), n = new Vector3(), vp = new Vector3(), vt = new Vector3();
 const F = new Vector3(), tmp = new Vector3(), tmp2 = new Vector3(), corrN = new Vector3();
 const fwdW = new Vector3(), roll = new Vector3(), side = new Vector3();
@@ -269,6 +278,8 @@ export function step(s: ShipState, c: Controls, p: PlanetDef, spec: ShipSpec, dt
   s.thrust.set(0, 0, 0);
   s.control.set(0, 0, 0);
   s.rcs.set(0, 0, 0);
+  s.flaps.set(0, 0, 0);
+  s.rcsTurn.set(0, 0, 0);
   s.engine = 0;
   s.airShare = 0;
   if (s.asleep) {
@@ -282,6 +293,10 @@ export function step(s: ShipState, c: Controls, p: PlanetDef, spec: ShipSpec, dt
 
   qInv.copy(s.rot).invert();
   gravityAt(p, s.pos, g);
+  const seaAlt = s.pos.length() - p.radius - (p.seaLevel ?? 0);
+  const rho = airDensity(p, seaAlt);
+  // thicker or thinner air than on Grünhafen (whose drag value is 0.06)
+  const air = p.atmosphere ? (rho * p.atmosphere.drag) / 0.06 : 0;
   const groundAlt = s.pos.length() - groundRadius(p, up);
   s.altitude = s.pos.length() - surfaceRadius(p, up);
   const overWater = s.altitude < groundAlt - 1e-6;
@@ -368,8 +383,10 @@ export function step(s: ShipState, c: Controls, p: PlanetDef, spec: ShipSpec, dt
     const dy = Math.sin(s.nacelle), dz = Math.cos(s.nacelle);
     const eMax = mainMax * dz * dz + hoverMax * dy * dy;
     const e = clamp(wy * dy + wz * dz, 0, eMax);
-    s.rcs.set(tb.x, wy - e * dy, wz - e * dz);
-    if (s.rcs.length() > rcsMax) s.rcs.setLength(rcsMax);
+    if (s.rcsOn) {
+      s.rcs.set(tb.x, wy - e * dy, wz - e * dz);
+      if (s.rcs.length() > rcsMax) s.rcs.setLength(rcsMax);
+    }
     s.engine = eMax > 0 ? e / eMax : 0;
     engine = e;
     rcs = s.rcs.length();
@@ -380,6 +397,22 @@ export function step(s: ShipState, c: Controls, p: PlanetDef, spec: ShipSpec, dt
   if (s.stun > 0) ctrl.multiplyScalar(0.12);
   s.control.copy(ctrl);
 
+  // flaps on wings, canards and fins: free, as strong as the air streaming over them (dynamic pressure)
+  if (air > 0.01 && s.mode !== 'landed') s.flaps.copy(ctrl).divide(spec.controlAccel);
+  const qs = 0.5 * air * s.vel.lengthSq() * spec.aero.k * k;
+  surf.set(
+    clamp(ctrl.x, -qs * spec.flapAccel.x, qs * spec.flapAccel.x),
+    clamp(ctrl.y, -qs * spec.flapAccel.y, qs * spec.flapAccel.y),
+    clamp(ctrl.z, -qs * spec.flapAccel.z, qs * spec.flapAccel.z),
+  );
+  // what the flaps cannot do: in hover the engines (thrust difference and swivel), otherwise the thrusters,
+  // if they are switched on. Turning costs fuel through their lever arm: angular accel · (inertia / mass) / arm
+  const hovering = s.mode === 'hover';
+  if (!hovering && !s.rcsOn) ctrl.copy(surf);
+  const turnCost =
+    (Math.abs(ctrl.x - surf.x) * spec.inertia.x + Math.abs(ctrl.y - surf.y) * spec.inertia.y + Math.abs(ctrl.z - surf.z) * spec.inertia.z) / spec.rcsArm;
+  s.control.copy(ctrl);
+
   if (s.mode === 'hover') {
     engine = thrust.length();
     s.engine = hoverMax > 0 ? engine / hoverMax : 0;
@@ -387,9 +420,12 @@ export function step(s: ShipState, c: Controls, p: PlanetDef, spec: ShipSpec, dt
     tb.copy(thrust).applyQuaternion(qInv);
     swivel(s, tb.lengthSq() > 0.25 ? Math.atan2(tb.y, tb.z) : null, dt);
   } else if (s.mode === 'landed') swivel(s, Math.PI / 2, dt);
-  // turning: the thrusters push at their lever arm; per axis angular acceleration · (inertia / mass) / arm
-  rcs += (Math.abs(ctrl.x) * spec.inertia.x + Math.abs(ctrl.y) * spec.inertia.y + Math.abs(ctrl.z) * spec.inertia.z) / spec.rcsArm;
-  if (c.match && s.mode !== 'landed') {
+  if (hovering) engine += turnCost;
+  else {
+    rcs += turnCost;
+    s.rcsTurn.copy(ctrl).sub(surf);
+  }
+  if (c.match && s.mode !== 'landed' && s.rcsOn) {
     tmp.copy(s.vel).sub(c.matchVel);
     const v = tmp.length();
     if (v > 1e-3) {
@@ -401,10 +437,6 @@ export function step(s: ShipState, c: Controls, p: PlanetDef, spec: ShipSpec, dt
   }
 
   // ---------- fuel: breathing air where there is some, the rocket for the rest ----------
-  const seaAlt = s.pos.length() - p.radius - (p.seaLevel ?? 0);
-  const rho = airDensity(p, seaAlt);
-  // thicker or thinner air than on Grünhafen (whose drag value is 0.06)
-  const air = p.atmosphere ? (rho * p.atmosphere.drag) / 0.06 : 0;
   if (engine + rcs > 0) {
     const b = burn(spec, s.fuel, engine, rcs, airThrust(air), dt);
     s.airShare = b.airShare;
@@ -415,7 +447,9 @@ export function step(s: ShipState, c: Controls, p: PlanetDef, spec: ShipSpec, dt
         thrust.multiplyScalar(b.given);
         s.rcs.multiplyScalar(b.given);
         s.engine *= b.given;
-        ctrl.multiplyScalar(b.given);
+        // the flaps still work with an empty tank
+        ctrl.sub(surf).multiplyScalar(b.given).add(surf);
+        s.rcsTurn.multiplyScalar(b.given);
         s.control.copy(ctrl);
       }
       if (had && s.fuel === 0) ev.push({ type: 'empty' });

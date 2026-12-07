@@ -52,6 +52,8 @@
   .dockBtns button { pointer-events: auto; width: 30px; height: 30px; font: inherit; font-size: 15px; line-height: 1; color: #cfefff; background: rgba(2,10,18,.6); border: 1px solid rgba(120,200,255,.4); cursor: pointer; }
   .dockBtns button:hover { border-color: #fff; }
   .dockBtns button.on { color: #4fe3ff; border-color: #4fe3ff; }
+  .dockBtns #btnRcs { font-size: 9px; letter-spacing: .5px; color: #ffcc4d; border-color: rgba(255,204,77,.6); }
+  .dockBtns #btnRcs.on { color: #4fe3ff; border-color: #4fe3ff; }
   #toast { position: absolute; left: 50%; top: 22%; transform: translateX(-50%); padding: 8px 18px; font-size: 14px; color: #4fe3ff; border-color: #4fe3ff; opacity: 0; transition: opacity .3s; }
   #toast.on { opacity: 1; }
   #toast.warn { color: #ffcc4d; border-color: #ffcc4d; }
@@ -211,6 +213,7 @@
       <div class="dockBtns">
         <button id="btnHints" title="Tastenhinweise auf/zu (H)">ⓘ</button>
         <button id="btnNavball" class="on" title="Navball ein/aus (C)">◉</button>
+        <button id="btnRcs" class="on" title="Steuerdüsen (RCS) ein/aus. Aus: Nur die Klappen drehen das Schiff, kostenlos, aber nur in der Luft und mit Fahrt.">RCS</button>
       </div>
       <div id="navball">
         <div class="spd">Bahn · 0.0 m/s</div>

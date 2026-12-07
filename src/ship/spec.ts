@@ -69,6 +69,9 @@ export interface ShipSpec {
   boxes: Box[];
   /** wings, drag cube, turning into the wind */
   aero: AeroSpec;
+  /** flaps: angular acceleration per axis (pitch, yaw, roll) per unit of dynamic pressure · aero.k, so per
+   *  m/s² of it; at most up to controlAccel. Free, but only in air and with speed. */
+  flapAccel: Vector3;
   /** wheels: rolling friction, friction with the brakes on, most nose wheel angle (rad) */
   wheelRoll: number;
   wheelBrake: number;
@@ -117,6 +120,9 @@ export const FALKE: ShipSpec = {
   gearPoints: [new Vector3(0, -2.82, 4.6), new Vector3(-2.2, -2.82, -2.8), new Vector3(2.2, -2.82, -2.8)],
   // lift 9 m/s² (level flight) at about 100 m/s and 5°, stall at 16° (about 56 m/s);
   // nose first it falls at over 350 m/s, belly first at about 60 m/s
+  // a few hundred metres over Grünhafen (half the air of the sea) from about 80 m/s as strong as the
+  // thrusters, at 50 m/s about 40 %, at 30 m/s 15 %; higher up the air thins and they need more speed
+  flapAccel: new Vector3(0.36, 0.25, 0.5),
   aero: { k: 0.0045, liftSlope: 4.5, stall: 0.28, dragFront: 0.03, dragBelly: 1.1, dragSide: 0.5, induced: 0.06, weathervane: 0.35, damping: 0.15 },
   wheelRoll: 0.03,
   wheelBrake: 0.7,

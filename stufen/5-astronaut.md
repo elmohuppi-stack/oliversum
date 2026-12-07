@@ -62,6 +62,17 @@ Entschieden am 7. Dezember 2026. Vorher standen die Gondeln nur zwischen „nach
 - **Steuerdüsen mit Flammen** (`src/ship/falke-model.ts`): je zwei an Nase und Heck seitlich und oben und unten (Gieren und Nicken), an jeder Flügelspitze oben und unten (Rollen), dazu Bremsdüsen an der Nase und Schubdüsen am Heck. Jede Düse brennt, wenn ihr Stoß oder ihr Drehmoment zum Gewollten passt. Sie laufen immer mit Rakete.
 - Damit gilt „rückwärts immer Rakete“ von oben nicht mehr. Seitenschub und Drehen bleiben Rakete.
 
+## Teil 4: Klappen und RCS-Schalter (0.5.4)
+
+Wunsch vom 7. Dezember 2026: Klappen an Trag- und Steuerflügeln, die in der Luft ohne Treibstoff drehen. Die Steuerdüsen lassen sich mit einem Knopf neben dem Navball abschalten, bewusst ohne Taste.
+
+- **Klappen:** Höhen- und Querruder an der Hinterkante der Deltaflügel, Klappen an den Entenflügeln vorn, Seitenruder an beiden Leitwerken. Sie bewegen sich sichtbar, sobald Luft da ist.
+- **Stärke:** Die Klappen wirken mit dem Staudruck, also mit Luftdichte mal Geschwindigkeit zum Quadrat. Ein paar hundert Meter über Grünhafen ersetzen sie die Steuerdüsen ab etwa 80 m/s ganz, bei 50 m/s schaffen sie etwa 40 %, bei 30 m/s nur 15 %. Weiter oben braucht es mehr Fahrt. Im All tun sie nichts.
+- **RCS an** (Standard): Die Klappen drehen zuerst und kostenlos. Die Steuerdüsen geben nur den Rest dazu und verbrauchen dafür Rakete. Schnell in der Luft kostet Drehen also nichts mehr.
+- **RCS aus** (Knopf „RCS“ unter dem Navball, orange heißt aus): Alle kleinen Düsen schweigen, also auch Seitenschub, die Hilfe beim Schwenken der Gondeln und das Angleichen an ein Ziel. Im All dreht sich der Falke dann gar nicht, auch nicht für Autopilot und Ausrichten. Das gilt pro Schiff und wird gespeichert.
+- **Schweben:** Hier halten die Triebwerke selbst die Lage, über Schubunterschied und Schwenken, mit Luftatmung. Das geht auch bei RCS aus, sonst könnte der Falke nicht schweben.
+- **Leerer Tank:** Die Klappen steuern weiter, der Falke kann also gleiten.
+
 ## Nicht gebaut, bewusst
 
 - **Spielstand zu Fuß.** Speichern hält nur das Schiff fest. Wer zu Fuß speichert, lädt im Schiff.
