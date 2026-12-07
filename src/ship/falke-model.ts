@@ -2,8 +2,9 @@
 import {
   AdditiveBlending, BoxGeometry, BufferGeometry, CapsuleGeometry, CircleGeometry, Color, ConeGeometry, CylinderGeometry,
   DoubleSide, ExtrudeGeometry, Float32BufferAttribute, Group, Material, Mesh, MeshBasicMaterial, MeshPhysicalMaterial,
-  MeshStandardMaterial, Shape, SphereGeometry, TorusGeometry, Vector3,
+  MeshStandardMaterial, Quaternion, Shape, SphereGeometry, TorusGeometry, Vector3,
 } from 'three';
+import { angleDiff } from './flight';
 
 interface Section { z: number; w: number; t: number; b: number; y?: number }
 
@@ -73,11 +74,24 @@ function mirrorX(g: BufferGeometry): BufferGeometry {
 }
 
 interface Thruster { pivot: Group; glow: Mesh; flame: Mesh; len: number; level: number }
+/** a small manoeuvring thruster at p (ship frame) that pushes the ship along f; torque: unit p × f */
+interface Puff { flame: Mesh; f: Vector3; torque: Vector3; level: number }
+
+export interface ShipViewInput {
+  /** engine swivel as in ShipState: 0 pushes forward, π/2 up, π back */
+  nacelle: number;
+  /** 0..1 thrust of the big engines */
+  level: number;
+  gear: boolean;
+  /** linear push of the manoeuvring thrusters, ship frame, in units of their maximum (about −1..1) */
+  rcs?: Vector3;
+  /** turning, ship frame, in units of the maximum angular acceleration per axis */
+  turn?: Vector3;
+}
 
 export interface ShipView {
   group: Group;
-  /** nacelle: engine swivel, 0 points back, π/2 points down. level: 0..1 thrust. */
-  update(dt: number, time: number, o: { nacelle: number; level: number; gear: boolean }): void;
+  update(dt: number, time: number, o: ShipViewInput): void;
 }
 
 const COL = { main: 0x7f8891, accent: 0xd8b02a, dark: 0x1b1f24, glass: 0x10202e, flame: 0x9fd2ff };
@@ -162,12 +176,42 @@ export function buildFalke(): ShipView {
   });
   legs([[0, 4.6], [-2.2, -2.8], [2.2, -2.8]], -0.5, -2.75);
 
+  // small manoeuvring thrusters: nozzle and flame, exhaust against the push
+  const puffs: Puff[] = [];
+  const puffGeo = new ConeGeometry(0.17, 1, 10, 1, true); puffGeo.rotateX(-Math.PI / 2); puffGeo.translate(0, 0, -0.5);
+  const puffMat = new MeshBasicMaterial({ color: new Color(0xcfe6ff).multiplyScalar(1.6), transparent: true, opacity: 0.8, blending: AdditiveBlending, depthWrite: false });
+  const nozGeo = new CylinderGeometry(0.1, 0.15, 0.22, 10); nozGeo.rotateX(-Math.PI / 2);
+  const back = new Vector3(0, 0, -1);
+  const puff = (p: number[], push: number[]) => {
+    const f = new Vector3(...push).normalize();
+    const g = new Group(); g.position.set(p[0], p[1], p[2]);
+    g.quaternion.copy(new Quaternion().setFromUnitVectors(back, f.clone().negate()));
+    ship.add(g);
+    add(nozGeo, mDark, g);
+    const flame = new Mesh(puffGeo, puffMat); flame.position.z = -0.1; flame.visible = false; g.add(flame);
+    puffs.push({ flame, f, torque: new Vector3(...p).cross(f).normalize(), level: 0 });
+  };
+  both((s) => {
+    // nose and tail: sideways (yaw), up and down (pitch)
+    puff([s * 0.62, 0, 5.4], [-s, 0, 0]);
+    puff([s * 0.82, 0, -6.1], [-s, 0, 0]);
+    puff([0, s * 0.5, 5.6], [0, -s, 0]);
+    puff([0, s * 0.55, -6.3], [0, -s, 0]);
+    // wing tips: up and down (roll)
+    puff([s * 6.15, -0.15, -3.8], [0, 1, 0]);
+    puff([s * 6.15, -0.15, -3.8], [0, -1, 0]);
+    // braking at the nose, pushing at the tail
+    puff([s * 0.75, -0.25, 5.0], [0, 0, -1]);
+    puff([s * 0.45, -0.1, -6.6], [0, 0, 1]);
+  });
+
   let tilt = -Math.PI / 2;
   let gearOut = 1;
   return {
     group: ship,
     update(dt, time, o) {
-      tilt += (-o.nacelle - tilt) * Math.min(1, dt * 4);
+      // the physics already turns the engines at their pace; this only smooths the last bit, the short way
+      tilt += angleDiff(-o.nacelle, tilt) * Math.min(1, dt * 12);
       gearOut += ((o.gear ? 1 : 0) - gearOut) * Math.min(1, dt * 4);
       gear.scale.y = Math.max(0.05, gearOut);
       gear.position.y = (1 - gearOut) * -0.5;
@@ -179,6 +223,15 @@ export function buildFalke(): ShipView {
         t.flame.scale.set(1, 1, Math.max(0.001, t.level * t.len * flick));
         t.flame.visible = t.level > 0.02;
         (t.glow.material as MeshBasicMaterial).color.copy(flameCol).multiplyScalar(0.2 + t.level * 0.8);
+      });
+      puffs.forEach((u, i) => {
+        let want = 0;
+        if (o.rcs) want += u.f.dot(o.rcs);
+        if (o.turn) want += u.torque.dot(o.turn);
+        u.level += (Math.min(1, Math.max(0, want)) - u.level) * Math.min(1, dt * 15);
+        u.flame.visible = u.level > 0.05;
+        const flick = 1 + Math.sin(time * 53 + i * 1.7) * 0.12;
+        u.flame.scale.set(0.6 + u.level * 0.6, 0.6 + u.level * 0.6, Math.max(0.001, (0.4 + u.level * 1.8) * flick));
       });
     },
   };

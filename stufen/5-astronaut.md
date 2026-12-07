@@ -52,12 +52,15 @@ Entscheidungen vom 7. Dezember 2026: Der Astronaut wird ein starrer Körper, der
 
 **Noch nicht:** Spielstände halten nur das geflogene Schiff fest, andere Schiffe und der Astronaut gehen beim Laden verloren. Wechseln ohne Aussteigen und Andocken kommen mit den Stationen.
 
-## Nächster Schritt: Triebwerke sichtbar machen (entschieden am 7. Dezember 2026)
+## Teil 3: Triebwerke rundum und Steuerdüsen (0.5.3)
 
-- Die beiden großen Triebwerke drehen sich **rundum (360°)** und brauchen dafür Zeit (etwa 1 s für eine halbe Drehung). Sie schieben **vor, zurück, hoch und runter**: stark und in der Luft sparsam. Bis sie gedreht sind, helfen die Steuerdüsen.
-- **Kleine Steuerdüsen mit Flammen** an Nase, Flügelspitzen und Heck zeigen seitlichen Schub und das Drehen. Beides läuft immer mit Rakete.
-- Damit ist die Regel von oben („rückwärts immer Rakete“) für den Falken überholt: Rückwärts schieben dann die gedrehten Gondeln.
-- Heute stehen die Gondeln nur zwischen „nach hinten“ und „nach unten“, und jeder andere Schub springt auf „unten“. Das ist das Glitchen.
+Entschieden am 7. Dezember 2026. Vorher standen die Gondeln nur zwischen „nach hinten“ und „nach unten“, und jeder andere Schub sprang auf „unten“. Das war das Glitchen.
+
+- **Gondeln rundum:** Die beiden großen Triebwerke drehen sich um die Querachse des Schiffs, ganz herum, mit 180° pro Sekunde, immer den kürzeren Weg. Sie schieben vor (20 m/s²), zurück (20 m/s²), hoch und runter (22 m/s²) und atmen in der Luft. Schräg dazwischen liegt der Schub dazwischen.
+- **Bis sie gedreht sind**, geben die Gondeln nur den Teil, der in ihre Richtung fällt. Den Rest übernehmen die Steuerdüsen mit höchstens 8 m/s² und Rakete. Rückwärts bremst also sofort schwach und nach einer Sekunde kräftig.
+- **Ruhelage:** Im Flug ohne Schub drehen die Gondeln zurück nach vorn, in der Ganzkontrolle bleiben sie stehen. Im Schweben zeigen sie, wohin der Autopilot schiebt. Der Schub selbst wirkt dort sofort, sonst würde der Autopilot beim Umschalten absacken. Gelandet zeigen sie nach unten.
+- **Steuerdüsen mit Flammen** (`src/ship/falke-model.ts`): je zwei an Nase und Heck seitlich und oben und unten (Gieren und Nicken), an jeder Flügelspitze oben und unten (Rollen), dazu Bremsdüsen an der Nase und Schubdüsen am Heck. Jede Düse brennt, wenn ihr Stoß oder ihr Drehmoment zum Gewollten passt. Sie laufen immer mit Rakete.
+- Damit gilt „rückwärts immer Rakete“ von oben nicht mehr. Seitenschub und Drehen bleiben Rakete.
 
 ## Nicht gebaut, bewusst
 

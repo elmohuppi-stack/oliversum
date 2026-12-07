@@ -919,9 +919,14 @@ async function start() {
   };
 
   /** 0..1, how hard a ship's engines push (for the flames and the sound) */
-  const engineLevel = (s: ShipState) => {
-    const maxA = (s.mode === 'flight' ? FALKE.mainAccel : FALKE.hoverAccel) * lightness(FALKE, s.fuel);
-    return s.mode === 'landed' ? 0 : Math.min(1, s.thrust.length() / maxA + (s.mode === 'hover' ? 0.12 : 0));
+  const engineLevel = (s: ShipState) => (s.mode === 'landed' ? 0 : Math.min(1, s.engine + (s.mode === 'hover' ? 0.12 : 0)));
+  /** what a ship's model shows: swivel, flames of the engines and of the small thrusters */
+  const rcsView = new Vector3(), turnView = new Vector3();
+  const viewInput = (s: ShipState) => {
+    const k = lightness(FALKE, s.fuel);
+    rcsView.copy(s.rcs).divideScalar(FALKE.rcsAccel * k);
+    turnView.copy(s.control).divide(FALKE.controlAccel);
+    return { nacelle: s.nacelle, level: engineLevel(s), gear: s.gearDown || s.mode === 'landed', rcs: rcsView, turn: turnView };
   };
   /** what happens to a ship nobody flies (or the one the astronaut left) */
   const onCraftEvent = (c: Craft, e: ShipEvent) => {
@@ -1289,7 +1294,7 @@ async function start() {
     for (const c of fleet) {
       c.view.group.position.copy(c.frame.position).add(c.s.pos).sub(helio);
       c.view.group.quaternion.copy(c.s.rot);
-      if (c !== cur) c.view.update(dt, time, { nacelle: c.s.nacelle, level: engineLevel(c.s), gear: c.s.gearDown || c.s.mode === 'landed' });
+      if (c !== cur) c.view.update(dt, time, viewInput(c.s));
     }
     astroView.group.visible = astro !== null && foot.view === 'third';
     if (astro) {
@@ -1298,7 +1303,7 @@ async function start() {
     }
     const engine = engineLevel(ship);
     boom.update(running ? dt : 0);
-    cur.view.update(dt, time, { nacelle: ship.nacelle, level: engine, gear: ship.gearDown || ship.mode === 'landed' });
+    cur.view.update(dt, time, viewInput(ship));
     if (astro) foot.update(camera, astro, planet, obstacles);
     else chase.update(camera, ship, planet, dt, input.looking, obstacles);
     camPos.copy(helio).add(camera.position);
@@ -1338,7 +1343,7 @@ async function start() {
         : running
         ? {
             engine,
-            rcs: Math.abs(c.x) / FALKE.controlAccel.x + Math.abs(c.y) / FALKE.controlAccel.y + Math.abs(c.z) / FALKE.controlAccel.z,
+            rcs: Math.abs(c.x) / FALKE.controlAccel.x + Math.abs(c.y) / FALKE.controlAccel.y + Math.abs(c.z) / FALKE.controlAccel.z + ship.rcs.length() / FALKE.rcsAccel,
             airSpeed: ship.vel.length(),
             air: airDensity(planet, seaAlt),
             scrape: ship.scrape,

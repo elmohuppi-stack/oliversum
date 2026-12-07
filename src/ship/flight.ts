@@ -69,8 +69,13 @@ export interface ShipState {
   thrust: Vector3;
   /** angular acceleration from the attitude control, ship frame */
   control: Vector3;
-  /** engine swivel: 0 points back, π/2 points down */
+  /** engine swivel about the ship's x axis, all the way round: the engines push along (0, sin, cos) in the
+   *  ship frame, so 0 pushes forward, π/2 up, π back and −π/2 down. It turns at NACELLE_RATE. */
   nacelle: number;
+  /** 0..1: how hard the two big engines push */
+  engine: number;
+  /** linear acceleration from the small manoeuvring thrusters, ship frame (m/s²) */
+  rcs: Vector3;
   /** height of the ship origin over the ground or the sea surface right below it */
   altitude: number;
   /** 0..1, how much of the ship is under water */
@@ -106,6 +111,16 @@ export type ShipEvent =
 export type Cause = 'ground' | 'sun' | 'water' | 'lava';
 
 export const HULL_MAX = 3;
+/** how fast the engines swivel, rad/s: half a turn in a second */
+export const NACELLE_RATE = Math.PI;
+
+/** angle a − b, wrapped into (−π, π] */
+export const angleDiff = (a: number, b: number) => {
+  let d = (a - b) % (2 * Math.PI);
+  if (d > Math.PI) d -= 2 * Math.PI;
+  else if (d <= -Math.PI) d += 2 * Math.PI;
+  return d;
+};
 
 const _m = new Matrix4();
 const _x = new Vector3();
@@ -127,6 +142,13 @@ export function tangent(v: Vector3, up: Vector3): Vector3 {
     if (v.lengthSq() < 1e-8) v.set(0, 0, 1).addScaledVector(up, -up.z);
   }
   return v.normalize();
+}
+
+/** turns the engines towards the angle to (or leaves them) at NACELLE_RATE, the short way round */
+function swivel(s: ShipState, to: number | null, dt: number) {
+  if (to === null) return;
+  const d = angleDiff(to, s.nacelle);
+  s.nacelle = angleDiff(s.nacelle + clamp(d, -NACELLE_RATE * dt, NACELLE_RATE * dt), 0);
 }
 
 /** a ship standing on the landing pad, at rest on its gear */
@@ -159,6 +181,8 @@ export function landedAt(p: PlanetDef, spec: ShipSpec, upDir: Vector3, heading: 
     thrust: new Vector3(),
     control: new Vector3(),
     nacelle: Math.PI / 2,
+    engine: 0,
+    rcs: new Vector3(),
     altitude: spec.groundOffset - sag,
     wet: 0,
     touching: true,
@@ -244,8 +268,13 @@ export function step(s: ShipState, c: Controls, p: PlanetDef, spec: ShipSpec, dt
 
   s.thrust.set(0, 0, 0);
   s.control.set(0, 0, 0);
+  s.rcs.set(0, 0, 0);
+  s.engine = 0;
   s.airShare = 0;
-  if (s.asleep) return ev;
+  if (s.asleep) {
+    s.nacelle = Math.PI / 2;
+    return ev;
+  }
 
   // the engines push with the force of a full tank; a lighter ship gets more out of it
   const k = lightness(spec, s.fuel);
@@ -257,9 +286,11 @@ export function step(s: ShipState, c: Controls, p: PlanetDef, spec: ShipSpec, dt
   s.altitude = s.pos.length() - surfaceRadius(p, up);
   const overWater = s.altitude < groundAlt - 1e-6;
   const thrust = s.thrust;
-  // the hover and main engines can breathe air; reverse and sideways thrust come from the manoeuvring
-  // thrusters, which always burn rocket fuel
+  // the two big engines can breathe air; sideways thrust, turning and whatever the engines cannot give
+  // yet (still swivelling) come from the small manoeuvring thrusters, which always burn rocket fuel
   let engine = 0, rcs = 0;
+  // where the engines should swivel to (null: stay)
+  let swivelTo: number | null = null;
   ctrl.set(0, 0, 0); // ship frame
   wB.copy(s.spin).applyQuaternion(qInv);
   shipUp.set(0, 1, 0).applyQuaternion(s.rot);
@@ -325,26 +356,37 @@ export function step(s: ShipState, c: Controls, p: PlanetDef, spec: ShipSpec, dt
         .sub(wB)
         .multiplyScalar(4);
     }
-    if (s.mode === 'flight') {
-      tb.set(0, 0, c.throttle > 0 ? c.throttle * mainMax : c.throttle * rcsMax);
-      if (c.throttle > 0) engine = tb.z;
-      else rcs = -tb.z;
-    } else {
-      tb.set(
-        -c.move.x * rcsMax,
-        c.move.y > 0 ? c.move.y * hoverMax : c.move.y * rcsMax,
-        c.move.z > 0 ? c.move.z * mainMax : c.move.z * rcsMax,
-      );
-      engine = Math.hypot(Math.max(0, tb.y), Math.max(0, tb.z));
-      rcs = Math.hypot(tb.x, Math.min(0, tb.y), Math.min(0, tb.z));
-    }
+    // wanted thrust in the ship frame: forward and back, up and down from the engines, sideways from the
+    // thrusters
+    if (s.mode === 'flight') tb.set(0, 0, c.throttle * mainMax);
+    else tb.set(-c.move.x * rcsMax, c.move.y * hoverMax, c.move.z * mainMax);
+    const wy = tb.y, wz = tb.z;
+    if (wy * wy + wz * wz > 0.01) swivelTo = Math.atan2(wy, wz);
+    else if (s.mode === 'flight') swivelTo = 0;
+    swivel(s, swivelTo, dt);
+    // the engines give what lies along where they point now, the thrusters help with the rest
+    const dy = Math.sin(s.nacelle), dz = Math.cos(s.nacelle);
+    const eMax = mainMax * dz * dz + hoverMax * dy * dy;
+    const e = clamp(wy * dy + wz * dz, 0, eMax);
+    s.rcs.set(tb.x, wy - e * dy, wz - e * dz);
+    if (s.rcs.length() > rcsMax) s.rcs.setLength(rcsMax);
+    s.engine = eMax > 0 ? e / eMax : 0;
+    engine = e;
+    rcs = s.rcs.length();
+    tb.set(0, e * dy, e * dz).add(s.rcs);
     thrust.copy(tb).applyQuaternion(s.rot);
   }
   limitControl(ctrl, spec);
   if (s.stun > 0) ctrl.multiplyScalar(0.12);
   s.control.copy(ctrl);
 
-  if (s.mode === 'hover') engine = thrust.length();
+  if (s.mode === 'hover') {
+    engine = thrust.length();
+    s.engine = hoverMax > 0 ? engine / hoverMax : 0;
+    // the autopilot's thrust is instant; the engines only show where it goes
+    tb.copy(thrust).applyQuaternion(qInv);
+    swivel(s, tb.lengthSq() > 0.25 ? Math.atan2(tb.y, tb.z) : null, dt);
+  } else if (s.mode === 'landed') swivel(s, Math.PI / 2, dt);
   // turning: the thrusters push at their lever arm; per axis angular acceleration · (inertia / mass) / arm
   rcs += (Math.abs(ctrl.x) * spec.inertia.x + Math.abs(ctrl.y) * spec.inertia.y + Math.abs(ctrl.z) * spec.inertia.z) / spec.rcsArm;
   if (c.match && s.mode !== 'landed') {
@@ -353,6 +395,7 @@ export function step(s: ShipState, c: Controls, p: PlanetDef, spec: ShipSpec, dt
     if (v > 1e-3) {
       const brake = Math.min(rcsMax, v / dt);
       thrust.addScaledVector(tmp, -brake / v);
+      s.rcs.add(tmp.applyQuaternion(qInv).multiplyScalar(-brake / v));
       rcs += brake;
     }
   }
@@ -370,18 +413,14 @@ export function step(s: ShipState, c: Controls, p: PlanetDef, spec: ShipSpec, dt
       s.fuel = Math.max(0, s.fuel - b.used);
       if (b.given < 1) {
         thrust.multiplyScalar(b.given);
+        s.rcs.multiplyScalar(b.given);
+        s.engine *= b.given;
         ctrl.multiplyScalar(b.given);
         s.control.copy(ctrl);
       }
       if (had && s.fuel === 0) ev.push({ type: 'empty' });
     }
   }
-
-  // engine swivel follows the thrust in the ship frame
-  tb.copy(thrust).applyQuaternion(qInv);
-  if (s.mode === 'landed') s.nacelle = Math.PI / 2;
-  else if (tb.lengthSq() > 0.25) s.nacelle = clamp(Math.atan2(tb.y, Math.max(0, tb.z)), 0, Math.PI / 2);
-  else if (s.mode === 'flight') s.nacelle = 0;
 
   // ---------- integrate (semi-implicit Euler keeps orbits stable) ----------
   aero(spec.aero, s.vel, s.rot, s.spin, air, aeroOut);

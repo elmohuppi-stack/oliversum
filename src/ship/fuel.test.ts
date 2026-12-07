@@ -39,6 +39,8 @@ describe('fuel', () => {
 
   it('burning the main engine until the tank is dry gives that delta-v, and the ship gets lighter', () => {
     const { s, p } = inSpace(frost());
+    // engines already turned forward
+    s.nacelle = 0;
     const c = noControls();
     c.throttle = 1;
     const v0 = s.vel.clone();
