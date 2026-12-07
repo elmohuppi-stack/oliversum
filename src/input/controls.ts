@@ -18,9 +18,9 @@ const dead = (v: number) => (Math.abs(v) < DEAD ? 0 : (v - Math.sign(v) * DEAD) 
  * Flight and full control: the stick is a pilot's stick, x rolls, pulling back raises the nose.
  * The throttle stays 0 here: in flight it is the ship's set level, stepped by the caller.
  */
-export function readControls(mode: Mode, isDown: (code: string) => boolean, b: Bindings, stick: Stick | null, invert: boolean, c: Controls): Controls {
+export function readControls(mode: Mode, isDown: (code: string) => boolean, b: Bindings, stick: Stick | null, invert: boolean, c: Controls, invertX = false): Controls {
   const k = (a: Action) => (isDown(b[a]) ? 1 : 0);
-  const sx = stick ? dead(stick.x) : 0;
+  const sx = stick ? dead(stick.x) * (invertX ? -1 : 1) : 0;
   const sy = stick ? dead(stick.y) * (invert ? -1 : 1) : 0;
   c.move.set(0, 0, 0);
   c.turn.set(0, 0, 0);

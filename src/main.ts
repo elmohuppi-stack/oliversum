@@ -480,6 +480,7 @@ async function start() {
       location.reload();
     }
     input.stickRange = settings.stickRange;
+    input.invertLook = { x: settings.invertLookX, y: settings.invertLookY };
     if (input.latchCode !== settings.bindings.latch) input.releaseLatch();
     input.latchCode = settings.bindings.latch;
     input.captured = new Set([...Object.values(settings.bindings), 'Space']);
@@ -1276,7 +1277,7 @@ async function start() {
         controls.move.lengthSq() > 0 || throttleKeys() || controls.match || input.isDown(b.matchTarget);
       if (warp) {
         // any thrust ends the time warp (turning is fine)
-        readControls(ship.mode, (c) => input.isDown(c), b, stick, settings.invertStick, controls);
+        readControls(ship.mode, (c) => input.isDown(c), b, stick, settings.invertStick, controls, settings.invertStickX);
         if (pilotInput() || request || (ship.mode === 'flight' && ship.throttle !== 0)) stopWarp('Zeitraffer aus · Schub');
       }
       if (warp) {
@@ -1298,7 +1299,7 @@ async function start() {
           acc -= DT;
           continue;
         }
-        readControls(ship.mode, (c) => input.isDown(c), b, stick, settings.invertStick, controls);
+        readControls(ship.mode, (c) => input.isDown(c), b, stick, settings.invertStick, controls, settings.invertStickX);
         if (ship.mode === 'flight') {
           const th = stepThrottle({ level: ship.throttle, held: throttleHeld },
             { up: input.isDown(b.fThrust), down: input.isDown(b.fReverse), full: first && thFull, cut: first && thCut }, DT);

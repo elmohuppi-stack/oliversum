@@ -14,6 +14,11 @@ export interface Settings {
   stickRange: number;
   /** mouse forward = nose up instead of the pilot's nose down */
   invertStick: boolean;
+  /** mouse stick sideways turned round: mouse right rolls (and in hover turns) left */
+  invertStickX: boolean;
+  /** camera movement with the mouse turned round, left-right and up-down (every camera and the map) */
+  invertLookX: boolean;
+  invertLookY: boolean;
   sound: SoundMode;
   sfxVolume: number;
   music: boolean;
@@ -41,6 +46,9 @@ export const defaultSettings = (): Settings => ({
   inputMode: 'keyboard',
   stickRange: 260,
   invertStick: false,
+  invertStickX: false,
+  invertLookX: false,
+  invertLookY: false,
   sound: 'fun',
   sfxVolume: 0.7,
   music: true,

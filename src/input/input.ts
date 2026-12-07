@@ -128,9 +128,12 @@ export class Input {
     this.stick.x = this.stick.y = 0;
   }
 
-  /** camera drag in pixels since the last call */
+  /** the player's choice: camera movement turned round, left-right and up-down */
+  invertLook = { x: false, y: false };
+
+  /** camera drag in pixels since the last call, turned round as the player chose */
   look(): { dx: number; dy: number } {
-    const r = { dx: this.lookX, dy: this.lookY };
+    const r = { dx: this.invertLook.x ? -this.lookX : this.lookX, dy: this.invertLook.y ? -this.lookY : this.lookY };
     this.lookX = this.lookY = 0;
     return r;
   }

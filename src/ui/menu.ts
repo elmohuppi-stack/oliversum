@@ -248,9 +248,14 @@ export class Menu {
     if (s.inputMode === 'mouse') {
       this.panel.append(
         slider('Knüppel-Weg (weniger = empfindlicher)', s.stickRange, 80, 600, 10, (v) => (s.stickRange = v)),
-        check('Knüppel umkehren (Maus vor = Nase hoch)', s.invertStick, (v) => (s.invertStick = v)),
+        check('Knüppel senkrecht umkehren (Maus vor = Nase hoch)', s.invertStick, (v) => (s.invertStick = v)),
+        check('Knüppel seitlich umkehren (Maus rechts = nach links rollen)', s.invertStickX, (v) => (s.invertStickX = v)),
       );
     }
+    this.panel.append(
+      check('Kamera waagerecht umkehren (Maus rechts = Kamera nach links)', s.invertLookX, (v) => (s.invertLookX = v)),
+      check('Kamera senkrecht umkehren (Maus runter = Kamera nach oben)', s.invertLookY, (v) => (s.invertLookY = v)),
+    );
 
     this.panel.append(el('h2', { textContent: 'Tasten' }), el('p', { className: 'note', textContent: 'Auf eine Taste klicken, dann die neue Taste drücken. Esc bricht ab, Entf macht die Belegung frei. Rot: dieselbe Taste gilt zur selben Zeit für zwei Dinge. Auf verschiedene Lagen (Schweben, Flug, Ganzkontrolle, zu Fuß) darf eine Taste Verschiedenes tun.' }));
     const clash = clashes(s.bindings);

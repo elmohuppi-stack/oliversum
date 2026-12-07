@@ -3,7 +3,8 @@ import { describe, expect, it } from 'vitest';
 import { gruenhafen } from '../systems/standard';
 import { Terrain } from './terrain';
 
-describe('terrain level of detail', () => {
+// heavy (thousands of heights per chunk): generous time when the whole suite runs on a busy machine
+describe('terrain level of detail', { timeout: 90000 }, () => {
   const P = gruenhafen();
   const pad = new Vector3(P.pad.x, P.pad.y, P.pad.z).multiplyScalar(P.radius + P.padHeight + 5);
 

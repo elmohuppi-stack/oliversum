@@ -51,3 +51,24 @@ describe('mode keys', () => {
     expect(modeRequest('full', false, true, 'flight')).toBe('flight');
   });
 });
+
+describe('mouse stick, turned round as the player chooses', () => {
+  const stick = { x: 0.5, y: 0.5 };
+  it('rolls right with the mouse to the right, pulled back raises the nose', () => {
+    const c = readControls('flight', keys(), DEFAULT_BINDINGS, stick, false, noControls());
+    expect(c.turn.z).toBeGreaterThan(0);
+    expect(c.turn.x).toBeGreaterThan(0);
+  });
+  it('sideways and up-down can each be turned round on its own', () => {
+    const x = readControls('flight', keys(), DEFAULT_BINDINGS, stick, false, noControls(), true);
+    expect(x.turn.z).toBeLessThan(0);
+    expect(x.turn.x).toBeGreaterThan(0);
+    const y = readControls('flight', keys(), DEFAULT_BINDINGS, stick, true, noControls());
+    expect(y.turn.z).toBeGreaterThan(0);
+    expect(y.turn.x).toBeLessThan(0);
+  });
+  it('in hover the sideways stick turns the ship, also turned round', () => {
+    expect(readControls('hover', keys(), DEFAULT_BINDINGS, stick, false, noControls()).turn.y).toBeGreaterThan(0);
+    expect(readControls('hover', keys(), DEFAULT_BINDINGS, stick, false, noControls(), true).turn.y).toBeLessThan(0);
+  });
+});

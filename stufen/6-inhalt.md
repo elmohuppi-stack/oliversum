@@ -119,6 +119,10 @@ Der Spieler verglich Grünhafen aus der Umlaufbahn mit einem anderen Spiel: verw
 - Die anderen Körper haben das Fernbild, aber noch ihre alten Formen. Frostkern ist sehr klumpig.
 - Grafikspeicher: Das Fernbild aller Körper belegt etwa 170 MB. Auf schwachen Geräten könnte das zu viel sein.
 
+### Zwischendurch 0.6.7: Maus umkehren
+
+Vier Schalter in den Einstellungen: Kamera waagerecht und senkrecht umkehren (gilt für jede Kamera und die Karte, ausgehend von deren üblicher Richtung), Knüppel senkrecht (gab es schon) und seitlich umkehren (rollen im Flug, drehen beim Schweben). Die Knüppel-Schalter erscheinen nur bei Maus und Tastatur.
+
 ## Teil 4: Asteroidengürtel (noch nicht gebaut)
 
 ### Entscheidungen (7. Dezember 2026)

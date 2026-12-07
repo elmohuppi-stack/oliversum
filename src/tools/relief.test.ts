@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { gruenhafen } from '../systems/standard';
-import { normalize } from '../world/noise';
+import { normalize, simplex3 } from '../world/noise';
 import { relief, slopeAt } from './relief';
 
 describe("Grünhafen's mountains", () => {
@@ -30,12 +30,17 @@ describe("Grünhafen's mountains", () => {
   });
 
   it('cost little to compute (the terrain needs millions of heights)', () => {
-    const p = gruenhafen();
-    const t0 = performance.now();
+    // measured against one noise value in the same run, so a busy machine does not matter
+    const p = gruenhafen(), n = simplex3(1), N = 20000;
+    const dirs = Array.from({ length: N }, (_, i) => normalize(Math.sin(i), Math.cos(i * 1.3), Math.sin(i * 0.7)));
     let s = 0;
-    for (let i = 0; i < 20000; i++) s += p.height(normalize(Math.sin(i), Math.cos(i * 1.3), Math.sin(i * 0.7)));
+    const t0 = performance.now();
+    for (const d of dirs) s += n(d.x * 3, d.y * 3, d.z * 3);
+    const t1 = performance.now();
+    for (const d of dirs) s += p.height(d);
+    const t2 = performance.now();
     expect(s).not.toBeNaN();
-    // about 3 µs on a laptop; generous for slow test machines
-    expect((performance.now() - t0) / 20000).toBeLessThan(15e-3);
+    // about 25 noise values make one height
+    expect((t2 - t1) / (t1 - t0)).toBeLessThan(60);
   });
 });
