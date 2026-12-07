@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { PerspectiveCamera, Vector3 } from 'three';
+import { PerspectiveCamera, Quaternion, Vector3 } from 'three';
 import { gruenhafen } from '../systems/standard';
 import { spawnOnPad } from '../ship/flight';
 import { FALKE } from '../ship/spec';
@@ -51,5 +51,25 @@ describe('chase camera and the mouse', () => {
     free.settle();
     const camUp = new Vector3(0, 1, 0).applyQuaternion(free.cam.quaternion);
     expect(camUp.dot(free.up)).toBeLessThan(-0.5);
+  });
+});
+
+describe('fixed camera', () => {
+  it('stays where the mouse put it, relative to the ship, also while the ship turns', () => {
+    const p = gruenhafen('gross');
+    const s = spawnOnPad(p, FALKE);
+    s.pos.setLength(s.pos.length() + 200);
+    s.mode = 'flight';
+    const c = new ChaseCamera();
+    while (c.mode !== 'fixed') c.cycle();
+    const cam = new PerspectiveCamera();
+    c.look(1.2, 0.5);
+    for (let i = 0; i < 60; i++) c.update(cam, s, p, 1 / 60, true);
+    const inShip = () => cam.position.clone().applyQuaternion(s.rot.clone().invert());
+    const before = inShip();
+    // let go, the ship rolls and pitches: the camera keeps its place in the ship's frame
+    s.rot.multiply(new Quaternion().setFromAxisAngle(new Vector3(0, 0, 1), 0.7)).multiply(new Quaternion().setFromAxisAngle(new Vector3(1, 0, 0), 0.4));
+    for (let i = 0; i < 600; i++) c.update(cam, s, p, 1 / 60, false);
+    expect(inShip().distanceTo(before)).toBeLessThan(0.01);
   });
 });

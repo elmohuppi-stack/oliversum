@@ -1,7 +1,8 @@
 // Chase camera. The ship sits at the render origin, so the camera only needs an offset. Four modes:
 // - chase: landed and hovering level with the horizon behind the wanted heading; flying it follows the
 //   ship's attitude with some lag. Dragging the mouse looks around, letting go swings back behind.
-// - fixed: bolted to the ship, turns and rolls with it at once.
+// - fixed: bolted to the ship, turns and rolls with it at once. Where the mouse puts it, relative to the
+//   ship, it stays: it never swings back.
 // - normal: level with the horizon, turned only by the mouse; it never swings back behind the ship.
 //   Its reference direction is carried along over the planet, so it does not jump at the poles.
 // - drift: no up and down at all, like a lost astronaut: the mouse turns it about its own axes, and it
@@ -41,6 +42,7 @@ export class ChaseCamera {
     this.mode = CAMERA_MODES[(CAMERA_MODES.indexOf(this.mode) + 1) % CAMERA_MODES.length];
     this.refSet = false;
     this.orbit = 0;
+    this.pitch = clamp(this.pitch, -0.6, 1.4);
     if (this.mode === 'drift') this.drift.copy(this.q);
     return this.mode;
   }
@@ -55,14 +57,15 @@ export class ChaseCamera {
       this.drift.multiply(q2.setFromAxisAngle(Y, dx)).multiply(q2.setFromAxisAngle(X, dy)).normalize();
       return;
     }
-    this.pitch = clamp(this.pitch - dy, -0.6, 1.4);
+    // bolted on, it may sit anywhere around the ship short of straight above or below
+    this.pitch = this.mode === 'fixed' ? clamp(this.pitch - dy, -1.5, 1.5) : clamp(this.pitch - dy, -0.6, 1.4);
     this.orbit += dx;
   }
 
   update(cam: PerspectiveCamera, s: ShipState, p: PlanetDef, dt: number, looking: boolean, obstacles: Obstacle[] = []) {
     up.copy(s.pos).normalize();
     // swing back behind the ship when the player lets go (not while standing on the ground)
-    if (!looking && s.mode !== 'landed' && this.mode !== 'normal' && this.mode !== 'drift') {
+    if (!looking && s.mode !== 'landed' && this.mode === 'chase') {
       this.orbit *= Math.exp(-1.5 * dt);
       this.pitch += (DEFAULT_PITCH - this.pitch) * (1 - Math.exp(-0.8 * dt));
     }

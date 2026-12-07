@@ -50,3 +50,4 @@ Beim Spieler lag eine eigene Kopie des Standard-Systems von vor Kiesel im Browse
 
 - **Maus vertikal umgedreht:** Maus runter heißt Kamera runter, Maus rechts heißt Kamera rechts. Das gilt für die Schiffskamera, die 3. Person zu Fuß und die Karte. Die 1. Person zu Fuß bleibt beim Üblichen: Maus runter heißt runterschauen.
 - **Vier Kameras** mit X: festgebunden → mitgeführt → **Normalkamera** (die bisherige „freie“, waagerecht zum Horizont) → **Freikamera** (neu). Die Freikamera hat kein Oben und Unten, wie ein orientierungsloser Astronaut. Die Maus dreht sie um ihre eigenen Achsen, über jeden Pol hinweg, und sie behält ihre Lage im Raum, egal was Schiff und Planet tun.
+- **0.6.3:** Die festgebundene Kamera bleibt, wo die Maus sie hinsetzt, relativ zum Schiff. Sie schwingt nicht mehr zurück und lässt sich rundum stellen, bis kurz vor senkrecht über oder unter das Schiff.
