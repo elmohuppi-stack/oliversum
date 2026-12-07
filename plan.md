@@ -1,6 +1,6 @@
 # Oliversum – Plan
 
-Stand: 6. Dezember 2026. Dieses Dokument hält fest, was entschieden ist, wie das Spiel aufgebaut wird und in welcher Reihenfolge es entsteht. Es wird mit jeder Ausbaustufe fortgeschrieben.
+Stand: 7. Dezember 2026. Dieses Dokument hält fest, was entschieden ist, wie das Spiel aufgebaut wird und in welcher Reihenfolge es entsteht. Es wird mit jeder Ausbaustufe fortgeschrieben.
 
 ## 1. Idee
 
@@ -14,12 +14,34 @@ Vorbilder für das Spielgefühl sind Outer Wilds (kleines, handgemachtes System,
 
 Jede neue Idee wird an diesem Abschnitt gemessen: Dient sie der Seele des Spiels, oder ist sie nur „schön zu haben“?
 
-- **Multiversum: Weite und Stille.** Man reist durch unendlich viele Sonnensysteme. Sie sind generiert, sollen sich aber anfühlen wie ein echtes, weites Universum. Man ist allein, es ist still, und jedes System ist ein Ort, an dem vorher niemand war.
-- **Standard-System: bewusst noch offen.** Zwei Richtungen ziehen, und die Entscheidung fällt später:
-  - *Heimathafen und Pionier:* ein vertrautes System, das man mit Stationen, Aufträgen und Versorgung nach und nach erschließt.
-  - *Neugier, Verstehen und Meisterschaft der Bahnen:* eine Mischung aus Outer Wilds und KSP. Man erkundet aus Neugier, versteht das System, und gute Bahnen sind die eigentliche Belohnung.
+- **Multiversum: Weite und Stille.** Man reist durch viele Sonnensysteme. Sie sind generiert, sollen sich aber anfühlen wie ein echtes, weites Universum. Man ist allein, es ist still, und jedes System ist ein Ort, an dem vorher niemand war.
+- **Sterne sind Inseln, und wir haben kleine Boote** (7. Dezember 2026). Es gibt **keine Reise schneller als das Licht**. Überlichtantriebe in Filmen und Spielen holen nur die moderne Nähe von allem auf die Ebene der Sterne. Unsere Vorfahren haben sich über Jahrtausende langsam ausgebreitet und waren oft isoliert. Die Polynesier haben Insel um Insel erkundet, ohne Internet. Wir haben kleine Boote, aber kein Smartphone und kein Containerschiff.
+  - Daraus folgt: Das Heimatsystem und die generierten Systeme können **dasselbe Universum** sein. Die generierten Systeme sind die fernen Inseln, die man vom Heimatsystem aus erreicht, und kein getrennter Modus, der „jedes Mal neu“ beginnt.
+  - Lange Reisezeit allein erzeugt noch kein Gefühl der Ferne: Mit Zeitraffer sind 40 Jahre Flug nur ein paar Minuten Warten. Die Entfernung muss **etwas kosten**. Kandidaten: kein Rückweg oder nur ein sehr teurer; was man mitnimmt, ist alles, was man hat (Treibstoffherstellung vor Ort wird zur Überlebensfrage); die Heimat verändert sich, während man weg ist. Offen, siehe Abschnitt 12.
+- **Standard-System: Outer Wilds und „Kleines KSP“.** Das ist die Richtung, die sich nach dem Durchgehen aller Kerne (siehe unten) als die ergiebigste zeigt.
+  - **Können wächst als Hauptsache.** In KSP hat den Spieler nicht der Karrieremodus getragen, sondern die Sandbox: Mit den Jahren klappten Docken, ein Flug nach Bop, eine Rettungsmission nach Duna, Landungen auf der Startbahn, gute Flugzeuge. Die Ziele setzt man sich selbst.
+  - **Das Schiff wächst mit**: Module machen neue Ziele *möglich* (ein großer Tank etwa die äußeren Planeten), aber sie ersetzen nicht das Können.
+  - **Wissen dient als Lockruf, nicht als Rätsel.** In Outer Wilds war irgendwann unklar, wo und wie man die Lücken im Logbuch füllt. Deshalb: Orte, die man von Weitem sieht oder per Scanner findet und die schwer zu erreichen sind (ein Geysir auf Frostkern, ein Bogen im Ring, ein Wrack). Das Logbuch zeigt *Orte* („gesehen, nie gelandet“) statt logischer Lücken. Man weiß immer, **wohin**, nur nicht **wie**.
+  - Aufträge sind höchstens Beiwerk. Risiko: Viele Spieler setzen sich nicht selbst Ziele. Die Lockrufe müssen diese Lücke füllen.
 
-  Die Spannung ist gewollt festgehalten. Bis sie aufgelöst ist, gilt: Bausteine, die **beiden** Richtungen dienen (Karte, Bahnen, Speichern, Generator), haben Vorrang. Was nur einer Richtung dient (zum Beispiel Aufträge oder eine Geschichte zum Entdecken), wartet.
+**Heimathafen und Neugier sind kein Gegensatz.** Der Plan stellte bis zum 6. Dezember „Heimathafen und Pionier“ gegen „Neugier, Verstehen und Meisterschaft der Bahnen“. Das war zu grob: Die Karriere in KSP hat Aufträge, für KSP 2 waren Basen mit Lieferketten geplant. Was wirklich kollidieren kann, sind einzelne Mechaniken:
+1. **Ist Treibstoff knapp?** Meisterschaft der Bahnen braucht knappen Treibstoff, sonst fliegt man gerade hin. Versorgung und Stationen brauchen ihn auch knapp. Diese beiden sind also Verbündete. Gegen Knappheit steht nur das Outer-Wilds-Gefühl, spontan und kostenlos überall hinzuhüpfen.
+2. **Wer bestimmt das Ziel?** Aufträge sagen, wohin. Neugier lebt davon, dass es niemand sagt.
+3. **Wiederholung.** Versorgungsflüge wiederholen Strecken. Das ist Meisterschaft, solange man dabei besser wird, sonst Pflichtarbeit, die Automatisierung braucht, und die nimmt das Fliegen weg.
+4. **Vertraut gegen unbekannt.** Ein Heimathafen ist gezähmt, Neugier braucht Unbekanntes. Aufgelöst durch die Inseln: Das Unbekannte liegt draußen bei den anderen Sternen.
+
+**Die Kerne, die beim Spielen anziehen** (Stand 7. Dezember 2026), teils widersprüchlich:
+
+| Kern | Was er ist | Bewertung |
+|---|---|---|
+| Weltraumspielplatz | winzige Planeten (etwa „ein kleines bisschen kleiner“), winziges Schiff oder nur ein Jetpack, schnelles Hüpfen zwischen Körpern | lebt als kleine innere Monde, Asteroiden und als Vorlage im Generator weiter |
+| Outer Wilds | deutlich größere, aber noch kleine Planeten, jeder mit eigenen Hürden und Geheimnissen | **Teil der Hauptrichtung** |
+| Kleines KSP | eigene Schiffe, Treibstoff, Wissenschaft, Missionen, Bahnen, in einem kleinen System mit eigener Dynamik | **Teil der Hauptrichtung**, Missionen nur als Beiwerk |
+| Kleines KSP 2 | dazu ganze Basen mit eigener Werkstatt, Treibstoffherstellung vor Ort (ISRU), irgendwann ein interstellares Schiff | spätes Ziel; das interstellare Schiff ist das Boot zu den Inseln |
+| Astronaut Quests | halb kleines System, überall kleine Basen, vielleicht Menschen, denen man mit Rohstoffen und Treibstoff hilft | passt als Beiwerk zum Heimatsystem; im Multiversum ist man allein |
+| Kolonisiere das Universum | Produktionsketten, immer größere Schiffe, Megastrukturen, die Planeten verändern sich | gestrichen |
+
+**Regel:** Neue Ideen werden an der Hauptrichtung gemessen. Was nur einem anderen Kern dient, wartet oder landet als Vorlage im Generator.
 
 ## 2. Entscheidungen
 
@@ -32,10 +54,12 @@ Jede neue Idee wird an diesem Abschnitt gemessen: Dient sie der Seele des Spiels
 | Schwerkraft | Einflusssphären („patched conics“) wie in KSP. Es zieht immer genau ein Körper. |
 | Planetenbahnen | feste Kreisbahnen, exakt aus der Zeit berechnet. Planeten bewegen sich. Monde kreisen um ihren Planeten (noch nicht gebaut). Planeten drehen sich noch nicht um sich selbst. |
 | Maßstab | echter Maßstab, auch in der Systemansicht. Ring und eigenes Symbol halten jeden Körper sichtbar. |
-| Spielmodi | *Standard*: ein von Hand gepflegtes System. *Multiversum*: System und Planeten aus einem Seed, jedes Mal neu. Die Trennung kommt erst, wenn die Grundlagen stehen (siehe Ausbaustufen). |
-| Zu Fuß | kommt später (Astronaut). Die Architektur ist von Anfang an darauf ausgelegt. |
-| Treibstoff | begrenzt. Stationen haben einen eigenen Vorrat, später auch Sammeln, Herstellung und Aufträge. |
-| Schiff | **Falke** ist das Hauptschiff. Weitere Schiffe (eigene Ideen) kommen später dazu. |
+| Spielmodi | *Standard*: ein von Hand gepflegtes System. *Multiversum*: System und Planeten aus einem Seed, mit Schlössern für Werte, die fest bleiben sollen. Die Systeme können als ferne Inseln zum selben Universum gehören (Abschnitt 1a). Der Generator kommt früh als Werkzeug, die Trennung der Modi im Menü erst später (Abschnitt 10). |
+| Zu Fuß | **vorgezogen** (7. Dezember 2026): Astronaut mit Jetpack. Erst er macht kleine Monde, Asteroiden und Orte zu Fuß sinnvoll. |
+| Treibstoff | begrenzt, **die Tankgröße ist noch nicht festgelegt**. Im Code gibt es noch gar keinen Treibstoff. Zahlen in Abschnitt 5. Stationen haben einen eigenen Vorrat, später auch Sammeln und Herstellung. |
+| Schiff | **Falke** ist das Hauptschiff, zuerst mit austauschbaren Modulen. Das Schiff ist immer starr, nichts wankt. Biegen und Brechen unter Last vielleicht später. Weitere Schiffe (eigene Ideen) kommen später dazu. |
+| Reisen zwischen Sternen | **nur langsamer als das Licht**, kein Warp, kein Sprungtor (Abschnitt 1a). |
+| Plattform | vorerst Browser. Ein späterer Umzug (etwa nach Godot) ist möglich, wenn Spielmechanik, Look und Seele klar sind. Auslöser dafür in Abschnitt 9. |
 | Sprache | **TypeScript** für das Spiel. Die Mockups bleiben JavaScript. |
 
 ## 3. Maßstab und System
@@ -65,6 +89,14 @@ Die Tabelle gilt für die Größe „Groß“; „Mittel“ (×0,35) und „Klei
 | Frostkern | Eisplanet | 1 700 m | 82 km | Gletscherspalten, Eisnadeln, sechs Geysire |
 | Ringfels | Ringplanet | 2 400 m | 105 km | Hochebenen, Ringsystem mit Lücke |
 | Wanderer | Komet | 300 m | Ellipse, a = 68 km, e = 0,66, geneigt | Schweif zeigt von der Sonne weg |
+
+**Innen klein, außen groß** (Idee vom 7. Dezember 2026): Das Standard-System bleibt kompakt, aber die äußeren Planeten sind größer und weiter weg und fühlen sich mehr nach KSP an. Innere Planeten und Monde sind klein und erlauben ein Erlebnis wie in Outer Wilds.
+- Daraus entsteht eine natürliche Steigerung: innen billig, schnell und verspielt, außen teuer, langsam und planungsintensiv. Die Knappheit des Treibstoffs wächst mit der Entfernung, ohne Zusatzregeln.
+- Haken 1: Der Falke (15 m, 20 m/s²) ist für einen Mond zum Abhüpfen zu groß und zu stark. Dafür braucht es den Astronauten mit Jetpack, deshalb wird er vorgezogen.
+- Haken 2: Große Außenplaneten kosten Leistung. „Ein kleines bisschen größer“ (26 km) ruckelt in Bodennähe schon leicht (Messung in Abschnitt 9). Außenplaneten deutlich über 3 km Radius brauchen vorher den Umbau, bei dem das Gelände in einem Web Worker entsteht.
+- Ob man von einem Körper zu Fuß abhüpfen kann, hängt nicht von der Größe des Systems ab, sondern von der Fluchtgeschwindigkeit v = √(2·g·r) des einzelnen Körpers. Grünhafen bei „Groß“: etwa 216 m/s. Kiesel (550 m) bräuchte etwa 0,02 m/s² Schwerkraft, damit man mit 5 m/s davonspringt. Dafür muss die Regel „Schwerkraft am Boden 5–12 m/s²“ für kleine Monde und Asteroiden fallen.
+
+**Ringe und ein dichter Asteroidengürtel** verbinden klein und groß: Weltraumspielplatz und Outer Wilds mit Rohstoffsammeln und KSP. Tausende Brocken lassen sich mit Instancing zeichnen, Kollision braucht nur die Brocken nahe am Schiff. Auf Brocken mit 20 m Radius entsteht das Spielplatz-Gefühl von selbst. Echte Gürtel sind fast leer, ein dichter ist eine bewusste Spiel-Entscheidung. Abbau setzt Rohstoffe und Inventar voraus. Ringfels, Kiesel und Wanderer stehen in der Tabelle, sind aber noch nicht gebaut.
 
 ## 4. Schwerkraft und Bahnen
 
@@ -102,7 +134,30 @@ Die Tabelle gilt für die Größe „Groß“; „Mittel“ (×0,35) und „Klei
   - *Flug*: Newton-Physik in 6 Achsen, die Triebwerke zeigen nach hinten.
 - **Flughilfen:** Geschwindigkeit an das Ziel angleichen (Taste halten), Landehilfe, Markierungen für Ziel und Flugrichtung im HUD.
 - **Schäden:** Eine harte Landung oder ein Flug in die Sonne beschädigt die Hülle. Nach drei Treffern startet man am letzten Landeplatz neu. Es gibt kein Game Over.
-- **Treibstoff:** begrenzter Tank. Schub verbraucht Treibstoff, Schweben in Bodennähe wenig. Eine kleine Notreserve und ein Notruf (zurück zur Basis, Entdeckungen bleiben erhalten) verhindern, dass man hilflos treibt. Begrenzter Treibstoff lässt sich in den Einstellungen abschalten.
+- **Treibstoff:** begrenzter Tank. Schub verbraucht Treibstoff. Eine kleine Notreserve und ein Notruf (zurück zur Basis, Entdeckungen bleiben erhalten) verhindern, dass man hilflos treibt. Begrenzter Treibstoff lässt sich in den Einstellungen abschalten. **Gebaut ist noch nichts:** Heute kann der Falke mit unbegrenztem Treibstoff jeden Direktflug erzwingen (eine Minute Vollgas wären 1 200 m/s).
+- **Benötigtes Delta-v bei „Groß“** (gerechnet am 7. Dezember 2026, Idealwerte ohne Verluste; beim Start real geschätzt 20–40 % mehr):
+
+  | Körper | Orbit am Boden | Fluchtgeschwindigkeit | Bahngeschwindigkeit um die Sonne |
+  |---|---|---|---|
+  | Grünhafen | 153 m/s | 216 m/s | 116 m/s |
+  | Dünenkamm | 110 m/s | 155 m/s | 95 m/s |
+  | Glutstein | 88 m/s | 124 m/s | 168 m/s |
+  | Frostkern | 82 m/s | 117 m/s | 83 m/s |
+
+  | Flug von Grünhafen | Sparsam (Hohmann, Boden bis Boden) | Flugzeit | Direkt mit 200 m/s |
+  |---|---|---|---|
+  | → Dünenkamm | ~370 m/s | 26 min | ~790 m/s, 1,7 min bei günstigster Stellung |
+  | → Glutstein | ~345 m/s | 12 min | – |
+  | → Frostkern | ~335 m/s | 34 min | ~770 m/s, 3,3 min |
+
+  Hin und zurück mit guter Bahn: rund 700–750 m/s plus Verluste beim Start.
+- **Was die Zahlen zeigen:**
+  - *Der Transfer selbst kostet fast nichts* (10–28 m/s), weil die Planeten langsam um die Sonne laufen. Über 90 % gehen für Starten und Landen drauf. Meisterschaft der Bahnen zeigt sich hier also vor allem in der **Zeit** (sparsam in 26 Minuten oder doppelter Treibstoff in 2 Minuten), weniger im Treibstoff. Das ist eine andere Art von Meisterschaft als in KSP.
+  - *Ein Tank von etwa 450 m/s* reichte mit guter Bahn gerade zu einem Nachbarplaneten, aber nicht zurück. Der Rückweg müsste an einer Station oder durch Sammeln nachgetankt werden. Nur eine Rechengröße, keine Festlegung.
+  - *Schweben mit Raketenschub frisst den Tank:* Auf Grünhafen kostet eine Minute Schweben etwa 540 m/s.
+- **Lösung fürs Schweben: Propeller-Modus.** Die Triebwerke haben einen VTOL-Propellermodus, der sich wie ein Düsentriebwerk an der Luft abstützt und deshalb viel weniger Treibstoff verbraucht. Er funktioniert nur in der Atmosphäre. Luftatmende Antriebe sind in Wirklichkeit etwa zehnmal sparsamer als Raketen. Folge: Landen ohne Atmosphäre (Frostkern, Monde, Asteroiden) wird teuer und anspruchsvoll, und das ist gewollt.
+- **Masse statt Beschleunigung:** Die Werte in `src/ship/spec.ts` sind heute Beschleunigungen pro Masse, das Schiff hat keine Masse. Für Treibstoff mit Raketengleichung und für Module, die das Schiff schwerer machen, muss die Spec auf echte Masse, Schub und Verbrauch umgestellt werden. Das kommt **vor** dem Treibstoff.
+- **Module:** Zuerst der Falke mit austauschbaren Modulen (Tanks, Triebwerke, Propeller-Modus, Scanner). Das Schiff bleibt immer starr. Masse, Schwerpunkt und Trägheit werden aber gleich als Summe der Teile gerechnet und der Schub greift an der Position des Triebwerks an. Das ergibt echtes KSP-Gefühl (Schub am Schwerpunkt vorbei dreht das Schiff) ohne Physik-Bibliothek, und freier Schiffbau aus Teilen wird später vor allem Editor-Arbeit. Andocken und abgeworfene Stufen brauchen mehrere Körper und sind ein eigener Schritt.
 - **Entwürfe in den Mockups:**
   - **Falke** (Mehrzweck, **Hauptschiff**): Deltaflügel, zwei schwenkbare Gondeln
   - **Kranich** (Transport und Rettung): hoher gerader Flügel, Mantelpropeller, T-Leitwerk, Laderampe
@@ -117,18 +172,44 @@ Die Tabelle gilt für die Größe „Groß“; „Mittel“ (×0,35) und „Klei
 - Jede Oberfläche ist eine Höhenfunktion über der Einheitskugel: Rauschen (fBm, Grate), Krater, Terrassen, Canyons, dazu von Hand gesetzte Orte. Aus **derselben Funktion** entstehen das Mesh und die Kollision. Eine Physik-Bibliothek ist nicht nötig.
 - Das Mesh ist eine Cube-Sphere mit Farben je Ecke nach Höhe und Steigung. Im Spiel wird es in **Kacheln mit Detailstufen** aufgebaut, weil der Astronaut später aus 1,8 m Augenhöhe feinere Oberflächen braucht.
 - Landeplätze werden aus Daten gesucht und eingeebnet. Beispiel: Grünhafen sucht festes Tiefland auf der Tagseite.
-- Zum Erkunden bekommt jeder Planet 3–5 **Orte** (Höhle, Steinbogen, Geysirfeld, Wrack …). Ein Logbuch zählt die Entdeckungen, zum Beispiel „12 / 24 entdeckt“. Eine Geschichte gibt es nicht.
+- Zum Erkunden bekommt jeder Planet 3–5 **Orte** (Steinbogen, Geysirfeld, Wrack …). Sie sind **Lockrufe** (Abschnitt 1a): von Weitem sichtbar oder per Scanner gefunden, schwer zu erreichen. Das Logbuch zeigt Orte mit ihrem Stand („gesehen, nie gelandet“, „besucht“), keine logischen Lücken. Eine Geschichte gibt es nicht.
+- Höhlen und Überhänge kann eine Höhenfunktion nicht abbilden. Sie bräuchten Voxel, also ein zweites Geländesystem (Abschnitt 9).
 
-## 7. Spielmodi
+## 7. Spielmodi und Multiversum-Generator
 
 - **Standard:** Das System ist eine Datendatei (Sonne, Körper, Bahnen, Seeds, Rauschparameter, gesetzte Orte) und wird von Hand verfeinert wie eine Karte.
 - **Multiversum:** Ein Generator erzeugt aus einem Seed dieselbe Datenstruktur, mit Regeln für Abstände, Größen und Arten. Danach läuft beides durch denselben Code.
+- **Der Generator als Werkzeug zuerst:** Schon in einfacher Form erlaubt er, die Bandbreite des Spiels zu erkunden und zu testen (etwa ein Spielplatz-Mond mit 60 m Radius neben einem großen Außenplaneten). Deshalb kommt er früh, als Entwickler-Panel, und das Standard-System wird **mit ihm** gebaut. Was beim Ausprobieren gefällt, fließt direkt ins Standard-System.
+
+**Menü (später):**
+- Hauptmenü, ganz normal. Unter „Neues Spiel“ zwei Knöpfe: groß und mit eigener Ecke „Standard-System“, daneben „Multiversum erkunden“.
+- Unter „Multiversum erkunden“: „Sternsystem laden“, „Sternsystem bauen“, „Zufälliges Sternsystem“.
+- *Laden* zeigt eine Liste vorgefertigter Systeme. Dort landen die Systeme der heutigen Größen (Klein, Mittel, Groß, die beiden Experimente), dazu eins in KSP-Größe, eins in echter Größe und weitere, die anders sind.
+- *Zufällig* führt sofort ins Spiel, in ein ganz zufällig erzeugtes System.
+- *Bauen* fragt zuerst: zufällig oder von Hand? Von Hand öffnet eine schematische Ansicht: der Stern ganz links, die Planeten in einer Reihe von links nach rechts, Monde über ihrem Planeten. Am Anfang gibt es nur den Stern und einen Knopf „Planet hinzufügen“.
+
+**Parameter, jeweils zufällig oder von Hand:**
+
+| Billig, mit dem heutigen Code fast da | Mittel | Teuer, eigenes Projekt |
+|---|---|---|
+| Größe von Planet und Stern, Bahnradius, Höhe der Atmosphäre, Größe der Ozeane | Exzentrizität der Planetenbahnen (heute Kreisbahnen; Kepler gibt es schon fürs Schiff), Monde | **Rotation** (heute drehen sich Planeten nicht; Landen, Bezugssystem und Startgeschwindigkeit hängen daran) |
+| Dichte | Material Eis oder Stein (Farben, Gelände) | **Gasplaneten** (keine Oberfläche, andere Darstellung und Physik) |
+| | | **Oberfläche interaktiv ändern**: vor allem die Höhe, vielleicht auch Objekte platzieren. Das ist ein Level-Editor. Praktisch auch fürs Standard-System. |
+
+- **Gravitationskonstante und Dichte nicht beide anbieten.** Für die Physik zählt nur das Produkt G·M, zwei Regler für dasselbe verwirren. Vorschlag: je Körper Dichte *oder* Schwerkraft am Boden, G bleibt fest.
+- **Schlösser:** Jeder Parameter lässt sich festlegen, der Rest kommt aus dem Seed. Beispiele: „Masse und Bahn dieses Planeten stehen fest, sonst nichts“ oder „diese Planeten habe ich schon, würfle ein paar dazu“.
+- **Prüfung:** Mit Einflusssphären lassen sich Systeme bauen, die nicht funktionieren: überlappende Sphären, Monde außerhalb der Sphäre ihres Planeten. Der Generator muss das erkennen und ablehnen oder korrigieren.
+- **KSP-Größe und echte Größe sind keine einfachen Vorlagen.** Kerbin hat 600 km Radius, 23-mal mehr als „ein kleines bisschen größer“. Das braucht tiefere Gelände-Stufen und Gelände aus dem Worker. In echter Größe dauert ein Flug zum Mars Monate, der Zeitraffer endet heute bei 1 000×; nötig wäre eher 100 000× oder mehr.
+- **Ferne Sterne:** In jedem System, ob Standard oder generiert, gibt es weit weg andere Sterne, zu denen man reisen kann, langsamer als das Licht (Abschnitt 1a). Das braucht eine zweite Koordinatenebene zwischen den Sternen und einen sehr großen Zeitraffer, aber keine Physik zwischen den Sternen. Wie die Reise aussieht und was sie kostet, ist offen (Abschnitt 12). Zurückgestellt, bis das Standard-System spielbar ist.
+- **Reihenfolge im Generator:** Systemliste aus den heutigen Größen → zufälliges System aus einem Seed → Schlösser je Parameter → schematische Bau-Ansicht → ganz zuletzt das Anmalen. Ein Oberflächen-Editor ist ein Werkzeug, kein Spiel, und kann Monate fressen, bevor es etwas zu spielen gibt.
 
 ## 8. Stationen, Rohstoffe und Aufträge (später)
 
-- Stationen sind eigene Objekte mit Vorrat an Treibstoff und Rohstoffen, auch wenn das in Stufe 4 noch nicht genutzt wird.
-- Stationen weit draußen oder an unwirtlichen Orten haben wenig oder keinen Treibstoff. Dort hilft der Spieler mit gesammelten Rohstoffen bei der Herstellung, zum Beispiel mit Eis von Frostkern oder Gas aus dem Kometenschweif.
-- Stationen vergeben Aufträge: Rohstoffe sammeln, wissenschaftliche Messungen.
+- Stationen sind eigene Objekte mit Vorrat an Treibstoff und Rohstoffen, auch wenn das anfangs noch nicht genutzt wird.
+- Stationen weit draußen oder an unwirtlichen Orten haben wenig oder keinen Treibstoff. Dort hilft der Spieler mit gesammelten Rohstoffen bei der Herstellung, zum Beispiel mit Eis von Frostkern, Gas aus dem Kometenschweif oder Erz aus dem Asteroidengürtel.
+- Aufträge (Rohstoffe sammeln, wissenschaftliche Messungen) sind **Beiwerk**, nicht der Antrieb des Spiels (Abschnitt 1a). Vielleicht mit Menschen in kleinen Basen („Astronaut Quests“).
+- Später: eigene Basen mit eigener Werkstatt und Treibstoffherstellung vor Ort, schließlich das interstellare Schiff als Boot zu den Inseln.
+- Ein geschlossener Browser-Tab rechnet nichts. Was weiterlaufen soll, während man weg ist (Versorgung, Herstellung), muss beim Wiederkommen aus der verstrichenen Zeit nachgerechnet werden.
 
 ## 9. Architektur
 
@@ -142,7 +223,38 @@ So angelegt, dass spätere Stufen nichts umbauen müssen:
 - Vite als Entwicklungsserver und für das Build, Three.js aus npm, ES-Module, TypeScript (strict).
 - Vitest für die Bahnmechanik. `tsc --noEmit` prüft die Typen, Vite selbst übersetzt nur.
 - Nichts von fremden Servern laden: Schriften und Bibliotheken werden mit ausgeliefert. Das gilt auch, wenn das Spiel in der Spielesammlung erscheint.
-- Speichern (Spielstände, Einstellungen, später Entdeckungen) im `localStorage`.
+- Speichern (Spielstände, Einstellungen, später Entdeckungen) im `localStorage`. Das fasst nur etwa 5 MB. Große Basen, viele entdeckte Orte oder angemalte Oberflächen brauchen IndexedDB.
+
+**Grenzen der Technik** (Stand 7. Dezember 2026). three.js zeichnet nur; Physik, Bahnen, Gelände und Spiellogik sind eigener Code. Die meisten Grenzen kommen vom Browser, von JavaScript und von eigenen Entscheidungen.
+
+| | Geht gut | Geht mit viel Aufwand | Praktisch nicht |
+|---|---|---|---|
+| Grafik | Tausende Objekte über Instancing, Atmosphäre und Wasser als Shader, Partikel | Schatten über große Flächen, Wolken mit Volumen, Ringe mit Schatten | Grafik wie in AAA-Spielen |
+| Größe | Planeten bis Erdgröße, beliebig viele Systeme aus Seeds | echte Entfernungen zwischen Sternen (zweite Koordinatenebene) | – |
+| Gelände | alles, was eine Höhenfunktion beschreibt | Höhlen, Überhänge, verformbarer Boden (Voxel) | – |
+| Physik | ein starres Schiff, Bahnen, Zeitraffer, Astronaut und Fahrzeuge als eigene Körper | Schiffe aus vielen beweglichen Teilen (Physik-Bibliothek wie Rapier) | hunderte Teile gleichzeitig unter Schub |
+| Rechenlast | was ein Thread pro Bild schafft | Gelände und Physik in Web Workern | Simulation bei geschlossenem Tab |
+| Mehrspieler | asynchron: geteilte Entdeckungen, Bojen | Echtzeit mit Physik im Gleichtakt | großes MMO |
+
+**Gemessen** am 7. Dezember 2026 auf dem MacBook Air M2 (Chrome, Fenster 1440 × 810, ohne 60-Hz-Bremse; Zeit pro Bild typisch / langsamste 5 %, Budget für 60 fps: 16,7 ms):
+
+| Szene | Groß | Ein kleines bisschen größer |
+|---|---|---|
+| Landeplatz | 4,7 / 8,8 ms | 8,6–9,1 / 18–28 ms |
+| 200 m über Boden | 4,6 / 8,4 ms | 8,5–8,8 / 18–28 ms |
+| Tiefflug 250 m/s | 3,2 / 7,6 ms | 8,0–8,6 / 17–25 ms |
+| 20 km Höhe | 2,9 / 5,4 ms | 2,9–3,1 / 5,4–5,6 ms |
+| Karte | 2,4 / 2,9 ms | 2,3–2,4 / 2,9–3,0 ms |
+
+Bei „Groß“ ist am Boden noch etwa das Dreifache an Platz. Bei „größer“ ist etwa jedes zwanzigste Bild zu langsam, das ergibt leichtes Ruckeln. Was kostet, ist fast nur das Gelände in Bodennähe. Einzelne Hänger von 90–340 ms kamen meist vom Teleport der Messung; ein Hänger von etwa 150 ms auf dem Landeplatz ist ungeklärt. Das MacBook Air hat keinen Lüfter und drosselt bei längerem Spielen.
+
+**Browser oder Godot:** Godot ist besser bei Physik mit vielen Teilen (Jolt), Threads, sehr großen Welten (Build mit doppelter Genauigkeit) und für einen Steam-Release. Der Browser ist besser zum Teilen per Link, zum sofortigen Ausprobieren und für Menüs und Editoren in HTML. Der Plan: hier die Spielmechanik, den Look, die Logik und die Seele finden und das Spiel später vielleicht neu bauen. Weil jeder weitere Baustein den Umzug teurer macht, gelten feste **Auslöser**. Umgezogen wird, sobald eins davon wirklich gebraucht wird:
+- Schiffe aus vielen beweglichen Teilen
+- Höhlen oder Voxel
+- Welten in KSP-Größe mit vielen Inhalten
+- ein Release auf Steam
+
+Bis dahin bleiben Bahnmechanik, Generator und Geländefunktionen frei von three.js, damit sie leicht mitzunehmen sind.
 
 Mögliche Ordnerstruktur:
 
@@ -168,14 +280,29 @@ Jede Stufe bekommt vor dem Bauen einen eigenen, kurzen Plan.
    2. ✅ **Orientierung und Flughilfen:** Navball, Ziel im Bild wählen, Abgleich, Autopilot, Zeitraffer (vorgezogen aus Stufe 4).
    3. ✅ **Flugmodell in der Atmosphäre** (eingeschoben am 6. Dezember 2026, weil „Groß“ die wichtigste Größe ist und dort der Flug in der Luft viel vom Spielen ausmacht): Der Falke ist ein SSTO-Flugzeug mit VTOL. Flügel mit Auftrieb und Strömungsabriss, Widerstand je Achse („Drag-Würfel“ wie in KSP), das Schiff dreht sich in den Fahrtwind. Räder: rollen, lenken, bremsen. Eine 1 km lange Startbahn neben der Basis. Leichte Berührungen schaden nicht mehr. Danach: Grünhafen bekommt echte Gebirge (Gipfel bis etwa 1000 m, Flanken mit Graten und Rinnen, Fels an steilen Hängen, kaum Hänge über 45°), das Schiff hält härtere Stöße aus (Fahrwerk 11 m/s, Rumpf 9 m/s, Totalschaden ab 30 m/s), eine Explosion mit einer Sekunde Pause am Unglücksort vor dem Neustart, und R hält in der Luft ohne Ziel den Kurs (Richtung, Höhe, Tempo). X schaltet die Kamera um: festgebunden, mitgeführt, frei. Danach: Grünhafen bekommt statt einzelner Riesenberge Bergketten aus vielen kleineren Gipfeln (bis etwa 350 m), die sich aneinanderreihen, abbrechen und ineinander übergehen. Manöverknoten wie in KSP: Klick auf die Bahn in der Karte, sechs Griffe und ein Feld für die genauen Werte, mehrere Knoten hintereinander, Countdown und Richtung auf der Navball, Enter richtet das Schiff aus, den Schub gibt man selbst; der Zeitraffer hält 10 s vor dem Brennen.
    4. ✅ **Spielstände speichern:** überall, auch im Flug (Spielzeit und damit die Stellung der Planeten, Bezugskörper, Ort, Tempo, Lage, Drehung, Modus, Hülle, Ziel). Automatisch alle 30 Sekunden und beim Pausieren, „Fortsetzen“ im Startmenü, benannte Spielstände im Menü, Schnellspeichern mit F5 und F9, Herunterladen und Einlesen als `.json`. Ein Spielstand einer anderen Planetengröße baut die Welt in dieser Größe neu auf. Das Format hat eine Versionsnummer, damit später der Samen des Generators dazukommen kann.
-   5. **Planeten und Systeme erzeugen,** mit fließendem Übergang zwischen zufällig und von Hand gebaut.
-4. **Standard-System und Multiversum trennen**, je nach Entscheidung in Abschnitt 1a. Dazu Tag und Nacht (mit der Drehung der Planeten), Logbuch.
-5. **Treibstoff und Stationen** mit eigenem Vorrat, Notruf.
-6. **Astronaut zu Fuß:** feinere Detailstufen, Ein- und Aussteigen.
-7. **Rohstoffe, Herstellung, Aufträge.**
+   5. **System als Daten und Generator als Werkzeug** (neu geordnet am 7. Dezember 2026): Ein System ist reine Daten (Körper, Parameter, Seed). Dazu ein Entwickler-Panel mit Reglern, Schlössern je Parameter, einem Würfel-Knopf und der Prüfung auf unmögliche Systeme. Kein Hauptmenü, keine schematische Ansicht, kein Anmalen.
+4. **Treibstoff:** Spec auf Masse, Schub und Verbrauch umstellen, dann Tank, Raketengleichung und Anzeige, Propeller-Modus in der Atmosphäre, Notreserve und Notruf. Die Tankgröße wird beim Spielen mit den Zahlen aus Abschnitt 5 festgelegt.
+5. **Astronaut zu Fuß, mit Jetpack** (vorgezogen): feinere Detailstufen, Ein- und Aussteigen, Laufen auf der Kugel, eigene Kamera, Jetpack mit eigenem Treibstoff im Vakuum und in der Luft.
+6. **Inhalt des Standard-Systems** (das Wichtigste): innen kleine Monde (Kiesel, zum Abhüpfen), außen größere Planeten (vorher Gelände im Worker), Ringfels mit Ringen, ein dichter Asteroidengürtel, Wanderer. Orte als Lockrufe, Logbuch der Orte. Tag und Nacht mit der Drehung der Planeten.
+7. **Module für den Falken:** Tanks, Triebwerke, Scanner; Masse, Schwerpunkt und Trägheit als Summe der Teile.
+8. **Stationen, Rohstoffe, Herstellung**, Aufträge als Beiwerk.
+9. **Später:** Hauptmenü mit Systemliste, Trennung von Standard und Multiversum, schematische Bau-Ansicht, Oberfläche anmalen, ferne Sterne als Inseln mit Reisen langsamer als das Licht, eigene Basen, freier Schiffbau aus Teilen.
 
 ## 11. Prüfen
 
 - Jede Stufe läuft im Browser ohne Fehler in der Konsole und mit 60 fps auf einem aktuellen Mac.
 - Die Bahnmechanik hat Tests. Zum Beispiel muss eine vorhergesagte Bahn mit der numerisch geflogenen Bahn übereinstimmen.
 - Screenshots der Ansichten entstehen automatisch mit Headless Chrome (Puppeteer), wie bei den Mockups.
+- Leistung wird mit Chrome **mit echter Grafikkarte** und ohne 60-Hz-Bremse gemessen (`--disable-gpu-vsync --disable-frame-rate-limit`), sonst zeigen alle Szenen nur 60 fps. Maßstab ist die Zeit pro Bild, auch die der langsamsten 5 %.
+
+## 12. Offene Fragen
+
+| # | Frage | Stand |
+|---|---|---|
+| 1 | Was wächst am meisten: Können, Schiff oder Wissen? | Vorschlag: Können führt, das Schiff wächst mit, Wissen als Lockruf. Noch nicht endgültig entschieden. |
+| 2 | Wie groß ist der Tank? | offen; ~450 m/s wäre „knapp ein Nachbarplanet“, ~750 m/s „hin und zurück“ |
+| 3 | Was kostet die Reise zu anderen Sternen, damit die Entfernung zählt? | offen: kein Rückweg, nur das Mitgenommene, die Heimat verändert sich |
+| 4 | Wie reist man zu anderen Sternen, langsamer als das Licht? | offen; erst wenn das Standard-System spielbar ist |
+| 5 | Wie klein dürfen Monde und Asteroiden werden, und darf ihre Schwerkraft unter 5 m/s² fallen? | Vorschlag: ja, für Körper zum Abhüpfen |
+| 6 | Astronaut in der Ich-Perspektive oder von außen? | offen, vor Stufe 5 |
+| 7 | Wie groß werden die äußeren Planeten? | offen; über 3 km Radius erst nach dem Gelände-Umbau |
