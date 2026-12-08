@@ -23,6 +23,9 @@ export const SIZE_NAME: Record<PlanetSize, string> = {
 
 /** orbital phase of Grünhafen; fixes where the sun stands */
 const HOME_PHASE = 0.55;
+/** a time at Kopernikus (s), in Groß seconds: times go with the square root of the size */
+const atKopernikus = (seconds: number) => seconds / Math.sqrt(SIZE_SCALE.kopernikus);
+const DEG = Math.PI / 180;
 /** unit direction from Grünhafen towards the sun */
 export const SUN_DIR: Dir = toStar(HOME_PHASE);
 
@@ -38,22 +41,29 @@ export const STANDARD: SystemData = {
       // 1000 times the gravitational constant. Its orbit is the reference plane of the system.
       id: 'home', name: 'Grünhafen', kind: 'Heimatplanet', type: 'erde', seed: 10, radius: 2600, g: 9.81,
       orbit: { a: 42000, phase: HOME_PHASE }, seaLevel: 0, base: true, params: {},
+      // 8.12.2026: a day of one hour at Kopernikus (sun to sun; turning once takes 30 min, as its year is only
+      // 59 min), north on the side of −y like the orbit's pole, the axis tilted exactly 22.5° (leaning so that
+      // the base lies at 14° north)
+      day: atKopernikus(3600), tilt: 22.5 * DEG, tiltDir: 1.5 * Math.PI,
       atmosphere: { color: 0x7cc0ff, sunset: 0xffa36b, scale: 1.13, scaleHeight: 450, top: 2600, drag: 0.06, zenith: 0x1d3f7a, horizon: 0x9cc6f0, fog: 0xa9c8e8 },
     },
     {
       id: 'glut', name: 'Glutstein', kind: 'Vulkanplanet', type: 'vulkan', seed: 20, radius: 1100, g: 7,
       // tilted 3.5° against Grünhafen's orbit (since 0.6.20), like the other planets a little: a transfer needs a small plane change
       orbit: { a: 18000, i: (3.5 * Math.PI) / 180, node: 1.0, phase: HOME_PHASE + 0.35 }, seaLevel: 0, liquid: 'lava', base: false, params: {},
+      day: atKopernikus(2 * 3600), tilt: 2 * DEG,
       atmosphere: { color: 0xd9894a, sunset: 0xff5a2a, scale: 1.12, scaleHeight: 300, top: 1400, drag: 0.08, zenith: 0x2a1a14, horizon: 0x7a5040, fog: 0x5a4034 },
     },
     {
       id: 'duene', name: 'Dünenkamm', kind: 'Wüstenplanet', type: 'wueste', seed: 30, radius: 2000, g: 6,
       orbit: { a: 88000, i: (1.5 * Math.PI) / 180, node: 4.8, phase: HOME_PHASE + 0.65 }, seaLevel: null, base: false, station: true, params: {},
+      day: atKopernikus(1.5 * 3600), tilt: 12 * DEG, tiltDir: 1,
       atmosphere: { color: 0xe8b07a, sunset: 0xff8a5a, scale: 1.08, scaleHeight: 350, top: 1600, drag: 0.03, zenith: 0x6a4a3a, horizon: 0xe0b890, fog: 0xd8b090 },
     },
     {
       id: 'frost', name: 'Frostkern', kind: 'Eisplanet', type: 'eis', seed: 40, radius: 1700, g: 4,
       orbit: { a: 148000, i: (2.5 * Math.PI) / 180, node: 4.2, phase: HOME_PHASE - 0.25 }, seaLevel: null, base: false, station: true, params: {},
+      day: atKopernikus(45 * 60), tilt: 30 * DEG, tiltDir: 2,
       atmosphere: null,
     },
     {
@@ -61,7 +71,7 @@ export const STANDARD: SystemData = {
       // 8.12.2026: from 15 to 12 km and 0.4 to 0.7 m/s², so that its sphere stays about 1.2 km (1.24 km, 1.2 km since
       // Grünhafen has 9.81 m/s²)
       id: 'kiesel', name: 'Kiesel', kind: 'Mond', type: 'krater', seed: 50, radius: 550, g: 0.7,
-      orbit: { a: 12000, phase: 1.2 }, parent: 'home', seaLevel: null, base: false, params: {},
+      orbit: { a: 12000, phase: 1.2 }, parent: 'home', seaLevel: null, base: false, params: {}, day: 'locked',
       atmosphere: null,
     },
     {
@@ -71,7 +81,7 @@ export const STANDARD: SystemData = {
       // Glutstein's. It starts 53 km out, 7 minutes before the periapsis, falling in: the tail is just waking up.
       id: 'wanderer', name: 'Wanderer', kind: 'Komet', type: 'komet', seed: 60, radius: 300, g: 0.1,
       orbit: { a: 68000, e: 0.66, i: 0.5, node: HOME_PHASE + 1.0, peri: 0, phase: HOME_PHASE + 1.0 - 0.6 },
-      seaLevel: null, base: false, params: {}, atmosphere: null,
+      seaLevel: null, base: false, params: {}, atmosphere: null, day: atKopernikus(20 * 60), tilt: 60 * DEG,
     },
   ],
 };

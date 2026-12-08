@@ -165,8 +165,9 @@ export class Hud {
     el.style.top = `${((1 - this.v.y) / 2) * innerHeight}px`;
   }
 
-  /** refVel: the velocity the pro- and retrograde markers show (relative to the body or the target) */
-  update(s: ShipState, p: PlanetDef, spec: ShipSpec, cam: PerspectiveCamera, dt: number, hint: string, stick: { x: number; y: number } | null, target: TargetInfo | null = null, refVel: Vector3 = s.vel, foot: FootHud | null = null) {
+  /** refVel: the velocity the pro- and retrograde markers show (relative to the body or the target);
+   *  ground: the velocity over the turning ground, for the speed numbers (the orbit uses the real one) */
+  update(s: ShipState, p: PlanetDef, spec: ShipSpec, cam: PerspectiveCamera, dt: number, hint: string, stick: { x: number; y: number } | null, target: TargetInfo | null = null, refVel: Vector3 = s.vel, foot: FootHud | null = null, ground: Vector3 | null = null) {
     // target: a marker in the direction of its centre, and distance and closing speed
     if (target) {
       this.v.copy(target.rel).add(cam.position).project(cam);
@@ -195,7 +196,7 @@ export class Hud {
 
     // markers every frame, numbers ten times a second
     const pos = foot?.pos ?? s.pos, vel = foot?.vel ?? s.vel;
-    const speed = vel.length();
+    const speed = (ground ?? vel).length();
     if (refVel.length() > 0.5) {
       this.marker(this.pro, refVel, cam);
       this.marker(this.retro, this.v.copy(refVel).negate(), cam);
@@ -211,7 +212,7 @@ export class Hud {
     this.textTimer = 0.1;
 
     const up = pos.clone().normalize();
-    const vUp = vel.dot(up);
+    const vUp = (ground ?? vel).dot(up);
     const vH = Math.sqrt(Math.max(0, speed * speed - vUp * vUp));
     this.mode.textContent = foot ? foot.mode : MODE_NAME[s.mode];
     // one hint per line in the fold-out box

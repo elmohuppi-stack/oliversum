@@ -9,8 +9,9 @@ import { checkSystemData } from './systems/active';
 import type { SystemData } from './systems/data';
 import { SIZE_SCALE, type PlanetSize } from './systems/standard';
 
-/** 2: an own system travels in the save (7.12.2026) */
-export const SAVE_VERSION = 2;
+/** 2: an own system travels in the save (7.12.2026). 3: the bodies turn (8.12.2026); older saves hold the
+ *  ship in the body's frame of then, which restoreShip turns to where the body is now */
+export const SAVE_VERSION = 3;
 const KEY = 'oliversum.saves.v1';
 
 type V3 = [number, number, number];
@@ -108,14 +109,21 @@ export function makeSave(i: SaveInput): SaveGame {
   };
 }
 
-/** puts a save into a ship (a fresh one from spawnOnPad, so everything not saved has its start value) */
-export function restoreShip(g: SaveGame, s: ShipState): ShipState {
+/**
+ * puts a save into a ship (a fresh one from spawnOnPad, so everything not saved has its start value).
+ * turned: the body's rotation now (body frame → fixed frame), for a save from before the bodies turned.
+ */
+export function restoreShip(g: SaveGame, s: ShipState, turned: Quaternion | null = null): ShipState {
   const w = g.ship;
   s.pos.fromArray(w.pos);
   s.vel.fromArray(w.vel);
   s.rot.copy(new Quaternion().fromArray(w.rot).normalize());
   s.spin.fromArray(w.spin);
   s.heading.fromArray(w.heading);
+  if (turned && g.v < 3) {
+    for (const v of [s.pos, s.vel, s.spin, s.heading]) v.applyQuaternion(turned);
+    s.rot.premultiply(turned);
+  }
   s.mode = w.mode;
   s.gearDown = w.gearDown;
   s.hull = w.hull;

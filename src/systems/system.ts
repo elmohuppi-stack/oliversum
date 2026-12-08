@@ -7,6 +7,7 @@
 // and flight feel stay the same at every size.
 import { Vector3 } from 'three';
 import { runwayDistance } from '../physics/ground';
+import { newSpin, spinTo } from '../physics/spin';
 import { angDist, mix, normalize, randDir, rng, smooth, type Dir } from '../world/noise';
 import type { PlanetDef, Runway } from '../world/types';
 import { ARCHETYPES, paramsOf, type Surface } from './archetypes';
@@ -79,7 +80,26 @@ export function setTime(sys: StarSystem, t: number) {
   for (const b of sys.bodies) {
     positionAt(b, t, b.position);
     velocityAt(b, t, b.velocity);
+    spinTo(b.def, t);
   }
+}
+
+/**
+ * How a body turns, from its data at scale k: the solar day gives the sidereal rate together with the year
+ * (turning the same way as it goes round, one turn more per year: 1/sidereal = 1/solar + 1/year); a locked
+ * moon turns once per orbit. The axis is the orbit's pole (the direction of its motion's angular momentum),
+ * tilted by `tilt` towards `tiltDir`. Null for a body that does not turn.
+ */
+export function spinOf(bd: BodyData, orbit: Orbit, parentOrbit: Orbit | null, k: number) {
+  if (bd.day === undefined || bd.day === 0) return null;
+  const pole = new Vector3().crossVectors(orbit.P, orbit.Q).normalize();
+  if (bd.day === 'locked') return newSpin(pole, orbit.n);
+  const lean = bd.tilt ?? 0, dir = bd.tiltDir ?? 0;
+  const toward = orbit.P.clone().multiplyScalar(Math.cos(dir)).addScaledVector(orbit.Q, Math.sin(dir));
+  const axis = pole.clone().multiplyScalar(Math.cos(lean)).addScaledVector(toward, Math.sin(lean));
+  // the year: a planet's own orbit, a moon's planet's
+  const year = (parentOrbit ?? orbit).n;
+  return newSpin(axis, (2 * Math.PI) / (bd.day * Math.sqrt(k)) + year);
 }
 
 /** unit direction from a body towards the star at time 0, for a circle in the reference plane */
@@ -190,6 +210,7 @@ export function buildSystem(data: SystemData): StarSystem {
     const def = buildBody(bd, k, sunDirOf(bd, byData));
     // sphere of influence: r = a · (m / M)^(2/5)
     def.soi = a * Math.pow(def.gm / parent.def.gm, 0.4);
+    def.spin = spinOf(bd, orbit, parent.orbit, k);
     const b: Body = { def, orbit, parent, position: new Vector3(), velocity: new Vector3() };
     byId.set(bd.id, b);
     bodies.push(b);

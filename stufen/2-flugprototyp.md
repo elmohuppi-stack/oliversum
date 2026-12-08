@@ -51,7 +51,7 @@ Ein Planet (Grünhafen) und der Falke. Man startet auf dem Landeplatz, hebt im S
 - **Lava** bremst dreimal so stark wie Wasser und verbrennt jede Sekunde einen Hüllenpunkt.
 - Steigungen gemessen: auf allen Planeten 99 % unter 40°, vereinzelt bis etwa 50°.
 
-**Noch nicht dabei:** Planeten auf Bahnen, Anziehung der Sonne, Karte, Tag und Nacht (Planet dreht sich nicht), Treibstoff, Gamepad, Kollision mit Gebäuden und Bäumen, Auftrieb im Wasser, Monde, Komet und Ringfels.
+**Noch nicht dabei:** Planeten auf Bahnen, Anziehung der Sonne, Karte, Tag und Nacht (Planet dreht sich nicht; seit 0.6.21 schon), Treibstoff, Gamepad, Kollision mit Gebäuden und Bäumen, Auftrieb im Wasser, Monde, Komet und Ringfels.
 
 ## Flugmodell
 

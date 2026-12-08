@@ -642,6 +642,8 @@ export class MapView {
     // floating origin: the focus sits at the render origin
     this.root.position.copy(this.focusPos).negate();
     for (const [b, g] of this.bodyMeshes) g.position.copy(b.position);
+    // the bodies turn (only the globe: the circles around it stay)
+    for (const [b, globe] of this.globes) if (b.def.spin) globe.quaternion.copy(b.def.spin.q);
     // the sun sits at the origin of the system
     for (const l of this.looks) {
       l.sun.copy(l.body.position).negate().normalize();

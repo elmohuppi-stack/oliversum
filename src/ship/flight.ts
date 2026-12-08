@@ -11,6 +11,7 @@ import type { PlanetDef } from '../world/types';
 import type { ShipSpec } from './spec';
 import type { MeshHit } from '../physics/trimesh';
 import { meshOf, shapeOf } from './shape';
+import { intoBody, outOfBody, pseudoForces, spinAhead, toBody, turning } from '../physics/spin';
 
 /** landed: engines off. hover: autopilot holds height and attitude. flight: pilot turns, main engine pushes.
  *  full: pilot turns and translates on all six axes, no autopilot. */
@@ -163,13 +164,26 @@ function swivel(s: ShipState, to: number | null, dt: number) {
   s.nacelle = angleDiff(s.nacelle + clamp(d, -NACELLE_RATE * dt, NACELLE_RATE * dt), 0);
 }
 
-/** a ship standing on the landing pad, at rest on its gear */
+/** a ship standing on the landing pad, at rest on its gear (where the pad is now, the body turning) */
 export function spawnOnPad(p: PlanetDef, spec: ShipSpec): ShipState {
   const up = new Vector3(p.pad.x, p.pad.y, p.pad.z);
-  return landedAt(p, spec, up, tangent(new Vector3(0, 1, 0), up));
+  const s = landedAt(p, spec, up, tangent(new Vector3(0, 1, 0), up));
+  if (p.spin) leave(p, s, p.spin.q);
+  return s;
 }
 
-/** a ship standing on the ground in the unit direction up, nose along heading, at rest on its gear */
+/**
+ * a ship standing on the ground in the unit direction up, nose along heading, at rest on its gear.
+ * up and heading in the fixed frame, and so is the result: it moves with the turning ground.
+ */
+export function landedOn(p: PlanetDef, spec: ShipSpec, upDir: Vector3, heading: Vector3): ShipState {
+  if (!p.spin) return landedAt(p, spec, upDir, heading);
+  const s = landedAt(p, spec, toBody(p, upDir), toBody(p, heading));
+  leave(p, s, p.spin.q);
+  return s;
+}
+
+/** the same in the body frame (without turning: for a body that stands still, and the tests) */
 export function landedAt(p: PlanetDef, spec: ShipSpec, upDir: Vector3, heading: Vector3): ShipState {
   const up = upDir.clone().normalize();
   heading = tangent(heading.clone(), up);
@@ -258,8 +272,57 @@ export interface StepOptions {
   infiniteFuel?: boolean;
 }
 
-/** advances the ship by dt seconds; returns what happened */
+const qEnd = new Quaternion(), gv = new Vector3();
+const cb: Controls = noControls();
+const obB: Obstacle[] = [];
+
+/** a ship state from the body frame into the fixed one, with the body's rotation q */
+function leave(p: PlanetDef, s: ShipState, q: Quaternion) {
+  outOfBody(p, s, q);
+  s.heading.applyQuaternion(q);
+  s.thrust.applyQuaternion(q);
+}
+
+/**
+ * Advances the ship by dt seconds; returns what happened. Near a turning body (see physics/spin.ts) the step
+ * is taken in the body frame, where ground and air stand still; landed and hovering always, since both hold
+ * still over the ground.
+ */
 export function step(s: ShipState, c: Controls, p: PlanetDef, spec: ShipSpec, dt: number, obstacles: Obstacle[] = [], opts: StepOptions = {}): ShipEvent[] {
+  const sp = p.spin;
+  if (!sp || sp.rate === 0 || !(s.mode === 'landed' || s.mode === 'hover' || turning(p, s.pos))) return stepIn(s, c, p, spec, dt, obstacles, opts);
+  // the controls and obstacles in the body frame
+  cb.move.copy(c.move);
+  cb.turn.copy(c.turn);
+  cb.throttle = c.throttle;
+  cb.match = c.match;
+  cb.request = c.request;
+  // braking without a target stops over the ground; with one, relative to it
+  if (c.matchVel.lengthSq() > 0) cb.matchVel.copy(c.matchVel).sub(gv.crossVectors(sp.w, s.pos)).applyQuaternion(sp.qi);
+  else cb.matchVel.set(0, 0, 0);
+  cb.aim = c.aim ? toBody(p, c.aim, aimB) : null;
+  cb.aimUp = c.aimUp ? toBody(p, c.aimUp, aimUpB) : null;
+  obB.length = 0;
+  for (const o of obstacles) {
+    const ob = obPool[obB.length] ??= { center: new Vector3(), radius: 0, hot: false, vel: new Vector3() };
+    ob.radius = o.radius;
+    ob.hot = o.hot;
+    ob.vel!.copy(o.vel ?? gv.set(0, 0, 0)).sub(gv.crossVectors(sp.w, o.center)).applyQuaternion(sp.qi);
+    ob.center.copy(o.center).applyQuaternion(sp.qi);
+    obB.push(ob);
+  }
+  intoBody(p, s);
+  s.heading.applyQuaternion(sp.qi);
+  if (!s.asleep) pseudoForces(p, s.pos, s.vel, dt);
+  const ev = stepIn(s, cb, p, spec, dt, obB, opts);
+  // out again, where the body has turned to at the end of the step
+  leave(p, s, spinAhead(p, dt, qEnd));
+  return ev;
+}
+const aimB = new Vector3(), aimUpB = new Vector3();
+const obPool: Obstacle[] = [];
+
+function stepIn(s: ShipState, c: Controls, p: PlanetDef, spec: ShipSpec, dt: number, obstacles: Obstacle[], opts: StepOptions): ShipEvent[] {
   const ev: ShipEvent[] = [];
   s.hitCooldown = Math.max(0, s.hitCooldown - dt);
   s.liftTimer = Math.max(0, s.liftTimer - dt);

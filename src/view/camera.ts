@@ -10,6 +10,7 @@
 // The mouse moves the camera the way it goes: right goes right, down goes down.
 import { PerspectiveCamera, Quaternion, Vector3 } from 'three';
 import { groundRadius, seaRadius } from '../physics/ground';
+import { toBody, turning } from '../physics/spin';
 import { basisQuat, type Obstacle, type ShipState } from '../ship/flight';
 import { clamp } from '../world/noise';
 import type { PlanetDef } from '../world/types';
@@ -80,6 +81,8 @@ export class ChaseCamera {
         if (Math.abs(this.ref.dot(up)) > 0.95) this.ref.copy(s.heading);
         this.refSet = true;
       }
+      // over a turning body's ground it turns with it, like everything standing there
+      if (p.spin && turning(p, s.pos)) this.ref.applyAxisAngle(p.spin.axis, p.spin.rate * dt);
       this.ref.addScaledVector(up, -this.ref.dot(up));
       if (this.ref.lengthSq() < 1e-8) this.ref.copy(s.heading).addScaledVector(up, -s.heading.dot(up));
       this.ref.normalize();
@@ -101,7 +104,7 @@ export class ChaseCamera {
     // never below the ground, nor below the sea surface while the ship is above it
     world.copy(s.pos).add(off);
     const sea = seaRadius(p);
-    let minR = groundRadius(p, world.clone().normalize()) + 1.5;
+    let minR = groundRadius(p, toBody(p, world).normalize()) + 1.5;
     if (s.pos.length() > sea) minR = Math.max(minR, sea + 0.8);
     const r = world.length();
     if (r < minR) off.addScaledVector(world.normalize(), minR - r);

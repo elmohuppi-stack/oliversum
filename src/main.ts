@@ -19,12 +19,13 @@ import { coast } from './orbit/warp';
 import { burnLeft, plan, type ManeuverNode, type Plan } from './orbit/maneuver';
 import { airDensity } from './physics/gravity';
 import { groundRadius, seaRadius, surfaceRadius } from './physics/ground';
+import { carry, northOf, surfaceVel, toBody, toFixed, turning } from './physics/spin';
 import { loadStore, makeSave, parseSave, restoreShip, writeStore, type SaveGame } from './save';
 import { loadSettings, saveSettings } from './settings';
 import { Autopilot, type AutopilotPhase, type AutopilotView } from './ship/autopilot';
 import { CourseHold } from './ship/hold';
 import { buildFalke, collisionOf } from './ship/falke-model';
-import { basisQuat, HULL_MAX, landedAt, noControls, spawnOnPad, step, tangent, type FlyMode, type Obstacle, type ShipEvent, type ShipState } from './ship/flight';
+import { basisQuat, HULL_MAX, landedOn, noControls, spawnOnPad, step, tangent, type FlyMode, type Obstacle, type ShipEvent, type ShipState } from './ship/flight';
 import { shipContacts, shipSolid } from './ship/contacts';
 import { lightness } from './ship/fuel';
 import { FALKE } from './ship/spec';
@@ -204,8 +205,8 @@ async function start() {
   })();
   const home = places[0];
   const spawn = spawnOnPad(home.body.def, FALKE);
-  home.terrain.prebuild(spawn.pos);
-  for (const pl of places.slice(1)) pl.terrain.prebuild(spawn.pos.clone().add(home.body.position).sub(pl.body.position));
+  home.terrain.prebuild(toBody(home.body.def, spawn.pos));
+  for (const pl of places.slice(1)) pl.terrain.prebuild(toBody(pl.body.def, spawn.pos.clone().add(home.body.position).sub(pl.body.position)));
   for (const pl of places) pl.group.position.copy(pl.body.position);
   const theSun = sun(system.sun.def.radius);
   world.add(theSun.group);
@@ -449,6 +450,7 @@ async function start() {
     frame: () => system.bodies.indexOf(curBody),
     time: () => t,
     jumpTime: (to) => {
+      for (const c of fleet) if (c.s.mode === 'landed') carry(c.frame.def, c.s, to - t, [c.s.heading]);
       t = to;
       setTime(system, t);
     },
@@ -467,7 +469,7 @@ async function start() {
         s.asleep = false;
         s.gearContact.fill(false);
       }
-      pl.terrain.prebuild(s.pos);
+      pl.terrain.prebuild(toBody(p, s.pos));
       setShip(s, pl.body);
       astro = null;
       apStop();
@@ -477,14 +479,14 @@ async function start() {
       const p = home.body.def, rw = p.runway!;
       setFrame(home.body);
       const s = spawnOnPad(p, FALKE);
-      const c = new Vector3(rw.center.x, rw.center.y, rw.center.z), al = new Vector3(rw.along.x, rw.along.y, rw.along.z);
+      const c = toFixed(p, rw.center), al = toFixed(p, rw.along);
       const d = c.clone().addScaledVector(al, -Math.tan((rw.length / 2 - 30) / p.radius)).normalize();
       const r = s.pos.length() - p.padTop + rw.top;
       s.pos.copy(d).multiplyScalar(r);
       const fwd = al.clone().addScaledVector(d, -al.dot(d)).normalize();
       basisQuat(d, fwd, s.rot);
       s.heading.copy(fwd);
-      home.terrain.prebuild(s.pos);
+      home.terrain.prebuild(toBody(home.body.def, s.pos));
       setShip(s, home.body);
       astro = null;
       apStop();
@@ -501,7 +503,7 @@ async function start() {
       s.mode = 'hover';
       s.asleep = false;
       s.gearContact.fill(false);
-      home.terrain.prebuild(s.pos);
+      home.terrain.prebuild(toBody(home.body.def, s.pos));
       setShip(s, home.body);
       astro = null;
       apStop();
@@ -627,12 +629,12 @@ async function start() {
     setTime(system, t);
     system.unseen = new Set(system.bodies.filter((x) => x.def.hidden && !(Array.isArray(g.seen) && g.seen.includes(x.def.id))));
     setFrame(b);
-    const s = restoreShip(g, spawnOnPad(home.body.def, FALKE));
+    const s = restoreShip(g, spawnOnPad(home.body.def, FALKE), b.def.spin?.q ?? null);
     // the ground may have changed since the save (a new look of the planet): a landed ship stands on the
     // new ground, and nothing starts inside it
     const up = s.pos.clone().normalize();
-    if (s.mode === 'landed' || s.pos.length() < groundRadius(b.def, up)) {
-      const l = landedAt(b.def, FALKE, up, s.heading);
+    if (s.mode === 'landed' || s.pos.length() < groundRadius(b.def, toBody(b.def, up))) {
+      const l = landedOn(b.def, FALKE, up, s.heading);
       s.pos.copy(l.pos);
       s.rot.copy(l.rot);
       s.vel.set(0, 0, 0);
@@ -641,7 +643,7 @@ async function start() {
       s.gearDown = true;
     }
     setShip(s, b);
-    places.find((pl) => pl.body === b)?.terrain.prebuild(ship.pos);
+    places.find((pl) => pl.body === b)?.terrain.prebuild(toBody(b.def, ship.pos));
     setTarget(g.target ? bodyById(g.target) : null);
     navTarget = g.navTarget;
     lastFly = g.lastFly;
@@ -723,7 +725,7 @@ async function start() {
     aligning = false;
     setFrame(home.body);
     setShip(spawnOnPad(home.body.def, FALKE), home.body);
-    home.terrain.prebuild(ship.pos);
+    home.terrain.prebuild(toBody(home.body.def, ship.pos));
     input.centerStick();
     input.releaseLatch();
     hud.toast(msg, true);
@@ -786,7 +788,7 @@ async function start() {
         break;
       case 'landed': {
         sound.beep('land');
-        const dist = angDist(ship.pos.clone().normalize(), planet.pad, planet.radius);
+        const dist = angDist(toBody(planet, ship.pos).normalize(), planet.pad, planet.radius);
         const onPad = dist < planet.padRadius;
         if (onPad && planet.station) hud.toast(`Gelandet an der Landestation von ${planet.name}${ship.fuel < FALKE.fuelMass ? ' · Tank wird gefüllt' : ''}`);
         else if (onPad && ship.hull < HULL_MAX) {
@@ -873,20 +875,22 @@ async function start() {
       const res = coast(system, curBody, ship.pos, ship.vel, t, dtw);
       t = res.t;
       ship.spin.set(0, 0, 0);
-      ship.altitude = ship.pos.length() - surfaceRadius(planet, up.copy(ship.pos).normalize());
+      ship.altitude = ship.pos.length() - surfaceRadius(planet, toBody(planet, up.copy(ship.pos).normalize(), up));
       if (res.switched.length) {
         const old = curBody;
         // the flown ship changes its frame with the view; else it is drawn relative to the old body, far away
         cur.frame = res.switched.at(-1)!;
         setFrame(cur.frame);
         frameToast(old, curBody);
-        ship.altitude = ship.pos.length() - surfaceRadius(planet, up.copy(ship.pos).normalize());
+        ship.altitude = ship.pos.length() - surfaceRadius(planet, toBody(planet, up.copy(ship.pos).normalize(), up));
         warp = 0;
         pred = null;
         predTimer = 0;
       }
       if (res.stop) stopWarp(res.stop === 'atmosphere' ? `Zeitraffer aus · Atmosphäre von ${planet.name}` : `Zeitraffer aus · nah am Boden von ${planet.name}`);
     }
+    // those at rest turn with their body's ground
+    for (const c of fleet) if (c.s.mode === 'landed') carry(c.frame.def, c.s, t - t0, [c.s.heading]);
     if (atApproach && warp && target) stopWarp(`Zeitraffer aus · nächste Annäherung an ${target.def.name}`);
     if (atNode && warp) stopWarp('Zeitraffer aus · Manöver in 10 s');
   };
@@ -915,12 +919,14 @@ async function start() {
       const inAir = atm && ship.pos.length() - planet.radius < atm.top;
       if (!inAir) return hud.toast('Autopilot: erst ein Ziel wählen', true);
       if (ship.mode === 'landed') return hud.toast('Kurs halten: erst abheben', true);
-      if (ship.vel.length() < 40) return hud.toast('Kurs halten: erst schneller fliegen (über 40 m/s)', true);
-      hold = new CourseHold(ship.pos, ship.vel, ship.rot);
+      // through the air: over the turning ground, with the air
+      const airVel = surfaceVel(planet, ship.pos, ship.vel);
+      if (airVel.length() < 40) return hud.toast('Kurs halten: erst schneller fliegen (über 40 m/s)', true);
+      hold = new CourseHold(ship.pos, airVel, ship.rot);
       ship.throttle = 0;
       input.centerStick();
       input.releaseLatch();
-      return hud.toast(`Kurs halten · ${Math.round(ship.vel.length())} m/s · Höhe ${Math.round(ship.pos.length() - planet.radius - (planet.seaLevel ?? 0))} m`);
+      return hud.toast(`Kurs halten · ${Math.round(airVel.length())} m/s · Höhe ${Math.round(ship.pos.length() - planet.radius - (planet.seaLevel ?? 0))} m`);
     }
     if (ship.mode === 'landed') return hud.toast('Autopilot: erst abheben', true);
     const block = inTheWay(target);
@@ -946,7 +952,7 @@ async function start() {
     tangent(left, shipUp);
     for (const side of [1, -1]) {
       const dir = shipUp.clone().addScaledVector(left, (side * 7) / ship.pos.length()).normalize();
-      const gr = groundRadius(planet, dir);
+      const gr = groundRadius(planet, toBody(planet, dir));
       if (planet.seaLevel !== null && gr < seaRadius(planet) - 0.5) continue;
       const a = newAstronaut(dir.clone().multiplyScalar(gr), ship.vel, basisQuat(dir, tangent(fwd.clone(), dir), new Quaternion()));
       standUp(a);
@@ -1113,7 +1119,7 @@ async function start() {
     const fwd = tangent(new Vector3(0, 0, 1).applyQuaternion(f.rot), fUp);
     const grounded = astro ? astro.onGround : ship.mode === 'landed';
     let s: ShipState;
-    if (grounded && !planet.star) s = landedAt(planet, FALKE, fUp.clone().addScaledVector(side, 25 / f.pos.length()), fwd);
+    if (grounded && !planet.star) s = landedOn(planet, FALKE, fUp.clone().addScaledVector(side, 25 / f.pos.length()), fwd);
     else {
       s = spawnOnPad(home.body.def, FALKE);
       s.pos.copy(f.pos).addScaledVector(side, 25);
@@ -1218,6 +1224,7 @@ async function start() {
   const up = new Vector3(), camPos = new Vector3(), sunDir = new Vector3(), relV = new Vector3();
   const targetInfo: TargetInfo = { name: '', rel: new Vector3(), dist: 0, closing: 0, side: 0, relVel: new Vector3(), approach: '' };
   const navVel = new Vector3();
+  const overGround = new Vector3(), northV = new Vector3();
   const mapInfo = $('mapInfo');
   const controls = noControls();
   let last = performance.now();
@@ -1385,7 +1392,9 @@ async function start() {
         if ((ap || hold) && (pilotInput() || controls.turn.lengthSq() > 0 || controls.request))
           apStop(`${ap ? 'Autopilot' : 'Kurs halten'} aus · Steuerung übernommen`);
         if (hold) {
-          hold.step(ship.pos, ship.vel, DT, controls);
+          // the heading turns with the ground, the speed is the one through the air
+          if (planet.spin && turning(planet, ship.pos)) hold.heading.applyAxisAngle(planet.spin.axis, planet.spin.rate * DT);
+          hold.step(ship.pos, surfaceVel(planet, ship.pos, ship.vel, overGround), DT, controls);
           if (ship.mode !== 'flight') controls.request = 'flight';
         }
         first = false;
@@ -1419,7 +1428,7 @@ async function start() {
         stepFleet(cur);
         // filling up: landed on a pad with a tank (home or a landing station), a full tank in about 15 s
         if (ship.mode === 'landed' && planet.refuel && ship.fuel < FALKE.fuelMass
-          && angDist(ship.pos.clone().normalize(), planet.pad, planet.radius) < planet.padRadius) {
+          && angDist(toBody(planet, ship.pos).normalize(), planet.pad, planet.radius) < planet.padRadius) {
           ship.fuel = Math.min(FALKE.fuelMass, ship.fuel + (FALKE.fuelMass / 15) * DT);
           if (ship.fuel === FALKE.fuelMass) hud.toast('Vollgetankt');
         }
@@ -1461,7 +1470,8 @@ async function start() {
     camPos.copy(helio).add(camera.position);
     for (const pl of places) {
       pl.group.position.copy(pl.body.position);
-      pl.terrain.update(up.copy(camPos).sub(pl.body.position), pl.body === curBody ? 4 : 0.7);
+      if (pl.body.def.spin) pl.group.quaternion.copy(pl.body.def.spin.q);
+      pl.terrain.update(toBody(pl.body.def, up.copy(camPos).sub(pl.body.position), up), pl.body === curBody ? 4 : 0.7);
       pl.rim?.setFade(1);
       pl.rim?.setSun(up.copy(pl.body.position).negate().normalize());
       pl.update(time);
@@ -1491,12 +1501,12 @@ async function start() {
     const c = ship.rcsTurn;
     sound.update(
       running && astro
-        ? { engine: 0, rcs: astro.thrust.length() / ASTRONAUT.jetAccel, airSpeed: astro.vel.length(), air: airDensity(planet, seaAlt), scrape: 0 }
+        ? { engine: 0, rcs: astro.thrust.length() / ASTRONAUT.jetAccel, airSpeed: surfaceVel(planet, astro.pos, astro.vel, overGround).length(), air: airDensity(planet, seaAlt), scrape: 0 }
         : running
         ? {
             engine,
             rcs: Math.abs(c.x) / FALKE.controlAccel.x + Math.abs(c.y) / FALKE.controlAccel.y + Math.abs(c.z) / FALKE.controlAccel.z + ship.rcs.length() / FALKE.rcsAccel,
-            airSpeed: ship.vel.length(),
+            airSpeed: surfaceVel(planet, ship.pos, ship.vel, overGround).length(),
             air: airDensity(planet, seaAlt),
             scrape: ship.scrape,
           }
@@ -1523,8 +1533,11 @@ async function start() {
       : astro ? footHint()
       : hintFor(ship.mode, b, stick !== null, keyName);
     // navball and velocity markers: relative to the current body, or to the target when switched to it
+    // near a turning body over its ground (as in KSP: "surface"), further out along the orbit
     const navToTarget = navTarget && target !== null;
+    const navGround = !navToTarget && turning(planet, fPos);
     if (navToTarget) navVel.copy(fVel).add(curBody.velocity).sub(target!.velocity);
+    else if (navGround) surfaceVel(planet, fPos, fVel, navVel);
     else navVel.copy(fVel);
     // the next maneuver node: what is left to burn and when to start
     let nodeMsg = '';
@@ -1575,9 +1588,10 @@ async function start() {
       vel: navVel,
       toTarget: tInfo ? tInfo.rel : null,
       targetMode: navToTarget,
-      label: navToTarget ? `Ziel ${target!.def.name}` : `Bahn ${curBody.def.name}`,
+      label: navToTarget ? `Ziel ${target!.def.name}` : `${navGround ? 'Boden' : 'Bahn'} ${curBody.def.name}`,
+      north: northOf(planet, northV),
     });
-    const stall = ship.stalled && air > 0.05 && ship.mode === 'flight' && !ship.touching && ship.vel.length() > 15;
+    const stall = ship.stalled && air > 0.05 && ship.mode === 'flight' && !ship.touching && surfaceVel(planet, ship.pos, ship.vel, overGround).length() > 15;
     const shipDist = astro ? nearestCraft().d : 0;
     hud.setStatus([
       astro && shipDist === Infinity ? 'Kein Schiff in der Nähe' : astro ? `Schiff ${shipDist < 10000 ? `${shipDist.toFixed(0)} m` : `${(shipDist / 1000).toFixed(1)} km`}${shipDist <= ASTRONAUT.reach ? ` · ${keyName(b.board)} einsteigen` : ''}` : '',
@@ -1597,7 +1611,7 @@ async function start() {
         thrust: astro.thrust.length() / ASTRONAUT.jetAccel, jet: astro.jet, jetMax: ASTRONAUT.jetDv,
       };
     }
-    hud.update(ship, planet, FALKE, camera, dt, hint, stick, tInfo, navVel, footHud);
+    hud.update(ship, planet, FALKE, camera, dt, hint, stick, tInfo, navVel, footHud, turning(planet, fPos) ? surfaceVel(planet, fPos, fVel, overGround) : null);
     // the path changes with every burn: recompute a few times a second (it costs a few milliseconds).
     // Also needed in the time warp, which stops at the closest approach.
     if (map.open || target || nodes.length) {

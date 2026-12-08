@@ -4,6 +4,7 @@
 import { PerspectiveCamera, Quaternion, Vector3 } from 'three';
 import { ASTRONAUT, centre, viewFrame, type Astronaut } from '../astro/astronaut';
 import { groundRadius, seaRadius } from '../physics/ground';
+import { toBody } from '../physics/spin';
 import type { Obstacle } from '../ship/flight';
 import { clamp } from '../world/noise';
 import type { PlanetDef } from '../world/types';
@@ -46,7 +47,7 @@ export class FootCamera {
     off.set(0, 0, this.distance).applyQuaternion(q).add(head);
     if (!p.star) {
       world.copy(a.pos).add(off);
-      let minR = groundRadius(p, world.clone().normalize()) + 0.6;
+      let minR = groundRadius(p, toBody(p, world).normalize()) + 0.6;
       if (a.pos.length() > seaRadius(p)) minR = Math.max(minR, seaRadius(p) + 0.5);
       const r = world.length();
       if (r < minR) off.addScaledVector(world.normalize(), minR - r);

@@ -75,6 +75,8 @@ export interface NavInput {
   vUp: number;
   thrust: number;
   acc: number;
+  /** the body's north pole (unit, its spin axis); east is where its ground turns to */
+  north: Vector3;
 }
 
 export class Navball {
@@ -142,10 +144,10 @@ export class Navball {
   }
 
   update(n: NavInput) {
-    // horizon frame: up away from the body, north towards the system's pole (+y)
+    // horizon frame: up away from the body, north towards its pole (the spin axis; −y for one that does not turn)
     this.up.copy(n.pos).normalize();
-    this.north.set(0, 1, 0).addScaledVector(this.up, -this.up.y);
-    if (this.north.lengthSq() < 1e-8) this.north.set(0, 0, 1).addScaledVector(this.up, -this.up.z);
+    this.north.copy(n.north).addScaledVector(this.up, -n.north.dot(this.up));
+    if (this.north.lengthSq() < 1e-8) this.north.set(1, 0, 0).addScaledVector(this.up, -this.up.x);
     this.north.normalize();
     this.east.crossVectors(this.north, this.up);
     // display frame (right, up, forward) = ship frame with x flipped (the ship's +x points left)

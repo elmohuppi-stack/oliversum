@@ -11,6 +11,7 @@ import { contact, newHit, pointVel, sphereVsShape, type Body, type Solid } from 
 import type { MeshHit } from '../physics/trimesh';
 import { basisQuat, tangent } from '../ship/flight';
 import { clamp } from '../world/noise';
+import { intoBody, outOfBody, pseudoForces, spinAhead, turning } from '../physics/spin';
 import type { PlanetDef } from '../world/types';
 
 export const ASTRONAUT = {
@@ -251,8 +252,33 @@ function supportVel(a: Astronaut, out: Vector3): Vector3 {
   return out;
 }
 
-/** advances the astronaut by dt seconds */
+const qEnd = new Quaternion();
+
+/**
+ * Advances the astronaut by dt seconds. Near a turning body, or on his feet, the step is taken in the body
+ * frame (see physics/spin.ts), and so are the solids around him for its length.
+ */
 export function stepAstronaut(a: Astronaut, inp: FootInput, p: PlanetDef, dt: number, opts: FootOptions = {}): FootEvent[] {
+  const sp = p.spin;
+  if (!sp || sp.rate === 0 || !(a.pose !== 'air' || turning(p, a.pos))) return stepIn(a, inp, p, dt, opts);
+  const solids = opts.solids ?? [];
+  for (const sol of solids) intoBody(p, sol.state);
+  intoBody(p, a);
+  a.aim.premultiply(sp.qi);
+  a.riseFrom.premultiply(sp.qi);
+  pseudoForces(p, a.pos, a.vel, dt);
+  const ev = stepIn(a, inp, p, dt, opts);
+  // the solids step themselves: back with the same rotation; he with the one at the end of the step
+  for (const sol of solids) outOfBody(p, sol.state);
+  spinAhead(p, dt, qEnd);
+  outOfBody(p, a, qEnd);
+  a.aim.premultiply(qEnd).normalize();
+  a.riseFrom.premultiply(qEnd).normalize();
+  a.thrust.applyQuaternion(qEnd);
+  return ev;
+}
+
+function stepIn(a: Astronaut, inp: FootInput, p: PlanetDef, dt: number, opts: FootOptions): FootEvent[] {
   const ev: FootEvent[] = [];
   const solids = opts.solids ?? [];
   up.copy(a.pos).normalize();

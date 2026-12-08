@@ -1,6 +1,6 @@
 # Stufe 6 – Inhalt des Standard-Systems
 
-Stand: 7. Dezember 2026. Kurzer Plan und Stand für Stufe 6 aus [plan.md](../plan.md), Abschnitt 10.
+Stand: 8. Dezember 2026. Kurzer Plan und Stand für Stufe 6 aus [plan.md](../plan.md), Abschnitt 10.
 
 ## Entscheidungen (7. Dezember 2026)
 
@@ -8,7 +8,7 @@ Stand: 7. Dezember 2026. Kurzer Plan und Stand für Stufe 6 aus [plan.md](../pla
 |---|---|
 | Womit anfangen? | **Kiesel zuerst:** Monde in der Bahnmechanik, dann Kiesel als kleiner Kratermond um Grünhafen. Danach Orte und Logbuch. |
 | Wie fühlt sich Kiesel zu Fuß an? | **Jetpack bis in die Umlaufbahn:** zuerst 0,4 m/s², seit 0.6.17 0,7 m/s². Ein Sprung geht etwa 15 m hoch, mit etwa 20 m/s kreist man um den Mond, ab etwa 28 m/s fliegt man weg. |
-| Tag und Nacht | **Echte Drehung wie in KSP:** Boden, Luft und gelandete Schiffe drehen mit, ein Start nach Osten spart Treibstoff. Kommt als eigener Teil spät in Stufe 6. |
+| Tag und Nacht | **Echte Drehung wie in KSP:** Boden, Luft und gelandete Schiffe drehen mit, ein Start nach Osten spart Treibstoff. Vorgezogen und gebaut in 0.6.21 (siehe unten). |
 
 ## Teile, in dieser Reihenfolge
 
@@ -18,7 +18,7 @@ Stand: 7. Dezember 2026. Kurzer Plan und Stand für Stufe 6 aus [plan.md](../pla
    - Danach eingeschoben: **Planetenwerkstatt und Fernbild** (0.6.6).
 4. **Asteroidengürtel**, dicht, mit Instancing.
 5. **Gelände im Worker**, danach größere Außenplaneten und **Ringfels** mit Ringen.
-6. **Tag und Nacht** mit echter Drehung.
+6. ✅ **Tag und Nacht** mit echter Drehung (vorgezogen, 0.6.21).
 
 ## Teil 1: Monde und Kiesel
 
@@ -85,7 +85,7 @@ Vorbereitung für das modulare Schiff, Entscheidungen in [plan.md](../plan.md) A
 
 **Aufgefallen, noch offen:**
 
-- Der Kern dreht sich nicht. Das kommt mit „Tag und Nacht“; dann blasen die Fontänen nur noch auf der jeweils hellen Seite.
+- Seit 0.6.21 dreht sich der Kern (in 17 min, 60° gekippt); die Fontänen sitzen fest auf ihm und blasen nur, solange ihr Fleck in der Sonne liegt. Schweife und Koma richten sich weiter nach der Sonne.
 
 ## Eingeschoben: Planetenwerkstatt und Fernbild (0.6.6)
 
@@ -208,4 +208,18 @@ Entschieden am 8. Dezember 2026.
 - **Grünhafen 9,81 m/s²** (vorher 9): Bei Kopernikus ist Grünhafen damit mit Erddichte genau eine Erde bei 1000-facher Gravitationskonstante. Folgen bei Kopernikus: Kreisbahn am Boden 250 m/s (vorher 239), Flucht 353 m/s (338), Einflussbereich 43,6 km (42,1), Flug zu Dünenkamm 598 m/s (583). Kiesels Einflussbereich schrumpft dadurch von 1,24 auf 1,2 km; er bleibt, wo er ist.
 - **Geneigte Bahnen:** Glutstein 3,5°, Dünenkamm 1,5°, Frostkern 2,5° gegen Grünhafens Bahn, die Knotenlinien verteilt. Ein Ebenenwechsel am Knoten kostet bei Kopernikus etwa 17, 3 und 4 m/s. Die Bahnen liegen höchstens 2,7, 5,6 und 15,8 km neben der Ebene, weniger als die Einflussbereiche groß sind: Man trifft sie auch ohne Korrektur, aber nicht mehr genau. Dünenkamms Knotenlinie ist so gelegt, dass der Wanderer mehr Abstand hält als vorher (20,5 km statt etwa 19 km bei Groß).
 - **Generator:** Er nahm jede geneigte Bahn für einen Kometen und ließ sie beim Verteilen aus; mit den geneigten Planeten stellte er neue Planeten mitten in Dünenkamms Einflussbereich. Jetzt gelten Bahnen erst ab e > 0,05 oder mehr als 8,6° Neigung als Sonderfall.
-- **Offen (Frage 12 im Plan):** Alle Bahnen laufen von „Norden“ der Navball (+y) aus im Uhrzeigersinn. Für die Rotation heißt das: Norden nach −y legen, sonst dreht ein Planet im Bahnsinn nach Westen.
+- Frage 12 (Drehsinn und Norden) ist mit 0.6.21 entschieden: Norden auf −y, siehe unten.
+
+## Zwischendurch 0.6.21: Die Körper drehen sich
+
+Entschieden am 8. Dezember 2026 (der Spieler: „Norden auf −y, Tageslänge 1 Stunde, eine Neigung von genau 22,5°“).
+
+- **Tageslänge:** Grünhafens Jahr dauert bei Kopernikus nur 59 min. Eine Drehung in einer Stunde hätte einen Tag (Sonne zu Sonne) von 85 h ergeben, deshalb ist der **Sonnentag** eine Stunde lang. Eine Drehung dauert 29,8 min, der Äquator zieht mit 22 m/s, die Basis auf 14° Nord mit 21,6 m/s. In den Daten steht die Tageslänge bei Groß (2 304 s); sie wächst wie alle Zeiten mit √Größe.
+- **Achse:** die Bahnachse (Norden −y), genau 22,5° geneigt, so gelegt, dass die Basis in den Tropen liegt (14° Nord). Die Jahreszeiten sind kurz: ein Jahr ist eine knappe Stunde.
+- **Die anderen** (Vorschlag, nachstimmbar): Glutstein Tag 2 h, dreht sich damit in 14,6 min, fast gebunden an die Sonne (sein Jahr: 17 min), 2°. Dünenkamm Tag 1,5 h (Drehung 60 min), 12°. Frostkern Tag 45 min (Drehung 40 min), 30°. Kiesel ist gebunden und zeigt Grünhafen immer dieselbe Seite. Der Wanderer dreht sich in 17 min, 60° gekippt. Brocken drehen sich nicht. Der Generator gibt seinen Körpern noch keine Drehung.
+- **Physik:** Das Bezugssystem dreht sich nicht mit; die Bahnen bleiben Kepler-Bahnen. Der Boden steht im Körpersystem (zur Zeit 0 gleich den festen Richtungen). Nahe am Körper (bis zur Luftoberkante oder 1,5 Radien) rechnen Schiff und Astronaut jeden Schritt im mitdrehenden System, mit Coriolis- und Fliehkraft, und drehen danach mit der Stellung am Ende des Schritts zurück; gelandet und schwebend immer. So gelten Landen, Schlafen, Schweben, Bremsen, Räder und Luft unverändert über dem Boden. Ein Wurf über Frostkern folgt mit und ohne Drehung derselben Bahn (Test, ohne die Scheinkräfte wären es 2,9 m daneben).
+- **Gelandete Schiffe** ziehen mit dem Boden mit, auch im Zeitraffer und beim Sprung in der Zeit. Ihre echte Geschwindigkeit ist die des Bodens (22 m/s): Wer aussteigt oder abhebt, hat sie mit, ein Start nach Osten schenkt sie.
+- **Anzeigen:** Navball und Geschwindigkeit oben rechts zeigen nahe am Körper „Boden“ (Tempo über dem Boden), weiter draußen „Bahn“. Norden der Navball ist die Achse. „Kurs halten“ hält das Tempo durch die Luft und dreht seinen Kurs mit dem Boden. Die freie Kamera („normal“) dreht ihre Bezugsrichtung mit.
+- **Bild:** Gelände, Bäume, Basis und Meer drehen als Gruppe; die Karte dreht die Kugeln mit, ihr Relief wird mit der Sonne im Körpersystem beleuchtet. Tag und Nacht entstehen von selbst.
+- **Spielstände:** Version 3. Ältere Stände kommen aus einer Welt ohne Drehung; sie werden beim Laden mit der Stellung des Körpers gedreht, ein gelandetes Schiff steht danach auf demselben Fleck.
+- **Offen:** Drehung im Generator; Kiesel bei Schiffen in seiner Nähe prüfen; ob 22 m/s am Äquator beim Landen stören (Landeplatz trifft man jetzt „im Flug“).

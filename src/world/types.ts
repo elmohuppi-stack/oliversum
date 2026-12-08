@@ -33,6 +33,19 @@ export interface Atmosphere {
   fog: number;
 }
 
+/** how a body turns (see physics/spin.ts); its surface data is in the body frame */
+export interface Spin {
+  /** unit axis in the fixed frame (right-handed with a positive rate) */
+  axis: import('three').Vector3;
+  /** rad/s, sidereal */
+  rate: number;
+  /** axis · rate */
+  w: import('three').Vector3;
+  /** body frame → fixed frame now, and back */
+  q: import('three').Quaternion;
+  qi: import('three').Quaternion;
+}
+
 /** A planet as data. Mesh and collision are both built from `height`. */
 export interface PlanetDef {
   id: string;
@@ -74,4 +87,6 @@ export interface PlanetDef {
   star?: boolean;
   /** hidden until visited (see BodyData.hidden) */
   hidden?: boolean;
+  /** how it turns; null or missing: it does not */
+  spin?: Spin | null;
 }

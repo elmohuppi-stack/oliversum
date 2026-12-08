@@ -83,12 +83,12 @@ export function cometGlow(body: Body, k: number): { group: Group; update(t: numb
   const dustCol = new Color(0xfff1d6), ionCol = new Color(0x8fc8ff), jetCol = new Color(0xe8f4ff);
   const coma = new Sprite(new SpriteMaterial({ map: glow(), color: 0xcfe6ff, transparent: true, depthWrite: false, blending: AdditiveBlending, fog: false }));
   group.add(dust.points, ion.points, jets.points, coma);
-  // jet sources: fixed spots on the nucleus (it does not turn yet); only those in sunlight blow
+  // jet sources: fixed spots on the nucleus, turning with it; only those in sunlight blow
   const jr = rng(64);
   const sources = Array.from({ length: 12 }, () => {
     const d = randDir(jr);
     const R = p.radius + p.height(d);
-    return { d: new Vector3(d.x, d.y, d.z), at: new Vector3(d.x * R, d.y * R, d.z * R) };
+    return { d0: new Vector3(d.x, d.y, d.z), at0: new Vector3(d.x * R, d.y * R, d.z * R), d: new Vector3(), at: new Vector3() };
   });
   const perJet = jets.s0.length / sources.length;
 
@@ -97,6 +97,17 @@ export function cometGlow(body: Body, k: number): { group: Group; update(t: numb
     const act = cometActivity(r, k);
     group.visible = act > 0.001;
     if (!group.visible) return;
+    // the glow hangs in the body's turning group but points by the sun: turn it back to the fixed directions,
+    // and the jet sources to where the turning nucleus has them now
+    if (p.spin) group.quaternion.copy(p.spin.qi);
+    for (const src of sources) {
+      src.d.copy(src.d0);
+      src.at.copy(src.at0);
+      if (p.spin) {
+        src.d.applyQuaternion(p.spin.q);
+        src.at.applyQuaternion(p.spin.q);
+      }
+    }
     // away from the sun (the sun is at the origin), and the plane of the orbit
     A.copy(body.position).normalize();
     V.copy(body.velocity).normalize();

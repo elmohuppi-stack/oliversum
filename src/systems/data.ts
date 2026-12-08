@@ -41,6 +41,16 @@ export interface BodyData {
    * (the middle asteroids of the belt). Inside, it pulls like any body.
    */
   hidden?: boolean;
+  /**
+   * How it turns: the length of its solar day (sun to sun) in seconds at Groß (at another size × √scale,
+   * like every time), negative for turning backwards; 'locked': always the same face to its planet (a
+   * moon). Missing: it does not turn.
+   */
+  day?: number | 'locked';
+  /** axial tilt against the pole of its orbit (rad), leaning towards tiltDir (rad, in the orbit plane from
+   *  the periapsis direction along the motion) */
+  tilt?: number;
+  tiltDir?: number;
 }
 
 export interface StarData {
