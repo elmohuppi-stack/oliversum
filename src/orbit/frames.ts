@@ -10,10 +10,14 @@ import type { Body, StarSystem } from '../systems/standard';
 
 const rel = new Vector3();
 
-/** the body that pulls at a point given relative to the sun (body positions must be set for that time) */
-export function bodyAt(sys: StarSystem, p: Vector3, positions?: Vector3[]): Body {
+/**
+ * The body that pulls at a point given relative to the sun (body positions must be set for that time).
+ * skip: bodies to ignore (the prediction does not know hidden bodies not visited yet).
+ */
+export function bodyAt(sys: StarSystem, p: Vector3, positions?: Vector3[], skip?: Set<Body>): Body {
   let best: Body = sys.sun, bestRatio = 1, bestDepth = 0;
   sys.bodies.forEach((b, i) => {
+    if (skip?.has(b)) return;
     const ratio = rel.copy(p).sub(positions ? positions[i] : b.position).length() / b.def.soi;
     if (ratio >= 1) return;
     const depth = depthOf(b);

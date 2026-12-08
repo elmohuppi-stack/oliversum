@@ -33,6 +33,8 @@ export interface StarSystem {
   bodies: Body[];
   /** what it was built from */
   data: SystemData;
+  /** hidden bodies not visited yet: left out of the map, the targets and the prediction */
+  unseen: Set<Body>;
 }
 
 /** centre of a body relative to the star at time t */
@@ -97,7 +99,12 @@ export function buildBody(b: BodyData, k: number, sunDir: Dir = toStarFrom(b.orb
   const { pad } = findPad(r, sunDir);
   const padHeight = r.raw(pad).h * k;
   // flat around the landing spot (the base keeps its real size), blending into the land
-  const inner = Math.max(70 * k, 40), outer = Math.max(600 * k, 120);
+  let inner = Math.max(70 * k, 40), outer = Math.max(600 * k, 120);
+  // an asteroid only gets a small level spot, else a small one would be flat all over
+  if (b.type === 'brocken') {
+    inner = Math.min(inner, radius * 0.08);
+    outer = Math.min(outer, radius * 0.35);
+  }
   const runway = b.base ? placeRunway(r, b.seaLevel, k, radius, pad, padHeight) : null;
   const blend = Math.max(40, 250 * k);
   const height = (d: Dir) => {
@@ -126,6 +133,7 @@ export function buildBody(b: BodyData, k: number, sunDir: Dir = toStarFrom(b.orb
     height,
     color: (d, h, slope) => r.color(d, h / k, slope, angDist(d, pad, radius)),
     forest: r.forest ?? (() => -1),
+    hidden: b.hidden || undefined,
   };
 }
 
@@ -189,7 +197,7 @@ export function buildSystem(data: SystemData): StarSystem {
     const parent = byId.get(bd.parent!);
     if (parent) make(bd, parent);
   }
-  const sys: StarSystem = { scale: k, sun, bodies, data };
+  const sys: StarSystem = { scale: k, sun, bodies, data, unseen: new Set(bodies.filter((b) => b.def.hidden)) };
   setTime(sys, 0);
   return sys;
 }

@@ -77,9 +77,11 @@ export function predict(sys: StarSystem, body: Body, pos: Vector3, vel: Vector3,
   const positions = sys.bodies.map(() => new Vector3()), hp = new Vector3();
   /** which body pulls at rr (relative to b) at that time */
   const ownerAt = (b: Body, rr: Vector3, time: number) => {
-    sys.bodies.forEach((x, i) => positionAt(x, time, positions[i]));
+    sys.bodies.forEach((x, i) => {
+      if (!sys.unseen.has(x)) positionAt(x, time, positions[i]);
+    });
     positionAt(b, time, hp).add(rr);
-    return bodyAt(sys, hp, positions);
+    return bodyAt(sys, hp, positions, sys.unseen);
   };
   const track = (b: Body, rr: Vector3, time: number) => {
     if (!target) return;

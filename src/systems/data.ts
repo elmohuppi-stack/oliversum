@@ -3,7 +3,7 @@
 // (radii, heights, orbits, atmospheres), surface gravity stays.
 import type { Atmosphere } from '../world/types';
 
-export type ArchetypeId = 'erde' | 'vulkan' | 'wueste' | 'eis' | 'krater' | 'komet';
+export type ArchetypeId = 'erde' | 'vulkan' | 'wueste' | 'eis' | 'krater' | 'komet' | 'brocken';
 
 export interface BodyData {
   /** unique in the system; saves refer to bodies by it */
@@ -34,6 +34,11 @@ export interface BodyData {
   base: boolean;
   /** shape of the surface; missing values take the archetype's defaults */
   params: Record<string, number>;
+  /**
+   * Not on the map, not a target, not in the prediction until one has been inside its sphere of influence
+   * (the middle asteroids of the belt). Inside, it pulls like any body.
+   */
+  hidden?: boolean;
 }
 
 export interface StarData {

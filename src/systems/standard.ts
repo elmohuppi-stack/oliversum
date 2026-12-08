@@ -1,18 +1,21 @@
 // The "Standard" system: the sun, four planets and the moon Kiesel, written as data (see data.ts) and built like any
-// other system. The five planet sizes are the same system at five scales.
+// other system. The six planet sizes are the same system at six scales.
 import type { PlanetDef } from '../world/types';
-import type { Dir } from '../world/noise';
-import { cloneSystem, type SystemData } from './data';
+import { rng, type Dir } from '../world/noise';
+import { cloneSystem, type BodyData, type SystemData } from './data';
 import { buildBody, buildSystem, toStar, type StarSystem } from './system';
 
 export { buildSystem, positionAt, setTime, velocityAt, type Body, type Orbit, type StarSystem } from './system';
 
-export type PlanetSize = 'kleiner' | 'klein' | 'mittel' | 'gross' | 'groesser';
+export type PlanetSize = 'kleiner' | 'klein' | 'mittel' | 'gross' | 'test' | 'groesser';
 
-/** scale factor against "Groß"; the two outer sizes are for experiments (the names are ironic on purpose) */
-export const SIZE_SCALE: Record<PlanetSize, number> = { kleiner: 0.025, klein: 0.1, mittel: 0.35, gross: 1, groesser: 10 };
+/**
+ * Scale factor against "Groß"; the two outer sizes are for experiments (the names are ironic on purpose).
+ * "Test": Grünhafen 12.7 km across, the size of the Earth in a world with about 1000 times the gravitational constant.
+ */
+export const SIZE_SCALE: Record<PlanetSize, number> = { kleiner: 0.025, klein: 0.1, mittel: 0.35, gross: 1, test: 6350 / 2600, groesser: 10 };
 export const SIZE_NAME: Record<PlanetSize, string> = {
-  kleiner: 'Ein kleines bisschen kleiner', klein: 'Klein', mittel: 'Mittel', gross: 'Groß', groesser: 'Ein kleines bisschen größer',
+  kleiner: 'Ein kleines bisschen kleiner', klein: 'Klein', mittel: 'Mittel', gross: 'Groß', test: 'Test (Grünhafen 12,7 km breit)', groesser: 'Ein kleines bisschen größer',
 };
 
 /** orbital phase of Grünhafen; fixes where the sun stands */
@@ -64,6 +67,55 @@ export const STANDARD: SystemData = {
   ],
 };
 
+// ---------- the asteroid belt (decided 7.12.2026, see stufen/6-inhalt.md, Teil 4) ----------
+/** the belt lies outside Frostkern's sphere of influence (to 99 km), from BELT_IN to BELT_OUT (Groß metres) */
+export const BELT_IN = 100000, BELT_OUT = 110000;
+/** Kiesel's density: the gravity grows with the radius, 0.4 m/s² at 550 m */
+export const beltG = (radius: number) => (0.4 * radius) / 550;
+
+/**
+ * The bodies of the belt, laid out once from a fixed seed: four big ones with names, twelve middle ones
+ * (hidden until visited) and two small, very dense ones that pull like the middle ones. All on nearly
+ * circular, slightly tilted orbits; ordered outwards so that neighbours keep the sum of their radii apart
+ * (two orbits around the same centre are never closer than the difference of their radii; nearly circular, so
+ * that holds: e 0.0001 swings at most 11 m in and out).
+ */
+function beltBodies(): BodyData[] {
+  const r = rng(77);
+  const big: [string, number][] = [['Knolle', 380], ['Klotz', 320], ['Schotter', 260], ['Splitter', 230]];
+  const list: { name: string; radius: number; g: number; hidden: boolean; kind: string }[] = big.map(([name, radius]) => ({
+    name, radius, g: beltG(radius), hidden: false, kind: 'Asteroid',
+  }));
+  for (let i = 0; i < 12; i++) {
+    const radius = Math.round(70 + 130 * r() ** 1.5);
+    list.push({ name: '', radius, g: beltG(radius), hidden: true, kind: 'Asteroid' });
+  }
+  // the dense ones: small, but ten times Kiesel's density
+  for (const radius of [48, 41]) list.push({ name: '', radius, g: 10 * beltG(radius), hidden: true, kind: 'dichter Asteroid' });
+  // shuffle, then lay out outwards
+  for (let i = list.length - 1; i > 0; i--) {
+    const j = Math.floor(r() * (i + 1));
+    [list[i], list[j]] = [list[j], list[i]];
+  }
+  const need = list.reduce((sum, b) => sum + 2 * b.radius, 0) + (list.length - 1) * 120;
+  const spare = (BELT_OUT - BELT_IN - 1000 - need) / (list.length - 1);
+  let a = BELT_IN + 500 + list[0].radius, n = 0;
+  return list.map((b, i) => {
+    if (i > 0) a += list[i - 1].radius + b.radius + 120 + spare * (0.4 + 1.2 * r());
+    const id = b.hidden ? `brocken${++n}` : b.name.toLowerCase();
+    return {
+      id, name: b.hidden ? `Brocken ${n}` : b.name, kind: b.kind, type: 'brocken', seed: 100 + i * 7, radius: b.radius, g: b.g,
+      orbit: { a: Math.round(Math.min(a, BELT_OUT - 500)), phase: r() * Math.PI * 2, e: 0.0001 * r(), i: 0.025 * r(), node: r() * Math.PI * 2, peri: r() * Math.PI * 2 },
+      seaLevel: null, base: false, atmosphere: null, hidden: b.hidden || undefined,
+      params: {
+        kind: b.kind === 'dichter Asteroid' ? 2 : Math.floor(r() * 3), stretch: 0.1 + 0.4 * r(), lumps: 0.1 + 0.15 * r(),
+        craters: Math.round(10 + 30 * r()),
+      },
+    };
+  });
+}
+STANDARD.bodies.push(...beltBodies());
+
 /** the standard system's data at a size */
 export function standardData(size: PlanetSize = 'gross'): SystemData {
   const d = cloneSystem(STANDARD);
@@ -81,9 +133,9 @@ export function gruenhafen(size: PlanetSize = 'gross'): PlanetDef {
   return buildBody(STANDARD.bodies[0], SIZE_SCALE[size], SUN_DIR);
 }
 
-/** every planet alone, without moons and comets (for tests) */
+/** every planet alone, without moons, comets and asteroids (for tests) */
 export function allPlanets(size: PlanetSize = 'gross'): PlanetDef[] {
-  return STANDARD.bodies.filter((b) => !b.parent && b.type !== 'komet').map((b) => buildBody(b, SIZE_SCALE[size]));
+  return STANDARD.bodies.filter((b) => !b.parent && b.type !== 'komet' && b.type !== 'brocken').map((b) => buildBody(b, SIZE_SCALE[size]));
 }
 
 /** the comet Wanderer alone, pulling everywhere (for tests) */

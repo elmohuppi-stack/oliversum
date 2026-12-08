@@ -49,6 +49,8 @@ export interface SaveGame {
   lastFly: FlyMode;
   /** planned maneuver nodes (body by id) */
   nodes: SavedNode[];
+  /** hidden bodies visited (ids); since 0.6.12, missing means none */
+  seen?: string[];
 }
 
 export interface SavedNode {
@@ -79,6 +81,7 @@ export interface SaveInput {
   navTarget: boolean;
   lastFly: FlyMode;
   nodes?: { t: number; body: string; vPost: Vector3; dv: Vector3 }[];
+  seen?: string[];
   now?: number;
 }
 
@@ -101,6 +104,7 @@ export function makeSave(i: SaveInput): SaveGame {
     navTarget: i.navTarget,
     lastFly: i.lastFly,
     nodes: (i.nodes ?? []).map((n) => ({ t: n.t, body: n.body, vPost: v3(n.vPost), dv: v3(n.dv) })),
+    ...(i.seen?.length ? { seen: [...i.seen] } : {}),
   };
 }
 

@@ -145,8 +145,8 @@ export function generate(opts: GenerateOptions): Generated {
 
   // which bodies: those of the base, then new ones up to the count
   // moons are not drawn (yet): they stay as they are and come after the planets
-  // comets (eccentric or inclined orbits) too: the generator only lays out circles so far
-  const special = (b: BodyData) => !!b.parent || (b.orbit.e ?? 0) > 0 || (b.orbit.i ?? 0) !== 0;
+  // comets (eccentric or inclined orbits) and asteroids too: the generator only lays out circles so far
+  const special = (b: BodyData) => !!b.parent || (b.orbit.e ?? 0) > 0 || (b.orbit.i ?? 0) !== 0 || b.type === 'brocken';
   const kept = base ? base.bodies.filter((b) => !special(b)) : [];
   const moons = base ? base.bodies.filter(special).map((b) => ({ ...b, orbit: { ...b.orbit }, params: { ...b.params } })) : [];
   let count = kept.length;

@@ -1,4 +1,5 @@
 // Oliversum: flight prototype in the Standard system (Grünhafen and three more planets).
+import { Belt, type BeltRock } from './world/belt';
 import {
   ACESFilmicToneMapping, AmbientLight, Color, DirectionalLight, Fog, Group, HemisphereLight, Object3D, PCFShadowMap,
   PerspectiveCamera, Quaternion, Scene, Vector2, Vector3, WebGLRenderer,
@@ -137,7 +138,7 @@ function buildPlace(body: Body, k: number): Place {
     if (p.padRadius > 0) {
       add(base(p));
       if (p.runway) group.add(runway(p));
-    } else add(beacon(p, props.beacon));
+    } else if (!p.hidden) add(beacon(p, props.beacon));
     if (p.archetype === 'komet') add(cometGlow(body, k));
   }
   return { body, group, terrain, rim, forest, update: (t) => updates.forEach((u) => u(t)) };
@@ -201,6 +202,13 @@ async function start() {
   for (const pl of places) pl.group.position.copy(pl.body.position);
   const theSun = sun(system.sun.def.radius);
   world.add(theSun.group);
+  // the small rocks of the asteroid belt (only systems that have one)
+  const belt = system.bodies.some((b) => b.def.archetype === 'brocken') ? new Belt(system) : null;
+  if (belt) {
+    scene.add(belt.group);
+    world.add(belt.dust);
+  }
+  const rocks: BeltRock[] = [];
 
   const starField = stars();
   scene.add(starField);
@@ -391,6 +399,11 @@ async function start() {
   /** the autopilot stops this far from a body's centre: above the air, with room to spare */
   const stopDist = (bd: Body) => bd.def.radius + (bd.def.seaLevel ?? 0) + Math.max(0.6 * bd.def.radius, (bd.def.atmosphere?.top ?? 0) * 1.1);
   const setFrame = (b: Body) => {
+    // a hidden body is found by being inside its sphere of influence; from now on it is on the map
+    if (system.unseen.delete(b)) {
+      hud.toast(`Unbekannter ${b.def.kind} entdeckt: ${b.def.name} · jetzt auf der Karte`);
+      pred = null;
+    }
     curBody = b;
     planet = b.def;
     obstacles[0].center.copy(b.position).negate();
@@ -530,6 +543,7 @@ async function start() {
           name, size: loadedSize, system: ownSystem ? system.data : undefined, t, body: curBody.def.id, where: `${curBody.def.name} · ${MODE_NAME[ship.mode]}`,
           ship, target: target?.def.id ?? null, navTarget, lastFly,
           nodes: nodes.map((n) => ({ t: n.t, body: n.body.def.id, vPost: n.vPost, dv: n.dv })),
+          seen: system.bodies.filter((b) => b.def.hidden && !system.unseen.has(b)).map((b) => b.def.id),
         });
   const autosave = () => {
     if (leaving) return;
@@ -597,6 +611,7 @@ async function start() {
     stopWarp();
     t = g.t;
     setTime(system, t);
+    system.unseen = new Set(system.bodies.filter((x) => x.def.hidden && !(Array.isArray(g.seen) && g.seen.includes(x.def.id))));
     setFrame(b);
     const s = restoreShip(g, spawnOnPad(home.body.def, FALKE));
     // the ground may have changed since the save (a new look of the planet): a landed ship stands on the
@@ -1111,6 +1126,7 @@ async function start() {
     const fwd = camera.getWorldDirection(new Vector3());
     let best: Body | null = null, bestScore = 0.1;
     for (const bd of system.bodies) {
+      if (system.unseen.has(bd)) continue;
       const rel = bd.position.clone().sub(curBody.position).sub(ship.pos).sub(camera.position);
       const dist = rel.length();
       const score = rel.angleTo(fwd) - Math.asin(Math.min(1, bd.def.radius / dist));
@@ -1369,6 +1385,12 @@ async function start() {
           } else if (ship.mode !== 'flight') controls.request = 'flight';
         }
         obstacles[0].center.copy(curBody.position).negate();
+        obstacles.length = 1;
+        if (belt) {
+          for (const r of belt.near(up.copy(curBody.position).add(ship.pos), t, 300 * k, rocks)) {
+            obstacles.push({ center: r.pos.sub(curBody.position), radius: r.radius, hot: false, vel: r.vel.sub(curBody.velocity) });
+          }
+        }
         for (const e of step(ship, controls, planet, FALKE, DT, obstacles, { infiniteFuel: !settings.limitedFuel })) onEvent(e);
         stepFleet(cur);
         // filling up: landed on the pad at home, a full tank in about 15 s
@@ -1405,6 +1427,7 @@ async function start() {
       astroView.group.quaternion.copy(astro.rot);
       astroView.update(astro.thrust.length() / ASTRONAUT.jetAccel, time);
     }
+    belt?.update(t, helio);
     const engine = engineLevel(ship);
     btnRcs.classList.toggle('on', ship.rcsOn);
     boom.update(running ? dt : 0);

@@ -1,7 +1,7 @@
 // The standard system must stay exactly the same world while it moves from code to data.
 // This test compares it with a snapshot taken from the hand-written recipes (7.12.2026).
 // Grünhafen was taken again on purpose on 7.12.2026 (0.6.6: new mountains and colours); the other planets
-// did not change.
+// did not change. The size "test" was added on 8.12.2026; the five other sizes stayed the same.
 // To take the snapshot again: SNAPSHOT_WRITE=1 npx vitest run src/systems/snapshot.test.ts
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
@@ -16,8 +16,8 @@ function capture() {
   for (const size of Object.keys(SIZE_SCALE) as PlanetSize[]) {
     const sys = standardSystem(size);
     const sun = sys.sun.def;
-    // the planets only: moons and the comet came later (7.12.2026) and must not change them
-    const planets = sys.bodies.filter((b) => b.parent === sys.sun && b.def.archetype !== 'komet').map((b) => {
+    // the planets only: moons, the comet and the belt came later (7.12.2026, 8.12.2026) and must not change them
+    const planets = sys.bodies.filter((b) => b.parent === sys.sun && b.def.archetype !== 'komet' && b.def.archetype !== 'brocken').map((b) => {
       const p = b.def;
       const r = rng(4242);
       const dirs = Array.from({ length: SAMPLES }, () => randDir(r));

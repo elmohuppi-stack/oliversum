@@ -441,7 +441,71 @@ const komet: Archetype = {
   },
 };
 
-export const ARCHETYPES: Record<ArchetypeId, Archetype> = { erde, vulkan, wueste, eis, krater, komet };
+// ---------- Brocken (asteroids of the belt): lumpy, stretched, cratered; stony, dark carbon or metal ----------
+/** the three kinds of asteroid: base colours dark and light, and how much the surface shines like metal */
+const ROCK_KINDS: [number, number][] = [[0x6e655a, 0x8d8273], [0x34312e, 0x4a4541], [0x6c6a68, 0x9a9590]];
+const brocken: Archetype = {
+  id: 'brocken', label: 'Asteroid',
+  params: [
+    { key: 'stretch', label: 'Länglichkeit (Anteil am Radius)', def: 0.3, min: 0, max: 0.6, step: 0.01, gen: [0.1, 0.45] },
+    { key: 'lumps', label: 'Unförmigkeit (Anteil am Radius)', def: 0.18, min: 0, max: 0.35, step: 0.01, gen: [0.08, 0.28] },
+    { key: 'craters', label: 'Zahl der Krater', def: 25, min: 0, max: 80, step: 1, gen: [8, 40], int: true },
+    { key: 'craterSize', label: 'Größter Krater (Anteil am Radius)', def: 0.35, min: 0.05, max: 0.6, step: 0.01, gen: [0.2, 0.45] },
+    { key: 'rough', label: 'Unebenheit', def: 6, min: 0, max: 40, step: 1, gen: [2, 12], len: true },
+    { key: 'kind', label: 'Art (0 Stein, 1 Kohle, 2 Metall)', def: 0, min: 0, max: 2, step: 1, gen: [0, 2], int: true },
+  ],
+  atmosphere: { color: 0xc8c8d0, sunset: 0xc8c8d0, scale: 1.05, scaleHeight: 50, top: 100, drag: 0.01, zenith: 0x20242c, horizon: 0x8890a0, fog: 0x9098a8 },
+  defaultAir: false, sea: 0, defaultSea: false, liquid: 'water',
+  props: { trees: false, rocks: [120, 0x5e5850, 150], iceNeedles: false, beacon: 0xffb070 },
+  radius: [40, 600], g: [0.01, 0.5], refRadius: 300,
+  surface(b, P) {
+    const s = b.seed;
+    const n1 = simplex3(s + 1), n2 = simplex3(s + 2), n3 = simplex3(s + 3);
+    const cr = rng(s + 5);
+    const R = b.radius;
+    // the long axis points somewhere at random
+    const axis = randDir(cr);
+    const craters = Array.from({ length: Math.round(P.craters) }, () => {
+      const u = cr();
+      const r = R * P.craterSize * (0.1 + 0.9 * u * u * u);
+      return { d: randDir(cr), r, cos: Math.cos(Math.min(Math.PI, (1.4 * r) / R)) };
+    });
+    const [dark, light] = ROCK_KINDS[clamp(Math.round(P.kind), 0, 2)].map(hex);
+    const shape = (d: Dir) => {
+      const along = dot(d, axis);
+      // an ellipsoid stretched along the axis and squeezed across, then lumps and craters
+      let h = R * P.stretch * (along * along - 0.4);
+      h += fbm(n1, d.x, d.y, d.z, 3, 1.1, 0.5) * P.lumps * R;
+      h += fbm(n2, d.x, d.y, d.z, 4, 6, 0.5) * P.rough;
+      let inside = 0;
+      for (const c of craters) {
+        if (dot(d, c.d) < c.cos) continue;
+        const t = angDist(d, c.d, R) / c.r;
+        const depth = 0.22 * c.r, rim = depth * 0.25;
+        h += t < 1 ? depth * (t * t - 1) + rim : rim * (1 - smooth(1, 1.4, t));
+        inside = Math.max(inside, 1 - smooth(0.7, 1.2, t));
+      }
+      return { h, inside };
+    };
+    return {
+      raw: (d) => {
+        const v = shape(d);
+        return { h: v.h, ok: v.inside < 0.05 };
+      },
+      padScore: (d, h, sun) => dot(d, sun) - Math.abs(h) / R,
+      color: (d, _h, slope, padDist) => {
+        const v = shape(d);
+        let col = lerp3(dark, light, smooth(-0.35, 0.45, fbm(n3, d.x, d.y, d.z, 3, 8)));
+        col = lerp3(col, dark, v.inside * 0.35);
+        col = lerp3(col, light, smooth(0.35, 0.7, slope) * 0.4); // fresh rock on steep walls
+        if (padDist < 15) col = lerp3(col, light, 0.3 * (1 - padDist / 15));
+        return col;
+      },
+    };
+  },
+};
+
+export const ARCHETYPES: Record<ArchetypeId, Archetype> = { erde, vulkan, wueste, eis, krater, komet, brocken };
 
 /** the body's parameters with the archetype's defaults filled in */
 export function paramsOf(b: BodyData): Record<string, number> {

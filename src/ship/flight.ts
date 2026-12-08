@@ -41,6 +41,8 @@ export interface Obstacle {
   center: Vector3;
   radius: number;
   hot: boolean;
+  /** how the sphere moves (in the ship's frame); contact works in its frame */
+  vel?: Vector3;
 }
 
 export const noControls = (): Controls => ({ move: new Vector3(), turn: new Vector3(), throttle: 0, match: false, matchVel: new Vector3(), aim: null, aimUp: null, request: null });
@@ -694,6 +696,8 @@ function collideSphere(s: ShipState, spec: ShipSpec, o: Obstacle, ev: ShipEvent[
   const d = tmp.copy(s.pos).sub(o.center).length();
   if (o.hot) s.heat = Math.max(s.heat, clamp(1 - (d - o.radius * 1.02) / (o.radius * 0.6), 0, 1));
   if (d > o.radius + 20) return;
+  // contact in the sphere's frame: take its motion off, put it back afterwards
+  if (o.vel) s.vel.sub(o.vel);
   let deepest = 0;
   for (const lp of [...shapeOf(s, spec).hullPoints, ...spec.gearPoints]) {
     arm.copy(lp).applyQuaternion(s.rot);
@@ -716,4 +720,5 @@ function collideSphere(s: ShipState, spec: ShipSpec, o: Obstacle, ev: ShipEvent[
     if (o.hot) hit(s, spec, Math.max(5, s.vel.length()), ev, 'sun');
     s.pos.addScaledVector(corrN, deepest);
   }
+  if (o.vel) s.vel.add(o.vel);
 }

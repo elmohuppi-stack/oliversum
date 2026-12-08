@@ -68,4 +68,6 @@ export interface PlanetDef {
   forest(d: Dir): number;
   /** a star: solid and hot, no ground contact, the ship never lands */
   star?: boolean;
+  /** hidden until visited (see BodyData.hidden) */
+  hidden?: boolean;
 }

@@ -154,7 +154,7 @@ Beschluss vom 8.12.: Nahansicht vor den Asteroiden. Stil erzeugt (Rauschen im Sh
 
 Noch offen: Aus 100–300 m wirken Schneegrenzen weiter weich, weil die Farbregeln selbst dort sanft übergehen. Danach Streuung (Steine, Gras, Büsche) an den feinsten Kacheln, dann kleine Formen mit Kollision. Wolken als eigener Punkt im Plan: erst eine Schicht, Volumen vielleicht später und abschaltbar.
 
-## Teil 4: Asteroidengürtel (noch nicht gebaut)
+## Teil 4: Asteroidengürtel (gebaut in 0.6.12)
 
 ### Entscheidungen (7. Dezember 2026)
 
@@ -169,4 +169,12 @@ Brocken haben dieselbe Dichte wie Kiesel, die Schwerkraft wächst also mit dem R
 - **Ausreißer:** Wenige kleine Brocken sind besonders dicht und haben doch Schwerkraft (technisch die mittlere Stufe). Später ein Fund für „Schwerkraft und Bahnen“.
 - **Lage:** außerhalb von Frostkern, etwa 100–110 km. Zwischen Dünenkamm und Frostkern überlappen deren Einflussbereiche, dort ist kein freier Streifen. Wanderer kreuzt den Gürtel am fernsten Punkt.
 - **Dicht** wie im Film, bewusst gegen die echte Leere.
+### Gebaut (0.6.12, 8. Dezember 2026)
+
+- **Große Brocken:** Knolle (380 m), Klotz (320 m), Schotter (260 m), Splitter (230 m), mit Namen, auf der Karte und als Ziel.
+- **Mittlere Brocken:** zwölf zwischen 70 und 200 m und zwei dichte (48 und 41 m, zehnfache Dichte), „Brocken 1“ bis „Brocken 14“. Unsichtbar für Karte, Ziel und Vorhersage, bis man in ihren Einflussbereich fliegt; dann eine Meldung, ab da auf der Karte. Der Spielstand merkt sich, was entdeckt ist.
+- **Lage:** fast kreisrunde, leicht geneigte Bahnen, nach außen gereiht, so dass sich keine zwei Bahnen näher kommen als die beiden Radien. Feste Zufallszahlen, also bei jedem Spiel gleich.
+- **Kleine Brocken** (1,5–70 m) in `src/world/belt.ts`: Der Gürtel ist in Ringe geteilt, die als Ganzes mit der Kreisbahngeschwindigkeit ihrer Mitte umlaufen; jede Zelle eines Rings erzeugt ihre Brocken aus festen Zufallszahlen. Nur Zellen nahe der Kamera entstehen (kleine bis 1,8 km, große bis 11 km), gezeichnet mit Instancing. Kollision als bewegte Kugeln nahe am Schiff. Rund um die großen und mittleren Brocken bleibt frei. Aus der Ferne zeigt ein Staubband, wo der Gürtel liegt.
+- **Noch nicht:** Der Astronaut stößt nicht an kleine Brocken, Abbau, Ringfels.
+
 - Verworfen: beide Schwerkräfte zugleich ohne Vorhersage. Das hätte einen neuen Bodenkontakt gebraucht, Zeitraffer in der Nähe verhindert, und eine Bahn um den Brocken wäre nicht zu sehen gewesen.

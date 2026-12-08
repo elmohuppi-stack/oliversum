@@ -13,7 +13,7 @@ import {
 import { orbitFromState, period } from '../orbit/kepler';
 import { setBurn, type ManeuverNode, type NodeInfo, type Plan } from '../orbit/maneuver';
 import type { Segment } from '../orbit/predict';
-import { positionAt, type Body, type StarSystem } from '../systems/standard';
+import { BELT_IN, BELT_OUT, positionAt, type Body, type StarSystem } from '../systems/standard';
 import { orbitPoint, type Orbit } from '../systems/kepler';
 import { clamp } from '../world/noise';
 
@@ -101,6 +101,7 @@ export class MapView {
   private pitch = 0.9;
   private distance = 0;
   private bodyMeshes = new Map<Body, Group>();
+  private orbitRings = new Map<Body, Object3D>();
   private paths: Line[] = [];
   private ghost: LineLoop;
   private overlay = document.getElementById('mapOverlay') as HTMLDivElement;
@@ -144,10 +145,15 @@ export class MapView {
         // a moon's orbit goes with its planet
         const ring = orbitRing(b.orbit!, 0x3a5a7a, 0.55);
         this.root.add(ring);
+        this.orbitRings.set(b, ring);
         if (b.parent && b.parent !== sys.sun) this.moonRings.push({ ring, parent: b.parent });
       }
       this.root.add(g);
       this.bodyMeshes.set(b, g);
+    }
+    // the asteroid belt as a faint band
+    if (sys.data.bodies.some((b) => b.type === 'brocken')) {
+      for (const r of [BELT_IN, BELT_OUT]) this.root.add(circle(r * sys.scale, 0x9a8a72, 0.3, 360));
     }
     for (let i = 0; i < 4; i++) {
       const g = new BufferGeometry();
@@ -480,7 +486,7 @@ export class MapView {
 
   /** Tab: ship, then each body in turn */
   nextFocus(target: Body | null) {
-    const all: (Body | null)[] = [null, this.sys.sun, ...this.sys.bodies];
+    const all: (Body | null)[] = [null, this.sys.sun, ...this.known()];
     this.setFocus(all[(all.indexOf(this.focus) + 1) % all.length], target);
   }
 
@@ -526,7 +532,12 @@ export class MapView {
     };
     row('Falke', null);
     row('Sonne', this.sys.sun);
-    for (const b of this.sys.bodies) row(b.def.name, b);
+    for (const b of this.known()) row(b.def.name, b);
+  }
+
+  /** the bodies one knows of: hidden ones only after a visit */
+  private known(): Body[] {
+    return this.sys.bodies.filter((b) => !this.sys.unseen.has(b));
   }
 
   private label(key: string, cls: string): Label {
@@ -615,8 +626,18 @@ export class MapView {
     });
 
     // labels: bodies, ship, markers
+    for (const b of this.sys.bodies) {
+      const seen = !this.sys.unseen.has(b);
+      this.bodyMeshes.get(b)!.visible = seen;
+      const ring = this.orbitRings.get(b);
+      if (ring) ring.visible = seen;
+    }
     for (const b of [this.sys.sun, ...this.sys.bodies]) {
       const cls = 'body' + (b === target ? ' target' : '');
+      if (this.sys.unseen.has(b)) {
+        this.put(b.def.id, cls, null);
+        continue;
+      }
       this.label(b.def.id, cls).el.className = 'mapLabel ' + cls;
       this.put(b.def.id, cls, b.position, b.def.name);
     }
