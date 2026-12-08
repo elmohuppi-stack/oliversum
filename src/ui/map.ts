@@ -592,6 +592,8 @@ export class MapView {
     this.camera.updateProjectionMatrix();
   }
 
+  private followedName = 'Falke';
+
   private renderPanel(target: Body | null) {
     this.target = target;
     this.panel.replaceChildren();
@@ -617,7 +619,8 @@ export class MapView {
       }
       this.panel.append(r);
     };
-    row('Falke', null);
+    // the craft followed: the ship flown or the astronaut controlled
+    row(this.followedName, null);
     row('Sonne', this.sys.sun);
     for (const b of this.known()) row(b.def.name, b);
   }
@@ -661,6 +664,10 @@ export class MapView {
   /** followed: the ship flown or the astronaut (the view and the path belong to it); others: every other ship */
   update(renderer: WebGLRenderer, t: number, dt: number, followed: MapCraft, others: MapCraft[], plan: Plan | null, target: Body | null) {
     this.target = target;
+    if (followed.name !== this.followedName) {
+      this.followedName = followed.name;
+      this.renderPanel(target);
+    }
     const shipHelio = this.v.copy(followed.pos).add(followed.frame.position).clone();
     if (this.focus) this.focusPos.copy(this.focus.position);
     else this.focusPos.copy(shipHelio);

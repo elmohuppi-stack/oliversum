@@ -2,7 +2,7 @@
 
 export type Action =
   // general
-  | 'toggleFlight' | 'toggleFull' | 'brake' | 'rescue' | 'centerStick' | 'latch' | 'toggleNavball' | 'toggleHints' | 'quickSave' | 'quickLoad' | 'cameraMode' | 'devPanel'
+  | 'toggleFlight' | 'toggleFull' | 'brake' | 'rescue' | 'centerStick' | 'latch' | 'toggleNavball' | 'toggleHints' | 'quickSave' | 'quickLoad' | 'cameraMode' | 'devPanel' | 'prevCraft' | 'nextCraft'
   // map and navigation
   // on foot
   | 'board' | 'aFwd' | 'aBack' | 'aLeft' | 'aRight' | 'aJump' | 'aUp' | 'aDown' | 'aTurnLeft' | 'aTurnRight'
@@ -19,6 +19,8 @@ export type Bindings = Record<Action, string>;
 
 export const DEFAULT_BINDINGS: Bindings = {
   toggleFlight: 'Space', toggleFull: 'KeyV', brake: 'KeyF', rescue: '', centerStick: 'KeyP', latch: 'CapsLock', toggleNavball: '', toggleHints: 'KeyH', quickSave: 'F5', quickLoad: 'F9', cameraMode: 'KeyX', devPanel: 'F2', board: 'KeyZ',
+  // the two keys right of P: Ü and + on a German keyboard, [ and ] on an English one (the same codes)
+  prevCraft: 'BracketLeft', nextCraft: 'BracketRight',
   map: 'KeyM', mapNext: 'Tab', target: 'KeyT', autopilot: 'KeyR', matchTarget: 'KeyG', navRef: 'KeyB', warpUp: 'Period', warpDown: 'Comma', alignNode: 'Enter',
   hFwd: 'KeyW', hBack: 'KeyS', hLeft: 'KeyA', hRight: 'KeyD', hUp: 'ShiftLeft', hDown: 'ControlLeft', hTurnLeft: 'KeyQ', hTurnRight: 'KeyE',
   fThrust: 'ShiftLeft', fReverse: 'ControlLeft', throttleFull: 'KeyY', throttleCut: 'KeyN', fPitchDown: 'KeyW', fPitchUp: 'KeyS', fYawLeft: 'KeyA', fYawRight: 'KeyD', fRollLeft: 'KeyQ', fRollRight: 'KeyE',
@@ -36,6 +38,8 @@ export const GROUPS: { title: string; actions: [Action, string][] }[] = [
       ['brake', 'Bremsen (relativ zum Planeten)'],
       ['rescue', 'Notruf: zurück zum Landeplatz (auch Knopf SOS)'],
       ['board', 'Aussteigen (gelandet oder im All) · Einsteigen (nah am Schiff)'],
+      ['prevCraft', 'Voriger Flugkörper (Schiffe und Astronauten draußen)'],
+      ['nextCraft', 'Nächster Flugkörper'],
       ['cameraMode', 'Kamera: festgebunden → mitgeführt → Normalkamera → Freikamera · zu Fuß: 1. ⇄ 3. Person'],
       ['centerStick', 'Maus-Knüppel zentrieren'],
       ['latch', 'Gedrückte Tasten festhalten · allein: loslassen'],

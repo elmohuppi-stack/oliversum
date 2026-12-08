@@ -4,6 +4,7 @@
 // named slots. A save can be downloaded as a .json file and read in again. Pure apart from the storage
 // functions: no DOM, no WebGL.
 import { Quaternion, Vector3 } from 'three';
+import { ASTRONAUT } from './astro/astronaut';
 import type { Spin } from './physics/spin';
 import type { FlyMode, ShipState } from './ship/flight';
 import { checkSystemData } from './systems/active';
@@ -11,8 +12,10 @@ import type { SystemData } from './systems/data';
 import { SIZE_SCALE, type PlanetSize } from './systems/standard';
 
 /** 2: an own system travels in the save (7.12.2026). 3: the bodies turn (8.12.2026); older saves hold the
- *  ship in the body's frame of then, which restoreShip turns to where the body is now */
-export const SAVE_VERSION = 4;
+ *  ship in the body's frame of then, which restoreShip turns to where the body is now. 5: every craft, the
+ *  crews and the astronauts outside, and which one is controlled (8.12.2026); older saves are one ship with
+ *  one pilot */
+export const SAVE_VERSION = 5;
 const KEY = 'oliversum.saves.v1';
 
 type V3 = [number, number, number];
@@ -34,18 +37,18 @@ export interface SaveGame {
   body: string;
   /** for the list: where and how, e.g. "Grünhafen · Flug" */
   where: string;
-  ship: {
-    pos: V3; vel: V3; rot: Q4; spin: V3; heading: V3;
-    mode: ShipState['mode'];
-    gearDown: boolean;
-    hull: number;
-    nacelle: number;
-    /** since 0.5.4; missing means on */
-    rcsOn?: boolean;
-    throttle?: number;
-    /** kg; saves from before the fuel have a full tank */
-    fuel?: number;
-  };
+  /** the ship flown, or the one last flown while an astronaut is controlled */
+  ship: SavedShipState;
+  /** since 5: its name, crew and frame (when it is not body) */
+  shipName?: string;
+  crew?: SavedCrew[];
+  shipBody?: string;
+  /** since 5: the other ships */
+  others?: SavedShip[];
+  /** since 5: the astronauts outside */
+  walkers?: SavedWalker[];
+  /** since 5: the one controlled: -1 the ship, else an index into walkers */
+  ctrl?: number;
   target: string | null;
   navTarget: boolean;
   lastFly: FlyMode;
@@ -53,6 +56,49 @@ export interface SaveGame {
   nodes: SavedNode[];
   /** hidden bodies visited (ids); since 0.6.12, missing means none */
   seen?: string[];
+}
+
+export interface SavedShipState {
+  pos: V3; vel: V3; rot: Q4; spin: V3; heading: V3;
+  mode: ShipState['mode'];
+  gearDown: boolean;
+  hull: number;
+  nacelle: number;
+  /** since 0.5.4; missing means on */
+  rcsOn?: boolean;
+  throttle?: number;
+  /** kg; saves from before the fuel have a full tank */
+  fuel?: number;
+}
+
+/** an astronaut aboard: name and the jetpack delta-v he takes along when he gets out, m/s */
+export interface SavedCrew {
+  name: string;
+  jet: number;
+}
+
+export interface SavedShip {
+  name: string;
+  body: string;
+  lastFly: FlyMode;
+  crew: SavedCrew[];
+  ship: SavedShipState;
+}
+
+export interface SavedWalker {
+  name: string;
+  body: string;
+  pos: V3; vel: V3; rot: Q4; spin: V3; aim: Q4;
+  /** standing, or anything else (he comes back floating and lands by himself) */
+  standing: boolean;
+  jet: number;
+}
+
+/** an astronaut outside, as the game holds him */
+export interface WalkerState {
+  pos: Vector3; vel: Vector3; rot: Quaternion; spin: Vector3; aim: Quaternion;
+  pose: string;
+  jet: number;
 }
 
 export interface SavedNode {
@@ -69,6 +115,11 @@ export interface SaveStore {
 }
 
 const v3 = (v: Vector3): V3 => [v.x, v.y, v.z];
+const q4 = (q: Quaternion): Q4 => [q.x, q.y, q.z, q.w];
+const shipState = (s: ShipState): SavedShipState => ({
+  pos: v3(s.pos), vel: v3(s.vel), rot: q4(s.rot), spin: v3(s.spin), heading: v3(s.heading),
+  mode: s.mode, gearDown: s.gearDown, hull: s.hull, nacelle: s.nacelle, rcsOn: s.rcsOn, throttle: s.throttle, fuel: s.fuel,
+});
 
 /** what the game passes in to save */
 export interface SaveInput {
@@ -85,6 +136,13 @@ export interface SaveInput {
   nodes?: { t: number; body: string; vPost: Vector3; dv: Vector3 }[];
   seen?: string[];
   now?: number;
+  shipName?: string;
+  crew?: SavedCrew[];
+  /** the frame of the ship, if not body */
+  shipBody?: string;
+  others?: { name: string; body: string; lastFly: FlyMode; crew: SavedCrew[]; ship: ShipState }[];
+  walkers?: { name: string; body: string; a: WalkerState }[];
+  ctrl?: number;
 }
 
 export function makeSave(i: SaveInput): SaveGame {
@@ -98,10 +156,16 @@ export function makeSave(i: SaveInput): SaveGame {
     t: i.t,
     body: i.body,
     where: i.where,
-    ship: {
-      pos: v3(s.pos), vel: v3(s.vel), rot: [s.rot.x, s.rot.y, s.rot.z, s.rot.w], spin: v3(s.spin), heading: v3(s.heading),
-      mode: s.mode, gearDown: s.gearDown, hull: s.hull, nacelle: s.nacelle, rcsOn: s.rcsOn, throttle: s.throttle, fuel: s.fuel,
-    },
+    ship: shipState(s),
+    ...(i.shipName ? { shipName: i.shipName } : {}),
+    crew: (i.crew ?? []).map((c) => ({ ...c })),
+    ...(i.shipBody && i.shipBody !== i.body ? { shipBody: i.shipBody } : {}),
+    others: (i.others ?? []).map((o) => ({ name: o.name, body: o.body, lastFly: o.lastFly, crew: o.crew.map((c) => ({ ...c })), ship: shipState(o.ship) })),
+    walkers: (i.walkers ?? []).map((w) => ({
+      name: w.name, body: w.body, pos: v3(w.a.pos), vel: v3(w.a.vel), rot: q4(w.a.rot), spin: v3(w.a.spin), aim: q4(w.a.aim),
+      standing: w.a.pose === 'stand', jet: w.a.jet,
+    })),
+    ctrl: i.ctrl ?? -1,
     target: i.target,
     navTarget: i.navTarget,
     lastFly: i.lastFly,
@@ -116,8 +180,7 @@ export function makeSave(i: SaveInput): SaveGame {
  * body frame), before version 4 the surface was not laid onto the axis (physics/spin.ts). Either way the ship
  * comes back over the same spot of the ground.
  */
-export function restoreShip(g: SaveGame, s: ShipState, spin: Spin | null = null): ShipState {
-  const w = g.ship;
+export function restoreShip(g: SaveGame, s: ShipState, spin: Spin | null = null, w: SavedShipState = g.ship): ShipState {
   s.pos.fromArray(w.pos);
   s.vel.fromArray(w.vel);
   s.rot.copy(new Quaternion().fromArray(w.rot).normalize());
@@ -144,8 +207,24 @@ export function restoreShip(g: SaveGame, s: ShipState, spin: Spin | null = null)
 }
 
 const MODES = ['landed', 'hover', 'flight', 'full'];
-const isNum = (x: unknown) => typeof x === 'number' && Number.isFinite(x);
+const isNum = (x: unknown): x is number => typeof x === 'number' && Number.isFinite(x);
 const isVec = (x: unknown, n: number) => Array.isArray(x) && x.length === n && x.every(isNum);
+const okShip = (w: SavedShipState | undefined): w is SavedShipState =>
+  !!w && isVec(w.pos, 3) && isVec(w.vel, 3) && isVec(w.rot, 4) && isVec(w.spin, 3) && isVec(w.heading, 3) && MODES.includes(w.mode) && isNum(w.hull) && isNum(w.nacelle);
+
+/** the pilot of the first Falke, and of a save from before the crews */
+export const FIRST_PILOT = 'Juri';
+
+/** puts a saved astronaut back into a state (a fresh one from newAstronaut) */
+export function restoreWalker(x: SavedWalker, a: WalkerState): WalkerState {
+  a.pos.fromArray(x.pos);
+  a.vel.fromArray(x.vel);
+  a.rot.fromArray(x.rot).normalize();
+  a.spin.fromArray(x.spin);
+  a.aim.fromArray(x.aim).normalize();
+  a.jet = x.jet;
+  return a;
+}
 
 /** reads a save from JSON (a file or the store); throws an Error with a German message if it is not one */
 export function parseSave(json: string): SaveGame {
@@ -167,17 +246,30 @@ export function checkSave(g: SaveGame): void {
   if (!(g.size in SIZE_SCALE)) throw new Error('Unbekannte Planetengröße im Spielstand.');
   if (g.system !== undefined) checkSystemData(g.system);
   const w = g.ship;
-  if (!isNum(g.t) || typeof g.body !== 'string' || !w || !isVec(w.pos, 3) || !isVec(w.vel, 3) || !isVec(w.rot, 4)
-    || !isVec(w.spin, 3) || !isVec(w.heading, 3) || !MODES.includes(w.mode) || !isNum(w.hull) || !isNum(w.nacelle)) {
-    throw new Error('Der Spielstand ist unvollständig oder beschädigt.');
-  }
+  if (!isNum(g.t) || typeof g.body !== 'string' || !okShip(w)) throw new Error('Der Spielstand ist unvollständig oder beschädigt.');
+  w.gearDown = w.gearDown === true;
+  // before 5: one ship with one pilot, nobody outside
+  const crew = (c: unknown): SavedCrew[] => (Array.isArray(c) ? c.filter((m) => m && typeof m.name === 'string').map((m) => ({ name: m.name, jet: isNum(m.jet) ? Math.max(0, m.jet) : 0 })) : []);
+  g.crew = g.v < 5 ? [{ name: FIRST_PILOT, jet: ASTRONAUT.jetDv }] : crew(g.crew);
+  if (typeof g.shipName !== 'string') g.shipName = 'Falke';
+  if (typeof g.shipBody !== 'string') delete g.shipBody;
+  g.others = Array.isArray(g.others)
+    ? g.others.filter((o) => o && typeof o.name === 'string' && typeof o.body === 'string' && okShip(o.ship)).map((o) => {
+        o.ship.gearDown = o.ship.gearDown === true;
+        return { name: o.name, body: o.body, lastFly: o.lastFly === 'flight' ? 'flight' : 'hover', crew: crew(o.crew), ship: o.ship };
+      })
+    : [];
+  g.walkers = Array.isArray(g.walkers)
+    ? g.walkers.filter((x) => x && typeof x.name === 'string' && typeof x.body === 'string' && isVec(x.pos, 3) && isVec(x.vel, 3)
+        && isVec(x.rot, 4) && isVec(x.spin, 3) && isVec(x.aim, 4)).map((x) => ({ ...x, standing: x.standing === true, jet: isNum(x.jet) ? Math.max(0, x.jet) : 0 }))
+    : [];
+  if (!isNum(g.ctrl) || g.ctrl! < -1 || g.ctrl! >= g.walkers.length) g.ctrl = -1;
   if (typeof g.name !== 'string') g.name = 'Spielstand';
   if (typeof g.where !== 'string') g.where = '';
   if (!isNum(g.savedAt)) g.savedAt = 0;
   if (typeof g.target !== 'string') g.target = null;
   g.navTarget = g.navTarget === true;
   if (g.lastFly !== 'hover' && g.lastFly !== 'flight') g.lastFly = 'hover';
-  w.gearDown = w.gearDown === true;
   // saves from before the maneuver nodes have none; broken entries are dropped
   g.nodes = Array.isArray(g.nodes)
     ? g.nodes.filter((n) => n && isNum(n.t) && typeof n.body === 'string' && isVec(n.vPost, 3) && isVec(n.dv, 3))

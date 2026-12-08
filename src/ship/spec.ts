@@ -6,6 +6,10 @@ import type { Box } from '../physics/rigid';
 import type { AeroSpec } from './aero';
 
 export interface ShipSpec {
+  /** seats for astronauts; 0: a probe */
+  seats: number;
+  /** only flies with an astronaut aboard (a probe flies without) */
+  needsPilot: boolean;
   name: string;
   /** mass without fuel and the fuel of a full tank, kg */
   dryMass: number;
@@ -90,6 +94,9 @@ export interface ShipSpec {
 
 export const FALKE: ShipSpec = {
   name: 'Falke',
+  // two seats: room to fetch an astronaut left somewhere
+  seats: 2,
+  needsPilot: true,
   // 1 900 m/s with the rocket: 507 s · g0 · ln(14 660 / 10 000). Raised from 1 200 m/s (isp 320) on 8.12.2026 for
   // the size „Kopernikus“, by a better engine rather than more fuel: mass and handling stay as they were.
   dryMass: 10000,

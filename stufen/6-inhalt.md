@@ -289,3 +289,14 @@ Gewünscht am 8. Dezember 2026: steht der Astronaut stabil, soll der Zeitraffer 
 - **Zeitraffer:** Ruhig auf dem Boden oder auf einem gelandeten Schiff geht er bis 1000×. Er dreht dabei mit dem Boden mit wie ein gelandetes Schiff (`carry`), auch seine Blickrichtung. Auf einem Schiff im Flug oder einem Brocken gibt es nur Physik-Zeitraffer. Im Spiel geprüft: 50 Minuten bei 1000×, fast zwei Drehungen von Grünhafen, Abstand zum Falken blieb auf den Zentimeter gleich, auf dem Boden wie auf dem Rücken.
 - **Was noch fehlt,** damit er ganz wie ein Flugkörper gilt (Spielstände, Ziel, Manöverknoten), gehört zu Teil C der Wunschliste ([plan.md](../plan.md#wunschliste)).
 
+## Zwischendurch 0.6.31: Mannschaft und mehrere Flugkörper (Wunschliste C, Teil 1)
+
+Entschieden am 8. Dezember 2026: Mannschaft wie in KSP, Weltraumcenter als Bildschirm ([plan.md](../plan.md#wunschliste), Teil C).
+
+- **Datenmodell:** `ShipSpec` hat `seats` und `needsPilot` (Falke: 2, ja). Jedes Schiff (`Craft`) hat `crew` (Name und Jetpack-Vorrat je Astronaut) und seine Manöverknoten, solange ein anderer gesteuert wird. Astronauten draußen sind `Walker` (Zustand, Bezugskörper, Name, eigenes Modell). Gesteuert wird ein Schiff (`cur`) oder ein Astronaut (`me`); `astro` ist der Zustand des gesteuerten Astronauten wie bisher.
+- **Unbeaufsichtigte Astronauten** rechnen jeden Schritt mit leerer Eingabe in ihrem eigenen Bezugssystem, mit den Schiffen in der Nähe als Untergrund; im Zeitraffer drehen sie stehend mit dem Boden oder ziehen ihre Bahn. Geprüft: 40 Minuten bei 1000×, Juri stand danach auf den Zentimeter am selben Fleck.
+- **Wechseln** mit Ü und + (Schiffe, dann Astronauten draußen). Ein Schiff ohne Pilot liegt oder fliegt, wie es ist; Autopilot und Notruf gehen dort nicht.
+- **Spielstände Version 5:** `crew`, `shipName`, `shipBody` (wenn das Schiff in einem anderen Bezugssystem ist als der Gesteuerte), `others`, `walkers`, `ctrl`. Ältere Spielstände: ein Falke mit Juri. Geprüft im Spiel: gespeichert mit Juri draußen, weitergegangen, geladen: Juri steht wieder am selben Fleck; ein Spielstand Version 4 lädt mit Juri an Bord.
+- **Nebenbei gefunden:** Ein gelandetes Schiff rutschte nach dem Laden mit 17 m/s über den Boden, weil seine Geschwindigkeit auf null gesetzt wurde statt auf die des drehenden Bodens (seit 0.6.21). Behoben.
+- **Karte:** die erste Zeile der Liste trägt den Namen dessen, dem die Karte folgt; die anderen Flugkörper erscheinen blasser, Astronauten mit rundem Zeichen.
+

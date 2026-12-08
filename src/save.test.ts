@@ -1,6 +1,7 @@
 import { Quaternion, Vector3 } from 'three';
 import { describe, expect, it } from 'vitest';
-import { fileName, loadStore, makeSave, parseSave, restoreShip, writeStore } from './save';
+import { FIRST_PILOT, SAVE_VERSION, fileName, loadStore, makeSave, parseSave, restoreShip, restoreWalker, writeStore } from './save';
+import { ASTRONAUT, newAstronaut } from './astro/astronaut';
 import { spawnOnPad } from './ship/flight';
 import { FALKE } from './ship/spec';
 import { sameSystem } from './systems/active';
@@ -56,10 +57,37 @@ describe('saves', () => {
     expect(restoreShip(parseSave(JSON.stringify(noFuel)), spawnOnPad(P, FALKE)).fuel).toBe(FALKE.fuelMass);
   });
 
+  it('hold every craft: crews, other ships, astronauts outside and the one controlled (format 5)', () => {
+    const other = flying();
+    other.pos.set(1, 2, 3);
+    const a = newAstronaut(new Vector3(10, 20, 30), new Vector3(0, 1, 0), new Quaternion().setFromAxisAngle(new Vector3(0, 1, 0), 0.5));
+    a.pose = 'stand';
+    a.jet = 77;
+    const g = parseSave(JSON.stringify(makeSave({
+      ...input(), shipName: 'Falke', crew: [{ name: 'Valentina', jet: 150 }], shipBody: 'glut',
+      others: [{ name: 'Falke 2', body: 'home', lastFly: 'flight', crew: [], ship: other }],
+      walkers: [{ name: FIRST_PILOT, body: 'home', a }], ctrl: 0,
+    })));
+    expect([g.v, g.shipName, g.shipBody, g.ctrl]).toEqual([5, 'Falke', 'glut', 0]);
+    expect(g.crew).toEqual([{ name: 'Valentina', jet: 150 }]);
+    expect(g.others!.map((o) => [o.name, o.body, o.lastFly, o.crew.length])).toEqual([['Falke 2', 'home', 'flight', 0]]);
+    expect(restoreShip(g, spawnOnPad(P, FALKE), null, g.others![0].ship).pos.toArray()).toEqual([1, 2, 3]);
+    const w = g.walkers![0];
+    expect([w.name, w.body, w.standing, w.jet]).toEqual([FIRST_PILOT, 'home', true, 77]);
+    const b = restoreWalker(w, newAstronaut(new Vector3(), new Vector3(), new Quaternion()));
+    expect(b.pos.toArray()).toEqual([10, 20, 30]);
+    expect(b.rot.angleTo(a.rot)).toBeLessThan(1e-9);
+    // a controlled astronaut who is not there falls back to the ship
+    expect(parseSave(JSON.stringify({ ...makeSave(input()), ctrl: 3 })).ctrl).toBe(-1);
+    // older saves: one ship with one pilot and a full jetpack
+    const old = parseSave(JSON.stringify({ ...makeSave(input()), v: 4, crew: undefined, others: undefined, walkers: undefined, ctrl: undefined }));
+    expect([old.crew, old.others, old.walkers, old.ctrl]).toEqual([[{ name: FIRST_PILOT, jet: ASTRONAUT.jetDv }], [], [], -1]);
+  });
+
   it('carry an own system, and saves without one mean the standard system (format 1)', () => {
     const own = generate({ seed: 4 }).data;
     const g = parseSave(JSON.stringify(makeSave({ ...input(), system: own })));
-    expect(g.v).toBe(4);
+    expect(g.v).toBe(SAVE_VERSION);
     expect(sameSystem(g.system!, own)).toBe(true);
     const plain = parseSave(JSON.stringify(makeSave(input())));
     expect(plain.system).toBeUndefined();

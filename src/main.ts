@@ -21,7 +21,7 @@ import { burnLeft, plan, type ManeuverNode, type Plan } from './orbit/maneuver';
 import { airDensity } from './physics/gravity';
 import { groundRadius, seaRadius, surfaceRadius } from './physics/ground';
 import { carry, northOf, surfaceVel, toBody, toFixed, turning } from './physics/spin';
-import { loadStore, makeSave, parseSave, restoreShip, writeStore, type SaveGame } from './save';
+import { FIRST_PILOT, loadStore, makeSave, parseSave, restoreShip, restoreWalker, writeStore, type SaveGame, type SavedCrew } from './save';
 import { loadSettings, saveSettings } from './settings';
 import { Autopilot, type AutopilotPhase, type AutopilotView } from './ship/autopilot';
 import { CourseHold } from './ship/hold';
@@ -60,6 +60,10 @@ declare global {
       ship: () => ShipState;
       /** the astronaut while he is out, else null */
       astro: () => Astronaut | null;
+      /** every craft: the ships with their crews, the astronauts outside */
+      crafts: () => { ships: { name: string; crew: string[]; frame: string }[]; walkers: { name: string; frame: string; pose: string }[]; ctrl: string };
+      /** another (empty) Falke beside the one controlled, as in the developer panel */
+      addShip: () => string;
       ready: boolean;
       system: StarSystem;
       /** index of the planet the ship is calculated relative to, -1 for the sun */
@@ -325,9 +329,6 @@ async function start() {
   scene.add(view.group);
   const boom = new Explosion();
   scene.add(boom.group);
-  const astroView = buildAstronaut();
-  astroView.group.visible = false;
-  scene.add(astroView.group);
 
   const composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
@@ -356,9 +357,28 @@ async function start() {
     view: ReturnType<typeof buildFalke>;
     lastFly: FlyMode;
     name: string;
+    /** the astronauts aboard; the first one gets out */
+    crew: SavedCrew[];
+    /** its maneuver nodes while another craft is controlled (those of the one flown are in nodes) */
+    nodes?: ManeuverNode[];
   }
-  /** every ship; cur is the one flown, or the one the astronaut last got out of */
-  const fleet: Craft[] = [{ s: spawn, frame: home.body, view, lastFly: 'hover', name: 'Falke' }];
+  /** an astronaut outside: a craft of his own, in the frame of his body */
+  interface Walker {
+    a: Astronaut;
+    frame: Body;
+    name: string;
+    view: ReturnType<typeof buildAstronaut>;
+  }
+  /** every ship; cur is the one flown, or the one last flown while an astronaut is controlled */
+  const fleet: Craft[] = [{ s: spawn, frame: home.body, view, lastFly: 'hover', name: 'Falke', crew: [{ name: FIRST_PILOT, jet: ASTRONAUT.jetDv }] }];
+  /** every astronaut outside */
+  const walkers: Walker[] = [];
+  /** names for astronauts: the first free one is taken */
+  const NAMES = [FIRST_PILOT, 'Valentina', 'Sigmund', 'Sally', 'Alexander', 'Mae', 'Thomas', 'Swetlana', 'Neil', 'Samantha'];
+  const freeName = () => {
+    const used = new Set([...fleet.flatMap((c) => c.crew.map((m) => m.name)), ...walkers.map((w) => w.name)]);
+    return NAMES.find((n) => !used.has(n)) ?? `Astronaut ${used.size + 1}`;
+  };
   let cur = fleet[0];
   /** the flown ship gets a new state (teleport, respawn, loading) */
   const setShip = (s: ShipState, frame: Body) => {
@@ -371,10 +391,29 @@ async function start() {
   const boomPos = new Vector3();
   /** the sun as an obstacle for a ship in another frame */
   const craftSun: Obstacle = { center: new Vector3(), radius: 0, hot: true };
-  /** the astronaut, while he is out of the ship */
+  /** the astronaut controlled (me), while one is; astro is his state */
+  let me: Walker | null = null;
   let astro: Astronaut | null = null;
-  /** jetpack delta-v he takes along when he gets out, m/s */
-  let pack = ASTRONAUT.jetDv;
+  const control = (w: Walker | null) => {
+    me = w;
+    astro = w ? w.a : null;
+  };
+  const addWalker = (a: Astronaut, frame: Body, name: string): Walker => {
+    const w: Walker = { a, frame, name, view: buildAstronaut() };
+    scene.add(w.view.group);
+    walkers.push(w);
+    return w;
+  };
+  const dropWalker = (w: Walker) => {
+    scene.remove(w.view.group);
+    walkers.splice(walkers.indexOf(w), 1);
+    if (w === me) control(null);
+  };
+  /** back aboard a ship (cur unless given), with what is left in his jetpack */
+  const aboard = (w: Walker, c: Craft = cur) => {
+    c.crew.push({ name: w.name, jet: w.a.jet });
+    dropWalker(w);
+  };
   const foot = new FootCamera();
   foot.view = settings.footView;
   const footIn = noFootInput();
@@ -447,7 +486,7 @@ async function start() {
     if (performance.now() < sosArmed) {
       sosArmed = 0;
       btnSos.classList.remove('armed');
-      respawn('Notruf · zurück am Landeplatz');
+      callRescue();
       return;
     }
     sosArmed = performance.now() + 3000;
@@ -516,7 +555,8 @@ async function start() {
     const f = astro ?? ship;
     const next = switchFrame(system, curBody, f.pos, f.vel);
     if (!next) return;
-    if (!astro) cur.frame = next;
+    if (me) me.frame = next;
+    else cur.frame = next;
     setFrame(next);
     frameToast(old, next);
   };
@@ -526,12 +566,19 @@ async function start() {
   window.__oliversum = {
     ship: () => ship,
     astro: () => astro,
+    crafts: () => ({
+      ships: fleet.map((c) => ({ name: c.name, crew: c.crew.map((m) => m.name), frame: c.frame.def.name })),
+      walkers: walkers.map((w) => ({ name: w.name, frame: w.frame.def.name, pose: w.a.pose })),
+      ctrl: me ? me.name : cur.name,
+    }),
+    addShip: () => addShip(),
     ready: true,
     system,
     frame: () => system.bodies.indexOf(curBody),
     time: () => t,
     jumpTime: (to) => {
       for (const c of fleet) if (c.s.mode === 'landed') carry(c.frame.def, c.s, to - t, [c.s.heading]);
+      for (const w of walkers) if (w.a.pose === 'stand') turnWith(w, to - t);
       t = to;
       setTime(system, t);
     },
@@ -552,7 +599,7 @@ async function start() {
       }
       pl.terrain.prebuild(toBody(p, s.pos));
       setShip(s, pl.body);
-      astro = null;
+      if (me) aboard(me);
       apStop();
       stopWarp();
     },
@@ -569,7 +616,7 @@ async function start() {
       s.heading.copy(fwd);
       home.terrain.prebuild(toBody(home.body.def, s.pos));
       setShip(s, home.body);
-      astro = null;
+      if (me) aboard(me);
       apStop();
       stopWarp();
     },
@@ -586,7 +633,7 @@ async function start() {
       s.gearContact.fill(false);
       home.terrain.prebuild(toBody(home.body.def, s.pos));
       setShip(s, home.body);
-      astro = null;
+      if (me) aboard(me);
       apStop();
       stopWarp();
     },
@@ -637,8 +684,13 @@ async function start() {
     wreck || ship.hull === 0 || !started
       ? null
       : makeSave({
-          name, size: loadedSize, system: ownSystem ? system.data : undefined, t, body: curBody.def.id, where: `${curBody.def.name} · ${MODE_NAME[ship.mode]}`,
+          name, size: loadedSize, system: ownSystem ? system.data : undefined, t, body: curBody.def.id,
+          where: `${curBody.def.name} · ${me ? `${me.name} zu Fuß` : MODE_NAME[ship.mode]}`,
           ship, target: target?.def.id ?? null, navTarget, lastFly,
+          shipName: cur.name, crew: cur.crew, shipBody: cur.frame.def.id,
+          others: fleet.filter((c) => c !== cur).map((c) => ({ name: c.name, body: c.frame.def.id, lastFly: c.lastFly, crew: c.crew, ship: c.s })),
+          walkers: walkers.map((w) => ({ name: w.name, body: w.frame.def.id, a: w.a })),
+          ctrl: me ? walkers.indexOf(me) : -1,
           nodes: nodes.map((n) => ({ t: n.t, body: n.body.def.id, vPost: n.vPost, dv: n.dv })),
           seen: system.bodies.filter((b) => b.def.hidden && !system.unseen.has(b)).map((b) => b.def.id),
         });
@@ -697,34 +749,57 @@ async function start() {
     if (wreck) chase.distance = wreck.distance;
     wreck = null;
     boom.stop();
-    astro = null;
-    pack = ASTRONAUT.jetDv;
-    // a save holds one ship: the others belong to another story
+    // the crafts of the save replace those of now
+    for (const w of [...walkers]) dropWalker(w);
     for (const c of fleet) if (c !== cur) scene.remove(c.view.group);
     fleet.length = 0;
     fleet.push(cur);
     cur.view.group.visible = true;
+    cur.name = g.shipName ?? 'Falke';
+    cur.crew = (g.crew ?? []).map((m) => ({ ...m }));
     apStop();
     stopWarp();
     t = g.t;
     setTime(system, t);
     system.unseen = new Set(system.bodies.filter((x) => x.def.hidden && !(Array.isArray(g.seen) && g.seen.includes(x.def.id))));
     setFrame(b);
-    const s = restoreShip(g, spawnOnPad(home.body.def, FALKE), b.def.spin ?? null);
     // the ground may have changed since the save (a new look of the planet): a landed ship stands on the
     // new ground, and nothing starts inside it
-    const up = s.pos.clone().normalize();
-    if (s.mode === 'landed' || s.pos.length() < groundRadius(b.def, toBody(b.def, up))) {
-      const l = landedOn(b.def, FALKE, up, s.heading);
-      s.pos.copy(l.pos);
-      s.rot.copy(l.rot);
-      s.vel.set(0, 0, 0);
-      s.spin.set(0, 0, 0);
-      s.mode = 'landed';
-      s.gearDown = true;
+    const settle = (s: ShipState, sb: Body) => {
+      const up = s.pos.clone().normalize();
+      if (s.mode === 'landed' || s.pos.length() < groundRadius(sb.def, toBody(sb.def, up))) {
+        const l = landedOn(sb.def, FALKE, up, s.heading);
+        // with the ground's own motion: at rest is turning with the body (since 0.6.21; zero made it slide)
+        s.pos.copy(l.pos);
+        s.rot.copy(l.rot);
+        s.vel.copy(l.vel);
+        s.spin.copy(l.spin);
+        s.mode = 'landed';
+        s.gearDown = true;
+      }
+      return s;
+    };
+    const sb = (g.shipBody && bodyById(g.shipBody)) || b;
+    setShip(settle(restoreShip(g, spawnOnPad(home.body.def, FALKE), sb.def.spin ?? null), sb), sb);
+    for (const o of g.others ?? []) {
+      const ob = bodyById(o.body);
+      if (!ob) continue;
+      const v = buildFalke();
+      scene.add(v.group);
+      fleet.push({ s: settle(restoreShip(g, spawnOnPad(home.body.def, FALKE), ob.def.spin ?? null, o.ship), ob), frame: ob, view: v, lastFly: o.lastFly, name: o.name, crew: o.crew.map((m) => ({ ...m })) });
     }
-    setShip(s, b);
-    places.find((pl) => pl.body === b)?.terrain.prebuild(toBody(b.def, ship.pos));
+    (g.walkers ?? []).forEach((x, i) => {
+      const wb = bodyById(x.body);
+      if (!wb) return;
+      const a = newAstronaut(new Vector3(), new Vector3(), new Quaternion());
+      restoreWalker(x, a);
+      // standing: on the ground (or what is under him) again; else he floats and lands by himself
+      if (x.standing) standUp(a);
+      const w = addWalker(a, wb, x.name);
+      if (i === g.ctrl) control(w);
+    });
+    if (me) setFrame(me.frame);
+    places.find((pl) => pl.body === curBody)?.terrain.prebuild(toBody(curBody.def, (astro ?? ship).pos));
     setTarget(g.target ? bodyById(g.target) : null);
     navTarget = g.navTarget;
     lastFly = g.lastFly;
@@ -798,8 +873,10 @@ async function start() {
     wreck = null;
     boom.stop();
     cur.view.group.visible = true;
-    astro = null;
-    pack = ASTRONAUT.jetDv;
+    if (me) aboard(me);
+    // a rescued crew comes home with a full jetpack; with nobody left anywhere a new pilot waits
+    for (const m of cur.crew) m.jet = ASTRONAUT.jetDv;
+    if (!walkers.length && fleet.every((c) => !c.crew.length)) cur.crew.push({ name: freeName(), jet: ASTRONAUT.jetDv });
     apStop();
     stopWarp();
     nodes.length = 0;
@@ -810,6 +887,11 @@ async function start() {
     input.centerStick();
     input.releaseLatch();
     hud.toast(msg, true);
+  };
+  /** the emergency call: someone has to make it (from an empty ship nobody can) */
+  const callRescue = () => {
+    if (!me && !piloted()) return hud.toast(`Notruf: niemand an Bord von ${cur.name}`, true);
+    respawn('Notruf · zurück am Landeplatz');
   };
   const CAUSE: Record<string, string> = { water: ' aufs Wasser', lava: ' in die Lava' };
   const onEvent = (e: ShipEvent) => {
@@ -934,6 +1016,12 @@ async function start() {
     warp = next;
   };
   const qSpin = new Quaternion();
+  /** an astronaut standing turns with the ground (like a landed ship), and so does where he looks */
+  const turnWith = (w: Walker, dt: number) => {
+    const sp = w.frame.def.spin;
+    carry(w.frame.def, w.a, dt);
+    if (sp) w.a.aim.premultiply(qSpin.setFromAxisAngle(sp.axis, sp.rate * dt));
+  };
   /** one frame of time warp: planets and ship move on their paths */
   const warpStep = (dt: number) => {
     let dtw = dt * WARP[warp];
@@ -962,13 +1050,21 @@ async function start() {
       c.frame = coast(system, c.frame, c.s.pos, c.s.vel, t0, dtw).body;
       c.s.spin.set(0, 0, 0);
     }
+    // the astronauts nobody controls: standing they turn with the ground, else they coast like the ships
+    for (const w of walkers) {
+      if (w === me) continue;
+      if (w.a.pose === 'stand') turnWith(w, dtw);
+      else {
+        w.frame = coast(system, w.frame, w.a.pos, w.a.vel, t0, dtw).body;
+        w.a.spin.set(0, 0, 0);
+      }
+    }
     setTime(system, t0);
     if (astro && astro.pose === 'stand') {
       // at rest: he turns with the ground like a landed ship (and so does the landed ship he may stand on)
       t += dtw;
       setTime(system, t);
-      carry(planet, astro, dtw);
-      if (planet.spin) astro.aim.premultiply(qSpin.setFromAxisAngle(planet.spin.axis, planet.spin.rate * dtw));
+      turnWith(me!, dtw);
     } else if (astro) {
       // the astronaut on his path (he is only allowed into the warp floating, out of the air)
       const res = coast(system, curBody, astro.pos, astro.vel, t, dtw);
@@ -976,7 +1072,8 @@ async function start() {
       astro.spin.set(0, 0, 0);
       if (res.switched.length) {
         const old = curBody;
-        setFrame(res.switched.at(-1)!);
+        me!.frame = res.switched.at(-1)!;
+        setFrame(me!.frame);
         frameToast(old, curBody);
         warp = 0;
         pred = null;
@@ -1026,7 +1123,41 @@ async function start() {
     }
     return null;
   };
+  /** the ship flown has someone at the controls (or needs nobody) */
+  const piloted = () => cur.crew.length > 0 || !FALKE.needsPilot;
+  /** to the previous or next craft: the ships, then the astronauts outside */
+  const switchCraft = (dir: number) => {
+    if (wreck) return;
+    const all: (Craft | Walker)[] = [...fleet, ...walkers];
+    if (all.length < 2) return hud.toast('Nur ein Flugkörper unterwegs', true);
+    const next = all[(all.indexOf(me ?? cur) + dir + all.length) % all.length];
+    apStop();
+    stopWarp();
+    aligning = false;
+    input.releaseLatch();
+    pred = null;
+    predTimer = 0;
+    if ('a' in next) {
+      control(next);
+      setFrame(next.frame);
+      hud.toast(`${next.name} · zu Fuß${next.frame === cur.frame ? '' : ` auf ${next.frame.def.name}`}`);
+    } else {
+      // the maneuver nodes stay with their ship
+      cur.nodes = [...nodes];
+      cur.lastFly = lastFly;
+      control(null);
+      cur = next;
+      ship = cur.s;
+      lastFly = cur.lastFly;
+      nodes.length = 0;
+      nodes.push(...(cur.nodes ?? []));
+      setFrame(cur.frame);
+      hud.toast(`${cur.name} · ${piloted() ? cur.crew.map((m) => m.name).join(', ') : 'kein Pilot an Bord: steuern geht erst, wenn jemand einsteigt'}`, !piloted());
+    }
+    places.find((pl) => pl.body === curBody)?.terrain.prebuild(toBody(curBody.def, (astro ?? ship).pos));
+  };
   const toggleAutopilot = () => {
+    if (!piloted()) return hud.toast('Autopilot: kein Pilot an Bord', true);
     if (ap) return apStop('Autopilot aus');
     if (hold) return apStop('Kurs halten aus');
     if (!target) {
@@ -1084,15 +1215,18 @@ async function start() {
       if (!planet.star && airDensity(planet, seaAlt) > 0) return hud.toast('Aussteigen: nur gelandet oder im All (ohne Luft)', true);
       if (ship.mode === 'hover') return hud.toast(`Aussteigen: nicht im Schweben · erst landen oder ${keyName(b.toggleFlight)} Flug`, true);
     }
-    const a = besideShip(pack);
+    const m = cur.crew[0];
+    if (!m) return hud.toast('Aussteigen: niemand an Bord', true);
+    const a = besideShip(m.jet);
     if (typeof a === 'string') return hud.toast(a, true);
-    astro = a;
+    cur.crew.shift();
+    control(addWalker(a, curBody, m.name));
     apStop();
     stopWarp();
     aligning = false;
     input.releaseLatch();
     sound.beep('mode');
-    hud.toast(`Ausgestiegen · ${keyName(b.board)} am Schiff steigt wieder ein`);
+    hud.toast(`${m.name} ausgestiegen · ${keyName(b.board)} am Schiff steigt wieder ein`);
   };
   /** the ship nearest to the astronaut (in his frame) and how far it is */
   const nearestCraft = (): { c: Craft | null; d: number } => {
@@ -1113,21 +1247,24 @@ async function start() {
     const near = nearestCraft();
     if (!near.c) return hud.toast('Einsteigen: kein Schiff in der Nähe', true);
     if (near.d > ASTRONAUT.reach) return hud.toast(`Einsteigen: näher ans Schiff (${near.d.toFixed(0)} m)`, true);
+    if (near.c.crew.length >= FALKE.seats) return hud.toast(`Einsteigen: ${near.c.name} ist voll (${FALKE.seats} Plätze)`, true);
     // into that one: it becomes the ship flown
     cur.lastFly = lastFly;
     cur = near.c;
     ship = cur.s;
     lastFly = cur.lastFly;
     // the jetpack is filled up from the ship's tank
-    const need = ASTRONAUT.jetDv - astro.jet;
+    const w = me!;
+    const need = ASTRONAUT.jetDv - w.a.jet;
     if (settings.limitedFuel) {
       const take = Math.min(need * PACK_FUEL, ship.fuel);
       ship.fuel -= take;
-      pack = astro.jet + take / PACK_FUEL;
-    } else pack = ASTRONAUT.jetDv;
-    astro = null;
+      w.a.jet += take / PACK_FUEL;
+    } else w.a.jet = ASTRONAUT.jetDv;
+    const full = w.a.jet >= ASTRONAUT.jetDv - 0.5;
+    aboard(w, cur);
     sound.beep('mode');
-    hud.toast(`${fleet.length > 1 ? `In ${cur.name} eingestiegen` : 'Eingestiegen'} · ${pack < ASTRONAUT.jetDv - 0.5 ? 'Tank leer, Jetpack nicht voll' : 'Jetpack aufgefüllt'}`);
+    hud.toast(`${w.name} in ${cur.name} eingestiegen · ${full ? 'Jetpack aufgefüllt' : 'Tank leer, Jetpack nicht voll'}`);
   };
   const onFoot = (e: FootEvent) => {
     if (!astro) return;
@@ -1143,11 +1280,12 @@ async function start() {
         hud.toast('Jetpack leer · im Schiff wird er aufgefüllt', true);
         break;
       case 'lost': {
-        const back = cur.frame === curBody ? besideShip(astro.jet) : 'far';
+        const w = me!;
+        const back = cur.frame === curBody ? besideShip(w.a.jet) : 'far';
         if (typeof back === 'string') {
-          astro = null;
+          aboard(w);
           setFrame(cur.frame);
-        } else astro = back;
+        } else w.a = astro = back;
         sound.beep('warn');
         hud.toast(e.cause === 'sun' ? 'Zu nah an der Sonne · zurück am Schiff' : e.cause === 'lava' ? 'In die Lava gestiegen · zurück am Schiff' : 'Ins Wasser gefallen · zurück am Schiff', true);
         break;
@@ -1184,7 +1322,7 @@ async function start() {
       boomPos.copy(c.s.pos);
       boom.start(c.s.pos.clone().normalize(), c.s.vel, c.frame.def.gm / (r * r));
     }
-    hud.toast(`${c.name} zerstört`, true);
+    hud.toast(`${c.name} zerstört${c.crew.length ? ` · an Bord: ${c.crew.map((m) => m.name).join(', ')}` : ''}`, true);
     scene.remove(c.view.group);
     fleet.splice(fleet.indexOf(c), 1);
     if (c !== cur) return;
@@ -1193,7 +1331,7 @@ async function start() {
     else {
       const v = buildFalke();
       scene.add(v.group);
-      cur = { s: spawnOnPad(home.body.def, FALKE), frame: home.body, view: v, lastFly: 'hover', name: 'Falke' };
+      cur = { s: spawnOnPad(home.body.def, FALKE), frame: home.body, view: v, lastFly: 'hover', name: 'Falke', crew: [] };
       fleet.push(cur);
       hud.toast(`${c.name} zerstört · ein neuer Falke steht am Landeplatz daheim (${sosName()})`, true);
     }
@@ -1226,6 +1364,23 @@ async function start() {
       }
     }
   };
+  /** one step for every astronaut nobody controls, each in his own frame: he stands, or floats and lands */
+  const stepWalkers = () => {
+    for (const w of [...walkers]) {
+      if (w === me) continue;
+      const solids = fleet.filter((c) => c.frame === w.frame && c.s.pos.distanceToSquared(w.a.pos) < 80 * 80).map((c) => shipSolid(c.s, FALKE, true));
+      for (const e of stepAstronaut(w.a, noIn, w.frame.def, DT, { infiniteFuel: !settings.limitedFuel, solids })) {
+        if (e.type !== 'lost') continue;
+        // fished out: back aboard the ship last flown
+        aboard(w);
+        hud.toast(`${w.name} ${e.cause === 'sun' ? 'kam der Sonne zu nah' : e.cause === 'lava' ? 'stieg in die Lava' : 'fiel ins Wasser'} · zurück an Bord von ${cur.name}`, true);
+      }
+      if (!walkers.includes(w)) continue;
+      const nx = switchFrame(system, w.frame, w.a.pos, w.a.vel);
+      if (nx) w.frame = nx;
+    }
+  };
+  const noIn = noFootInput();
   /** developer panel: another Falke next to the player, to try several ships */
   const addShip = (): string => {
     const f = astro ?? ship;
@@ -1248,8 +1403,9 @@ async function start() {
     const v = buildFalke();
     scene.add(v.group);
     const name = `Falke ${fleet.length + 1}`;
-    fleet.push({ s, frame: curBody, view: v, lastFly: 'hover', name });
-    return `${name} steht 25 m links von dir${grounded ? '' : ' und fliegt mit deinem Tempo'} · aussteigen, hinüber, ${keyName(settings.bindings.board)} steigt ein`;
+    // empty: someone has to get over and in
+    fleet.push({ s, frame: curBody, view: v, lastFly: 'hover', name, crew: [] });
+    return `${name} (leer) steht 25 m links von dir${grounded ? '' : ' und fliegt mit deinem Tempo'} · aussteigen, hinüber, ${keyName(settings.bindings.board)} steigt ein`;
   };
 
   const footHint = () => {
@@ -1404,6 +1560,8 @@ async function start() {
         if (astro) getIn();
         else getOut();
       }
+      if (input.took(b.prevCraft)) switchCraft(-1);
+      if (input.took(b.nextCraft)) switchCraft(1);
       if (input.took(b.toggleNavball)) toggleNavball();
       if (input.took(b.toggleHints)) toggleHints();
       if (input.took(b.autopilot)) {
@@ -1433,7 +1591,7 @@ async function start() {
       if (input.took(b.matchTarget) && !target) hud.toast('Abgleich: erst ein Ziel wählen');
       if (input.took(b.warpUp)) changeWarp(1);
       if (input.took(b.warpDown)) changeWarp(-1);
-      if (input.took(b.rescue)) respawn('Notruf · zurück am Landeplatz');
+      if (input.took(b.rescue)) callRescue();
       if (input.took(b.quickSave)) {
         const g = snapshot('Schnellspeicher');
         if (g) {
@@ -1504,6 +1662,7 @@ async function start() {
           }
           for (const e of stepAstronaut(astro, footIn, planet, DT, { infiniteFuel: !settings.limitedFuel, solids })) onFoot(e);
           stepFleet(null);
+          stepWalkers();
           t += DT;
           setTime(system, t);
           checkFrame();
@@ -1560,8 +1719,10 @@ async function start() {
             obstacles.push({ center: r.pos.sub(curBody.position), radius: r.radius, hot: false, vel: r.vel.sub(curBody.velocity) });
           }
         }
-        for (const e of step(ship, controls, planet, FALKE, DT, obstacles, { infiniteFuel: !settings.limitedFuel })) onEvent(e);
+        // without a pilot nothing steers: the ship lies or flies as it is
+        for (const e of step(ship, piloted() ? controls : idle, planet, FALKE, DT, obstacles, { infiniteFuel: !settings.limitedFuel })) onEvent(e);
         stepFleet(cur);
+        stepWalkers();
         // filling up: landed on a pad with a tank (home or a landing station), a full tank in about 15 s
         if (ship.mode === 'landed' && planet.refuel && ship.fuel < FALKE.fuelMass
           && angDist(toBody(planet, ship.pos).normalize(), planet.pad, planet.radius) < planet.padRadius) {
@@ -1591,10 +1752,11 @@ async function start() {
       c.view.group.quaternion.copy(c.s.rot);
       if (c !== cur) c.view.update(dt, time, viewInput(c.s));
     }
-    astroView.group.visible = astro !== null && foot.view === 'third';
-    if (astro) {
-      astroView.group.quaternion.copy(astro.rot);
-      astroView.update(astro.thrust.length() / ASTRONAUT.jetAccel, time);
+    for (const w of walkers) {
+      w.view.group.visible = w !== me || foot.view === 'third';
+      w.view.group.position.copy(w.frame.position).add(w.a.pos).sub(helio);
+      w.view.group.quaternion.copy(w.a.rot);
+      w.view.update(w.a.thrust.length() / ASTRONAUT.jetAccel, time);
     }
     for (const f of fields) f.update(t, helio);
     for (const { disk, body } of disks) disk.update(body.position, up.copy(body.position).negate());
@@ -1771,8 +1933,11 @@ async function start() {
         target ? `Ziel: ${target.def.name}${a ? ` · nächste Annäherung ${(Math.max(0, a.dist - target.def.radius) / 1000).toFixed(2)} km in ${fmtTime(a.t - t)}` : ''}` : 'Kein Ziel: in der Liste „Ziel“ wählen',
       ].join('<br>');
       // the one followed, and every other ship (each in the frame of its own body)
-      const followed: MapCraft = astro ? { name: 'Astronaut', frame: curBody, pos: astro.pos, astro: true } : { name: cur.name, frame: curBody, pos: ship.pos };
-      const others: MapCraft[] = fleet.filter((c) => astro || c !== cur).map((c) => ({ name: c.name, frame: c.frame, pos: c.s.pos }));
+      const followed: MapCraft = me ? { name: me.name, frame: curBody, pos: me.a.pos, astro: true } : { name: cur.name, frame: curBody, pos: ship.pos };
+      const others: MapCraft[] = [
+        ...fleet.filter((c) => me || c !== cur).map((c) => ({ name: c.name, frame: c.frame, pos: c.s.pos })),
+        ...walkers.filter((w) => w !== me).map((w) => ({ name: w.name, frame: w.frame, pos: w.a.pos, astro: true })),
+      ];
       map.update(renderer, t, dt, followed, others, pred, target);
     } else composer.render();
     stepFar();
