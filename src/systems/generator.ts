@@ -9,11 +9,12 @@ import { cloneSystem, type ArchetypeId, type BodyData, type SystemData } from '.
 
 /**
  * Lock paths: 'star.radius', 'star.g', 'count', and per body '<id>.<field>' with the fields
- * name, type, radius, g, orbit, phase, atmosphere, sea, seed, base and params.<key>.
+ * name, type, radius, g, orbit, phase, atmosphere, sea, seed, base, rotation (day, tilt and its direction)
+ * and params.<key>.
  */
 export type Locks = Set<string>;
 
-export const BODY_FIELDS = ['name', 'type', 'radius', 'g', 'orbit', 'phase', 'atmosphere', 'sea', 'seed', 'base'] as const;
+export const BODY_FIELDS = ['name', 'type', 'radius', 'g', 'orbit', 'phase', 'atmosphere', 'sea', 'seed', 'base', 'rotation'] as const;
 
 /** every lock path of one body, its parameters included */
 export function bodyLockPaths(b: BodyData): string[] {
@@ -107,9 +108,32 @@ function drawBody(seed: number, b: BodyData, locks: Locks, t: number, orbitA: nu
     }
   }
   out.params = params;
+  if (!L('rotation')) Object.assign(out, drawRotation(seed, b.id, !!b.parent));
   if (!L('name')) out.kind = undefined;
   if (!L('base')) out.base = false;
   return out;
+}
+
+/** a time at Kopernikus (×2,44, the standard size) in the Groß seconds the data holds */
+const KOP = Math.sqrt(6350 / 2600);
+
+/**
+ * How a body turns: a moon is bound to its planet; a planet has a day (sun to sun) of 30 min to 3 h at
+ * Kopernikus, one in seven turns backwards (an anomaly, like Venus), the axis mostly up to 30° tilted,
+ * now and then lying on its side (like Uranus).
+ */
+export function drawRotation(seed: number, id: string, moon: boolean): Pick<BodyData, 'day' | 'tilt' | 'tiltDir'> {
+  if (moon) return { day: 'locked', tilt: undefined, tiltDir: undefined };
+  const p = (f: string) => `${id}.rotation.${f}`;
+  const minutes = 30 * 6 ** draw(seed, p('day'));
+  const back = draw(seed, p('back')) < 1 / 7;
+  const lying = draw(seed, p('lying')) < 0.1;
+  const tilt = lying ? range(seed, p('tilt'), [60, 98]) : 30 * draw(seed, p('tilt')) ** 1.5;
+  return {
+    day: round(((back ? -1 : 1) * minutes * 60) / KOP, 1),
+    tilt: round((tilt * Math.PI) / 180, 0.001),
+    tiltDir: round(range(seed, p('dir'), [0, Math.PI * 2]), 0.01),
+  };
 }
 
 /** orbit slots for the free bodies: a geometric row, keeping clear of the locked orbits */

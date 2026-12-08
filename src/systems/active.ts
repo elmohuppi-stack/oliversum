@@ -18,6 +18,10 @@ export function checkSystemData(x: unknown): SystemData {
       || !b.orbit || !num(b.orbit.a) || !num(b.orbit.phase) || typeof b.params !== 'object') {
       throw new Error('Ein Körper im Sternsystem ist unvollständig.');
     }
+    // the turning (since 0.6.22) is optional: anything odd means it does not turn
+    if (b.day !== undefined && b.day !== 'locked' && !num(b.day)) delete b.day;
+    if (b.tilt !== undefined && !num(b.tilt)) delete b.tilt;
+    if (b.tiltDir !== undefined && !num(b.tiltDir)) delete b.tiltDir;
   }
   if (typeof d.name !== 'string') d.name = 'Eigenes System';
   if (!num(d.seed)) d.seed = 0;

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { addBodies, bodyLockPaths, generate } from './generator';
+import { buildSystem } from './system';
 import { STANDARD } from './standard';
 
 describe('generator', () => {
@@ -65,5 +66,35 @@ describe('generator', () => {
     expect(kept.length).toBe(n);
     expect(norm(kept).sort((a, b) => a.id.localeCompare(b.id))).toEqual(norm(STANDARD.bodies).sort((a, b) => a.id.localeCompare(b.id)));
     expect(g.report.ok).toBe(true);
+  });
+  it('lets the planets turn: days from 30 min to 3 h at Kopernikus, some backwards, moons bound', () => {
+    let back = 0, planets = 0;
+    for (let seed = 1; seed <= 60; seed++) {
+      const d = generate({ seed }).data;
+      for (const b of d.bodies.filter((x) => !x.parent)) {
+        planets++;
+        expect(typeof b.day).toBe('number');
+        const minutes = (Math.abs(b.day as number) * Math.sqrt(6350 / 2600)) / 60;
+        expect(minutes).toBeGreaterThanOrEqual(29.9);
+        expect(minutes).toBeLessThanOrEqual(180.1);
+        if ((b.day as number) < 0) back++;
+        expect(b.tilt).toBeGreaterThanOrEqual(0);
+        expect(b.tilt).toBeLessThan(1.72);
+      }
+      for (const b of d.bodies.filter((x) => x.parent)) expect(b.day).toBe('locked');
+      // every body of a built system turns
+      for (const b of buildSystem(d).bodies) if (b.def.archetype !== 'brocken') expect(b.def.spin).toBeTruthy();
+    }
+    // about one in seven turns backwards
+    expect(back / planets).toBeGreaterThan(0.06);
+    expect(back / planets).toBeLessThan(0.25);
+  });
+
+  it('a locked rotation stays when it draws again', () => {
+    const a = generate({ seed: 3 }).data;
+    const b0 = a.bodies.find((x) => !x.parent)!;
+    const g = generate({ seed: 99, base: a, locks: new Set([`${b0.id}.rotation`]) }).data;
+    const b1 = g.bodies.find((x) => x.id === b0.id)!;
+    expect([b1.day, b1.tilt, b1.tiltDir]).toEqual([b0.day, b0.tilt, b0.tiltDir]);
   });
 });
