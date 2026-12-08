@@ -280,3 +280,12 @@ Teil A der Wunschliste ([plan.md](../plan.md#wunschliste)):
 - **Karte:** Die Karte nimmt Flugkörper als Liste (`MapCraft`): den, dem sie folgt, und die anderen. Der Astronaut hat ein rundes grünes Zeichen, die anderen sind blasser. Vorhersage und Ap/Pe gelten für den, dem sie folgt; am Boden zeigt sie keine Bahn.
 - **Bahn-Zeitraffer im All:** Schwebt der Astronaut (Haltung „in der Luft“, über 60 m), läuft er auf der Bahn wie das Schiff, bis 1000×; mit dem Astronauten draußen ziehen alle Schiffe auf ihren eigenen Bahnen. Manöverknoten bremsen ihn nicht. Jetpack schaltet aus.
 - **0.6.29:** Der Infokasten der Karte stand fest 160 px über dem Rand und überdeckte das Panel unten links, sobald es höher wurde (Jetpack-Leiste, umbrochene Statuszeile). Ein `ResizeObserver` auf das Panel setzt ihn jetzt 10 px darüber; kein Messen in jedem Bild.
+
+## Zwischendurch 0.6.30: Astronaut im Stand mit Bahn-Zeitraffer
+
+Gewünscht am 8. Dezember 2026: steht der Astronaut stabil, soll der Zeitraffer bis 1000× gehen wie beim gelandeten Falken; allgemein soll er fast wie ein anderer Flugkörper gelten.
+
+- **Ruhig stehen** (`atRest`): im Stand, eine halbe Sekunde ohne Eingabe und mit weniger als 5 cm/s gegenüber dem, worauf er steht. Der Astronaut merkt sich, worauf er steht (`standsOn`: der Zustand des Schiffs, oder null für den Boden).
+- **Zeitraffer:** Ruhig auf dem Boden oder auf einem gelandeten Schiff geht er bis 1000×. Er dreht dabei mit dem Boden mit wie ein gelandetes Schiff (`carry`), auch seine Blickrichtung. Auf einem Schiff im Flug oder einem Brocken gibt es nur Physik-Zeitraffer. Im Spiel geprüft: 50 Minuten bei 1000×, fast zwei Drehungen von Grünhafen, Abstand zum Falken blieb auf den Zentimeter gleich, auf dem Boden wie auf dem Rücken.
+- **Was noch fehlt,** damit er ganz wie ein Flugkörper gilt (Spielstände, Ziel, Manöverknoten), gehört zu Teil C der Wunschliste ([plan.md](../plan.md#wunschliste)).
+

@@ -106,6 +106,10 @@ export interface Astronaut {
   /** lying: seconds at rest; getting up: seconds since it began; standing: seconds on too steep ground */
   timer: number;
   riseFrom: Quaternion;
+  /** standing: seconds standing still on what is under him; otherwise 0 */
+  still: number;
+  /** standing: the state of the solid under his feet (a ship's), null on the ground */
+  standsOn: object | null;
 }
 
 export interface FootInput {
@@ -133,7 +137,7 @@ export const noFootInput = (): FootInput => ({ move: new Vector3(), jump: false,
 export function newAstronaut(pos: Vector3, vel: Vector3, rot: Quaternion): Astronaut {
   return {
     pos: pos.clone(), vel: vel.clone(), rot: rot.clone(), spin: new Vector3(), aim: rot.clone(), pitch: 0, pose: 'air', onGround: false,
-    jet: ASTRONAUT.jetDv, thrust: new Vector3(), turning: new Vector3(), altitude: 0, timer: 0, riseFrom: new Quaternion(),
+    jet: ASTRONAUT.jetDv, thrust: new Vector3(), turning: new Vector3(), altitude: 0, timer: 0, riseFrom: new Quaternion(), still: 0, standsOn: null,
   };
 }
 
@@ -147,6 +151,9 @@ export function standUp(a: Astronaut) {
 }
 
 export const floating = (a: Astronaut) => a.pose === 'air' && a.altitude > ASTRONAUT.upright;
+
+/** standing still on his feet for a moment: like a ship at rest, he may go into the time warp */
+export const atRest = (a: Astronaut) => a.pose === 'stand' && a.still > 0.5;
 
 const up = new Vector3(), g = new Vector3(), fwd = new Vector3(), right = new Vector3(), axis = new Vector3();
 const want = new Vector3(), vt = new Vector3(), jb = new Vector3(), prev = new Vector3(), com = new Vector3(), arm = new Vector3();
@@ -352,6 +359,10 @@ function stepIn(a: Astronaut, inp: FootInput, p: PlanetDef, dt: number, opts: Fo
     ev.push({ type: 'lost', cause: p.liquid === 'lava' ? 'lava' : 'water' });
   }
   a.onGround = a.pose === 'stand' || a.pose === 'rise';
+  if (a.pose !== 'stand') {
+    a.still = 0;
+    a.standsOn = null;
+  }
   return ev;
 }
 
@@ -437,6 +448,10 @@ function stand(a: Astronaut, inp: FootInput, p: PlanetDef, dt: number, ev: FootE
     if (vUp > 0) a.vel.addScaledVector(up, -vUp);
   } else a.pose = 'air';
   a.altitude = a.pos.length() - gr;
+  // standing still: not moving over what he stands on, and nothing pushing
+  const calm = rel.copy(a.vel).sub(supVel).length() < 0.05 && inp.move.lengthSq() === 0 && !inp.jump;
+  a.still = calm ? a.still + dt : 0;
+  a.standsOn = sup.solid?.state ?? null;
 }
 
 /** pushes him out of the sides of solids; true when one ran into him hard enough to throw him down */

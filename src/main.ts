@@ -9,7 +9,7 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
-import { ASTRONAUT, floating, look, newAstronaut, noFootInput, standUp, stepAstronaut, type Astronaut, type FootEvent } from './astro/astronaut';
+import { ASTRONAUT, atRest, floating, look, newAstronaut, noFootInput, standUp, stepAstronaut, type Astronaut, type FootEvent } from './astro/astronaut';
 import { Sound } from './audio/sound';
 import { keyName, loadKeyLayout, normalizeCode, type Action } from './input/bindings';
 import { hintFor, modeRequest, readControls } from './input/controls';
@@ -886,8 +886,15 @@ async function start() {
   /** why the time warp cannot run now, or null */
   const noWarp = (): string | null => {
     if (astro) {
-      // the astronaut coasts on his path like a ship: only floating free, without the jetpack
-      if (!floating(astro)) return 'Zu Fuß nur Physik-Zeitraffer · auf der Bahn auch mehr';
+      // the astronaut as a craft of his own: standing still he is at rest like a landed ship (turning with
+      // the ground, or with the landed ship he stands on); floating free without the jetpack he coasts
+      if (astro.pose === 'stand') {
+        if (!atRest(astro)) return 'Erst ruhig stehen';
+        const on = astro.standsOn;
+        if (on && !fleet.some((c) => c.s === on && c.s.mode === 'landed')) return 'Auf etwas, das sich bewegt, nur Physik-Zeitraffer';
+        return null;
+      }
+      if (!floating(astro)) return 'Erst ruhig stehen oder frei schweben';
       if (astro.thrust.lengthSq() > 0.01) return 'Kein Zeitraffer mit dem Jetpack';
     } else {
       if (ap) return 'Kein Zeitraffer mit Autopilot';
@@ -926,6 +933,7 @@ async function start() {
     if (next !== warp) hud.toast(next ? `Zeitraffer ${WARP[next]}×` : 'Zeitraffer aus');
     warp = next;
   };
+  const qSpin = new Quaternion();
   /** one frame of time warp: planets and ship move on their paths */
   const warpStep = (dt: number) => {
     let dtw = dt * WARP[warp];
@@ -955,7 +963,13 @@ async function start() {
       c.s.spin.set(0, 0, 0);
     }
     setTime(system, t0);
-    if (astro) {
+    if (astro && astro.pose === 'stand') {
+      // at rest: he turns with the ground like a landed ship (and so does the landed ship he may stand on)
+      t += dtw;
+      setTime(system, t);
+      carry(planet, astro, dtw);
+      if (planet.spin) astro.aim.premultiply(qSpin.setFromAxisAngle(planet.spin.axis, planet.spin.rate * dtw));
+    } else if (astro) {
       // the astronaut on his path (he is only allowed into the warp floating, out of the air)
       const res = coast(system, curBody, astro.pos, astro.vel, t, dtw);
       t = res.t;
@@ -1460,9 +1474,9 @@ async function start() {
       const pilotInput = () =>
         controls.move.lengthSq() > 0 || throttleKeys() || controls.match || input.isDown(b.matchTarget);
       if (warp && astro) {
-        // the jetpack (or a jump) ends the time warp; turning is fine
+        // walking, a jump or the jetpack ends the time warp; turning is fine
         readFoot(jump);
-        if (footIn.move.lengthSq() > 0 || jump) stopWarp('Zeitraffer aus · Jetpack');
+        if (footIn.move.lengthSq() > 0 || jump) stopWarp(astro.pose === 'stand' ? 'Zeitraffer aus · zu Fuß unterwegs' : 'Zeitraffer aus · Jetpack');
       } else if (warp) {
         // any thrust ends the time warp (turning is fine)
         readControls(ship.mode, (c) => input.isDown(c), b, stick, settings.invertStick, controls, settings.invertStickX);

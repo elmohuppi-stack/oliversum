@@ -13,7 +13,7 @@ import { FALKE } from '../ship/spec';
 import { collisionOf } from '../ship/falke-model';
 import { meshOf } from '../ship/shape';
 import { newHit, sphereVsShape, sphereVsSolid } from '../physics/rigid';
-import { ASTRONAUT, newAstronaut, noFootInput, standUp, stepAstronaut, type Astronaut, type FootEvent } from './astronaut';
+import { ASTRONAUT, atRest, newAstronaut, noFootInput, standUp, stepAstronaut, type Astronaut, type FootEvent } from './astronaut';
 
 const DT = 1 / 120;
 
@@ -242,6 +242,26 @@ describe('astronaut', () => {
     b.jet = 0;
     run(b, p, 4);
     expect(b.spin.length()).toBeGreaterThan(1.4);
+  });
+
+  it('standing still he is at rest (time warp like a landed ship); walking or jumping he is not', () => {
+    const p = gruenhafen('gross');
+    const a = standing(p);
+    run(a, p, 1);
+    expect(atRest(a)).toBe(true);
+    expect(a.standsOn).toBe(null);
+    run(a, p, 0.3, (i) => i.move.set(0, 0, 1));
+    expect(atRest(a)).toBe(false);
+    run(a, p, 1.5);
+    expect(atRest(a)).toBe(true);
+    run(a, p, 0.1, (i, t) => { i.jump = t === 0; });
+    expect(atRest(a)).toBe(false);
+    // on the Falke's back: at rest, and he knows what he stands on
+    const ship = falke();
+    const b = newAstronaut(ship.state.pos.clone().addScaledVector(upOf(ship.state.pos), 1.3 + 0.5), new Vector3(), ship.state.rot);
+    run(b, p, 2, undefined, [ship]);
+    expect(atRest(b)).toBe(true);
+    expect(b.standsOn).toBe(ship.state);
   });
 
   it('he can stand and walk on the back of the Falke', () => {

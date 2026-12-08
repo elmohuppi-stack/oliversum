@@ -1,0 +1,37 @@
+{
+  "version": "0.6.30",
+  "commit": "8351838+",
+  "date": "2026-12-08T12:33:38.681Z",
+  "machine": "Apple M2 · 8 Kerne · darwin",
+  "size": "kopernikus",
+  "query": "",
+  "start": {
+    "median_s": 2.5,
+    "all_s": [
+      2.38,
+      2.5,
+      4.13
+    ]
+  },
+  "abstieg": {
+    "mittel_ms": 12.9,
+    "p95_ms": 30.3,
+    "laengstes_ms": 130,
+    "haenger_ueber_50ms": 5,
+    "kacheln_fehlend_erste_s": 0,
+    "kacheln_fehlend_danach_max": 8,
+    "fertig_nach_s": 0
+  },
+  "tiefflug": {
+    "mittel_ms": 18.2,
+    "p95_ms": 34.8,
+    "laengstes_ms": 57,
+    "haenger_ueber_50ms": 9,
+    "kacheln_fehlend_erste_s": 180,
+    "kacheln_fehlend_danach_max": 92,
+    "fertig_nach_s": 0
+  },
+  "fehler": [],
+  "hinweis": "Unter Last gemessen (Last 6–72 auf 8 Kernen). 0.6.29 gleich danach: Abstieg Mittel 12,2 ms, längstes 124 ms; Tiefflug Mittel 15,3 ms, längstes 162 ms, 9 Hänger; also kein Rückschritt durch 0.6.30 (der Astronaut ist in der Messung gar nicht draußen). Nicht als Vergleich nehmen.",
+  "ausgelassen_beim_vergleich": true
+}
