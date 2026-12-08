@@ -11,7 +11,7 @@ import {
   MeshLambertMaterial, PerspectiveCamera, PointLight, Scene, SphereGeometry, Vector3, type WebGLRenderer,
   Object3D,
 } from 'three';
-import { orbitFromState, period } from '../orbit/kepler';
+import { orbitPoints, orbitFromState, period } from '../orbit/kepler';
 import { setBurn, type ManeuverNode, type NodeInfo, type Plan } from '../orbit/maneuver';
 import { bodyTarget, type Target } from '../orbit/target';
 import type { Segment } from '../orbit/predict';
@@ -59,6 +59,10 @@ interface FlatSeg {
 }
 /** path inside an atmosphere: the drag there is not in the prediction */
 const AIR_COLOR = new Color(0xff5a4a);
+/** the orbit line of another craft, pale like its label (ship cyan, astronaut green); the part in the air is red */
+const CRAFT_COLOR = 0x5fe0ff;
+const ASTRO_COLOR = 0x9dffcf;
+const CRAFT_POINTS = 200;
 
 const fmtDist = (m: number) => (m >= 10000 ? `${(m / 1000).toFixed(1)} km` : m >= 1000 ? `${(m / 1000).toFixed(2)} km` : `${Math.round(m)} m`);
 export const fmtTime = (s: number) => {
@@ -104,6 +108,8 @@ export interface MapCraft {
   name: string;
   frame: Body;
   pos: Vector3;
+  /** its velocity in the frame of its body: with it, the map draws its own orbit (null: it is on the ground) */
+  vel?: Vector3;
   astro?: boolean;
   /** it is the target */
   target?: boolean;
@@ -130,10 +136,17 @@ export class MapView {
   private focusPos = new Vector3();
   private target: Target | null = null;
   private col = new Color();
+  /** a colour of its own for the crafts' orbits */
+  private craftCol = new Color();
   private v = new Vector3();
   private v2 = new Vector3();
   /** how many other crafts had a label last frame */
   private othersShown = 0;
+  /** one line per other craft: its own orbit (a predicted path is drawn for the one followed only) */
+  private craftPaths: Line[] = [];
+  /** the others' orbits relative to their body, worked out a few times a second: the shape hardly changes */
+  private craftOrbits: { name: string; frame: Body; moving: boolean; pts: { x: number; y: number; z: number }[] }[] = [];
+  private craftTimer = 0;
   // maneuver nodes
   private plan: Plan | null = null;
   private flat: FlatSeg[] = [];
@@ -758,6 +771,20 @@ export class MapView {
     if (l.text.textContent !== text) l.text.textContent = text;
   }
 
+  /** the line for the i-th other craft, made when needed */
+  private craftLine(i: number): Line {
+    while (this.craftPaths.length <= i) {
+      const g = new BufferGeometry();
+      g.setAttribute('position', new BufferAttribute(new Float32Array(CRAFT_POINTS * 3), 3));
+      g.setAttribute('color', new BufferAttribute(new Float32Array(CRAFT_POINTS * 3), 3));
+      const line = new Line(g, new LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.6 }));
+      line.frustumCulled = false;
+      this.craftPaths.push(line);
+      this.root.add(line);
+    }
+    return this.craftPaths[i];
+  }
+
   /** followed: the ship flown or the astronaut (the view and the path belong to it); others: every other ship */
   update(renderer: WebGLRenderer, t: number, dt: number, followed: MapCraft, others: MapCraft[], plan: Plan | null, target: Target | null) {
     this.target = target;
@@ -824,6 +851,41 @@ export class MapView {
       colors.needsUpdate = true;
       line.geometry.setDrawRange(0, n);
     });
+
+    // the orbit of every other craft: only the one followed has a predicted path, so the others get their own
+    // conic around their body (drawn where that body is now). Its shape is worked out five times a second,
+    // like the prediction; the part inside the air is red, as for the path
+    this.craftTimer -= dt;
+    const again = this.craftTimer <= 0;
+    if (again) this.craftTimer = 0.2;
+    for (const [i, c] of others.entries()) {
+      const keep = this.craftOrbits[i];
+      if (again || !keep || keep.moving !== !!c.vel || keep.name !== c.name || keep.frame !== c.frame) {
+        const pts = c.vel ? orbitPoints(c.frame.def.gm, c.pos, c.vel, CRAFT_POINTS, Math.min(c.frame.def.soi, 400 * c.frame.def.radius)).points : null;
+        this.craftOrbits[i] = { name: c.name, frame: c.frame, moving: !!c.vel, pts: pts ?? [] };
+      }
+      const pts = this.craftOrbits[i].pts;
+      const line = this.craftLine(i);
+      line.visible = pts.length > 1;
+      if (pts.length < 2) continue;
+      const p = c.frame.def;
+      const air = p.atmosphere ? p.radius + (p.seaLevel ?? 0) + p.atmosphere.top : 0;
+      const base = this.craftCol.setHex(c.astro ? ASTRO_COLOR : CRAFT_COLOR);
+      const anchor = c.frame.position;
+      const attr = line.geometry.attributes.position as BufferAttribute;
+      const colors = line.geometry.attributes.color as BufferAttribute;
+      const n = Math.min(pts.length, CRAFT_POINTS);
+      for (let k = 0; k < n; k++) {
+        const q = pts[k];
+        attr.setXYZ(k, q.x + anchor.x, q.y + anchor.y, q.z + anchor.z);
+        this.col.copy(Math.hypot(q.x, q.y, q.z) < air ? AIR_COLOR : base);
+        colors.setXYZ(k, this.col.r, this.col.g, this.col.b);
+      }
+      attr.needsUpdate = true;
+      colors.needsUpdate = true;
+      line.geometry.setDrawRange(0, n);
+    }
+    for (let i = others.length; i < this.craftPaths.length; i++) this.craftPaths[i].visible = false;
 
     // labels: bodies, ship, markers
     for (const b of this.sys.bodies) {

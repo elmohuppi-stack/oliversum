@@ -381,4 +381,15 @@ Erster Punkt aus **D. Kleine Wünsche** ([plan.md](../plan.md#wunschliste)), ent
 - **Einstellungen:** Schalter „Glanz“ unter „Welt“, mit Hinweis. Gespeichert wie die übrigen Einstellungen, gilt sofort (kein Neuladen).
 - **Test:** `src/view/gloss.test.ts` (3 Tests: dimmen und zurück, Material während „Aus“, fremde Materialien bleiben unberührt).
 
+## Zwischendurch 0.6.42: Bahnen der anderen Flugkörper auf der Karte
+
+Gemeldet: „Bei der Karte werden die Bahnkurven von anderen Flugobjekten nicht gezeichnet.“
+
+- **Ursache:** Die Karte zeichnete nur die **Vorhersage des gefolgten** Flugkörpers (`plan.legs`, mit Übergängen zwischen den Einflussbereichen); die anderen hatten nur eine Marke (seit 0.6.28).
+- **Bahn als Konus** (`orbitPoints` in `src/orbit/kepler.ts`): aus Position und Geschwindigkeit im eigenen Bezugssystem, exakt für jeden Kegelschnitt (`propagate`): die ganze Ellipse, beim Vorbeiflug der Ast bis zum Rand des Einflussbereichs. Blass in der Farbe der Marke (Schiff cyan, Astronaut grün, `opacity 0.6`), im Luftbereich rot wie bei der Vorhersage.
+- **Wer eine Bahn bekommt:** Schiffe im Flug (Modus nicht „gelandet“) und Astronauten im All (Haltung „in der Luft“). Gelandete und stehende nicht – wie beim Gefolgten („Gelandet: keine Bahn“). `main.ts` gibt dafür die Geschwindigkeit mit (`MapCraft.vel`).
+- **Kosten:** Die Form wird fünfmal je Sekunde gerechnet (wie die Vorhersage, `craftTimer 0,2 s`), gezeichnet mit dem Körper an seinem jetzigen Ort. Eine Linie je Flugkörper, angelegt beim ersten Bedarf.
+- **Tests:** `src/orbit/kepler.test.ts` neu (Kreis bleibt ein Kreis, Ellipse zwischen Pe und Ap, Vorbeiflug offen und innerhalb des Einflussbereichs, ohne Geschwindigkeit leer). Im Spiel mit einem künstlichen Flugkörper auf einer 200-m-Kreisbahn geprüft (200 Punkte, alle bei 6 550 m) und mit einem gelandeten (keine Linie).
+
+
 

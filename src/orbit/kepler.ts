@@ -36,6 +36,41 @@ export function orbitFromState(mu: number, r: V3, v: V3): OrbitInfo {
 /** orbital period of a bound orbit, seconds */
 export const period = (mu: number, a: number): number => 2 * Math.PI * Math.sqrt((a * a * a) / mu);
 
+/**
+ * Points along the conic through a state (position r, velocity v about one centre), for drawing on the map:
+ * the whole ellipse while the orbit is bound, else the branch out to maxR (a flyby is not followed further).
+ * Exact for every conic (propagate). `closed` tells that the last point is the first again.
+ */
+export function orbitPoints(mu: number, r: V3, v: V3, n: number, maxR: number): { points: V3[]; closed: boolean } {
+  const info = orbitFromState(mu, r, v);
+  const pe = info.periapsis;
+  if (!(mu > 0) || !(pe > 0) || !Number.isFinite(pe)) return { points: [], closed: false };
+  const p = { x: 0, y: 0, z: 0 }, pv = { x: 0, y: 0, z: 0 };
+  const at = (dt: number): V3 => {
+    propagate(mu, r, v, dt, p, pv);
+    return { x: p.x, y: p.y, z: p.z };
+  };
+  if (info.bound) {
+    if (n < 2) return { points: [], closed: false };
+    const T = period(mu, info.a);
+    return { points: Array.from({ length: n }, (_, k) => at((T * k) / (n - 1))), closed: true };
+  }
+  // a flyby: step out from the state on both sides until the curve leaves maxR
+  const side = (dir: number): V3[] => {
+    const out: V3[] = [];
+    let tau = 2 * Math.sqrt((pe * pe * pe) / mu);
+    for (let i = 0; i < 24; i++) {
+      const q = at(dir * tau);
+      if (Math.hypot(q.x, q.y, q.z) >= maxR) break;
+      out.push(q);
+      tau *= 1.5;
+    }
+    return out;
+  };
+  return { points: [...side(-1).reverse(), { x: r.x, y: r.y, z: r.z }, ...side(1)], closed: false };
+}
+
+
 // ---------- propagation along a conic (universal variable, after Vallado / Curtis) ----------
 
 /** Stumpff functions C(z) and S(z), with series near 0 where the closed forms lose precision */

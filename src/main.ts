@@ -2291,11 +2291,16 @@ async function start() {
         (astro ? astro.pose !== 'air' : ship.mode === 'landed') ? (astro ? 'Am Boden: keine Bahn' : 'Gelandet: keine Bahn') : 'Bahn ohne Schub · <span style="color:#ff5a4a">rot: in der Atmosphäre, dort bremst die Luft</span>',
         target ? `Ziel: ${target.name}${a ? ` · nächste Annäherung ${fmtDist(Math.max(0, a.dist - target.radius))} in ${fmtTime(a.t - t)}` : ''}` : 'Kein Ziel: in der Liste „Ziel“ wählen',
       ].join('<br>');
-      // the one followed, and every other ship (each in the frame of its own body)
+      // the one followed, and every other ship (each in the frame of its own body); a flying one takes its
+      // velocity with it, so the map can draw its own orbit (a predicted path is for the one followed only)
       const followed: MapCraft = me ? { name: me.name, frame: curBody, pos: me.a.pos, astro: true } : { name: cur?.name ?? '', frame: curBody, pos: ship.pos };
       const others: MapCraft[] = [
-        ...fleet.filter((c) => me || c !== cur).map((c) => ({ name: c.name, frame: c.frame, pos: c.s.pos, target: target?.id === `ship:${c.name}` })),
-        ...walkers.filter((w) => w !== me).map((w) => ({ name: w.name, frame: w.frame, pos: w.a.pos, astro: true, target: target?.id === `walker:${w.name}` })),
+        ...fleet.filter((c) => me || c !== cur).map((c) => ({
+          name: c.name, frame: c.frame, pos: c.s.pos, vel: c.s.mode === 'landed' ? undefined : c.s.vel, target: target?.id === `ship:${c.name}`,
+        })),
+        ...walkers.filter((w) => w !== me).map((w) => ({
+          name: w.name, frame: w.frame, pos: w.a.pos, vel: w.a.pose === 'air' ? w.a.vel : undefined, astro: true, target: target?.id === `walker:${w.name}`,
+        })),
       ];
       map.update(renderer, t, dt, followed, others, pred, target);
     } else composer.render();
