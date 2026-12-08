@@ -23,6 +23,7 @@ export function checkSystemData(x: unknown): SystemData {
     if (b.turn !== undefined && !num(b.turn)) delete b.turn;
     if (b.tilt !== undefined && !num(b.tilt)) delete b.tilt;
     if (b.tiltDir !== undefined && !num(b.tiltDir)) delete b.tiltDir;
+    if (b.spaceportTurn !== undefined && !num(b.spaceportTurn)) delete b.spaceportTurn;
   }
   if (typeof d.name !== 'string') d.name = 'Eigenes System';
   if (!num(d.seed)) d.seed = 0;

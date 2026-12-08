@@ -1511,7 +1511,7 @@ async function start() {
     const k = lightness(FALKE, s.fuel);
     rcsView.copy(s.rcs).divideScalar(FALKE.rcsAccel * k);
     turnView.copy(s.rcsTurn).divide(FALKE.controlAccel);
-    return { nacelle: s.nacelle, level: engineLevel(s), gear: s.gearDown || s.mode === 'landed', rcs: rcsView, turn: turnView, flaps: s.flaps };
+    return { nacelle: s.nacelle, level: engineLevel(s), gear: s.gearDown || s.mode === 'landed', rcs: rcsView, turn: turnView, flaps: s.flaps, air: s.airShare };
   };
   /** what happens to a ship nobody flies (or the one the astronaut left) */
   const onCraftEvent = (c: Craft, e: ShipEvent) => {

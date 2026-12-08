@@ -90,6 +90,11 @@ export interface ShipViewInput {
   turn?: Vector3;
   /** flap deflection per axis (pitch, yaw, roll), −1..1; zero without air */
   flaps?: Vector3;
+  /**
+   * 0..1: how much of the engine thrust comes from breathing air (8.12.2026). In the air the flame is pale
+   * blue and almost clear, like a jet; with the rocket it is orange-white.
+   */
+  air?: number;
 }
 
 export interface ShipView {
@@ -97,7 +102,7 @@ export interface ShipView {
   update(dt: number, time: number, o: ShipViewInput): void;
 }
 
-const COL = { main: 0x7f8891, accent: 0xd8b02a, dark: 0x1b1f24, glass: 0x10202e, flame: 0x9fd2ff };
+const COL = { main: 0x7f8891, accent: 0xd8b02a, dark: 0x1b1f24, glass: 0x10202e, flame: 0x9fd2ff, rocket: 0xffcf96 };
 
 export function buildFalke(): ShipView {
   const std = (color: number, rough: number, metal: number) => glossy(new MeshStandardMaterial({ color, roughness: rough, metalness: metal, flatShading: true }));
@@ -106,7 +111,9 @@ export function buildFalke(): ShipView {
   const mDark = std(COL.dark, 0.6, 0.2);
   const mGlass = glossy(new MeshPhysicalMaterial({ color: COL.glass, roughness: 0.15, metalness: 0.2, clearcoat: 0.6, emissive: 0x0a1a28 }));
   const seg = 28;
-  const flameCol = new Color(COL.flame).multiplyScalar(1.9);
+  /** the flame of the engines: pale blue while they breathe air, orange-white with the rocket (8.12.2026) */
+  const airCol = new Color(COL.flame).multiplyScalar(1.9);
+  const rocketCol = new Color(COL.rocket).multiplyScalar(1.9);
 
   const ship = new Group();
   const thrusters: Thruster[] = [];
@@ -138,10 +145,10 @@ export function buildFalke(): ShipView {
     const noz = new CylinderGeometry(r * 0.83, r * 0.66, 0.7, seg, 1, true); noz.rotateX(Math.PI / 2);
     add(noz, mDark, pivot).position.z = -len / 2 - 0.3;
     const fr = r * 0.6, fz = -len / 2 - 0.4;
-    const glow = new Mesh(new CircleGeometry(fr, seg), new MeshBasicMaterial({ color: flameCol, side: DoubleSide }));
+    const glow = new Mesh(new CircleGeometry(fr, seg), new MeshBasicMaterial({ color: rocketCol, side: DoubleSide }));
     glow.position.z = fz + 0.05; pivot.add(glow);
     const fl = new ConeGeometry(fr * 0.95, 1, seg, 1, true); fl.rotateX(-Math.PI / 2); fl.translate(0, 0, -0.5);
-    const flame = new Mesh(fl, new MeshBasicMaterial({ color: flameCol, transparent: true, opacity: 0.75, blending: AdditiveBlending, depthWrite: false }));
+    const flame = new Mesh(fl, new MeshBasicMaterial({ color: rocketCol, transparent: true, opacity: 0.75, blending: AdditiveBlending, depthWrite: false }));
     flame.position.z = fz; pivot.add(flame);
     thrusters.push({ pivot, glow, flame, len: flameLen, level: 0 });
     return pivot;
@@ -194,7 +201,7 @@ export function buildFalke(): ShipView {
   // small manoeuvring thrusters: nozzle and flame, exhaust against the push
   const puffs: Puff[] = [];
   const puffGeo = new ConeGeometry(0.17, 1, 10, 1, true); puffGeo.rotateX(-Math.PI / 2); puffGeo.translate(0, 0, -0.5);
-  const puffMat = new MeshBasicMaterial({ color: new Color(0xcfe6ff).multiplyScalar(1.6), transparent: true, opacity: 0.8, blending: AdditiveBlending, depthWrite: false });
+  const puffMat = new MeshBasicMaterial({ color: new Color(COL.rocket).multiplyScalar(1.6), transparent: true, opacity: 0.8, blending: AdditiveBlending, depthWrite: false });
   const nozGeo = new CylinderGeometry(0.1, 0.15, 0.22, 10); nozGeo.rotateX(-Math.PI / 2);
   const back = new Vector3(0, 0, -1);
   const puff = (p: number[], push: number[]) => {
@@ -255,11 +262,14 @@ export function buildFalke(): ShipView {
 
   let tilt = -Math.PI / 2;
   let gearOut = 1;
+  /** 0 = rocket, 1 = breathing air: the flame glides from orange-white to pale blue */
+  let airMix = 0;
   return {
     group: ship,
     update(dt, time, o) {
       // the physics already turns the engines at their pace; this only smooths the last bit, the short way
       tilt += angleDiff(-o.nacelle, tilt) * Math.min(1, dt * 12);
+      airMix += ((o.air ?? 0) - airMix) * Math.min(1, dt * 4);
       gearOut += ((o.gear ? 1 : 0) - gearOut) * Math.min(1, dt * 4);
       gear.scale.y = Math.max(0.05, gearOut);
       gear.position.y = (1 - gearOut) * -0.5;
@@ -270,7 +280,10 @@ export function buildFalke(): ShipView {
         const flick = 1 + Math.sin(time * 40 + i * 2) * 0.06 + Math.sin(time * 23 + i) * 0.05;
         t.flame.scale.set(1, 1, Math.max(0.001, t.level * t.len * flick));
         t.flame.visible = t.level > 0.02;
-        (t.glow.material as MeshBasicMaterial).color.copy(flameCol).multiplyScalar(0.2 + t.level * 0.8);
+        const fm = t.flame.material as MeshBasicMaterial;
+        fm.color.copy(rocketCol).lerp(airCol, airMix);
+        fm.opacity = 0.75 - 0.45 * airMix; // in the air almost clear, like a jet
+        (t.glow.material as MeshBasicMaterial).color.copy(fm.color).multiplyScalar(0.2 + t.level * 0.8);
       });
       flaps.forEach((f) => {
         const want = o.flaps ? Math.max(-1, Math.min(1, f.mix.dot(o.flaps))) * 0.45 : 0;

@@ -133,7 +133,7 @@ export function buildBody(b: BodyData, k: number, sunDir: Dir = toStarFrom(b.orb
     inner = Math.min(inner, radius * 0.08);
     outer = Math.min(outer, radius * 0.35);
   }
-  const runway = b.base ? placeRunway(r, b.seaLevel, k, radius, pad, padHeight) : null;
+  const runway = b.base ? placeRunway(r, b.seaLevel, k, radius, pad, padHeight, b.spaceportTurn ?? -Math.PI / 4) : null;
   const blend = Math.max(40, 250 * k);
   const height = (d: Dir) => {
     let f = smooth(inner, outer, angDist(d, pad, radius));
@@ -239,7 +239,7 @@ export function buildSystem(data: SystemData): StarSystem {
  * A runway beside the base, real metres long (1 km, shorter on small planets), turned to where the land
  * is flattest, so little has to be levelled. The ground under it is flattened to the pad height.
  */
-function placeRunway(r: Surface, seaLevel: number | null, k: number, radius: number, pad: Dir, padHeight: number): Runway {
+function placeRunway(r: Surface, seaLevel: number | null, k: number, radius: number, pad: Dir, padHeight: number, want: number): Runway {
   const length = Math.min(1000, radius * 0.5), width = 30, offset = Math.min(75, radius * 0.2);
   const p = new Vector3(pad.x, pad.y, pad.z);
   const e1 = new Vector3(0, 1, 0).cross(p);
@@ -273,15 +273,15 @@ function placeRunway(r: Surface, seaLevel: number | null, k: number, radius: num
     scores[i] = at(i * step).worst;
     if (scores[i] < scores[bestIdx]) bestIdx = i;
   }
-  // The whole spaceport is turned 45° clockwise (seen from above, 8.12.2026): the flattest heading, turned by
-  // exactly 6 of the 24 steps, so no new strips have to be measured. Where the ground does not carry that (the
-  // strip would lie in the sea), the nearest dry heading to it, never further than 45°; and if none there is
-  // dry, the best of those. The ground under the strip is levelled to the pad anyway.
-  const turnSteps = Math.round(Math.PI / 4 / step);
+  // The whole spaceport is turned (8.12.2026: 45° clockwise seen from above, or what the data asks for) against
+  // the flattest heading, in whole steps so no new strips have to be measured. Where the ground does not carry
+  // that (the strip would lie in the sea), the nearest dry heading, never further than the turn; and if none
+  // there is dry, the best of those. The ground under the strip is levelled to the pad anyway.
+  const turnSteps = Math.max(-12, Math.min(12, Math.round(want / step)));
   const order: number[] = [];
-  for (let d = 0; d <= turnSteps; d++) {
-    order.push((bestIdx - turnSteps + d + N) % N);
-    if (d) order.push((bestIdx - turnSteps - d + N) % N);
+  for (let d = 0; d <= Math.abs(turnSteps); d++) {
+    order.push((bestIdx + turnSteps + d + N) % N);
+    if (d) order.push((bestIdx + turnSteps - d + N) % N);
   }
   const idx = order.find((i) => scores[i] < 1000) ?? order.reduce((a, b) => (scores[b] < scores[a] ? b : a));
   // the shortest signed turn in steps, so the buildings turn with the runway and not the long way round

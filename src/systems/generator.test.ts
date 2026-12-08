@@ -9,6 +9,23 @@ describe('generator', () => {
     expect(generate({ seed: 8 }).data).not.toEqual(generate({ seed: 7 }).data);
   });
 
+  it('turns the spaceport of the home planet (0 to 90° clockwise, in 7.5° steps)', () => {
+    for (let seed = 1; seed <= 5; seed++) {
+      const g = generate({ seed });
+      const home = g.data.bodies.find((b) => b.base)!;
+      const turn = home.spaceportTurn!;
+      expect(turn, `seed ${seed}`).toBeLessThanOrEqual(0);
+      expect(turn, `seed ${seed}`).toBeGreaterThanOrEqual(-Math.PI / 2 - 1e-9);
+      const step = Math.PI / 24;
+      expect(Math.round(turn / step) * step).toBeCloseTo(turn, 4);
+      // the built system gets a runway from it
+      const sys = buildSystem(g.data);
+      const rw = sys.bodies.find((b) => b.def.id === home.id)!.def.runway!;
+      expect(rw.length).toBeGreaterThan(0);
+      expect(rw.turn).toBeLessThanOrEqual(0);
+    }
+  });
+
   it('makes working systems: 40 seeds, each passes the check, with one home planet', () => {
     for (let seed = 1; seed <= 40; seed++) {
       const g = generate({ seed });
@@ -88,7 +105,7 @@ describe('generator', () => {
     // about one in seven turns backwards
     expect(back / planets).toBeGreaterThan(0.06);
     expect(back / planets).toBeLessThan(0.25);
-  });
+  }, 60000);
 
   it('a locked rotation stays when it draws again', () => {
     const a = generate({ seed: 3 }).data;

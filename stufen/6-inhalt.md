@@ -400,6 +400,23 @@ Wunsch vom 8. Dezember 2026 (D, zweiter Punkt): „Weltraumhafen 45° im Uhrzeig
 - **Eben:** Die Höhenfunktion ebnet Bahn und Platz weiterhin auf die Höhe des Landeplatzes ein (bei Kopernikus bis 58 m Abtrag, Übergang über gut 600 m Breite). `standard.test.ts` prüft Ebenheit, Trockenheit und die Drehung (Kopernikus genau −45°, sonst 0 bis −45°).
 - **Schnappschuss:** neu aufgenommen; geändert hat sich nur Grünhafen (die Bahn und der Boden entlang ihr), in allen sechs Größen.
 
+## Zwischendurch 0.6.44: Drehung als Datenwert, Flammenfarben
+
+**Weltraumhafen verallgemeinert** (Wunsch: „wenn du es sowieso bei verschiedenen Körpern ausprobierst, verallgemeinere es und baue es in den Generator ein“):
+
+- **Datenwert** `spaceportTurn` (`BodyData`, rad, negativ im Uhrzeigersinn; fehlt er, sind es −45° wie bisher). `buildBody` gibt ihn an `placeRunway`; der rechnet ihn auf ganze Schritte des 24er-Richtungsgitters um (7,5°), damit keine zusätzlichen Bahnen gemessen werden müssen.
+- **Generator:** würfelt für jeden Körper einen Winkel von 0 bis 90° im Uhrzeigersinn, in 7,5°-Schritten, mit eigenem Zufallsstrom (`<id>.spaceport`) und Schloss `spaceport` (in `BODY_FIELDS`). Erst der Heimatplanet baut daraus eine Bahn.
+- **Entwickler-Panel:** Regler „Weltraumhafen gedreht (°, im Uhrzeigersinn)“ beim Heimatplaneten; `active.ts` prüft den Wert beim Laden.
+- **Test:** `generator.test.ts` (fünf Seeds: Winkel in 0 bis −90°, in 7,5°-Schritten, gebaute Bahn vorhanden); `standard.test.ts` hält fest, dass das Standard-System bei Kopernikus weiter genau −45° hat.
+
+**Flammenfarben:**
+
+- `ShipViewInput.air` trägt den Anteil, den die Luft am Schub hat (`airShare` aus `fuel.ts`); die Sicht glättet ihn über rund eine Viertelsekunde.
+- Die Flammen und das Düsen-Glühen der großen Triebwerke mischen zwischen **orange-weiß** (Rakete, Deckkraft 0,75) und **blassblau, fast durchsichtig** (Luft, 0,30) – wie ein Düsentriebwerk.
+- Die kleinen Steuerdüsen brennen immer Rakete und sind jetzt orange-weiß (vorher blassblau).
+- **Test:** `src/ship/flames.test.ts` (die zwei großen Flammen wechseln, Rot > Blau mit Rakete, Blau > Rot in der Luft, in der Luft klarer; die Düsen bleiben).
+
+
 
 
 

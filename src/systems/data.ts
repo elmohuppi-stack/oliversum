@@ -33,6 +33,11 @@ export interface BodyData {
   liquid?: 'water' | 'lava' | 'methane';
   /** the home planet with the base, the runway and repairs; exactly one body has it */
   base: boolean;
+  /**
+   * how far the whole spaceport (runway and buildings) is turned about the landing spot, in steps of 7.5°
+   * against the flattest heading: rad, negative clockwise seen from above; missing: a quarter turn (−π/4)
+   */
+  spaceportTurn?: number;
   /** a landing station with a tank (pad and fuel, no runway, no repairs) */
   station?: boolean;
   /** shape of the surface; missing values take the archetype's defaults */

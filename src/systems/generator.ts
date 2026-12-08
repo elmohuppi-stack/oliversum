@@ -14,7 +14,7 @@ import { cloneSystem, type ArchetypeId, type BodyData, type SystemData } from '.
  */
 export type Locks = Set<string>;
 
-export const BODY_FIELDS = ['name', 'type', 'radius', 'g', 'orbit', 'phase', 'atmosphere', 'sea', 'seed', 'base', 'rotation'] as const;
+export const BODY_FIELDS = ['name', 'type', 'radius', 'g', 'orbit', 'phase', 'atmosphere', 'sea', 'seed', 'base', 'spaceport', 'rotation'] as const;
 
 /** every lock path of one body, its parameters included */
 export function bodyLockPaths(b: BodyData): string[] {
@@ -109,6 +109,8 @@ function drawBody(seed: number, b: BodyData, locks: Locks, t: number, orbitA: nu
   }
   out.params = params;
   if (!L('rotation')) Object.assign(out, drawRotation(seed, b.id, !!b.parent));
+  // the spaceport of the home planet is turned against the flattest runway heading (8.12.2026): 0 to 90° clockwise
+  if (!L('spaceport')) out.spaceportTurn = round(range(seed, p('spaceport'), [-Math.PI / 2, 0]), Math.PI / 24);
   if (!L('name')) out.kind = undefined;
   if (!L('base')) out.base = false;
   return out;

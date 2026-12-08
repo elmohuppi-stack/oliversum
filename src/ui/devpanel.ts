@@ -254,6 +254,9 @@ export class DevPanel {
         b.base = v;
         this.render();
       }, L('base')),
+      ...(b.base
+        ? [this.num('Weltraumhafen gedreht (°, im Uhrzeigersinn)', () => -((b.spaceportTurn ?? -Math.PI / 4) * 180) / Math.PI, (v) => (b.spaceportTurn = (-v * Math.PI) / 180), { min: -90, max: 90, step: 7.5, lock: L('spaceport'), sub: true })]
+        : []),
       this.num('Radius (m)', () => b.radius, (v) => (b.radius = v), { min: 20, max: 10000, step: 10, lock: L('radius') }),
       this.num('Schwerkraft (m/s²)', () => b.g, (v) => (b.g = v), { min: 0.05, max: 30, step: 0.05, lock: L('g') }),
       this.num('Bahnradius (m)', () => b.orbit.a, (v) => (b.orbit.a = v), { min: 2000, max: 400000, step: 100, lock: L('orbit') }),
