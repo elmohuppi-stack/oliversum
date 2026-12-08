@@ -17,7 +17,7 @@ Stand: 8. Dezember 2026 (Version 0.6.27). Dieses Dokument hält fest, was entsch
 - [10. Ausbaustufen](#stufen)
 - [11. Prüfen](#pruefen)
 - [12. Offene Fragen](#fragen)
-- [13. Weltenbau: Gesetze dieses Universums](#weltenbau) · [Licht](#licht) · [Sonne](#sonne) · [Zeit](#zeit) · [Leben](#leben)
+- [13. Weltenbau: Gesetze dieses Universums](#weltenbau) · [Licht](#licht) · [Sonne](#sonne) · [Zeit](#zeit) · [Leben](#leben) · [Gesellschaft](#gesellschaft)
 
 <a id="idee"></a>
 ## 1. Idee
@@ -439,7 +439,8 @@ Jede Stufe bekommt vor dem Bauen einen eigenen, kurzen Plan.
 | 16 | Refraktion ehrlich (kaum zu sehen) oder bewusst übertrieben? | offen, siehe Wunschliste E |
 | 17 | Was ist mit der logarithmischen Atmosphäre gemeint? | **geklärt (8. Dezember 2026):** Gemeint war die exponentielle Abnahme, und die gibt es schon; der Spieler dachte, sie sei linear. Nichts zu tun |
 | 18 | Mobil früh oder am Ende? | **früh (entschieden 8. Dezember 2026):** direkt nach den Fehlern; jede neue Bedienung geht ab jetzt auch mit Touch |
-| 19 | Ist die Spielzeit die echte Zeit dieser Welt? | offen, der Spieler schaut sich die Folgen an. Folge, die er selbst bemerkt hat: Ist die Zeit gerafft, ist die Schwerkraft in Wirklichkeit viel kleiner, siehe [13.3](#zeit) |
+| 19 | Ist die Spielzeit die echte Zeit dieser Welt? | **entschieden (8. Dezember 2026):** ja, kein Zeitraffer für die Biologie; Folgen in [13.3](#zeit) und [13.4](#leben) |
+| 20 | Warum hält Grünhafen seine Luft? | offen; mit 353 m/s Fluchtgeschwindigkeit verlöre er sie in Stunden. Ein Gesetz dieser Welt, langsamere Moleküle oder keine Erklärung, siehe [13.4](#leben) |
 
 <a id="weltenbau"></a>
 ## 13. Weltenbau: Gesetze dieses Universums
@@ -450,6 +451,7 @@ Eigener Abschnitt seit 8. Dezember 2026 (Wunsch des Spielers): was in dieser Wel
 - **Schwerkraft:** Bei der Standardgröße Kopernikus ist Grünhafen mit Erddichte eine Erde bei der 1000-fachen Gravitationskonstante (Frage 10). Alles ist klein und dicht, Monde und Ringmonde sind teils viel dichter als Eisen.
 - **Licht:** c = 300 km/s ([13.1](#licht)).
 - **Die Sonne** ist ein kompakter glühender Körper ohne Fusion, ihre Energiequelle ein Rätsel ([13.2](#sonne)).
+- **Zeit:** Die Spielzeit ist die echte Zeit (entschieden 8. Dezember 2026, [13.3](#zeit)).
 - **Drehsinn:** Die Bahnen laufen von Norden (−y) aus gesehen gegen den Uhrzeigersinn, die Planeten drehen sich meist mit. **Grünhafen ist eine Anomalie** und dreht sich rückwärts (Frage 12, [Drehung](#drehung)).
 - **Ringfels und seine Monde:** Schäferhunde, ein Lückenmond, ein Dunstmond mit Methanseen wie Titan (0.6.24).
 - **Weltblatt** (geplant): die Konstanten und Dichten an einer Stelle, mit einem Test, der Schwerkraft, Fluchtgeschwindigkeiten, Umlaufzeiten und Temperaturen nachrechnet.
@@ -484,7 +486,7 @@ Entschieden am 8. Dezember 2026.
 <a id="zeit"></a>
 ### 13.3 Zeit
 
-Offen (Frage 19). Bei Kopernikus dauert ein Jahr auf Grünhafen 59 min, ein Sonnentag 19,9 min, ein Jahr auf Ringfels 19 h. Zwei Möglichkeiten:
+**Entschieden am 8. Dezember 2026: Die Spielzeit ist die echte Zeit, für die Biologie gibt es keinen Zeitraffer.** Es gilt der erste Punkt unten. Die Abwägung bleibt zum Nachlesen stehen. Bei Kopernikus dauert ein Jahr auf Grünhafen 59 min, ein Sonnentag 19,9 min, ein Jahr auf Ringfels 19 h. Zwei Möglichkeiten:
 
 - **Die Spielzeit ist die echte Zeit.** Dann gelten die Zahlen, wie sie sind: 9,81 m/s², bei Erddichte die 1000-fache Gravitationskonstante (Frage 10). Die Wesen leben in sehr schnellen Rhythmen, die Jahreszeiten wechseln alle Viertelstunde.
 - **Die Spielzeit ist gerafft** (die Welt läuft f-mal langsamer, als man spielt). Dann gilt, was der Spieler vermutet hat (8. Dezember 2026): **Die Schwerkraft ist in Wahrheit f²-mal kleiner.** Bahnen und Fallen sehen im Spiel gleich aus, aber in Weltsekunden dauert alles f-mal länger, und eine Beschleunigung ist Weg durch Zeit zum Quadrat. Rechnung dazu:
@@ -492,17 +494,40 @@ Offen (Frage 19). Bei Kopernikus dauert ein Jahr auf Grünhafen 59 min, ein Sonn
   - Der Preis: Dann ist auch alles, was man im Spiel sieht, 31,6-mal schneller als in der Welt. Der Astronaut, der in einer Sekunde einen Schritt macht, bräuchte in seiner Welt eine halbe Minute; eine Flamme, ein Sprung, das Fahrwerk, alles im Zeitraffer. Für Bahnen stört das nicht, für alles am Boden schon.
   - Ein Mittelweg (wie KSP, das nichts erklärt): Die Welt ist, wie sie aussieht, und das Rätsel ihrer Gesetze (dichte kleine Körper, die seltsame Sonne) gehört zum Weltenbau.
 - Die Antwort bestimmt die Biologie (13.4), die Uhren im Spiel und das Weltblatt.
+- **Zum Zählen:** Ein Erdjahr sind 8 900 Jahre auf Grünhafen (Umläufe von 59 min), 26 Mio. Sonnentage und 17,5 Mio. Drehungen. Eine Milliarde Erdjahre sind also knapp 9 Billionen Umläufe. Merkur hat in 4,6 Mrd. Jahren etwa 19 Mrd. Umläufe hinter sich, Grünhafen bräuchte das 470-Fache. Das System muss dafür weit genug auseinander liegen; im Spiel laufen die Bahnen auf Schienen und sind ohnehin stabil.
 
 <a id="leben"></a>
 ### 13.4 Leben: Biologie von Grünhafen und Exobiologie
 
-Nur Überlegungen (8. Dezember 2026), nichts entschieden.
+Überlegungen vom 8. Dezember 2026. Entschieden ist nur: echte Zeit (13.3), und **der Anzug wird nicht umgebaut**. Das Wesen im Anzug passt in den heutigen Körperbau.
+
+**Folgerungen aus Größe, Zeit und Schwerkraft** (Überlegung, aus Sicht der Evolutionsbiologie):
+- **Grünhafen ist eine Insel.** Bei Kopernikus hat er etwa 400 km² Land, so viel wie die Insel Komodo oder Barbados. Wie viele Arten ein Gebiet trägt, wächst grob mit der vierten Wurzel der Fläche: etwa ein Fünfundzwanzigstel der Arten des Erdlands. Auf Inseln gilt die **Inselregel**: Große Tiere werden kleiner (Zwergelefanten auf Sizilien und Malta), kleine größer (der Komodowaran ist auf 390 km² das größte Raubtier). Erwartung für Grünhafen: Pflanzenfresser bis zu einigen hundert Kilogramm, Räuber bis zu einigen zehn Kilogramm, keine Riesen.
+- **Der Rhythmus wird zu schnell, um ihm zu folgen.** Tag 20 min, Jahr 59 min. Meere und Böden gleichen so schnelle Wechsel fast aus: kaum Unterschied zwischen Tag und Nacht, kaum Jahreszeiten, das Klima hängt fast nur von Breite und Höhe ab. Das ähnelt den Tropen, und die sind auf der Erde die artenreichsten und stabilsten Gebiete. Kleine, schnelle Wesen (Einzeller, Insekten, Blüten, die sich jeden Tag öffnen) folgen dem Takt; große mitteln ihn weg. Sie blühen und vermehren sich das ganze Jahr, schlafen in vielen kurzen Stücken und kennen keinen Winterschlaf und keine Wanderung der Jahreszeiten. Augen müssen alle zehn Minuten zwischen hell und dunkel wechseln.
+- **Lebensdauer:** Sie hängt an Körpergröße und Gefahren, nicht an der Länge des Tages. Auf Inseln mit wenig Räubern leben Tiere eher länger und bekommen weniger Junge (Inselsyndrom). Kürzer wird das Leben also nicht. Die Wesen sind nur im Schnitt kleiner, und kleinere leben kürzer.
+- **Klimazonen sind zusammengedrückt.** Vom Äquator zum Pol sind es 10 km, Schnee liegt auf wenigen hundert Metern Höhe. Übergänge zwischen Lebensräumen liegen überall, und an solchen Übergängen ist die Vielfalt am größten. Das passt zum Ziel: **mehr Interessantes pro Quadratkilometer**.
+- **Einschläge sind sanft.** Im System bewegt sich alles mit einigen hundert m/s statt mit 20 km/s wie auf der Erde. Ein Einschlag bringt pro Kilogramm etwa ein Tausendstel der Energie, ein Massenaussterben durch Einschläge ist kaum möglich. Das stützt ein altes, stabiles, dichtes Ökosystem, anders als bei Kerbin.
+- **Leben reist zwischen den Körpern.** Grünhafens Fluchtgeschwindigkeit ist 353 m/s, eine Umlaufbahn 250 m/s. Jeder größere Einschlag wirft Gestein in den Raum, das bei Nachbarn landet. Lithopanspermie ist hier fast sicher, viel leichter als zwischen Erde und Mars. Folgen: Das Leben im System hat einen gemeinsamen Ursprung (gleiche Bausteine, gleiche Händigkeit, ähnlicher Code), es kann älter sein als Grünhafen selbst und muss sich dort nicht schnell entwickeln. Das System ist ein **Archipel**: Jeder Körper ist eine Insel, die immer wieder neue Siedler bekommt, und das hält die Vielfalt hoch. Zwischen Sternen ist es viel schwerer, aber über lange Zeit denkbar.
+- **Verträglichkeit hat zwei Seiten:** Was ähnlich gebaut ist, kann man vielleicht essen, es kann aber auch krank machen. Das ist ein Grund für Quarantäne nach der Rückkehr und ein Lockruf für die Wissenschaft.
+- **Leben zwischen den Körpern** (Weltraumwale): Es bräuchte Licht (die Sonne), Stoff (Gürtel, Ringe) und einen Weg, sich zu vermehren. Am ehesten in den Ringen von Ringfels: Brocken mit Belag wie Flechten, die Brocken kaum bremsen. Große Wesen im freien Raum bleiben Fantasie, als seltener Fund aber reizvoll.
 
 - **Wer steckt im Anzug?** Der Spieler kann sich noch nicht entscheiden. Wichtig ist das, weil ein besserer Anzug ohnehin einen abnehmbaren Helm nahelegt, und dann sieht man das Wesen. Richtungen, die zur Welt passen:
   - **Amphibisch:** Grünhafen hat Meere und Wälder, eine Lebensform zwischen Wasser und Land; große Augen, glatte Haut. Erklärt den Namen „Hafen“.
   - **Gefiedert, leicht gebaut:** bei 9,81 m/s² eher nicht fliegend, aber mit Resten davon; passt zum Fliegen als Kern des Spiels.
   - **Weichtierartig (wie Kraken):** viele Greifarme, klug, ungewöhnlich; schwer in einen Anzug mit zwei Beinen zu bringen.
   - **Pflanzenhaft oder pilzartig:** lebt vom Licht der rätselhaften Sonne; passt zu ihrem Rätsel ([13.2](#sonne)), wirkt aber fremd.
-  - Für das Spiel zählt: Es muss in den heutigen Körperbau passen (zwei Beine, zwei Arme, aufrecht) oder der Anzug wird neu gebaut. Der kurze Tag (Frage 19) passt zu Wesen mit kurzem Schlaf.
+  - **Entschieden:** Es passt in den heutigen Körperbau (zwei Beine, zwei Arme, aufrecht, Größe des Anzugs); der Anzug wird nicht umgebaut. Der kurze Tag passt zu Wesen mit kurzem Schlaf in vielen Stücken.
 - **Exobiologie:** Leben auf anderen Körpern und im All als Lockruf zum Erkunden ([1a](#seele), [stufen/erkundung.md](stufen/erkundung.md)). Plätze, die sich anbieten: Dämmers Methanseen (Leben in flüssigem Methan, wie es für Titan diskutiert wird), die warmen Ränder der Lavaseen auf Glutstein, unter dem Eis von Frostkern bei den Geysiren, im Staub der Ringe. Funde könnten Module freischalten (Frage 1).
+- **Die Luft dürfte nicht halten** (gefunden am 8. Dezember 2026, offene Frage 20). Bei 9,81 m/s² und 6,35 km Radius ist die Fluchtgeschwindigkeit 353 m/s. Stickstoff bei 15 °C hat aber eine Wärmegeschwindigkeit um 400–500 m/s. Der Planet würde seine Luft in Stunden verlieren, und zwar bei jeder Wahl der Zeit. Kerbin hält seine Luft, weil er hundertmal größer ist. Möglichkeiten: ein weiteres Gesetz dieser Welt (wie die Energie der Sonne, ein Rätsel und Forschungsziel); oder Moleküle, die sich hier etwa dreißigmal langsamer bewegen, dann wäre aber auch der Schall nur gut 10 m/s schnell; oder gar keine Erklärung, wie bei KSP. Dazu gehört auch die Höhe: Bei Erdschwere wäre die Luft wie auf der Erde erst nach Kilometern dünn und kalt, auf Grünhafen liegt Schnee schon nach wenigen hundert Metern.
 - **Brechung und Luft** gehören halb hierher: wie dicht die Luft auf den Körpern wirklich ist, entscheidet über Refraktion, Planetenschein im Dunst und das Wetter (Wolken).
+
+<a id="gesellschaft"></a>
+### 13.5 Die Gesellschaft der Raumfahrer
+
+Überlegung vom 8. Dezember 2026 (Wunsch des Spielers), nichts entschieden.
+
+- **Ziel:** Das Volk, das die Raketen baut, hat das dichte Ökosystem nicht verdrängt. Es lebt stabil und mit viel Achtung vor der Natur, nicht ganz ohne Streit.
+- **Was die Physik dazu beiträgt:** Eine Umlaufbahn kostet nur 250 m/s, eine Rakete braucht kaum mehr Treibstoff als ihr eigenes Gewicht. Raumfahrt braucht hier keine riesige Industrie, keine langen Lieferketten und keine Massenfertigung; eine kleine, geschickte Gesellschaft schafft sie. Rohstoffe liegen auf den Monden, im Gürtel und in den Ringen und sind billig zu erreichen. Abbau und schmutzige Arbeit können den Planeten verlassen.
+- **Was die Fläche verlangt:** 400 km² Land tragen ohne Zufuhr eher Zehntausende als Millionen. Eine kleine Bevölkerung ist Voraussetzung, keine Wahl.
+- Welche Ordnung so eine Gesellschaft hat (der Spieler denkt an Syndikalismus, also Betriebe in der Hand der Arbeitenden), legt die Physik nicht fest. Klein, verteilt, ohne lange Lieferketten: Damit kommen mehrere Ordnungen gut aus. Das ist eine Frage der Geschichte, nicht der Gesetze dieser Welt.
+
