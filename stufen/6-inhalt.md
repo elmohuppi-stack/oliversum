@@ -19,6 +19,7 @@ Stand: 8. Dezember 2026. Kurzer Plan und Stand für Stufe 6 aus [plan.md](../pla
 4. **Asteroidengürtel**, dicht, mit Instancing.
 5. **Gelände im Worker**, danach größere Außenplaneten und ✅ **Ringfels** mit Ringen und vier Monden (0.6.24). Gasplaneten später.
 6. ✅ **Tag und Nacht** mit echter Drehung (vorgezogen, 0.6.21).
+7. **Wunschliste vor dem Ende der Browserversion** (8. Dezember 2026): Fehler (Achsneigung, Astronaut auf dem Falken, Astronaut auf der Karte und im Zeitraffer), kleine Wünsche, Weltraumcenter mit mehreren Flugkörpern, Welt, Mobil. Steht in [plan.md](../plan.md#wunschliste), Abschnitt 10.
 
 ## Teil 1: Monde und Kiesel
 
@@ -224,6 +225,7 @@ Entschieden am 8. Dezember 2026 (der Spieler: „Norden auf −y, Tageslänge 1 
 - **Spielstände:** Version 3. Ältere Stände kommen aus einer Welt ohne Drehung; sie werden beim Laden mit der Stellung des Körpers gedreht, ein gelandetes Schiff steht danach auf demselben Fleck.
 - **Generator (0.6.22):** Monde gebunden; Planeten mit einem Tag von 30 min bis 3 h bei Kopernikus (gleich verteilt im Verhältnis), jeder siebte rückwärts, die Achse meist bis 30° geneigt (kleine Neigungen häufiger), jeder zehnte liegt auf der Seite (60–98°), Richtung der Neigung zufällig. Eigenes Schloss „Drehung“ und Regler im Entwickler-Panel.
 - **Norden** bleibt bei einem rückwärts drehenden Körper auf der Seite des Bahnpols (wie bei der Venus), der Boden zieht dann nach Westen der Navball.
+- **Fehler (gemeldet 8. Dezember 2026):** Die Eiskappen liegen nicht an den Drehpolen, die Neigung sieht nach Taumeln aus; die Oberfläche muss mit der Achse gekippt werden, siehe [Wunschliste](../plan.md#wunschliste).
 - **Offen:** Kiesel bei Schiffen in seiner Nähe prüfen; ob 22 m/s am Äquator beim Landen stören (Landeplatz trifft man jetzt „im Flug“).
 
 ## Teil 5: Ringfels mit Ringen und Monden (0.6.24)

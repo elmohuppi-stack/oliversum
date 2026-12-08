@@ -1,6 +1,6 @@
 # Oliversum – Plan
 
-Stand: 8. Dezember 2026 (Version 0.6.25). Dieses Dokument hält fest, was entschieden ist, wie das Spiel aufgebaut wird und in welcher Reihenfolge es entsteht. Es wird mit jeder Ausbaustufe fortgeschrieben. Einzelheiten zu den Stufen stehen in `stufen/`, hier nur die Linie.
+Stand: 8. Dezember 2026 (Version 0.6.25; Wunschliste und Weltenbau eingeplant). Dieses Dokument hält fest, was entschieden ist, wie das Spiel aufgebaut wird und in welcher Reihenfolge es entsteht. Es wird mit jeder Ausbaustufe fortgeschrieben. Einzelheiten zu den Stufen stehen in `stufen/`, hier nur die Linie.
 
 ## Inhalt
 
@@ -9,8 +9,6 @@ Stand: 8. Dezember 2026 (Version 0.6.25). Dieses Dokument hält fest, was entsch
 - [2. Entscheidungen](#entscheidungen)
 - [3. Maßstab und System](#massstab) · [Standard-System](#standard-system) · [Kopernikus](#kopernikus) · [Innen klein, außen groß](#innen-aussen) · [Ringe und Gürtel](#guertel)
 - [4. Schwerkraft und Bahnen](#bahnen) · [Karte](#karte) · [Flughilfen](#flughilfen)
-- [4a. Lichtgeschwindigkeit und Schwarze Löcher](#licht)
-- [4b. Die Sonne ist kein gewöhnlicher Stern](#sonne)
 - [5. Schiff und Flugmodell](#schiff) · [Delta-v](#delta-v) · [Steuerung](#steuerung)
 - [6. Oberflächen](#oberflaechen)
 - [7. Spielmodi und Multiversum-Generator](#generator)
@@ -19,6 +17,7 @@ Stand: 8. Dezember 2026 (Version 0.6.25). Dieses Dokument hält fest, was entsch
 - [10. Ausbaustufen](#stufen)
 - [11. Prüfen](#pruefen)
 - [12. Offene Fragen](#fragen)
+- [13. Weltenbau: Gesetze dieses Universums](#weltenbau) · [Licht](#licht) · [Sonne](#sonne) · [Zeit](#zeit) · [Leben](#leben)
 
 <a id="idee"></a>
 ## 1. Idee
@@ -90,7 +89,7 @@ Alle Zahlen sind Startwerte und werden beim Spielen nachgestimmt.
 
 | Größe | Wert |
 |---|---|
-| Sonne | Radius 5 000 m, GM = 5,64 · 10⁸ m³/s² (kein gewöhnlicher Stern, [Abschnitt 4b](#sonne)) |
+| Sonne | Radius 5 000 m, GM = 5,64 · 10⁸ m³/s² (kein gewöhnlicher Stern, [Abschnitt 13.2](#sonne)) |
 | Planeten | Radius 1 000–3 000 m, Oberflächenschwerkraft 5–12 m/s² |
 | Monde, Kometen, Brocken | Radius 300–800 m und kleiner, Schwerkraft auch weit unter 5 m/s² (Kiesel 0,7 m/s², Wanderer 0,1 m/s²) |
 | Bahnneigung | Grünhafens Bahn ist die Bezugsebene. Glutstein 3,5°, Dünenkamm 1,5°, Frostkern 2,5° (seit 0.6.20): ein kleiner Ebenenwechsel beim Flug, höchstens einige Kilometer neben der Ebene, die Einflussbereiche trifft man trotzdem. Der Wanderer ist 29° geneigt, die Brocken bis 1,4°. Umlaufsinn: alle Bahnen laufen von +y aus gesehen im Uhrzeigersinn; Norden ist −y (seit 0.6.21), von dort aus laufen die Bahnen gegen den Uhrzeigersinn; Grünhafen dreht sich dagegen (Anomalie, seit 0.6.23). |
@@ -106,7 +105,7 @@ Alle Zahlen sind Startwerte und werden beim Spielen nachgestimmt.
 
 | Körper | Art | Radius | Bahn | Besonderheit |
 |---|---|---|---|---|
-| Sonne | kompakter Glutkörper | 5 000 m | – | leuchtend, zu nah heran beschädigt das Schiff; woher die Energie kommt, ist ein Rätsel ([4b](#sonne)) |
+| Sonne | kompakter Glutkörper | 5 000 m | – | leuchtend, zu nah heran beschädigt das Schiff; woher die Energie kommt, ist ein Rätsel ([13.2](#sonne)) |
 | Glutstein | Vulkanplanet | 1 100 m | 18 km, 3,5° geneigt | Lavaseen, drei Vulkane, rauchige Atmosphäre |
 | Grünhafen | Heimatplanet | 2 600 m | 42 km, Bezugsebene | 9,81 m/s² (seit 0.6.20, vorher 9: bei Kopernikus mit Erddichte genau die 1000-fache Gravitationskonstante). Meere, Wälder, Berge, Landeplatz mit Tankstation, Wohnkuppeln, Antenne |
 | Kiesel | Mond von Grünhafen | 550 m | 12 km um Grünhafen | Kraterlandschaft, 0,7 m/s² (gebaut 0.6.0; seit 0.6.17 näher und schwerer, sein Einflussbereich misst 1,2 km, siehe [stufen/6-inhalt.md](stufen/6-inhalt.md)) |
@@ -182,35 +181,6 @@ Stand 0.6.20 (Grünhafen 9,81 m/s²; die Flüge gerechnet ohne den Ebenenwechsel
 - *Ziel-Anzeige* (Outer Wilds): um das Zielsymbol Balken und Zahlen für die eigene Bewegung relativ zum Ziel nach links/rechts und oben/unten, dazu die Annäherung.
 - *Autopilot* (R) wie in Outer Wilds: beschleunigen, gleiten, bremsen, vor dem Ziel anhalten. Er plant, als gäbe es keine Schwerkraft. Seitliche Abweichung gleicht er nur beim Beschleunigen aus; beim Gleiten korrigiert er nicht, beim Bremsen nur entlang der Sichtlinie. Drift durch die Sonne bleibt also bei der Ankunft übrig. Liegt ein Körper auf der Linie, startet er nicht.
 - *Zeitraffer* (Komma, Punkt) in zwei Arten wie in KSP. **Physik-Zeitraffer** 2×–4×: mehr Physikschritte je Bild, geht auch mit Schub, in der Luft, nah am Boden und im Schweben (seit 0.6.8). **Bahn-Zeitraffer** 5×, 25×, 100×, 1000×: nur ohne Schub, nicht im Schweben und nicht in der Atmosphäre; er hält beim Wechsel des Einflussbereichs, vor der Atmosphäre, nah am Boden, bei einer nahen Begegnung mit dem Ziel und 10 s vor einem Manöver.
-
-<a id="licht"></a>
-## 4a. Lichtgeschwindigkeit und Schwarze Löcher
-
-Entschieden am 7. Dezember 2026.
-
-
-- Das Licht ist hier viel langsamer als in Wirklichkeit: **c = 300 km/s**, einstellbar (im System-Datenformat).
-- **Im Standard-System spürt man das nicht.** Quer durchs System braucht das Licht unter 1 s, der Falke schafft mit vollem Tank 0,4 % von c. c wirkt erst bei Reisen zu anderen Sternen und an Schwarzen Löchern.
-- **Was c bewirkt:**
-  - **Zeitdehnung:** Nahe c vergeht an Bord weniger Zeit als daheim, die Heimat verändert sich während der Reise (offene Frage 3).
-  - **Höchstgeschwindigkeit:** Nichts wird schneller als c.
-  - **Verzögerung:** Signale und Bilder ferner Sterne kommen verspätet an.
-  - **Größe Schwarzer Löcher:** Der Schwarzschild-Radius ist r = 2·GM/c². Bei unserer Sonne wären das gut 1 cm. Ein Schwarzes Loch mit 1 km Radius bräuchte etwa die 80 000-fache Masse der Sonne.
-- **Haken:**
-  - Für Fahrt nahe c braucht es einen eigenen Sternenantrieb, etwa 250-mal mehr Δv als der Falke heute hat.
-  - Nahe an einem Schwarzen Loch stimmen Kepler-Bahnen nicht mehr. Dort braucht es ein eigenes Schwerkraftmodell, etwa das Paczyński-Wiita-Potential, wie es Spiele oft nutzen.
-  - Beides kommt mit den Sternreisen, nicht vorher.
-
-<a id="sonne"></a>
-## 4b. Die Sonne ist kein gewöhnlicher Stern
-
-Entschieden am 8. Dezember 2026.
-
-
-- Grob überschlagen: Ein Fusionsstern kann bei keiner Wahl der Gravitationskonstante so klein sein wie unsere Sonne. Stärkere Schwerkraft macht Planeten mit Erdschwere winzig (bei 1000-facher Konstante hätte die Erde 12,7 km Durchmesser), Sterne schrumpfen aber viel weniger: Ein sonnenähnlicher Stern hätte dann etwa 20 000 km Radius, das 3 500-fache eines solchen Planeten.
-- Unsere Sonne hat nur etwa die 9-fache Masse von Grünhafen und wäre bei 1000-facher Konstante mit etwa 16 000 kg/m³ dichter als Eisen.
-- **Entscheidung:** Sie ist ein kompakter, sehr dichter, glühender Körper, kein Fusionsstern. Woher ihre Energie kommt, ist ein Rätsel und ein Forschungsziel: Wer ihre Masse und Dichte misst, merkt, dass etwas nicht stimmt.
-- **Als Nächstes dazu:** ein Weltblatt mit den festgelegten Konstanten und Dichten, abgesichert durch einen Test, der Schwerkraft, Fluchtgeschwindigkeiten, Umlaufzeiten und Temperaturen nachrechnet. Die Messungen im Spiel stützen sich darauf.
 
 <a id="schiff"></a>
 ## 5. Schiff und Flugmodell
@@ -391,8 +361,37 @@ Jede Stufe bekommt vor dem Bauen einen eigenen, kurzen Plan.
    5. ✅ **System als Daten und Generator als Werkzeug** (neu geordnet am 7. Dezember 2026): Ein System ist reine Daten (Körper, Parameter, Seed). Dazu ein Entwickler-Panel mit Reglern, Schlössern je Parameter, einem Würfel-Knopf und der Prüfung auf unmögliche Systeme. Kein Hauptmenü, keine schematische Ansicht, kein Anmalen. Plan: [stufen/3-5-system-als-daten.md](stufen/3-5-system-als-daten.md).
 4. ✅ **Treibstoff** (7. Dezember 2026): Masse, Schub und Verbrauch in der Spec, Tank mit etwa 1 200 m/s (seit 0.6.16: 1 900 m/s), Raketengleichung, Anzeige, luftatmender Antrieb automatisch je nach Luft, Auftanken auf dem Landeplatz daheim, Einstellung für endlosen Treibstoff. Plan und Messwerte: [stufen/4-treibstoff.md](stufen/4-treibstoff.md).
 5. ✅ **Astronaut zu Fuß, mit Jetpack** (vorgezogen, 7. Dezember 2026): Ein- und Aussteigen (gelandet und im All), Gehen und Springen auf der Kugel mit Griff je nach Schwerkraft, Wände ab 0,5 m, Jetpack mit 150 m/s aus dem Schiffstank, 1. und 3. Person mit X. Feinere Detailstufen fürs Gelände wandern in Stufe 6 (dort seit 0.6.10). Plan und Stand: [stufen/5-astronaut.md](stufen/5-astronaut.md). Teil 2 (0.5.2): Astronaut als starrer Körper, der umfällt und aufsteht, Zusammenstöße mit dem Falken und zwischen Schiffen, Unterbau für mehrere Schiffe. 0.5.3: Die Triebwerke drehen sich rundum in 1 s je halbe Drehung und schieben vor, zurück, hoch und runter. Kleine Steuerdüsen mit Flammen übernehmen Seitenschub und Drehen. 0.5.4: Klappen an Flügeln und Leitwerk drehen in der Luft kostenlos, ein RCS-Knopf neben dem Navball schaltet die Steuerdüsen ab. 0.5.5: Außenflügel sitzen an den Gondeln und drehen mit (Auftrieb, Widerstand, Form), halbe Drehung in 0,5 s, auch im Schweben spürbar.
-6. **Inhalt des Standard-Systems** (das Wichtigste, in Arbeit, Plan und Stand: [stufen/6-inhalt.md](stufen/6-inhalt.md); 0.6.0: Monde und Kiesel): innen kleine Monde (Kiesel, zum Abhüpfen), außen größere Planeten (vorher Gelände im Worker), Ringfels mit Ringen (gebaut 0.6.24), ein dichter Asteroidengürtel, Wanderer. Orte als Lockrufe, Logbuch der Orte. Tag und Nacht mit der Drehung der Planeten (gebaut in 0.6.21). **Entschieden (7. Dezember 2026):** Orte und Logbuch wandern hinter die Module. Erst geht Stufe 6 ohne sie weiter, danach kommt ein kleiner Test mit einem fest eingebauten Instrument, siehe [stufen/erkundung.md](stufen/erkundung.md). **Eingeschoben (7. Dezember 2026, 0.6.6): Planetenwerkstatt und Fernbild** vor dem Asteroidengürtel, weil alle weiteren Körper davon profitieren. Die Werkstatt ist vorerst ein Werkzeug zum Entwickeln. Später soll sie ein Editor für den Spieler werden, auch in der Live-Version, nach dem Mittelweg: Regler über die Schichten, dazu einzelne Dinge setzen (eine Kette hierhin, ein Krater dorthin), nur für das Standard-System. Das hat keine Eile. **Eingeschoben (8. Dezember 2026, 0.6.10–0.6.11): Nahansicht** vor dem Asteroidengürtel: Gleiten statt Ploppen, Detail pro Bildpunkt, schärfere Ränder (siehe [Abschnitt 6](#oberflaechen)). Danach der Gürtel (gebaut in 0.6.12), außerdem das **Weltblatt** ([4b](#sonne)).
-7. **Module für den Falken:** Tanks, Triebwerke, Scanner; Masse, Schwerpunkt und Trägheit als Summe der Teile.
+6. **Inhalt des Standard-Systems** (das Wichtigste, in Arbeit, Plan und Stand: [stufen/6-inhalt.md](stufen/6-inhalt.md); 0.6.0: Monde und Kiesel): innen kleine Monde (Kiesel, zum Abhüpfen), außen größere Planeten (vorher Gelände im Worker), Ringfels mit Ringen (gebaut 0.6.24), ein dichter Asteroidengürtel, Wanderer. Orte als Lockrufe, Logbuch der Orte. Tag und Nacht mit der Drehung der Planeten (gebaut in 0.6.21). **Entschieden (7. Dezember 2026):** Orte und Logbuch wandern hinter die Module. Erst geht Stufe 6 ohne sie weiter, danach kommt ein kleiner Test mit einem fest eingebauten Instrument, siehe [stufen/erkundung.md](stufen/erkundung.md). **Eingeschoben (7. Dezember 2026, 0.6.6): Planetenwerkstatt und Fernbild** vor dem Asteroidengürtel, weil alle weiteren Körper davon profitieren. Die Werkstatt ist vorerst ein Werkzeug zum Entwickeln. Später soll sie ein Editor für den Spieler werden, auch in der Live-Version, nach dem Mittelweg: Regler über die Schichten, dazu einzelne Dinge setzen (eine Kette hierhin, ein Krater dorthin), nur für das Standard-System. Das hat keine Eile. **Eingeschoben (8. Dezember 2026, 0.6.10–0.6.11): Nahansicht** vor dem Asteroidengürtel: Gleiten statt Ploppen, Detail pro Bildpunkt, schärfere Ränder (siehe [Abschnitt 6](#oberflaechen)). Danach der Gürtel (gebaut in 0.6.12), außerdem das **Weltblatt** ([13.2](#sonne)).
+<a id="wunschliste"></a>
+   **Wunschliste vor dem Ende der Browserversion** (vom Spieler, 8. Dezember 2026; erst gedacht, noch nichts gebaut). **Entscheidung dazu:** Stufe 7 (Module) wird wahrscheinlich der Auslöser für den Umzug ([Browser oder Godot](#godot)); die letzte Version 7.x ist dann auch die letzte Browserversion, danach ändert sich dort wenig. Darum soll die Browserversion vorher alles haben, was gut spielbar macht. Vorschlag für die Reihenfolge, die kleinen Dinge zuerst, damit sie nicht liegen bleiben:
+   - **A. Fehler**
+     - **Achsneigung sieht nach Taumeln aus** (seit 0.6.21, mein Fehler): Das Gelände wurde mit Polen auf ±y gebaut (Eiskappen, Klima nach y), die Drehachse danach um 22,5° gekippt. Der Drehpol liegt deshalb neben der Eiskappe, wie ein Nordpol in Kanada. Richtig: das Körpersystem selbst kippen, also die Oberfläche mit ihren Polen auf die Achse legen (Drehung = Kippung, danach Drehung um die Achse). Folgen: Basis und Landeplätze wandern mit (neu prüfen, ob die Basis auf 14° Nord bleiben soll), Spielstände Version 4, Navball und Karte prüfen.
+     - **Astronaut steht nach dem Taumeln unter dem Falken auf** statt auf ihm, wo er lag: Das Aufstehen sucht offenbar nur den Boden des Planeten, nicht das, worauf er liegt.
+     - **Astronaut fehlt auf der Karte:** kein Symbol, keine Vorhersage seiner Bahn (wichtig für Jetpack-Flüge um Kiesel).
+     - **Astronaut nur mit Physik-Zeitraffer:** Ohne Schub auf einer Bahn soll er wie das Schiff in den Bahn-Zeitraffer können.
+   - **B. Kleine Wünsche**
+     - **Einstellung „Glanz“** an und aus (offene Frage 13: welcher Glanz genau).
+     - **Weltraumhafen 45° im Uhrzeigersinn drehen** (von oben gesehen); Startbahn und Platz müssen danach wieder eben liegen.
+     - **Flammenfarben:** eine für den sparsamen luftatmenden Betrieb in der Atmosphäre, eine für den Raketenbetrieb. Vorschlag: luftatmend blassblau und fast durchsichtig (wie ein Düsentriebwerk), Rakete orange-weiß.
+     - **Karte: eigene Symbole und Farben je Körper.** Die Symbole gibt es seit den Stil-Mockups in `mockups/js/symbols.js` (Sonne, Glutstein, Grünhafen, Kiesel, Dünenkamm, Frostkern, Ringfels, Wanderer). Im Spiel waren sie nie, gelöscht wurde also nichts; sie wurden nur nie übernommen. Neue Körper brauchen eigene: Monde, Brocken, Dämmer, Landestationen, Schiffe, Astronaut. Kringel und Bahnen in der Farbe des Körpers.
+     - **Karte: Ziel durch Klick auf den Körper**, die Knöpfe „Ziel“ in der Liste oben links fallen weg (die Liste kann bleiben, zum Finden; oder sie fällt ganz weg, offene Frage 14).
+   - **C. Mehrere Flugkörper und das Weltraumcenter**
+     - **Start im Weltraumcenter:** Das Spiel beginnt dort. Man wählt ein Fahrzeug (zuerst nur den Falken, später mehr und selbst gebaut), es wird auf dem Platz oder der Startbahn erzeugt. Im Pausenmenü führt ein Knopf zurück ins Weltraumcenter; die geflogenen Fahrzeuge bleiben, wo sie sind (wie in KSP).
+     - **Alle Flugkörper und alle Landestationen auf der Karte**, alle als Ziel wählbar, auch der Astronaut.
+     - **Wechseln zwischen steuerbaren Flugkörpern** mit den Tasten rechts neben P: auf deutscher Tastatur Ü und +, auf englischer [ und ]. Das ist dieselbe Taste (der Code `BracketLeft` / `BracketRight`), eine Belegung deckt beide ab. Gesteuert wird immer nur einer; die anderen fliegen auf Schienen (Bahn), gelandete schlafen.
+     - Braucht: Spielstände mit vielen Fahrzeugen (Version 4 oder 5), Fahrzeuge fern vom Spieler nur auf der Bahn (wie KSP: physikalisch nur in der Nähe), Zusammenstöße zwischen Schiffen gibt es schon (0.5.2).
+   - **D. Welt**
+     - **Weltenbau** als eigener Abschnitt: [13](#weltenbau) (gemacht).
+     - **Namensgeber-Modus** (Einstellung): Nur die nächsten, größten, wichtigsten Körper haben Namen und Symbole, alle anderen zeigen ein graues Fragezeichen. Wer einen Körper aus der Nähe beobachtet oder besucht, darf ihm einen Namen geben, der bleibt. Ohne den Modus haben alle größeren Körper vorgegebene Namen. Passt zu „Wissen als Lockruf“ ([1a](#seele)) und zu den versteckten Brocken. Offene Frage 15.
+     - **Planetenschein:** Die Tagseite eines nahen Körpers beleuchtet die Nachtseite des anderen (Grünhafen über Kiesel, Ringfels über Dämmer und seinen Ringmonden). Günstig: ein zusätzliches Licht aus Richtung des Nachbarn, Stärke nach Albedo, Größe am Himmel und Phase.
+     - **Astronomische Refraktion:** Nahe am Horizont hebt die Luft Sonne und Sterne an und plattet die Sonne ab. Ehrlich gerechnet ist das bei uns fast nicht zu sehen: Die Ablenkung am Horizont wächst etwa mit √(2πR/H) (R Radius, H Skalenhöhe). Bei der Erde ist der Faktor 69, bei Grünhafen (Kopernikus, H = 1,1 km) nur 6, also wären es bei erdähnlicher Luft etwa 0,05° statt 0,57°. Sichtbar wird sie nur bei sehr dichter Luft (Dämmer?) oder als bewusste Übertreibung. Offene Frage 16.
+     - **Atmosphäre, die mit der Skalenhöhe exponentiell dünner wird:** Für die Physik ist das schon so (Dichte = e^(−Höhe/Skalenhöhe), `airDensity`), mit einer harten Obergrenze bei `top`, wo nur noch 0,3 % übrig sind. Offen ist, ob es um das Bild geht (Himmelsfarbe, Dunst, Saum) oder um die Obergrenze. Offene Frage 17.
+     - **Wolken:** zuerst als Schicht (Textur auf einer Kugel über dem Boden, mit Schatten), Wolken mit Volumen sind teuer ([Grenzen](#grenzen)).
+     - **Mehr Bodenfeatures, Kollision mit Bäumen und Steinen** (für Schiff und Astronaut; in „Mein Planet“ sind Bäume fest). Braucht ein Raster der Bäume und Steine nahe am Spieler.
+     - **Äußere Planeten** hinter Ringfels, mit einem Gasplaneten (entschieden: später als eigener Körper). Flüge dorthin dauern bei Kopernikus viele Stunden: der Zeitraffer muss dafür gut sein. Frage 7.
+     - **Biologie von Grünhafen und Exobiologie:** im Weltenbau ([13.4](#leben)), zuerst Überlegungen, keine Entscheidung.
+   - **E. Mobil:** Spielen im Browser auf Telefon und Tablet: Touch-Steuerung (zwei virtuelle Sticks, Knöpfe für Schub und Modus), Karte mit Gesten, kleinere Grafik-Stufen. Groß, aber für die letzte Browserversion wertvoll, weil man sie per Link teilt. Ob am Ende oder früher, offene Frage 18.
+7. **Module für den Falken:** Tanks, Triebwerke, Scanner; Masse, Schwerpunkt und Trägheit als Summe der Teile. Wahrscheinlich der Auslöser für den Umzug, siehe Wunschliste oben.
 8. **Stationen, Rohstoffe, Herstellung**, Aufträge als Beiwerk.
 9. **Später:** Hauptmenü mit Systemliste, Trennung von Standard und Multiversum, schematische Bau-Ansicht, Oberfläche anmalen, ferne Sterne als Inseln mit Reisen langsamer als das Licht, eigene Basen, freier Schiffbau aus Teilen.
 
@@ -411,13 +410,79 @@ Jede Stufe bekommt vor dem Bauen einen eigenen, kurzen Plan.
 |---|---|---|
 | 1 | Was wächst am meisten: Können, Schiff oder Wissen? | Vorschlag: Können führt, das Schiff wächst mit, Wissen als Lockruf. Seit 7. Dezember 2026 schalten Funde passende Module frei, also treibt Wissen das Schiff. Neuer Vorschlag: „Können bringt dich hin, Wissen schaltet frei, das Schiff wächst mit.“ Noch nicht endgültig entschieden. |
 | 2 | Wie groß ist der Tank? | 1 900 m/s seit 8. Dezember 2026 (vorher 1 200 m/s), siehe Frage 11; ~450 m/s wäre „knapp ein Nachbarplanet“, ~750 m/s „hin und zurück“ |
-| 3 | Was kostet die Reise zu anderen Sternen, damit die Entfernung zählt? | offen: kein Rückweg, nur das Mitgenommene, die Heimat verändert sich. Mit c = 300 km/s und Zeitdehnung (Abschnitt 4a) bekommt „die Heimat verändert sich“ eine physikalische Grundlage. |
+| 3 | Was kostet die Reise zu anderen Sternen, damit die Entfernung zählt? | offen: kein Rückweg, nur das Mitgenommene, die Heimat verändert sich. Mit c = 300 km/s und Zeitdehnung (Abschnitt 13.1) bekommt „die Heimat verändert sich“ eine physikalische Grundlage. |
 | 4 | Wie reist man zu anderen Sternen, langsamer als das Licht? | offen; erst wenn das Standard-System spielbar ist |
 | 5 | Wie klein dürfen Monde und Asteroiden werden, und darf ihre Schwerkraft unter 5 m/s² fallen? | **ja** (7. Dezember 2026): Kiesel hat 0,7 m/s² (seit 0.6.17, vorher 0,4), der Jetpack bringt in die Umlaufbahn |
 | 6 | Astronaut in der Ich-Perspektive oder von außen? | **beides**, X wechselt (7. Dezember 2026) |
 | 7 | Wie groß werden die äußeren Planeten? | offen; über 3 km Radius erst nach dem Gelände-Umbau (Kacheln im Worker) |
 | 8 | Soll der Jetpack auf Grünhafen abheben (wie Outer Wilds) oder nur auf leichteren Körpern (wie KSP)? | vorerst KSP: 8 m/s² gegen 9,81 m/s² auf Grünhafen, der Heimatplanet gehört dem Schiff |
 | 9 | Wo liegen Asteroidengürtel und Ringfels? | **entschieden (8. Dezember 2026):** Ringfels liegt außerhalb des Gürtels. Mit den Planeten wanderte der Gürtel später am selben Tag auf 183–193 km, Ringfels damit auf etwa 290 km. |
-| 10 | Welche Gravitationskonstante und welche Dichten gelten in dieser Welt? | offen; kommt mit dem Weltblatt ([4b](#sonne)). **Anker seit 0.6.20:** Grünhafen hat 9,81 m/s²; bei der Standardgröße Kopernikus (12,7 km breit) ist das mit Erddichte genau die 1000-fache Konstante. Bei „Groß“ (2 600 m) wäre Grünhafen mit 1000-facher Konstante etwa 13 500 kg/m³ dicht, mit Erddichte bräuchte es etwa die 2 450-fache. |
+| 10 | Welche Gravitationskonstante und welche Dichten gelten in dieser Welt? | offen; kommt mit dem Weltblatt ([13.2](#sonne)). **Anker seit 0.6.20:** Grünhafen hat 9,81 m/s²; bei der Standardgröße Kopernikus (12,7 km breit) ist das mit Erddichte genau die 1000-fache Konstante. Bei „Groß“ (2 600 m) wäre Grünhafen mit 1000-facher Konstante etwa 13 500 kg/m³ dicht, mit Erddichte bräuchte es etwa die 2 450-fache. |
 | 11 | Wie viel Treibstoff hat der Falke bei Kopernikus (damals „Test“)? | **entschieden (8. Dezember 2026):** 1 900 m/s (sparsamere Triebwerke statt mehr Treibstoff, Masse und Flugverhalten bleiben), dazu Landestationen mit Tank auf Dünenkamm und Frostkern. |
 | 12 | In welche Richtung drehen sich die Planeten, und wo ist Norden? | **entschieden (8. Dezember 2026), gebaut in 0.6.21:** Norden liegt auf −y. Alle Bahnen laufen von +y aus gesehen im Uhrzeigersinn, von Norden aus also gegen ihn, und die Planeten drehen sich meist im selben Sinn wie ihre Bahn: der Boden zieht nach Osten, die Sonne geht im Osten auf, wie auf der Erde. **Grünhafen ist seit 0.6.23 die Ausnahme** (Wunsch des Spielers, „Anomalie!“): rückwärts, die Sonne geht im Westen auf. Norden ist bei einem drehenden Körper das Ende seiner Achse auf der Seite des Bahnpols, auch wenn er rückwärts dreht (wie bei der Venus); die Navball zeigt Kompass und Kurs danach. |
+| 13 | Welcher Glanz soll abschaltbar sein? | offen: der Glanz der Sonne auf Wasser und Metall, das Leuchten der Lampen und der Sonne (Überstrahlen), oder alles zusammen |
+| 14 | Bleibt die Liste der Körper oben links in der Karte (nur ohne die Ziel-Knöpfe), oder fällt sie ganz weg? | offen; Vorschlag: sie bleibt zum Finden, ein Klick darauf wählt die Ansicht, ein Klick auf den Körper das Ziel |
+| 15 | Welche Körper haben im Namensgeber-Modus von Anfang an Namen? | offen; Vorschlag: die Sonne, Grünhafen, Kiesel und alles, was man von Grünhafen mit bloßem Auge als Scheibe sieht |
+| 16 | Refraktion ehrlich (kaum zu sehen) oder bewusst übertrieben? | offen, siehe Wunschliste D |
+| 17 | Was ist mit der logarithmischen Atmosphäre gemeint: das Bild oder die Physik? | offen; die Physik ist schon exponentiell, siehe Wunschliste D |
+| 18 | Mobil früh (dann muss jede neue Bedienung auch mit Touch gehen) oder am Ende? | offen; früh ist billiger, weil dann nichts nachgerüstet werden muss |
+| 19 | Ist die Spielzeit die echte Zeit dieser Welt? | offen, wichtig für die Biologie: Dann dauert ein Jahr auf Grünhafen bei Kopernikus 59 min und ein Tag 20 min. Oder ist sie gerafft wie in KSP, und die Welt rechnet in eigenen, längeren Tagen? Siehe [13.3](#zeit) |
+
+<a id="weltenbau"></a>
+## 13. Weltenbau: Gesetze dieses Universums
+
+Eigener Abschnitt seit 8. Dezember 2026 (Wunsch des Spielers): was in dieser Welt gilt, warum, und was daraus folgt. Spielregeln stehen weiter oben, hier steht die Welt. Neue Festlegungen kommen hierher, auch die, die nur Überlegung sind; jeweils mit Datum und ob entschieden.
+
+**Was schon feststeht** (Kurzfassung, Einzelheiten in den Abschnitten):
+- **Schwerkraft:** Bei der Standardgröße Kopernikus ist Grünhafen mit Erddichte eine Erde bei der 1000-fachen Gravitationskonstante (Frage 10). Alles ist klein und dicht, Monde und Ringmonde sind teils viel dichter als Eisen.
+- **Licht:** c = 300 km/s ([13.1](#licht)).
+- **Die Sonne** ist ein kompakter glühender Körper ohne Fusion, ihre Energiequelle ein Rätsel ([13.2](#sonne)).
+- **Drehsinn:** Die Bahnen laufen von Norden (−y) aus gesehen gegen den Uhrzeigersinn, die Planeten drehen sich meist mit. **Grünhafen ist eine Anomalie** und dreht sich rückwärts (Frage 12, [Drehung](#drehung)).
+- **Ringfels und seine Monde:** Schäferhunde, ein Lückenmond, ein Dunstmond mit Methanseen wie Titan (0.6.24).
+- **Weltblatt** (geplant): die Konstanten und Dichten an einer Stelle, mit einem Test, der Schwerkraft, Fluchtgeschwindigkeiten, Umlaufzeiten und Temperaturen nachrechnet.
+
+<a id="licht"></a>
+### 13.1 Lichtgeschwindigkeit und Schwarze Löcher
+
+Entschieden am 7. Dezember 2026.
+
+- Das Licht ist hier viel langsamer als in Wirklichkeit: **c = 300 km/s**, einstellbar (im System-Datenformat).
+- **Im Standard-System spürt man das nicht.** Quer durchs System braucht das Licht unter 1 s, der Falke schafft mit vollem Tank 0,4 % von c. c wirkt erst bei Reisen zu anderen Sternen und an Schwarzen Löchern.
+- **Was c bewirkt:**
+  - **Zeitdehnung:** Nahe c vergeht an Bord weniger Zeit als daheim, die Heimat verändert sich während der Reise (offene Frage 3).
+  - **Höchstgeschwindigkeit:** Nichts wird schneller als c.
+  - **Verzögerung:** Signale und Bilder ferner Sterne kommen verspätet an.
+  - **Größe Schwarzer Löcher:** Der Schwarzschild-Radius ist r = 2·GM/c². Bei unserer Sonne wären das gut 1 cm. Ein Schwarzes Loch mit 1 km Radius bräuchte etwa die 80 000-fache Masse der Sonne.
+- **Haken:**
+  - Für Fahrt nahe c braucht es einen eigenen Sternenantrieb, etwa 250-mal mehr Δv als der Falke heute hat.
+  - Nahe an einem Schwarzen Loch stimmen Kepler-Bahnen nicht mehr. Dort braucht es ein eigenes Schwerkraftmodell, etwa das Paczyński-Wiita-Potential, wie es Spiele oft nutzen.
+  - Beides kommt mit den Sternreisen, nicht vorher.
+
+<a id="sonne"></a>
+### 13.2 Die Sonne ist kein gewöhnlicher Stern
+
+Entschieden am 8. Dezember 2026.
+
+- Grob überschlagen: Ein Fusionsstern kann bei keiner Wahl der Gravitationskonstante so klein sein wie unsere Sonne. Stärkere Schwerkraft macht Planeten mit Erdschwere winzig (bei 1000-facher Konstante hätte die Erde 12,7 km Durchmesser), Sterne schrumpfen aber viel weniger: Ein sonnenähnlicher Stern hätte dann etwa 20 000 km Radius, das 3 500-fache eines solchen Planeten.
+- Unsere Sonne hat nur etwa die 9-fache Masse von Grünhafen und wäre bei 1000-facher Konstante mit etwa 16 000 kg/m³ dichter als Eisen.
+- **Entscheidung:** Sie ist ein kompakter, sehr dichter, glühender Körper, kein Fusionsstern. Woher ihre Energie kommt, ist ein Rätsel und ein Forschungsziel: Wer ihre Masse und Dichte misst, merkt, dass etwas nicht stimmt.
+- **Als Nächstes dazu:** ein Weltblatt mit den festgelegten Konstanten und Dichten, abgesichert durch einen Test, der Schwerkraft, Fluchtgeschwindigkeiten, Umlaufzeiten und Temperaturen nachrechnet. Die Messungen im Spiel stützen sich darauf.
+
+<a id="zeit"></a>
+### 13.3 Zeit
+
+Offen (Frage 19). Bei Kopernikus dauert ein Jahr auf Grünhafen 59 min, ein Sonnentag 19,9 min, ein Jahr auf Ringfels 19 h. Entweder ist das die echte Zeit dieser Welt (dann leben die Wesen in sehr schnellen Rhythmen, Jahreszeiten wechseln alle Viertelstunde), oder die Spielzeit ist gerafft wie in KSP und die Welt hat eigene, längere Einheiten. Die Antwort bestimmt die Biologie und ob Uhren im Spiel „Tage“ zeigen.
+
+<a id="leben"></a>
+### 13.4 Leben: Biologie von Grünhafen und Exobiologie
+
+Nur Überlegungen (8. Dezember 2026), nichts entschieden.
+
+- **Wer steckt im Anzug?** Der Spieler kann sich noch nicht entscheiden. Wichtig ist das, weil ein besserer Anzug ohnehin einen abnehmbaren Helm nahelegt, und dann sieht man das Wesen. Richtungen, die zur Welt passen:
+  - **Amphibisch:** Grünhafen hat Meere und Wälder, eine Lebensform zwischen Wasser und Land; große Augen, glatte Haut. Erklärt den Namen „Hafen“.
+  - **Gefiedert, leicht gebaut:** bei 9,81 m/s² eher nicht fliegend, aber mit Resten davon; passt zum Fliegen als Kern des Spiels.
+  - **Weichtierartig (wie Kraken):** viele Greifarme, klug, ungewöhnlich; schwer in einen Anzug mit zwei Beinen zu bringen.
+  - **Pflanzenhaft oder pilzartig:** lebt vom Licht der rätselhaften Sonne; passt zu ihrem Rätsel ([13.2](#sonne)), wirkt aber fremd.
+  - Für das Spiel zählt: Es muss in den heutigen Körperbau passen (zwei Beine, zwei Arme, aufrecht) oder der Anzug wird neu gebaut. Der kurze Tag (Frage 19) passt zu Wesen mit kurzem Schlaf.
+- **Exobiologie:** Leben auf anderen Körpern und im All als Lockruf zum Erkunden ([1a](#seele), [stufen/erkundung.md](stufen/erkundung.md)). Plätze, die sich anbieten: Dämmers Methanseen (Leben in flüssigem Methan, wie es für Titan diskutiert wird), die warmen Ränder der Lavaseen auf Glutstein, unter dem Eis von Frostkern bei den Geysiren, im Staub der Ringe. Funde könnten Module freischalten (Frage 1).
+- **Brechung und Luft** gehören halb hierher: wie dicht die Luft auf den Körpern wirklich ist, entscheidet über Refraktion, Planetenschein im Dunst und das Wetter (Wolken).
