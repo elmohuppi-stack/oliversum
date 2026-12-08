@@ -149,6 +149,8 @@ export function parseSave(json: string): SaveGame {
 export function checkSave(g: SaveGame): void {
   if (!g || typeof g !== 'object' || typeof g.v !== 'number') throw new Error('Das ist kein Oliversum-Spielstand.');
   if (g.v > SAVE_VERSION) throw new Error('Der Spielstand ist von einer neueren Version des Spiels.');
+  // the size "Test" became "Kopernikus" (8.12.2026)
+  if ((g.size as string) === 'test') g.size = 'kopernikus';
   if (!(g.size in SIZE_SCALE)) throw new Error('Unbekannte Planetengröße im Spielstand.');
   if (g.system !== undefined) checkSystemData(g.system);
   const w = g.ship;

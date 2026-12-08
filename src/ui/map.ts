@@ -1,7 +1,8 @@
 // The map (key M): the whole system in true scale, seen from a camera that circles a focus. Small bodies
 // stay visible as rings with names (HTML on top of the canvas). Shows the planets' orbits and spheres of
 // influence, the predicted flight path, and, with a target, the closest approach: where the ship and
-// the target will be at that moment. Maneuver nodes (after KSP): a click on the path puts a node there;
+// the target will be at that moment. Maneuver nodes (after KSP): a click on the path offers a small button
+// "Manöverknoten erstellen" there, and only a click on that makes the node (so a stray click makes none);
 // six handles on the node pull the burn prograde/retrograde, normal/antinormal, radial in/out (the
 // further pulled, the faster it changes), the node itself can be dragged along the path, and a panel
 // sets the numbers exactly. The path after each node is drawn in its own colours.
@@ -15,7 +16,10 @@ import { setBurn, type ManeuverNode, type NodeInfo, type Plan } from '../orbit/m
 import type { Segment } from '../orbit/predict';
 import { BELT_IN, BELT_OUT, positionAt, type Body, type StarSystem } from '../systems/standard';
 import { orbitPoint, type Orbit } from '../systems/kepler';
+import type { FarMaps } from '../world/bakePool';
+import { globeMaterial } from '../world/globe';
 import { clamp } from '../world/noise';
+import { atmosphereRim } from '../world/sky';
 
 const COLOR: Record<string, number> = { sun: 0xffc860, home: 0x4f9a5a, glut: 0xb0482a, duene: 0xd09a5e, frost: 0xdde8f2, kiesel: 0x8f8b86, wanderer: 0x9fc8e0 };
 const SEG_COLOR = [0x5fe0ff, 0xffb04a, 0xc78bff, 0x9fffb0];
@@ -127,7 +131,13 @@ export class MapView {
   private fields: HTMLInputElement[] = [];
   private nodeHead!: HTMLDivElement;
   private down: { x: number; y: number } | null = null;
+  /** a click on the path offers a node there: its time, and where on the screen (the button stays put there) */
+  private offer: { t: number; x: number; y: number } | null = null;
+  private offerEl: HTMLDivElement;
   private moonRings: { ring: Object3D; parent: Body }[] = [];
+  /** the bodies' spheres, and their look once the far maps are baked: lit by the sun, with the atmosphere */
+  private globes = new Map<Body, Mesh>();
+  private looks: { body: Body; sun: Vector3; rim: ReturnType<typeof atmosphereRim> | null }[] = [];
 
   constructor(private sys: StarSystem, private onTarget: (b: Body | null) => void, canvas: HTMLElement, private api: NodeApi) {
     this.scene.background = new Color(0x02030a);
@@ -138,7 +148,9 @@ export class MapView {
     for (const b of [sys.sun, ...sys.bodies]) {
       const g = new Group();
       const mat = b === sys.sun ? new MeshBasicMaterial({ color: COLOR.sun }) : new MeshLambertMaterial({ color: COLOR[b.def.id] ?? 0x888888 });
-      g.add(new Mesh(new SphereGeometry(b.def.radius, 48, 32), mat));
+      const globe = new Mesh(new SphereGeometry(b.def.radius, 96, 64), mat);
+      g.add(globe);
+      this.globes.set(b, globe);
       if (b !== sys.sun) {
         g.add(circle(b.def.soi, 0x6a8aaa, 0.35, 128));
         if (b.def.atmosphere) g.add(circle(b.def.radius + (b.def.seaLevel ?? 0) + b.def.atmosphere.top, 0xff5a4a, 0.45, 96));
@@ -197,10 +209,17 @@ export class MapView {
       const hit = this.pick(e.clientX, e.clientY, 14);
       if (hit === null) {
         this.select(-1);
+        this.offer = null;
         return;
       }
-      this.addNode(hit);
+      // first only offer it: a node needs a second, deliberate click on the button
+      this.offer = { t: hit, x: e.clientX, y: e.clientY };
     });
+    // turning or zooming the map drops the offer
+    canvas.addEventListener('pointermove', (e) => {
+      if (this.down && Math.hypot(e.clientX - this.down.x, e.clientY - this.down.y) > 5) this.offer = null;
+    });
+    canvas.addEventListener('wheel', () => (this.offer = null), { passive: true });
     addEventListener('pointermove', (e) => {
       if (this.pull) {
         const h = this.pull, sc = this.handleScreen[h.h];
@@ -225,10 +244,46 @@ export class MapView {
       this.overlay.append(el);
       this.handleEls.push(el);
     });
+    this.offerEl = document.createElement('div');
+    this.offerEl.id = 'mapOffer';
+    this.offerEl.style.display = 'none';
+    const make = document.createElement('button');
+    make.textContent = '✚ Manöverknoten erstellen';
+    make.addEventListener('pointerdown', (e) => e.stopPropagation());
+    make.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (this.offer && this.offer.t > this.api.now() + 2) this.addNode(this.offer.t);
+      this.offer = null;
+    });
+    const no = document.createElement('button');
+    no.textContent = '✕';
+    no.title = 'Abbrechen';
+    no.addEventListener('click', (e) => {
+      e.stopPropagation();
+      this.offer = null;
+    });
+    this.offerEl.append(make, no);
+    this.overlay.append(this.offerEl);
     this.nodePanel = document.createElement('div');
     this.nodePanel.id = 'mapNode';
     this.nodePanel.className = 'hidden';
     this.overlay.append(this.nodePanel);
+  }
+
+  /** the baked far look of a body: from now on it looks as from space (the maps belong to the terrain) */
+  setLook(b: Body, maps: FarMaps) {
+    const globe = this.globes.get(b);
+    if (!globe) return;
+    const mat = globeMaterial(b.def, maps);
+    (globe.material as MeshLambertMaterial).dispose();
+    globe.material = mat;
+    let look = this.looks.find((l) => l.body === b);
+    if (!look) {
+      const rim = b.def.atmosphere ? atmosphereRim(b.def, new Vector3(1, 0, 0)) : null;
+      if (rim) this.bodyMeshes.get(b)!.add(rim.mesh);
+      look = { body: b, sun: mat.uniforms.uSun.value, rim };
+      this.looks.push(look);
+    } else look.sun = mat.uniforms.uSun.value;
   }
 
   // ---------- maneuver nodes ----------
@@ -373,6 +428,13 @@ export class MapView {
   /** node markers, handles and panel; also turns the pulled handle into a change of the burn */
   private updateNodes(t: number, dt: number) {
     const nodes = this.api.nodes();
+    // the offered node: a small button where one clicked, gone once its time has passed
+    if (this.offer && this.offer.t <= t + 2) this.offer = null;
+    if (!this.offer) this.offerEl.style.display = 'none';
+    else {
+      this.offerEl.style.display = 'flex';
+      this.offerEl.style.transform = `translate(${this.offer.x}px, ${this.offer.y}px)`;
+    }
     if (this.sel >= nodes.length) this.select(nodes.length - 1);
     // markers
     nodes.forEach((n, k) => {
@@ -472,6 +534,7 @@ export class MapView {
   /** shows or hides the map; the list of bodies on the side is rebuilt each time */
   toggle(target: Body | null) {
     this.open = !this.open;
+    this.offer = null;
     this.overlay.classList.toggle('hidden', !this.open);
     document.body.classList.toggle('mapOpen', this.open);
     if (this.open) this.renderPanel(target);
@@ -579,6 +642,11 @@ export class MapView {
     // floating origin: the focus sits at the render origin
     this.root.position.copy(this.focusPos).negate();
     for (const [b, g] of this.bodyMeshes) g.position.copy(b.position);
+    // the sun sits at the origin of the system
+    for (const l of this.looks) {
+      l.sun.copy(l.body.position).negate().normalize();
+      l.rim?.setSun(l.sun);
+    }
     for (const m of this.moonRings) m.ring.position.copy(m.parent.position);
     this.camera.position.set(
       Math.cos(this.pitch) * Math.sin(this.yaw) * this.distance,

@@ -57,7 +57,7 @@ export const GROUPS: { title: string; actions: [Action, string][] }[] = [
       ['navRef', 'Navball: Bezug Bahn ⇄ Ziel'],
       ['warpUp', 'Zeitraffer schneller (bis 4× auch mit Schub und in der Luft)'],
       ['warpDown', 'Zeitraffer langsamer'],
-      ['alignNode', 'Aufs Manöver ausrichten an/aus (Knoten setzen: Klick auf die Bahn in der Karte)'],
+      ['alignNode', 'Aufs Manöver ausrichten an/aus (Knoten setzen: in der Karte auf die Bahn klicken, dann „Manöverknoten erstellen“)'],
     ],
   },
   {

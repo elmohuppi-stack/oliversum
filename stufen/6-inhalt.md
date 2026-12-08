@@ -132,7 +132,7 @@ Vier Schalter in den Einstellungen: Kamera waagerecht und senkrecht umkehren (gi
 ### Zwischendurch 0.6.9: Schiff im Zeitraffer unsichtbar
 
 - Fehler behoben: Wechselte das Schiff im Bahn-Zeitraffer den Einflussbereich, blieb es an den alten Körper gebunden gezeichnet, also weit weg und unsichtbar. Speichern und Laden half, weil das den Bezug neu setzt.
-- Die Zielangaben stehen jetzt rechts neben der Navball, die senkrechte Geschwindigkeit links. Der Platz rechts bleibt auch ohne Ziel frei, damit die Navball nicht springt; sie sitzt dadurch etwas weiter links.
+- Die Zielangaben standen danach rechts neben der Navball, die senkrechte Geschwindigkeit links. Seit 0.6.18 sitzt beides im Navball-Pult (siehe unten).
 
 ### Zwischendurch 0.6.10: Nahansicht, erster Schritt (Gleiten und Detail)
 
@@ -179,3 +179,15 @@ Brocken haben dieselbe Dichte wie Kiesel bis 0.6.16, die Schwerkraft wächst als
 - **Noch nicht:** Abbau, Ringfels.
 
 - Verworfen: beide Schwerkräfte zugleich ohne Vorhersage. Das hätte einen neuen Bodenkontakt gebraucht, Zeitraffer in der Nähe verhindert, und eine Bahn um den Brocken wäre nicht zu sehen gewesen.
+
+## Zwischendurch 0.6.18: Navball-Pult, Karte wie vom All, Knoten mit Bestätigung, Kopernikus
+
+Wünsche vom 8. Dezember 2026.
+
+- **Navball-Pult:** Navball, Anzeigen und Knöpfe in einem dunklen Gehäuse, modern, aber wie eingebaut. Knöpfe mit Lämpchen, die eingedrückt bleiben, solange etwas an ist. Um die Kugel ein Metallring, Kurs und Bahngeschwindigkeit in vertieften Feldern.
+  - Links der Kugel zwei Zeigerbögen nebeneinander (wie in KSP): außen die senkrechte Geschwindigkeit (Null in der Mitte, logarithmisch mit Strichen bei 1, 10, 100 und 1 000 m/s), innen der Schub (0 unten, voll oben). Rechts die gefühlte Beschleunigung, Skala bis 40 m/s² mit roter Zone ab 25, darunter die Zahl.
+  - Die Beschleunigung ist die, die man spürt: Änderung der Geschwindigkeit minus Schwerkraft, im Bezug des aktuellen Körpers. Am Landeplatz von Grünhafen zeigt sie 8,6 m/s², weil der Platz 130 m hoch liegt (dort genau die Schwerkraft); im freien Fall 0; mit vollem Schub im Flug etwa 25. Im Bahn-Zeitraffer zeigt sie 0, beim Wechsel des Einflussbereichs oder zwischen Schiff und Astronaut wird ein Bild übersprungen.
+  - Die senkrechte Geschwindigkeit als Zahl steht links oben im Pult, darunter die vier Knöpfe (Hinweise, Navball, SOS, RCS). Das Zielfeld erscheint nur mit Ziel, ganz links; das Pult wächst nach links, die Navball bleibt stehen.
+- **Karte:** Die Körper zeigen ihr Fernbild (Farbe und Relief aus denselben Würfeltexturen wie das Gelände aus der Umlaufbahn), von der Sonne beleuchtet, mit Nachtseite, Atmosphärensaum und glühender Lava. Bis die Fernbilder gebacken sind, bleiben sie einfarbig.
+- **Manöverknoten mit Bestätigung:** Ein Klick auf die Bahn zeigt an der Klickstelle einen kleinen Knopf „Manöverknoten erstellen“ (und ✕). Erst dessen Klick legt den Knoten an. Drehen oder Zoomen der Karte, ein Klick daneben oder das Verstreichen der Zeit verwirft das Angebot. Der Knopf bleibt an der Klickstelle stehen, statt mit der Bahn mitzuwandern, sonst ließe er sich bei schneller Bahn kaum treffen.
+- **Kopernikus:** Die Größe „Test“ heißt jetzt „Kopernikus“ (Name noch nicht ganz fest) und ist der Standard: oben in der Liste, Voreinstellung für neue Spiele. Alte Einstellungen und Spielstände mit „Test“ werden beim Laden umgestellt. Im Code bleiben die Hilfsfunktionen (`standardData()` und Co.) ohne Angabe bei „Groß“, weil die Physik-Tests dort festgelegt sind.

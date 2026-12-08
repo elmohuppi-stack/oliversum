@@ -54,7 +54,7 @@ export const defaultSettings = (): Settings => ({
   music: true,
   musicVolume: 0.35,
   bindings: { ...DEFAULT_BINDINGS },
-  planetSize: 'test',
+  planetSize: 'kopernikus',
   showNavball: true,
   showHints: false,
   cameraMode: 'chase',
@@ -81,6 +81,8 @@ export function loadSettings(): Settings {
     // the old free camera is the normal camera now (7.12.2026); 'free' is no mode any more
     if ((s.cameraMode as string) === 'free') s.cameraMode = 'normal';
     if (!CAMERA_MODES.includes(s.cameraMode as CameraMode)) delete s.cameraMode;
+    // the size "Test" became "Kopernikus" (8.12.2026)
+    if ((s.planetSize as string) === 'test') s.planetSize = 'kopernikus';
     return { ...d, ...s, bindings: { ...d.bindings, ...(s.bindings ?? {}) } };
   } catch {
     return d;

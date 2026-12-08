@@ -91,7 +91,7 @@ export interface ShipSpec {
 export const FALKE: ShipSpec = {
   name: 'Falke',
   // 1 900 m/s with the rocket: 507 s · g0 · ln(14 660 / 10 000). Raised from 1 200 m/s (isp 320) on 8.12.2026 for
-  // the size „Test“, by a better engine rather than more fuel: mass and handling stay as they were.
+  // the size „Kopernikus“, by a better engine rather than more fuel: mass and handling stay as they were.
   dryMass: 10000,
   fuelMass: 4660,
   isp: 507,

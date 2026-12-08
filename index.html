@@ -47,15 +47,32 @@
   #navDock { position: absolute; right: 18px; bottom: 22px; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
   #hintBox { padding: 8px 12px; max-width: 420px; max-height: 50vh; overflow: auto; }
   #keys { font-size: 11px; line-height: 1.6; opacity: .85; white-space: pre-line; }
-  .dockRow { display: flex; align-items: flex-end; gap: 8px; }
-  .dockBtns { display: flex; flex-direction: column; gap: 6px; }
-  .dockBtns button { pointer-events: auto; width: 30px; height: 30px; font: inherit; font-size: 15px; line-height: 1; color: #cfefff; background: rgba(2,10,18,.6); border: 1px solid rgba(120,200,255,.4); cursor: pointer; }
-  .dockBtns button:hover { border-color: #fff; }
-  .dockBtns button.on { color: #4fe3ff; border-color: #4fe3ff; }
-  .dockBtns #btnSos { font-size: 9px; letter-spacing: .5px; color: #ff7a6b; border-color: rgba(255,122,107,.6); }
-  .dockBtns #btnSos.armed { color: #fff; background: rgba(255,90,70,.55); border-color: #ff7a6b; }
-  .dockBtns #btnRcs { font-size: 9px; letter-spacing: .5px; color: #ffcc4d; border-color: rgba(255,204,77,.6); }
-  .dockBtns #btnRcs.on { color: #4fe3ff; border-color: #4fe3ff; }
+  /* the console: a dark housing with the navball, its gauges, the readouts and real-looking buttons */
+  #console { display: flex; align-items: center; gap: 12px; padding: 8px 14px 8px 12px; border-radius: 16px;
+    background: linear-gradient(180deg, #1b242d 0%, #10161c 55%, #0a0f14 100%);
+    border: 1px solid #2b3946; box-shadow: inset 0 1px 0 rgba(255,255,255,.09), inset 0 -2px 6px rgba(0,0,0,.5), 0 8px 22px rgba(0,0,0,.65); }
+  .dockLeft { display: flex; flex-direction: column; align-items: stretch; gap: 10px; align-self: center; }
+  .dockBtns { display: flex; gap: 7px; justify-content: center; }
+  .dockBtns button { position: relative; pointer-events: auto; width: 34px; height: 34px; padding-top: 5px; font: inherit; font-size: 14px; line-height: 1; color: #b8cbd8; cursor: pointer;
+    border-radius: 7px; border: 1px solid #05090d;
+    background: linear-gradient(180deg, #34424f 0%, #222d37 48%, #1a232b 52%, #141b22 100%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.16), inset 0 -1px 0 rgba(0,0,0,.6), 0 2px 0 #06090c, 0 3px 6px rgba(0,0,0,.55);
+    transition: transform .06s, box-shadow .06s; }
+  .dockBtns button:hover { color: #fff; }
+  .dockBtns button:active, .dockBtns button.on { transform: translateY(1px);
+    background: linear-gradient(180deg, #1d2730 0%, #18212a 100%);
+    box-shadow: inset 0 2px 4px rgba(0,0,0,.7), inset 0 -1px 0 rgba(255,255,255,.06), 0 1px 0 #06090c; }
+  .dockBtns button.on { color: #7fefff; text-shadow: 0 0 6px rgba(79,227,255,.7); }
+  /* a small lamp in each button: lit when on */
+  .dockBtns .led { position: absolute; left: 50%; top: 4px; width: 10px; height: 3px; margin-left: -5px; border-radius: 2px; background: #0a1014; box-shadow: inset 0 1px 1px rgba(0,0,0,.8); }
+  .dockBtns button.on .led { background: #4fe3ff; box-shadow: 0 0 6px #4fe3ff, 0 0 2px #bff7ff; }
+  .dockBtns #btnSos { font-size: 9px; letter-spacing: .5px; color: #ff8a7d; }
+  .dockBtns #btnSos .led { background: #2a0e0b; }
+  .dockBtns #btnSos.armed { color: #fff; background: linear-gradient(180deg, #7a2a22, #4a1712); }
+  .dockBtns #btnSos.armed .led { background: #ff5a46; box-shadow: 0 0 8px #ff5a46; }
+  .dockBtns #btnRcs { font-size: 9px; letter-spacing: .5px; color: #e8c766; }
+  .dockBtns #btnRcs.on { color: #ffd968; text-shadow: 0 0 6px rgba(255,204,77,.6); }
+  .dockBtns #btnRcs.on .led { background: #ffcc4d; box-shadow: 0 0 6px #ffcc4d; }
   #toast { position: absolute; left: 50%; top: 22%; transform: translateX(-50%); padding: 8px 18px; font-size: 14px; color: #4fe3ff; border-color: #4fe3ff; opacity: 0; transition: opacity .3s; }
   #toast.on { opacity: 1; }
   #toast.warn { color: #ffcc4d; border-color: #ffcc4d; }
@@ -69,11 +86,40 @@
   #retrograde { position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; border: 1px solid #ffcc4d; border-radius: 50%; display: none; }
   #retrograde::before, #retrograde::after { content: ''; position: absolute; left: 50%; top: 50%; width: 22px; height: 1px; margin: -0.5px 0 0 -11px; background: #ffcc4d; transform: rotate(45deg); }
   #retrograde::after { transform: rotate(-45deg); }
-  #navball { display: flex; flex-direction: column; align-items: center; gap: 4px; }
-  #navball .spd, #navball .head { font-size: 10px; padding: 2px 10px; background: rgba(2,10,18,.6); border: 1px solid rgba(120,200,255,.35); white-space: nowrap; }
-  #navball .spd { color: #4fe3ff; font-size: 11px; }
-  #navball.tgtMode .spd { color: #c78bff; border-color: #c78bff; }
-  #navball .ball { position: relative; width: 180px; height: 180px; border-radius: 50%; box-shadow: 0 0 0 2px rgba(120,200,255,.45), 0 0 18px rgba(0,0,0,.6); overflow: hidden; }
+  #navball { display: flex; flex-direction: column; align-items: center; gap: 0; }
+  /* small recessed displays above and below the ball */
+  #navball .spd, #navball .head, #navSide, #nTgt { background: linear-gradient(180deg, #02060a, #07111a); border: 1px solid #03070a; border-radius: 5px;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,.85), 0 1px 0 rgba(255,255,255,.07); }
+  #navball .spd, #navball .head { font-size: 10px; padding: 2px 10px; white-space: nowrap; position: relative; z-index: 1; }
+  #navball .spd { color: #4fe3ff; font-size: 11px; margin-bottom: -6px; }
+  #navball .head { margin-top: -6px; }
+  #navball.tgtMode .spd { color: #c78bff; }
+  #navball .ballWrap { position: relative; width: 296px; height: 220px; display: flex; align-items: center; justify-content: center; }
+  #navball .gauges { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
+  /* the ball sits in a metal ring */
+  #navball .ball { position: relative; width: 180px; height: 180px; border-radius: 50%; overflow: hidden;
+    box-shadow: 0 0 0 2px #05090c, 0 0 0 5px #3a4855, 0 0 0 6px #10171d, 0 0 6px 6px rgba(0,0,0,.55); }
+  #navball .ball::after { content: ''; position: absolute; inset: 0; border-radius: 50%; pointer-events: none; z-index: 3;
+    background: radial-gradient(ellipse 70% 45% at 38% 22%, rgba(255,255,255,.16), transparent 70%), radial-gradient(circle at 50% 50%, transparent 72%, rgba(0,0,0,.35) 100%); }
+  /* the gauges */
+  .gauges .gTrack { fill: none; stroke: #04080b; stroke-linecap: butt; }
+  .gauges .gFace { fill: none; stroke: url(#gFace); stroke-linecap: butt; }
+  .gauges .gFill { fill: none; stroke-linecap: butt; opacity: .55; }
+  .gauges .gFill.vs { stroke: #4fe3ff; }
+  .gauges .gFill.thr { stroke: #ffcc4d; }
+  .gauges .gFill.acc { stroke: #9fffb0; }
+  .gauges .gRed { fill: none; stroke: rgba(255,90,70,.28); }
+  .gauges .gTick { stroke: #d8e6ee; stroke-width: 1; }
+  .gauges .gLabel { fill: #8ea3b2; font: 8px ui-monospace, Menlo, monospace; }
+  .gauges .gArrow { fill: #4fe3ff; font: 7px ui-monospace, Menlo, monospace; opacity: .8; }
+  .gauges .gName { fill: #7f95a5; font: 8px ui-monospace, Menlo, monospace; letter-spacing: 1px; }
+  .gauges .gName.thr { fill: #c9a74a; }
+  .gauges .gNum { fill: #9fffb0; font: 10px ui-monospace, Menlo, monospace; }
+  .gauges .gNeedle line { stroke: #fff; stroke-width: 2.2; stroke-linecap: round; filter: drop-shadow(0 0 2px rgba(0,0,0,.9)); }
+  .gauges .gNeedle path { fill: #fff; }
+  .gauges .gNeedle.vs line, .gauges .gNeedle.vs path { stroke: #bff7ff; fill: #bff7ff; }
+  .gauges .gNeedle.thr line, .gauges .gNeedle.thr path { stroke: #ffe08a; fill: #ffe08a; }
+  .gauges .gNeedle.acc line, .gauges .gNeedle.acc path { stroke: #d6ffe0; fill: #d6ffe0; }
   #navball canvas { display: block; }
   #navball .nm, #navball .nc { position: absolute; left: 50%; top: 50%; width: 20px; height: 20px; margin: -10px 0 0 -10px; text-align: center; line-height: 20px; font-style: normal; display: none; text-shadow: 0 0 3px #000, 0 0 2px #000; }
   #navball .nm { font-size: 17px; }
@@ -94,13 +140,15 @@
   #tgtVel .nm { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); text-shadow: 0 0 3px #000; }
   #tgtVel .nm::before { content: '◇ '; }
   #hTarget { display: none; }
-  #navSide, #nTgt { align-self: center; padding: 6px 10px; background: rgba(2,10,18,.55); border: 1px solid rgba(120,200,255,.35); white-space: nowrap; }
-  #navSide { text-align: right; }
+  #navSide, #nTgt { align-self: center; padding: 6px 10px; white-space: nowrap; }
+  #navSide { text-align: right; align-self: stretch; }
   #navSide .k, #nTgt .k { font-size: 9px; opacity: .7; margin-top: 3px; }
   #navSide .k:first-child, #nTgt .k:first-child { margin-top: 0; }
   #navSide .v, #nTgt .v { font-size: 13px; font-variant-numeric: tabular-nums; line-height: 1.15; }
   /* right of the navball; keeps its place without a target, so the ball does not jump */
-  #nTgt { visibility: hidden; min-width: 150px; border-color: rgba(199,139,255,.45); }
+  #nTgt { min-width: 150px; position: relative; }
+  /* only with a target; it sits at the left end of the console, so the ball does not move */
+  #nTgt.empty { display: none; }
   #nTgt .v { color: #c78bff; }
   #nTgt .nName { color: #c78bff; opacity: 1; font-size: 10px; }
   body.mapOpen #reticle, body.mapOpen #prograde, body.mapOpen #retrograde, body.mapOpen #stick, body.mapOpen #targetMark, body.mapOpen #tgtVel, body.mapOpen #heat { display: none !important; }
@@ -135,6 +183,12 @@
   .mh.pro, .mh.retro { color: #ffd84d; }
   .mh.normal, .mh.anti { color: #e07bff; }
   .mh.radOut, .mh.radIn { color: #4fe3ff; }
+  /* a click on the path only offers a node; the dot marks the spot */
+  #mapOffer { position: absolute; left: 0; top: 0; gap: 4px; align-items: center; pointer-events: none; }
+  #mapOffer::before { content: ''; width: 10px; height: 10px; margin: 0 4px 0 -5px; border: 2px solid #4d9fff; border-radius: 50%; }
+  #mapOffer { margin-top: -7px; }
+  #mapOffer button { pointer-events: auto; font: inherit; font-size: 11px; padding: 3px 8px; color: #cfe6ff; background: rgba(2,10,18,.85); border: 1px solid #4d9fff; cursor: pointer; }
+  #mapOffer button:hover { background: rgba(77,159,255,.3); color: #fff; }
   #mapNode { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); pointer-events: auto; background: rgba(2,10,18,.8); border: 1px solid #4d9fff; padding: 8px 10px; font-size: 11px; display: grid; gap: 5px; }
   #mapNode .nhead { color: #8cc2ff; letter-spacing: .5px; }
   #mapNode .nrow { display: flex; align-items: center; gap: 4px; }
@@ -217,26 +271,28 @@
   <div id="retrograde"></div>
   <div id="navDock">
     <div id="hintBox" class="hidden"><div id="keys"></div></div>
-    <div class="dockRow">
-      <div class="dockBtns">
-        <button id="btnHints" title="Tastenhinweise auf/zu (H)">ⓘ</button>
-        <button id="btnNavball" class="on" title="Navball ein/aus">◉</button>
-        <button id="btnSos" title="Notruf: zurück zum Landeplatz daheim, mit einem neuen Falken. Fragt nach.">SOS</button>
-        <button id="btnRcs" class="on" title="Steuerdüsen (RCS) ein/aus. Aus: Nur die Klappen drehen das Schiff, kostenlos, aber nur in der Luft und mit Fahrt.">RCS</button>
-      </div>
-      <div id="navSide">
-        <div class="k">Vertikal</div><div class="v" id="nVs">0.0 m/s</div>
-      </div>
-      <div id="navball">
-        <div class="spd">Bahn · 0.0 m/s</div>
-        <div class="ball"><div class="nose"></div></div>
-        <div class="head">Kurs 000°</div>
-      </div>
-      <div id="nTgt">
+    <div class="dockRow" id="console">
+      <div id="nTgt" class="empty">
         <div class="k nName" id="nTName">Ziel</div>
         <div class="k">Abstand</div><div class="v" id="nTDist">–</div>
         <div class="k">Relativ · → nähert, ← entfernt</div><div class="v" id="nTRel">–</div>
         <div class="k">Nächste Annäherung</div><div class="v" id="nTApp">–</div>
+      </div>
+      <div class="dockLeft">
+        <div id="navSide">
+          <div class="k">Vertikal</div><div class="v" id="nVs">0.0 m/s</div>
+        </div>
+        <div class="dockBtns">
+          <button id="btnHints" title="Tastenhinweise auf/zu (H)"><i class="led"></i>ⓘ</button>
+          <button id="btnNavball" class="on" title="Navball ein/aus"><i class="led"></i>◉</button>
+          <button id="btnSos" title="Notruf: zurück zum Landeplatz daheim, mit einem neuen Falken. Fragt nach."><i class="led"></i>SOS</button>
+          <button id="btnRcs" class="on" title="Steuerdüsen (RCS) ein/aus. Aus: Nur die Klappen drehen das Schiff, kostenlos, aber nur in der Luft und mit Fahrt."><i class="led"></i>RCS</button>
+        </div>
+      </div>
+      <div id="navball">
+        <div class="spd">Bahn · 0.0 m/s</div>
+        <div class="ballWrap"><div class="ball"><div class="nose"></div></div></div>
+        <div class="head">Kurs 000°</div>
       </div>
     </div>
   </div>

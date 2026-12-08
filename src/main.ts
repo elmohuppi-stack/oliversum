@@ -30,7 +30,7 @@ import { lightness } from './ship/fuel';
 import { FALKE } from './ship/spec';
 import { ARCHETYPES } from './systems/archetypes';
 import { cometGlow } from './world/comet';
-import { bakeBody } from './world/bakePool';
+import { bakeBody, type FarMaps } from './world/bakePool';
 import { activeSystem, isStandard, loadLocks, olderStandard, sameSystem, saveOwnSystem, withSize } from './systems/active';
 import { buildSystem, setTime, standardData, standardSystem, type Body, type StarSystem } from './systems/standard';
 import { DevPanel } from './ui/devpanel';
@@ -186,11 +186,17 @@ async function start() {
   await nextFrame();
   const places = system.bodies.map((b) => buildPlace(b, k));
   for (const pl of places) world.add(pl.group);
-  // the far look (colour and light for every pixel from orbit), baked in workers, the home planet first
+  // the far look (colour and light for every pixel from orbit), baked in workers, the home planet first;
+  // the map shows the bodies with it too
+  const farLooks = new Map<Body, FarMaps>();
+  const onFar: { fn: ((b: Body, maps: FarMaps) => void) | null } = { fn: null };
   void (async () => {
     for (const pl of places) {
       try {
-        pl.terrain.setFar(await bakeBody(system.data, pl.body.def.id, pl.body.def.radius));
+        const maps = await bakeBody(system.data, pl.body.def.id, pl.body.def.radius);
+        pl.terrain.setFar(maps);
+        farLooks.set(pl.body, maps);
+        onFar.fn?.(pl.body, maps);
       } catch (e) {
         console.warn('Fernbild', pl.body.def.name, e);
       }
@@ -296,6 +302,8 @@ async function start() {
   const idle = noControls();
   let lastFly: FlyMode = 'hover';
   let acc = 0;
+  // the felt acceleration for the gauge: from the change of velocity minus gravity, in the current frame
+  const feel = { body: null as Body | null, craft: null as object | null, t: 0, vel: new Vector3(), value: 0, a: new Vector3() };
   let time = 0;
   let running = autostart;
 
@@ -320,6 +328,8 @@ async function start() {
     now: () => t,
     accel: () => FALKE.mainAccel * lightness(FALKE, ship.fuel),
   });
+  for (const [b, maps] of farLooks) map.setLook(b, maps);
+  onFar.fn = (b, maps) => map.setLook(b, maps);
   const navball = new Navball($('navball'));
   // navball and key hints, bottom right: each with a button and a key, remembered
   const btnNavball = $('btnNavball'), btnHints = $('btnHints');
@@ -1266,7 +1276,7 @@ async function start() {
         else if (aligning) {
           aligning = false;
           hud.toast('Ausrichten aus');
-        } else if (!nodes.length) hud.toast('Ausrichten: erst in der Karte einen Manöverknoten setzen (Klick auf die Bahn)', true);
+        } else if (!nodes.length) hud.toast('Ausrichten: erst in der Karte einen Manöverknoten setzen (Klick auf die Bahn, dann „Manöverknoten erstellen“)', true);
         else if (ship.mode === 'landed' || ship.mode === 'hover') hud.toast('Ausrichten: nur im Flug oder in Ganzkontrolle', true);
         else {
           apStop();
@@ -1538,7 +1548,27 @@ async function start() {
         }
       } else nodeMsg = `Manöver bei ${nx.body.def.name} in ${fmtTime(nx.t - t)}`;
     }
+    // felt acceleration (a G-meter): Δv/Δt minus gravity. Not across a change of frame or craft, and 0 in the
+    // time warp on rails, where nothing pushes. Standing on the ground it shows the gravity.
+    const craft = astro ?? ship;
+    if (warp) feel.value = 0;
+    else if (feel.body === curBody && feel.craft === craft && t - feel.t > 1e-4) {
+      const r2 = fPos.lengthSq(), gm = curBody.def.gm;
+      feel.a.copy(fVel).sub(feel.vel).divideScalar(t - feel.t).addScaledVector(fPos, gm / (r2 * Math.sqrt(r2)));
+      feel.value = feel.a.length();
+    }
+    if (t !== feel.t || feel.body !== curBody || feel.craft !== craft) {
+      feel.body = curBody;
+      feel.craft = craft;
+      feel.t = t;
+      feel.vel.copy(fVel);
+    }
+    const thrustShare = astro ? astro.thrust.length() / ASTRONAUT.jetAccel
+      : ship.thrust.length() / ((ship.mode === 'flight' ? FALKE.mainAccel : FALKE.hoverAccel) * lightness(FALKE, ship.fuel));
     if (settings.showNavball) navball.update({
+      vUp: fVel.dot(fPos.clone().normalize()),
+      thrust: thrustShare,
+      acc: feel.value,
       node: nodeMark,
       rot: astro ? astro.rot : ship.rot,
       pos: fPos,

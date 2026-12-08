@@ -7,10 +7,10 @@ import { normalize, randDir, rng } from './noise';
 import type { PlanetDef } from './types';
 
 // The renderer uses a logarithmic depth buffer; our own shaders must write the same depth.
-const LOGDEPTH_V = '#include <common>\n#include <logdepthbuf_pars_vertex>\n';
-const LOGDEPTH_VM = '\n#include <logdepthbuf_vertex>\n';
-const LOGDEPTH_F = '#include <logdepthbuf_pars_fragment>\n';
-const LOGDEPTH_FM = '\n#include <logdepthbuf_fragment>\n';
+export const LOGDEPTH_V = '#include <common>\n#include <logdepthbuf_pars_vertex>\n';
+export const LOGDEPTH_VM = '\n#include <logdepthbuf_vertex>\n';
+export const LOGDEPTH_F = '#include <logdepthbuf_pars_fragment>\n';
+export const LOGDEPTH_FM = '\n#include <logdepthbuf_fragment>\n';
 
 export function sun(radius: number): { group: Group; update(t: number): void } {
   const g = new Group();

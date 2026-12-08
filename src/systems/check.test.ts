@@ -25,8 +25,8 @@ describe('checking a system', () => {
     expect(by('frost').seaShare).toBe(0);
   });
 
-  it('works out the numbers at the size "Test", the likely standard (plan.md, without losses)', () => {
-    const r = checkSystem(standardData('test'));
+  it('works out the numbers at the size "Kopernikus", the standard (plan.md, without losses)', () => {
+    const r = checkSystem(standardData('kopernikus'));
     const by = (id: string) => r.derived.find((d) => d.id === id)!;
     expect(by('home').radius).toBeCloseTo(6350, 0);
     expect(by('home').vOrbit).toBeCloseTo(239, 0);

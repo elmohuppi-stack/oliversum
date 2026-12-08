@@ -28,6 +28,12 @@ const input = (name = 'Mein Flug') => ({
 });
 
 describe('saves', () => {
+  it('from before the size "Test" was called "Kopernikus" still load, at that size', () => {
+    const old = JSON.parse(JSON.stringify(makeSave(input()))) as Record<string, unknown>;
+    old.size = 'test';
+    expect(parseSave(JSON.stringify(old)).size).toBe('kopernikus');
+  });
+
   it('give back exactly the ship that was saved, through JSON', () => {
     const g = parseSave(JSON.stringify(makeSave(input())));
     const orig = flying();

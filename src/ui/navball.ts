@@ -6,6 +6,7 @@
 import {
   Matrix3, Matrix4, Mesh, OrthographicCamera, PlaneGeometry, Quaternion, Scene, ShaderMaterial, Vector3, WebGLRenderer,
 } from 'three';
+import { Gauges } from './gauges';
 
 const SIZE = 180;
 
@@ -70,6 +71,10 @@ export interface NavInput {
   label: string;
   /** direction of the next maneuver burn, or null */
   node: Vector3 | null;
+  /** for the gauges: vertical speed (m/s, relative to the body), thrust (0..1 of the most), felt acceleration (m/s²) */
+  vUp: number;
+  thrust: number;
+  acc: number;
 }
 
 export class Navball {
@@ -81,6 +86,7 @@ export class Navball {
   private compass: HTMLElement[] = [];
   private head: HTMLElement;
   private speed: HTMLElement;
+  private gauges = new Gauges();
   // scratch
   private east = new Vector3();
   private north = new Vector3();
@@ -98,6 +104,7 @@ export class Navball {
     this.renderer.setSize(SIZE, SIZE);
     const ball = root.querySelector('.ball') as HTMLElement;
     ball.prepend(this.renderer.domElement);
+    ball.before(this.gauges.el);
     this.mat = new ShaderMaterial({ uniforms: { uRot: { value: new Matrix3() } }, vertexShader: VERT, fragmentShader: FRAG, depthTest: false });
     this.scene.add(new Mesh(new PlaneGeometry(2, 2), this.mat));
     for (const [k, glyph, title] of MARKERS) {
@@ -181,5 +188,6 @@ export class Navball {
     this.head.textContent = `Kurs ${String(Math.round((hdg + 360) % 360)).padStart(3, '0')}° · Neigung ${pitch >= 0 ? '+' : ''}${Math.round(pitch)}°`;
     this.speed.textContent = `${n.label} · ${speed.toFixed(1)} m/s`;
     this.root.classList.toggle('tgtMode', n.targetMode);
+    this.gauges.update(n.vUp, n.thrust, n.acc);
   }
 }
