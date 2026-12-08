@@ -18,6 +18,7 @@ import type { Segment } from '../orbit/predict';
 import { BELT_IN, BELT_OUT, positionAt, type Body, type StarSystem } from '../systems/standard';
 import { orbitPoint, type Orbit } from '../systems/kepler';
 import type { FarMaps } from '../world/bakePool';
+import { SYMBOL_COLOR, symbolOf, symbolSvg, type SymbolKind } from './symbols';
 import { globeMaterial } from '../world/globe';
 import type { FieldSpec } from '../world/belt';
 import { ringDisk, type RingDisk } from '../world/ring';
@@ -128,6 +129,9 @@ export class MapView {
   private bodyMeshes = new Map<Body, Group>();
   private rings: { body: Body; disk: RingDisk }[] = [];
   private orbitRings = new Map<Body, Object3D>();
+  /** the symbol of every body (by what it is), and the SVG data URLs made from it */
+  private kinds = new Map<Body, SymbolKind>();
+  private symUrls = new Map<SymbolKind, string>();
   private paths: Line[] = [];
   private ghost: LineLoop;
   private overlay = document.getElementById('mapOverlay') as HTMLDivElement;
@@ -178,6 +182,10 @@ export class MapView {
     const light = new PointLight(0xffffff, 2.2, 0, 0);
     this.root.add(light);
     for (const b of [sys.sun, ...sys.bodies]) {
+      // its own symbol (8.12.2026): by what the body is, its orbit line in the same colour
+      const data = sys.data.bodies.find((x) => x.id === b.def.id);
+      const kind = symbolOf({ sun: b === sys.sun, archetype: b.def.archetype, home: b.def.refuel && !b.def.station, rings: !!data?.rings });
+      this.kinds.set(b, kind);
       const g = new Group();
       const mat = b === sys.sun ? new MeshBasicMaterial({ color: COLOR.sun }) : new MeshLambertMaterial({ color: COLOR[b.def.id] ?? 0x888888 });
       const globe = new Mesh(new SphereGeometry(b.def.radius, 96, 64), mat);
@@ -187,7 +195,7 @@ export class MapView {
         g.add(circle(b.def.soi, 0x6a8aaa, 0.35, 128));
         if (b.def.atmosphere) g.add(circle(b.def.radius + (b.def.seaLevel ?? 0) + b.def.atmosphere.top, 0xff5a4a, 0.45, 96));
         // a moon's orbit goes with its planet
-        const ring = orbitRing(b.orbit!, 0x3a5a7a, 0.55);
+        const ring = orbitRing(b.orbit!, SYMBOL_COLOR[kind], 0.55);
         this.root.add(ring);
         this.orbitRings.set(b, ring);
         if (b.parent && b.parent !== sys.sun) this.moonRings.push({ ring, parent: b.parent });
@@ -754,6 +762,18 @@ export class MapView {
     return l;
   }
 
+  /** sets the symbol of a kind on a label (the label's class list must carry "sym") */
+  private setSym(l: Label, kind: SymbolKind) {
+    if (l.el.dataset.sym === kind) return;
+    let url = this.symUrls.get(kind);
+    if (!url) {
+      url = `url("${symbolSvg(kind, SYMBOL_COLOR[kind])}")`;
+      this.symUrls.set(kind, url);
+    }
+    l.el.dataset.sym = kind;
+    l.el.style.setProperty('--sym', url);
+  }
+
   /** places a label at a point relative to the sun; hidden when behind the camera */
   private put(key: string, cls: string, helio: Vector3 | null, text = '') {
     const l = this.label(key, cls);
@@ -900,7 +920,9 @@ export class MapView {
         this.put(b.def.id, cls, null);
         continue;
       }
-      this.label(b.def.id, cls).el.className = 'mapLabel ' + cls;
+      const l = this.label(b.def.id, cls);
+      l.el.className = 'mapLabel ' + cls + ' sym';
+      this.setSym(l, this.kinds.get(b)!);
       this.put(b.def.id, cls, b.position, b.def.name);
     }
     // the one followed bright, the others paler; the astronaut has a round mark, ships a diamond
@@ -934,8 +956,11 @@ export class MapView {
         this.put(`end${i}`, 'mark event', s.points.at(-1)!.clone().add(anchor), `${endText} · in ${fmtTime(s.times.at(-1)! - t)}`);
       } else this.put(`end${i}`, 'mark', null);
     }
-    // a station as target has no label of its own: it gets one where it is
-    this.put('station', 'mark station target', target?.id.startsWith('station:') ? target.position : null, target?.name ?? '');
+    // a station as target has no label of its own: it gets one where it is, with the station's symbol
+    const st = this.label('station', 'mark station target sym');
+    st.el.className = 'mapLabel mark station target sym';
+    this.setSym(st, 'station');
+    this.put('station', 'mark station target sym', target?.id.startsWith('station:') ? target.position : null, target?.name ?? '');
     // target: where it is now (its own label) and where it will be at the closest approach; a body's
     // sphere of influence as a ghost there
     const a = plan?.approach;

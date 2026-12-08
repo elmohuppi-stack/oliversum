@@ -242,6 +242,10 @@
   .mapLabel.ship.target { opacity: 1; }
   .mapLabel.station::before { background: #c78bff; border-radius: 1px; transform: rotate(45deg); }
   .mapLabel.station span { color: #c78bff; }
+  /* the symbol of a kind (src/ui/symbols.ts) as the marker, in the colour of its kind; it replaces the plain ring,
+     the station's square and every other shape, and a target lights it up in violet */
+  .mapLabel.sym::before { content: ''; position: absolute; width: 20px; height: 20px; margin: -11px 0 0 -11px; border: none; border-radius: 0; box-shadow: none; transform: none; background: var(--sym) center / 20px 20px no-repeat; }
+  .mapLabel.sym.target::before { filter: drop-shadow(0 0 4px #c78bff); }
   #mapInfo { bottom: 160px; font-size: 11px; line-height: 1.6; opacity: .85; max-width: 300px; }
   /* maneuver nodes */
   .mapLabel.node { pointer-events: auto; cursor: grab; }

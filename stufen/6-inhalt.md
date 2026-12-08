@@ -416,6 +416,16 @@ Wunsch vom 8. Dezember 2026 (D, zweiter Punkt): „Weltraumhafen 45° im Uhrzeig
 - Die kleinen Steuerdüsen brennen immer Rakete und sind jetzt orange-weiß (vorher blassblau).
 - **Test:** `src/ship/flames.test.ts` (die zwei großen Flammen wechseln, Rot > Blau mit Rakete, Blau > Rot in der Luft, in der Luft klarer; die Düsen bleiben).
 
+## Zwischendurch 0.6.45: Eigene Symbole auf der Karte
+
+Wunsch aus D („Karte: eigene Symbole und Farben je Körper“).
+
+- **`src/ui/symbols.ts`:** die Zeichen aus `mockups/js/symbols.js` (Sonne, Heimat mit Kreuz, Vulkan, Wüste, Eis, Ringplanet, Mond, Komet) als SVG-Pfade auf 24×24, dazu neu: **Erde** (belebt ohne Heimat), **Brocken**, **Landestation** und **unbekannt** (Fragezeichen). `symbolSvg(kind, farbe)` macht daraus eine Data-URL (einmal je Art und Farbe gebaut), `symbolOf({ sun, archetype, home, rings })` wählt **nach dem, was der Körper ist** – so bekommen auch generierte Systeme ein Zeichen.
+- **Karte:** Die Marke eines Körpers ist sein Zeichen in der Farbe seiner Art (`--sym` als CSS-Hintergrund, Klasse `sym`), die **Bahnlinie** nimmt dieselbe Farbe mit halber Deckkraft, ein Ziel leuchtet violett (`filter: drop-shadow`). Die Landestation als Ziel bekommt das Stationszeichen. Schiffe, Astronaut und Marken behalten ihre Zeichen.
+- **Gefunden beim Einbauen:** Der Body-Loop setzte jedes Bild `el.className` neu und löschte so die `sym`-Klasse wieder; sie steht jetzt im Klassennamen selbst.
+- **Test:** `src/ui/symbols.test.ts` (Zeichen je Archetyp, Heimat gegen Erde, Ringe gewinnen, unbekannt → Fragezeichen, jede Art eine Farbe und eine gecachte Data-URL). Im Spiel geprüft: die Karte zeigt `home lava desert ice ringed comet rock moon … sun` und die Station.
+
+
 
 
 
