@@ -87,19 +87,49 @@ describe('astronaut', () => {
     expect(a.altitude).toBeGreaterThan(100);
 
     const b = standing(tiny);
-    // grip 1.2 · 0.05 m/s²: about 37 s to reach the orbital speed √(g·r) ≈ 2.2 m/s
+    // walking (4.5 m/s) is faster than the orbital speed √(g·r) ≈ 2.2 m/s
     run(b, tiny, 60, (i) => i.move.set(0, 0, 1));
     expect(b.onGround).toBe(false);
   });
 
-  it('on a small moon walking holds, but gripping is slow', () => {
+  it('on a small moon walking holds; the feet grip less, but he hardly slides', () => {
     const small = moon(240, 1.4);
     const a = standing(small);
-    run(a, small, 1, (i) => i.move.set(0, 0, 1));
-    // grip 1.2 · 1.4 m/s² for one second
-    expect(a.vel.length()).toBeLessThan(1.8);
+    run(a, small, 0.2, (i) => i.move.set(0, 0, 1));
+    // 25 · √(1.4 / 9.81) ≈ 9.4 m/s² for 0.2 s
+    expect(a.vel.length()).toBeLessThan(2.2);
     run(a, small, 6, (i) => i.move.set(0, 0, 1));
     expect(a.onGround).toBe(true);
+    // letting go, he stops within about half a second
+    run(a, small, 0.6);
+    expect(a.vel.length()).toBeLessThan(0.3);
+  });
+
+  it('on Grünhafen he stops from a run within a step', () => {
+    const p = gruenhafen('gross');
+    const a = standing(p);
+    run(a, p, 2, (i) => i.move.set(0, 0, 1));
+    expect(a.vel.length()).toBeGreaterThan(4.4);
+    const from = a.pos.clone();
+    run(a, p, 0.4);
+    expect(a.vel.length()).toBeLessThan(0.1);
+    expect(a.pos.distanceTo(from)).toBeLessThan(0.6);
+  });
+
+  it('skimming in fast over the ground, he does not land on his feet but tumbles and gets up', () => {
+    const p = gruenhafen('gross');
+    const a = standing(p);
+    const up = a.pos.clone().normalize();
+    const fwd = new Vector3(0, 0, 1).applyQuaternion(a.rot);
+    fwd.addScaledVector(up, -fwd.dot(up)).normalize();
+    a.pos.addScaledVector(up, 0.3);
+    a.vel.copy(fwd).multiplyScalar(20);
+    a.pose = 'air';
+    a.jet = 0;
+    const ev = run(a, p, 0.5);
+    expect(ev.some((e) => e.type === 'fell')).toBe(true);
+    run(a, p, 8);
+    expect(a.pose).toBe('stand');
   });
 
   it('a jump forward costs no jetpack; with the jetpack on, the move keys push', () => {

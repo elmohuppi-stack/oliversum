@@ -19,9 +19,15 @@ export const ASTRONAUT = {
   walk: 4.5,
   /** speed of a jump straight up, m/s: about a metre high on Grünhafen, onto the landing pad */
   jump: 4.5,
-  /** grip: most acceleration on the ground as a multiple of the local gravity, and at most this, m/s² */
-  grip: 1.2,
-  maxGrip: 15,
+  /**
+   * grip: how hard his feet speed him up or stop him, m/s² (a person stops from a run within a step, so
+   * hardly any sliding). Less on low gravity, by the square root of g / 9.81, but never under floorGrip
+   * of it: a game's mercy, else he would walk on a small moon as on ice.
+   */
+  grip: 25,
+  floorGrip: 0.35,
+  /** faster than this over the ground (landing or standing) he stumbles and tumbles, m/s */
+  trip: 7,
   /** steering in the air near the ground (a game's mercy, not physics): this share of the grip */
   airGrip: 0.15,
   /** jetpack: acceleration (m/s²) and how much delta-v a full pack holds (m/s) */
@@ -64,6 +70,8 @@ export const ASTRONAUT = {
    * like a wheel for ever, arms and legs do not (a roll of 4 m/s is down to a walk in about a second)
    */
   rollDamp: 2,
+  /** lying, the fastest he bounces up off the ground, m/s */
+  tumbleBounce: 1.5,
 };
 
 /** standing on his feet, in the air (jumping, falling or floating), lying, getting up */
@@ -297,6 +305,9 @@ export function stepAstronaut(a: Astronaut, inp: FootInput, p: PlanetDef, dt: nu
   return ev;
 }
 
+/** how hard the feet can push at this gravity, m/s² */
+const gripAt = (g: number) => ASTRONAUT.grip * Math.max(ASTRONAUT.floorGrip, Math.min(1, Math.sqrt(g / 9.81)));
+
 /** on his feet: walking with the grip gravity gives, the ground (or the ship) holds him up */
 function stand(a: Astronaut, inp: FootInput, p: PlanetDef, dt: number, ev: FootEvent[], solids: Solid[], jetUp: number) {
   upright(a.aim, up, a.rot);
@@ -312,6 +323,13 @@ function stand(a: Astronaut, inp: FootInput, p: PlanetDef, dt: number, ev: FootE
     }
   } else a.timer = 0;
 
+  // far faster over the ground than he can run (pushed, or down a slope with the jetpack): he stumbles
+  rel.copy(a.vel).sub(supVel);
+  if (rel.addScaledVector(up, -rel.dot(up)).length() > ASTRONAUT.trip) {
+    fall(a, ev, 0);
+    return;
+  }
+
   // the feet push against the ground (relative to what he stands on), as hard as gravity lets them
   fwd.set(0, 0, 1).applyQuaternion(a.rot);
   tangent(fwd, up);
@@ -321,7 +339,7 @@ function stand(a: Astronaut, inp: FootInput, p: PlanetDef, dt: number, ev: FootE
   vt.copy(a.vel).addScaledVector(up, -rel.dot(up));
   want.sub(vt);
   want.addScaledVector(up, -want.dot(up));
-  const lim = Math.min(ASTRONAUT.maxGrip, ASTRONAUT.grip * g.length()) * dt;
+  const lim = gripAt(g.length()) * dt;
   if (want.length() > lim) want.setLength(lim);
   a.vel.add(want);
   if (inp.jump) a.vel.addScaledVector(up, ASTRONAUT.jump);
@@ -402,8 +420,9 @@ function fall(a: Astronaut, ev: FootEvent[], speed: number) {
   const dir = dirV.copy(a.vel).addScaledVector(u, -a.vel.dot(u));
   if (dir.lengthSq() < 0.25) dir.set(0, 0, 1).applyQuaternion(a.rot).addScaledVector(u, -dir.dot(u));
   if (dir.lengthSq() < 1e-6) return;
-  // turning about up × dir tips the head towards dir
-  a.spin.addScaledVector(n.crossVectors(u, dir.normalize()), 2.5);
+  // turning about up × dir tips the head towards dir; the faster he goes, the harder he tumbles over
+  const fast = Math.min(3, 0.2 * dir.length());
+  a.spin.addScaledVector(n.crossVectors(u, dir.normalize()), 2.5 + fast);
 }
 
 /** getting up: from lying to standing, the feet stay where they are */
@@ -429,7 +448,7 @@ function tumble(a: Astronaut, inp: FootInput, p: PlanetDef, dt: number, ev: Foot
     right.crossVectors(fwd, up);
     want.copy(fwd).multiplyScalar(inp.move.z * ASTRONAUT.walk).addScaledVector(right, inp.move.x * ASTRONAUT.walk);
     want.sub(vt.copy(a.vel).addScaledVector(up, -a.vel.dot(up)));
-    const lim = Math.min(ASTRONAUT.maxGrip, ASTRONAUT.grip * g.length()) * ASTRONAUT.airGrip * dt;
+    const lim = gripAt(g.length()) * ASTRONAUT.airGrip * dt;
     if (want.length() > lim) want.setLength(lim);
     a.vel.add(want);
   }
@@ -492,6 +511,8 @@ function tumble(a: Astronaut, inp: FootInput, p: PlanetDef, dt: number, ev: Foot
     const vUp = rel.dot(up);
     rel.addScaledVector(up, -vUp).multiplyScalar(1 - k);
     a.vel.sub(rel);
+    // ... and they soak up the bounce: a spinning body would else throw itself up off the ground
+    if (vUp > ASTRONAUT.tumbleBounce) a.vel.addScaledVector(up, ASTRONAUT.tumbleBounce - vUp);
   }
 
   if (a.pose === 'air') {
@@ -499,7 +520,11 @@ function tumble(a: Astronaut, inp: FootInput, p: PlanetDef, dt: number, ev: Foot
     const bodyUp = tmp.set(0, 1, 0).applyQuaternion(a.rot);
     let flat = true;
     if (!feetSolid && !p.star) flat = slopeNormal(p, up, n).dot(up) > Math.cos(ASTRONAUT.maxSlope);
-    if (feetOnly && bodyUp.angleTo(up) < ASTRONAUT.maxTilt && worst < ASTRONAUT.fallSpeed && a.spin.length() < 2 && flat) {
+    // ... and not too fast over the ground: coming in skimming, he stumbles and tumbles
+    supportVel(a, supVel);
+    rel.copy(a.vel).sub(supVel);
+    const skim = rel.addScaledVector(up, -rel.dot(up)).length();
+    if (feetOnly && bodyUp.angleTo(up) < ASTRONAUT.maxTilt && worst < ASTRONAUT.fallSpeed && skim < ASTRONAUT.trip && a.spin.length() < 2 && flat) {
       a.pose = 'stand';
       a.spin.set(0, 0, 0);
       upright(a.aim, up, a.rot);
@@ -509,7 +534,7 @@ function tumble(a: Astronaut, inp: FootInput, p: PlanetDef, dt: number, ev: Foot
       a.pos.setLength(Math.max(a.pos.length(), sup.r));
       a.timer = 0;
       if (worst > 1.5) ev.push({ type: 'landed', speed: worst });
-    } else fall(a, ev, worst);
+    } else fall(a, ev, Math.max(worst, skim));
     return;
   }
 
