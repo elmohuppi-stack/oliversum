@@ -311,11 +311,15 @@ export class Menu {
           + 'Ein eigenes System ersetzt das Standard-System, bis du im Panel zurückschaltest. Die Planetengröße gilt dann für das eigene System.',
       }),
       el('h2', { textContent: 'Steuerung' }),
-      choice('Eingabe', s.inputMode, [['keyboard', 'Nur Tastatur'], ['mouse', 'Maus und Tastatur']], (v) => (s.inputMode = v)),
+      choice('Eingabe', s.inputMode, [['keyboard', 'Nur Tastatur'], ['mouse', 'Maus und Tastatur'], ['touch', 'Touch']], (v) => (s.inputMode = v)),
       el('p', {
         className: 'note',
         textContent: s.inputMode === 'mouse'
           ? 'Die Maus ist ein Steuerknüppel wie im Cockpit: Maus nach vorne drückt die Nase runter, zurückziehen hebt sie, seitlich rollt. Beim Schweben dreht die Maus das Schiff und fährt vor und zurück. Rechte Maustaste halten: umsehen.'
+          : s.inputMode === 'touch'
+          ? 'Für Telefon und Tablet, quer gehalten. Zwei Sticks: Beim Schweben wie bei einer Drohne, links drehen und steigen, rechts seitwärts und vorwärts. '
+            + 'Im Flug ist rechts der Steuerknüppel (nicken, rollen), links gieren, nach oben und unten die Schubstufe. In der Ganzkontrolle rechts nicken und rollen, links seitwärts und vorwärts, hoch und runter mit Knöpfen. '
+            + 'Zu Fuß links gehen, rechts umsehen. Die Knöpfe wechseln mit der Lage; gestrichelte hält man gedrückt. Auf dem freien Bildschirm ziehen: umsehen, mit zwei Fingern: zoomen. ☰ oben: Menü.'
           : 'Mit gedrückter Maustaste ziehen dreht die Kamera, das Mausrad zoomt.',
       }),
     );

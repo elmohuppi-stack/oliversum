@@ -18,7 +18,7 @@ const dead = (v: number) => (Math.abs(v) < DEAD ? 0 : (v - Math.sign(v) * DEAD) 
  * Flight and full control: the stick is a pilot's stick, x rolls, pulling back raises the nose.
  * The throttle stays 0 here: in flight it is the ship's set level, stepped by the caller.
  */
-export function readControls(mode: Mode, isDown: (code: string) => boolean, b: Bindings, stick: Stick | null, invert: boolean, c: Controls, invertX = false): Controls {
+export function readControls(mode: Mode, isDown: (code: string) => boolean, b: Bindings, stick: Stick | null, invert: boolean, c: Controls, invertX = false, touch: TouchSticks | null = null): Controls {
   const k = (a: Action) => (isDown(b[a]) ? 1 : 0);
   const sx = stick ? dead(stick.x) * (invertX ? -1 : 1) : 0;
   const sy = stick ? dead(stick.y) * (invert ? -1 : 1) : 0;
@@ -47,7 +47,39 @@ export function readControls(mode: Mode, isDown: (code: string) => boolean, b: B
       clamp(k('gRollRight') - k('gRollLeft') + sx, -1, 1),
     );
   }
+  if (touch) addTouch(mode, touch, invert, invertX, c);
   return c;
+}
+
+/** the two touch sticks (y + = pulled down) */
+export interface TouchSticks {
+  left: Stick;
+  right: Stick;
+}
+
+/**
+ * The touch sticks on top of the keys. Hover and landed like a drone (mode 2): left turns and climbs, right
+ * moves sideways and forward. Flight: right is the pilot's stick (pitch, roll), left yaws (its up and down is
+ * the throttle, read by the caller). Full control: right pitches and rolls, left moves sideways and forward.
+ */
+function addTouch(mode: Mode, t: TouchSticks, invert: boolean, invertX: boolean, c: Controls) {
+  const lx = dead(t.left.x), ly = dead(t.left.y), rx = dead(t.right.x), ry = dead(t.right.y);
+  const px = rx * (invertX ? -1 : 1), py = ry * (invert ? -1 : 1);
+  if (mode === 'hover' || mode === 'landed') {
+    c.move.x = clamp(c.move.x + rx, -1, 1);
+    c.move.y = clamp(c.move.y - ly, -1, 1);
+    c.move.z = clamp(c.move.z - ry, -1, 1);
+    c.turn.y = clamp(c.turn.y + lx, -1, 1);
+  } else if (mode === 'flight') {
+    c.turn.x = clamp(c.turn.x + py, -1, 1);
+    c.turn.y = clamp(c.turn.y + lx, -1, 1);
+    c.turn.z = clamp(c.turn.z + px, -1, 1);
+  } else {
+    c.turn.x = clamp(c.turn.x + py, -1, 1);
+    c.turn.z = clamp(c.turn.z + px, -1, 1);
+    c.move.x = clamp(c.move.x + lx, -1, 1);
+    c.move.z = clamp(c.move.z - ly, -1, 1);
+  }
 }
 
 /** the mode a mode key asks for, or null */

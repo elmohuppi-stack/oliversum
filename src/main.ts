@@ -45,6 +45,7 @@ import { fmtDist, Hud, MODE_NAME, type FootHud, type TargetInfo } from './ui/hud
 import { fmtTime, MapView, type MapCraft } from './ui/map';
 import type { CenterApi, Site } from './ui/center';
 import { Menu } from './ui/menu';
+import { TouchControls } from './ui/touch';
 import { Navball } from './ui/navball';
 import { buildAstronaut } from './view/astronaut-model';
 import { CAMERA_NAME, ChaseCamera } from './view/camera';
@@ -349,6 +350,7 @@ async function start() {
 
   // ---------- game state ----------
   const input = new Input(renderer.domElement);
+  const touchMode = () => settings.inputMode === 'touch';
   const sound = new Sound();
   const chase = new ChaseCamera();
   chase.mode = settings.cameraMode;
@@ -703,7 +705,8 @@ async function start() {
     input.latchCode = settings.bindings.latch;
     input.captured = new Set([...Object.values(settings.bindings), 'Space']);
     sound.configure(settings.sound, settings.sfxVolume, settings.music, settings.musicVolume);
-    if (settings.inputMode === 'keyboard') input.unlock();
+    if (settings.inputMode !== 'mouse') input.unlock();
+    document.body.classList.toggle('touch', touchMode());
   };
   const loadedSize = settings.planetSize;
   applySettings();
@@ -720,6 +723,8 @@ async function start() {
       return;
     }
     started = true;
+    // on a phone the whole screen (the browser bars go away; where the browser lets it)
+    if (touchMode() && !document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
     sound.init();
     applySettings();
     menu.hide();
@@ -922,6 +927,9 @@ async function start() {
     system: () => ({ own: ownSystem, name: system.data.name, missing: ownSystem ? olderStandard(system.data)?.missing : undefined }),
     backToStandard: () => backToStandard(),
   }, () => center);
+  const touch = new TouchControls(input, () => settings.bindings, () => {
+    if (running) pause();
+  }, renderer.domElement);
   // Esc: pause, or back from the settings, or resume
   addEventListener('keydown', (e) => {
     if (e.code !== 'Escape' || input.grab) return;
@@ -1453,6 +1461,12 @@ async function start() {
   const readFoot = (jump: boolean) => {
     const k = (a: Action) => (input.isDown(settings.bindings[a]) ? 1 : 0);
     footIn.move.set(k('aRight') - k('aLeft'), k('aUp') - k('aDown'), k('aFwd') - k('aBack'));
+    if (touchMode()) {
+      // the left stick walks (and flies the jetpack sideways and forward)
+      const l = touch.left;
+      footIn.move.x = clamp(footIn.move.x + l.x, -1, 1);
+      footIn.move.z = clamp(footIn.move.z - l.y, -1, 1);
+    }
     footIn.turn = k('aTurnRight') - k('aTurnLeft');
     footIn.jump = jump;
   };
@@ -1531,6 +1545,8 @@ async function start() {
     }
   };
   const noIn = noFootInput();
+  /** the throttle from the left touch stick in flight: up raises the level, down lowers it */
+  const touchThrottle = () => (!touchMode() ? 0 : touch.left.y < -0.5 ? 1 : touch.left.y > 0.5 ? -1 : 0);
   /** the missing come back to the base after a while (if the settings let them) */
   const returnMissing = () => {
     if (!settings.missingReturn) return;
@@ -1807,6 +1823,10 @@ async function start() {
     time += dt;
     const b = settings.bindings;
     const stick = mouseMode() && input.locked && !astro ? input.stick : null;
+    // touch: the controls for what is controlled; on foot the right stick looks around
+    touch.show(touchMode() && running && !wreck);
+    touch.setContext(map.open ? 'map' : astro ? 'foot' : cur ? ship.mode : 'none');
+    if (touchMode() && astro && running && !map.open) input.addLook(touch.right.x * 600 * dt, touch.right.y * 600 * dt);
     input.mouseLook = astro !== null;
 
     if (running && wreck) {
@@ -1913,7 +1933,7 @@ async function start() {
       const request = astro ? null : modeRequest(ship.mode, flightKey, fullKey, lastFly);
       // the throttle keys of this frame: Y and N count once, held keys every step
       const thFull = input.took(b.throttleFull), thCut = input.took(b.throttleCut);
-      const throttleKeys = () => ship.mode === 'flight' && (input.isDown(b.fThrust) || input.isDown(b.fReverse) || thFull || thCut);
+      const throttleKeys = () => ship.mode === 'flight' && (input.isDown(b.fThrust) || input.isDown(b.fReverse) || thFull || thCut || touchThrottle() !== 0);
       // touching the controls takes over from the autopilot; a set throttle alone does not
       const pilotInput = () =>
         controls.move.lengthSq() > 0 || throttleKeys() || controls.match || input.isDown(b.matchTarget);
@@ -1923,7 +1943,7 @@ async function start() {
         if (footIn.move.lengthSq() > 0 || jump) stopWarp(astro.pose === 'stand' ? 'Zeitraffer aus · zu Fuß unterwegs' : 'Zeitraffer aus · Jetpack');
       } else if (warp) {
         // any thrust ends the time warp (turning is fine)
-        readControls(ship.mode, (c) => input.isDown(c), b, stick, settings.invertStick, controls, settings.invertStickX);
+        readControls(ship.mode, (c) => input.isDown(c), b, stick, settings.invertStick, controls, settings.invertStickX, touchMode() ? touch : null);
         if (pilotInput() || request || (ship.mode === 'flight' && ship.throttle !== 0)) stopWarp('Zeitraffer aus · Schub');
       }
       if (warp) {
@@ -1955,10 +1975,10 @@ async function start() {
           acc -= DT;
           continue;
         }
-        readControls(ship.mode, (c) => input.isDown(c), b, stick, settings.invertStick, controls, settings.invertStickX);
+        readControls(ship.mode, (c) => input.isDown(c), b, stick, settings.invertStick, controls, settings.invertStickX, touchMode() ? touch : null);
         if (ship.mode === 'flight') {
           const th = stepThrottle({ level: ship.throttle, held: throttleHeld },
-            { up: input.isDown(b.fThrust), down: input.isDown(b.fReverse), full: first && thFull, cut: first && thCut }, DT);
+            { up: input.isDown(b.fThrust) || touchThrottle() > 0, down: input.isDown(b.fReverse) || touchThrottle() < 0, full: first && thFull, cut: first && thCut }, DT);
           ship.throttle = th.level;
           throttleHeld = th.held;
           controls.throttle = ship.throttle;

@@ -4,7 +4,7 @@ import type { PlanetSize } from './systems/standard';
 import { CAMERA_MODES, type CameraMode } from './view/camera';
 import type { FootView } from './view/foot-camera';
 
-export type InputMode = 'keyboard' | 'mouse';
+export type InputMode = 'keyboard' | 'mouse' | 'touch';
 /** off: no effects. fun: always. realistic: silent outside an atmosphere, except impacts. */
 export type SoundMode = 'off' | 'fun' | 'realistic';
 
@@ -47,7 +47,8 @@ export interface Settings {
 const KEY = 'oliversum.settings.v1';
 
 export const defaultSettings = (): Settings => ({
-  inputMode: 'keyboard',
+  // phones and tablets start with the touch controls
+  inputMode: typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches ? 'touch' : 'keyboard',
   stickRange: 260,
   invertStick: false,
   invertStickX: false,

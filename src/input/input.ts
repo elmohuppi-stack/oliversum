@@ -5,6 +5,8 @@ import { normalizeCode } from './bindings';
 export class Input {
   private down = new Set<string>();
   private pressed = new Set<string>();
+  /** keys held by touch buttons */
+  private touchHeld = new Set<string>();
   /** virtual stick from mouse movement while the pointer is locked, -1..1 each; y + = mouse pulled back */
   stick = { x: 0, y: 0 };
   /** right mouse button held in mouse mode, or any button dragged in keyboard mode: the mouse moves the camera */
@@ -114,7 +116,31 @@ export class Input {
   }
 
   isDown(code: string): boolean {
-    return this.down.has(code) || this.latched.has(code);
+    return this.down.has(code) || this.latched.has(code) || this.touchHeld.has(code);
+  }
+
+  /** a touch button pressed once, like a key press */
+  tap(code: string) {
+    this.pressed.add(code);
+  }
+
+  /** a touch button held down or let go */
+  hold(code: string, on: boolean) {
+    if (on) {
+      if (!this.touchHeld.has(code)) this.pressed.add(code);
+      this.touchHeld.add(code);
+    } else this.touchHeld.delete(code);
+  }
+
+  /** looking around by dragging a finger, px */
+  addLook(dx: number, dy: number) {
+    this.lookX += dx;
+    this.lookY += dy;
+  }
+
+  /** zoom steps (pinching), like the mouse wheel */
+  addWheel(steps: number) {
+    this.wheel += steps;
   }
 
   /** true once per key press */

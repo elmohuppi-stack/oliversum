@@ -72,3 +72,30 @@ describe('mouse stick, turned round as the player chooses', () => {
     expect(readControls('hover', keys(), DEFAULT_BINDINGS, stick, false, noControls(), true).turn.y).toBeLessThan(0);
   });
 });
+
+describe('touch sticks', () => {
+  const t = (lx: number, ly: number, rx: number, ry: number) => ({ left: { x: lx, y: ly }, right: { x: rx, y: ry } });
+  const read = (mode: 'hover' | 'flight' | 'full', s: ReturnType<typeof t>, invert = false) =>
+    readControls(mode, keys(), DEFAULT_BINDINGS, null, invert, noControls(), false, s);
+
+  it('hover like a drone: left turns and climbs, right moves sideways and forward', () => {
+    const c = read('hover', t(1, -1, 1, -1));
+    expect(c.turn.y).toBe(1);
+    expect(c.move.toArray()).toEqual([1, 1, 1]);
+    // a little off the middle is nothing (dead zone)
+    expect(read('hover', t(0.03, 0.03, 0.03, 0.03)).move.length()).toBe(0);
+  });
+
+  it('flight: right is the pilot stick (pulled back = nose up, right = roll right), left yaws', () => {
+    const c = read('flight', t(-1, 0, 1, 1));
+    expect([c.turn.x, c.turn.y, c.turn.z]).toEqual([1, -1, 1]);
+    expect(read('flight', t(0, 0, 0, 1), true).turn.x).toBe(-1);
+  });
+
+  it('full control: right pitches and rolls, left moves sideways and forward', () => {
+    const c = read('full', t(1, -1, 0, -1));
+    expect(c.move.x).toBe(1);
+    expect(c.move.z).toBe(1);
+    expect(c.turn.x).toBe(-1);
+  });
+});

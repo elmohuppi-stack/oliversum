@@ -1,0 +1,37 @@
+{
+  "version": "0.6.36",
+  "commit": "2a60777+",
+  "date": "2026-12-08T14:22:55.022Z",
+  "machine": "Apple M2 · 8 Kerne · darwin",
+  "size": "kopernikus",
+  "query": "",
+  "start": {
+    "median_s": 3.22,
+    "all_s": [
+      3.15,
+      3.22,
+      4.57
+    ]
+  },
+  "abstieg": {
+    "mittel_ms": 10.9,
+    "p95_ms": 28.4,
+    "laengstes_ms": 137,
+    "haenger_ueber_50ms": 2,
+    "kacheln_fehlend_erste_s": 0,
+    "kacheln_fehlend_danach_max": 18,
+    "fertig_nach_s": 0
+  },
+  "tiefflug": {
+    "mittel_ms": 17.1,
+    "p95_ms": 35,
+    "laengstes_ms": 162,
+    "haenger_ueber_50ms": 7,
+    "kacheln_fehlend_erste_s": 196,
+    "kacheln_fehlend_danach_max": 141,
+    "fertig_nach_s": 0.3
+  },
+  "fehler": [],
+  "hinweis": "unter starker Last gemessen (Load bis 194): 0.6.35 gleich danach im Worktree ebenso langsam (Abstieg 12,4 ms, Tiefflug 18 ms); im Flug am Desktop kommt nur das Ein- und Ausblenden der Touch-Ebene dazu",
+  "ausgelassen_beim_vergleich": true
+}
