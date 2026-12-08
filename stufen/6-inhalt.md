@@ -435,6 +435,21 @@ Wunsch aus E („Namensgeber-Modus“, Frage 15 damit entschieden).
 - **Karte:** In der Liste steht bei einem bekannten, aber namenlosen Körper der Knopf „Name“; er wird zu einem Feld, Enter speichert (Esc bricht ab). Der Name steht danach in der Karte, im HUD, als Ziel und in Meldungen.
 - **Test:** `src/systems/naming.test.ts` (5: was von Anfang an benannt ist, Fragezeichen und gegebene Namen, an/aus schreiben und zurück, nur Gesehenes und nur einmal benennbar, Speichern und Laden). Im Spiel geprüft: Modus an → Sonne/Heimat/Planeten/Ringfels benannt, Komet und Gürtelbrocken „?“, gesehener Brocken mit „Name“ → „Kartoffel“ gespeichert.
 
+## Zwischendurch 0.6.47: Schall in schwerer Luft
+
+Wunsch aus D (letzter Punkt der Liste): „Schall mit etwa 110–120 m/s, also mit Laufzeit (ein Knall in 1 km Abstand kommt 9 s später), und Mach-Effekte beim Falken (Widerstandsanstieg um Mach 1, Knall, Stoßkegel).“
+
+**Alle Infos zusammengesucht:** 13.6/13.8 (Luft aus schwerem Gas, ~220 u, γ ≈ 1,33, 62 K/km, Schnee auf wenigen hundert Metern), `aero.ts` (Widerstand aus dem Drag-Würfel, `k` je Achse), `fuel.ts` (`airShare`), `sound.ts` (Web Audio, Modus „Spaßhaft“/„Ein bissel realistischer“), `hud.ts` (Tempo, Höhe), die Falken-Sicht.
+
+- **`src/physics/sound.ts`:** c = √(γ·k·T/m). Mit γ = 1,33, 220 u und 15 °C sind das **120 m/s am Boden** – unabhängig von der Planetengröße, denn das Gas ist dasselbe. Mit der Höhe fällt die Temperatur (62 K/km, Deckel 80 K), also auch der Schall; ohne Luft ist er 0. `machOf` gibt das Mach-Verhältnis.
+- **Widerstandsanstieg** (`machDrag` in `aero.ts`, neuer 8. Parameter `sound` von `aero()`, den `flight.ts` mit der Schallgeschwindigkeit füllt): bis Mach 0,85 unverändert, **1,6-fach bei Mach 1**, 1,25-fach ab Mach 2. Ohne Angabe (Tests) keine Änderung.
+- **Knall** (`Sound.boom(strength, delay)`): Riss (Rauschen durch einen Hochpass) und dumpfer Schlag; der Verzögerungsparameter ist die **Laufzeit**. `main.ts` merkt sich das Mach-Verhältnis jedes Schiffes und lässt knallen, wenn es Mach 1 durchbricht – das eigene sofort, ein anderes nach Entfernung ÷ Schall (1 km ≈ 8 s).
+- **Stoßkegel** (`falke-model.ts`, `ShipViewInput.mach`): ein Kegel vom Bug nach hinten, halber Winkel asin 1/M (breiter kurz über Mach 1), Deckkraft mit dem Überschuss.
+- **HUD:** neben dem Tempo steht „· Mach 2,0“, sobald es über 0,9 geht.
+- **Tests:** `src/physics/sound.test.ts` (3) und „faster than sound the air pulls harder“ in `aero.test.ts`.
+- **Nebenwirkung, ehrlich:** Bei 240 m/s am Boden bremst die Luft jetzt 25 % stärker als vorher; die Höchstgeschwindigkeit sinkt entsprechend, das Fluggefühl wird „dicker“. Die Aero-Tests rechnen ohne Schall und bleiben unverändert.
+
+
 
 
 

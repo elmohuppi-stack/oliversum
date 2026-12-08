@@ -1,0 +1,47 @@
+// The speed of sound in the heavy air, and the Mach number (8.12.2026): a third of Earth's, so the Falke flies
+// supersonic over the ground almost everywhere; and the air gets slower and colder higher up.
+import { describe, expect, it } from 'vitest';
+import { buildBody } from '../systems/system';
+import { STANDARD, SIZE_SCALE } from '../systems/standard';
+import { airTemperature, machOf, soundSpeed, T_LID, T_GROUND } from './sound';
+
+const kop = STANDARD.bodies[0];
+const home = (size: keyof typeof SIZE_SCALE) => buildBody(kop, SIZE_SCALE[size]);
+
+describe('sound in the air', () => {
+  it('is about 120 m/s at the ground of Grünhafen, and less higher up', () => {
+    const p = home('kopernikus');
+    const ground = soundSpeed(p, 0);
+    expect(ground).toBeGreaterThan(115);
+    expect(ground).toBeLessThan(125);
+    // colder air is slower: at 1 km about 10 % less (the air cools by 62 K per km)
+    expect(soundSpeed(p, 1000)).toBeLessThan(ground * 0.95);
+    expect(soundSpeed(p, 3000)).toBeLessThan(soundSpeed(p, 1000));
+    // the temperature never falls below the lid, so the speed does not either
+    expect(airTemperature(0)).toBe(T_GROUND);
+    expect(airTemperature(100000)).toBe(T_LID);
+    expect(soundSpeed(p, 4000)).toBeGreaterThan(0);
+  });
+
+  it('is nothing where there is no air, and does not depend on the planet size', () => {
+    // Frostkern and Kiesel have no air
+    const frost = buildBody(STANDARD.bodies.find((b) => b.id === 'frost')!, SIZE_SCALE.kopernikus);
+    expect(soundSpeed(frost, 0)).toBe(0);
+    expect(machOf(frost, 0, 200)).toBe(0);
+    const moon = buildBody(STANDARD.bodies.find((b) => b.id === 'kiesel')!, SIZE_SCALE.kopernikus);
+    expect(soundSpeed(moon, 0)).toBe(0);
+    // above the top of the air, nothing travels
+    const p = home('kopernikus');
+    expect(soundSpeed(p, p.atmosphere!.top + 1)).toBe(0);
+    // the same world at another size: the gas is the same, so the sound is
+    expect(soundSpeed(home('gross'), 0)).toBeCloseTo(soundSpeed(p, 0), 6);
+  });
+
+  it('the Falke at 240 m/s over the ground is about Mach 2', () => {
+    const p = home('kopernikus');
+    const m = machOf(p, 0, 240);
+    expect(m).toBeGreaterThan(1.8);
+    expect(m).toBeLessThan(2.2);
+    expect(machOf(p, 0, 60)).toBeLessThan(0.6);
+  });
+});

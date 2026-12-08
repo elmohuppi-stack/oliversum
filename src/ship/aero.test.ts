@@ -1,6 +1,6 @@
 import { Quaternion, Vector3 } from 'three';
 import { describe, expect, it } from 'vitest';
-import { aero, newAeroResult } from './aero';
+import { aero, machDrag, newAeroResult } from './aero';
 import { FALKE } from './spec';
 
 const A = FALKE.aero;
@@ -35,6 +35,20 @@ describe('aerodynamics', () => {
     };
     expect(terminal(new Vector3(0, -1, 0))).toBeLessThan(80);
     expect(terminal(new Vector3(0, 0, 1))).toBeGreaterThan(300);
+  });
+
+  it('faster than sound the air pulls harder: the drag rise around Mach 1', () => {
+    // sound at the ground of Grünhafen is about 120 m/s: 240 m/s is Mach 2; straight into the nose there is only drag
+    const drag = (speed: number, sound: number) => aero(A, flow(speed, 0), level, new Vector3(), 1, newAeroResult(), 0, sound).force.z;
+    // below Mach 0.85 nothing changes
+    expect(drag(90, 120)).toBeCloseTo(drag(90, 0), 6);
+    // at Mach 2 a quarter more drag than without the Mach effects
+    expect(drag(240, 120) / drag(240, 0)).toBeCloseTo(machDrag(2), 3);
+    expect(machDrag(2)).toBeGreaterThan(1.2);
+    // the worst is right at Mach 1
+    expect(machDrag(1)).toBeGreaterThan(machDrag(0.95));
+    expect(machDrag(1)).toBeGreaterThan(machDrag(1.1));
+    expect(machDrag(0.5)).toBe(1);
   });
 
   it('turns the nose into the wind and damps the spin', () => {

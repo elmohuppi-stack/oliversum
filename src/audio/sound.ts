@@ -164,6 +164,38 @@ export class Sound {
     o.stop(t + 0.5);
   }
 
+  /** the crack of breaking the sound barrier; delay: seconds until it reaches the listener (the air's travel time) */
+  boom(strength = 1, delay = 0) {
+    if (!this.ctx || this.mode === 'off') return;
+    const ctx = this.ctx, t = ctx.currentTime + Math.max(0, delay);
+    // a sharp crack: a burst of noise through a high-pass …
+    const src = ctx.createBufferSource();
+    src.buffer = this.noise;
+    src.playbackRate.value = 0.9 + Math.random() * 0.2;
+    const hp = ctx.createBiquadFilter();
+    hp.type = 'highpass';
+    hp.frequency.value = 900;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.2 + 0.6 * Math.min(1, strength), t + 0.006);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.18);
+    src.connect(hp).connect(g).connect(this.sfx);
+    src.start(t, Math.random());
+    src.stop(t + 0.4);
+    // … and a low thump behind it
+    const o = ctx.createOscillator();
+    o.type = 'triangle';
+    o.frequency.setValueAtTime(90, t);
+    o.frequency.exponentialRampToValueAtTime(40, t + 0.25);
+    const og = ctx.createGain();
+    og.gain.setValueAtTime(0.0001, t);
+    og.gain.exponentialRampToValueAtTime(0.25 * Math.min(1, strength), t + 0.01);
+    og.gain.exponentialRampToValueAtTime(0.0001, t + 0.35);
+    o.connect(og).connect(this.sfx);
+    o.start(t);
+    o.stop(t + 0.4);
+  }
+
   /** the ship blows up: a crash, then a long low rumble */
   explosion() {
     this.impact(40);

@@ -1,6 +1,7 @@
 // HUD: height, speeds, orbit, mode and thrust, hull, velocity marker, mouse stick and short messages.
 import { PerspectiveCamera, Vector3 } from 'three';
 import { deltaV, lightness } from '../ship/fuel';
+import { machOf } from '../physics/sound';
 import { orbitFromState } from '../orbit/kepler';
 import { HULL_MAX, type Mode, type ShipState } from '../ship/flight';
 import type { ShipSpec } from '../ship/spec';
@@ -228,7 +229,9 @@ export class Hud {
       this.tgtApp.textContent = target.approach || '–';
     }
     this.vs.textContent = `${vUp >= 0 ? '↑' : '↓'} ${Math.abs(vUp).toFixed(1)} m/s`;
-    this.spd.textContent = `${speed.toFixed(1)} m/s`;
+    // the air of this world is slow (a third of Earth's, plan 13.6): say how fast one is, compared to the sound
+    const mach = p.atmosphere && !foot ? machOf(p, pos.length() - p.radius - (p.seaLevel ?? 0), s.vel.length()) : 0;
+    this.spd.textContent = `${speed.toFixed(1)} m/s${mach >= 0.9 ? ` · Mach ${mach.toFixed(1)}` : ''}`;
     this.hs.textContent = `${vH.toFixed(1)} m/s`;
     const sea = p.radius + (p.seaLevel ?? 0);
     const o = orbitFromState(p.gm, pos, vel);

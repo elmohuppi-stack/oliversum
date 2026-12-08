@@ -50,11 +50,22 @@ export function liftCoefficient(a: AeroSpec, alpha: number, forward: boolean): n
 }
 
 /**
+ * The drag rise around Mach 1 (8.12.2026, plan 13.6): up to Mach 0.85 no change, rising to 1.6 at Mach 1 (the
+ * transonic wave drag), then back to 1.25 from Mach 2 on. m is the speed over the speed of sound.
+ */
+export function machDrag(m: number): number {
+  if (!(m > 0.85)) return 1;
+  if (m < 1) return 1 + 0.6 * ((m - 0.85) / 0.15);
+  return 1.6 - 0.35 * Math.min(1, m - 1);
+}
+
+/**
  * Aerodynamic forces on a ship moving with vel (world frame, relative to the air) at attitude rot,
  * with spin (world frame), in air of relative density rho (1 at sea level on a standard planet).
  * swivel: how far the outer wings are turned with the engines (rad, the ship's nacelle angle; 0 = flat).
+ * sound: the speed of sound at the ship's height, m/s (0 or missing: no Mach effects, as in the tests).
  */
-export function aero(a: AeroSpec, vel: Vector3, rot: Quaternion, spin: Vector3, rho: number, out: AeroResult, swivel = 0): AeroResult {
+export function aero(a: AeroSpec, vel: Vector3, rot: Quaternion, spin: Vector3, rho: number, out: AeroResult, swivel = 0, sound = 0): AeroResult {
   out.force.set(0, 0, 0);
   out.torque.set(0, 0, 0);
   out.alpha = 0;
@@ -97,10 +108,11 @@ export function aero(a: AeroSpec, vel: Vector3, rot: Quaternion, spin: Vector3, 
       out.lift += qk * clo * fo;
     }
   }
-  // drag: the drag cube weighted by the direction of the air, plus induced drag
+  // drag: the drag cube weighted by the direction of the air, plus induced drag; faster than sound a little more
   const clAll = cl * (1 - fo) + clo * fo;
+  const thr = sound > 0 ? machDrag(speed / sound) : 1;
   const cd = a.dragFront * u.z * u.z + a.dragBelly * ((1 - bo) * u.y * u.y + bo * uy * uy) + a.dragSide * u.x * u.x + a.induced * clAll * clAll;
-  out.force.addScaledVector(vel, (-qk * cd) / speed);
+  out.force.addScaledVector(vel, (-qk * cd * thr) / speed);
 
   // turn the nose into the wind (axis forward × air direction), damp the spin
   out.torque.set(-u.y, u.x, 0).multiplyScalar(qk * a.weathervane);

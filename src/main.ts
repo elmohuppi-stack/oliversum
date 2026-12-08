@@ -20,6 +20,7 @@ import { coast } from './orbit/warp';
 import { burnLeft, plan, type ManeuverNode, type Plan } from './orbit/maneuver';
 import { bodyTarget, craftTarget, stationTarget, type Target } from './orbit/target';
 import { airDensity } from './physics/gravity';
+import { machOf, soundSpeed } from './physics/sound';
 import { groundRadius, seaRadius, surfaceRadius } from './physics/ground';
 import { carry, northOf, surfaceVel, toBody, toFixed, turning } from './physics/spin';
 import { FIRST_CREW, FIRST_PILOT, loadStore, makeSave, parseSave, restoreShip, restoreWalker, writeStore, type SaveGame, type SavedCrew } from './save';
@@ -1525,11 +1526,15 @@ async function start() {
   const engineLevel = (s: ShipState) => (s.mode === 'landed' ? 0 : Math.min(1, s.engine + (s.mode === 'hover' ? 0.12 : 0)));
   /** what a ship's model shows: swivel, flames of the engines and of the small thrusters */
   const rcsView = new Vector3(), turnView = new Vector3();
-  const viewInput = (s: ShipState) => {
+  const viewInput = (s: ShipState, p = planet) => {
     const k = lightness(FALKE, s.fuel);
     rcsView.copy(s.rcs).divideScalar(FALKE.rcsAccel * k);
     turnView.copy(s.rcsTurn).divide(FALKE.controlAccel);
-    return { nacelle: s.nacelle, level: engineLevel(s), gear: s.gearDown || s.mode === 'landed', rcs: rcsView, turn: turnView, flaps: s.flaps, air: s.airShare };
+    const alt = s.pos.length() - p.radius - (p.seaLevel ?? 0);
+    return {
+      nacelle: s.nacelle, level: engineLevel(s), gear: s.gearDown || s.mode === 'landed', rcs: rcsView, turn: turnView, flaps: s.flaps,
+      air: s.airShare, mach: machOf(p, alt, s.vel.length()),
+    };
   };
   /** what happens to a ship nobody flies (or the one the astronaut left) */
   const onCraftEvent = (c: Craft, e: ShipEvent) => {
@@ -1860,6 +1865,9 @@ async function start() {
   /** the namer mode: where the craft is seen from the sun, and how often bodies are checked for it */
   const seenPos = new Vector3();
   let seenTimer = 0;
+  /** sound in the heavy air (8.12.2026): the last Mach number of every ship, for the boom at Mach 1 */
+  const lastMach = new Map<string, number>();
+  const boomAt = new Vector3(), listenPos = new Vector3();
   const targetInfo: TargetInfo = { name: '', rel: new Vector3(), dist: 0, closing: 0, side: 0, relVel: new Vector3(), approach: '' };
   const navVel = new Vector3();
   const overGround = new Vector3(), northV = new Vector3();
@@ -2146,7 +2154,7 @@ async function start() {
     for (const c of fleet) {
       c.view.group.position.copy(c.frame.position).add(c.s.pos).sub(helio);
       c.view.group.quaternion.copy(c.s.rot);
-      if (c !== cur) c.view.update(dt, time, viewInput(c.s));
+      if (c !== cur) c.view.update(dt, time, viewInput(c.s, c.frame.def));
     }
     for (const w of walkers) {
       w.view.group.visible = w !== me || foot.view === 'third';
@@ -2324,6 +2332,20 @@ async function start() {
         pred = still ? null : plan(system, curBody, mover.pos, mover.vel, t, target?.body === curBody ? null : target, astro ? [] : nodes);
         predTimer = 0.2;
       }
+    }
+    // sound in the heavy air (8.12.2026): a boom when a ship passes Mach 1. Another ship's boom arrives only
+    // after the sound has travelled (about 120 m/s at the ground, so a kilometre takes eight seconds).
+    listenPos.copy(astro ? astro.pos : ship.pos).add(curBody.position);
+    for (const c of fleet) {
+      const alt = c.s.pos.length() - c.frame.def.radius - (c.frame.def.seaLevel ?? 0);
+      const mach = machOf(c.frame.def, alt, c.s.vel.length());
+      const before = lastMach.get(c.name) ?? 0;
+      lastMach.set(c.name, mach);
+      if (mach <= 1.02 || before > 1.02) continue;
+      boomAt.copy(c.s.pos).add(c.frame.position);
+      const d = boomAt.distanceTo(listenPos);
+      const cSound = soundSpeed(c.frame.def, alt);
+      sound.boom(Math.min(1, 80 / Math.max(20, d)), cSound > 0 ? d / cSound : 0);
     }
     if (map.open) {
       const a = pred?.approach;

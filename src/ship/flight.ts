@@ -3,6 +3,7 @@
 // Gear legs are springs, hull points take impulses at their lever arm. Planet frame, no DOM, no WebGL.
 import { Matrix4, Quaternion, Vector3 } from 'three';
 import { airDensity, gravityAt } from '../physics/gravity';
+import { soundSpeed } from '../physics/sound';
 import { aero, newAeroResult } from './aero';
 import { airThrust, burn, lightness } from './fuel';
 import { groundNormal, groundRadius, seaRadius, surfaceRadius } from '../physics/ground';
@@ -541,7 +542,7 @@ function stepIn(s: ShipState, c: Controls, p: PlanetDef, spec: ShipSpec, dt: num
   }
 
   // ---------- integrate (semi-implicit Euler keeps orbits stable) ----------
-  aero(spec.aero, s.vel, s.rot, s.spin, air, aeroOut, s.nacelle);
+  aero(spec.aero, s.vel, s.rot, s.spin, air, aeroOut, s.nacelle, soundSpeed(p, seaAlt));
   // the air's force is the same; a lighter ship feels more of it
   aeroOut.force.multiplyScalar(k);
   aeroOut.torque.multiplyScalar(k);

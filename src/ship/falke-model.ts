@@ -95,6 +95,8 @@ export interface ShipViewInput {
    * blue and almost clear, like a jet; with the rocket it is orange-white.
    */
   air?: number;
+  /** the speed over the speed of sound at the ship's height: over 1 the shock cone shows (0 without air) */
+  mach?: number;
 }
 
 export interface ShipView {
@@ -264,12 +266,27 @@ export function buildFalke(): ShipView {
   let gearOut = 1;
   /** 0 = rocket, 1 = breathing air: the flame glides from orange-white to pale blue */
   let airMix = 0;
+  // the shock cone of supersonic flight (8.12.2026): from the nose backwards, as wide as the Mach angle
+  const shockGeo = new ConeGeometry(2.6, 14, 28, 1, true);
+  shockGeo.rotateX(Math.PI / 2); // the apex forward at the nose (+Z), the base at the tail
+  const shockMat = new MeshBasicMaterial({ color: 0xe8f4ff, transparent: true, opacity: 0, blending: AdditiveBlending, depthWrite: false, side: DoubleSide });
+  const shock = new Mesh(shockGeo, shockMat);
+  shock.visible = false;
+  ship.add(shock);
   return {
     group: ship,
     update(dt, time, o) {
       // the physics already turns the engines at their pace; this only smooths the last bit, the short way
       tilt += angleDiff(-o.nacelle, tilt) * Math.min(1, dt * 12);
       airMix += ((o.air ?? 0) - airMix) * Math.min(1, dt * 4);
+      // over the speed of sound the cone shows, wider the closer to Mach 1 (half angle asin 1/M)
+      const mach = o.mach ?? 0;
+      shock.visible = mach > 1.02;
+      if (shock.visible) {
+        const s = Math.min(6, 5.4 / Math.sqrt(mach * mach - 1));
+        shock.scale.set(s, s, 1);
+        shockMat.opacity = Math.min(0.14, (mach - 1) * 0.05);
+      }
       gearOut += ((o.gear ? 1 : 0) - gearOut) * Math.min(1, dt * 4);
       gear.scale.y = Math.max(0.05, gearOut);
       gear.position.y = (1 - gearOut) * -0.5;
