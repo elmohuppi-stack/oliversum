@@ -96,6 +96,14 @@ interface Label {
   text: HTMLSpanElement;
 }
 
+/** something on the map that moves by itself: a ship or the astronaut, in the frame of its body */
+export interface MapCraft {
+  name: string;
+  frame: Body;
+  pos: Vector3;
+  astro?: boolean;
+}
+
 export class MapView {
   open = false;
   /** what the camera circles: a body, or null for the ship */
@@ -119,6 +127,8 @@ export class MapView {
   private col = new Color();
   private v = new Vector3();
   private v2 = new Vector3();
+  /** how many other crafts had a label last frame */
+  private othersShown = 0;
   // maneuver nodes
   private plan: Plan | null = null;
   private flat: FlatSeg[] = [];
@@ -648,9 +658,10 @@ export class MapView {
     if (l.text.textContent !== text) l.text.textContent = text;
   }
 
-  update(renderer: WebGLRenderer, t: number, dt: number, shipBody: Body, shipPos: Vector3, plan: Plan | null, target: Body | null) {
+  /** followed: the ship flown or the astronaut (the view and the path belong to it); others: every other ship */
+  update(renderer: WebGLRenderer, t: number, dt: number, followed: MapCraft, others: MapCraft[], plan: Plan | null, target: Body | null) {
     this.target = target;
-    const shipHelio = this.v.copy(shipPos).add(shipBody.position).clone();
+    const shipHelio = this.v.copy(followed.pos).add(followed.frame.position).clone();
     if (this.focus) this.focusPos.copy(this.focus.position);
     else this.focusPos.copy(shipHelio);
     // floating origin: the focus sits at the render origin
@@ -726,7 +737,20 @@ export class MapView {
       this.label(b.def.id, cls).el.className = 'mapLabel ' + cls;
       this.put(b.def.id, cls, b.position, b.def.name);
     }
-    this.put('ship', 'ship', shipHelio, 'Falke');
+    // the one followed bright, the others paler; the astronaut has a round mark, ships a diamond
+    const craftCls = (c: MapCraft, main: boolean) => 'ship' + (c.astro ? ' astro' : '') + (main ? '' : ' other');
+    this.label('ship', craftCls(followed, true)).el.className = 'mapLabel ' + craftCls(followed, true);
+    this.put('ship', craftCls(followed, true), shipHelio, followed.name);
+    for (let i = 0; i < Math.max(others.length, this.othersShown); i++) {
+      const c = others[i];
+      if (!c) {
+        this.put(`craft${i}`, 'ship other', null);
+        continue;
+      }
+      this.label(`craft${i}`, craftCls(c, false)).el.className = 'mapLabel ' + craftCls(c, false);
+      this.put(`craft${i}`, craftCls(c, false), this.v2.copy(c.pos).add(c.frame.position), c.name);
+    }
+    this.othersShown = others.length;
     const mark = (key: string, i: number, idx: number, text: string) => {
       const s = segs[i];
       if (!s || idx < 0) return this.put(key, 'mark', null);

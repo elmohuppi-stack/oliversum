@@ -271,3 +271,11 @@ Gewünscht am 8. Dezember 2026: „dass der Boden in Nähe gut aussieht, das Lad
 - **Hänger beim Fliegen,** gefunden mit der Spur: ein Fernbild ging erst beim ersten Zeichnen auf die Grafikkarte, 24 MB auf einmal (jetzt beim Eintreffen, 1 MB je Bild, `cubeUpload.ts`); eine WebGL-Abfrage wartete 0,2 s auf die Grafikkarte; ein Shader wurde erst mitten im Abstieg übersetzt (jetzt alles beim Laden einmal gezeichnet); die Felder schickten 0,9 MB je Bild hinauf; der Speicher der Fernbilder kodierte auf der Grafikkarte; der Kometenschweif rechnete auch weit weg jedes Bild. Übrig: drei Hänger von 60–106 ms im Abstieg (Warten auf die Grafikkarte), vorher 147 und 224 ms, im Tiefflug keiner über 46 ms.
 - **Boden nah schärfer:** Rauschtextur und Fernbild anisotrop gefiltert, das Detail blendet nach der kurzen Seite des Bildpunkts aus. In der Werkstatt bei 2 m und 20 m Höhe deutlich mehr Struktur bis in 50 m Abstand, vorher verwaschen.
 - **Offen:** Streuung (Gras, Steine, Büsche als Instanzen) an den feinsten Kacheln ist der nächste Schritt für den Boden nah ([plan.md, Abschnitt 6](../plan.md#oberflaechen)). Der Wald erscheint unter 1 800 m · k über dem Meer auf einmal; das kostet im ersten Bild etwa 0,1 s auf der Grafikkarte.
+
+## Zwischendurch 0.6.28: Astronauten-Fehler
+
+Teil A der Wunschliste ([plan.md](../plan.md#wunschliste)):
+
+- **Aufstehen auf dem, worauf er liegt:** Das Aufstehen sucht unter dem Schwerpunkt und unter jeder Kugel, die gerade aufliegt (Boden oder Schiff), und nimmt die höchste Stelle, die trägt und nicht zu steil ist. Findet es keine, schiebt es ihn mit 1 m/s von dem Schiff weg, auf dem er liegt, und er rutscht über die Kante. `rise.test.ts` wirft ihn 24-mal auf den Rücken des Falken; mit dem alten Code fiel er in einem Fall 2,7 m tief auf den Boden.
+- **Karte:** Die Karte nimmt Flugkörper als Liste (`MapCraft`): den, dem sie folgt, und die anderen. Der Astronaut hat ein rundes grünes Zeichen, die anderen sind blasser. Vorhersage und Ap/Pe gelten für den, dem sie folgt; am Boden zeigt sie keine Bahn.
+- **Bahn-Zeitraffer im All:** Schwebt der Astronaut (Haltung „in der Luft“, über 60 m), läuft er auf der Bahn wie das Schiff, bis 1000×; mit dem Astronauten draußen ziehen alle Schiffe auf ihren eigenen Bahnen. Manöverknoten bremsen ihn nicht. Jetpack schaltet aus.

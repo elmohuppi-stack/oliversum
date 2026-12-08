@@ -154,6 +154,9 @@ const c = new Vector3(), n = new Vector3(), dirV = new Vector3(), supVel = new V
 const qa = new Quaternion(), qb = new Quaternion(), qInv = new Quaternion(), qe = new Quaternion(), sq = new Quaternion(), sl = new Vector3(), sd = new Vector3(), sn = new Vector3(), sb = new Vector3();
 const mhit: MeshHit = { normal: new Vector3(), point: new Vector3(), depth: 0 };
 const hit = newHit();
+/** the centres of the spheres that touched something in the last step (getting up looks for a floor under them) */
+const touchAt = [new Vector3(), new Vector3(), new Vector3(), new Vector3()];
+const cand = new Vector3(), best = new Vector3(), away = new Vector3();
 
 /** upright along upDir, facing the heading of q */
 function upright(q: Quaternion, upDir: Vector3, out: Quaternion): Quaternion {
@@ -523,7 +526,8 @@ function tumble(a: Astronaut, inp: FootInput, p: PlanetDef, dt: number, ev: Foot
 
   // contacts of the three spheres
   bind(a);
-  let feetOnly = true, touched = false, worst = 0, feetSolid: Solid | null = null;
+  let feetOnly = true, touched = false, worst = 0, feetSolid: Solid | null = null, nTouch = 0;
+  let lyingOn = null as Solid | null;
   ASTRONAUT.spheres.forEach((sp, i) => {
     c.set(0, sp.y - ASTRONAUT.com, 0).applyQuaternion(a.rot).add(com);
     if (!p.star) {
@@ -539,6 +543,7 @@ function tumble(a: Astronaut, inp: FootInput, p: PlanetDef, dt: number, ev: Foot
         touched = true;
         worst = Math.max(worst, v);
         if (i > 0) feetOnly = false;
+        if (nTouch < 3) touchAt[nTouch++].copy(c);
       }
     }
     for (const sol of solids) {
@@ -549,6 +554,8 @@ function tumble(a: Astronaut, inp: FootInput, p: PlanetDef, dt: number, ev: Foot
       com.addScaledVector(hit.normal, hit.depth * 0.8);
       touched = true;
       worst = Math.max(worst, v);
+      if (nTouch < 3) touchAt[nTouch++].copy(c);
+      lyingOn = sol;
       if (i > 0 || hit.normal.dot(dirV.copy(c).normalize()) < 0.7) feetOnly = false;
       else feetSolid = sol;
     }
@@ -606,12 +613,37 @@ function tumble(a: Astronaut, inp: FootInput, p: PlanetDef, dt: number, ev: Foot
   const resting = a.vel.length() < 0.6 && a.spin.length() < 0.8;
   a.timer = resting ? a.timer + dt : 0;
   if (a.timer < ASTRONAUT.downTime) return;
-  const below = dirV.copy(com).normalize();
-  if (!p.star && slopeNormal(p, below, n).dot(below) < Math.cos(ASTRONAUT.maxSlope)) return;
+  // where to stand: on what is under him, looked for under his centre and under every sphere that lies on
+  // something. Under the centre alone is not enough: lying across the edge of the Falke's back, there is
+  // only the ground far below, and he would get up under the ship.
+  touchAt[nTouch++].copy(com);
+  let found = false, bestR = -Infinity;
+  for (let i = 0; i < nTouch; i++) {
+    const at = touchAt[i], d = cand.copy(at).normalize();
+    if (p.star) continue;
+    support(p, rel.copy(d).multiplyScalar(at.length()), d, solids, sup);
+    // the floor must be right under him, not a fall away
+    if (at.length() - sup.r > 1.2) continue;
+    if (!sup.solid && slopeNormal(p, d, n).dot(d) < Math.cos(ASTRONAUT.maxSlope)) continue;
+    if (sup.r > bestR) {
+      bestR = sup.r;
+      best.copy(d);
+      found = true;
+    }
+  }
+  if (!found) {
+    // nothing to stand on under him: lying across an edge (or on a slope) he slides off it instead
+    if (lyingOn) {
+      away.copy(com).sub(lyingOn.state.pos);
+      tangent(away, up);
+      if (away.lengthSq() > 1e-6) a.vel.addScaledVector(away.normalize(), 1);
+      a.timer = 0;
+    }
+    return;
+  }
   a.riseFrom.copy(a.rot);
-  up.copy(below);
-  support(p, rel.copy(below).multiplyScalar(com.length()), below, solids, sup);
-  a.pos.copy(below).multiplyScalar(sup.r);
+  up.copy(best);
+  a.pos.copy(best).multiplyScalar(bestR);
   a.vel.set(0, 0, 0);
   a.spin.set(0, 0, 0);
   a.pose = 'rise';

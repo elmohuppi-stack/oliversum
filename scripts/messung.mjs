@@ -114,11 +114,11 @@ try {
 
 // speichern und mit der letzten früheren Messung vergleichen
 mkdirSync('messungen', { recursive: true });
-// die höchste Version unter dieser
+// die höchste Version unter dieser; eine Messung unter Last bekommt von Hand "ausgelassen_beim_vergleich": true und einen "hinweis"
 const num = (v) => v.split('.').reduce((a, x) => a * 1000 + Number(x), 0);
 const earlier = readdirSync('messungen').filter((n) => n.endsWith('.json'))
   .map((n) => JSON.parse(readFileSync(`messungen/${n}`, 'utf8')))
-  .filter((m) => m.size === size && m.query === extra && num(m.version) < num(version))
+  .filter((m) => m.size === size && m.query === extra && num(m.version) < num(version) && !m.ausgelassen_beim_vergleich)
   .sort((a, b) => num(a.version) - num(b.version)).pop();
 writeFileSync(`messungen/${version}.json`, JSON.stringify(result, null, 2) + '\n');
 
@@ -127,6 +127,7 @@ const row = (name, now, was) => {
   console.log(`  ${name.padEnd(28)} ${String(now).padStart(7)}${d}`);
 };
 console.log(`\nMessung ${version} (${result.commit}) auf ${result.machine}${earlier ? `, verglichen mit ${earlier.version}` : ''}`);
+if (earlier?.hinweis) console.log(`  Hinweis zur früheren Messung: ${earlier.hinweis}`);
 if (earlier && earlier.machine !== result.machine) console.log('  Achtung: die frühere Messung kam von einem anderen Rechner.');
 row('Start bis spielbereit (s)', result.start.median_s, earlier?.start.median_s);
 for (const part of ['abstieg', 'tiefflug']) {

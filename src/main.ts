@@ -41,7 +41,7 @@ import { buildSystem, setTime, standardData, standardSystem, type Body, type Sta
 import { DevPanel } from './ui/devpanel';
 import { VERSION_LONG } from './version';
 import { fmtDist, Hud, MODE_NAME, type FootHud, type TargetInfo } from './ui/hud';
-import { fmtTime, MapView } from './ui/map';
+import { fmtTime, MapView, type MapCraft } from './ui/map';
 import { Menu } from './ui/menu';
 import { Navball } from './ui/navball';
 import { buildAstronaut } from './view/astronaut-model';
@@ -885,12 +885,17 @@ async function start() {
 
   /** why the time warp cannot run now, or null */
   const noWarp = (): string | null => {
-    if (astro) return 'Kein Zeitraffer zu Fuß';
-    if (ap) return 'Kein Zeitraffer mit Autopilot';
-    if (ship.mode === 'landed') return ship.asleep ? null : 'Erst ganz zur Ruhe kommen';
-    if (ship.mode === 'hover') return 'Kein Zeitraffer im Schweben · erst in den Flug';
-    if (ship.mode === 'flight' && ship.throttle !== 0) return `Kein Zeitraffer mit Schub · ${keyName(settings.bindings.throttleCut)}: Schub auf null`;
-    const alt = ship.pos.length() - planet.radius - (planet.seaLevel ?? 0);
+    if (astro) {
+      // the astronaut coasts on his path like a ship: only floating free, without the jetpack
+      if (!floating(astro)) return 'Zu Fuß nur Physik-Zeitraffer · auf der Bahn auch mehr';
+      if (astro.thrust.lengthSq() > 0.01) return 'Kein Zeitraffer mit dem Jetpack';
+    } else {
+      if (ap) return 'Kein Zeitraffer mit Autopilot';
+      if (ship.mode === 'landed') return ship.asleep ? null : 'Erst ganz zur Ruhe kommen';
+      if (ship.mode === 'hover') return 'Kein Zeitraffer im Schweben · erst in den Flug';
+      if (ship.mode === 'flight' && ship.throttle !== 0) return `Kein Zeitraffer mit Schub · ${keyName(settings.bindings.throttleCut)}: Schub auf null`;
+    }
+    const alt = (astro ?? ship).pos.length() - planet.radius - (planet.seaLevel ?? 0);
     if (!planet.star && planet.atmosphere && alt < planet.atmosphere.top) return 'Kein Zeitraffer in der Atmosphäre';
     if (alt < planet.radius * 0.1) return 'Zu nah am Boden für Zeitraffer';
     return null;
@@ -933,7 +938,7 @@ async function start() {
     }
     // stop 10 s before the next burn starts
     let atNode = false;
-    const nx = nodes[0];
+    const nx = astro ? undefined : nodes[0];
     if (nx && nx.dv.length() > 0.1) {
       const startAt = nx.t - nx.dv.length() / (FALKE.mainAccel * lightness(FALKE, ship.fuel)) / 2 - 10;
       if (t < startAt && t + dtw >= startAt) {
@@ -944,12 +949,27 @@ async function start() {
     // the other ships on their paths (those at rest stay where they are)
     const t0 = t;
     for (const c of fleet) {
-      if (c === cur || c.s.mode === 'landed') continue;
+      // the flown ship moves below with the view; with the astronaut out, every ship moves on its own
+      if ((c === cur && !astro) || c.s.mode === 'landed') continue;
       c.frame = coast(system, c.frame, c.s.pos, c.s.vel, t0, dtw).body;
       c.s.spin.set(0, 0, 0);
     }
     setTime(system, t0);
-    if (ship.mode === 'landed') {
+    if (astro) {
+      // the astronaut on his path (he is only allowed into the warp floating, out of the air)
+      const res = coast(system, curBody, astro.pos, astro.vel, t, dtw);
+      t = res.t;
+      astro.spin.set(0, 0, 0);
+      if (res.switched.length) {
+        const old = curBody;
+        setFrame(res.switched.at(-1)!);
+        frameToast(old, curBody);
+        warp = 0;
+        pred = null;
+        predTimer = 0;
+      }
+      if (res.stop) stopWarp(res.stop === 'atmosphere' ? `Zeitraffer aus · Atmosphäre von ${planet.name}` : `Zeitraffer aus · nah am Boden von ${planet.name}`);
+    } else if (ship.mode === 'landed') {
       t += dtw;
       setTime(system, t);
     } else {
@@ -1435,7 +1455,11 @@ async function start() {
       // touching the controls takes over from the autopilot; a set throttle alone does not
       const pilotInput = () =>
         controls.move.lengthSq() > 0 || throttleKeys() || controls.match || input.isDown(b.matchTarget);
-      if (warp) {
+      if (warp && astro) {
+        // the jetpack (or a jump) ends the time warp; turning is fine
+        readFoot(jump);
+        if (footIn.move.lengthSq() > 0 || jump) stopWarp('Zeitraffer aus · Jetpack');
+      } else if (warp) {
         // any thrust ends the time warp (turning is fine)
         readControls(ship.mode, (c) => input.isDown(c), b, stick, settings.invertStick, controls, settings.invertStickX);
         if (pilotInput() || request || (ship.mode === 'flight' && ship.throttle !== 0)) stopWarp('Zeitraffer aus · Schub');
@@ -1712,7 +1736,11 @@ async function start() {
     if (map.open || target || nodes.length) {
       predTimer -= dt;
       if (predTimer <= 0) {
-        pred = ship.mode === 'landed' ? null : plan(system, curBody, ship.pos, ship.vel, t, target === curBody ? null : target, nodes);
+        // the path of the one followed: the flown ship, or the astronaut (only flying free has he a path;
+        // the ship's maneuver nodes are not his)
+        const still = astro ? astro.pose !== 'air' : ship.mode === 'landed';
+        const mover = astro ?? ship;
+        pred = still ? null : plan(system, curBody, mover.pos, mover.vel, t, target === curBody ? null : target, astro ? [] : nodes);
         predTimer = 0.2;
       }
     }
@@ -1721,10 +1749,13 @@ async function start() {
       mapInfo.innerHTML = [
         `Zeit ${fmtTime(t)}${warp ? ` · Zeitraffer ${WARP[warp]}×` : phys > 1 ? ` · Zeitraffer ${phys}× (Physik)` : ''}`,
         `Bezug: ${curBody.def.name}${curBody === system.sun ? '' : ` (Einfluss bis ${(curBody.def.soi / 1000).toFixed(1)} km)`}`,
-        ship.mode === 'landed' ? 'Gelandet: keine Bahn' : 'Bahn ohne Schub · <span style="color:#ff5a4a">rot: in der Atmosphäre, dort bremst die Luft</span>',
+        (astro ? astro.pose !== 'air' : ship.mode === 'landed') ? (astro ? 'Am Boden: keine Bahn' : 'Gelandet: keine Bahn') : 'Bahn ohne Schub · <span style="color:#ff5a4a">rot: in der Atmosphäre, dort bremst die Luft</span>',
         target ? `Ziel: ${target.def.name}${a ? ` · nächste Annäherung ${(Math.max(0, a.dist - target.def.radius) / 1000).toFixed(2)} km in ${fmtTime(a.t - t)}` : ''}` : 'Kein Ziel: in der Liste „Ziel“ wählen',
       ].join('<br>');
-      map.update(renderer, t, dt, curBody, ship.pos, pred, target);
+      // the one followed, and every other ship (each in the frame of its own body)
+      const followed: MapCraft = astro ? { name: 'Astronaut', frame: curBody, pos: astro.pos, astro: true } : { name: cur.name, frame: curBody, pos: ship.pos };
+      const others: MapCraft[] = fleet.filter((c) => astro || c !== cur).map((c) => ({ name: c.name, frame: c.frame, pos: c.s.pos }));
+      map.update(renderer, t, dt, followed, others, pred, target);
     } else composer.render();
     stepFar();
     requestAnimationFrame(frame);

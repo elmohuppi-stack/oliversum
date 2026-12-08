@@ -165,6 +165,10 @@
   .mapLabel.body.target span { color: #c78bff; }
   .mapLabel.ship::before { content: ''; position: absolute; width: 8px; height: 8px; margin: -5px 0 0 -5px; background: #5fe0ff; transform: rotate(45deg); box-shadow: 0 0 6px #5fe0ff; }
   .mapLabel.ship span { color: #5fe0ff; }
+  .mapLabel.ship.astro::before { transform: none; border-radius: 50%; background: #9dffcf; box-shadow: 0 0 6px #9dffcf; width: 7px; height: 7px; margin: -4px 0 0 -4px; }
+  .mapLabel.ship.astro span { color: #9dffcf; }
+  .mapLabel.ship.other { opacity: .6; }
+  .mapLabel.ship.other::before { box-shadow: none; }
   .mapLabel.mark::before { content: ''; position: absolute; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: #ffcc4d; }
   .mapLabel.mark span { color: #ffcc4d; opacity: .9; }
   .mapLabel.event::before { background: #ffb04a; }
