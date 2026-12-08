@@ -29,11 +29,23 @@ const running = new Map<number, (a: ChunkArrays | null) => void>();
 const bodyOf = new Map<string, { data: SystemData; bodyId: string }>();
 let nextId = 1;
 
+/** how many workers may build at once (the graphics setting: high all, medium and low two) */
+let limit = 4;
+
+/** high: up to four workers build the ground; medium and low two. On phones and tablets more workers
+ *  make the sound crackle in fast low flight (the player's phone, 0.6.38); with two the ground gets sharp a
+ *  little later (measured at 250 m/s: up to 119 chunks behind instead of 55). */
+export function setTerrainWorkers(n: number) {
+  limit = Math.max(1, n);
+  pump();
+}
+
+/** the workers, as many as the limit allows (more start when it rises) */
 function pool(): W[] {
-  if (workers) return workers;
-  // two to three: a chunk takes about 2 ms, so two build 800 a second; more would only crowd the bakers
-  const n = Math.max(2, Math.min(4, Math.floor((navigator.hardwareConcurrency || 4) / 2)));
-  workers = Array.from({ length: n }, () => {
+  workers ??= [];
+  // a chunk takes about 2 ms, so two build 800 a second; more than four would only crowd the bakers
+  const n = Math.min(limit, Math.max(2, Math.min(4, Math.floor((navigator.hardwareConcurrency || 4) / 2))));
+  while (workers.length < n) {
     const x: W = { w: new Worker(new URL('./terrain.worker.ts', import.meta.url), { type: 'module' }), keys: new Set(), busy: false };
     x.w.onmessage = (e: MessageEvent<{ id: number; a: ChunkArrays | null }>) => {
       running.get(e.data.id)?.(e.data.a);
@@ -41,14 +53,17 @@ function pool(): W[] {
       x.busy = false;
       pump();
     };
-    return x;
-  });
+    workers.push(x);
+  }
   return workers;
 }
 
 function pump() {
-  for (const x of pool()) {
+  const all = pool();
+  let busy = all.filter((x) => x.busy).length;
+  for (const x of all) {
     if (x.busy) continue;
+    if (busy >= limit) return;
     // the most wanted chunk that is still wanted
     let best = -1;
     for (let i = 0; i < waiting.length; i++) {
@@ -68,6 +83,7 @@ function pump() {
     }
     running.set(id, j.done);
     x.busy = true;
+    busy++;
     x.w.postMessage({ op: 'chunk', id, key: j.key, spec: j.spec } satisfies TerrainJob);
   }
 }

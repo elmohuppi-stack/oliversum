@@ -355,3 +355,10 @@ Entschieden am 8. Dezember 2026: Mannschaft wie in KSP, Weltraumcenter als Bilds
 - **Ton:** Auf Touch-Geräten läuft der Ton mit größerem Puffer (`latencyHint: 'playback'`) gegen Knacken, wenn das Telefon ausgelastet ist. Am echten Gerät noch zu prüfen.
 - **Plan:** Photosynthese und was schwerere Atome doch ändern (Schwingungen, Wasserstoff-Chemie, Treibhauseffekt) in 13.7; Frage 14 entschieden.
 
+## Zwischendurch 0.6.39: Weniger Helfer für den Boden unter Grafik Hoch
+
+- **Bericht vom Telefon:** Mit 0.6.38 knackt der Ton nicht mehr, nur noch ein wenig im schnellen Tiefflug, wenn viel Gelände entsteht.
+- **Helfer je Grafik** (`setTerrainWorkers` in `world/terrainPool.ts`, gesetzt von `applyGraphics`): Hoch bis zu vier, Mittel und Niedrig zwei. Der Pool startet nur so viele Worker, wie erlaubt sind, und mehr, wenn die Stufe steigt. Am Desktop (Hoch) ändert sich nichts.
+- **Messung als Touch-Gerät:** `node scripts/messung.mjs --touch` (grober Zeiger, also Grafik Mittel), gespeichert als `messungen/<version>-touch.json`, verglichen nur mit solchen. Zahlen im Plan (B Mobil, Teil 3).
+- **Einstellungen:** Der Hinweis zu Grafik nennt die Helfer und den Tausch (Boden später scharf gegen ruhigen Ton).
+

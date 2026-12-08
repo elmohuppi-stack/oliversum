@@ -1,0 +1,38 @@
+{
+  "version": "0.6.39",
+  "touch": false,
+  "commit": "7a16fb2+",
+  "date": "2026-12-08T16:17:16.308Z",
+  "machine": "Apple M2 · 8 Kerne · darwin",
+  "size": "kopernikus",
+  "query": "",
+  "start": {
+    "median_s": 2.47,
+    "all_s": [
+      2.26,
+      2.47,
+      3.03
+    ]
+  },
+  "abstieg": {
+    "mittel_ms": 8.9,
+    "p95_ms": 18.5,
+    "laengstes_ms": 71,
+    "haenger_ueber_50ms": 6,
+    "kacheln_fehlend_erste_s": 0,
+    "kacheln_fehlend_danach_max": 12,
+    "fertig_nach_s": 0
+  },
+  "tiefflug": {
+    "mittel_ms": 13,
+    "p95_ms": 29.5,
+    "laengstes_ms": 86,
+    "haenger_ueber_50ms": 2,
+    "kacheln_fehlend_erste_s": 184,
+    "kacheln_fehlend_danach_max": 141,
+    "fertig_nach_s": 1.5
+  },
+  "fehler": [],
+  "hinweis": "Gemessen unter Last (load um 9); Tiefflug 13 ms mittel wie 0.6.38 unter Last (12,4), am Desktop ändert sich nichts (Grafik Hoch, vier Helfer)",
+  "ausgelassen_beim_vergleich": true
+}

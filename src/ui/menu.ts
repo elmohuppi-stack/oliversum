@@ -289,7 +289,7 @@ export class Menu {
       choice('Grafik', s.graphics, [['high', 'Hoch'], ['medium', 'Mittel'], ['low', 'Niedrig']], (v) => (s.graphics = v)),
       el('p', {
         className: 'note',
-        textContent: 'Hoch: scharf (bis zur doppelten Pixeldichte), mit Glühen, feinen Schatten und dem feinen Korn im Boden. Mittel: etwas weniger scharf, gröbere Schatten; so beginnen Telefon und Tablet. '
+        textContent: 'Hoch: scharf (bis zur doppelten Pixeldichte), mit Glühen, feinen Schatten und dem feinen Korn im Boden; vier Helfer bauen den Boden. Mittel: etwas weniger scharf, gröbere Schatten, zwei Helfer: Im schnellen Tiefflug wird der Boden etwas später scharf, dafür knackt auf dem Telefon der Ton nicht. So beginnen Telefon und Tablet. '
           + 'Niedrig: einfache Pixeldichte, ohne Glühen, Schatten und Korn, für schwächere Geräte. Ruckelt es, eine Stufe niedriger.',
       }),
       check('Begrenzter Treibstoff', s.limitedFuel, (v) => (s.limitedFuel = v)),

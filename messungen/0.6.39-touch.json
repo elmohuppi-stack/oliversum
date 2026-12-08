@@ -1,0 +1,38 @@
+{
+  "version": "0.6.39",
+  "touch": true,
+  "commit": "7a16fb2+",
+  "date": "2026-12-08T16:28:36.878Z",
+  "machine": "Apple M2 · 8 Kerne · darwin",
+  "size": "kopernikus",
+  "query": "",
+  "start": {
+    "median_s": 2.85,
+    "all_s": [
+      2.48,
+      2.85,
+      5.67
+    ]
+  },
+  "abstieg": {
+    "mittel_ms": 8.9,
+    "p95_ms": 19.2,
+    "laengstes_ms": 128,
+    "haenger_ueber_50ms": 4,
+    "kacheln_fehlend_erste_s": 0,
+    "kacheln_fehlend_danach_max": 18,
+    "fertig_nach_s": 0
+  },
+  "tiefflug": {
+    "mittel_ms": 10.2,
+    "p95_ms": 23.8,
+    "laengstes_ms": 197,
+    "haenger_ueber_50ms": 2,
+    "kacheln_fehlend_erste_s": 199,
+    "kacheln_fehlend_danach_max": 434,
+    "fertig_nach_s": 0.9
+  },
+  "fehler": [],
+  "hinweis": "Erste Touch-Messung, unter starker Last (load 27 bis 118). Vergleich direkt hintereinander: zwei Helfer (Mittel) 287 bis 434 Kacheln zurück im Tiefflug, vier (Hoch) 104; ohne Last 119 gegen 55",
+  "ausgelassen_beim_vergleich": true
+}

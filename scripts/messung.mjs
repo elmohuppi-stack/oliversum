@@ -3,7 +3,11 @@
 // messungen/<version>.json und wird mit der letzten früheren Messung verglichen. Bei jeder Version laufen
 // lassen: ein Rückschritt fällt dann sofort auf.
 //
-//   npm run messung                 (oder: node scripts/messung.mjs [--size kopernikus] [--query "&terrain=main"])
+//   npm run messung                 (oder: node scripts/messung.mjs [--size kopernikus] [--query "&terrain=main"] [--touch])
+//
+// --touch: als Touch-Gerät (grober Zeiger, also Grafik Mittel und weniger Arbeiter fürs Gelände), gespeichert
+// als messungen/<version>-touch.json und nur mit solchen verglichen. Ein Telefon ist es nicht: Der Rechner
+// bleibt derselbe, man sieht nur, was die Einstellungen für Touch kosten.
 //
 // Zahlen: Zeit pro Bild (Mittel, 95 %, längstes), Hänger (Bilder über 50 ms), fehlende Kacheln. Sie hängen
 // vom Rechner ab: nur Messungen vom selben Rechner vergleichen (der Name steht in der Datei).
@@ -17,8 +21,9 @@ const arg = (name, def) => {
   const i = process.argv.indexOf(name);
   return i >= 0 ? process.argv[i + 1] : def;
 };
-const size = arg('--size', 'kopernikus'), extra = arg('--query', '');
+const size = arg('--size', 'kopernikus'), extra = arg('--query', ''), touch = process.argv.includes('--touch');
 const version = JSON.parse(readFileSync('package.json', 'utf8')).version;
+const file = `${version}${touch ? '-touch' : ''}`;
 const commit = execSync('git rev-parse --short HEAD').toString().trim();
 const dirty = execSync('git status --porcelain').toString().trim() !== '';
 
@@ -27,9 +32,9 @@ await build({ logLevel: 'error' });
 const server = await preview({ logLevel: 'error', preview: { port: 0 } });
 const url = server.resolvedUrls.local[0] + `?autostart${extra}`;
 const browser = await chromium.launch({ channel: 'chrome', headless: false, args: ['--window-size=1470,920', '--disable-gpu-vsync', '--disable-frame-rate-limit'] });
-const result = { version, commit: commit + (dirty ? '+' : ''), date: new Date().toISOString(), machine: `${cpus()[0]?.model ?? '?'} · ${cpus().length} Kerne · ${platform()}`, size, query: extra };
+const result = { version, touch, commit: commit + (dirty ? '+' : ''), date: new Date().toISOString(), machine: `${cpus()[0]?.model ?? '?'} · ${cpus().length} Kerne · ${platform()}`, size, query: extra };
 try {
-  const ctx = await browser.newContext({ viewport: { width: 1440, height: 810 } });
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 810 }, ...(touch ? { hasTouch: true, isMobile: true } : {}) });
   const page = await ctx.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
@@ -118,9 +123,9 @@ mkdirSync('messungen', { recursive: true });
 const num = (v) => v.split('.').reduce((a, x) => a * 1000 + Number(x), 0);
 const earlier = readdirSync('messungen').filter((n) => n.endsWith('.json'))
   .map((n) => JSON.parse(readFileSync(`messungen/${n}`, 'utf8')))
-  .filter((m) => m.size === size && m.query === extra && num(m.version) < num(version) && !m.ausgelassen_beim_vergleich)
+  .filter((m) => m.size === size && m.query === extra && !!m.touch === touch && num(m.version) < num(version) && !m.ausgelassen_beim_vergleich)
   .sort((a, b) => num(a.version) - num(b.version)).pop();
-writeFileSync(`messungen/${version}.json`, JSON.stringify(result, null, 2) + '\n');
+writeFileSync(`messungen/${file}.json`, JSON.stringify(result, null, 2) + '\n');
 
 const row = (name, now, was) => {
   const d = was === undefined ? '' : ` (vorher ${was}${now > was ? ', mehr' : now < was ? ', weniger' : ''})`;
@@ -135,4 +140,4 @@ for (const part of ['abstieg', 'tiefflug']) {
   for (const [k, v] of Object.entries(result[part])) row(k, v, earlier?.[part]?.[k]);
 }
 if (result.fehler.length) console.log('Fehler im Spiel:\n  ' + result.fehler.join('\n  '));
-console.log(`\nGespeichert: messungen/${version}.json`);
+console.log(`\nGespeichert: messungen/${file}.json`);

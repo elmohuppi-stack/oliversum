@@ -33,7 +33,7 @@ import { lightness } from './ship/fuel';
 import { FALKE } from './ship/spec';
 import { ARCHETYPES, paramsOf } from './systems/archetypes';
 import { cometGlow } from './world/comet';
-import { chunkSource, type ChunkSource } from './world/terrainPool';
+import { chunkSource, setTerrainWorkers, type ChunkSource } from './world/terrainPool';
 import { uploadFar, type FarUpload } from './world/cubeUpload';
 import { bakeBody, bakeFaces, cachedFaces, farKey, farMaps, pruneFaces, storeFaces, type FarMaps } from './world/bakePool';
 import { bakeRes } from './world/bake';
@@ -731,6 +731,8 @@ async function start() {
       light.shadow.map = null;
     }
     if (!(params.get('terrain') ?? '').includes('nodetail')) for (const pl of places) pl.terrain.detail = g !== 'low';
+    // fewer workers for the ground below high: on phones the sound no longer crackles in fast low flight
+    setTerrainWorkers(g === 'high' ? 4 : 2);
   };
   applySettings();
   const mouseMode = () => settings.inputMode === 'mouse';
