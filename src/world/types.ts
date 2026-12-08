@@ -41,6 +41,8 @@ export interface Spin {
   rate: number;
   /** axis · rate */
   w: import('three').Vector3;
+  /** the surface laid onto the axis: body frame → fixed frame at time 0 (its pole −y onto the axis) */
+  tilt: import('three').Quaternion;
   /** body frame → fixed frame now, and back */
   q: import('three').Quaternion;
   qi: import('three').Quaternion;

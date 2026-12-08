@@ -33,8 +33,8 @@ describe('turning bodies', () => {
     expect(northOf(home.def).angleTo(new Vector3(0, -1, 0)) * DEG).toBeCloseTo(22.5, 6);
     // the equator moves about 22 m/s
     expect(Math.abs(s.rate) * home.def.radius).toBeCloseTo(22.2, 1);
-    // the base lies at 14° north
-    expect(Math.asin(toFixed(home.def, home.def.pad).dot(northOf(home.def))) * DEG).toBeCloseTo(14.2, 0);
+    // the base lies at 7.6° south (where it always was on the land; since 0.6.26 the land's poles are the turning poles)
+    expect(Math.asin(toFixed(home.def, home.def.pad).dot(northOf(home.def))) * DEG).toBeCloseTo(-7.6, 0);
   });
 
   it('Kiesel shows Grünhafen always the same face', () => {
@@ -104,7 +104,7 @@ describe('turning bodies', () => {
     const start = () => {
       const s = spawnOnPad(p, FALKE);
       const up = s.pos.clone().normalize();
-      s.pos.setLength(groundRadius(p, toBody(p, up)) + 300);
+      s.pos.setLength(groundRadius(p, toBody(p, up)) + 1500);
       s.vel.set(30, 5, -20);
       s.mode = 'full';
       s.asleep = false;
@@ -117,7 +117,7 @@ describe('turning bodies', () => {
     let t = 0;
     for (let i = 0; i < 60 * 6; i++) {
       step(a, noControls(), p, FALKE, DT);
-      // the same planet standing still
+      // the same planet standing still (untilted: high enough that neither touches the ground)
       p.spin = null;
       step(b, noControls(), p, FALKE, DT);
       p.spin = spin;
@@ -183,14 +183,41 @@ describe('turning bodies', () => {
     setTime(sys, 0);
   });
 
+  it('the ice caps are the turning poles: the land is laid onto the axis', () => {
+    // Grünhafen's snow lies around the body frame's ±y; that is the axis in the fixed frame, at any time
+    setTime(sys, 0);
+    const p = home.def;
+    for (const t of [0, 333, 1234]) {
+      setTime(sys, t);
+      expect(toFixed(p, { x: 0, y: -1, z: 0 }).angleTo(northOf(p))).toBeLessThan(1e-9);
+    }
+    setTime(sys, 0);
+  });
+
   it('a save from before the turning puts the ship on the same spot of the ground', () => {
     const p = home.def;
     setTime(sys, 0);
     const old = spawnOnPad(p, FALKE);
     const g = { ...makeSave({ name: 'x', size: 'kopernikus', t: 900, body: 'home', where: '', ship: old, target: null, navTarget: false, lastFly: 'hover' }), v: 2 };
     setTime(sys, 900);
-    const s = restoreShip(g, spawnOnPad(p, FALKE), p.spin!.q);
+    const s = restoreShip(g, spawnOnPad(p, FALKE), p.spin!);
     expect(toBody(p, s.pos).distanceTo(old.pos)).toBeLessThan(1e-6);
+    setTime(sys, 0);
+  });
+
+  it('a save from before the tilt (version 3) puts a landed ship on the same spot of the ground', () => {
+    const p = home.def;
+    setTime(sys, 700);
+    const s0 = spawnOnPad(p, FALKE);
+    const spot = toBody(p, s0.pos);
+    // what version 3 saved: the same spot, turned without the tilt
+    const oldQ = p.spin!.q.clone().multiply(p.spin!.tilt.clone().invert());
+    const old = s0.pos.clone().applyQuaternion(p.spin!.qi).applyQuaternion(oldQ);
+    const ship = spawnOnPad(p, FALKE);
+    ship.pos.copy(old);
+    const g = { ...makeSave({ name: 'x', size: 'kopernikus', t: 700, body: 'home', where: '', ship, target: null, navTarget: false, lastFly: 'hover' }), v: 3 };
+    const s = restoreShip(g, spawnOnPad(p, FALKE), p.spin!);
+    expect(toBody(p, s.pos).distanceTo(spot)).toBeLessThan(1e-6);
     setTime(sys, 0);
   });
 });

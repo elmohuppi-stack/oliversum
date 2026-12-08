@@ -90,13 +90,20 @@ export function setTime(sys: StarSystem, t: number) {
  * moon turns once per orbit. `turn` gives the turn against the stars directly instead. The axis is the orbit's pole (the direction of its motion's angular momentum),
  * tilted by `tilt` towards `tiltDir`. Null for a body that does not turn.
  */
-export function spinOf(bd: BodyData, orbit: Orbit, parentOrbit: Orbit | null, k: number) {
+/** the unit axis a body turns about (fixed frame), or null when it does not turn; only the orbit's plane counts */
+export function axisOf(bd: BodyData, orbit: Orbit = orbitOf(bd.orbit, 1)): Vector3 | null {
   if ((bd.day === undefined || bd.day === 0) && !bd.turn) return null;
   const pole = new Vector3().crossVectors(orbit.P, orbit.Q).normalize();
-  if (bd.day === 'locked' && !bd.turn) return newSpin(pole, orbit.n);
+  if (bd.day === 'locked' && !bd.turn) return pole;
   const lean = bd.tilt ?? 0, dir = bd.tiltDir ?? 0;
   const toward = orbit.P.clone().multiplyScalar(Math.cos(dir)).addScaledVector(orbit.Q, Math.sin(dir));
-  const axis = pole.clone().multiplyScalar(Math.cos(lean)).addScaledVector(toward, Math.sin(lean));
+  return pole.multiplyScalar(Math.cos(lean)).addScaledVector(toward, Math.sin(lean)).normalize();
+}
+
+export function spinOf(bd: BodyData, orbit: Orbit, parentOrbit: Orbit | null, k: number) {
+  const axis = axisOf(bd, orbit);
+  if (!axis) return null;
+  if (bd.day === 'locked' && !bd.turn) return newSpin(axis, orbit.n);
   // the year: a planet's own orbit, a moon's planet's
   if (bd.turn) return newSpin(axis, (2 * Math.PI) / (bd.turn * Math.sqrt(k)));
   const year = (parentOrbit ?? orbit).n;
@@ -182,6 +189,8 @@ export function findPad(r: Surface, sunDir: Dir): { pad: Dir; found: boolean } {
 /** where the sun is seen from a body at time 0 (a moon sees it from its planet's place) */
 export function sunDirOf(b: BodyData, byId: Map<string, BodyData>): Dir {
   const p = b.parent ? byId.get(b.parent) : null;
+  // taken as it is in the body frame, though the surface is tilted onto the axis (physics/spin.ts): the
+  // landing spot then stays where it was before the tilt (0.6.26), the sun is still on its side at time 0
   return toStarFrom((p ?? b).orbit);
 }
 

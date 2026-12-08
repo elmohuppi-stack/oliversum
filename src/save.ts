@@ -4,6 +4,7 @@
 // named slots. A save can be downloaded as a .json file and read in again. Pure apart from the storage
 // functions: no DOM, no WebGL.
 import { Quaternion, Vector3 } from 'three';
+import type { Spin } from './physics/spin';
 import type { FlyMode, ShipState } from './ship/flight';
 import { checkSystemData } from './systems/active';
 import type { SystemData } from './systems/data';
@@ -11,7 +12,7 @@ import { SIZE_SCALE, type PlanetSize } from './systems/standard';
 
 /** 2: an own system travels in the save (7.12.2026). 3: the bodies turn (8.12.2026); older saves hold the
  *  ship in the body's frame of then, which restoreShip turns to where the body is now */
-export const SAVE_VERSION = 3;
+export const SAVE_VERSION = 4;
 const KEY = 'oliversum.saves.v1';
 
 type V3 = [number, number, number];
@@ -111,16 +112,20 @@ export function makeSave(i: SaveInput): SaveGame {
 
 /**
  * puts a save into a ship (a fresh one from spawnOnPad, so everything not saved has its start value).
- * turned: the body's rotation now (body frame → fixed frame), for a save from before the bodies turned.
+ * spin: how the body turns now, for older saves: before version 3 the bodies did not turn (the save is in the
+ * body frame), before version 4 the surface was not laid onto the axis (physics/spin.ts). Either way the ship
+ * comes back over the same spot of the ground.
  */
-export function restoreShip(g: SaveGame, s: ShipState, turned: Quaternion | null = null): ShipState {
+export function restoreShip(g: SaveGame, s: ShipState, spin: Spin | null = null): ShipState {
   const w = g.ship;
   s.pos.fromArray(w.pos);
   s.vel.fromArray(w.vel);
   s.rot.copy(new Quaternion().fromArray(w.rot).normalize());
   s.spin.fromArray(w.spin);
   s.heading.fromArray(w.heading);
-  if (turned && g.v < 3) {
+  // version 3: fixed frame, turned without the tilt: back into its body frame then (q · tilt⁻¹)⁻¹, out with q
+  const turned = !spin ? null : g.v < 3 ? spin.q : g.v < 4 ? spin.q.clone().multiply(spin.tilt).multiply(spin.qi) : null;
+  if (turned) {
     for (const v of [s.pos, s.vel, s.spin, s.heading]) v.applyQuaternion(turned);
     s.rot.premultiply(turned);
   }

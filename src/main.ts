@@ -685,7 +685,7 @@ async function start() {
     setTime(system, t);
     system.unseen = new Set(system.bodies.filter((x) => x.def.hidden && !(Array.isArray(g.seen) && g.seen.includes(x.def.id))));
     setFrame(b);
-    const s = restoreShip(g, spawnOnPad(home.body.def, FALKE), b.def.spin?.q ?? null);
+    const s = restoreShip(g, spawnOnPad(home.body.def, FALKE), b.def.spin ?? null);
     // the ground may have changed since the save (a new look of the planet): a landed ship stands on the
     // new ground, and nothing starts inside it
     const up = s.pos.clone().normalize();

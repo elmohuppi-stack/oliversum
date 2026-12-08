@@ -216,7 +216,7 @@ Entschieden am 8. Dezember 2026.
 Entschieden am 8. Dezember 2026 (der Spieler: „Norden auf −y, Tageslänge 1 Stunde, eine Neigung von genau 22,5°“).
 
 - **Tageslänge (seit 0.6.23 rückwärts):** Grünhafens Jahr dauert bei Kopernikus nur 59 min. In 0.6.21 war der Sonnentag eine Stunde lang (eine Drehung in 29,8 min nach Osten); Tag und Jahr fast gleich lang gefiel dem Spieler nicht. Jetzt dreht sich Grünhafen als **Anomalie** rückwärts, einmal in 30 min gegen die Sterne (in den Daten `turn`, bei Groß −1 152 s, wächst mit √Größe). Weil Drehung und Umlauf sich nun addieren, geht die Sonne alle 19,9 min auf, im Westen. Der Äquator zieht mit 22 m/s nach Westen, die Basis auf 14° Nord mit 21,5 m/s.
-- **Achse:** die Bahnachse (Norden −y), genau 22,5° geneigt, so gelegt, dass die Basis in den Tropen liegt (14° Nord). Die Jahreszeiten sind kurz: ein Jahr ist eine knappe Stunde.
+- **Achse:** die Bahnachse (Norden −y), genau 22,5° geneigt. Bis 0.6.25 so gelegt, dass die Basis auf 14° Nord lag; das war aber falsch gebaut (siehe 0.6.26 unten), seitdem liegt sie auf 7,6° Süd. Die Jahreszeiten sind kurz: ein Jahr ist eine knappe Stunde.
 - **Die anderen** (Vorschlag, nachstimmbar): Glutstein Tag 2 h, dreht sich damit in 14,6 min, fast gebunden an die Sonne (sein Jahr: 17 min), 2°. Dünenkamm Tag 1,5 h (Drehung 60 min), 12°. Frostkern Tag 45 min (Drehung 40 min), 30°. Kiesel ist gebunden und zeigt Grünhafen immer dieselbe Seite. Der Wanderer dreht sich in 17 min, 60° gekippt. Brocken drehen sich nicht.
 - **Physik:** Das Bezugssystem dreht sich nicht mit; die Bahnen bleiben Kepler-Bahnen. Der Boden steht im Körpersystem (zur Zeit 0 gleich den festen Richtungen). Nahe am Körper (bis zur Luftoberkante oder 1,5 Radien) rechnen Schiff und Astronaut jeden Schritt im mitdrehenden System, mit Coriolis- und Fliehkraft, und drehen danach mit der Stellung am Ende des Schritts zurück; gelandet und schwebend immer. So gelten Landen, Schlafen, Schweben, Bremsen, Räder und Luft unverändert über dem Boden. Ein Wurf über Frostkern folgt mit und ohne Drehung derselben Bahn (Test, ohne die Scheinkräfte wären es 2,9 m daneben).
 - **Gelandete Schiffe** ziehen mit dem Boden mit, auch im Zeitraffer und beim Sprung in der Zeit. Ihre echte Geschwindigkeit ist die des Bodens (22 m/s): Wer aussteigt oder abhebt, hat sie mit. Auf Grünhafen zeigt sie nach Westen, gegen alle Bahnen: Eine Umlaufbahn kostet dort etwa 44 m/s mehr als auf einem Planeten, der sich wie die Erde dreht.
@@ -225,7 +225,6 @@ Entschieden am 8. Dezember 2026 (der Spieler: „Norden auf −y, Tageslänge 1 
 - **Spielstände:** Version 3. Ältere Stände kommen aus einer Welt ohne Drehung; sie werden beim Laden mit der Stellung des Körpers gedreht, ein gelandetes Schiff steht danach auf demselben Fleck.
 - **Generator (0.6.22):** Monde gebunden; Planeten mit einem Tag von 30 min bis 3 h bei Kopernikus (gleich verteilt im Verhältnis), jeder siebte rückwärts, die Achse meist bis 30° geneigt (kleine Neigungen häufiger), jeder zehnte liegt auf der Seite (60–98°), Richtung der Neigung zufällig. Eigenes Schloss „Drehung“ und Regler im Entwickler-Panel.
 - **Norden** bleibt bei einem rückwärts drehenden Körper auf der Seite des Bahnpols (wie bei der Venus), der Boden zieht dann nach Westen der Navball.
-- **Fehler (gemeldet 8. Dezember 2026):** Die Eiskappen liegen nicht an den Drehpolen, die Neigung sieht nach Taumeln aus; die Oberfläche muss mit der Achse gekippt werden, siehe [Wunschliste](../plan.md#wunschliste).
 - **Offen:** Kiesel bei Schiffen in seiner Nähe prüfen; ob 22 m/s am Äquator beim Landen stören (Landeplatz trifft man jetzt „im Flug“).
 
 ## Teil 5: Ringfels mit Ringen und Monden (0.6.24)
@@ -251,3 +250,14 @@ Werte bei Kopernikus (in den Daten bei Groß, alles ÷ 2,44):
 - **Prüfung:** Der Sicherheitsabstand eines Mondes über dem Gelände seines Planeten (100 m) schrumpft jetzt mit der Größe, sonst passten die Schäferhunde bei „ein kleines bisschen kleiner“ (×0,025) nicht.
 - **Tests:** Monde in der Äquatorebene, Brocken flach im Ring und mit Kreisbahntempo, Lücke leer, kein Brocken am Hüter.
 - **Offen:** Schatten der Ringe auf Ringfels; Hochland im Generator; Ringe im Generator; Gasplaneten als eigener Körper später; Abbau.
+
+## Zwischendurch 0.6.26: Die Oberfläche liegt auf der Achse
+
+Gemeldet am 8. Dezember 2026: „Die Neigung sieht aus, als würde der Planet taumeln, als ob der Nordpol der Erde in Kanada wäre.“
+
+- **Ursache:** In 0.6.21 war das Körpersystem zur Zeit 0 gleich dem festen System. Die Oberfläche hat ihre Pole aber auf ±y (Eiskappen, Klima), und die Achse war gegen −y geneigt. So drehte sich das Land um einen Punkt neben der Eiskappe.
+- **Jetzt:** Das Körpersystem ist zur Zeit 0 um die Kippung gedreht, die −y auf die Achse legt; danach dreht es sich um die Achse. Die Pole der Oberfläche sind die Drehpole, bei jedem drehenden Körper.
+- **Die Landschaft bleibt:** Der Landeplatz wird wie vorher gewählt (mit der Sonnenrichtung zur Zeit 0 im Körpersystem); Basis, Startbahn und Gelände liegen auf demselben Fleck Land. Nur der ganze Planet liegt anders im Raum. Die Basis liegt dadurch auf 7,6° Süd statt 14° Nord; beim Start geht die Sonne dort gerade auf (13°, eine Minute später 30°).
+- **Scheinkräfte:** Im Körpersystem liegt ω jetzt auf −y. Der Code nahm ω aus dem festen System, das fiel bisher nicht auf, weil die Achse in beiden gleich lag. Der Autopilot-Test fand es (Ankunft mit 5 statt 2 m/s); danach wieder genau die alten Werte.
+- **Spielstände Version 4:** Ein Stand der Version 3 wird mit der alten Stellung ins Körpersystem und mit der neuen zurück gedreht; ein gelandetes Schiff steht danach auf demselben Fleck (Test).
+- **Tests:** Der Pol der Oberfläche ist zu jeder Zeit die Achse; Spielstand der Version 3; der Wurf über Frostkern (jetzt aus 1 500 m Höhe, damit der Vergleich ohne Drehung den Boden nicht berührt).

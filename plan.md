@@ -1,6 +1,6 @@
 # Oliversum – Plan
 
-Stand: 8. Dezember 2026 (Version 0.6.25; Wunschliste und Weltenbau eingeplant). Dieses Dokument hält fest, was entschieden ist, wie das Spiel aufgebaut wird und in welcher Reihenfolge es entsteht. Es wird mit jeder Ausbaustufe fortgeschrieben. Einzelheiten zu den Stufen stehen in `stufen/`, hier nur die Linie.
+Stand: 8. Dezember 2026 (Version 0.6.26). Dieses Dokument hält fest, was entschieden ist, wie das Spiel aufgebaut wird und in welcher Reihenfolge es entsteht. Es wird mit jeder Ausbaustufe fortgeschrieben. Einzelheiten zu den Stufen stehen in `stufen/`, hier nur die Linie.
 
 ## Inhalt
 
@@ -93,7 +93,7 @@ Alle Zahlen sind Startwerte und werden beim Spielen nachgestimmt.
 | Planeten | Radius 1 000–3 000 m, Oberflächenschwerkraft 5–12 m/s² |
 | Monde, Kometen, Brocken | Radius 300–800 m und kleiner, Schwerkraft auch weit unter 5 m/s² (Kiesel 0,7 m/s², Wanderer 0,1 m/s²) |
 | Bahnneigung | Grünhafens Bahn ist die Bezugsebene. Glutstein 3,5°, Dünenkamm 1,5°, Frostkern 2,5° (seit 0.6.20): ein kleiner Ebenenwechsel beim Flug, höchstens einige Kilometer neben der Ebene, die Einflussbereiche trifft man trotzdem. Der Wanderer ist 29° geneigt, die Brocken bis 1,4°. Umlaufsinn: alle Bahnen laufen von +y aus gesehen im Uhrzeigersinn; Norden ist −y (seit 0.6.21), von dort aus laufen die Bahnen gegen den Uhrzeigersinn; Grünhafen dreht sich dagegen (Anomalie, seit 0.6.23). |
-| <a id="drehung"></a>Drehung (seit 0.6.21) | Grünhafen (seit 0.6.23) ist eine **Anomalie wie die Venus**: Er dreht sich rückwärts, gegen seine Bahn, einmal in 30 min gegenüber den Sternen (bei Kopernikus). Mit dem Jahr von 59 min geht die Sonne alle 19,9 min auf, im **Westen**. Der Äquator zieht mit 22 m/s nach Westen, die Basis liegt auf 14° Nord. Achse genau 22,5° geneigt. Folge: Eine Umlaufbahn (alle Bahnen laufen nach Osten) kostet etwa 44 m/s mehr als bei einem Planeten, der sich wie die Erde dreht. Glutstein: Tag 2 h, Drehung 14,6 min (fast gebunden, sein Jahr ist 17 min), 2° geneigt. Dünenkamm: Tag 1,5 h, Drehung 60 min, 12°. Frostkern: Tag 45 min, Drehung 40 min, 30°. Kiesel zeigt Grünhafen immer dieselbe Seite. Ringfels: Tag 40 min (Drehung 38,6 min), 20° geneigt, seine Monde kreisen in seinem Äquator und sind gebunden. Der Wanderer dreht sich in 17 min, 60° gekippt. Die Brocken drehen sich nicht. Tage (Sonne zu Sonne, `day`) oder Drehungen gegen die Sterne (`turn`, negativ rückwärts) stehen in den Daten bei Groß und wachsen wie alle Zeiten mit der Wurzel der Größe. |
+| <a id="drehung"></a>Drehung (seit 0.6.21) | Grünhafen (seit 0.6.23) ist eine **Anomalie wie die Venus**: Er dreht sich rückwärts, gegen seine Bahn, einmal in 30 min gegenüber den Sternen (bei Kopernikus). Mit dem Jahr von 59 min geht die Sonne alle 19,9 min auf, im **Westen**. Der Äquator zieht mit 22 m/s nach Westen, die Basis liegt auf 7,6° Süd (seit 0.6.26, siehe unten). Achse genau 22,5° geneigt. Folge: Eine Umlaufbahn (alle Bahnen laufen nach Osten) kostet etwa 44 m/s mehr als bei einem Planeten, der sich wie die Erde dreht. Glutstein: Tag 2 h, Drehung 14,6 min (fast gebunden, sein Jahr ist 17 min), 2° geneigt. Dünenkamm: Tag 1,5 h, Drehung 60 min, 12°. Frostkern: Tag 45 min, Drehung 40 min, 30°. Kiesel zeigt Grünhafen immer dieselbe Seite. Ringfels: Tag 40 min (Drehung 38,6 min), 20° geneigt, seine Monde kreisen in seinem Äquator und sind gebunden. Der Wanderer dreht sich in 17 min, 60° gekippt. Die Brocken drehen sich nicht. Tage (Sonne zu Sonne, `day`) oder Drehungen gegen die Sterne (`turn`, negativ rückwärts) stehen in den Daten bei Groß und wachsen wie alle Zeiten mit der Wurzel der Größe. |
 | Bahnradien | etwa 18 bis 193 km (Gürtel); die Einflussbereiche zweier Planeten dürfen sich nie überlappen (seit 0.6.16, sonst zieht in einer hohen Umlaufbahn der Nachbar fast so stark wie der eigene Planet) |
 | Umlaufzeiten | etwa 11 Minuten (innen) bis gut 4 Stunden (Frostkern), der Gürtel etwa 6 Stunden |
 | Flug zum Nachbarplaneten | 20 km: knapp 2 Minuten bei 200 m/s; Hohmann-Transfer Grünhafen → Dünenkamm: etwa 37 Minuten, also nur mit Zeitraffer sinnvoll |
@@ -365,32 +365,32 @@ Jede Stufe bekommt vor dem Bauen einen eigenen, kurzen Plan.
 <a id="wunschliste"></a>
    **Wunschliste vor dem Ende der Browserversion** (vom Spieler, 8. Dezember 2026; erst gedacht, noch nichts gebaut). **Entscheidung dazu:** Stufe 7 (Module) wird wahrscheinlich der Auslöser für den Umzug ([Browser oder Godot](#godot)); die letzte Version 7.x ist dann auch die letzte Browserversion, danach ändert sich dort wenig. Darum soll die Browserversion vorher alles haben, was gut spielbar macht. Vorschlag für die Reihenfolge, die kleinen Dinge zuerst, damit sie nicht liegen bleiben:
    - **A. Fehler**
-     - **Achsneigung sieht nach Taumeln aus** (seit 0.6.21, mein Fehler): Das Gelände wurde mit Polen auf ±y gebaut (Eiskappen, Klima nach y), die Drehachse danach um 22,5° gekippt. Der Drehpol liegt deshalb neben der Eiskappe, wie ein Nordpol in Kanada. Richtig: das Körpersystem selbst kippen, also die Oberfläche mit ihren Polen auf die Achse legen (Drehung = Kippung, danach Drehung um die Achse). Folgen: Basis und Landeplätze wandern mit (neu prüfen, ob die Basis auf 14° Nord bleiben soll), Spielstände Version 4, Navball und Karte prüfen.
+     - ✅ **Achsneigung sah nach Taumeln aus** (seit 0.6.21, behoben in 0.6.26): Das Gelände hatte seine Pole (Eiskappen, Klima) auf ±y, die Drehachse war um 22,5° dagegen gekippt, der Drehpol lag neben der Eiskappe. Jetzt wird die Oberfläche auf die Achse gelegt (Kippung, danach Drehung um die Achse). Die Landschaft samt Basis bleibt dabei, wie sie war; nur der ganze Planet liegt anders im Raum. Die Basis liegt damit auf 7,6° Süd, beim Start geht dort die Sonne gerade auf. Spielstände Version 4, ältere stellen ein gelandetes Schiff auf denselben Fleck. Dabei fiel ein Fehler in den Scheinkräften auf (ω im falschen System), den der Autopilot-Test fand.
      - **Astronaut steht nach dem Taumeln unter dem Falken auf** statt auf ihm, wo er lag: Das Aufstehen sucht offenbar nur den Boden des Planeten, nicht das, worauf er liegt.
      - **Astronaut fehlt auf der Karte:** kein Symbol, keine Vorhersage seiner Bahn (wichtig für Jetpack-Flüge um Kiesel).
      - **Astronaut nur mit Physik-Zeitraffer:** Ohne Schub auf einer Bahn soll er wie das Schiff in den Bahn-Zeitraffer können.
-   - **B. Kleine Wünsche**
-     - **Einstellung „Glanz“** an und aus (offene Frage 13: welcher Glanz genau).
+   - **B. Mobil (vorgezogen, entschieden 8. Dezember 2026):** Spielen im Browser auf Telefon und Tablet: Touch-Steuerung (zwei virtuelle Sticks, Knöpfe für Schub und Modus), Karte mit Gesten, kleinere Grafik-Stufen. Groß, aber für die letzte Browserversion wertvoll, weil man sie per Link teilt. Früh, weil dann jede neue Bedienung gleich mit Touch entsteht und nichts nachgerüstet werden muss. **Regel ab jetzt:** Jede neue Bedienung (Weltraumcenter, Fahrzeugwahl, Karte) geht auch mit Touch.
+   - **C. Kleine Wünsche**
+     - **Einstellung „Glanz“** an und aus: die Glanzlichter auf Metall und Wasser, das Strahlen der Sonne und das Leuchten des Kometenschweifs (entschieden 8. Dezember 2026, Frage 13).
      - **Weltraumhafen 45° im Uhrzeigersinn drehen** (von oben gesehen); Startbahn und Platz müssen danach wieder eben liegen.
      - **Flammenfarben:** eine für den sparsamen luftatmenden Betrieb in der Atmosphäre, eine für den Raketenbetrieb. Vorschlag: luftatmend blassblau und fast durchsichtig (wie ein Düsentriebwerk), Rakete orange-weiß.
      - **Karte: eigene Symbole und Farben je Körper.** Die Symbole gibt es seit den Stil-Mockups in `mockups/js/symbols.js` (Sonne, Glutstein, Grünhafen, Kiesel, Dünenkamm, Frostkern, Ringfels, Wanderer). Im Spiel waren sie nie, gelöscht wurde also nichts; sie wurden nur nie übernommen. Neue Körper brauchen eigene: Monde, Brocken, Dämmer, Landestationen, Schiffe, Astronaut. Kringel und Bahnen in der Farbe des Körpers.
      - **Karte: Ziel durch Klick auf den Körper**, die Knöpfe „Ziel“ in der Liste oben links fallen weg (die Liste kann bleiben, zum Finden; oder sie fällt ganz weg, offene Frage 14).
-   - **C. Mehrere Flugkörper und das Weltraumcenter**
+   - **D. Mehrere Flugkörper und das Weltraumcenter**
      - **Start im Weltraumcenter:** Das Spiel beginnt dort. Man wählt ein Fahrzeug (zuerst nur den Falken, später mehr und selbst gebaut), es wird auf dem Platz oder der Startbahn erzeugt. Im Pausenmenü führt ein Knopf zurück ins Weltraumcenter; die geflogenen Fahrzeuge bleiben, wo sie sind (wie in KSP).
      - **Alle Flugkörper und alle Landestationen auf der Karte**, alle als Ziel wählbar, auch der Astronaut.
      - **Wechseln zwischen steuerbaren Flugkörpern** mit den Tasten rechts neben P: auf deutscher Tastatur Ü und +, auf englischer [ und ]. Das ist dieselbe Taste (der Code `BracketLeft` / `BracketRight`), eine Belegung deckt beide ab. Gesteuert wird immer nur einer; die anderen fliegen auf Schienen (Bahn), gelandete schlafen.
      - Braucht: Spielstände mit vielen Fahrzeugen (Version 4 oder 5), Fahrzeuge fern vom Spieler nur auf der Bahn (wie KSP: physikalisch nur in der Nähe), Zusammenstöße zwischen Schiffen gibt es schon (0.5.2).
-   - **D. Welt**
+   - **E. Welt**
      - **Weltenbau** als eigener Abschnitt: [13](#weltenbau) (gemacht).
      - **Namensgeber-Modus** (Einstellung): Nur die nächsten, größten, wichtigsten Körper haben Namen und Symbole, alle anderen zeigen ein graues Fragezeichen. Wer einen Körper aus der Nähe beobachtet oder besucht, darf ihm einen Namen geben, der bleibt. Ohne den Modus haben alle größeren Körper vorgegebene Namen. Passt zu „Wissen als Lockruf“ ([1a](#seele)) und zu den versteckten Brocken. Offene Frage 15.
      - **Planetenschein:** Die Tagseite eines nahen Körpers beleuchtet die Nachtseite des anderen (Grünhafen über Kiesel, Ringfels über Dämmer und seinen Ringmonden). Günstig: ein zusätzliches Licht aus Richtung des Nachbarn, Stärke nach Albedo, Größe am Himmel und Phase.
      - **Astronomische Refraktion:** Nahe am Horizont hebt die Luft Sonne und Sterne an und plattet die Sonne ab. Ehrlich gerechnet ist das bei uns fast nicht zu sehen: Die Ablenkung am Horizont wächst etwa mit √(2πR/H) (R Radius, H Skalenhöhe). Bei der Erde ist der Faktor 69, bei Grünhafen (Kopernikus, H = 1,1 km) nur 6, also wären es bei erdähnlicher Luft etwa 0,05° statt 0,57°. Sichtbar wird sie nur bei sehr dichter Luft (Dämmer?) oder als bewusste Übertreibung. Offene Frage 16.
-     - **Atmosphäre, die mit der Skalenhöhe exponentiell dünner wird:** Für die Physik ist das schon so (Dichte = e^(−Höhe/Skalenhöhe), `airDensity`), mit einer harten Obergrenze bei `top`, wo nur noch 0,3 % übrig sind. Offen ist, ob es um das Bild geht (Himmelsfarbe, Dunst, Saum) oder um die Obergrenze. Offene Frage 17.
+     - ~~Atmosphäre, die mit der Skalenhöhe exponentiell dünner wird~~: ist schon so (Dichte = e^(−Höhe/Skalenhöhe), `airDensity`): Jeder gleiche Schritt nach oben teilt die Dichte durch denselben Faktor, auf Grünhafen bei Kopernikus alle 1,1 km durch e (alle 760 m halbiert). Darüber eine harte Grenze bei `top`, wo nur noch 0,3 % übrig sind. Geklärt am 8. Dezember 2026 (Frage 17).
      - **Wolken:** zuerst als Schicht (Textur auf einer Kugel über dem Boden, mit Schatten), Wolken mit Volumen sind teuer ([Grenzen](#grenzen)).
      - **Mehr Bodenfeatures, Kollision mit Bäumen und Steinen** (für Schiff und Astronaut; in „Mein Planet“ sind Bäume fest). Braucht ein Raster der Bäume und Steine nahe am Spieler.
      - **Äußere Planeten** hinter Ringfels, mit einem Gasplaneten (entschieden: später als eigener Körper). Flüge dorthin dauern bei Kopernikus viele Stunden: der Zeitraffer muss dafür gut sein. Frage 7.
      - **Biologie von Grünhafen und Exobiologie:** im Weltenbau ([13.4](#leben)), zuerst Überlegungen, keine Entscheidung.
-   - **E. Mobil:** Spielen im Browser auf Telefon und Tablet: Touch-Steuerung (zwei virtuelle Sticks, Knöpfe für Schub und Modus), Karte mit Gesten, kleinere Grafik-Stufen. Groß, aber für die letzte Browserversion wertvoll, weil man sie per Link teilt. Ob am Ende oder früher, offene Frage 18.
 7. **Module für den Falken:** Tanks, Triebwerke, Scanner; Masse, Schwerpunkt und Trägheit als Summe der Teile. Wahrscheinlich der Auslöser für den Umzug, siehe Wunschliste oben.
 8. **Stationen, Rohstoffe, Herstellung**, Aufträge als Beiwerk.
 9. **Später:** Hauptmenü mit Systemliste, Trennung von Standard und Multiversum, schematische Bau-Ansicht, Oberfläche anmalen, ferne Sterne als Inseln mit Reisen langsamer als das Licht, eigene Basen, freier Schiffbau aus Teilen.
@@ -420,13 +420,13 @@ Jede Stufe bekommt vor dem Bauen einen eigenen, kurzen Plan.
 | 10 | Welche Gravitationskonstante und welche Dichten gelten in dieser Welt? | offen; kommt mit dem Weltblatt ([13.2](#sonne)). **Anker seit 0.6.20:** Grünhafen hat 9,81 m/s²; bei der Standardgröße Kopernikus (12,7 km breit) ist das mit Erddichte genau die 1000-fache Konstante. Bei „Groß“ (2 600 m) wäre Grünhafen mit 1000-facher Konstante etwa 13 500 kg/m³ dicht, mit Erddichte bräuchte es etwa die 2 450-fache. |
 | 11 | Wie viel Treibstoff hat der Falke bei Kopernikus (damals „Test“)? | **entschieden (8. Dezember 2026):** 1 900 m/s (sparsamere Triebwerke statt mehr Treibstoff, Masse und Flugverhalten bleiben), dazu Landestationen mit Tank auf Dünenkamm und Frostkern. |
 | 12 | In welche Richtung drehen sich die Planeten, und wo ist Norden? | **entschieden (8. Dezember 2026), gebaut in 0.6.21:** Norden liegt auf −y. Alle Bahnen laufen von +y aus gesehen im Uhrzeigersinn, von Norden aus also gegen ihn, und die Planeten drehen sich meist im selben Sinn wie ihre Bahn: der Boden zieht nach Osten, die Sonne geht im Osten auf, wie auf der Erde. **Grünhafen ist seit 0.6.23 die Ausnahme** (Wunsch des Spielers, „Anomalie!“): rückwärts, die Sonne geht im Westen auf. Norden ist bei einem drehenden Körper das Ende seiner Achse auf der Seite des Bahnpols, auch wenn er rückwärts dreht (wie bei der Venus); die Navball zeigt Kompass und Kurs danach. |
-| 13 | Welcher Glanz soll abschaltbar sein? | offen: der Glanz der Sonne auf Wasser und Metall, das Leuchten der Lampen und der Sonne (Überstrahlen), oder alles zusammen |
+| 13 | Welcher Glanz soll abschaltbar sein? | **entschieden (8. Dezember 2026):** Glanzlichter auf Metall und Wasser, das Strahlen der Sonne, das Leuchten des Kometenschweifs |
 | 14 | Bleibt die Liste der Körper oben links in der Karte (nur ohne die Ziel-Knöpfe), oder fällt sie ganz weg? | offen; Vorschlag: sie bleibt zum Finden, ein Klick darauf wählt die Ansicht, ein Klick auf den Körper das Ziel |
 | 15 | Welche Körper haben im Namensgeber-Modus von Anfang an Namen? | offen; Vorschlag: die Sonne, Grünhafen, Kiesel und alles, was man von Grünhafen mit bloßem Auge als Scheibe sieht |
-| 16 | Refraktion ehrlich (kaum zu sehen) oder bewusst übertrieben? | offen, siehe Wunschliste D |
-| 17 | Was ist mit der logarithmischen Atmosphäre gemeint: das Bild oder die Physik? | offen; die Physik ist schon exponentiell, siehe Wunschliste D |
-| 18 | Mobil früh (dann muss jede neue Bedienung auch mit Touch gehen) oder am Ende? | offen; früh ist billiger, weil dann nichts nachgerüstet werden muss |
-| 19 | Ist die Spielzeit die echte Zeit dieser Welt? | offen, wichtig für die Biologie: Dann dauert ein Jahr auf Grünhafen bei Kopernikus 59 min und ein Tag 20 min. Oder ist sie gerafft wie in KSP, und die Welt rechnet in eigenen, längeren Tagen? Siehe [13.3](#zeit) |
+| 16 | Refraktion ehrlich (kaum zu sehen) oder bewusst übertrieben? | offen, siehe Wunschliste E |
+| 17 | Was ist mit der logarithmischen Atmosphäre gemeint? | **geklärt (8. Dezember 2026):** Gemeint war die exponentielle Abnahme, und die gibt es schon; der Spieler dachte, sie sei linear. Nichts zu tun |
+| 18 | Mobil früh oder am Ende? | **früh (entschieden 8. Dezember 2026):** direkt nach den Fehlern; jede neue Bedienung geht ab jetzt auch mit Touch |
+| 19 | Ist die Spielzeit die echte Zeit dieser Welt? | offen, der Spieler schaut sich die Folgen an. Folge, die er selbst bemerkt hat: Ist die Zeit gerafft, ist die Schwerkraft in Wirklichkeit viel kleiner, siehe [13.3](#zeit) |
 
 <a id="weltenbau"></a>
 ## 13. Weltenbau: Gesetze dieses Universums
@@ -471,7 +471,14 @@ Entschieden am 8. Dezember 2026.
 <a id="zeit"></a>
 ### 13.3 Zeit
 
-Offen (Frage 19). Bei Kopernikus dauert ein Jahr auf Grünhafen 59 min, ein Sonnentag 19,9 min, ein Jahr auf Ringfels 19 h. Entweder ist das die echte Zeit dieser Welt (dann leben die Wesen in sehr schnellen Rhythmen, Jahreszeiten wechseln alle Viertelstunde), oder die Spielzeit ist gerafft wie in KSP und die Welt hat eigene, längere Einheiten. Die Antwort bestimmt die Biologie und ob Uhren im Spiel „Tage“ zeigen.
+Offen (Frage 19). Bei Kopernikus dauert ein Jahr auf Grünhafen 59 min, ein Sonnentag 19,9 min, ein Jahr auf Ringfels 19 h. Zwei Möglichkeiten:
+
+- **Die Spielzeit ist die echte Zeit.** Dann gelten die Zahlen, wie sie sind: 9,81 m/s², bei Erddichte die 1000-fache Gravitationskonstante (Frage 10). Die Wesen leben in sehr schnellen Rhythmen, die Jahreszeiten wechseln alle Viertelstunde.
+- **Die Spielzeit ist gerafft** (die Welt läuft f-mal langsamer, als man spielt). Dann gilt, was der Spieler vermutet hat (8. Dezember 2026): **Die Schwerkraft ist in Wahrheit f²-mal kleiner.** Bahnen und Fallen sehen im Spiel gleich aus, aber in Weltsekunden dauert alles f-mal länger, und eine Beschleunigung ist Weg durch Zeit zum Quadrat. Rechnung dazu:
+  - Mit f = √1000 ≈ 31,6 wäre die Gravitationskonstante genau die echte: Grünhafen mit Erddichte und 6,35 km Radius hat dann wirklich 0,0098 m/s², ein Jahr dauert 31 h, ein Tag 10,5 h.
+  - Der Preis: Dann ist auch alles, was man im Spiel sieht, 31,6-mal schneller als in der Welt. Der Astronaut, der in einer Sekunde einen Schritt macht, bräuchte in seiner Welt eine halbe Minute; eine Flamme, ein Sprung, das Fahrwerk, alles im Zeitraffer. Für Bahnen stört das nicht, für alles am Boden schon.
+  - Ein Mittelweg (wie KSP, das nichts erklärt): Die Welt ist, wie sie aussieht, und das Rätsel ihrer Gesetze (dichte kleine Körper, die seltsame Sonne) gehört zum Weltenbau.
+- Die Antwort bestimmt die Biologie (13.4), die Uhren im Spiel und das Weltblatt.
 
 <a id="leben"></a>
 ### 13.4 Leben: Biologie von Grünhafen und Exobiologie

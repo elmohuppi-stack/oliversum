@@ -59,7 +59,7 @@ describe('saves', () => {
   it('carry an own system, and saves without one mean the standard system (format 1)', () => {
     const own = generate({ seed: 4 }).data;
     const g = parseSave(JSON.stringify(makeSave({ ...input(), system: own })));
-    expect(g.v).toBe(3);
+    expect(g.v).toBe(4);
     expect(sameSystem(g.system!, own)).toBe(true);
     const plain = parseSave(JSON.stringify(makeSave(input())));
     expect(plain.system).toBeUndefined();

@@ -1,5 +1,7 @@
-// A turning body. Its surface (height, pad, runway, trees) is given in the body frame, which equals the
-// star system's fixed directions at time 0; at time t the body has turned by rate · t about its axis.
+// A turning body. Its surface (height, pad, runway, trees) is given in the body frame, whose pole −y lies on
+// the axis: at time 0 the body frame is the fixed frame tilted by `tilt` (−y onto the axis), at time t it has
+// turned by rate · t about the axis besides. So the surface's poles (ice caps, climate) are the turning poles.
+// (Until 0.6.25 the body frame was the fixed frame at time 0, and a tilted axis went through the land.)
 // Physics lives in the fixed (inertial) frame of the body's centre. Near the ground a step is taken in the
 // body frame instead, where the ground and the air stand still: the state is turned in, the step adds the
 // two pseudo-forces of a turning frame (Coriolis and centrifugal), and the state is turned back out with
@@ -9,16 +11,22 @@ import type { PlanetDef, Spin } from '../world/types';
 
 export type { Spin } from '../world/types';
 
+const DOWN = new Vector3(0, -1, 0);
+
+/** the tilt that lays a surface (pole −y) onto the unit axis */
+export const tiltOnto = (axis: Vector3, out = new Quaternion()) => out.setFromUnitVectors(DOWN, axis);
+
 /** a spin about the unit axis (fixed frame) at rate rad/s, at time 0 */
 export function newSpin(axis: Vector3, rate: number): Spin {
-  return { axis: axis.clone().normalize(), rate, w: axis.clone().normalize().multiplyScalar(rate), q: new Quaternion(), qi: new Quaternion() };
+  const a = axis.clone().normalize(), tilt = tiltOnto(a);
+  return { axis: a, rate, w: a.clone().multiplyScalar(rate), tilt, q: tilt.clone(), qi: tilt.clone().invert() };
 }
 
 /** turns the body to where it is at time t */
 export function spinTo(p: PlanetDef, t: number) {
   const s = p.spin;
   if (!s) return;
-  s.q.setFromAxisAngle(s.axis, s.rate * t);
+  s.q.setFromAxisAngle(s.axis, s.rate * t).multiply(s.tilt);
   s.qi.copy(s.q).invert();
 }
 
@@ -66,7 +74,7 @@ export function nearRadius(p: PlanetDef): number {
 /** whether something at pos (fixed frame, from the centre) moves with the turning ground */
 export const turning = (p: PlanetDef, pos: Vector3) => !!p.spin && p.spin.rate !== 0 && pos.lengthSq() < nearRadius(p) ** 2;
 
-const qn = new Quaternion(), t1 = new Vector3(), t2 = new Vector3();
+const qn = new Quaternion(), t1 = new Vector3(), t2 = new Vector3(), t3 = new Vector3();
 
 /** the body's rotation dt seconds after the current one (written to out) */
 export function spinAhead(p: PlanetDef, dt: number, out: Quaternion): Quaternion {
@@ -101,10 +109,11 @@ export function outOfBody(p: PlanetDef, r: Rigid, q: Quaternion = p.spin!.q) {
 
 /**
  * Coriolis and centrifugal pull of the turning frame over dt, added to a body-frame velocity: what makes a
- * straight inertial path look curved over the turning ground. ω is the same in both frames (it is the axis).
+ * straight inertial path look curved over the turning ground. In the body frame ω lies on −y.
  */
 export function pseudoForces(p: PlanetDef, pos: Vector3, vel: Vector3, dt: number) {
-  const w = p.spin!.w;
+  // ω in the body frame: the axis is its −y (the surface is laid onto it)
+  const w = t3.set(0, -p.spin!.rate, 0);
   t1.crossVectors(w, vel).multiplyScalar(-2);
   t2.crossVectors(w, pos);
   t1.sub(t2.crossVectors(w, t2));
