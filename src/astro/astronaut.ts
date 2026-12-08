@@ -198,7 +198,8 @@ function support(p: PlanetDef, feet: Vector3, upDir: Vector3, solids: Solid[], o
   out.solid = null;
   for (const sol of solids) {
     const s = sol.state;
-    if (sol.ball !== undefined) continue;
+    // a plain ball (a rock without its shape) is no floor; a rock with its triangles is
+    if (sol.ball !== undefined && !sol.mesh) continue;
     const level = sl.set(0, 1, 0).applyQuaternion(s.rot).dot(upDir);
     sq.copy(s.rot).invert();
     if (sol.mesh) {
@@ -386,7 +387,8 @@ function stand(a: Astronaut, inp: FootInput, p: PlanetDef, dt: number, ev: FootE
   }
   // the sides of solids push him back; a ship running into him knocks him over
   if (bumpSides(a, solids)) {
-    fall(a, ev, 0);
+    // the knock itself turned him (as a rigid body): no extra tip on top
+    fall(a, ev, 0, false);
     return;
   }
 
@@ -440,13 +442,17 @@ function bumpSides(a: Astronaut, solids: Solid[]): boolean {
   return knocked;
 }
 
-/** down he goes: the legs give way and he tips over, the way he was moving (or forward) */
-function fall(a: Astronaut, ev: FootEvent[], speed: number) {
+/**
+ * down he goes. tip: standing, the legs give way and he tips over the way he was moving (or forward); not
+ * after a knock or a bump in the air, where the contact itself already turned him as hard as it should.
+ */
+function fall(a: Astronaut, ev: FootEvent[], speed: number, tip = true) {
   a.pose = 'down';
   a.timer = 0;
   ev.push({ type: 'fell', speed });
   const u = tmp.copy(a.pos).normalize();
   const dir = dirV.copy(a.vel).addScaledVector(u, -a.vel.dot(u));
+  if (!tip) return;
   if (dir.lengthSq() < 0.25) dir.set(0, 0, 1).applyQuaternion(a.rot).addScaledVector(u, -dir.dot(u));
   if (dir.lengthSq() < 1e-6) return;
   // turning about up × dir tips the head towards dir; the faster he goes, the harder he tumbles over
@@ -563,7 +569,10 @@ function tumble(a: Astronaut, inp: FootInput, p: PlanetDef, dt: number, ev: Foot
       a.pos.setLength(Math.max(a.pos.length(), sup.r));
       a.timer = 0;
       if (worst > 1.5) ev.push({ type: 'landed', speed: worst });
-    } else fall(a, ev, Math.max(worst, skim));
+    } else if (a.altitude > ASTRONAUT.upright) {
+      // floating, far from any ground: a bump is just a bump; the contact already turned him as much as it
+      // should, he stays free (no lying down and no tipping over in weightlessness)
+    } else fall(a, ev, Math.max(worst, skim), false);
     return;
   }
 

@@ -8,15 +8,24 @@ import {
   AdditiveBlending, BufferAttribute, BufferGeometry, Color, Group, IcosahedronGeometry, InstancedMesh, Matrix4, MeshStandardMaterial,
   Points, PointsMaterial, Quaternion, Vector3,
 } from 'three';
+import { TriMesh } from '../physics/trimesh';
 import { BELT_IN, BELT_OUT } from '../systems/standard';
 import type { Body, StarSystem } from '../systems/system';
 import { rng, simplex3 } from './noise';
 
-/** one rock: where it is (sun frame), how it moves, how big */
+/** one rock: where it is (sun frame), how it moves and turns, how big; its exact shape for close contacts */
 export interface BeltRock {
   pos: Vector3;
   vel: Vector3;
+  /** a ball that stands for it (its mean size), m */
   radius: number;
+  /** nothing of it reaches further from pos than this, m */
+  bound: number;
+  /** its attitude and angular velocity (world, rad/s): it turns slowly, like it is drawn */
+  rot: Quaternion;
+  spin: Vector3;
+  /** its triangles at its size, body frame: what is drawn is what one bumps into */
+  mesh: TriMesh;
 }
 
 interface Tier {
@@ -54,6 +63,8 @@ interface Rock {
   color: Color;
   axis: Vector3;
   spinRate: number;
+  /** its triangles at its size, made when something first comes close */
+  mesh?: TriMesh;
 }
 
 interface Cell {
@@ -85,6 +96,8 @@ export class Belt {
   /** the dust band, in the sun frame (add to the world group) */
   readonly dust: Points;
   private meshes: InstancedMesh[] = [];
+  /** per variant: the triangles at radius 1 (9 numbers each), and how far the shape reaches */
+  private shapes: { tris: Float32Array; bound: number }[] = [];
   private cells = new Map<string, Cell>();
   private frame = 0;
   private gm: number;
@@ -103,7 +116,9 @@ export class Belt {
     this.bodies = sys.bodies.filter((b) => b.def.archetype === 'brocken');
     const mat = new MeshStandardMaterial({ roughness: 0.95, metalness: 0.05, flatShading: true });
     for (let i = 0; i < VARIANTS; i++) {
-      const im = new InstancedMesh(rockGeometry(31 + i * 17), mat, MAX_PER_VARIANT);
+      const geo = rockGeometry(31 + i * 17);
+      this.shapes.push(trianglesOf(geo));
+      const im = new InstancedMesh(geo, mat, MAX_PER_VARIANT);
       im.count = 0;
       im.frustumCulled = false;
       im.setColorAt(0, KINDS[0]);
@@ -185,7 +200,8 @@ export class Belt {
     const k = this.k;
     const rp = Math.hypot(p.x, p.z), lp = Math.atan2(p.z, p.x);
     TIERS.forEach((T, ti) => {
-      const range = Math.min(T.range * k, extra > 0 ? extra : Infinity);
+      // for contacts: also the cells of rocks whose centre is further, but whose shape reaches in
+      const range = Math.min(T.range * k, extra > 0 ? extra + T.rMax * k * 1.6 : Infinity);
       if (Math.abs(p.y) > THICK * k + range) return;
       const w = T.cell * k;
       const b0 = Math.max(0, Math.floor((rp - range - BELT_IN * k) / w)), b1 = Math.min(Math.ceil(((BELT_OUT - BELT_IN) * k) / w) - 1, Math.floor((rp + range - BELT_IN * k) / w));
@@ -228,6 +244,7 @@ export class Belt {
       if (i >= MAX_PER_VARIANT) return;
       counts[rock.variant]++;
       this.q.setFromAxisAngle(rock.axis, rock.spinRate * t);
+      // the same turn as in near(): the contact shape must match what is drawn
       this.s.setScalar(rock.radius);
       this.m.compose(this.o.copy(pos).sub(camHelio), this.q, this.s);
       im.setMatrixAt(i, this.m);
@@ -248,10 +265,32 @@ export class Belt {
   near(p: Vector3, t: number, range: number, out: BeltRock[]): BeltRock[] {
     out.length = 0;
     this.each(p, t, range, (rock, pos, vel) => {
-      if (pos.distanceTo(p) > range + rock.radius) return;
+      const shape = this.shapes[rock.variant], bound = shape.bound * rock.radius;
+      if (pos.distanceTo(p) > range + bound) return;
       if (this.blocked(pos, rock.radius)) return;
-      out.push({ pos: pos.clone(), vel: vel.clone(), radius: rock.radius * 0.92 });
+      if (!rock.mesh) {
+        const tris = shape.tris.map((v) => v * rock.radius);
+        rock.mesh = new TriMesh(tris, Math.max(1, rock.radius / 3));
+      }
+      out.push({
+        pos: pos.clone(), vel: vel.clone(), radius: rock.radius, bound,
+        rot: new Quaternion().setFromAxisAngle(rock.axis, rock.spinRate * t), spin: rock.axis.clone().multiplyScalar(rock.spinRate), mesh: rock.mesh,
+      });
     });
     return out;
   }
+}
+
+/** the triangles of a geometry as 9 numbers each, and the furthest vertex from the centre */
+function trianglesOf(g: BufferGeometry): { tris: Float32Array; bound: number } {
+  const pos = g.attributes.position as BufferAttribute, idx = g.index;
+  const n = idx ? idx.count : pos.count, tris = new Float32Array(n * 3);
+  let bound = 0;
+  for (let i = 0; i < n; i++) {
+    const k = idx ? idx.getX(i) : i;
+    const x = pos.getX(k), y = pos.getY(k), z = pos.getZ(k);
+    tris.set([x, y, z], i * 3);
+    bound = Math.max(bound, Math.hypot(x, y, z));
+  }
+  return { tris, bound };
 }

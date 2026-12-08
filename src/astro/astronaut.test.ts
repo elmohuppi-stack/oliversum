@@ -295,6 +295,23 @@ describe('astronaut', () => {
     expect(b.vel.length()).toBeGreaterThan(3);
   });
 
+  it('drifting slowly into the Falke in space he turns only as much as the bump gives, and does not speed up', () => {
+    const p = { ...moon(100, 0.05), soi: 1 };
+    for (const [v, from] of [[0.5, 'side'], [0.5, 'top'], [2, 'side']] as const) {
+      const ship = falke();
+      ship.state.pos.set(0, 1e5, 0);
+      const dir = new Vector3(from === 'side' ? 1 : 0, from === 'side' ? 0 : 1, 0).applyQuaternion(ship.state.rot);
+      const a = newAstronaut(ship.state.pos.clone().addScaledVector(dir, 4), dir.clone().multiplyScalar(-v), ship.state.rot.clone());
+      a.pose = 'air';
+      a.jet = 0;
+      const ev = run(a, p, 6, undefined, [ship]);
+      // before 0.6.18 any such touch threw him down with at least 2.5 rad/s on top
+      expect(ev.some((e) => e.type === 'fell')).toBe(false);
+      expect(a.spin.length()).toBeLessThan(v);
+      expect(a.vel.length()).toBeLessThanOrEqual(v + 0.01);
+    }
+  });
+
   it('he touches the Falke where the model is, not where its boxes are', () => {
     const ship = falke();
     const at = (x: number, y: number, z: number) => new Vector3(x, y, z).applyQuaternion(ship.state.rot).add(ship.state.pos);

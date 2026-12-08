@@ -27,7 +27,8 @@ export interface Solid {
   fixed: boolean;
   /** the exact shape as triangles (body frame); where given, sphereVsShape uses it instead of the boxes */
   mesh?: TriMesh | null;
-  /** a plain ball of this radius around state.pos instead (a rock), m */
+  /** a plain ball of this radius around state.pos instead (a rock), m; with a mesh, the solid core inside
+   *  it, which pushes out whatever got inside the shape (the triangles alone would pull it further in) */
   ball?: number;
 }
 
@@ -152,6 +153,17 @@ const lc = new Vector3(), mh: MeshHit = { normal: new Vector3(), point: new Vect
 /** a sphere against a solid's best shape: its triangles, its ball, or else its boxes; the deepest touch, or null */
 export function sphereVsShape(c: Vector3, r: number, sol: Solid, out: SphereHit): SphereHit | null {
   const s = sol.state;
+  if (sol.mesh && sol.ball !== undefined) {
+    // a closed shape around a core: the triangles, unless the sphere is already inside, then the core
+    qi.copy(s.rot).invert();
+    lc.copy(c).sub(s.pos).applyQuaternion(qi);
+    if (sol.mesh.sphere(lc, r, mh) && mh.normal.dot(lc) > 0) {
+      out.normal.copy(mh.normal).applyQuaternion(s.rot);
+      out.point.copy(mh.point).applyQuaternion(s.rot).add(s.pos);
+      out.depth = mh.depth;
+      return out;
+    }
+  }
   if (sol.ball !== undefined) {
     const d = lc.copy(c).sub(s.pos).length();
     if (d >= sol.ball + r) return null;

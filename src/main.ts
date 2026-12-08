@@ -1349,13 +1349,13 @@ async function start() {
           readFoot(first && jump);
           first = false;
           // the ships near him are solid (their triangles): he bumps into them and can stand on them;
-          // so are the small rocks of the belt, as moving balls
+          // so are the small rocks of the belt, with the shape they are drawn with, turning as they are drawn
           const solids = fleet.filter((c) => c.frame === curBody && c.s.pos.distanceToSquared(astro!.pos) < 80 * 80).map((c) => shipSolid(c.s, FALKE, true));
           if (belt) {
-            for (const r of belt.near(up.copy(curBody.position).add(astro.pos), t, 100 * k, rocks)) {
+            for (const r of belt.near(up.copy(curBody.position).add(astro.pos), t, 30, rocks)) {
               solids.push({
-                state: { pos: r.pos.sub(curBody.position), vel: r.vel.sub(curBody.velocity), rot: new Quaternion(), spin: new Vector3() },
-                mass: 1e9, inertia: new Vector3(1, 1, 1), boxes: [], fixed: false, ball: r.radius,
+                state: { pos: r.pos.sub(curBody.position), vel: r.vel.sub(curBody.velocity), rot: r.rot, spin: r.spin },
+                mass: 1e9, inertia: new Vector3(1, 1, 1), boxes: [], fixed: false, mesh: r.mesh, ball: r.radius * 0.68,
               });
             }
           }

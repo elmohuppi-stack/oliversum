@@ -9,7 +9,8 @@ import { groundNormal, groundRadius, seaRadius, surfaceRadius } from '../physics
 import { clamp, rng } from '../world/noise';
 import type { PlanetDef } from '../world/types';
 import type { ShipSpec } from './spec';
-import { shapeOf } from './shape';
+import type { MeshHit } from '../physics/trimesh';
+import { meshOf, shapeOf } from './shape';
 
 /** landed: engines off. hover: autopilot holds height and attitude. flight: pilot turns, main engine pushes.
  *  full: pilot turns and translates on all six axes, no autopilot. */
@@ -691,6 +692,10 @@ function collide(s: ShipState, p: PlanetDef, spec: ShipSpec, ev: ShipEvent[], dt
   return gearTouch;
 }
 
+/** spheres smaller than this (m) touch the ship's triangles, bigger ones its hull points */
+const SMALL_SPHERE = 150;
+const qInvS = new Quaternion(), lcS = new Vector3(), mhS: MeshHit = { normal: new Vector3(), point: new Vector3(), depth: 0 };
+
 /** contact with a solid sphere: nothing passes through; a hot sphere burns the hull on every touch */
 function collideSphere(s: ShipState, spec: ShipSpec, o: Obstacle, ev: ShipEvent[]) {
   const d = tmp.copy(s.pos).sub(o.center).length();
@@ -698,6 +703,25 @@ function collideSphere(s: ShipState, spec: ShipSpec, o: Obstacle, ev: ShipEvent[
   if (d > o.radius + 20) return;
   // contact in the sphere's frame: take its motion off, put it back afterwards
   if (o.vel) s.vel.sub(o.vel);
+  // a small sphere (a rock) against the ship's triangles: it would slip between the hull points
+  const mesh = o.radius < SMALL_SPHERE ? meshOf(s, spec) : null;
+  if (mesh) {
+    qInvS.copy(s.rot).invert();
+    lcS.copy(o.center).sub(s.pos).applyQuaternion(qInvS);
+    if (mesh.sphere(lcS, o.radius, mhS)) {
+      // from the rock towards the ship, world; where it touches, relative to the ship
+      n.copy(mhS.normal).applyQuaternion(s.rot).negate();
+      arm.copy(mhS.point).applyQuaternion(s.rot);
+      const vn = vp.crossVectors(s.spin, arm).add(s.vel).dot(n);
+      if (vn < 0) {
+        if (-vn > spec.safeHullSpeed) hit(s, spec, -vn, ev, o.hot ? 'sun' : 'ground');
+        impulse(s, spec, vn, 0.3, 0.3);
+      }
+      s.pos.addScaledVector(n, mhS.depth);
+    }
+    if (o.vel) s.vel.add(o.vel);
+    return;
+  }
   let deepest = 0;
   for (const lp of [...shapeOf(s, spec).hullPoints, ...spec.gearPoints]) {
     arm.copy(lp).applyQuaternion(s.rot);
