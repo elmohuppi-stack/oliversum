@@ -4,6 +4,7 @@ import {
   DoubleSide, ExtrudeGeometry, Float32BufferAttribute, Group, Material, Matrix4, Mesh, MeshBasicMaterial, MeshPhysicalMaterial,
   MeshStandardMaterial, Quaternion, Shape, SphereGeometry, TorusGeometry, Vector3,
 } from 'three';
+import { glossy } from '../view/gloss';
 import { angleDiff } from './flight';
 
 interface Section { z: number; w: number; t: number; b: number; y?: number }
@@ -99,11 +100,11 @@ export interface ShipView {
 const COL = { main: 0x7f8891, accent: 0xd8b02a, dark: 0x1b1f24, glass: 0x10202e, flame: 0x9fd2ff };
 
 export function buildFalke(): ShipView {
-  const std = (color: number, rough: number, metal: number) => new MeshStandardMaterial({ color, roughness: rough, metalness: metal, flatShading: true });
+  const std = (color: number, rough: number, metal: number) => glossy(new MeshStandardMaterial({ color, roughness: rough, metalness: metal, flatShading: true }));
   const mMain = std(COL.main, 0.55, 0.35);
   const mAcc = std(COL.accent, 0.5, 0.18);
   const mDark = std(COL.dark, 0.6, 0.2);
-  const mGlass = new MeshPhysicalMaterial({ color: COL.glass, roughness: 0.15, metalness: 0.2, clearcoat: 0.6, emissive: 0x0a1a28 });
+  const mGlass = glossy(new MeshPhysicalMaterial({ color: COL.glass, roughness: 0.15, metalness: 0.2, clearcoat: 0.6, emissive: 0x0a1a28 }));
   const seg = 28;
   const flameCol = new Color(COL.flame).multiplyScalar(1.9);
 

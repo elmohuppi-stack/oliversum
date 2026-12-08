@@ -292,6 +292,12 @@ export class Menu {
         textContent: 'Hoch: scharf (bis zur doppelten Pixeldichte), mit Glühen, feinen Schatten und dem feinen Korn im Boden; vier Helfer bauen den Boden. Mittel: etwas weniger scharf, gröbere Schatten, zwei Helfer: Im schnellen Tiefflug wird der Boden etwas später scharf, dafür knackt auf dem Telefon der Ton nicht. So beginnen Telefon und Tablet. '
           + 'Niedrig: einfache Pixeldichte, ohne Glühen, Schatten und Korn, für schwächere Geräte. Ruckelt es, eine Stufe niedriger.',
       }),
+      check('Glanz', s.gloss, (v) => (s.gloss = v)),
+      el('p', {
+        className: 'note',
+        textContent: 'Glanzlichter auf Metall und Wasser, das Strahlen der Sonne und das Leuchten des Kometenschweifs. '
+          + 'Aus: alles wirkt matt, und das Glühen am Bildschirm entfällt (spart Arbeit auf schwachen Geräten).',
+      }),
       check('Begrenzter Treibstoff', s.limitedFuel, (v) => (s.limitedFuel = v)),
       el('p', {
         className: 'note',

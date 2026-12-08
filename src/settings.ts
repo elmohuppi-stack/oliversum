@@ -13,6 +13,8 @@ export type SoundMode = 'off' | 'fun' | 'realistic';
 export interface Settings {
   inputMode: InputMode;
   graphics: Graphics;
+  /** gloss on metal and water, the sun's glare and the comet's tail; off: everything matte (cheaper) */
+  gloss: boolean;
   /** mouse stick: pixels of mouse travel for full deflection */
   stickRange: number;
   /** mouse forward = nose up instead of the pilot's nose down */
@@ -53,6 +55,7 @@ export const defaultSettings = (): Settings => ({
   // phones and tablets start with the touch controls and medium graphics
   inputMode: coarse() ? 'touch' : 'keyboard',
   graphics: coarse() ? 'medium' : 'high',
+  gloss: true,
   stickRange: 260,
   invertStick: false,
   invertStickX: false,

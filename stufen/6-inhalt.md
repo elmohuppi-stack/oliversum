@@ -371,3 +371,14 @@ Wunsch des Spielers (8. Dezember 2026): Kiesel soll dieselbe Richtung umkreisen,
 - **Sichtbar:** Der Mond steht nicht fest. Weil seine Bahn 22,5° gegen den Äquator liegt, wandert er in der Länge (eine Runde über alle Längen in etwa 10 Stunden) und nickt dabei ±22,5° mit seiner 26,4-min-Umlaufzeit. Die Flut auf dem Boden ist 0,21 m (Erde 0,36).
 - **Test:** `src/physics/spin.test.ts` prüft gleiche Startstelle, umgekehrte Geschwindigkeit, die Längendrift über alle Längen und das Nicken. Der Schnappschuss enthält nur Planeten und bleibt unverändert.
 
+## Zwischendurch 0.6.41: Einstellung „Glanz“
+
+Erster Punkt aus **D. Kleine Wünsche** ([plan.md](../plan.md#wunschliste)), entschieden am 8. Dezember 2026 (Frage 13: „Glanzlichter auf Metall und Wasser, das Strahlen der Sonne, das Leuchten des Kometenschweifs“).
+
+- **Materialien** (`src/view/gloss.ts`): Metall und Wasser melden sich mit `glossy(...)` an; ihre eigenen Werte werden gemerkt. Aus: Rauheit 1, kein Metall, kein Klarlack (Schiff samt Kabinenglas, Astronaut samt Visier, Wasser und Methan). Lava glüht aus sich selbst und bleibt. Ein Material, das erst später entsteht (ein zweites Schiff), beginnt gleich matt und bekommt beim Einschalten seine Werte zurück.
+- **Glühen am Bildschirm** (`applyGraphics` in `main.ts`): `bloom.enabled = Grafik nicht „Niedrig“ && Glanz`. Damit verschwindet das Strahlen der Sonne, der Lava und der Sterne, was auf schwachen Geräten Arbeit spart.
+- **Sonne und Komet:** Die Korona der Sonne (`world/sky.ts`, `sun(radius, show)`) und der Schweif des Wanderers (`world/comet.ts`, `cometGlow(body, k, show)`) fragen den Schalter in jedem Bild ab; ohne Glanz bleibt die Sonne eine Scheibe und der Komet ein dunkler Brocken.
+- **Einstellungen:** Schalter „Glanz“ unter „Welt“, mit Hinweis. Gespeichert wie die übrigen Einstellungen, gilt sofort (kein Neuladen).
+- **Test:** `src/view/gloss.test.ts` (3 Tests: dimmen und zurück, Material während „Aus“, fremde Materialien bleiben unberührt).
+
+

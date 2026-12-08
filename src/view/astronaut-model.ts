@@ -1,12 +1,14 @@
 // The astronaut: a small figure in a white suit with a gold visor and a jetpack. Feet at the origin,
 // +Y up, +Z forward. The jetpack's flame shows how hard it pushes.
 import { AdditiveBlending, BoxGeometry, CapsuleGeometry, ConeGeometry, Group, Mesh, MeshBasicMaterial, MeshStandardMaterial, SphereGeometry } from 'three';
+import { glossy } from './gloss';
 
 export function buildAstronaut() {
   const group = new Group();
   const suit = new MeshStandardMaterial({ color: 0xe9e7df, roughness: 0.65 });
-  const dark = new MeshStandardMaterial({ color: 0x5a6270, roughness: 0.5, metalness: 0.3 });
-  const visor = new MeshStandardMaterial({ color: 0xd9a63a, roughness: 0.15, metalness: 1 });
+  // the dark parts and the visor are metal: they shine with the setting "Glanz"
+  const dark = glossy(new MeshStandardMaterial({ color: 0x5a6270, roughness: 0.5, metalness: 0.3 }));
+  const visor = glossy(new MeshStandardMaterial({ color: 0xd9a63a, roughness: 0.15, metalness: 1 }));
   const part = (m: Mesh, x: number, y: number, z: number) => {
     m.position.set(x, y, z);
     m.castShadow = true;

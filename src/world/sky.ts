@@ -12,7 +12,7 @@ export const LOGDEPTH_VM = '\n#include <logdepthbuf_vertex>\n';
 export const LOGDEPTH_F = '#include <logdepthbuf_pars_fragment>\n';
 export const LOGDEPTH_FM = '\n#include <logdepthbuf_fragment>\n';
 
-export function sun(radius: number): { group: Group; update(t: number): void } {
+export function sun(radius: number, show: () => boolean = () => true): { group: Group; update(t: number): void } {
   const g = new Group();
   const mat = new ShaderMaterial({
     uniforms: { uTime: { value: 0 }, uHot: { value: 2.0 } },
@@ -50,7 +50,8 @@ export function sun(radius: number): { group: Group; update(t: number): void } {
   const spr = new Sprite(new SpriteMaterial({ map: tex, blending: AdditiveBlending, depthWrite: false, transparent: true, fog: false }));
   spr.scale.setScalar(radius * 4.2);
   g.add(spr);
-  return { group: g, update: (t) => { mat.uniforms.uTime.value = t; } };
+  // the corona is part of the "Glanz": without it the sun is a bare disc
+  return { group: g, update: (t) => { mat.uniforms.uTime.value = t; spr.visible = show(); } };
 }
 
 /** dense star field with a milky-way band; keep it centred on the camera */

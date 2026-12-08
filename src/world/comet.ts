@@ -76,7 +76,7 @@ function stream(count: number, size: number, seed: number): Stream {
 const A = new Vector3(), V = new Vector3(), B1 = new Vector3(), B2 = new Vector3(), C = new Vector3(), P = new Vector3();
 
 /** the comet's coma, tails and jets; the group sits on the comet's centre (no rotation) */
-export function cometGlow(body: Body, k: number): { group: Group; update(t: number): void } {
+export function cometGlow(body: Body, k: number, show: () => boolean = () => true): { group: Group; update(t: number): void } {
   const p = body.def;
   const group = new Group();
   const dust = stream(6000, 1100 * k, 61), ion = stream(3500, 420 * k, 62), jets = stream(600, 70 * k, 63);
@@ -96,7 +96,8 @@ export function cometGlow(body: Body, k: number): { group: Group; update(t: numb
   const update = (t: number) => {
     const r = body.position.length();
     const act = cometActivity(r, k);
-    group.visible = act > 0.001;
+    // the tail is part of the "Glanz": without it only the dark nucleus is there
+    group.visible = act > 0.001 && show();
     if (!group.visible) return;
     // from far away the streams move by less than a pixel per frame: then only every few frames (the
     // ship is at the origin of the scene)

@@ -50,6 +50,7 @@ import { Navball } from './ui/navball';
 import { buildAstronaut } from './view/astronaut-model';
 import { CAMERA_NAME, ChaseCamera } from './view/camera';
 import { FOOT_VIEW_NAME, FootCamera } from './view/foot-camera';
+import { setGloss } from './view/gloss';
 import { Explosion } from './view/explosion';
 import { angDist, clamp, smooth } from './world/noise';
 import { base, beacon, iceNeedles, rocks, runway, sea, trees } from './world/props';
@@ -127,7 +128,7 @@ interface Place {
 }
 
 /** needles: whether ice needles grow (not under the tholin dust of a hazy moon) */
-function buildPlace(body: Body, k: number, needles = true, source: ChunkSource | null = null): Place {
+function buildPlace(body: Body, k: number, needles = true, source: ChunkSource | null = null, gloss: () => boolean = () => true): Place {
   const p = body.def;
   const group = new Group();
   const terrain = new Terrain(p, source);
@@ -158,13 +159,15 @@ function buildPlace(body: Body, k: number, needles = true, source: ChunkSource |
       add(base(p));
       if (p.runway) group.add(runway(p));
     } else if (!p.hidden) add(beacon(p, props.beacon));
-    if (p.archetype === 'komet') add(cometGlow(body, k));
+    if (p.archetype === 'komet') add(cometGlow(body, k, gloss));
   }
   return { body, group, terrain, rim, forest, update: (t) => updates.forEach((u) => u(t)) };
 }
 
 async function start() {
   const settings = loadSettings();
+  // before anything is built: metals and water are matte from the start while the gloss is off
+  setGloss(settings.gloss);
   // the standard system, or one's own from the developer panel; if that cannot be built, back to the standard
   const active = activeSystem(settings.planetSize);
   let system: StarSystem;
@@ -206,7 +209,7 @@ async function start() {
     const bd = system.data.bodies.find((d) => d.id === b.def.id);
     // the chunks near the ground come from workers (?terrain=main: built here, as before)
     const source = bd && !(params.get('terrain') ?? '').includes('main') ? chunkSource(system.data, bd.id) : null;
-    return buildPlace(b, k, !bd || (paramsOf(bd).tholin ?? 0) < 0.5, source);
+    return buildPlace(b, k, !bd || (paramsOf(bd).tholin ?? 0) < 0.5, source, () => settings.gloss);
   });
   for (const pl of places) world.add(pl.group);
   // the far look (colour and light for every pixel from orbit), baked in workers; the map shows the bodies
@@ -284,7 +287,7 @@ async function start() {
   await home.terrain.prebuildAsync(toBody(home.body.def, spawn.pos));
   groundDone();
   for (const pl of places) pl.group.position.copy(pl.body.position);
-  const theSun = sun(system.sun.def.radius);
+  const theSun = sun(system.sun.def.radius, () => settings.gloss);
   world.add(theSun.group);
   // the small rocks of the asteroid belt (only systems that have one) and of the planets' rings; a ring is
   // also a disk from afar
@@ -713,16 +716,20 @@ async function start() {
   const loadedSize = settings.planetSize;
   /** the graphics level: sharpness (pixels per screen point), glow, shadows, the fine detail of the ground */
   let graphicsNow: Graphics | null = null;
+  let glossNow: boolean | null = null;
   const applyGraphics = () => {
     const g = settings.graphics;
-    if (g === graphicsNow) return;
+    if (g === graphicsNow && settings.gloss === glossNow) return;
     graphicsNow = g;
+    glossNow = settings.gloss;
     const ratio = Math.min(devicePixelRatio, g === 'high' ? 2 : g === 'medium' ? 1.5 : 1);
     renderer.setPixelRatio(ratio);
     renderer.setSize(innerWidth, innerHeight);
     composer.setPixelRatio(ratio);
     composer.setSize(innerWidth, innerHeight);
-    bloom.enabled = g !== 'low';
+    // the gloss (setting "Glanz"): metal and water matte or shining, and the screen glow
+    setGloss(settings.gloss);
+    bloom.enabled = g !== 'low' && settings.gloss;
     light.castShadow = g !== 'low';
     const size = g === 'high' ? 2048 : 1024;
     if (light.shadow.mapSize.x !== size) {

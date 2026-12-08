@@ -1,6 +1,6 @@
 # Oliversum – Plan
 
-Stand: 8. Dezember 2026 (Version 0.6.40). Dieses Dokument hält fest, was entschieden ist, wie das Spiel aufgebaut wird und in welcher Reihenfolge es entsteht. Es wird mit jeder Ausbaustufe fortgeschrieben. Einzelheiten zu den Stufen stehen in `stufen/`, hier nur die Linie.
+Stand: 8. Dezember 2026 (Version 0.6.41). Dieses Dokument hält fest, was entschieden ist, wie das Spiel aufgebaut wird und in welcher Reihenfolge es entsteht. Es wird mit jeder Ausbaustufe fortgeschrieben. Einzelheiten zu den Stufen stehen in `stufen/`, hier nur die Linie.
 
 ## Inhalt
 
@@ -421,7 +421,7 @@ Jede Stufe bekommt vor dem Bauen einen eigenen, kurzen Plan.
      - **Der Astronaut als Flugkörper:** Seit 0.6.31 gleich mit den Schiffen: Karte, Zeitraffer, Bezugssystem, Spielstände, Wechseln; seit 0.6.32 auch als Ziel. Noch anders: keine Manöverknoten (Jetpack mit 150 m/s), kein Autopilot.
      - **Noch offen:** Fahrzeuge fern vom Spieler nur auf der Bahn (wie KSP: physikalisch nur in der Nähe). Heute rechnet jeder Flugkörper jeden Schritt voll; bei einer Handvoll ist das billig, bei vielen nicht. Zusammenstöße zwischen Schiffen gibt es seit 0.5.2; ein Schiff stößt nicht gegen einen Astronauten (nur er gegen das Schiff).
    - **D. Kleine Wünsche** (nach den mehreren Flugkörpern, weil die Wünsche zur Karte schon für mehrere Flugkörper gebaut werden sollen)
-     - **Einstellung „Glanz“** an und aus: die Glanzlichter auf Metall und Wasser, das Strahlen der Sonne und das Leuchten des Kometenschweifs (entschieden 8. Dezember 2026, Frage 13).
+     - ✅ **Einstellung „Glanz“** an und aus (gebaut in 0.6.41, entschieden 8. Dezember 2026, Frage 13): Die Metalle und das Wasser melden sich in `view/gloss.ts` an und werden matt (Rauheit 1, kein Metall, kein Klarlack: Schiff, Astronaut, Wasser und Methan; Lava glüht aus sich selbst und bleibt). Dazu fällt das Glühen am Bildschirm weg (`bloom.enabled`) und die Korona der Sonne verschwindet; der Kometenschweif bleibt aus. Der Schalter steht in den Einstellungen unter „Welt“ und spart auf schwachen Geräten Arbeit. Ein Test prüft das An- und Abschalten, auch für Materialien, die erst später entstehen (ein zweites Schiff).
      - **Weltraumhafen 45° im Uhrzeigersinn drehen** (von oben gesehen); Startbahn und Platz müssen danach wieder eben liegen.
      - **Flammenfarben:** eine für den sparsamen luftatmenden Betrieb in der Atmosphäre, eine für den Raketenbetrieb. Vorschlag: luftatmend blassblau und fast durchsichtig (wie ein Düsentriebwerk), Rakete orange-weiß.
      - **Karte: eigene Symbole und Farben je Körper.** Die Symbole gibt es seit den Stil-Mockups in `mockups/js/symbols.js` (Sonne, Glutstein, Grünhafen, Kiesel, Dünenkamm, Frostkern, Ringfels, Wanderer). Im Spiel waren sie nie, gelöscht wurde also nichts; sie wurden nur nie übernommen. Neue Körper brauchen eigene: Monde, Brocken, Dämmer, Landestationen, Schiffe, Astronaut. Kringel und Bahnen in der Farbe des Körpers.
