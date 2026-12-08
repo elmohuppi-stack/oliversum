@@ -3,6 +3,7 @@ import { DEFAULT_BINDINGS, GROUPS, clashes, keyName, labelOf, type Action } from
 import type { Input } from '../input/input';
 import { fileName, parseSave, type SaveGame, type SaveStore } from '../save';
 import { saveSettings, type Settings } from '../settings';
+import { Center, type CenterApi } from './center';
 import { SIZE_NAME, type PlanetSize } from '../systems/standard';
 
 const el = <K extends keyof HTMLElementTagNameMap>(tag: K, props: Record<string, unknown> = {}, ...kids: (Node | string)[]): HTMLElementTagNameMap[K] => {
@@ -46,10 +47,14 @@ export class Menu {
   private savesPanel = document.getElementById('savesPanel')!;
   private continueBtn = document.getElementById('menuContinue') as HTMLButtonElement;
   private systemLine = document.getElementById('menuSystem')!;
+  private centerPanel = document.getElementById('centerPanel')!;
+  private center: Center;
   private error = '';
   open = false;
 
-  constructor(private settings: Settings, private input: Input, private onChange: () => void, onGo: () => void, private saves: SavesApi) {
+  constructor(private settings: Settings, private input: Input, private onChange: () => void, onGo: () => void, private saves: SavesApi, center: () => CenterApi) {
+    this.center = new Center(this.centerPanel, center, () => this.showCenter(false));
+    (document.getElementById('menuCenter') as HTMLButtonElement).addEventListener('click', () => this.showCenter(true));
     this.go.addEventListener('click', onGo);
     this.settingsBtn.addEventListener('click', () => this.showSettings(true));
     (document.getElementById('menuSaves') as HTMLButtonElement).addEventListener('click', () => this.showSaves(true));
@@ -86,14 +91,15 @@ export class Menu {
     this.input.grab = null;
   }
 
-  /** the settings or the saves are open (Esc goes back from them) */
+  /** the settings, the saves or the space center are open (Esc goes back from them) */
   get settingsOpen() {
-    return !this.panel.classList.contains('hidden') || !this.savesPanel.classList.contains('hidden');
+    return [this.panel, this.savesPanel, this.centerPanel].some((x) => !x.classList.contains('hidden'));
   }
 
   showSettings(on: boolean) {
     this.panel.classList.toggle('hidden', !on);
     this.savesPanel.classList.add('hidden');
+    this.centerPanel.classList.add('hidden');
     this.main.classList.toggle('hidden', on);
     this.input.grab = null;
     if (on) this.render();
@@ -102,9 +108,19 @@ export class Menu {
   showSaves(on: boolean) {
     this.savesPanel.classList.toggle('hidden', !on);
     this.panel.classList.add('hidden');
+    this.centerPanel.classList.add('hidden');
     this.main.classList.toggle('hidden', on);
     this.error = '';
     if (on) this.renderSaves();
+  }
+
+  /** the space center: new ships, the crafts out there, the crew */
+  showCenter(on: boolean) {
+    this.centerPanel.classList.toggle('hidden', !on);
+    this.panel.classList.add('hidden');
+    this.savesPanel.classList.add('hidden');
+    this.main.classList.toggle('hidden', on);
+    if (on) this.center.open();
   }
 
   private renderSaves() {

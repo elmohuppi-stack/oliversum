@@ -245,7 +245,14 @@
   .keys button.wait { border-color: #ffcc4d; color: #ffcc4d; }
   .menuButtons { display: flex; gap: 10px; }
   .menuButtons .go { flex: 2; }
-  .menuButtons #menuSettings, .menuButtons #menuSaves { flex: 1; margin-top: 18px; }
+  .menuButtons #menuSettings, .menuButtons #menuSaves, .menuButtons #menuCenter { flex: 1; margin-top: 18px; }
+  .card button:disabled { opacity: .4; cursor: default; border-color: rgba(120,200,255,.45); color: #cfefff; }
+  #centerPanel .row { flex-wrap: wrap; }
+  #centerPanel .seg button, .crewPick button { padding: 8px 14px; }
+  .crewPick { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+  .crewPick button.on { background: #4fe3ff; color: #021018; border-color: #4fe3ff; }
+  .crewPick button.hire { border-style: dashed; }
+  .saves.center .acts button { font-size: 12px; padding: 7px 12px; }
   #menuContinue { margin-bottom: -8px; }
   .saveNew { display: flex; gap: 8px; margin: 6px 0 4px; }
   .saveNew input { flex: 1; font: inherit; color: #fff; background: rgba(0,0,0,.35); border: 1px solid rgba(120,200,255,.45); padding: 5px 8px; }
@@ -331,11 +338,12 @@
       </div>
       <div id="menuSystem"></div>
       <button class="go hidden" id="menuContinue">Fortsetzen</button>
-      <div class="menuButtons"><button class="go" id="menuGo">Starten</button><button id="menuSaves">Spielstände</button><button id="menuSettings">Einstellungen</button></div>
+      <div class="menuButtons"><button class="go" id="menuGo">Starten</button><button id="menuCenter">Weltraumcenter</button><button id="menuSaves">Spielstände</button><button id="menuSettings">Einstellungen</button></div>
       <div class="menuLinks"><a href="../../index.html">← Alle Spiele</a><span><a href="https://elmarhepp.de/impressum">Impressum</a> · <a href="../../datenschutz.html">Datenschutz</a></span></div>
     </div>
     <div id="settingsPanel" class="hidden"></div>
     <div id="savesPanel" class="hidden"></div>
+    <div id="centerPanel" class="hidden"></div>
   </div>
 </div>
 <div id="loading">Lade Grünhafen …</div>
