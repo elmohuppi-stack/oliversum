@@ -31,7 +31,7 @@ const splitAt = (level: number) => (level < 2 ? 6 : level < 3 ? 3.5 : SPLIT);
  * maps instead of the vertices, fully from FAR_FULL on. Further out the ground under the sea is lifted to
  * just over the sea, so the coast is where the baked map says, not where a coarse cell happens to cut it.
  */
-const FAR_NEAR = 40, FAR_FULL = 110, LIFT_NEAR = 150, LIFT_FULL = 450;
+const FAR_NEAR = 20, FAR_FULL = 50, LIFT_NEAR = 150, LIFT_FULL = 450;
 
 const VERT_HEAD = `
 attribute vec3 ppos;
@@ -75,7 +75,7 @@ varying float vLvl;
 varying vec3 vAx; varying vec3 vAy; varying vec3 vAz;
 uniform samplerCube uColorMap;
 uniform samplerCube uNormalMap;
-uniform float uFar, uNear, uFull, uDetail, uDebugLod, uSeaR;
+uniform float uFar, uNear, uFull, uDetail, uDebugLod, uSeaR, uSharpen, uTexel;
 uniform vec3 uLava;
 
 // tiling value noise from a small 3D texture: one fetch per octave; each octave is shifted and turned, so
@@ -184,11 +184,12 @@ export class Terrain {
   private far = {
     uFar: { value: 0 }, uNear: { value: 0 }, uFull: { value: 1 }, uSeaR: { value: 0 }, uLiftNear: { value: 0 }, uLiftFull: { value: 1 },
     uColorMap: { value: null as FarMaps['color'] | null }, uNormalMap: { value: null as FarMaps['normal'] | null }, uLava: { value: new Color(0, 0, 0) },
-    uMorphOn: { value: 1 }, uDetail: { value: 1 }, uDebugLod: { value: 0 }, uNoise: { value: noise3d() },
+    uMorphOn: { value: 1 }, uDetail: { value: 1 }, uSharpen: { value: 1 }, uTexel: { value: 1 }, uDebugLod: { value: 0 }, uNoise: { value: noise3d() },
   };
   /** geomorphing, detail per pixel and the level colours; for the workshop and comparisons */
   set morphing(on: boolean) { this.far.uMorphOn.value = on ? 1 : 0; }
   set detail(on: boolean) { this.far.uDetail.value = on ? 1 : 0; }
+  set sharpen(on: boolean) { this.far.uSharpen.value = on ? 1 : 0; }
   set showLevels(on: boolean) { this.far.uDebugLod.value = on ? 1 : 0; }
   private maps: FarMaps | null = null;
 
@@ -204,7 +205,20 @@ export class Terrain {
       sh.fragmentShader = FRAG_HEAD + sh.fragmentShader
         .replace('#include <color_fragment>', `#include <color_fragment>
           float fFar = uFar * smoothstep(uNear, uFull, length(vViewPosition));
-          vec4 farC = texture(uColorMap, vPDir);
+          // read the map a little off the spot, moved by noise: soft borders between forest, meadow, rock and
+          // snow turn into frayed ones; then lift the contrast against a blurrier level of the same map
+          vec3 farDir = vPDir;
+          // only where a texel covers a few pixels; from orbit the map stays as baked
+          float sharp = uSharpen * smoothstep(0.25, 0.9, uTexel / length(fwidth(vPDir)));
+          if (sharp > 0.0 && fFar > 0.0) {
+            vec3 wq = vPDir / (uTexel * 3.0);
+            farDir += vec3(dNoise(wq), dNoise(wq + 31.4), dNoise(wq + 77.7)) * uTexel * 1.4 * sharp;
+          }
+          vec4 farC = texture(uColorMap, farDir);
+          if (sharp > 0.0 && fFar > 0.0) {
+            vec3 blur = texture(uColorMap, farDir, 2.0).rgb;
+            farC.rgb = clamp(farC.rgb + (farC.rgb - blur) * 0.7 * sharp, 0.0, 1.0);
+          }
           diffuseColor.rgb = mix(diffuseColor.rgb, farC.rgb, fFar);
           float farWet = (1.0 - farC.a) * fFar;
           // generated detail: grain in the colour and small bumps, stronger on steep rock, none on water
@@ -227,7 +241,7 @@ export class Terrain {
         .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, 0.22, farWet);')
         .replace('#include <normal_fragment_begin>', `#include <normal_fragment_begin>
           if (fFar > 0.0) {
-            vec3 farN = normalize(mat3(vAx, vAy, vAz) * (texture(uNormalMap, vPDir).xyz * 2.0 - 1.0));
+            vec3 farN = normalize(mat3(vAx, vAy, vAz) * (texture(uNormalMap, farDir).xyz * 2.0 - 1.0));
             normal = normalize(mix(normal, farN, fFar));
           }
           if (uDetail > 0.5 && dH != 0.0) normal = bumpN(-vViewPosition, normal, dH);`)
@@ -245,6 +259,7 @@ export class Terrain {
     if (!maps) return;
     u.uColorMap.value = maps.color;
     u.uNormalMap.value = maps.normal;
+    u.uTexel.value = maps.texel;
     u.uNear.value = FAR_NEAR * maps.texel;
     u.uFull.value = FAR_FULL * maps.texel;
     u.uLiftNear.value = LIFT_NEAR * maps.texel;

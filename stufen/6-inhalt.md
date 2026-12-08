@@ -143,7 +143,16 @@ Beschluss vom 8.12.: Nahansicht vor den Asteroiden. Stil erzeugt (Rauschen im Sh
 - Detail pro Bildpunkt: Rauschen in neun Stufen von 24 m abwärts, jede blendet aus, bevor sie kleiner als einige Bildpunkte wird. Es macht die Farbe körnig (auf Gras auch trockene und sattere Flecken) und das Licht hügelig, stärker auf steilem Fels, nicht auf Wasser und nicht auf den Schürzen unter den Kachelrändern. Nur Aussehen, die Kollision kennt es nicht.
 - Kosten: Das Rauschen kommt aus einer 64³-Textur (16 Bit). Wo ein Texturpunkt viele Bildpunkte deckt, mischt der Shader selbst, weil die Grafikkarte nur mit 8 Bit mischt und das als feine Schraffur im Licht zu sehen war. Im Test 60 fps bei einfacher Auflösung wie vorher.
 
-Noch offen: Ränder von Wald, Fels und Schnee bleiben aus mittlerer Höhe weich (Farbe aus 4-m-Texeln oder Eckpunkten). Nächster Schritt dafür: Stoffanteile (Wald, Fels, Schnee) backen und im Shader mit Rauschen scharf schneiden. Danach Streuung (Steine, Gras, Büsche) an den feinsten Kacheln, dann kleine Formen mit Kollision. Wolken als eigener Punkt im Plan: erst eine Schicht, Volumen vielleicht später und abschaltbar.
+### Zwischendurch 0.6.11: schärfere Ränder aus mittlerer Höhe
+
+- Das Fernbild wird an einer mit Rauschen leicht verschobenen Stelle gelesen (bis 1,4 Texel). Weiche Übergänge zwischen Wald, Wiese, Fels und Schnee werden so zu ausgefransten Kanten.
+- Dazu wird der Kontrast gegen eine unschärfere Stufe desselben Bildes angehoben (Unscharf-Maskieren, Stärke 0,7).
+- Beides nur, wo ein Texel einige Bildpunkte deckt: Aus der Umlaufbahn bleibt das Fernbild wie gebacken.
+- Das Fernbild übernimmt schon ab etwa 80 m (vorher 160 m), voll ab 200 m.
+- Werkstatt: `&sharpen=0` zum Vergleich.
+- Gewählt statt gebackener Stoffanteile, weil es für jeden Planetentyp ohne eigene Regeln geht. Bleibt der Unterschied zu klein, kommen die Stoffanteile doch noch.
+
+Noch offen: Aus 100–300 m wirken Schneegrenzen weiter weich, weil die Farbregeln selbst dort sanft übergehen. Danach Streuung (Steine, Gras, Büsche) an den feinsten Kacheln, dann kleine Formen mit Kollision. Wolken als eigener Punkt im Plan: erst eine Schicht, Volumen vielleicht später und abschaltbar.
 
 ## Teil 4: Asteroidengürtel (noch nicht gebaut)
 

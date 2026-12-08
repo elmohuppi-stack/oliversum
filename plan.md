@@ -141,6 +141,13 @@ Die Tabelle gilt für die Größe „Groß“; „Mittel“ (×0,35) und „Klei
   - Nahe an einem Schwarzen Loch stimmen Kepler-Bahnen nicht mehr. Dort braucht es ein eigenes Schwerkraftmodell, etwa das Paczyński-Wiita-Potential, wie es Spiele oft nutzen.
   - Beides kommt mit den Sternreisen, nicht vorher.
 
+## 4b. Die Sonne ist kein gewöhnlicher Stern (entschieden am 8. Dezember 2026)
+
+- Grob überschlagen: Ein Fusionsstern kann bei keiner Wahl der Gravitationskonstante so klein sein wie unsere Sonne. Stärkere Schwerkraft macht Planeten mit Erdschwere winzig (bei 1000-facher Konstante hätte die Erde 12,7 km Durchmesser), Sterne schrumpfen aber viel weniger: Ein sonnenähnlicher Stern hätte dann etwa 20 000 km Radius, das 3 500-fache eines solchen Planeten.
+- Unsere Sonne hat nur etwa die 9-fache Masse von Grünhafen und wäre bei 1000-facher Konstante mit etwa 16 000 kg/m³ dichter als Eisen.
+- **Entscheidung:** Sie ist ein kompakter, sehr dichter, glühender Körper, kein Fusionsstern. Woher ihre Energie kommt, ist ein Rätsel und ein Forschungsziel: Wer ihre Masse und Dichte misst, merkt, dass etwas nicht stimmt.
+- **Als Nächstes dazu:** ein Weltblatt mit den festgelegten Konstanten und Dichten, abgesichert durch einen Test, der Schwerkraft, Fluchtgeschwindigkeiten, Umlaufzeiten und Temperaturen nachrechnet. Die Messungen im Spiel stützen sich darauf.
+
 ## 5. Schiff und Flugmodell
 
 - **Zwei Schubmodi:**

@@ -42,6 +42,7 @@ const state = {
   far: q.get('far') !== '0',
   morph: q.get('morph') !== '0',
   detail: q.get('detail') !== '0',
+  sharpen: q.get('sharpen') !== '0',
   lod: q.get('lod') === '1',
 };
 const sheetViews: View[] = q.get('views') ? (q.get('views')!.split(',') as View[]) : ['weit', 'orbit', 'hoch', 'tief', 'boden'];
@@ -115,6 +116,7 @@ async function build() {
   terrain = new Terrain(planet);
   terrain.morphing = state.morph;
   terrain.detail = state.detail;
+  terrain.sharpen = state.sharpen;
   terrain.showLevels = state.lod;
   group.add(terrain.group);
   if (planet.seaLevel !== null) group.add(sea(planet));
@@ -240,7 +242,7 @@ async function show() {
     g.fillText(status.textContent ?? '', 2 * W + 10, H + 40);
     g.font = '13px system-ui';
     pops.forEach((l, i) => g.fillText(l, 2 * W + 10, H + 150 + i * 18));
-    g.fillText(`Gleiten ${state.morph ? 'an' : 'aus'} · Detail ${state.detail ? 'an' : 'aus'} · Stufenfarben ${state.lod ? 'an' : 'aus'}`, 2 * W + 10, H + 150 + pops.length * 18);
+    g.fillText(`Gleiten ${state.morph ? 'an' : 'aus'} · Detail ${state.detail ? 'an' : 'aus'} · Schärfen ${state.sharpen ? 'an' : 'aus'} · Stufenfarben ${state.lod ? 'an' : 'aus'}`, 2 * W + 10, H + 150 + pops.length * 18);
     g.font = '16px system-ui';
     w.__werk.info.lod = pops;
     reliefLines.forEach((l, i) => g.fillText(l, 2 * W + 10, H + 66 + i * 20));
