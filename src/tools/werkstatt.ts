@@ -4,6 +4,7 @@
 // take pictures of it; ?sheet shows all views at once.
 //
 //   werkstatt.html?body=home&view=orbit&layer=slope&far=0&p.peaks=200&size=gross&sheet
+//   werkstatt.html?sheet&views=m2,m20,m200,km2&lod=1&morph=0&detail=0     the distance ladder, LOD colours
 import {
   ACESFilmicToneMapping, AmbientLight, Color, DirectionalLight, Fog, Group, HemisphereLight, PerspectiveCamera, Scene, Vector3, WebGLRenderer,
 } from 'three';
@@ -21,9 +22,13 @@ import { Terrain } from '../world/terrain';
 import type { PlanetDef } from '../world/types';
 import { relief, reliefText } from './relief';
 
-const VIEWS = ['weit', 'orbit', 'hoch', 'tief', 'boden'] as const;
+const VIEWS = ['weit', 'orbit', 'hoch', 'tief', 'boden', 'm2', 'm20', 'm200', 'km2'] as const;
 type View = (typeof VIEWS)[number];
-const VIEW_NAME: Record<View, string> = { weit: 'weit weg', orbit: 'Umlaufbahn', hoch: 'hoch', tief: 'Tiefflug', boden: 'Boden' };
+const VIEW_NAME: Record<View, string> = {
+  weit: 'weit weg', orbit: 'Umlaufbahn', hoch: 'hoch', tief: 'Tiefflug', boden: 'Boden', m2: '2 m', m20: '20 m', m200: '200 m', km2: '2 km',
+};
+/** the distance ladder: height over the ground at a mountain's foot, looking slightly down towards it */
+const LADDER: Partial<Record<View, number>> = { m2: 2, m20: 20, m200: 200, km2: 2000 };
 const LAYERS: BakeLayer[] = ['color', 'height', 'slope'];
 const LAYER_NAME: Record<BakeLayer, string> = { color: 'Farbe', height: 'Höhe', slope: 'Steilheit' };
 
@@ -35,7 +40,11 @@ const state = {
   view: (q.get('view') as View) || 'orbit',
   layer: (q.get('layer') as BakeLayer) || 'color',
   far: q.get('far') !== '0',
+  morph: q.get('morph') !== '0',
+  detail: q.get('detail') !== '0',
+  lod: q.get('lod') === '1',
 };
+const sheetViews: View[] = q.get('views') ? (q.get('views')!.split(',') as View[]) : ['weit', 'orbit', 'hoch', 'tief', 'boden'];
 const base = standardData(size);
 let data: SystemData = cloneSystem(base);
 for (const [key, v] of q) {
@@ -104,6 +113,9 @@ async function build() {
   terrain?.setFar(null);
   group = new Group();
   terrain = new Terrain(planet);
+  terrain.morphing = state.morph;
+  terrain.detail = state.detail;
+  terrain.showLevels = state.lod;
   group.add(terrain.group);
   if (planet.seaLevel !== null) group.add(sea(planet));
   rim = planet.atmosphere ? atmosphereRim(planet, sunDir) : null;
@@ -157,6 +169,17 @@ function place(v: View): { pos: Vector3; look: Vector3 } {
     return { pos: dir.multiplyScalar(R * (v === 'weit' ? 4 : 2)), look: new Vector3() };
   }
   const top = ground(up);
+  const hl = LADDER[v];
+  if (hl !== undefined) {
+    // stand back from the peak, higher views further back; look at a point ahead on the ground
+    // from the sunny side, the light half from the side, so small bumps cast light and shade
+    const side = across.clone().multiplyScalar(-0.6).addScaledVector(sunFlat, 0.8).normalize();
+    const back = Math.max(250 * s, hl * 1.6);
+    const from = ground(up.clone().multiplyScalar(R).addScaledVector(side, back));
+    const pos = from.clone().addScaledVector(from.clone().normalize(), hl);
+    const ahead = ground(up.clone().multiplyScalar(R).addScaledVector(side, back - Math.max(12, hl * 2.2)));
+    return { pos, look: ahead };
+  }
   if (v === 'hoch') {
     const pos = up.clone().multiplyScalar(Math.max(R * 1.18, top.length() + R * 0.12)).addScaledVector(across, -R * 0.3);
     return { pos, look: top };
@@ -200,10 +223,13 @@ async function show() {
     const g = c.getContext('2d')!;
     g.fillStyle = '#000';
     g.fillRect(0, 0, c.width, c.height);
-    const tiles: View[] = [...VIEWS];
+    const tiles: View[] = sheetViews.slice(0, 5);
+    const pops: string[] = [];
     tiles.forEach((v, i) => {
       setCamera(v);
       renderer.render(scene, camera);
+      const st = terrain!.stats(H / 2 / Math.tan((camera.fov * Math.PI) / 360));
+      pops.push(`${VIEW_NAME[v]}: ${st.visible} Kacheln, feinste ${st.finest}, ${(renderer.info.render.triangles / 1000).toFixed(0)}k Dreiecke, Ploppen ohne Gleiten ${st.popPx.toFixed(1)} px`);
       const x = (i % 3) * W, y = Math.floor(i / 3) * H;
       g.drawImage(renderer.domElement, x, y);
       g.fillStyle = '#ffd27a';
@@ -212,9 +238,14 @@ async function show() {
     });
     g.fillStyle = '#8fb3d6';
     g.fillText(status.textContent ?? '', 2 * W + 10, H + 40);
+    g.font = '13px system-ui';
+    pops.forEach((l, i) => g.fillText(l, 2 * W + 10, H + 150 + i * 18));
+    g.fillText(`Gleiten ${state.morph ? 'an' : 'aus'} · Detail ${state.detail ? 'an' : 'aus'} · Stufenfarben ${state.lod ? 'an' : 'aus'}`, 2 * W + 10, H + 150 + pops.length * 18);
+    g.font = '16px system-ui';
+    w.__werk.info.lod = pops;
     reliefLines.forEach((l, i) => g.fillText(l, 2 * W + 10, H + 66 + i * 20));
     const p = paramsOf(bodyData());
-    Object.entries(p).forEach(([k, v], i) => g.fillText(`${k} = ${v}`, 2 * W + 10, H + 160 + i * 20));
+    Object.entries(p).forEach(([k, v], i) => g.fillText(`${k} = ${v}`, 2 * W + 10 + (i % 2) * 170, H + 270 + Math.floor(i / 2) * 20));
     renderer.domElement.remove();
     document.getElementById('stage')!.replaceChildren(c);
   } else {

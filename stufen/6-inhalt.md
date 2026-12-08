@@ -134,6 +134,17 @@ Vier Schalter in den Einstellungen: Kamera waagerecht und senkrecht umkehren (gi
 - Fehler behoben: Wechselte das Schiff im Bahn-Zeitraffer den Einflussbereich, blieb es an den alten Körper gebunden gezeichnet, also weit weg und unsichtbar. Speichern und Laden half, weil das den Bezug neu setzt.
 - Die Zielangaben stehen jetzt rechts neben der Navball, die senkrechte Geschwindigkeit links. Der Platz rechts bleibt auch ohne Ziel frei, damit die Navball nicht springt; sie sitzt dadurch etwas weiter links.
 
+### Zwischendurch 0.6.10: Nahansicht, erster Schritt (Gleiten und Detail)
+
+Beschluss vom 8.12.: Nahansicht vor den Asteroiden. Stil erzeugt (Rauschen im Shader, keine Bilddateien). Zuerst Ploppen und verwaschene Flächen, kleine Formen in der Geometrie später.
+
+- Werkstatt: Abstandsleiter 2 m, 20 m, 200 m, 2 km; Stufenfarben der Kacheln; Messwert „Ploppen ohne Gleiten“ in Bildpunkten (bei 1080p am Landeplatz etwa 7 px).
+- Gleiten (Geomorphing): Eine neue Kachel beginnt in der Form und Farbe ihrer Elternkachel und gleitet mit dem Näherkommen in ihre eigene. Gemessen wird am Abstand zur Mitte der Elternkachel, also genau dort, wo das Teilen entschieden wird. Der Schatten rechnet das Gleiten nicht mit; aufgefallen ist dabei nichts.
+- Detail pro Bildpunkt: Rauschen in neun Stufen von 24 m abwärts, jede blendet aus, bevor sie kleiner als einige Bildpunkte wird. Es macht die Farbe körnig (auf Gras auch trockene und sattere Flecken) und das Licht hügelig, stärker auf steilem Fels, nicht auf Wasser und nicht auf den Schürzen unter den Kachelrändern. Nur Aussehen, die Kollision kennt es nicht.
+- Kosten: Das Rauschen kommt aus einer 64³-Textur (16 Bit). Wo ein Texturpunkt viele Bildpunkte deckt, mischt der Shader selbst, weil die Grafikkarte nur mit 8 Bit mischt und das als feine Schraffur im Licht zu sehen war. Im Test 60 fps bei einfacher Auflösung wie vorher.
+
+Noch offen: Ränder von Wald, Fels und Schnee bleiben aus mittlerer Höhe weich (Farbe aus 4-m-Texeln oder Eckpunkten). Nächster Schritt dafür: Stoffanteile (Wald, Fels, Schnee) backen und im Shader mit Rauschen scharf schneiden. Danach Streuung (Steine, Gras, Büsche) an den feinsten Kacheln, dann kleine Formen mit Kollision. Wolken als eigener Punkt im Plan: erst eine Schicht, Volumen vielleicht später und abschaltbar.
+
 ## Teil 4: Asteroidengürtel (noch nicht gebaut)
 
 ### Entscheidungen (7. Dezember 2026)

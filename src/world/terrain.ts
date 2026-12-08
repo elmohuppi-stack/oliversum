@@ -2,7 +2,13 @@
 // chunks, 32 × 32 cells each. Near the camera the chunks split down to about 1 m between vertices,
 // far away a whole face is one chunk. The heights come from the same function the collision uses.
 // Chunks of different levels meet with small cracks; skirts hanging down under every edge hide them.
-import { BufferAttribute, BufferGeometry, Color, Group, Mesh, MeshStandardMaterial, SRGBColorSpace, Vector3 } from 'three';
+// Geomorphing: a new chunk starts in the shape of its parent and slides into its own shape as the camera
+// comes closer, so splitting and merging do not pop. Near the ground a generated detail per pixel (grain
+// in the colour, small bumps in the light) fades in, finer the closer the camera; it is only a look, the
+// collision does not see it.
+import {
+  BufferAttribute, BufferGeometry, Color, Data3DTexture, DataUtils, Group, HalfFloatType, LinearFilter, Mesh, MeshStandardMaterial, RedFormat, RepeatWrapping, SRGBColorSpace, Vector3,
+} from 'three';
 import type { FarMaps } from './bakePool';
 import type { PlanetDef } from './types';
 
@@ -29,12 +35,29 @@ const FAR_NEAR = 40, FAR_FULL = 110, LIFT_NEAR = 150, LIFT_FULL = 450;
 
 const VERT_HEAD = `
 attribute vec3 ppos;
+attribute vec3 morph;
+attribute vec3 cnor;
+attribute vec3 ccol;
+attribute vec4 mpar;
+attribute float lvl;
 varying vec3 vPDir;
+varying float vLvl;
 varying vec3 vAx; varying vec3 vAy; varying vec3 vAz;
-uniform float uFar, uSeaR, uLiftNear, uLiftFull;
+uniform float uFar, uSeaR, uLiftNear, uLiftFull, uMorphOn;
+`;
+/** how far the chunk has slid back to its parent's shape: 1 where the parent would split, 0 well inside */
+const VERT_MORPH = `
+float mDist = length((modelViewMatrix * vec4(mpar.xyz, 1.0)).xyz);
+float mk = mpar.w > 0.0 ? smoothstep(0.6 * mpar.w, mpar.w, mDist) * uMorphOn : 0.0;
+objectNormal = normalize(mix(objectNormal, cnor, mk));
 `;
 const VERT_BODY = `
-vPDir = ppos;
+transformed += morph * mk;
+#ifdef USE_COLOR
+vColor.rgb = mix(vColor.rgb, ccol, mk);
+#endif
+vPDir = ppos + morph * mk;
+vLvl = lvl;
 vAx = normalize(normalMatrix * vec3(1.0, 0.0, 0.0));
 vAy = normalize(normalMatrix * vec3(0.0, 1.0, 0.0));
 vAz = normalize(normalMatrix * vec3(0.0, 0.0, 1.0));
@@ -48,11 +71,58 @@ if (uFar > 0.5 && uSeaR > 0.0) {
 `;
 const FRAG_HEAD = `
 varying vec3 vPDir;
+varying float vLvl;
 varying vec3 vAx; varying vec3 vAy; varying vec3 vAz;
 uniform samplerCube uColorMap;
 uniform samplerCube uNormalMap;
-uniform float uFar, uNear, uFull;
+uniform float uFar, uNear, uFull, uDetail, uDebugLod, uSeaR;
 uniform vec3 uLava;
+
+// tiling value noise from a small 3D texture: one fetch per octave; each octave is shifted and turned, so
+// the repeat (every 64 wavelengths) does not show
+uniform highp sampler3D uNoise;
+// smoothed between the texels (else the light shows the grid of the texture)
+float dNoise(vec3 p) {
+  vec3 i = floor(p), f = fract(p);
+  f = f * f * (3.0 - 2.0 * f);
+  return texture(uNoise, (i + f + 0.5) * (1.0 / 64.0)).r * 2.0 - 1.0;
+}
+// the same, mixed here: the GPU mixes texels with only 8 bits, which shows as fine hatching where one
+// texel covers many pixels
+float dNoiseExact(vec3 p) {
+  vec3 fi = floor(p), f = fract(p);
+  f = f * f * (3.0 - 2.0 * f);
+  ivec3 c = ivec3(mod(fi, 64.0)), c1 = (c + 1) & 63;
+  float a = mix(texelFetch(uNoise, c, 0).r, texelFetch(uNoise, ivec3(c1.x, c.y, c.z), 0).r, f.x);
+  float b = mix(texelFetch(uNoise, ivec3(c.x, c1.y, c.z), 0).r, texelFetch(uNoise, ivec3(c1.x, c1.y, c.z), 0).r, f.x);
+  float d = mix(texelFetch(uNoise, ivec3(c.x, c.y, c1.z), 0).r, texelFetch(uNoise, ivec3(c1.x, c.y, c1.z), 0).r, f.x);
+  float e = mix(texelFetch(uNoise, ivec3(c.x, c1.y, c1.z), 0).r, texelFetch(uNoise, c1, 0).r, f.x);
+  return mix(mix(a, b, f.y), mix(d, e, f.y), f.z) * 2.0 - 1.0;
+}
+// detail from DETAIL_WL metres down; an octave fades out before it gets smaller than about three pixels
+const float DETAIL_WL = 24.0;
+void detailAt(vec3 p, float px, out float h, out float g) {
+  h = 0.0; g = 0.0;
+  float wl = DETAIL_WL, amp = 1.0;
+  mat3 turn = mat3(0.00, 0.80, 0.60, -0.80, 0.36, -0.48, -0.60, -0.48, 0.64);
+  vec3 q = p / wl;
+  for (int i = 0; i < 9; i++) {
+    float fade = smoothstep(3.0 * px, 9.0 * px, wl);
+    if (fade <= 0.0) break;
+    float n = wl > 24.0 * px ? dNoiseExact(q + float(i) * 17.31) : dNoise(q + float(i) * 17.31);
+    h += n * amp * wl * fade;
+    g += n * amp * fade;
+    q = turn * q * 2.0;
+    wl *= 0.5; amp *= 0.62;
+  }
+}
+vec3 bumpN(vec3 pos, vec3 n, float h) {
+  vec3 sx = dFdx(pos), sy = dFdy(pos);
+  vec3 r1 = cross(sy, n), r2 = cross(n, sx);
+  float det = dot(sx, r1);
+  vec3 grad = sign(det) * (dFdx(h) * r1 + dFdy(h) * r2);
+  return normalize(abs(det) * n - grad);
+}
 `;
 
 /** unit direction for face coordinates a, b in -1..1; the tan warp gives more even cells than a plain cube */
@@ -60,6 +130,28 @@ function dirAt(face: number, a: number, b: number, out: Vector3): Vector3 {
   const [n, u, v] = FACES[face];
   const ta = Math.tan((a * Math.PI) / 4), tb = Math.tan((b * Math.PI) / 4);
   return out.set(n[0] + u[0] * ta + v[0] * tb, n[1] + u[1] * ta + v[1] * tb, n[2] + u[2] * ta + v[2] * tb).normalize();
+}
+
+/** 64³ random values, shared by all terrains; the GPU interpolates between them */
+let noiseTex: Data3DTexture | null = null;
+function noise3d(): Data3DTexture {
+  if (noiseTex) return noiseTex;
+  // half floats: 8 bits would show as contour lines in the light
+  const S = 64, data = new Uint16Array(S * S * S);
+  let x = 0x9e3779b9;
+  for (let i = 0; i < data.length; i++) {
+    x ^= x << 13; x ^= x >>> 17; x ^= x << 5;
+    data[i] = DataUtils.toHalfFloat((x >>> 0) / 4294967295);
+  }
+  const t = new Data3DTexture(data, S, S, S);
+  t.format = RedFormat;
+  t.type = HalfFloatType;
+  t.minFilter = t.magFilter = LinearFilter;
+  t.wrapS = t.wrapT = t.wrapR = RepeatWrapping;
+  t.unpackAlignment = 1;
+  t.needsUpdate = true;
+  noiseTex = t;
+  return t;
 }
 
 interface Chunk {
@@ -73,6 +165,11 @@ interface Chunk {
   center: Vector3;
   /** edge length, metres */
   edge: number;
+  /** the parent's centre, and the distance at which the parent splits (0 for the roots): the morph range */
+  parentCenter: Vector3 | null;
+  morphAt: number;
+  /** largest distance a vertex slides between the parent's shape and its own, metres */
+  err: number;
   mesh: Mesh | null;
   children: Chunk[] | null;
 }
@@ -87,27 +184,53 @@ export class Terrain {
   private far = {
     uFar: { value: 0 }, uNear: { value: 0 }, uFull: { value: 1 }, uSeaR: { value: 0 }, uLiftNear: { value: 0 }, uLiftFull: { value: 1 },
     uColorMap: { value: null as FarMaps['color'] | null }, uNormalMap: { value: null as FarMaps['normal'] | null }, uLava: { value: new Color(0, 0, 0) },
+    uMorphOn: { value: 1 }, uDetail: { value: 1 }, uDebugLod: { value: 0 }, uNoise: { value: noise3d() },
   };
+  /** geomorphing, detail per pixel and the level colours; for the workshop and comparisons */
+  set morphing(on: boolean) { this.far.uMorphOn.value = on ? 1 : 0; }
+  set detail(on: boolean) { this.far.uDetail.value = on ? 1 : 0; }
+  set showLevels(on: boolean) { this.far.uDebugLod.value = on ? 1 : 0; }
   private maps: FarMaps | null = null;
 
   /** by default splits down to about 1 m between vertices (level 7 on the big Grünhafen) */
   constructor(private p: PlanetDef, private maxLevel = Math.max(2, Math.round(Math.log2((p.radius * Math.PI) / 2 / N)))) {
-    this.roots = FACES.map((_, f) => this.chunk(f, 0, -1, -1, 2));
+    this.roots = FACES.map((_, f) => this.chunk(f, 0, -1, -1, 2, null));
+    this.far.uSeaR.value = p.seaLevel === null ? 0 : p.radius + p.seaLevel;
     this.mat.onBeforeCompile = (sh) => {
       Object.assign(sh.uniforms, this.far);
-      sh.vertexShader = VERT_HEAD + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n' + VERT_BODY);
+      sh.vertexShader = VERT_HEAD + sh.vertexShader
+        .replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\n' + VERT_MORPH)
+        .replace('#include <begin_vertex>', '#include <begin_vertex>\n' + VERT_BODY);
       sh.fragmentShader = FRAG_HEAD + sh.fragmentShader
         .replace('#include <color_fragment>', `#include <color_fragment>
           float fFar = uFar * smoothstep(uNear, uFull, length(vViewPosition));
           vec4 farC = texture(uColorMap, vPDir);
           diffuseColor.rgb = mix(diffuseColor.rgb, farC.rgb, fFar);
-          float farWet = (1.0 - farC.a) * fFar;`)
+          float farWet = (1.0 - farC.a) * fFar;
+          // generated detail: grain in the colour and small bumps, stronger on steep rock, none on water
+          float dPx = length(fwidth(vPDir));
+          float dH = 0.0, dG = 0.0;
+          vec3 dUp = normalize(mat3(vAx, vAy, vAz) * normalize(vPDir));
+          float dSteep = smoothstep(0.25, 0.6, 1.0 - dot(normalize(vNormal), dUp));
+          float dSkirt = 1.0 - smoothstep(0.0, 0.05, fract(vLvl));
+          float dWet = max(farWet, uSeaR > 0.0 ? 1.0 - smoothstep(uSeaR - 0.3, uSeaR + 0.3, length(vPDir)) : 0.0);
+          if (uDetail > 0.5) detailAt(vPDir, dPx, dH, dG);
+          float dOn = (1.0 - dWet) * dSkirt;
+          dH *= (0.07 + 0.16 * dSteep) * dOn;
+          // brightness grain, and on grass a little hue: drier yellow patches and darker, lusher ones
+          diffuseColor.rgb *= 1.0 + dG * (0.28 + 0.12 * dSteep) * dOn;
+          diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(1.12, 1.05, 0.78), clamp(dH * 0.6 / (0.07 + 0.16 * dSteep + 1e-3) / DETAIL_WL * 6.0, 0.0, 1.0) * (1.0 - dSteep) * dOn);
+          if (uDebugLod > 0.5) {
+            vec3 lc = 0.5 + 0.5 * cos(6.2832 * (floor(vLvl) * 0.13 + vec3(0.0, 0.33, 0.67)));
+            diffuseColor.rgb = mix(diffuseColor.rgb, lc, 0.75);
+          }`)
         .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, 0.22, farWet);')
         .replace('#include <normal_fragment_begin>', `#include <normal_fragment_begin>
           if (fFar > 0.0) {
             vec3 farN = normalize(mat3(vAx, vAy, vAz) * (texture(uNormalMap, vPDir).xyz * 2.0 - 1.0));
             normal = normalize(mix(normal, farN, fFar));
-          }`)
+          }
+          if (uDetail > 0.5 && dH != 0.0) normal = bumpN(-vViewPosition, normal, dH);`)
         .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += uLava * farWet;');
     };
   }
@@ -135,21 +258,26 @@ export class Terrain {
     return !!this.maps;
   }
 
-  /** number of chunks with a mesh, and the finest level drawn; for checks */
-  stats() {
-    let meshes = 0, finest = 0, visible = 0;
+  /**
+   * Number of chunks with a mesh, and the finest level drawn; for checks. With focalPx (screen height /
+   * (2 tan(fov/2))): popPx, how far the worst visible chunk would jump on screen when it appears without
+   * geomorphing (its largest slide, seen from the distance where it appears).
+   */
+  stats(focalPx = 0) {
+    let meshes = 0, finest = 0, visible = 0, popPx = 0;
     const walk = (c: Chunk) => {
       if (c.mesh) {
         meshes++;
         if (c.mesh.visible) {
           visible++;
           finest = Math.max(finest, c.level);
+          if (c.morphAt > 0) popPx = Math.max(popPx, (c.err / c.morphAt) * focalPx);
         }
       }
       c.children?.forEach(walk);
     };
     this.roots.forEach(walk);
-    return { meshes, visible, finest, queued: this.queue.size };
+    return { meshes, visible, finest, queued: this.queue.size, popPx };
   }
 
   /** call every frame with the camera position in the planet frame; builds chunks for at most budgetMs */
@@ -169,13 +297,16 @@ export class Terrain {
     }
   }
 
-  private chunk(face: number, level: number, u: number, v: number, size: number): Chunk {
+  private chunk(face: number, level: number, u: number, v: number, size: number, parent: Chunk | null): Chunk {
     const d = dirAt(face, u + size / 2, v + size / 2, new Vector3());
     const r = this.p.radius + this.p.height(d);
     return {
       face, level, u, v, size,
       center: d.multiplyScalar(r),
       edge: (this.p.radius * Math.PI) / 2 / 2 ** level,
+      parentCenter: parent ? parent.center : null,
+      morphAt: parent ? parent.edge * splitAt(parent.level) : 0,
+      err: 0,
       mesh: null,
       children: null,
     };
@@ -190,8 +321,8 @@ export class Terrain {
       if (!c.children) {
         const h = c.size / 2;
         c.children = [
-          this.chunk(c.face, c.level + 1, c.u, c.v, h), this.chunk(c.face, c.level + 1, c.u + h, c.v, h),
-          this.chunk(c.face, c.level + 1, c.u, c.v + h, h), this.chunk(c.face, c.level + 1, c.u + h, c.v + h, h),
+          this.chunk(c.face, c.level + 1, c.u, c.v, h, c), this.chunk(c.face, c.level + 1, c.u + h, c.v, h, c),
+          this.chunk(c.face, c.level + 1, c.u, c.v + h, h, c), this.chunk(c.face, c.level + 1, c.u + h, c.v + h, h, c),
         ];
       }
       let all = true;
@@ -295,6 +426,33 @@ export class Terrain {
         this.col.toArray(col, o);
       }
     }
+    // the parent's shape at every vertex: even vertices are the parent's, odd ones lie on its edges or on the
+    // diagonal of its cell (the same diagonal the triangles below use) and sit there halfway
+    const morph = new Float32Array(count * 3), cnor = new Float32Array(count * 3), ccol = new Float32Array(count * 3);
+    const at = (i: number, j: number) => (j * G + i) * 3;
+    let err = 0;
+    for (let j = 0; j <= N; j++) {
+      for (let i = 0; i <= N; i++) {
+        const o = at(i, j);
+        let a = o, b = o;
+        if (c.parentCenter) {
+          if (i % 2 && j % 2) { a = at(i + 1, j - 1); b = at(i - 1, j + 1); }
+          else if (i % 2) { a = at(i - 1, j); b = at(i + 1, j); }
+          else if (j % 2) { a = at(i, j - 1); b = at(i, j + 1); }
+        }
+        let nl = 0;
+        for (let x = 0; x < 3; x++) {
+          morph[o + x] = (pos[a + x] + pos[b + x]) / 2 - pos[o + x];
+          cnor[o + x] = nor[a + x] + nor[b + x];
+          ccol[o + x] = (col[a + x] + col[b + x]) / 2;
+          nl += cnor[o + x] * cnor[o + x];
+        }
+        nl = Math.sqrt(nl);
+        for (let x = 0; x < 3; x++) cnor[o + x] /= nl;
+        err = Math.max(err, Math.hypot(morph[o], morph[o + 1], morph[o + 2]));
+      }
+    }
+    c.err = err;
     const idx: number[] = [];
     for (let j = 0; j < N; j++) {
       for (let i = 0; i < N; i++) {
@@ -317,6 +475,9 @@ export class Terrain {
         pos[o + a] = pos[s + a] - ((pos[s + a] + w) / len) * depth;
         nor[o + a] = nor[s + a];
         col[o + a] = col[s + a];
+        morph[o + a] = morph[s + a];
+        cnor[o + a] = cnor[s + a];
+        ccol[o + a] = ccol[s + a];
         pp[o + a] = pos[o + a] + w;
       }
     });
@@ -329,6 +490,18 @@ export class Terrain {
     geo.setAttribute('normal', new BufferAttribute(nor, 3));
     geo.setAttribute('color', new BufferAttribute(col, 3));
     geo.setAttribute('ppos', new BufferAttribute(pp, 3));
+    geo.setAttribute('morph', new BufferAttribute(morph, 3));
+    geo.setAttribute('cnor', new BufferAttribute(cnor, 3));
+    geo.setAttribute('ccol', new BufferAttribute(ccol, 3));
+    const mpar = new Float32Array(count * 4), lvl = new Float32Array(count).fill(c.level);
+    lvl.fill(c.level + 0.5, G * G);
+    const pc = c.parentCenter;
+    for (let k = 0; k < count; k++) {
+      if (pc) { mpar[k * 4] = pc.x - ox; mpar[k * 4 + 1] = pc.y - oy; mpar[k * 4 + 2] = pc.z - oz; }
+      mpar[k * 4 + 3] = c.morphAt;
+    }
+    geo.setAttribute('mpar', new BufferAttribute(mpar, 4));
+    geo.setAttribute('lvl', new BufferAttribute(lvl, 1));
     geo.setIndex(idx);
     geo.computeBoundingSphere();
     const m = new Mesh(geo, this.mat);

@@ -39,4 +39,32 @@ describe('terrain level of detail', { timeout: 90000 }, () => {
     }
     expect(checked).toBeGreaterThan(100);
   });
+
+  it('slides from the parent shape: whole morph lands on the parent mesh, small jumps without it', () => {
+    const t = new Terrain(P);
+    t.prebuild(pad);
+    const a = new Vector3(), b = new Vector3(), o = new Vector3(), m = new Vector3();
+    let odd = 0;
+    for (const mesh of t.group.children as Mesh[]) {
+      if (!mesh.visible) continue;
+      const pos = mesh.geometry.attributes.position, mo = mesh.geometry.attributes.morph;
+      // even vertices are the parent's own: they do not move
+      expect(m.fromBufferAttribute(mo, 0).length()).toBe(0);
+      expect(m.fromBufferAttribute(mo, 2 * 33 + 2).length()).toBe(0);
+      // a vertex between two even ones goes exactly to their middle
+      o.fromBufferAttribute(pos, 4 * 33 + 3);
+      a.fromBufferAttribute(pos, 4 * 33 + 2);
+      b.fromBufferAttribute(pos, 4 * 33 + 4);
+      m.fromBufferAttribute(mo, 4 * 33 + 3);
+      if (m.length() > 0) {
+        expect(o.add(m).distanceTo(a.add(b).multiplyScalar(0.5))).toBeLessThan(1e-3);
+        odd++;
+      }
+    }
+    expect(odd).toBeGreaterThan(10);
+    // without sliding a chunk would jump by several pixels on a 1080p screen (about 7 at the pad)
+    const { popPx } = t.stats(1080 / 2 / Math.tan(Math.PI / 6));
+    expect(popPx).toBeGreaterThan(0);
+    expect(popPx).toBeLessThan(12);
+  });
 });

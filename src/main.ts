@@ -111,6 +111,10 @@ function buildPlace(body: Body, k: number): Place {
   const p = body.def;
   const group = new Group();
   const terrain = new Terrain(p);
+  // for comparisons: ?terrain=nomorph,nodetail
+  const tq = params.get('terrain') ?? '';
+  if (tq.includes('nomorph')) terrain.morphing = false;
+  if (tq.includes('nodetail')) terrain.detail = false;
   group.add(terrain.group);
   if (p.seaLevel !== null) group.add(sea(p));
   const rim = p.atmosphere ? atmosphereRim(p, body.position.clone().negate().normalize()) : null;
