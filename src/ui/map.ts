@@ -50,6 +50,10 @@ export interface NodeApi {
   accel(): number;
   /** the other things one can aim for: the crafts out there and the landing stations */
   targets(): Target[];
+  /** the namer mode: may this body be named now (one has been there, and it has no name yet)? */
+  namable?(id: string): boolean;
+  /** the player gives a body a name; it stays */
+  name?(id: string, name: string): void;
 }
 
 interface FlatSeg {
@@ -624,6 +628,43 @@ export class MapView {
   /** which crafts and stations the list shows (it is drawn again when that changes) */
   private targetsKey = '';
 
+  /** the names changed (namer mode): draw the list again */
+  refresh() {
+    if (this.open) this.renderPanel(this.target);
+  }
+
+  /** in the namer mode a body one has seen but not named yet gets a "Name" button that becomes a field */
+  private nameButton(r: HTMLDivElement, b: Body) {
+    const api = this.api;
+    if (!api.namable?.(b.def.id) || !api.name) return;
+    const btn = document.createElement('button');
+    btn.className = 'tgt';
+    btn.textContent = 'Name';
+    btn.title = 'Diesem Körper einen Namen geben';
+    btn.addEventListener('click', () => {
+      const inp = document.createElement('input');
+      inp.className = 'nameIn';
+      inp.placeholder = 'Name';
+      inp.maxLength = 24;
+      let done = false;
+      const finish = (ok: boolean) => {
+        if (done) return;
+        done = true;
+        const name = inp.value.trim();
+        if (ok && name) api.name!(b.def.id, name);
+        this.renderPanel(this.target);
+      };
+      inp.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') finish(true);
+        else if (e.key === 'Escape') finish(false);
+      });
+      inp.addEventListener('blur', () => finish(false));
+      btn.replaceWith(inp);
+      inp.focus();
+    });
+    r.append(btn);
+  }
+
   /** the list folded to its head, and which groups are open (stations, a planet's moons, the belt) */
   private folded = false;
   private openGroups = new Set<string>(['crafts']);
@@ -656,6 +697,7 @@ export class MapView {
       }
       if (fold) r.append(this.foldButton(fold.key, fold.open, target));
       this.panel.append(r);
+      return r;
     };
     /** a group's head: only the fold button and a name */
     const head = (key: string, name: string, open: boolean, cls = '') => {
@@ -700,7 +742,7 @@ export class MapView {
       head('stations', `Stationen (${stations.length})`, open, ' sub');
       if (open) for (const x of stations) row(x.name, x.around(), x, ' station in');
     }
-    row('Sonne', this.sys.sun, null, ' sun');
+    row(this.sys.sun.def.name, this.sys.sun, null, ' sun');
     const known = this.known();
     const belt = known.filter((b) => b.def.archetype === 'brocken' && b.parent === this.sys.sun);
     const kids = (p: Body) => known.filter((b) => b.parent === p);
@@ -713,13 +755,13 @@ export class MapView {
         beltShown = true;
         const open = isOpen('belt', (x) => !!x && belt.includes(x));
         head('belt', `Asteroidengürtel (${belt.length})`, open, ' sub');
-        if (open) for (const r of belt) row(r.def.name, r, bodyTarget(r), ' in');
+        if (open) for (const r of belt) this.nameButton(row(r.def.name, r, bodyTarget(r), ' in'), r);
         continue;
       }
       const moons = kids(b);
       const key = 'moons:' + b.def.id, open = moons.length > 0 && isOpen(key, (x) => within(b, x));
-      row(b.def.name, b, bodyTarget(b), '', moons.length ? { key, open } : undefined);
-      if (open) for (const m of moons) row(m.def.name, m, bodyTarget(m), ' in');
+      this.nameButton(row(b.def.name, b, bodyTarget(b), '', moons.length ? { key, open } : undefined), b);
+      if (open) for (const m of moons) this.nameButton(row(m.def.name, m, bodyTarget(m), ' in'), m);
     }
     this.panel.scrollTop = keepScroll;
   }

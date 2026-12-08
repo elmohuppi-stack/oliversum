@@ -38,6 +38,7 @@ import { uploadFar, type FarUpload } from './world/cubeUpload';
 import { bakeBody, bakeFaces, cachedFaces, farKey, farMaps, pruneFaces, storeFaces, type FarMaps } from './world/bakePool';
 import { bakeRes } from './world/bake';
 import { activeSystem, isStandard, loadLocks, olderStandard, sameSystem, saveOwnSystem, withSize } from './systems/active';
+import { applyNaming, bornNamed, loadNaming, markSeen, namable, saveNaming } from './systems/naming';
 import { buildSystem, setTime, standardData, standardSystem, type Body, type StarSystem } from './systems/standard';
 import { DevPanel } from './ui/devpanel';
 import { VERSION_LONG } from './version';
@@ -181,6 +182,11 @@ async function start() {
   }
   const ownSystem = active.own && !ownFailed;
   const k = system.scale;
+  // the namer mode (E, 8.12.2026): names the player has given and bodies seen, and the ones born with a name
+  const naming = loadNaming();
+  const born = bornNamed(system);
+  const applyNames = () => applyNaming(system, settings.naming, naming, born);
+  applyNames();
 
   // ---------- renderer and scene ----------
   // logarithmic depth: metres in front of the ship and planets tens of kilometres away in one depth buffer
@@ -502,6 +508,15 @@ async function start() {
       ...walkers.filter((w) => w !== me).map(walkerTarget),
       ...system.bodies.filter((b) => b.def.refuel && !system.unseen.has(b)).map((b) => stationTarget(b, () => t)),
     ],
+    // the namer mode (8.12.2026): what one has been close to may be given a name, and it stays
+    namable: (id) => settings.naming && namable(id, naming, born),
+    name: (id, name) => {
+      naming.given[id] = name;
+      saveNaming(naming);
+      applyNames();
+      hud.toast(`Dieser Körper heißt jetzt „${name}“`);
+      map.refresh();
+    },
   });
   for (const [b, maps] of farLooks) map.setLook(b, maps);
   for (const { disk, body } of disks) map.addRing(body, disk.spec);
@@ -712,6 +727,9 @@ async function start() {
     if (settings.inputMode !== 'mouse') input.unlock();
     document.body.classList.toggle('touch', touchMode());
     applyGraphics();
+    // the namer mode: the names follow the setting, and the map's list is drawn again
+    applyNames();
+    map.refresh();
   };
   const loadedSize = settings.planetSize;
   /** the graphics level: sharpness (pixels per screen point), glow, shadows, the fine detail of the ground */
@@ -1839,6 +1857,9 @@ async function start() {
 
   // ---------- loop ----------
   const up = new Vector3(), camPos = new Vector3(), sunDir = new Vector3(), relV = new Vector3();
+  /** the namer mode: where the craft is seen from the sun, and how often bodies are checked for it */
+  const seenPos = new Vector3();
+  let seenTimer = 0;
   const targetInfo: TargetInfo = { name: '', rel: new Vector3(), dist: 0, closing: 0, side: 0, relVel: new Vector3(), approach: '' };
   const navVel = new Vector3();
   const overGround = new Vector3(), northV = new Vector3();
@@ -1873,6 +1894,27 @@ async function start() {
         if (applySave(quick)) hud.toast('Schnellspeicher geladen');
       } else if (wreck.timer <= 0) endWreck();
     } else if (running) {
+      // the namer mode: coming inside a body's sphere of influence makes it known (checked a few times a second)
+      if (settings.naming) {
+        seenTimer -= dt;
+        if (seenTimer <= 0) {
+          seenTimer = 0.25;
+          seenPos.copy(astro ? astro.pos : ship.pos).add(curBody.position);
+          let news: Body | null = null;
+          for (const bb of system.bodies) {
+            if (naming.seen.includes(bb.def.id)) continue;
+            if (seenPos.distanceToSquared(bb.position) < bb.def.soi * bb.def.soi) {
+              markSeen(naming, bb.def.id);
+              news = bb;
+            }
+          }
+          if (news) {
+            saveNaming(naming);
+            hud.toast(`${news.def.kind ?? 'Ein Körper'} in Reichweite · in der Karte „Name“ geben`, true);
+            map.refresh();
+          }
+        }
+      }
       const lk = input.look();
       if (input.took(b.map)) toggleMap();
       if (map.open) {

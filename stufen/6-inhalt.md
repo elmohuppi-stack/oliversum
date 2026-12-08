@@ -425,6 +425,17 @@ Wunsch aus D („Karte: eigene Symbole und Farben je Körper“).
 - **Gefunden beim Einbauen:** Der Body-Loop setzte jedes Bild `el.className` neu und löschte so die `sym`-Klasse wieder; sie steht jetzt im Klassennamen selbst.
 - **Test:** `src/ui/symbols.test.ts` (Zeichen je Archetyp, Heimat gegen Erde, Ringe gewinnen, unbekannt → Fragezeichen, jede Art eine Farbe und eine gecachte Data-URL). Im Spiel geprüft: die Karte zeigt `home lava desert ice ringed comet rock moon … sun` und die Station.
 
+## Zwischendurch 0.6.46: Namensgeber-Modus
+
+Wunsch aus E („Namensgeber-Modus“, Frage 15 damit entschieden).
+
+- **`src/systems/naming.ts`:** `born` sind Sonne, Heimatplanet, seine Monde und die Planeten (alles um die Sonne außer Brocken und Komet). `applyNaming(sys, an, naming, born)` schreibt die gezeigten Namen in die Körper (aus: die eigenen aus den Daten); `shownName` gibt „?“ für Unbekanntes; `markSeen` merkt Besuche; `namable` erlaubt einen Namen nur für Gesehenes ohne Namen; `loadNaming`/`saveNaming` liegen in `oliversum.names.v1`.
+- **Einstellung:** „Namensgeber-Modus“ unter „Welt“, mit Hinweis; aus ist der Standard. `applySettings` wendet die Namen an und zeichnet die Kartenliste neu.
+- **Sehen:** Im Bild viermal je Sekunde geprüft, ob das Gesteuerte (Schiff oder Astronaut) im Einflussbereich eines unbekannten Körpers ist; dann eine Meldung und der Knopf in der Karte.
+- **Karte:** In der Liste steht bei einem bekannten, aber namenlosen Körper der Knopf „Name“; er wird zu einem Feld, Enter speichert (Esc bricht ab). Der Name steht danach in der Karte, im HUD, als Ziel und in Meldungen.
+- **Test:** `src/systems/naming.test.ts` (5: was von Anfang an benannt ist, Fragezeichen und gegebene Namen, an/aus schreiben und zurück, nur Gesehenes und nur einmal benennbar, Speichern und Laden). Im Spiel geprüft: Modus an → Sonne/Heimat/Planeten/Ringfels benannt, Komet und Gürtelbrocken „?“, gesehener Brocken mit „Name“ → „Kartoffel“ gespeichert.
+
+
 
 
 

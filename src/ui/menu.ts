@@ -316,6 +316,12 @@ export class Menu {
         textContent: 'Aus (Standard): Nach einem Notruf oder wenn das Schiff zerstört ist, fragt ein Menü, wie es weitergeht: neue Runde mit demselben Schiff, zum nächsten Flugkörper oder ins Weltraumcenter. '
           + 'An: gleich eine neue Runde, das spart Zeit.',
       }),
+      check('Namensgeber-Modus', s.naming, (v) => (s.naming = v)),
+      el('p', {
+        className: 'note',
+        textContent: 'Nur was du kennst, hat einen Namen: die Sonne, der Heimatplanet, seine Monde und alles, was von daheim als Scheibe zu sehen ist. '
+          + 'Alle anderen Körper zeigen ein graues Fragezeichen. Kommst du in ihren Einflussbereich, wird der Name vergebbar (in der Karte, Knopf „Name“), und er bleibt.',
+      }),
       ...(s.inputMode === 'touch' ? [] : [
         check('Entwickler-Panel', s.devPanel, (v) => (s.devPanel = v)),
         el('p', {

@@ -47,6 +47,8 @@ export interface Settings {
   missingReturn: boolean;
   /** after an emergency call or a loss straight a new round with the same ship, without the menu */
   autoRetry: boolean;
+  /** the namer mode: only bodies one knows carry a name, all others show a question mark (E, 8.12.2026) */
+  naming: boolean;
 }
 
 const KEY = 'oliversum.settings.v1';
@@ -75,6 +77,7 @@ export const defaultSettings = (): Settings => ({
   limitedFuel: true,
   missingReturn: true,
   autoRetry: false,
+  naming: false,
 });
 
 const coarse = () => typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
