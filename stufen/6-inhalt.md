@@ -17,7 +17,7 @@ Stand: 8. Dezember 2026. Kurzer Plan und Stand für Stufe 6 aus [plan.md](../pla
 3. **Wanderer**, der Komet mit Schweif (0.6.5).
    - Danach eingeschoben: **Planetenwerkstatt und Fernbild** (0.6.6).
 4. **Asteroidengürtel**, dicht, mit Instancing.
-5. **Gelände im Worker**, danach größere Außenplaneten und ✅ **Ringfels** mit Ringen und vier Monden (0.6.24). Gasplaneten später.
+5. ✅ **Gelände im Worker** (0.6.27), danach größere Außenplaneten und ✅ **Ringfels** mit Ringen und vier Monden (0.6.24). Gasplaneten später.
 6. ✅ **Tag und Nacht** mit echter Drehung (vorgezogen, 0.6.21).
 7. **Wunschliste vor dem Ende der Browserversion** (8. Dezember 2026): Fehler (Achsneigung, Astronaut auf dem Falken, Astronaut auf der Karte und im Zeitraffer), kleine Wünsche, Weltraumcenter mit mehreren Flugkörpern, Welt, Mobil. Steht in [plan.md](../plan.md#wunschliste), Abschnitt 10.
 
@@ -261,3 +261,13 @@ Gemeldet am 8. Dezember 2026: „Die Neigung sieht aus, als würde der Planet ta
 - **Scheinkräfte:** Im Körpersystem liegt ω jetzt auf −y. Der Code nahm ω aus dem festen System, das fiel bisher nicht auf, weil die Achse in beiden gleich lag. Der Autopilot-Test fand es (Ankunft mit 5 statt 2 m/s); danach wieder genau die alten Werte.
 - **Spielstände Version 4:** Ein Stand der Version 3 wird mit der alten Stellung ins Körpersystem und mit der neuen zurück gedreht; ein gelandetes Schiff steht danach auf demselben Fleck (Test).
 - **Tests:** Der Pol der Oberfläche ist zu jeder Zeit die Achse; Spielstand der Version 3; der Wurf über Frostkern (jetzt aus 1 500 m Höhe, damit der Vergleich ohne Drehung den Boden nicht berührt).
+
+## Zwischendurch 0.6.27: Boden nah, Laden und Nachladen
+
+Gewünscht am 8. Dezember 2026: „dass der Boden in Nähe gut aussieht, das Laden gut optimiert ist und dann auch gut nach lädt.“ Erst gemessen (Abstieg 15 km → 150 m in 15 s, Tiefflug 120 m mit 250 m/s, Profil des Hauptfadens, später eine Spur von Chrome), dann Ursache für Ursache:
+
+- **Kacheln in Workern** (`chunkData.ts` rein und ohne Szene, `terrain.worker.ts`, `terrainPool.ts`): 2–4 Worker für alle Körper, die nächste Kachel zuerst, verworfene werden übersprungen, höchstens 12 je Körper in Arbeit. Im Tiefflug fehlen nach 1 s nur noch 8–20 Kacheln statt dauernd 7–40 (vorher anfangs 187). Ein Test prüft, dass eine Kachel aus den Systemdaten (wie im Worker) Bit für Bit der aus dem Spiel gleicht.
+- **Start:** Der Boden am Startplatz entsteht in den Workern (0,55 s statt 1,4 s), die anderen Körper kommen in den ersten Bildern nach; das Backen der Fernbilder wartet, bis der Boden steht. Spielbereit nach 1,9 statt 3,0 s.
+- **Hänger beim Fliegen,** gefunden mit der Spur: ein Fernbild ging erst beim ersten Zeichnen auf die Grafikkarte, 24 MB auf einmal (jetzt beim Eintreffen, 1 MB je Bild, `cubeUpload.ts`); eine WebGL-Abfrage wartete 0,2 s auf die Grafikkarte; ein Shader wurde erst mitten im Abstieg übersetzt (jetzt alles beim Laden einmal gezeichnet); die Felder schickten 0,9 MB je Bild hinauf; der Speicher der Fernbilder kodierte auf der Grafikkarte; der Kometenschweif rechnete auch weit weg jedes Bild. Übrig: drei Hänger von 60–106 ms im Abstieg (Warten auf die Grafikkarte), vorher 147 und 224 ms, im Tiefflug keiner über 46 ms.
+- **Boden nah schärfer:** Rauschtextur und Fernbild anisotrop gefiltert, das Detail blendet nach der kurzen Seite des Bildpunkts aus. In der Werkstatt bei 2 m und 20 m Höhe deutlich mehr Struktur bis in 50 m Abstand, vorher verwaschen.
+- **Offen:** Streuung (Gras, Steine, Büsche als Instanzen) an den feinsten Kacheln ist der nächste Schritt für den Boden nah ([plan.md, Abschnitt 6](../plan.md#oberflaechen)). Der Wald erscheint unter 1 800 m · k über dem Meer auf einmal; das kostet im ersten Bild etwa 0,1 s auf der Grafikkarte.

@@ -7,19 +7,15 @@
 // in the colour, small bumps in the light) fades in, finer the closer the camera; it is only a look, the
 // collision does not see it.
 import {
-  BufferAttribute, BufferGeometry, Color, Data3DTexture, DataUtils, Group, HalfFloatType, LinearFilter, LinearMipmapLinearFilter, Mesh, MeshStandardMaterial, RGBAFormat, RepeatWrapping, SRGBColorSpace, Vector3,
+  BufferAttribute, BufferGeometry, Color, Data3DTexture, DataUtils, Group, HalfFloatType, LinearFilter, LinearMipmapLinearFilter, Mesh, MeshStandardMaterial, RGBAFormat, RepeatWrapping, Vector3,
 } from 'three';
-import type { FarMaps } from './bakePool';
+import { SRGB_TO_LINEAR, type FarMaps } from './bakePool';
+import { chunkData, dirAt, FACES, N, type ChunkArrays, type ChunkSpec } from './chunkData';
+import type { ChunkSource } from './terrainPool';
 import type { PlanetDef } from './types';
 
-const FACES: [number[], number[], number[]][] = [
-  [[1, 0, 0], [0, 0, -1], [0, 1, 0]], [[-1, 0, 0], [0, 0, 1], [0, 1, 0]],
-  [[0, 1, 0], [1, 0, 0], [0, 0, -1]], [[0, -1, 0], [1, 0, 0], [0, 0, 1]],
-  [[0, 0, 1], [1, 0, 0], [0, 1, 0]], [[0, 0, -1], [-1, 0, 0], [0, 1, 0]],
-];
-
-/** cells per chunk edge */
-const N = 32;
+/** with workers: how many chunks one terrain may have asked for and not yet got */
+const MAX_ASKED = 12;
 /** a chunk splits when the camera is closer than SPLIT × its edge length, and merges again beyond MERGE × */
 const SPLIT = 2.0;
 const MERGE = 2.3;
@@ -69,7 +65,7 @@ if (uFar > 0.5 && uSeaR > 0.0) {
   transformed += (ppos / r) * max(0.0, top - r) * lf;
 }
 `;
-const FRAG_HEAD = `
+const FRAG_HEAD = /* glsl */ `
 varying vec3 vPDir;
 varying float vLvl;
 varying vec3 vAx; varying vec3 vAy; varying vec3 vAz;
@@ -77,6 +73,7 @@ uniform samplerCube uColorMap;
 uniform samplerCube uNormalMap;
 uniform float uFar, uNear, uFull, uDetail, uDebugLod, uSeaR, uSharpen, uTexel;
 uniform vec3 uLava;
+${SRGB_TO_LINEAR}
 
 // tiling noise from a small 3D texture: value and its slope in one fetch (the slope gives the bumps in the
 // light without screen derivatives, so the GPU's 8-bit mixing between texels does not show as hatching).
@@ -118,13 +115,6 @@ void detailAt(vec3 p, float px, out vec3 grad, out float g, out float tuft, out 
   }
 }
 `;
-
-/** unit direction for face coordinates a, b in -1..1; the tan warp gives more even cells than a plain cube */
-function dirAt(face: number, a: number, b: number, out: Vector3): Vector3 {
-  const [n, u, v] = FACES[face];
-  const ta = Math.tan((a * Math.PI) / 4), tb = Math.tan((b * Math.PI) / 4);
-  return out.set(n[0] + u[0] * ta + v[0] * tb, n[1] + u[1] * ta + v[1] * tb, n[2] + u[2] * ta + v[2] * tb).normalize();
-}
 
 /**
  * 64³ texels of tiling gradient noise with its slope (r: value about -1..1; g, b, a: slope per noise
@@ -180,6 +170,7 @@ function noise3d(): Data3DTexture {
   t.magFilter = LinearFilter;
   t.generateMipmaps = true;
   t.wrapS = t.wrapT = t.wrapR = RepeatWrapping;
+  t.anisotropy = 8;
   t.unpackAlignment = 1;
   t.needsUpdate = true;
   noiseTex = t;
@@ -204,6 +195,9 @@ interface Chunk {
   err: number;
   mesh: Mesh | null;
   children: Chunk[] | null;
+  /** with workers: being built there; dropped (merged away) */
+  asked: boolean;
+  gone: boolean;
 }
 
 export class Terrain {
@@ -212,7 +206,6 @@ export class Terrain {
   private queue = new Set<Chunk>();
   private cam = new Vector3();
   private mat = new MeshStandardMaterial({ vertexColors: true, roughness: 0.88, metalness: 0 });
-  private col = new Color();
   private far = {
     uFar: { value: 0 }, uNear: { value: 0 }, uFull: { value: 1 }, uSeaR: { value: 0 }, uLiftNear: { value: 0 }, uLiftFull: { value: 1 },
     uColorMap: { value: null as FarMaps['color'] | null }, uNormalMap: { value: null as FarMaps['normal'] | null }, uLava: { value: new Color(0, 0, 0) },
@@ -225,8 +218,15 @@ export class Terrain {
   set showLevels(on: boolean) { this.far.uDebugLod.value = on ? 1 : 0; }
   private maps: FarMaps | null = null;
 
-  /** by default splits down to about 1 m between vertices (level 7 on the big Grünhafen) */
-  constructor(private p: PlanetDef, private maxLevel = Math.max(2, Math.round(Math.log2((p.radius * Math.PI) / 2 / N)))) {
+  private asked = 0;
+  /** in prebuild: everything is built here and now */
+  private now = false;
+
+  /**
+   * by default splits down to about 1 m between vertices (level 7 on the big Grünhafen). With a source the
+   * chunks are built in workers (terrainPool.ts), without one here, within update's time budget.
+   */
+  constructor(private p: PlanetDef, private source: ChunkSource | null = null, private maxLevel = Math.max(2, Math.round(Math.log2((p.radius * Math.PI) / 2 / N)))) {
     this.roots = FACES.map((_, f) => this.chunk(f, 0, -1, -1, 2, null));
     this.far.uSeaR.value = p.seaLevel === null ? 0 : p.radius + p.seaLevel;
     this.mat.onBeforeCompile = (sh) => {
@@ -247,14 +247,19 @@ export class Terrain {
             farDir += vec3(dNoise(wq), dNoise(wq + 31.4), dNoise(wq + 77.7)) * uTexel * 1.4 * sharp;
           }
           vec4 farC = texture(uColorMap, farDir);
+          farC.rgb = srgbToLinear(farC.rgb);
           if (sharp > 0.0 && fFar > 0.0) {
-            vec3 blur = texture(uColorMap, farDir, 2.0).rgb;
+            vec3 blur = srgbToLinear(texture(uColorMap, farDir, 2.0).rgb);
             farC.rgb = clamp(farC.rgb + (farC.rgb - blur) * 0.7 * sharp, 0.0, 1.0);
           }
           diffuseColor.rgb = mix(diffuseColor.rgb, farC.rgb, fFar);
           float farWet = (1.0 - farC.a) * fFar;
           // generated detail: grain in the colour and small bumps, stronger on steep rock, none on water
-          float dPx = length(fwidth(vPDir));
+          // the pixel's footprint: at a grazing view it is long along the view and short across it; the
+          // filtering (anisotropic, see noise3d) takes care of the long side up to about 8:1, so the detail
+          // fades by the short side and not by the long one (which would blur the ground a few metres off)
+          float dLx = length(dFdx(vPDir)), dLy = length(dFdy(vPDir));
+          float dPx = max(min(dLx, dLy), max(dLx, dLy) / 8.0) * 1.4;
           vec3 dGrad = vec3(0.0);
           float dG = 0.0, dTuft = 0.0, dBlade = 0.0;
           vec3 dUp = normalize(mat3(vAx, vAy, vAz) * normalize(vPDir));
@@ -334,7 +339,7 @@ export class Terrain {
       c.children?.forEach(walk);
     };
     this.roots.forEach(walk);
-    return { meshes, visible, finest, queued: this.queue.size, popPx };
+    return { meshes, visible, finest, queued: this.queue.size + this.asked, popPx };
   }
 
   /** call every frame with the camera position in the planet frame; builds chunks for at most budgetMs */
@@ -349,11 +354,13 @@ export class Terrain {
   /** builds everything needed around cam at once, for the start */
   prebuild(cam: Vector3) {
     this.cam.copy(cam);
+    this.now = true;
     for (let i = 0; i < 40; i++) {
       for (const r of this.roots) this.resolve(r);
       if (!this.queue.size) break;
       this.build(Infinity);
     }
+    this.now = false;
   }
 
   private chunk(face: number, level: number, u: number, v: number, size: number, parent: Chunk | null): Chunk {
@@ -368,6 +375,8 @@ export class Terrain {
       err: 0,
       mesh: null,
       children: null,
+      asked: false,
+      gone: false,
     };
   }
 
@@ -396,13 +405,13 @@ export class Terrain {
         c.mesh.visible = true;
         return true;
       }
-      this.queue.add(c);
+      this.want(c);
       return false;
     }
     if (c.children) {
       // merge once this chunk has its own mesh; until then the children keep drawing
       if (!c.mesh) {
-        this.queue.add(c);
+        this.want(c);
         return this.covered(c);
       }
       for (const ch of c.children) this.dispose(ch);
@@ -412,8 +421,13 @@ export class Terrain {
       c.mesh.visible = true;
       return true;
     }
-    this.queue.add(c);
+    this.want(c);
     return false;
+  }
+
+  /** a chunk to build; one the workers are already building waits for them, except in prebuild */
+  private want(c: Chunk) {
+    if (!c.asked || this.now) this.queue.add(c);
   }
 
   private covered(c: Chunk): boolean {
@@ -431,6 +445,7 @@ export class Terrain {
   private dispose(c: Chunk) {
     for (const ch of c.children ?? []) this.dispose(ch);
     c.children = null;
+    c.gone = true;
     this.queue.delete(c);
     if (c.mesh) {
       this.group.remove(c.mesh);
@@ -441,6 +456,7 @@ export class Terrain {
 
   private build(budgetMs: number) {
     if (!this.queue.size) return;
+    if (this.source && !this.now) return this.ask();
     const list = [...this.queue].sort((a, b) => a.center.distanceToSquared(this.cam) - b.center.distanceToSquared(this.cam));
     const t0 = performance.now();
     for (const c of list) {
@@ -450,121 +466,76 @@ export class Terrain {
     }
   }
 
-  private make(c: Chunk) {
-    const p = this.p, M = N + 3; // grid plus one ring outside for the normals
-    const P = new Float64Array(M * M * 3), D = new Float64Array(M * M * 3), H = new Float64Array(M * M);
-    const st = c.size / N, d = new Vector3();
-    for (let j = 0; j < M; j++) {
-      for (let i = 0; i < M; i++) {
-        dirAt(c.face, c.u + (i - 1) * st, c.v + (j - 1) * st, d);
-        const h = p.height(d), r = p.radius + h, k = j * M + i;
-        H[k] = h;
-        D[k * 3] = d.x; D[k * 3 + 1] = d.y; D[k * 3 + 2] = d.z;
-        P[k * 3] = d.x * r; P[k * 3 + 1] = d.y * r; P[k * 3 + 2] = d.z * r;
-      }
+  /** asks the workers for the nearest chunks; at most MAX_ASKED at a time, so the order stays fresh */
+  private ask() {
+    const list = [...this.queue].filter((c) => !c.asked && !c.mesh).sort((a, b) => a.center.distanceToSquared(this.cam) - b.center.distanceToSquared(this.cam));
+    for (const c of list) {
+      if (this.asked >= MAX_ASKED) break;
+      this.queue.delete(c);
+      void this.askOne(c);
     }
-    const G = N + 1, skirt = 4 * N, count = G * G + skirt;
-    const pos = new Float32Array(count * 3), nor = new Float32Array(count * 3), col = new Float32Array(count * 3);
-    const pp = new Float32Array(count * 3);
-    const ox = c.center.x, oy = c.center.y, oz = c.center.z;
-    for (let j = 0; j <= N; j++) {
-      for (let i = 0; i <= N; i++) {
-        const k = (j + 1) * M + (i + 1), o = (j * G + i) * 3;
-        const ax = P[(k + 1) * 3] - P[(k - 1) * 3], ay = P[(k + 1) * 3 + 1] - P[(k - 1) * 3 + 1], az = P[(k + 1) * 3 + 2] - P[(k - 1) * 3 + 2];
-        const bx = P[(k + M) * 3] - P[(k - M) * 3], by = P[(k + M) * 3 + 1] - P[(k - M) * 3 + 1], bz = P[(k + M) * 3 + 2] - P[(k - M) * 3 + 2];
-        let nx = ay * bz - az * by, ny = az * bx - ax * bz, nz = ax * by - ay * bx;
-        const dx = D[k * 3], dy = D[k * 3 + 1], dz = D[k * 3 + 2];
-        const l = Math.hypot(nx, ny, nz) * (nx * dx + ny * dy + nz * dz < 0 ? -1 : 1);
-        nx /= l; ny /= l; nz /= l;
-        pos[o] = P[k * 3] - ox; pos[o + 1] = P[k * 3 + 1] - oy; pos[o + 2] = P[k * 3 + 2] - oz;
-        pp[o] = P[k * 3]; pp[o + 1] = P[k * 3 + 1]; pp[o + 2] = P[k * 3 + 2];
-        nor[o] = nx; nor[o + 1] = ny; nor[o + 2] = nz;
-        d.set(dx, dy, dz);
-        const rgb = p.color(d, H[k], 1 - Math.max(0, nx * dx + ny * dy + nz * dz));
-        this.col.setRGB(rgb[0], rgb[1], rgb[2], SRGBColorSpace).offsetHSL(0, -0.12, -0.04);
-        this.col.toArray(col, o);
-      }
-    }
-    // the parent's shape at every vertex: even vertices are the parent's, odd ones lie on its edges or on the
-    // diagonal of its cell (the same diagonal the triangles below use) and sit there halfway
-    const morph = new Float32Array(count * 3), cnor = new Float32Array(count * 3), ccol = new Float32Array(count * 3);
-    const at = (i: number, j: number) => (j * G + i) * 3;
-    let err = 0;
-    for (let j = 0; j <= N; j++) {
-      for (let i = 0; i <= N; i++) {
-        const o = at(i, j);
-        let a = o, b = o;
-        if (c.parentCenter) {
-          if (i % 2 && j % 2) { a = at(i + 1, j - 1); b = at(i - 1, j + 1); }
-          else if (i % 2) { a = at(i - 1, j); b = at(i + 1, j); }
-          else if (j % 2) { a = at(i, j - 1); b = at(i, j + 1); }
-        }
-        let nl = 0;
-        for (let x = 0; x < 3; x++) {
-          morph[o + x] = (pos[a + x] + pos[b + x]) / 2 - pos[o + x];
-          cnor[o + x] = nor[a + x] + nor[b + x];
-          ccol[o + x] = (col[a + x] + col[b + x]) / 2;
-          nl += cnor[o + x] * cnor[o + x];
-        }
-        nl = Math.sqrt(nl);
-        for (let x = 0; x < 3; x++) cnor[o + x] /= nl;
-        err = Math.max(err, Math.hypot(morph[o], morph[o + 1], morph[o + 2]));
-      }
-    }
-    c.err = err;
-    const idx: number[] = [];
-    for (let j = 0; j < N; j++) {
-      for (let i = 0; i < N; i++) {
-        const q = j * G + i;
-        idx.push(q, q + 1, q + G, q + 1, q + G + 1, q + G);
-      }
-    }
-    // skirts: a copy of the border, pulled down towards the centre, both sides drawn
-    const border: number[] = [];
-    for (let i = 0; i < N; i++) border.push(i);
-    for (let j = 0; j < N; j++) border.push(j * G + N);
-    for (let i = N; i > 0; i--) border.push(N * G + i);
-    for (let j = N; j > 0; j--) border.push(j * G);
-    const depth = (c.edge / N) * 2 + 2;
-    border.forEach((g, b) => {
-      const o = (G * G + b) * 3, s = g * 3;
-      const len = Math.hypot(pos[s] + ox, pos[s + 1] + oy, pos[s + 2] + oz);
-      for (let a = 0; a < 3; a++) {
-        const w = [ox, oy, oz][a];
-        pos[o + a] = pos[s + a] - ((pos[s + a] + w) / len) * depth;
-        nor[o + a] = nor[s + a];
-        col[o + a] = col[s + a];
-        morph[o + a] = morph[s + a];
-        cnor[o + a] = cnor[s + a];
-        ccol[o + a] = ccol[s + a];
-        pp[o + a] = pos[o + a] + w;
-      }
+  }
+
+  private askOne(c: Chunk): Promise<void> {
+    c.asked = true;
+    this.asked++;
+    return this.source!(this.spec(c), c.center.distanceTo(this.cam), () => !c.gone && !c.mesh).then((a) => {
+      c.asked = false;
+      this.asked--;
+      if (a && !c.gone && !c.mesh) this.mesh(c, a);
     });
-    for (let b = 0; b < skirt; b++) {
-      const g0 = border[b], g1 = border[(b + 1) % skirt], s0 = G * G + b, s1 = G * G + ((b + 1) % skirt);
-      idx.push(g0, g1, s1, g0, s1, s0, g0, s1, g1, g0, s0, s1);
+  }
+
+  /**
+   * like prebuild, but in the workers (all of them at once); without workers the same as prebuild. Resolves
+   * when everything needed around cam is there.
+   */
+  async prebuildAsync(cam: Vector3): Promise<void> {
+    if (!this.source) return this.prebuild(cam);
+    this.cam.copy(cam);
+    for (let i = 0; i < 40; i++) {
+      for (const r of this.roots) this.resolve(r);
+      const list = [...this.queue].filter((c) => !c.asked && !c.mesh);
+      this.queue.clear();
+      if (!list.length) {
+        if (!this.asked) break;
+        await new Promise((ok) => setTimeout(ok, 5));
+        continue;
+      }
+      await Promise.all(list.map((c) => this.askOne(c)));
     }
-    const geo = new BufferGeometry();
-    geo.setAttribute('position', new BufferAttribute(pos, 3));
-    geo.setAttribute('normal', new BufferAttribute(nor, 3));
-    geo.setAttribute('color', new BufferAttribute(col, 3));
-    geo.setAttribute('ppos', new BufferAttribute(pp, 3));
-    geo.setAttribute('morph', new BufferAttribute(morph, 3));
-    geo.setAttribute('cnor', new BufferAttribute(cnor, 3));
-    geo.setAttribute('ccol', new BufferAttribute(ccol, 3));
-    const mpar = new Float32Array(count * 4), lvl = new Float32Array(count).fill(c.level);
-    lvl.fill(c.level + 0.5, G * G);
+  }
+
+  private spec(c: Chunk): ChunkSpec {
     const pc = c.parentCenter;
-    for (let k = 0; k < count; k++) {
-      if (pc) { mpar[k * 4] = pc.x - ox; mpar[k * 4 + 1] = pc.y - oy; mpar[k * 4 + 2] = pc.z - oz; }
-      mpar[k * 4 + 3] = c.morphAt;
-    }
-    geo.setAttribute('mpar', new BufferAttribute(mpar, 4));
-    geo.setAttribute('lvl', new BufferAttribute(lvl, 1));
-    geo.setIndex(idx);
+    return {
+      face: c.face, level: c.level, u: c.u, v: c.v, size: c.size, center: [c.center.x, c.center.y, c.center.z], edge: c.edge,
+      parentCenter: pc ? [pc.x, pc.y, pc.z] : null, morphAt: c.morphAt,
+    };
+  }
+
+  private make(c: Chunk) {
+    this.mesh(c, chunkData(this.p, this.spec(c)));
+  }
+
+  private mesh(c: Chunk, a: ChunkArrays) {
+    c.err = a.err;
+    const geo = new BufferGeometry();
+    geo.setAttribute('position', new BufferAttribute(a.pos, 3));
+    geo.setAttribute('normal', new BufferAttribute(a.nor, 3));
+    geo.setAttribute('color', new BufferAttribute(a.col, 3));
+    geo.setAttribute('ppos', new BufferAttribute(a.pp, 3));
+    geo.setAttribute('morph', new BufferAttribute(a.morph, 3));
+    geo.setAttribute('cnor', new BufferAttribute(a.cnor, 3));
+    geo.setAttribute('ccol', new BufferAttribute(a.ccol, 3));
+    geo.setAttribute('mpar', new BufferAttribute(a.mpar, 4));
+    geo.setAttribute('lvl', new BufferAttribute(a.lvl, 1));
+    geo.setIndex(new BufferAttribute(a.idx, 1));
     geo.computeBoundingSphere();
     const m = new Mesh(geo, this.mat);
     m.position.copy(c.center);
+    m.updateMatrix();
+    m.matrixAutoUpdate = false;
     m.receiveShadow = true;
     m.castShadow = true;
     m.visible = false;

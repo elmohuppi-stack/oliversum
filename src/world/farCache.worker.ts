@@ -47,7 +47,8 @@ async function encode(data: Uint8Array, res: number): Promise<Blob> {
   px.set(data);
   for (let i = 3; i < px.length; i += 4) px[i] = 255;
   const c = new OffscreenCanvas(res, res);
-  c.getContext('2d')!.putImageData(new ImageData(px, res, res), 0, 0);
+  // a canvas in memory, not on the graphics card: there its readback would hold up the game's frames
+  c.getContext('2d', { willReadFrequently: true })!.putImageData(new ImageData(px, res, res), 0, 0);
   return c.convertToBlob({ type: 'image/webp', quality: 0.92 });
 }
 

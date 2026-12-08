@@ -85,6 +85,9 @@ export function trees(p: PlanetDef, k: number): Group {
     n++;
   }
   tops.count = trunks.count = n;
+  // the bounds of all trees now, while loading, not in the frame the forest first shows
+  tops.computeBoundingSphere();
+  trunks.computeBoundingSphere();
   const g = new Group();
   g.add(tops, trunks);
   return g;

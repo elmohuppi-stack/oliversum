@@ -92,11 +92,16 @@ export function cometGlow(body: Body, k: number): { group: Group; update(t: numb
   });
   const perJet = jets.s0.length / sources.length;
 
+  let frame = 0;
   const update = (t: number) => {
     const r = body.position.length();
     const act = cometActivity(r, k);
     group.visible = act > 0.001;
     if (!group.visible) return;
+    // from far away the streams move by less than a pixel per frame: then only every few frames (the
+    // ship is at the origin of the scene)
+    group.getWorldPosition(P);
+    if (frame++ % Math.max(1, Math.min(8, Math.floor(P.length() / (DUST_LENGTH * k * act + 1)))) !== 0) return;
     // the glow hangs in the body's turning group but points by the sun: turn it back to the fixed directions,
     // and the jet sources to where the turning nucleus has them now
     if (p.spin) group.quaternion.copy(p.spin.qi);

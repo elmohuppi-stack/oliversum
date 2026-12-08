@@ -68,3 +68,23 @@ describe('terrain level of detail', { timeout: 90000 }, () => {
     expect(popPx).toBeLessThan(12);
   });
 });
+
+describe('chunks from the workers', () => {
+  it('a body rebuilt from the system data (as terrain.worker does) gives the very same chunk', async () => {
+    const { standardSystem } = await import('../systems/standard');
+    const { buildBody, sunDirOf } = await import('../systems/system');
+    const { chunkData } = await import('./chunkData');
+    const sys = standardSystem('kopernikus');
+    const byId = new Map(sys.data.bodies.map((b) => [b.id, b]));
+    for (const body of [sys.bodies[0], sys.bodies.find((b) => b.def.id === 'ring')!]) {
+      const bd = byId.get(body.def.id)!;
+      const again = buildBody(bd, sys.data.scale, sunDirOf(bd, byId));
+      const spec = { face: 2, level: 6, u: 0.25, v: -0.5, size: 2 / 64, center: [1, 2, 3] as [number, number, number], edge: 100, parentCenter: [4, 5, 6] as [number, number, number], morphAt: 400 };
+      const a = chunkData(body.def, spec), b = chunkData(again, spec);
+      expect(b.pos).toEqual(a.pos);
+      expect(b.col).toEqual(a.col);
+      expect(b.morph).toEqual(a.morph);
+      expect(b.idx).toEqual(a.idx);
+    }
+  });
+});

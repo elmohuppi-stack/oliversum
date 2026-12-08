@@ -32,6 +32,8 @@ import { lightness } from './ship/fuel';
 import { FALKE } from './ship/spec';
 import { ARCHETYPES, paramsOf } from './systems/archetypes';
 import { cometGlow } from './world/comet';
+import { chunkSource, type ChunkSource } from './world/terrainPool';
+import { uploadFar, type FarUpload } from './world/cubeUpload';
 import { bakeBody, bakeFaces, cachedFaces, farKey, farMaps, pruneFaces, storeFaces, type FarMaps } from './world/bakePool';
 import { bakeRes } from './world/bake';
 import { activeSystem, isStandard, loadLocks, olderStandard, sameSystem, saveOwnSystem, withSize } from './systems/active';
@@ -115,10 +117,10 @@ interface Place {
 }
 
 /** needles: whether ice needles grow (not under the tholin dust of a hazy moon) */
-function buildPlace(body: Body, k: number, needles = true): Place {
+function buildPlace(body: Body, k: number, needles = true, source: ChunkSource | null = null): Place {
   const p = body.def;
   const group = new Group();
-  const terrain = new Terrain(p);
+  const terrain = new Terrain(p, source);
   // for comparisons: ?terrain=nomorph,nodetail
   const tq = params.get('terrain') ?? '';
   if (tq.includes('nomorph')) terrain.morphing = false;
@@ -192,7 +194,9 @@ async function start() {
   await nextFrame();
   const places = system.bodies.map((b) => {
     const bd = system.data.bodies.find((d) => d.id === b.def.id);
-    return buildPlace(b, k, !bd || (paramsOf(bd).tholin ?? 0) < 0.5);
+    // the chunks near the ground come from workers (?terrain=main: built here, as before)
+    const source = bd && !(params.get('terrain') ?? '').includes('main') ? chunkSource(system.data, bd.id) : null;
+    return buildPlace(b, k, !bd || (paramsOf(bd).tholin ?? 0) < 0.5, source);
   });
   for (const pl of places) world.add(pl.group);
   // the far look (colour and light for every pixel from orbit), baked in workers; the map shows the bodies
@@ -204,11 +208,27 @@ async function start() {
   const farNeed: { fn: ((b: Body) => number) | null } = { fn: null };
   // in the dev server the code changes without a new version: keep nothing there unless asked (?farcache)
   const keepFar = !import.meta.env.DEV || params.has('farcache');
+  // a far look goes to the graphics card when it arrives, about a megabyte a frame (cubeUpload.ts), and
+  // only then is it shown: left to three.js a 1024² cube map would go up whole at its first draw, a stall of
+  // about 0.15 s whenever a body first comes into view
+  const farUploads: { pl: Place; up: FarUpload }[] = [];
   const showFar = (pl: Place, maps: FarMaps) => {
-    pl.terrain.setFar(maps);
-    farLooks.set(pl.body, maps);
-    onFar.fn?.(pl.body, maps);
+    farUploads.push({ pl, up: uploadFar(renderer, maps) });
   };
+  const stepFar = () => {
+    for (let budget = 1 << 20; farUploads.length && budget > 0; ) {
+      const { pl, up } = farUploads[0];
+      const used = up.step(budget);
+      budget -= used;
+      if (used) continue;
+      farUploads.shift();
+      pl.terrain.setFar(up.maps);
+      farLooks.set(pl.body, up.maps);
+      onFar.fn?.(pl.body, up.maps);
+    }
+  };
+  let groundDone = () => {};
+  const groundReady = new Promise<void>((ok) => (groundDone = ok));
   void (async () => {
     if (keepFar) pruneFaces(VERSION_LONG);
     const todo: Place[] = [];
@@ -220,6 +240,8 @@ async function start() {
       else todo.push(pl);
     }));
     todo.sort((a, b) => places.indexOf(a) - places.indexOf(b));
+    // baking waits until the ground at the start is built: both want all the cores
+    await groundReady;
     // coarse for all (small bodies are done with that)
     for (const pl of todo) {
       try {
@@ -246,8 +268,11 @@ async function start() {
   })();
   const home = places[0];
   const spawn = spawnOnPad(home.body.def, FALKE);
-  home.terrain.prebuild(toBody(home.body.def, spawn.pos));
-  for (const pl of places.slice(1)) pl.terrain.prebuild(toBody(pl.body.def, spawn.pos.clone().add(home.body.position).sub(pl.body.position)));
+  // the ground at the start, built in the workers: the home planet is waited for, the others (far away,
+  // a few coarse chunks each) come within the first frames
+  for (const pl of places.slice(1)) void pl.terrain.prebuildAsync(toBody(pl.body.def, spawn.pos.clone().add(home.body.position).sub(pl.body.position)));
+  await home.terrain.prebuildAsync(toBody(home.body.def, spawn.pos));
+  groundDone();
   for (const pl of places) pl.group.position.copy(pl.body.position);
   const theSun = sun(system.sun.def.radius);
   world.add(theSun.group);
@@ -1223,6 +1248,19 @@ async function start() {
   };
 
   $('menuVersion').textContent = `Version ${VERSION_LONG}`;
+  // draw everything once while loading, hidden and out of view too: shaders are compiled and the graphics
+  // driver sets up its states now, not the first time something shows up in flight (a stall of 0.2 s)
+  const warm: [Object3D, boolean, boolean][] = [];
+  scene.traverse((o) => {
+    warm.push([o, o.visible, o.frustumCulled]);
+    o.visible = true;
+    o.frustumCulled = false;
+  });
+  composer.render();
+  for (const [o, v, f] of warm) {
+    o.visible = v;
+    o.frustumCulled = f;
+  }
   loading.classList.add('hidden');
   const pending = sessionStorage.getItem(PENDING);
   sessionStorage.removeItem(PENDING);
@@ -1688,6 +1726,7 @@ async function start() {
       ].join('<br>');
       map.update(renderer, t, dt, curBody, ship.pos, pred, target);
     } else composer.render();
+    stepFar();
     requestAnimationFrame(frame);
   };
   requestAnimationFrame(frame);

@@ -1,10 +1,13 @@
 // Bakes the far look of bodies in a few workers and turns it into cube textures. Later calls wait for the
 // earlier ones; a new bake for the same body (other parameters) simply runs again.
-import { CubeTexture, DataTexture, LinearFilter, LinearMipmapLinearFilter, NoColorSpace, RGBAFormat, SRGBColorSpace, UnsignedByteType } from 'three';
+import { CubeTexture, DataTexture, LinearFilter, LinearMipmapLinearFilter, NoColorSpace, RGBAFormat, UnsignedByteType } from 'three';
 import type { SystemData } from '../systems/data';
 import { bakeRes, type BakeLayer } from './bake';
 import type { BakeJob } from './bake.worker';
 import type { CacheJob, CacheReply } from './farCache.worker';
+
+/** GLSL: the far look's colour map holds sRGB values; this turns them linear */
+export const SRGB_TO_LINEAR = `vec3 srgbToLinear(vec3 c) { return mix(c / 12.92, pow((c + 0.055) / 1.055, vec3(2.4)), step(0.04045, c)); }`;
 
 export interface FarMaps {
   color: CubeTexture;
@@ -51,7 +54,7 @@ const run = (job: BakeJob) => new Promise<Reply>((done) => {
   pump();
 });
 
-function cube(faces: Uint8Array[], res: number, srgb: boolean): CubeTexture {
+function cube(faces: Uint8Array[], res: number): CubeTexture {
   const imgs = faces.map((data) => {
     const t = new DataTexture(data, res, res, RGBAFormat, UnsignedByteType);
     t.needsUpdate = true;
@@ -60,7 +63,9 @@ function cube(faces: Uint8Array[], res: number, srgb: boolean): CubeTexture {
   const c = new CubeTexture(imgs as unknown as HTMLImageElement[]);
   c.format = RGBAFormat;
   c.type = UnsignedByteType;
-  c.colorSpace = srgb ? SRGBColorSpace : NoColorSpace;
+  // the colour too is stored as plain bytes (sRGB values) and decoded in the shaders (srgbToLinear): an
+  // sRGB texture's mipmaps are made on a slow path in the browser, up to 0.15 s for a small cube map
+  c.colorSpace = NoColorSpace;
   c.generateMipmaps = true;
   c.minFilter = LinearMipmapLinearFilter;
   c.magFilter = LinearFilter;
@@ -99,7 +104,7 @@ export async function bakeFaces(data: SystemData, bodyId: string, res: number, l
 /** the cube textures of raw faces; radius is the body's radius at the system's scale */
 export function farMaps(faces: FarFaces, radius: number): FarMaps {
   const { res } = faces;
-  return { color: cube(faces.color, res, true), normal: cube(faces.normal, res, false), res, texel: (radius * Math.PI) / 2 / res };
+  return { color: cube(faces.color, res), normal: cube(faces.normal, res), res, texel: (radius * Math.PI) / 2 / res };
 }
 
 /** bakes one body of the system; radius is its radius at the system's scale (decides the resolution) */

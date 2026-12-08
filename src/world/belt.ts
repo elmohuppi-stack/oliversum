@@ -347,10 +347,18 @@ export class Belt {
       im.setMatrixAt(i, this.m);
       im.setColorAt(i, rock.color);
     });
+    // only the rocks drawn go to the graphics card, and nothing when there are none
     this.meshes.forEach((im, v) => {
       im.count = counts[v];
+      if (!im.count) return;
+      im.instanceMatrix.clearUpdateRanges();
+      im.instanceMatrix.addUpdateRange(0, im.count * 16);
       im.instanceMatrix.needsUpdate = true;
-      if (im.instanceColor) im.instanceColor.needsUpdate = true;
+      if (im.instanceColor) {
+        im.instanceColor.clearUpdateRanges();
+        im.instanceColor.addUpdateRange(0, im.count * 3);
+        im.instanceColor.needsUpdate = true;
+      }
     });
     // the dust turns with the belt's middle
     if (this.dust) this.dust.rotation.y = -this.n(((BELT_IN + BELT_OUT) / 2) * this.k) * t;
