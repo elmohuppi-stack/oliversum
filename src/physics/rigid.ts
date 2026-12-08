@@ -2,6 +2,7 @@
 // Shapes are simple: boxes (solid parts of a vessel) and spheres (probes that hit boxes or the ground).
 // Inertia is given per unit mass (m²) in the body frame, as the ship spec has it. No DOM, no WebGL.
 import { Quaternion, Vector3 } from 'three';
+import type { MeshHit, TriMesh } from './trimesh';
 
 /** position (centre of mass), velocity, attitude and spin (world frame, rad/s) */
 export interface RigidState {
@@ -24,6 +25,10 @@ export interface Solid {
   inertia: Vector3;
   boxes: Box[];
   fixed: boolean;
+  /** the exact shape as triangles (body frame); where given, sphereVsShape uses it instead of the boxes */
+  mesh?: TriMesh | null;
+  /** a plain ball of this radius around state.pos instead (a rock), m */
+  ball?: number;
 }
 
 const qi = new Quaternion(), t1 = new Vector3(), t2 = new Vector3(), t3 = new Vector3(), vr = new Vector3(), vt = new Vector3();
@@ -141,3 +146,26 @@ export function sphereVsSolid(c: Vector3, r: number, sol: Solid, out: SphereHit)
 }
 
 export const newHit = (): SphereHit => ({ normal: new Vector3(), depth: 0, point: new Vector3() });
+
+const lc = new Vector3(), mh: MeshHit = { normal: new Vector3(), point: new Vector3(), depth: 0 };
+
+/** a sphere against a solid's best shape: its triangles, its ball, or else its boxes; the deepest touch, or null */
+export function sphereVsShape(c: Vector3, r: number, sol: Solid, out: SphereHit): SphereHit | null {
+  const s = sol.state;
+  if (sol.ball !== undefined) {
+    const d = lc.copy(c).sub(s.pos).length();
+    if (d >= sol.ball + r) return null;
+    out.normal.copy(lc).divideScalar(Math.max(d, 1e-9));
+    out.point.copy(s.pos).addScaledVector(out.normal, sol.ball);
+    out.depth = sol.ball + r - d;
+    return out;
+  }
+  if (!sol.mesh) return sphereVsSolid(c, r, sol, out);
+  qi.copy(s.rot).invert();
+  lc.copy(c).sub(s.pos).applyQuaternion(qi);
+  if (!sol.mesh.sphere(lc, r, mh)) return null;
+  out.normal.copy(mh.normal).applyQuaternion(s.rot);
+  out.point.copy(mh.point).applyQuaternion(s.rot).add(s.pos);
+  out.depth = mh.depth;
+  return out;
+}

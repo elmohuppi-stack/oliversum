@@ -175,6 +175,7 @@ Brocken haben dieselbe Dichte wie Kiesel, die Schwerkraft wächst also mit dem R
 - **Mittlere Brocken:** zwölf zwischen 70 und 200 m und zwei dichte (48 und 41 m, zehnfache Dichte), „Brocken 1“ bis „Brocken 14“. Unsichtbar für Karte, Ziel und Vorhersage, bis man in ihren Einflussbereich fliegt; dann eine Meldung, ab da auf der Karte. Der Spielstand merkt sich, was entdeckt ist.
 - **Lage:** fast kreisrunde, leicht geneigte Bahnen, nach außen gereiht, so dass sich keine zwei Bahnen näher kommen als die beiden Radien. Feste Zufallszahlen, also bei jedem Spiel gleich.
 - **Kleine Brocken** (1,5–70 m) in `src/world/belt.ts`: Der Gürtel ist in Ringe geteilt, die als Ganzes mit der Kreisbahngeschwindigkeit ihrer Mitte umlaufen; jede Zelle eines Rings erzeugt ihre Brocken aus festen Zufallszahlen. Nur Zellen nahe der Kamera entstehen (kleine bis 1,8 km, große bis 11 km), gezeichnet mit Instancing. Kollision als bewegte Kugeln nahe am Schiff. Rund um die großen und mittleren Brocken bleibt frei. Aus der Ferne zeigt ein Staubband, wo der Gürtel liegt.
-- **Noch nicht:** Der Astronaut stößt nicht an kleine Brocken, Abbau, Ringfels.
+- **Astronaut und kleine Brocken** (0.6.15): Für ihn sind die nahen kleinen Brocken bewegte Kugeln; sie schieben ihn mit, statt durch ihn hindurchzugehen.
+- **Noch nicht:** Abbau, Ringfels.
 
 - Verworfen: beide Schwerkräfte zugleich ohne Vorhersage. Das hätte einen neuen Bodenkontakt gebraucht, Zeitraffer in der Nähe verhindert, und eine Bahn um den Brocken wäre nicht zu sehen gewesen.

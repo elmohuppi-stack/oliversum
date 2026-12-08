@@ -113,6 +113,26 @@ Die Tabelle gilt für die Größe „Groß“; „Mittel“ (×0,35) und „Klei
 | Ringfels | Ringplanet | 2 400 m | 140 km | Hochebenen, Ringsystem mit Lücke; noch nicht gebaut, liegt außerhalb des Gürtels (entschieden 8. Dezember 2026) |
 | Wanderer | Komet | 300 m | Ellipse, a = 68 km, e = 0,66, 20° geneigt | Schweif zeigt von der Sonne weg, nur nahe der Sonne; 0,1 m/s² (gebaut 0.6.5, siehe [stufen/6-inhalt.md](stufen/6-inhalt.md)) |
 
+<a id="test-groesse"></a>
+**Die Größe „Test“ als wahrscheinlicher Standard** (8. Dezember 2026): Gut möglich, dass das Standard-System am Ende so groß wird wie „Test“: alles × 2,44 gegenüber Groß, Grünhafen 12,7 km breit, die Schwerkraft am Boden bleibt. Neues wird deshalb ab jetzt dort zuerst geprüft und abgestimmt. Die Werte (ohne Verluste, Flug von Boden zu Boden, gerechnet mit `checkSystem`, gesichert in `check.test.ts`):
+
+| Körper | Radius | Bahn | Einfluss bis | Kreisbahn am Boden | Flucht | Flug von Grünhafen | Dauer |
+|---|---|---|---|---|---|---|---|
+| Sonne | 12,2 km | – | – | – | – | – | – |
+| Glutstein | 2 690 m | 48,8 km | 9,1 km | 137 m/s | 194 m/s | 539 m/s | 19 min |
+| Grünhafen | 6 350 m | 102,6 km | 42,1 km | 239 m/s | 338 m/s | – | – |
+| Kiesel | 1 340 m | 36,6 km um Grünhafen | 3,0 km | 23 m/s | 33 m/s | – | – |
+| Dünenkamm | 4 890 m | 151,4 km | 42,8 km | 171 m/s | 242 m/s | 581 m/s | 41 min |
+| Frostkern | 4 150 m | 200,3 km | 42,3 km | 129 m/s | 182 m/s | 523 m/s | 53 min |
+| Wanderer | 730 m | a = 166 km | 2,0 km | 9 m/s | 12 m/s | – | – |
+| Gürtel | Knolle 930 m | 244–269 km | Knolle 5,8 km | 16 m/s | 23 m/s | 370–376 m/s | 66–71 min |
+
+Zum Vergleich bei Groß: Kreisbahn um Grünhafen 153 m/s, Flucht 216 m/s, Flug zu Dünenkamm 372 m/s. Geschwindigkeiten wachsen mit √2,44 ≈ 1,56, Abstände und Zeiten mit 2,44 bzw. 1,56. Was daraus folgt:
+- **Treibstoff:** Der Falke hat 1 200 m/s, abgestimmt bei Groß. Bei „Test“ kostet Grünhafen–Dünenkamm hin und zurück ohne Verluste 1 162 m/s, gerechnet ganz mit der Rakete. In der Luft atmen die Triebwerke und sparen beim Aufstieg und bei der Landung durch die Atmosphäre; wie viel, muss ein Probeflug zeigen. Knapp wird es so oder so ([offene Frage 11](#fragen), verwandt mit [Frage 2](#fragen)).
+- **Fernbild:** 1024² je Würfelseite heißt bei „Test“ 9,7 m je Bildpunkt statt 4 m. Aus 50–300 m wirken Ränder (Waldrand, Schnee) weicher. Aus der Nähe ändert sich nichts, das Detail rechnet in Metern.
+- **Leistung:** eine Stufe mehr im Gelände (feinste Stufe 8 statt 7), aus der Nähe etwa 5 % mehr Dreiecke. Höhen wachsen mit (höchster Berg 620 m), die Steilheit bleibt gleich.
+- **Kleine Brocken:** Die zwei dichten (48 und 41 m bei Groß) sind bei „Test“ zu über der Hälfte steiler als 50°. Ihre Form gehört nachgestellt, wenn „Test“ der Standard wird.
+
 <a id="innen-aussen"></a>
 **Innen klein, außen groß** (Idee vom 7. Dezember 2026): Das Standard-System bleibt kompakt, aber die äußeren Planeten sind größer und weiter weg und fühlen sich mehr nach KSP an. Innere Planeten und Monde sind klein und erlauben ein Erlebnis wie in Outer Wilds.
 - Daraus entsteht eine natürliche Steigerung: innen billig, schnell und verspielt, außen teuer, langsam und planungsintensiv. Die Knappheit des Treibstoffs wächst mit der Entfernung, ohne Zusatzregeln.
@@ -389,3 +409,4 @@ Jede Stufe bekommt vor dem Bauen einen eigenen, kurzen Plan.
 | 8 | Soll der Jetpack auf Grünhafen abheben (wie Outer Wilds) oder nur auf leichteren Körpern (wie KSP)? | vorerst KSP: 8 m/s² gegen 9 m/s² auf Grünhafen, der Heimatplanet gehört dem Schiff |
 | 9 | Wo liegen Asteroidengürtel und Ringfels? | **entschieden (8. Dezember 2026):** Der Gürtel bleibt bei 100–110 km, Ringfels wandert nach außen auf etwa 140 km. |
 | 10 | Welche Gravitationskonstante und welche Dichten gelten in dieser Welt? | offen; kommt mit dem Weltblatt ([4b](#sonne)). Grünhafen bei „Groß“ (2 600 m, 9 m/s²) wäre mit 1000-facher Konstante etwa 12 400 kg/m³ dicht, mit Erddichte bräuchte es etwa die 2 250-fache. Zum Vergleich gibt es die Größe „Test“ (0.6.12): Grünhafen 12,7 km breit, dort reicht mit Erddichte etwa die 920-fache Konstante (bei 9,81 m/s² genau die 1000-fache). |
+| 11 | Wie viel Treibstoff hat der Falke, falls „Test“ der Standard wird? | **offen:** 1 200 m/s werden bei „Test“ für Grünhafen–Dünenkamm und zurück knapp (1 162 m/s ohne Verluste, ganz mit der Rakete; das Luftatmen spart einen Teil, ein Probeflug zeigt wie viel). Möglich: Delta-v mit der Größe skalieren (× √Maßstab, bei „Test“ etwa 1 900 m/s), fest erhöhen, oder Tanken anderswo als Teil des Spiels. |

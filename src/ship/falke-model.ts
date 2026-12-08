@@ -129,7 +129,7 @@ export function buildFalke(): ShipView {
   };
   // swivelling engine; exhaust leaves along the pivot's -Z
   const engine = (pos: Vector3, r: number, len: number, flameLen: number) => {
-    const pivot = new Group(); pivot.position.copy(pos); ship.add(pivot);
+    const pivot = new Group(); pivot.position.copy(pos); pivot.userData.swivel = true; ship.add(pivot);
     const body = new CylinderGeometry(r, r * 0.83, len, seg); body.rotateX(Math.PI / 2);
     add(body, mMain, pivot);
     add(new TorusGeometry(r, 0.13, 6, seg), mAcc, pivot).position.z = len / 2;
@@ -287,4 +287,33 @@ export function buildFalke(): ShipView {
       });
     },
   };
+}
+
+/**
+ * the Falke's shape as triangles for contacts, from the model itself: everything solid (no flames, glows
+ * or exhaust), split into the fixed part and the part that turns with the engines, with the engines
+ * forward (nacelle 0), in the ship frame. The gear counts as out.
+ */
+export function collisionOf(view: ShipView = buildFalke()): { fixed: Float32Array; swivel: Float32Array } {
+  const fixed: number[] = [], swivel: number[] = [];
+  const root = view.group;
+  root.position.set(0, 0, 0);
+  root.quaternion.identity();
+  root.scale.set(1, 1, 1);
+  root.updateMatrixWorld(true);
+  const v = new Vector3();
+  root.traverse((o) => {
+    if (!(o instanceof Mesh) || o.material instanceof MeshBasicMaterial) return;
+    // under an engine pivot: turns with the engines
+    let turns = false;
+    for (let p = o.parent; p && p !== root; p = p.parent) if (p.userData.swivel) turns = true;
+    const g = o.geometry as BufferGeometry, pos = g.attributes.position, idx = g.index;
+    const out = turns ? swivel : fixed;
+    const n = idx ? idx.count : pos.count;
+    for (let i = 0; i < n; i++) {
+      v.fromBufferAttribute(pos, idx ? idx.getX(i) : i).applyMatrix4(o.matrixWorld);
+      out.push(v.x, v.y, v.z);
+    }
+  });
+  return { fixed: Float32Array.from(fixed), swivel: Float32Array.from(swivel) };
 }

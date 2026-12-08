@@ -5,13 +5,14 @@ import { Vector3 } from 'three';
 import { contact, newHit, sphereVsSolid, type Solid } from '../physics/rigid';
 import { hit, type ShipEvent, type ShipState } from './flight';
 import { massOf } from './fuel';
-import { shapeOf } from './shape';
+import { meshOf, shapeOf } from './shape';
 import type { ShipSpec } from './spec';
 
-/** a ship as a solid for others to bump into (and to stand on); at rest it does not move */
-export function shipSolid(s: ShipState, spec: ShipSpec): Solid {
+/** a ship as a solid for others to bump into (and to stand on); at rest it does not move. withMesh: its
+ *  triangles too, for the astronaut (ships among themselves use the boxes) */
+export function shipSolid(s: ShipState, spec: ShipSpec, withMesh = false): Solid {
   const sh = shapeOf(s, spec);
-  return { state: s, mass: massOf(spec, s.fuel), inertia: sh.inertia, boxes: sh.boxes, fixed: s.asleep };
+  return { state: s, mass: massOf(spec, s.fuel), inertia: sh.inertia, boxes: sh.boxes, fixed: s.asleep, mesh: withMesh ? meshOf(s, spec) : null };
 }
 
 /** radius of the hull points as probes, m */

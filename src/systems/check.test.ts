@@ -25,6 +25,19 @@ describe('checking a system', () => {
     expect(by('frost').seaShare).toBe(0);
   });
 
+  it('works out the numbers at the size "Test", the likely standard (plan.md, without losses)', () => {
+    const r = checkSystem(standardData('test'));
+    const by = (id: string) => r.derived.find((d) => d.id === id)!;
+    expect(by('home').radius).toBeCloseTo(6350, 0);
+    expect(by('home').vOrbit).toBeCloseTo(239, 0);
+    expect(by('home').vEscape).toBeCloseTo(338, 0);
+    expect(by('duene').hohmannDv!).toBeGreaterThan(575);
+    expect(by('duene').hohmannDv!).toBeLessThan(587);
+    expect(by('frost').hohmannDv!).toBeCloseTo(523, -1);
+    expect(by('glut').hohmannDv!).toBeCloseTo(539, -1);
+    expect(by('duene').hohmannTime! / 60).toBeCloseTo(41, 0);
+  });
+
   it('warns about low gravity, but builds', () => {
     const r = checkSystem(standardData('gross'));
     expect(r.problems.some((p) => p.level === 'warning' && p.body === 'frost')).toBe(true);

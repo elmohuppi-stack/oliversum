@@ -7,7 +7,8 @@
 import { Quaternion, Vector3 } from 'three';
 import { gravityAt } from '../physics/gravity';
 import { groundNormal, groundRadius, seaRadius, slopeNormal } from '../physics/ground';
-import { contact, newHit, pointVel, sphereVsSolid, type Body, type Solid } from '../physics/rigid';
+import { contact, newHit, pointVel, sphereVsShape, type Body, type Solid } from '../physics/rigid';
+import type { MeshHit } from '../physics/trimesh';
 import { basisQuat, tangent } from '../ship/flight';
 import { clamp } from '../world/noise';
 import type { PlanetDef } from '../world/types';
@@ -149,7 +150,8 @@ export const floating = (a: Astronaut) => a.pose === 'air' && a.altitude > ASTRO
 const up = new Vector3(), g = new Vector3(), fwd = new Vector3(), right = new Vector3(), axis = new Vector3();
 const want = new Vector3(), vt = new Vector3(), jb = new Vector3(), prev = new Vector3(), com = new Vector3(), arm = new Vector3();
 const c = new Vector3(), n = new Vector3(), dirV = new Vector3(), supVel = new Vector3(), rel = new Vector3(), tmp = new Vector3();
-const qa = new Quaternion(), qb = new Quaternion(), qInv = new Quaternion(), qe = new Quaternion(), sq = new Quaternion(), sl = new Vector3();
+const qa = new Quaternion(), qb = new Quaternion(), qInv = new Quaternion(), qe = new Quaternion(), sq = new Quaternion(), sl = new Vector3(), sd = new Vector3(), sn = new Vector3(), sb = new Vector3();
+const mhit: MeshHit = { normal: new Vector3(), point: new Vector3(), depth: 0 };
 const hit = newHit();
 
 /** upright along upDir, facing the heading of q */
@@ -196,9 +198,27 @@ function support(p: PlanetDef, feet: Vector3, upDir: Vector3, solids: Solid[], o
   out.solid = null;
   for (const sol of solids) {
     const s = sol.state;
+    if (sol.ball !== undefined) continue;
     const level = sl.set(0, 1, 0).applyQuaternion(s.rot).dot(upDir);
-    if (level < 0.7) continue;
     sq.copy(s.rot).invert();
+    if (sol.mesh) {
+      // a ray down from a step above the feet: the first surface it meets, if flat enough to stand on
+      sl.copy(feet).addScaledVector(upDir, ASTRONAUT.step).sub(s.pos).applyQuaternion(sq);
+      sd.copy(upDir).negate().applyQuaternion(sq);
+      const t = sol.mesh.ray(sl, sd, ASTRONAUT.step + 0.4, sn);
+      if (t < 0 || -sn.dot(sd) < Math.cos(ASTRONAUT.maxSlope)) continue;
+      // only a floor if his body fits there (the ray may start inside a part, say an open engine)
+      const body = ASTRONAUT.spheres[1];
+      sb.copy(sl).addScaledVector(sd, t - body.y);
+      if (sol.mesh.sphere(sb, body.r, mhit) && mhit.depth > 0.05) continue;
+      const r = feet.length() + ASTRONAUT.step - t;
+      if (r > out.r) {
+        out.r = r;
+        out.solid = sol;
+      }
+      continue;
+    }
+    if (level < 0.7) continue;
     sl.copy(feet).sub(s.pos).applyQuaternion(sq);
     for (const b of sol.boxes) {
       if (Math.abs(sl.x - b.center.x) > b.half.x + 0.05 || Math.abs(sl.z - b.center.z) > b.half.z + 0.05) continue;
@@ -394,7 +414,7 @@ function bumpSides(a: Astronaut, solids: Solid[]): boolean {
   for (const sol of solids) {
     for (const sp of ASTRONAUT.spheres.slice(1)) {
       c.copy(up).multiplyScalar(sp.y).add(a.pos);
-      if (!sphereVsSolid(c, sp.r, sol, hit)) continue;
+      if (!sphereVsShape(c, sp.r, sol, hit)) continue;
       const vs = pointVel(sol.state, tmp.copy(hit.point).sub(sol.state.pos), dirV);
       const closing = rel.copy(a.vel).sub(vs).dot(hit.normal);
       if (-closing > ASTRONAUT.knock && !sol.fixed) {
@@ -404,8 +424,17 @@ function bumpSides(a: Astronaut, solids: Solid[]): boolean {
         arm.copy(hit.point).sub(com);
         contact(me, arm, sol, tmp.copy(hit.point).sub(sol.state.pos), hit.normal, 0.2, 0.5);
         knocked = true;
-      } else if (closing < 0) a.vel.addScaledVector(hit.normal, -closing);
-      if (Math.abs(hit.normal.dot(up)) < 0.7) a.pos.addScaledVector(n.copy(hit.normal).addScaledVector(up, -hit.normal.dot(up)).normalize(), hit.depth);
+      } else {
+        // walking, a wall only stops him sideways (a slanted edge must not lift him off his feet);
+        // an overhang above his head stops him rising
+        const nu = hit.normal.dot(up);
+        if (Math.abs(nu) < 0.7) {
+          n.copy(hit.normal).addScaledVector(up, -nu).normalize();
+          const side = rel.copy(a.vel).sub(vs).dot(n);
+          if (side < 0) a.vel.addScaledVector(n, -side);
+          a.pos.addScaledVector(n, hit.depth);
+        } else if (nu < 0 && closing < 0) a.vel.addScaledVector(up, closing);
+      }
     }
   }
   return knocked;
@@ -481,7 +510,7 @@ function tumble(a: Astronaut, inp: FootInput, p: PlanetDef, dt: number, ev: Foot
       }
     }
     for (const sol of solids) {
-      if (!sphereVsSolid(c, sp.r, sol, hit)) continue;
+      if (!sphereVsShape(c, sp.r, sol, hit)) continue;
       arm.copy(c).addScaledVector(hit.normal, -sp.r).sub(com);
       const mu = i === 0 && a.pose === 'air' && hit.normal.dot(dirV.copy(c).normalize()) > 0.7 ? 0 : ASTRONAUT.friction;
       const v = contact(me, arm, sol, tmp.copy(hit.point).sub(sol.state.pos), hit.normal, ASTRONAUT.bounce, mu);

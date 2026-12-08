@@ -1,6 +1,7 @@
 import { Quaternion, Vector3 } from 'three';
 import { describe, expect, it } from 'vitest';
 import { groundRadius, seaRadius } from '../physics/ground';
+import { gravityAt } from '../physics/gravity';
 import { buildBody } from '../systems/system';
 import { gruenhafen } from '../systems/standard';
 import type { PlanetDef } from '../world/types';
@@ -9,6 +10,9 @@ import type { Solid } from '../physics/rigid';
 import { massOf } from '../ship/fuel';
 import { basisQuat, spawnOnPad, tangent } from '../ship/flight';
 import { FALKE } from '../ship/spec';
+import { collisionOf } from '../ship/falke-model';
+import { meshOf } from '../ship/shape';
+import { newHit, sphereVsShape, sphereVsSolid } from '../physics/rigid';
 import { ASTRONAUT, newAstronaut, noFootInput, standUp, stepAstronaut, type Astronaut, type FootEvent } from './astronaut';
 
 const DT = 1 / 120;
@@ -34,10 +38,12 @@ function run(a: Astronaut, p: PlanetDef, seconds: number, set: (i: ReturnType<ty
   return ev;
 }
 
-/** the Falke landed on Grünhafen's pad as a solid; fixed: at rest, nothing moves it */
+FALKE.collision ??= collisionOf();
+
+/** the Falke landed on Grünhafen's pad as a solid (with its triangles, as in the game); fixed: at rest, nothing moves it */
 function falke(fixed = true): Solid {
   const s = spawnOnPad(gruenhafen('gross'), FALKE);
-  return { state: s, mass: massOf(FALKE, s.fuel), inertia: FALKE.inertia, boxes: FALKE.boxes, fixed };
+  return { state: s, mass: massOf(FALKE, s.fuel), inertia: FALKE.inertia, boxes: FALKE.boxes, fixed, mesh: meshOf(s, FALKE) };
 }
 
 const upOf = (v: Vector3) => v.clone().normalize();
@@ -287,6 +293,45 @@ describe('astronaut', () => {
     }
     expect(fell).toBe(true);
     expect(b.vel.length()).toBeGreaterThan(3);
+  });
+
+  it('he touches the Falke where the model is, not where its boxes are', () => {
+    const ship = falke();
+    const at = (x: number, y: number, z: number) => new Vector3(x, y, z).applyQuaternion(ship.state.rot).add(ship.state.pos);
+    const h = newHit();
+    // beside the thin nose: inside the fuselage box, but the model is only 0.3 m wide there
+    expect(sphereVsSolid(at(1.1, 0.3, 6.8), 0.28, { ...ship, mesh: null }, h)).not.toBeNull();
+    expect(sphereVsShape(at(1.1, 0.3, 6.8), 0.28, ship, h)).toBeNull();
+    // on the canopy and on the outer wing he does touch it
+    expect(sphereVsShape(at(0, 1.5, 3.3), 0.28, ship, h)).not.toBeNull();
+    expect(h.normal.dot(new Vector3(0, 1, 0).applyQuaternion(ship.state.rot))).toBeGreaterThan(0.7);
+    expect(ship.mesh!.count).toBeGreaterThan(3000);
+  });
+
+  it('floating in the belt, a rock coming at him pushes him along instead of passing through', () => {
+    const p = gruenhafen('gross');
+    const a = standing(p);
+    const up = upOf(a.pos);
+    a.pos.addScaledVector(up, 500);
+    a.pose = 'air';
+    a.jet = 0;
+    const side = new Vector3(1, 0, 0).applyQuaternion(a.rot);
+    // a 4 m rock 10 m to the side, coming at 5 m/s (it falls with him, like everything up there)
+    const rock: Solid = {
+      state: { pos: a.pos.clone().addScaledVector(up, 0.9).addScaledVector(side, 10), vel: side.clone().multiplyScalar(-5), rot: new Quaternion(), spin: new Vector3() },
+      mass: 1e9, inertia: new Vector3(1, 1, 1), boxes: [], fixed: false, ball: 4,
+    };
+    let closest = Infinity;
+    const gr = new Vector3();
+    for (let i = 0; i < 3 / DT; i++) {
+      rock.state.pos.addScaledVector(rock.state.vel, DT);
+      stepAstronaut(a, noFootInput(), p, DT, { solids: [rock] });
+      rock.state.vel.addScaledVector(gravityAt(p, rock.state.pos, gr), DT);
+      closest = Math.min(closest, a.pos.clone().addScaledVector(up, 0.9).distanceTo(rock.state.pos));
+    }
+    // he stays outside it (body sphere 0.28 m) and moves with it now
+    expect(closest).toBeGreaterThan(4);
+    expect(a.vel.dot(side)).toBeLessThan(-4);
   });
 
   it('the jetpack holds about 150 m/s and then stops', () => {

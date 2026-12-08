@@ -23,7 +23,7 @@ import { loadStore, makeSave, parseSave, restoreShip, writeStore, type SaveGame 
 import { loadSettings, saveSettings } from './settings';
 import { Autopilot, type AutopilotPhase, type AutopilotView } from './ship/autopilot';
 import { CourseHold } from './ship/hold';
-import { buildFalke } from './ship/falke-model';
+import { buildFalke, collisionOf } from './ship/falke-model';
 import { basisQuat, HULL_MAX, landedAt, noControls, spawnOnPad, step, tangent, type FlyMode, type Obstacle, type ShipEvent, type ShipState } from './ship/flight';
 import { shipContacts, shipSolid } from './ship/contacts';
 import { lightness } from './ship/fuel';
@@ -234,6 +234,8 @@ async function start() {
   light.target = lightTarget;
   scene.add(light);
 
+  // the Falke's triangles for the astronaut's contacts, from a model of its own
+  FALKE.collision ??= collisionOf();
   const view = buildFalke();
   scene.add(view.group);
   const boom = new Explosion();
@@ -1335,8 +1337,17 @@ async function start() {
         if (astro) {
           readFoot(first && jump);
           first = false;
-          // the ships near him are solid: he bumps into them and can stand on them
-          const solids = fleet.filter((c) => c.frame === curBody && c.s.pos.distanceToSquared(astro!.pos) < 80 * 80).map((c) => shipSolid(c.s, FALKE));
+          // the ships near him are solid (their triangles): he bumps into them and can stand on them;
+          // so are the small rocks of the belt, as moving balls
+          const solids = fleet.filter((c) => c.frame === curBody && c.s.pos.distanceToSquared(astro!.pos) < 80 * 80).map((c) => shipSolid(c.s, FALKE, true));
+          if (belt) {
+            for (const r of belt.near(up.copy(curBody.position).add(astro.pos), t, 100 * k, rocks)) {
+              solids.push({
+                state: { pos: r.pos.sub(curBody.position), vel: r.vel.sub(curBody.velocity), rot: new Quaternion(), spin: new Vector3() },
+                mass: 1e9, inertia: new Vector3(1, 1, 1), boxes: [], fixed: false, ball: r.radius,
+              });
+            }
+          }
           for (const e of stepAstronaut(astro, footIn, planet, DT, { infiniteFuel: !settings.limitedFuel, solids })) onFoot(e);
           stepFleet(null);
           t += DT;

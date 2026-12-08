@@ -65,8 +65,14 @@ export interface ShipSpec {
   landSpeed: number;
   gearPoints: Vector3[];
   hullPoints: Vector3[];
-  /** solid parts others bump into (the astronaut, other ships), body frame; the hull points hit them */
+  /** solid parts others bump into (other ships), body frame; the hull points hit them */
   boxes: Box[];
+  /**
+   * the shape as triangles, from the model (the astronaut touches these): the fixed part and the part that
+   * turns with the engines (given with the engines forward), 9 numbers per triangle, body frame. Filled in
+   * once at the start (collisionOf in falke-model.ts); without it the boxes count.
+   */
+  collision?: { fixed: Float32Array; swivel: Float32Array };
   /** what turns with the engines, given with the engines pointing forward (nacelle 0): the pivot (only y
    *  and z count, the axis runs along x), hull points and boxes of the engines and outer wings, and how
    *  much inertia (m², per unit mass) moves from the yaw to the roll axis when they stand upright */

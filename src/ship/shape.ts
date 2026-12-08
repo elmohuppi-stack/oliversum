@@ -4,6 +4,7 @@
 // Each ship keeps its own copy (two ships at different swivels can touch). No DOM, no WebGL.
 import { Vector3 } from 'three';
 import type { Box } from '../physics/rigid';
+import { TriMesh } from '../physics/trimesh';
 import type { ShipSpec } from './spec';
 
 export interface Shape {
@@ -12,6 +13,9 @@ export interface Shape {
   /** per unit mass, ship frame */
   inertia: Vector3;
   nacelle: number;
+  /** the triangles for this swivel (or null without spec.collision); made when first asked, see meshOf */
+  mesh: TriMesh | null;
+  meshNacelle: number;
 }
 
 const cache = new WeakMap<object, Shape>();
@@ -26,6 +30,8 @@ export function shapeOf(s: { nacelle: number }, spec: ShipSpec): Shape {
       boxes: [...spec.boxes, ...sw.boxes.map((b) => ({ center: b.center.clone(), half: b.half.clone() }))],
       inertia: spec.inertia.clone(),
       nacelle: NaN,
+      mesh: null,
+      meshNacelle: NaN,
     };
     cache.set(s, sh);
   }
@@ -50,4 +56,30 @@ export function shapeOf(s: { nacelle: number }, spec: ShipSpec): Shape {
   const s2 = sn * sn;
   sh.inertia.set(spec.inertia.x, spec.inertia.y - sw.spread * s2, spec.inertia.z + sw.spread * s2);
   return sh;
+}
+
+/** the ship's triangles for its swivel, or null when the spec has none; turned and sorted again only when asked */
+export function meshOf(s: { nacelle: number }, spec: ShipSpec): TriMesh | null {
+  const col = spec.collision;
+  if (!col) return null;
+  const sh = shapeOf(s, spec);
+  if (!sh.mesh) {
+    const all = new Float32Array(col.fixed.length + col.swivel.length);
+    all.set(col.fixed);
+    sh.mesh = new TriMesh(all);
+  }
+  if (sh.meshNacelle === s.nacelle) return sh.mesh;
+  sh.meshNacelle = s.nacelle;
+  // the same turn as the boxes: by −nacelle about x through the pivot
+  const c = Math.cos(s.nacelle), sn = -Math.sin(s.nacelle);
+  const py = spec.swivel.pivot.y, pz = spec.swivel.pivot.z;
+  const t = sh.mesh.tris, w = col.swivel, o = col.fixed.length;
+  for (let i = 0; i < w.length; i += 3) {
+    const y = w[i + 1] - py, z = w[i + 2] - pz;
+    t[o + i] = w[i];
+    t[o + i + 1] = py + y * c - z * sn;
+    t[o + i + 2] = pz + y * sn + z * c;
+  }
+  sh.mesh.rebuild();
+  return sh.mesh;
 }
