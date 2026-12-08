@@ -231,6 +231,12 @@ export class Menu {
         textContent: 'Der Tank des Falken reicht für etwa 1 900 m/s mit der Rakete. In der Luft atmen die Triebwerke und sind etwa zehnmal sparsamer, '
           + 'aber nur so stark, wie die Luft trägt. Aufgetankt wird gelandet auf einer Landestation mit Tank: daheim und auf einigen anderen Planeten. Leer: Notruf.',
       }),
+      check('Vermisste kehren zurück', s.missingReturn, (v) => (s.missingReturn = v)),
+      el('p', {
+        className: 'note',
+        textContent: 'Wird ein Schiff zerstört, ist seine Mannschaft vermisst, ob du es gerade steuerst oder nicht. Eingeschaltet kehren Vermisste nach 6 Stunden Spielzeit in die Basis zurück, '
+          + 'ausgeschaltet nie. Aus der Basis kommen die Piloten neuer Schiffe; ist dort niemand mehr, wird jemand Neues angeworben.',
+      }),
       check('Entwickler-Panel', s.devPanel, (v) => (s.devPanel = v)),
       el('p', {
         className: 'note',

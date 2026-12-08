@@ -49,6 +49,9 @@ export interface SaveGame {
   walkers?: SavedWalker[];
   /** since 5: the one controlled: -1 the ship, else an index into walkers */
   ctrl?: number;
+  /** since 5: astronauts free at the base, and those missing (back: game time they return) */
+  base?: string[];
+  missing?: { name: string; back: number }[];
   target: string | null;
   navTarget: boolean;
   lastFly: FlyMode;
@@ -143,6 +146,8 @@ export interface SaveInput {
   others?: { name: string; body: string; lastFly: FlyMode; crew: SavedCrew[]; ship: ShipState }[];
   walkers?: { name: string; body: string; a: WalkerState }[];
   ctrl?: number;
+  base?: string[];
+  missing?: { name: string; back: number }[];
 }
 
 export function makeSave(i: SaveInput): SaveGame {
@@ -166,6 +171,8 @@ export function makeSave(i: SaveInput): SaveGame {
       standing: w.a.pose === 'stand', jet: w.a.jet,
     })),
     ctrl: i.ctrl ?? -1,
+    base: [...(i.base ?? [])],
+    missing: (i.missing ?? []).map((m) => ({ ...m })),
     target: i.target,
     navTarget: i.navTarget,
     lastFly: i.lastFly,
@@ -214,6 +221,8 @@ const okShip = (w: SavedShipState | undefined): w is SavedShipState =>
 
 /** the pilot of the first Falke, and of a save from before the crews */
 export const FIRST_PILOT = 'Juri';
+/** the astronauts at the start: one flies, the others wait at the base (as in KSP, four) */
+export const FIRST_CREW = [FIRST_PILOT, 'Valentina', 'Sigmund', 'Sally'];
 
 /** puts a saved astronaut back into a state (a fresh one from newAstronaut) */
 export function restoreWalker(x: SavedWalker, a: WalkerState): WalkerState {
@@ -264,6 +273,12 @@ export function checkSave(g: SaveGame): void {
         && isVec(x.rot, 4) && isVec(x.spin, 3) && isVec(x.aim, 4)).map((x) => ({ ...x, standing: x.standing === true, jet: isNum(x.jet) ? Math.max(0, x.jet) : 0 }))
     : [];
   if (!isNum(g.ctrl) || g.ctrl! < -1 || g.ctrl! >= g.walkers.length) g.ctrl = -1;
+  g.missing = Array.isArray(g.missing) ? g.missing.filter((m) => m && typeof m.name === 'string' && isNum(m.back)) : [];
+  // before the base: everyone not out there waits at home
+  if (!Array.isArray(g.base)) {
+    const out = new Set([...g.crew.map((m) => m.name), ...g.others.flatMap((o) => o.crew.map((m) => m.name)), ...g.walkers.map((w) => w.name), ...g.missing.map((m) => m.name)]);
+    g.base = FIRST_CREW.filter((n) => !out.has(n));
+  } else g.base = g.base.filter((n) => typeof n === 'string');
   if (typeof g.name !== 'string') g.name = 'Spielstand';
   if (typeof g.where !== 'string') g.where = '';
   if (!isNum(g.savedAt)) g.savedAt = 0;

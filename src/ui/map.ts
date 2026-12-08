@@ -13,6 +13,7 @@ import {
 } from 'three';
 import { orbitFromState, period } from '../orbit/kepler';
 import { setBurn, type ManeuverNode, type NodeInfo, type Plan } from '../orbit/maneuver';
+import { bodyTarget, type Target } from '../orbit/target';
 import type { Segment } from '../orbit/predict';
 import { BELT_IN, BELT_OUT, positionAt, type Body, type StarSystem } from '../systems/standard';
 import { orbitPoint, type Orbit } from '../systems/kepler';
@@ -46,6 +47,8 @@ export interface NodeApi {
   now(): number;
   /** main engine acceleration, m/s² (for the burn time) */
   accel(): number;
+  /** the other things one can aim for: the crafts out there and the landing stations */
+  targets(): Target[];
 }
 
 interface FlatSeg {
@@ -102,6 +105,8 @@ export interface MapCraft {
   frame: Body;
   pos: Vector3;
   astro?: boolean;
+  /** it is the target */
+  target?: boolean;
 }
 
 export class MapView {
@@ -123,7 +128,7 @@ export class MapView {
   private panel = document.getElementById('mapPanel') as HTMLDivElement;
   private labels = new Map<string, Label>();
   private focusPos = new Vector3();
-  private target: Body | null = null;
+  private target: Target | null = null;
   private col = new Color();
   private v = new Vector3();
   private v2 = new Vector3();
@@ -153,7 +158,7 @@ export class MapView {
   private globes = new Map<Body, Mesh>();
   private looks: { body: Body; sun: Vector3; rim: ReturnType<typeof atmosphereRim> | null }[] = [];
 
-  constructor(private sys: StarSystem, private onTarget: (b: Body | null) => void, canvas: HTMLElement, private api: NodeApi) {
+  constructor(private sys: StarSystem, private onTarget: (b: Target | null) => void, canvas: HTMLElement, private api: NodeApi) {
     this.scene.background = new Color(0x02030a);
     this.scene.add(this.root);
     this.scene.add(new AmbientLight(0xffffff, 0.35));
@@ -194,7 +199,7 @@ export class MapView {
     for (const b of sys.bodies) {
       const l = this.label(b.def.id, 'body');
       l.el.addEventListener('click', () => {
-        const next = this.target === b ? null : b;
+        const next = this.target?.body === b ? null : bodyTarget(b);
         this.onTarget(next);
         this.renderPanel(next);
       });
@@ -556,7 +561,7 @@ export class MapView {
   }
 
   /** shows or hides the map; the list of bodies on the side is rebuilt each time */
-  toggle(target: Body | null) {
+  toggle(target: Target | null) {
     this.open = !this.open;
     this.offer = null;
     this.overlay.classList.toggle('hidden', !this.open);
@@ -564,7 +569,7 @@ export class MapView {
     if (this.open) this.renderPanel(target);
   }
 
-  setFocus(b: Body | null, target: Body | null) {
+  setFocus(b: Body | null, target: Target | null) {
     this.focus = b;
     // frame the new focus: a body fills a good part of the view, the ship sees its surroundings
     this.distance = b ? (b === this.sys.sun ? b.def.radius * 12 : b.def.soi * 2.5) : this.sys.bodies[0].def.soi * 1.5;
@@ -572,7 +577,7 @@ export class MapView {
   }
 
   /** Tab: ship, then each body in turn */
-  nextFocus(target: Body | null) {
+  nextFocus(target: Target | null) {
     const all: (Body | null)[] = [null, this.sys.sun, ...this.known()];
     this.setFocus(all[(all.indexOf(this.focus) + 1) % all.length], target);
   }
@@ -593,25 +598,29 @@ export class MapView {
   }
 
   private followedName = 'Falke';
+  /** which crafts and stations the list shows (it is drawn again when that changes) */
+  private targetsKey = '';
 
-  private renderPanel(target: Body | null) {
+  private renderPanel(target: Target | null) {
     this.target = target;
     this.panel.replaceChildren();
-    const row = (name: string, b: Body | null) => {
+    /** a row: the name shows where it is (focus), the button makes it the target */
+    const row = (name: string, focus: Body | null, tg: Target | null, cls = '') => {
       const r = document.createElement('div');
-      r.className = 'mapRow' + (this.focus === b ? ' on' : '');
+      r.className = 'mapRow' + cls + (!tg && this.focus === focus ? ' on' : '');
       const n = document.createElement('button');
       n.textContent = name;
-      n.title = 'Ansicht auf diesen Körper';
-      n.addEventListener('click', () => this.setFocus(b, target));
+      n.title = tg && !tg.body ? `Ansicht auf ${focus?.def.name ?? 'die Sonne'}` : 'Ansicht auf diesen Körper';
+      n.addEventListener('click', () => this.setFocus(focus, target));
       r.append(n);
-      if (b && b !== this.sys.sun) {
+      if (tg) {
+        const on = target?.id === tg.id;
         const t = document.createElement('button');
-        t.className = 'tgt' + (target === b ? ' on' : '');
-        t.textContent = target === b ? 'Ziel ✓' : 'Ziel';
+        t.className = 'tgt' + (on ? ' on' : '');
+        t.textContent = on ? 'Ziel ✓' : 'Ziel';
         t.title = 'Als Ziel wählen (nochmal: Ziel aufheben)';
         t.addEventListener('click', () => {
-          const next = target === b ? null : b;
+          const next = on ? null : tg;
           this.onTarget(next);
           this.renderPanel(next);
         });
@@ -619,10 +628,14 @@ export class MapView {
       }
       this.panel.append(r);
     };
-    // the craft followed: the ship flown or the astronaut controlled
-    row(this.followedName, null);
-    row('Sonne', this.sys.sun);
-    for (const b of this.known()) row(b.def.name, b);
+    // the craft followed (the ship flown or the astronaut controlled), the other crafts and the landing
+    // stations, then the bodies
+    row(this.followedName, null, null);
+    const more = this.api.targets();
+    this.targetsKey = more.map((x) => x.id).join('|');
+    for (const x of more) row(x.name, x.around(), x, x.id.startsWith('station:') ? ' station' : ' craft');
+    row('Sonne', this.sys.sun, null, ' sun');
+    for (const b of this.known()) row(b.def.name, b, bodyTarget(b));
   }
 
   /** the bodies one knows of: hidden ones only after a visit */
@@ -662,9 +675,9 @@ export class MapView {
   }
 
   /** followed: the ship flown or the astronaut (the view and the path belong to it); others: every other ship */
-  update(renderer: WebGLRenderer, t: number, dt: number, followed: MapCraft, others: MapCraft[], plan: Plan | null, target: Body | null) {
+  update(renderer: WebGLRenderer, t: number, dt: number, followed: MapCraft, others: MapCraft[], plan: Plan | null, target: Target | null) {
     this.target = target;
-    if (followed.name !== this.followedName) {
+    if (followed.name !== this.followedName || this.api.targets().map((x) => x.id).join('|') !== this.targetsKey) {
       this.followedName = followed.name;
       this.renderPanel(target);
     }
@@ -736,7 +749,7 @@ export class MapView {
       if (ring) ring.visible = seen;
     }
     for (const b of [this.sys.sun, ...this.sys.bodies]) {
-      const cls = 'body' + (b === target ? ' target' : '');
+      const cls = 'body' + (b === target?.body ? ' target' : '');
       if (this.sys.unseen.has(b)) {
         this.put(b.def.id, cls, null);
         continue;
@@ -745,7 +758,7 @@ export class MapView {
       this.put(b.def.id, cls, b.position, b.def.name);
     }
     // the one followed bright, the others paler; the astronaut has a round mark, ships a diamond
-    const craftCls = (c: MapCraft, main: boolean) => 'ship' + (c.astro ? ' astro' : '') + (main ? '' : ' other');
+    const craftCls = (c: MapCraft, main: boolean) => 'ship' + (c.astro ? ' astro' : '') + (main ? '' : ' other') + (c.target ? ' target' : '');
     this.label('ship', craftCls(followed, true)).el.className = 'mapLabel ' + craftCls(followed, true);
     this.put('ship', craftCls(followed, true), shipHelio, followed.name);
     for (let i = 0; i < Math.max(others.length, this.othersShown); i++) {
@@ -775,14 +788,22 @@ export class MapView {
         this.put(`end${i}`, 'mark event', s.points.at(-1)!.clone().add(anchor), `${endText} · in ${fmtTime(s.times.at(-1)! - t)}`);
       } else this.put(`end${i}`, 'mark', null);
     }
-    // target: where it is now (its own label) and where it will be at the closest approach
+    // a station as target has no label of its own: it gets one where it is
+    this.put('station', 'mark station target', target?.id.startsWith('station:') ? target.position : null, target?.name ?? '');
+    // target: where it is now (its own label) and where it will be at the closest approach; a body's
+    // sphere of influence as a ghost there
     const a = plan?.approach;
     if (target && a) {
-      this.ghost.visible = true;
-      this.ghost.position.copy(a.target);
-      this.ghost.scale.setScalar(target.def.soi);
-      this.put('ghost', 'mark ghost', a.target, `${target.def.name} bei Annäherung`);
-      this.put('closest', 'mark event', a.ship, `nächste Annäherung ${fmtDist(Math.max(0, a.dist - target.def.radius))} · in ${fmtTime(a.t - t)}`);
+      // a body is shown where it will be; a craft or station near the body it belongs to, which the map
+      // draws where it is now (the paths around it are drawn relative to it as well)
+      const around = target.body ? null : target.around();
+      const shown = (v: Vector3) => (around ? v.clone().sub(positionAt(around, a.t)).add(around.position) : v);
+      const at = shown(a.target);
+      this.ghost.visible = !!target.body;
+      this.ghost.position.copy(at);
+      if (target.body) this.ghost.scale.setScalar(target.body.def.soi);
+      this.put('ghost', 'mark ghost', at, `${target.name} bei Annäherung`);
+      this.put('closest', 'mark event', shown(a.ship), `nächste Annäherung ${fmtDist(Math.max(0, a.dist - target.radius))} · in ${fmtTime(a.t - t)}`);
     } else {
       this.ghost.visible = false;
       this.put('ghost', 'mark', null);

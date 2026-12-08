@@ -8,6 +8,11 @@ import { bodyAt } from './frames';
 import { orbitFromState, period, propagate } from './kepler';
 
 /** node: stopped at the time asked for (a maneuver node) */
+/** anything that knows where it will be (relative to the sun): a body, a station, a craft */
+export interface Moving {
+  at(time: number, out: Vector3): Vector3;
+}
+
 export type SegmentEnd = 'exit' | 'enter' | 'impact' | 'horizon' | 'node';
 
 export interface Segment {
@@ -67,7 +72,7 @@ function horizon(sys: StarSystem, body: Body, r: Vector3, v: Vector3): number {
  * Predicts the path from a ship at pos, vel relative to `body` at time t.
  * With a target, also finds the closest approach between ship and target centre.
  */
-export function predict(sys: StarSystem, body: Body, pos: Vector3, vel: Vector3, t: number, target: Body | null, opts: PredictOptions = {}): Prediction {
+export function predict(sys: StarSystem, body: Body, pos: Vector3, vel: Vector3, t: number, target: Moving | null, opts: PredictOptions = {}): Prediction {
   const maxPoints = opts.maxPoints ?? 1500, maxSegments = opts.maxSegments ?? 4, until = opts.until;
   let final: Prediction['final'] = null;
   const segments: Segment[] = [];
@@ -83,11 +88,18 @@ export function predict(sys: StarSystem, body: Body, pos: Vector3, vel: Vector3,
     positionAt(b, time, hp).add(rr);
     return bodyAt(sys, hp, positions, sys.unseen);
   };
+  // the next approach: while the distance only grows at first (two crafts drifting apart), that start is
+  // not it; the closest point after the distance has shrunk once is. If it never shrinks: now.
+  let first: Approach | null = null, lastD = Infinity, receding = true;
   const track = (b: Body, rr: Vector3, time: number) => {
     if (!target) return;
     positionAt(b, time, bp).add(rr);
-    positionAt(target, time, tp);
+    target.at(time, tp);
     const d = bp.distanceTo(tp);
+    first ??= { t: time, dist: d, ship: bp.clone(), target: tp.clone() };
+    if (receding && d < lastD && lastD !== Infinity) receding = false;
+    lastD = d;
+    if (receding) return;
     if (!approach || d < approach.dist) approach = { t: time, dist: d, ship: bp.clone(), target: tp.clone() };
   };
 
@@ -178,5 +190,5 @@ export function predict(sys: StarSystem, body: Body, pos: Vector3, vel: Vector3,
     v.add(velocityAt(body, t, bp)).sub(velocityAt(next, t, tp));
     body = next;
   }
-  return { segments, approach, final };
+  return { segments, approach: approach ?? first, final };
 }

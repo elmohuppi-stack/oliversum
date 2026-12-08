@@ -7,7 +7,7 @@
 import { Vector3 } from 'three';
 import type { Body, StarSystem } from '../systems/standard';
 import { propagate } from './kepler';
-import { predict, type Approach, type Prediction } from './predict';
+import { predict, type Approach, type Moving, type Prediction } from './predict';
 
 export interface ManeuverNode {
   /** game time of the burn (its middle) */
@@ -77,7 +77,7 @@ function info(node: ManeuverNode, body: Body, pos: Vector3, vel: Vector3): NodeI
  * already behind the ship (a burn going on past its middle) do not change the path: it is flown from
  * where the ship is; they are measured by going back along the orbit.
  */
-export function plan(sys: StarSystem, body: Body, pos: Vector3, vel: Vector3, t: number, target: Body | null, nodes: ManeuverNode[]): Plan {
+export function plan(sys: StarSystem, body: Body, pos: Vector3, vel: Vector3, t: number, target: Moving | null, nodes: ManeuverNode[]): Plan {
   const legs: Prediction[] = [], out: NodeInfo[] = [];
   let b = body, time = t;
   const r = pos.clone(), v = vel.clone();

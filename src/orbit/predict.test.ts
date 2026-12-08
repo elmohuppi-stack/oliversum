@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { positionAt, setTime, standardSystem, velocityAt } from '../systems/standard';
 import { orbitFromState, period, propagate } from './kepler';
 import { predict } from './predict';
+import { bodyTarget } from './target';
 
 describe('propagate along a conic', () => {
   const mu = 6.08e7;
@@ -74,7 +75,7 @@ describe('predicted path', () => {
     const off = new Vector3(1, 0.3, -0.5).normalize().multiplyScalar(glut.def.soi * 2);
     const start = positionAt(glut, t0).add(off);
     const v = velocityAt(glut, t0).addScaledVector(off.clone().normalize(), -40);
-    const p = predict(sys, sys.sun, start, v, t0, glut);
+    const p = predict(sys, sys.sun, start, v, t0, bodyTarget(glut));
     expect(p.segments[0].end).toBe('enter');
     expect(p.segments[1].body).toBe(glut);
     // the entry point lies on the sphere, seen from the planet

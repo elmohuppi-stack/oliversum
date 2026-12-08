@@ -38,6 +38,8 @@ export interface Settings {
   devPanel: boolean;
   /** the tank can run dry; off: endless fuel */
   limitedFuel: boolean;
+  /** the crew of a destroyed ship is missing and comes back to the base after a while; off: never */
+  missingReturn: boolean;
 }
 
 const KEY = 'oliversum.settings.v1';
@@ -61,6 +63,7 @@ export const defaultSettings = (): Settings => ({
   footView: 'third',
   devPanel: false,
   limitedFuel: true,
+  missingReturn: true,
 });
 
 export function loadSettings(): Settings {

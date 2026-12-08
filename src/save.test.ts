@@ -80,8 +80,12 @@ describe('saves', () => {
     // a controlled astronaut who is not there falls back to the ship
     expect(parseSave(JSON.stringify({ ...makeSave(input()), ctrl: 3 })).ctrl).toBe(-1);
     // older saves: one ship with one pilot and a full jetpack
-    const old = parseSave(JSON.stringify({ ...makeSave(input()), v: 4, crew: undefined, others: undefined, walkers: undefined, ctrl: undefined }));
+    const old = parseSave(JSON.stringify({ ...makeSave(input()), v: 4, crew: undefined, others: undefined, walkers: undefined, ctrl: undefined, base: undefined, missing: undefined }));
     expect([old.crew, old.others, old.walkers, old.ctrl]).toEqual([[{ name: FIRST_PILOT, jet: ASTRONAUT.jetDv }], [], [], -1]);
+    expect([old.base, old.missing]).toEqual([['Valentina', 'Sigmund', 'Sally'], []]);
+    // the base and the missing travel along
+    const m = parseSave(JSON.stringify(makeSave({ ...input(), base: ['Sally'], missing: [{ name: 'Sigmund', back: 9999 }] })));
+    expect([m.base, m.missing]).toEqual([['Sally'], [{ name: 'Sigmund', back: 9999 }]]);
   });
 
   it('carry an own system, and saves without one mean the standard system (format 1)', () => {
