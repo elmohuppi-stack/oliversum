@@ -74,8 +74,13 @@ export const STANDARD: SystemData = {
       // a small moon for the astronaut: a jump goes 15 m high, the jetpack reaches orbit (about 20 m/s).
       // 8.12.2026: from 15 to 12 km and 0.4 to 0.7 m/s², so that its sphere stays about 1.2 km (1.24 km, 1.2 km since
       // Grünhafen has 9.81 m/s²)
+      // 8.12.2026 (0.6.40): it runs WITH Grünhafen's backwards turn, i = π, instead of against it (the player's
+      // wish: the sun and the planets pull at it and it has not settled yet). A moon going with the spin is drawn
+      // to the synchronous radius (31.9 km at a 30 min day), one going against it always falls in (plan.md 13.8).
+      // Its own lap is 26.4 min, so it still overtakes the ground and every side of Grünhafen sees it. The phase
+      // is mirrored so that it starts on the same spot: only the direction of travel changes.
       id: 'kiesel', name: 'Kiesel', kind: 'Mond', type: 'krater', seed: 50, radius: 550, g: 0.7,
-      orbit: { a: 12000, phase: 1.2 }, parent: 'home', seaLevel: null, base: false, params: {}, day: 'locked',
+      orbit: { a: 12000, phase: 2 * Math.PI - 1.2, i: Math.PI }, parent: 'home', seaLevel: null, base: false, params: {}, day: 'locked',
       atmosphere: null,
     },
     ...ringfels().slice(1),

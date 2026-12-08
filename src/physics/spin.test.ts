@@ -47,6 +47,39 @@ describe('turning bodies', () => {
     setTime(sys, 0);
   });
 
+  it('Kiesel runs WITH Grünhafen\'s turn (0.6.40): same orbit, same spot, but it still overtakes the ground', () => {
+    const kiesel = sys.bodies.find((b) => b.def.id === 'kiesel')!;
+    // the orbit is turned over (i = π): the same circle, travelled the other way, with the ground
+    expect(kiesel.orbit!.i).toBeCloseTo(Math.PI, 9);
+    setTime(sys, 0);
+    const rel = kiesel.position.clone().sub(home.position);
+    // it starts where it always did (the phase is mirrored): only the direction of travel is new
+    expect(rel.normalize().angleTo(new Vector3(Math.cos(1.2), 0, Math.sin(1.2)))).toBeLessThan(1e-6);
+    expect(kiesel.velocity.clone().sub(home.velocity).z).toBeLessThan(0);
+    // seen from the ground it goes all the way round: within 12 h it has passed over every longitude, and
+    // because its orbit lies 22.5° off the equator it also goes up and down (an analemma), so it never
+    // stands still over one spot
+    const at = (t: number) => {
+      setTime(sys, t);
+      return toBody(home.def, kiesel.position.clone().sub(home.position).normalize()).clone();
+    };
+    const lon = (v: Vector3) => Math.atan2(v.x, v.z);
+    const lat = (v: Vector3) => Math.asin(-v.y);
+    let sum = 0, lo = Infinity, hi = -Infinity, prev = lon(at(0));
+    const T = 12 * 3600, N = 720;
+    for (let i = 1; i <= N; i++) {
+      const v = at((i / N) * T);
+      const l = lon(v);
+      sum += Math.atan2(Math.sin(l - prev), Math.cos(l - prev));
+      prev = l;
+      lo = Math.min(lo, lat(v));
+      hi = Math.max(hi, lat(v));
+    }
+    expect(Math.abs(sum)).toBeGreaterThan(2 * Math.PI); // every side of Grünhafen sees it
+    expect(hi - lo).toBeGreaterThan(0.5); // 22.5° up and down: it is not fixed over one spot
+    setTime(sys, 0);
+  });
+
   it('a ship at rest on the pad goes round with the ground and stays on its spot', () => {
     setTime(sys, 0);
     const p = home.def;
