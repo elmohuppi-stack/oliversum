@@ -139,11 +139,11 @@ export class Center {
       const what = c.ship ? `${c.where} · ${c.crew.length ? c.crew.join(', ') : 'leer'}` : `${c.where} · Astronaut zu Fuß`;
       list.append(
         el('div', { className: 'info' }, el('b', { textContent: c.name + (c.controlled ? ' · gesteuert' : '') }),
-          el('span', { textContent: what + (c.recover && c.recover.startsWith('das letzte') ? ` · Bergen: ${c.recover}` : '') })),
+          el('span', { textContent: what })),
         el('div', { className: 'acts' }, go, rec),
       );
     }
-    p.append(el('h3', { textContent: 'Unterwegs' }), list);
+    p.append(el('h3', { textContent: 'Unterwegs' }), list.childElementCount ? list : el('p', { className: 'note', textContent: 'Nichts unterwegs.' }));
 
     // ---- the crew ----
     const missing = api.missing();

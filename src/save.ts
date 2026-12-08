@@ -11,11 +11,12 @@ import { checkSystemData } from './systems/active';
 import type { SystemData } from './systems/data';
 import { SIZE_SCALE, type PlanetSize } from './systems/standard';
 
-/** 2: an own system travels in the save (7.12.2026). 3: the bodies turn (8.12.2026); older saves hold the
+/** 6: no ship at all (noShip), or nothing controlled, in the space center (8.12.2026).
+ *  2: an own system travels in the save (7.12.2026). 3: the bodies turn (8.12.2026); older saves hold the
  *  ship in the body's frame of then, which restoreShip turns to where the body is now. 5: every craft, the
  *  crews and the astronauts outside, and which one is controlled (8.12.2026); older saves are one ship with
  *  one pilot */
-export const SAVE_VERSION = 5;
+export const SAVE_VERSION = 6;
 const KEY = 'oliversum.saves.v1';
 
 type V3 = [number, number, number];
@@ -39,6 +40,8 @@ export interface SaveGame {
   where: string;
   /** the ship flown, or the one last flown while an astronaut is controlled */
   ship: SavedShipState;
+  /** since 6: there is no such ship (ship is only a placeholder); with ctrl -1 nothing is controlled */
+  noShip?: boolean;
   /** since 5: its name, crew and frame (when it is not body) */
   shipName?: string;
   crew?: SavedCrew[];
@@ -133,6 +136,7 @@ export interface SaveInput {
   body: string;
   where: string;
   ship: ShipState;
+  noShip?: boolean;
   target: string | null;
   navTarget: boolean;
   lastFly: FlyMode;
@@ -162,6 +166,7 @@ export function makeSave(i: SaveInput): SaveGame {
     body: i.body,
     where: i.where,
     ship: shipState(s),
+    ...(i.noShip ? { noShip: true } : {}),
     ...(i.shipName ? { shipName: i.shipName } : {}),
     crew: (i.crew ?? []).map((c) => ({ ...c })),
     ...(i.shipBody && i.shipBody !== i.body ? { shipBody: i.shipBody } : {}),
@@ -261,6 +266,8 @@ export function checkSave(g: SaveGame): void {
   const crew = (c: unknown): SavedCrew[] => (Array.isArray(c) ? c.filter((m) => m && typeof m.name === 'string').map((m) => ({ name: m.name, jet: isNum(m.jet) ? Math.max(0, m.jet) : 0 })) : []);
   g.crew = g.v < 5 ? [{ name: FIRST_PILOT, jet: ASTRONAUT.jetDv }] : crew(g.crew);
   if (typeof g.shipName !== 'string') g.shipName = 'Falke';
+  g.noShip = g.noShip === true;
+  if (g.noShip) g.crew = [];
   if (typeof g.shipBody !== 'string') delete g.shipBody;
   g.others = Array.isArray(g.others)
     ? g.others.filter((o) => o && typeof o.name === 'string' && typeof o.body === 'string' && okShip(o.ship)).map((o) => {

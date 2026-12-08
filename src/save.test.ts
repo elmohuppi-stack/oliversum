@@ -68,7 +68,7 @@ describe('saves', () => {
       others: [{ name: 'Falke 2', body: 'home', lastFly: 'flight', crew: [], ship: other }],
       walkers: [{ name: FIRST_PILOT, body: 'home', a }], ctrl: 0,
     })));
-    expect([g.v, g.shipName, g.shipBody, g.ctrl]).toEqual([5, 'Falke', 'glut', 0]);
+    expect([g.v, g.shipName, g.shipBody, g.ctrl, g.noShip]).toEqual([SAVE_VERSION, 'Falke', 'glut', 0, false]);
     expect(g.crew).toEqual([{ name: 'Valentina', jet: 150 }]);
     expect(g.others!.map((o) => [o.name, o.body, o.lastFly, o.crew.length])).toEqual([['Falke 2', 'home', 'flight', 0]]);
     expect(restoreShip(g, spawnOnPad(P, FALKE), null, g.others![0].ship).pos.toArray()).toEqual([1, 2, 3]);
@@ -86,6 +86,13 @@ describe('saves', () => {
     // the base and the missing travel along
     const m = parseSave(JSON.stringify(makeSave({ ...input(), base: ['Sally'], missing: [{ name: 'Sigmund', back: 9999 }] })));
     expect([m.base, m.missing]).toEqual([['Sally'], [{ name: 'Sigmund', back: 9999 }]]);
+  });
+
+  it('no ship at all, in the space center (format 6): the ship is only a placeholder, nobody aboard', () => {
+    const g = parseSave(JSON.stringify(makeSave({ ...input(), noShip: true, crew: [{ name: 'Juri', jet: 150 }], base: ['Juri', 'Sally'] })));
+    expect([g.noShip, g.crew, g.ctrl, g.base]).toEqual([true, [], -1, ['Juri', 'Sally']]);
+    // older saves always had one
+    expect(parseSave(JSON.stringify({ ...makeSave(input()), v: 5 })).noShip).toBe(false);
   });
 
   it('carry an own system, and saves without one mean the standard system (format 1)', () => {

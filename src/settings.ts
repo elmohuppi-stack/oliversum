@@ -40,6 +40,8 @@ export interface Settings {
   limitedFuel: boolean;
   /** the crew of a destroyed ship is missing and comes back to the base after a while; off: never */
   missingReturn: boolean;
+  /** after an emergency call or a loss straight a new round with the same ship, without the menu */
+  autoRetry: boolean;
 }
 
 const KEY = 'oliversum.settings.v1';
@@ -64,6 +66,7 @@ export const defaultSettings = (): Settings => ({
   devPanel: false,
   limitedFuel: true,
   missingReturn: true,
+  autoRetry: false,
 });
 
 export function loadSettings(): Settings {

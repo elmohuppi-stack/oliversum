@@ -33,6 +33,19 @@ export interface SavesApi {
   backToStandard(): void;
 }
 
+/** what the menu after a loss shows and does */
+export interface LostInfo {
+  title: string;
+  text: string;
+  /** the nearest craft one can control, or null */
+  nearest: string | null;
+  /** the label of the new round */
+  retry: string;
+  onNearest(): void;
+  onCenter(): void;
+  onRetry(): void;
+}
+
 const fmtDate = (ms: number) =>
   ms ? new Date(ms).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
 
@@ -48,6 +61,7 @@ export class Menu {
   private continueBtn = document.getElementById('menuContinue') as HTMLButtonElement;
   private systemLine = document.getElementById('menuSystem')!;
   private centerPanel = document.getElementById('centerPanel')!;
+  private lostPanel = document.getElementById('lostPanel')!;
   private center: Center;
   private error = '';
   open = false;
@@ -100,6 +114,7 @@ export class Menu {
     this.panel.classList.toggle('hidden', !on);
     this.savesPanel.classList.add('hidden');
     this.centerPanel.classList.add('hidden');
+    this.lostPanel.classList.add('hidden');
     this.main.classList.toggle('hidden', on);
     this.input.grab = null;
     if (on) this.render();
@@ -109,6 +124,7 @@ export class Menu {
     this.savesPanel.classList.toggle('hidden', !on);
     this.panel.classList.add('hidden');
     this.centerPanel.classList.add('hidden');
+    this.lostPanel.classList.add('hidden');
     this.main.classList.toggle('hidden', on);
     this.error = '';
     if (on) this.renderSaves();
@@ -119,8 +135,27 @@ export class Menu {
     this.centerPanel.classList.toggle('hidden', !on);
     this.panel.classList.add('hidden');
     this.savesPanel.classList.add('hidden');
+    this.lostPanel.classList.add('hidden');
     this.main.classList.toggle('hidden', on);
     if (on) this.center.open();
+  }
+
+  /** after an emergency call or a loss: three ways on */
+  showLost(o: LostInfo) {
+    this.open = true;
+    this.root.classList.remove('hidden');
+    for (const x of [this.panel, this.savesPanel, this.centerPanel, this.main]) x.classList.add('hidden');
+    this.lostPanel.classList.remove('hidden');
+    const near = el('button', { className: 'go', textContent: o.nearest ? `Zu ${o.nearest}` : 'Niemand sonst unterwegs', onclick: o.onNearest });
+    near.disabled = !o.nearest;
+    this.lostPanel.replaceChildren(
+      el('h2', { textContent: o.title }),
+      el('p', { textContent: o.text }),
+      el('button', { className: 'go', textContent: o.retry, onclick: o.onRetry }),
+      near,
+      el('button', { className: 'go', textContent: 'Zum Weltraumcenter', onclick: o.onCenter }),
+      el('p', { className: 'note', textContent: 'In den Einstellungen lässt sich einstellen, dass gleich eine neue Runde beginnt, ohne diese Frage.' }),
+    );
   }
 
   private renderSaves() {
@@ -252,6 +287,12 @@ export class Menu {
         className: 'note',
         textContent: 'Wird ein Schiff zerstört, ist seine Mannschaft vermisst, ob du es gerade steuerst oder nicht. Eingeschaltet kehren Vermisste nach 6 Stunden Spielzeit in die Basis zurück, '
           + 'ausgeschaltet nie. Aus der Basis kommen die Piloten neuer Schiffe; ist dort niemand mehr, wird jemand Neues angeworben.',
+      }),
+      check('Nach Notruf oder Absturz gleich neu starten', s.autoRetry, (v) => (s.autoRetry = v)),
+      el('p', {
+        className: 'note',
+        textContent: 'Aus (Standard): Nach einem Notruf oder wenn das Schiff zerstört ist, fragt ein Menü, wie es weitergeht: neue Runde mit demselben Schiff, zum nächsten Flugkörper oder ins Weltraumcenter. '
+          + 'An: gleich eine neue Runde, das spart Zeit.',
       }),
       check('Entwickler-Panel', s.devPanel, (v) => (s.devPanel = v)),
       el('p', {
