@@ -1340,6 +1340,10 @@ async function start() {
   const navVel = new Vector3();
   const overGround = new Vector3(), northV = new Vector3();
   const mapInfo = $('mapInfo');
+  // the map's box sits just above the panel at the bottom left, whose height changes (jetpack bar, long
+  // status lines); watched instead of read each frame, which would force a layout
+  const hShip = $('hShip');
+  new ResizeObserver(() => { mapInfo.style.bottom = `${18 + hShip.offsetHeight + 10}px`; }).observe(hShip);
   const controls = noControls();
   let last = performance.now();
   const frame = (now: number) => {
