@@ -19,7 +19,7 @@ Stand: 8. Dezember 2026. Kurzer Plan und Stand für Stufe 6 aus [plan.md](../pla
 4. **Asteroidengürtel**, dicht, mit Instancing.
 5. ✅ **Gelände im Worker** (0.6.27), danach größere Außenplaneten und ✅ **Ringfels** mit Ringen und vier Monden (0.6.24). Gasplaneten später.
 6. ✅ **Tag und Nacht** mit echter Drehung (vorgezogen, 0.6.21).
-7. **Wunschliste vor dem Ende der Browserversion** (8. Dezember 2026): Fehler (Achsneigung, Astronaut auf dem Falken, Astronaut auf der Karte und im Zeitraffer), kleine Wünsche, Weltraumcenter mit mehreren Flugkörpern, Welt, Mobil. Steht in [plan.md](../plan.md#wunschliste), Abschnitt 10.
+7. **Wunschliste vor dem Ende der Browserversion** (8. Dezember 2026): in dieser Reihenfolge: Fehler (✅ Achsneigung; Astronaut auf dem Falken, Astronaut auf der Karte und im Zeitraffer), Mobil, Weltraumcenter mit mehreren Flugkörpern, kleine Wünsche, Welt. Steht in [plan.md](../plan.md#wunschliste), Abschnitt 10.
 
 ## Teil 1: Monde und Kiesel
 
