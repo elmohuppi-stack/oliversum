@@ -42,6 +42,19 @@ describe('planets', () => {
 });
 
 describe('runway', () => {
+  it('turns the whole spaceport 45° clockwise (8.12.2026), or the nearest dry heading', () => {
+    // at the standard size the full turn stays dry; the buildings turn with it (their yaw adds the same angle)
+    const kop = standardSystem('kopernikus').bodies[0].def.runway!;
+    expect(kop.turn).toBeCloseTo(-Math.PI / 4, 9);
+    // at the other sizes a turn towards the sea is stepped back to the nearest dry heading, never the other way
+    for (const size of ['klein', 'mittel', 'gross', 'groesser'] as const) {
+      const rw = standardSystem(size).bodies[0].def.runway!;
+      expect(rw.turn).toBeLessThanOrEqual(0);
+      expect(rw.turn).toBeGreaterThanOrEqual(-Math.PI / 2);
+    }
+    expect(standardSystem('gross').bodies[0].def.runway!.turn).toBeLessThanOrEqual(-Math.PI / 12);
+  });
+
   it('lies beside the base, flat and dry, 1 km long at size Groß', () => {
     const p = standardSystem('gross').bodies[0].def;
     const rw = p.runway!;

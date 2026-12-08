@@ -247,9 +247,8 @@ function placeRunway(r: Surface, seaLevel: number | null, k: number, radius: num
   e1.normalize();
   const e2 = p.clone().cross(e1);
   const toDir = (v: Vector3): Dir => ({ x: v.x, y: v.y, z: v.z });
-  let best: Runway | null = null, bestScore = Infinity;
-  for (let i = 0; i < 24; i++) {
-    const th = (i / 24) * Math.PI;
+  /** the strip at heading th: where it lies, and its worst height off the pad (1000 m more for a wet spot) */
+  const at = (th: number) => {
     const along = e1.clone().multiplyScalar(Math.cos(th)).addScaledVector(e2, Math.sin(th));
     const side = p.clone().cross(along);
     const center = p.clone().addScaledVector(side, offset / radius).normalize();
@@ -265,12 +264,29 @@ function placeRunway(r: Surface, seaLevel: number | null, k: number, radius: num
         worst = Math.max(worst, Math.abs(h - padHeight) + wet);
       }
     }
-    if (worst < bestScore) {
-      bestScore = worst;
-      best = { center: toDir(center), along: toDir(al), side: toDir(sd), length, width, top: 0.25 };
-    }
+    return { worst, center: toDir(center), along: toDir(al), side: toDir(sd) };
+  };
+  const N = 24, step = Math.PI / N;
+  const scores: number[] = [];
+  let bestIdx = 0;
+  for (let i = 0; i < N; i++) {
+    scores[i] = at(i * step).worst;
+    if (scores[i] < scores[bestIdx]) bestIdx = i;
   }
-  return best!;
+  // The whole spaceport is turned 45° clockwise (seen from above, 8.12.2026): the flattest heading, turned by
+  // exactly 6 of the 24 steps, so no new strips have to be measured. Where the ground does not carry that (the
+  // strip would lie in the sea), the nearest dry heading to it, never further than 45°; and if none there is
+  // dry, the best of those. The ground under the strip is levelled to the pad anyway.
+  const turnSteps = Math.round(Math.PI / 4 / step);
+  const order: number[] = [];
+  for (let d = 0; d <= turnSteps; d++) {
+    order.push((bestIdx - turnSteps + d + N) % N);
+    if (d) order.push((bestIdx - turnSteps - d + N) % N);
+  }
+  const idx = order.find((i) => scores[i] < 1000) ?? order.reduce((a, b) => (scores[b] < scores[a] ? b : a));
+  // the shortest signed turn in steps, so the buildings turn with the runway and not the long way round
+  const dSteps = ((idx - bestIdx + N / 2 + N) % N) - N / 2;
+  return { ...at(idx * step), length, width, top: 0.25, turn: dSteps * step };
 }
 
 export type { ArchetypeId };

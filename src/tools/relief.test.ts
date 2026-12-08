@@ -30,17 +30,24 @@ describe("Grünhafen's mountains", () => {
   });
 
   it('cost little to compute (the terrain needs millions of heights)', () => {
-    // measured against one noise value in the same run, so a busy machine does not matter
+    // measured against one noise value in the same run, so a busy machine does not matter; the fastest of
+    // three runs is taken for each, since a hitch (GC, another program) only ever makes one run slower
     const p = gruenhafen(), n = simplex3(1), N = 20000;
     const dirs = Array.from({ length: N }, (_, i) => normalize(Math.sin(i), Math.cos(i * 1.3), Math.sin(i * 0.7)));
+    const time = (f: () => void) => {
+      let best = Infinity;
+      for (let r = 0; r < 3; r++) {
+        const t0 = performance.now();
+        f();
+        best = Math.min(best, performance.now() - t0);
+      }
+      return best;
+    };
     let s = 0;
-    const t0 = performance.now();
-    for (const d of dirs) s += n(d.x * 3, d.y * 3, d.z * 3);
-    const t1 = performance.now();
-    for (const d of dirs) s += p.height(d);
-    const t2 = performance.now();
+    const tn = time(() => { for (const d of dirs) s += n(d.x * 3, d.y * 3, d.z * 3); });
+    const th = time(() => { for (const d of dirs) s += p.height(d); });
     expect(s).not.toBeNaN();
     // about 25 noise values make one height
-    expect((t2 - t1) / (t1 - t0)).toBeLessThan(60);
+    expect(th / tn).toBeLessThan(60);
   });
 });

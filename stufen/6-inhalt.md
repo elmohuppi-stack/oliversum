@@ -391,5 +391,15 @@ Gemeldet: „Bei der Karte werden die Bahnkurven von anderen Flugobjekten nicht 
 - **Kosten:** Die Form wird fünfmal je Sekunde gerechnet (wie die Vorhersage, `craftTimer 0,2 s`), gezeichnet mit dem Körper an seinem jetzigen Ort. Eine Linie je Flugkörper, angelegt beim ersten Bedarf.
 - **Tests:** `src/orbit/kepler.test.ts` neu (Kreis bleibt ein Kreis, Ellipse zwischen Pe und Ap, Vorbeiflug offen und innerhalb des Einflussbereichs, ohne Geschwindigkeit leer). Im Spiel mit einem künstlichen Flugkörper auf einer 200-m-Kreisbahn geprüft (200 Punkte, alle bei 6 550 m) und mit einem gelandeten (keine Linie).
 
+## Zwischendurch 0.6.43: Weltraumhafen um 45° gedreht
+
+Wunsch vom 8. Dezember 2026 (D, zweiter Punkt): „Weltraumhafen 45° im Uhrzeigersinn drehen (von oben gesehen); Startbahn und Platz müssen danach wieder eben liegen.“
+
+- **Startbahn** (`placeRunway` in `systems/system.ts`): sucht wie bisher die flachste Richtung am Landeplatz (24 Richtungen, bewertet nach Höhenunterschied und Meer) und dreht sie dann um **−45°** (im Uhrzeigersinn von oben) um den Landeplatz. Wäre die gedrehte Bahn nass, rückt sie in 7,5°-Schritten zur nächsten trockenen Richtung (höchstens ±45°); ist dort nichts trocken, nimmt sie die beste dieser Richtungen. Ergebnis je Größe gemessen: Kopernikus, „größer“ und „Klein“ **−45°**, „Groß“ −30°, „Mittel“ −15° (dort liefe 45° ins Meer), der winzige Versuchskörper 0° (dort ist fast alles Meer).
+- **Gebäude:** Der Winkel steht als `Runway.turn` in den Daten; die Basis dreht ihre Anordnung um denselben Winkel (`placeOnSurface(..., 0,3 + turn)`), der ganze Weltraumhafen dreht also mit.
+- **Eben:** Die Höhenfunktion ebnet Bahn und Platz weiterhin auf die Höhe des Landeplatzes ein (bei Kopernikus bis 58 m Abtrag, Übergang über gut 600 m Breite). `standard.test.ts` prüft Ebenheit, Trockenheit und die Drehung (Kopernikus genau −45°, sonst 0 bis −45°).
+- **Schnappschuss:** neu aufgenommen; geändert hat sich nur Grünhafen (die Bahn und der Boden entlang ihr), in allen sechs Größen.
+
+
 
 

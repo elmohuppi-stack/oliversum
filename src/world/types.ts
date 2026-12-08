@@ -13,6 +13,11 @@ export interface Runway {
   width: number;
   /** thickness of the concrete over the flattened ground */
   top: number;
+  /**
+   * how far the whole spaceport (runway and buildings) was turned about the landing spot against the
+   * flattest heading, rad, negative clockwise seen from above (8.12.2026: 45°, or the nearest dry heading)
+   */
+  turn: number;
 }
 
 export interface Atmosphere {

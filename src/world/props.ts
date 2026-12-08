@@ -283,6 +283,6 @@ export function base(p: PlanetDef): { group: Group; update(t: number): void } {
   const blink = new Mesh(new SphereGeometry(0.5, 8, 6), blinkMat);
   blink.position.set(30, 18.2, 12); g.add(blink);
 
-  placeOnSurface(g, p, p.pad, -0.2, 0.3);
+  placeOnSurface(g, p, p.pad, -0.2, 0.3 + (p.runway?.turn ?? 0));
   return { group: g, update: (t) => { blink.visible = t % 1.6 < 0.25; } };
 }

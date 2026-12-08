@@ -4,7 +4,9 @@
 // did not change. The size "test" was added on 8.12.2026; the five other sizes stayed the same. Also on
 // 8.12.2026 Glutstein, Dünenkamm and Frostkern moved out (spheres of influence must not overlap) and the
 // last two got landing stations: only orbits, spheres and pads changed, the ground stayed. In 0.6.20 Grünhafen
-// got 9.81 m/s² instead of 9: only g, gm and the spheres changed (and "test" is called "kopernikus").
+// got 9.81 m/s² instead of 9: only g, gm and the spheres changed (and "test" is called "kopernikus"). In 0.6.43
+// the spaceport on Grünhafen was turned 45° clockwise: only its runway and the ground along it changed, and
+// only on the home planet (the other bodies did not).
 // To take the snapshot again: SNAPSHOT_WRITE=1 npx vitest run src/systems/snapshot.test.ts
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
