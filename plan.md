@@ -1,11 +1,12 @@
 # Oliversum – Plan
 
-Stand: 8. Dezember 2026 (Version 0.6.47). Dieses Dokument hält fest, was entschieden ist, wie das Spiel aufgebaut wird und in welcher Reihenfolge es entsteht. Es wird mit jeder Ausbaustufe fortgeschrieben. Einzelheiten zu den Stufen stehen in `stufen/`, hier nur die Linie.
+Stand: 8. Dezember 2026 (Version 0.6.47; am selben Tag um [1b](#ist), [13.9](#anfang) und die Fragen 28/29 erweitert – gebaut ist davon noch nichts). Dieses Dokument hält fest, was entschieden ist, wie das Spiel aufgebaut wird und in welcher Reihenfolge es entsteht. Es wird mit jeder Ausbaustufe fortgeschrieben. Einzelheiten zu den Stufen stehen in `stufen/`, hier nur die Linie.
 
 ## Inhalt
 
 - [1. Idee](#idee)
 - [1a. Seele des Spiels](#seele) · [Kerne](#kerne)
+- [1b. Was dieses Spiel ist – und was es nicht ist](#ist) · [Vergleich](#ist) · [Grenze zu Frontier](#frontier)
 - [2. Entscheidungen](#entscheidungen)
 - [3. Maßstab und System](#massstab) · [Standard-System](#standard-system) · [Kopernikus](#kopernikus) · [Innen klein, außen groß](#innen-aussen) · [Ringe und Gürtel](#guertel)
 - [4. Schwerkraft und Bahnen](#bahnen) · [Karte](#karte) · [Flughilfen](#flughilfen)
@@ -17,12 +18,12 @@ Stand: 8. Dezember 2026 (Version 0.6.47). Dieses Dokument hält fest, was entsch
 - [10. Ausbaustufen](#stufen)
 - [11. Prüfen](#pruefen)
 - [12. Offene Fragen](#fragen)
-- [13. Weltenbau: Gesetze dieses Universums](#weltenbau) · [Licht](#licht) · [Sonne](#sonne) · [Zeit](#zeit) · [Leben](#leben) · [Gesellschaft](#gesellschaft) · [Luft](#luft) · [Klima](#klima) · [Schwerluft](#schwerluft)
+- [13. Weltenbau: Gesetze dieses Universums](#weltenbau) · [Licht](#licht) · [Sonne](#sonne) · [Zeit](#zeit) · [Leben](#leben) · [Gesellschaft](#gesellschaft) · [Luft](#luft) · [Klima](#klima) · [Schwerluft](#schwerluft) · [Anfang](#anfang)
 
 <a id="idee"></a>
 ## 1. Idee
 
-Ein kleines Sonnensystem zum Erkunden im Browser, in 3D. Eine Sonne, dicht darum kreisende kleine Planeten und Monde, ein VTOL-Raumschiff. Man startet auf einem erdähnlichen Heimatplaneten, hebt ab und fliegt überall hin: auf andere Planeten, in Umlaufbahnen, durch das ganze System.
+Ein kleines Sonnensystem zum Erkunden im Browser, in 3D. Eine Sonne, dicht darum kreisende kleine Planeten und Monde, ein VTOL-Raumschiff. Man startet auf einem erdähnlichen Heimatplaneten, hebt ab und fliegt überall hin: auf andere Planeten, in Umlaufbahnen, durch das ganze System. Der Anfang ist bescheidener als das Ende: Kapsel, Feuerwerk und Notizbuch, der Falke kommt später ([13.9](#anfang)).
 
 Vorbilder für das Spielgefühl sind Outer Wilds (kleines, handgemachtes System, Erkunden aus Neugier) sowie Kerbal Space Program und Spaceflight Simulator (Orbitalmechanik, die man beim Spielen intuitiv lernt). Wir übernehmen nur die Spielideen. Planeten, Namen, Schiffe und Grafik sind eigene Entwürfe.
 
@@ -63,6 +64,51 @@ Jede neue Idee wird an diesem Abschnitt gemessen: Dient sie der Seele des Spiels
 
 **Regel:** Neue Ideen werden an der Hauptrichtung gemessen. Was nur einem anderen Kern dient, wartet oder landet als Vorlage im Generator.
 
+<a id="ist"></a>
+## 1b. Was dieses Spiel ist – und was es nicht ist
+
+Festgehalten am 8. Dezember 2026 (Wunsch des Spielers), weil drei eigene Projekte im selben Feld stehen: Benweltall („Mein Planet“) und „Frontier“ (`elmos-sky`) sind seine, KSP und Outer Wilds die Vorbilder. Wie 1a wird jede neue Idee auch hier gemessen: Dient sie diesem Bild, oder gehört sie zu einem der anderen Spiele?
+
+**In einem Satz:** Ein stilles KSP in einer kleinen, dichten Welt, deren Gesetze das Rätsel sind. Man fliegt ein Schiff, das man nicht gebaut hat, und der Lohn für das Können ist, die Welt zu verstehen.
+
+**Die drei Säulen, in dieser Reihenfolge:**
+
+1. **Fliegen als Sprache** (KSP): Einflusssphären, Bahnen, Delta-v, Treibstoff, Landen. Das *Wie* ist die Meisterschaft, und sie wächst mit jedem Flug. Das ist gebaut und bleibt das Gerüst.
+2. **Eine Welt mit Gesetzen** (das hat keines der anderen vier Spiele): Alles folgt aus *einer* Entscheidung – klein und 1000-fach schwer. Daraus die schwere Luft (Schall 120 m/s, der Falke über dem Grund fast überall im Überschall), der Tag von 20 Minuten, der rückwärts drehende Grünhafen, der hängende Mond, die warme, radioaktive Kruste ([13](#weltenbau)). Die Kohärenz **ist** der Inhalt, nicht die Kulisse.
+3. **Neugier als Motor** (Outer Wilds): Orte, die man sieht und nicht erreicht, ein Logbuch der Funde, kein Questtext. Man weiß immer *wohin*, nur nicht *wie*.
+
+**Die vier Spiele im Vergleich** (Benweltall und „Frontier“ am 8. Dezember 2026 gelesen):
+
+| | **Oliversum** (gebaut) | **Benweltall** (gebaut) | **Frontier** (Konzept) | **KSP** | **Outer Wilds** |
+|---|---|---|---|---|---|
+| Welt | Heimat 12,7 km, äußerste Bahn ~290 km | Heimat 600 km, großes System | Körper 3–5 km, System bis ~800 km | Kerbin 600 km, echtes System | ~10 km, 22 Minuten |
+| Physik | **echt**: Einflusssphären, Delta-v, Luft, Treibstoff | arcade: keine Massen, kein Delta-v | arcade: Pulsantrieb, keine Bahnen | echt, in 1/10-Maßstab | handgemachte Rätsel |
+| Fortschritt | **Können**, Wissen als Lohn | Flaggen, Geheimnisse | **Verstehen** (Codex → Baupläne) | Wissenschaft → Teile | Verstehen (Geschichte) |
+| Bauen | nein, fester Falke | **Montagehalle** | Module und Upgrades | **hunderte Teile** | nein |
+| Erzählung | keine | keine | **ja** (die Kartografen, das Tor) | keine | **ja** (Zeitschleife) |
+| Zeit | echt und bleibend | echt | echt | echt | 22-Minuten-Schleife |
+| Was es ist | **fliegen** | **bauen** | **verstehen** | Raketenbau | ein Rätsel |
+
+**Drei Spiele, ein Instinkt.** Alle drei wollen kleine, handgemachte Sonnensysteme, in denen man die Krümmung sieht und in Minuten von einem Körper zum nächsten kommt. Getrennt sind sie durch den Motor des Fortschritts: **Benweltall = bauen, Frontier = verstehen, Oliversum = fliegen.** Jede neue Idee gehört genau zu einem der drei; was zwei Spiele gleichzeitig bedient, wird geteilt, nicht doppelt gebaut.
+
+<a id="frontier"></a>
+Daraus folgt die Grenze, die am leichtesten verwischt: **Oliversums Wissen ist Physik, nicht Katalog.** Frontier sammelt Arten, Kristalle und Baupläne; Oliversum misst Gesetze – wie schwer die Luft ist, warum der Mond hängt, warum die Sonne ohne Brennstoff leuchtet, warum der Schall so langsam ist. Funde schalten hier keine Macht frei, sondern **bessere Instrumente** ([stufen/erkundung.md](stufen/erkundung.md)); was gebaut wird, entscheiden Rohstoffe und Handwerk (Stufe 8). Sonst wäre Oliversum „Frontier mit Bahnen“, und Frontier ist das Spiel, das dafür entworfen ist.
+
+**Was Oliversum ausdrücklich nicht ist:**
+
+- kein Baukasten aus Teilen (das ist Benweltall) und kein freier Schiffbau in der ersten Browserversion
+- kein Codex mit Bauplänen, kein Punkte- oder Freischaltgrind (das ist Frontier)
+- kein Science-Grind wie in KSP (keine Labore, keine Datenpunkte für Teile)
+- kein Überlichtantrieb und keine Sprungtore ([1a](#seele)), keine Kämpfe, keine Kampagne, keine Alien-Geschichte
+- keine prozedurale Gleichförmigkeit im Standard-System: die Orte sind gesetzt, nicht gewürfelt
+
+**Die vier Sätze, an denen sich alles messen lässt:**
+
+1. Es ist still, man ist allein, und niemand sagt, was zu tun ist.
+2. Man kommt überall hin, wenn man es kann.
+3. Die Welt ist stimmig bis in die letzte Zahl – und das merkt man beim Fliegen.
+4. Der Lohn ist Wissen, und Wissen macht das nächste Wissen möglich.
+
 <a id="entscheidungen"></a>
 ## 2. Entscheidungen
 
@@ -78,7 +124,7 @@ Jede neue Idee wird an diesem Abschnitt gemessen: Dient sie der Seele des Spiels
 | Spielmodi | *Standard*: ein von Hand gepflegtes System. *Multiversum*: System und Planeten aus einem Seed, mit Schlössern für Werte, die fest bleiben sollen. Die Systeme können als ferne Inseln zum selben Universum gehören (Abschnitt 1a). Der Generator kommt früh als Werkzeug, die Trennung der Modi im Menü erst später (Abschnitt 10). |
 | Zu Fuß | **vorgezogen** (7. Dezember 2026): Astronaut mit Jetpack. Erst er macht kleine Monde, Asteroiden und Orte zu Fuß sinnvoll. |
 | Treibstoff | begrenzt, **etwa 1 900 m/s** mit der Rakete (seit 0.6.16 für die Standardgröße Kopernikus, vorher 1 200 m/s; [offene Fragen 2 und 11](#fragen)). In Luft atmen die Triebwerke und sind etwa zehnmal sparsamer. Aufgetankt wird gelandet auf dem Landeplatz daheim und auf den **Landestationen** von Dünenkamm und Frostkern (0.6.16). Stationen mit eigenem Vorrat, Sammeln und Herstellung kommen später. |
-| Schiff | **Falke** ist das Hauptschiff, zuerst mit austauschbaren Modulen. Das Schiff ist immer starr, nichts wankt. Biegen und Brechen unter Last vielleicht später. Weitere Schiffe (eigene Ideen) kommen später dazu. |
+| Schiff | **Falke** ist das Hauptschiff, zuerst mit austauschbaren Modulen. Das Schiff ist immer starr, nichts wankt. Biegen und Brechen unter Last vielleicht später. Weitere Schiffe (eigene Ideen) kommen später dazu. **Der Anfang ist nicht der Falke** (entschieden 8. Dezember 2026): Kapsel, Feuerwerk, Notizbuch, siehe [13.9](#anfang) und [Abschnitt 5](#huepfer). |
 | Reisen zwischen Sternen | **nur langsamer als das Licht**, kein Warp, kein Sprungtor (Abschnitt 1a). |
 | Sprache | **TypeScript** für das Spiel. Die Mockups bleiben JavaScript. |
 
@@ -222,6 +268,11 @@ Stand 0.6.20 (Grünhafen 9,81 m/s²; die Flüge gerechnet ohne den Ebenenwechsel
   - **Pfeil** (Abfangjäger): Nurflügler mit Hubgebläsen und Haupttriebwerk, V-Leitwerk
   - **Hornisse** (kompakt): vier schwenkbare Gondeln, Kufen
 - Gebaut wird zuerst nur der Falke. Kranich, Pfeil und Hornisse bleiben Entwürfe. Weitere Schiffe kommen später, das Flugmodell soll dafür Werte je Schiff (Masse, Schub, Gondeln) aus Daten lesen.
+- <a id="huepfer"></a>**Der Anfang: Hüpfer und Notizbuch** (entschieden am 8. Dezember 2026, Wunsch des Spielers, noch nicht gebaut; Welt, Zahlen und Sprache dazu in [13.9](#anfang)): Das Spiel beginnt **nicht** mit dem Falken und seinen 1 900 m/s, sondern mit einem **luftdichten Cockpit für einen**, ein paar **umgebauten Feuerwerksraketen** und einem **Notizbuch**.
+  - *Startwerte* (Vorschlag, noch abzustimmen): Kapsel 180 kg mit Sitz, Luke, zwei Stunden Luft, Barometer, Thermometer und Notizbuch; zwölf umgebaute Motoren mit zusammen 60 kg Treibstoff und 1 400 m/s Ausströmgeschwindigkeit. Im Leeren sind das 1 400 · ln(240/180) ≈ **400 m/s** – genug für den Luftrand (2–6 km), nicht für eine Bahn: Die Luft frisst bei 2,8 kg/m³ das meiste, und steuern kann die Kapsel fast nicht (nur Flossen, kein Schubvektor).
+  - *Was sie nicht hat:* Karte, Autopilot, Zeitraffer über den Physik-Zeitraffer hinaus, Schwebe-Modus, Fahrwerk, Treibstoffanzeige in Delta-v. Dafür: Kompass, Höhenmesser, Luftdruck, Temperatur, das Notizbuch. Der Falke bringt später alles, was Komfort ist – die Karte, den Autopiloten, das Landen überall.
+  - *Folgen für den Code:* Das Weltraumcenter braucht eine **Fahrzeugliste** statt „Neues Schiff = Falke“ ([Abschnitt 10](#stufen), C), die Spielstände eine Fahrzeugart (Version 7), HUD und Flugmodell Werte je Fahrzeug. Das ist der Grund, warum „Der Anfang“ **vor** Stufe 7 (Module) kommen soll: Modulplätze, Sitze und Masse hängen sonst am einen Falken fest.
+  - *Wie der Falke später kommt* (Vorschlag, Frage 28): nicht durch Punkte, sondern durch ein Ereignis – die erste Bahn oder der erste große Fund lässt das Raumfahrtprogramm den Astronauten den Falken fliegen.
 - <a id="steuerung"></a>**Steuerung (Stand Stufe 2, noch zum Ausprobieren):** Standard ist nur Tastatur, wahlweise Maus als Steuerknüppel. Alle Tasten sind änderbar. Belegung siehe README. Drei Modi: Schweben (Autopilot), Flug (Pilot) und Ganzkontrolle (sechs Achsen von Hand). F bremst, G gleicht an das Ziel an, M öffnet die Karte, Notruf seit 0.6.4 als Knopf SOS. Kamera und Maus-Knüppel lassen sich je waagerecht und senkrecht umkehren (0.6.7). Hinweis: Unter Windows schließt Strg+W den Browser-Tab. Wer dort spielt, sollte „sinken“ umbelegen.
 - **Steuerung und Tasten neu ordnen** (entschieden am 7. Dezember 2026, weil Module und künftige Funktionen Tasten brauchen und fast alle Buchstaben belegt sind). Alle vier Teile wirken zusammen:
   - **Schubstufe wie KSP:** Im Flug verstellen Shift und Strg eine Schubstufe von 0 bis 100 %, die stehen bleibt. Je eine Taste setzt voll und aus. Das ist nötig für lange Brenndauern, Schub im Zeitraffer und mehrere Triebwerke. Das Schweben bleibt, wie es ist.
@@ -385,18 +436,19 @@ Jede Stufe bekommt vor dem Bauen einen eigenen, kurzen Plan.
    5. ✅ **System als Daten und Generator als Werkzeug** (neu geordnet am 7. Dezember 2026): Ein System ist reine Daten (Körper, Parameter, Seed). Dazu ein Entwickler-Panel mit Reglern, Schlössern je Parameter, einem Würfel-Knopf und der Prüfung auf unmögliche Systeme. Kein Hauptmenü, keine schematische Ansicht, kein Anmalen. Plan: [stufen/3-5-system-als-daten.md](stufen/3-5-system-als-daten.md).
 4. ✅ **Treibstoff** (7. Dezember 2026): Masse, Schub und Verbrauch in der Spec, Tank mit etwa 1 200 m/s (seit 0.6.16: 1 900 m/s), Raketengleichung, Anzeige, luftatmender Antrieb automatisch je nach Luft, Auftanken auf dem Landeplatz daheim, Einstellung für endlosen Treibstoff. Plan und Messwerte: [stufen/4-treibstoff.md](stufen/4-treibstoff.md).
 5. ✅ **Astronaut zu Fuß, mit Jetpack** (vorgezogen, 7. Dezember 2026): Ein- und Aussteigen (gelandet und im All), Gehen und Springen auf der Kugel mit Griff je nach Schwerkraft, Wände ab 0,5 m, Jetpack mit 150 m/s aus dem Schiffstank, 1. und 3. Person mit X. Feinere Detailstufen fürs Gelände wandern in Stufe 6 (dort seit 0.6.10). Plan und Stand: [stufen/5-astronaut.md](stufen/5-astronaut.md). Teil 2 (0.5.2): Astronaut als starrer Körper, der umfällt und aufsteht, Zusammenstöße mit dem Falken und zwischen Schiffen, Unterbau für mehrere Schiffe. 0.5.3: Die Triebwerke drehen sich rundum in 1 s je halbe Drehung und schieben vor, zurück, hoch und runter. Kleine Steuerdüsen mit Flammen übernehmen Seitenschub und Drehen. 0.5.4: Klappen an Flügeln und Leitwerk drehen in der Luft kostenlos, ein RCS-Knopf neben dem Navball schaltet die Steuerdüsen ab. 0.5.5: Außenflügel sitzen an den Gondeln und drehen mit (Auftrieb, Widerstand, Form), halbe Drehung in 0,5 s, auch im Schweben spürbar.
-6. **Inhalt des Standard-Systems** (das Wichtigste, in Arbeit, Plan und Stand: [stufen/6-inhalt.md](stufen/6-inhalt.md); 0.6.0: Monde und Kiesel): innen kleine Monde (Kiesel, zum Abhüpfen), außen größere Planeten (Gelände im Worker seit 0.6.27), Ringfels mit Ringen (gebaut 0.6.24), ein dichter Asteroidengürtel, Wanderer. Orte als Lockrufe, Logbuch der Orte. Tag und Nacht mit der Drehung der Planeten (gebaut in 0.6.21). **Entschieden (7. Dezember 2026):** Orte und Logbuch wandern hinter die Module. Erst geht Stufe 6 ohne sie weiter, danach kommt ein kleiner Test mit einem fest eingebauten Instrument, siehe [stufen/erkundung.md](stufen/erkundung.md) (seit 8. Dezember 2026 nach den kleinen Wünschen D und vor der Welt E, siehe „Weiterarbeiten“ in der Wunschliste). **Eingeschoben (7. Dezember 2026, 0.6.6): Planetenwerkstatt und Fernbild** vor dem Asteroidengürtel, weil alle weiteren Körper davon profitieren. Die Werkstatt ist vorerst ein Werkzeug zum Entwickeln. Später soll sie ein Editor für den Spieler werden, auch in der Live-Version, nach dem Mittelweg: Regler über die Schichten, dazu einzelne Dinge setzen (eine Kette hierhin, ein Krater dorthin), nur für das Standard-System. Das hat keine Eile. **Eingeschoben (8. Dezember 2026, 0.6.10–0.6.11): Nahansicht** vor dem Asteroidengürtel: Gleiten statt Ploppen, Detail pro Bildpunkt, schärfere Ränder (siehe [Abschnitt 6](#oberflaechen)). Danach der Gürtel (gebaut in 0.6.12), außerdem das **Weltblatt** ([13.2](#sonne)).
+6. **Inhalt des Standard-Systems** (das Wichtigste, in Arbeit, Plan und Stand: [stufen/6-inhalt.md](stufen/6-inhalt.md); 0.6.0: Monde und Kiesel): innen kleine Monde (Kiesel, zum Abhüpfen), außen größere Planeten (Gelände im Worker seit 0.6.27), Ringfels mit Ringen (gebaut 0.6.24), ein dichter Asteroidengürtel, Wanderer. Orte als Lockrufe, Logbuch der Orte. Tag und Nacht mit der Drehung der Planeten (gebaut in 0.6.21). **Entschieden (7. Dezember 2026):** Orte und Logbuch wandern hinter die Module. Erst geht Stufe 6 ohne sie weiter, danach kommt ein kleiner Test mit dem **Notizbuch des Astronauten** als erstem Instrument, siehe [stufen/erkundung.md](stufen/erkundung.md) (seit 8. Dezember 2026 nach den kleinen Wünschen D und vor der Welt E, siehe „Weiterarbeiten“ in der Wunschliste; „Der Anfang“ mit dem Hüpfer folgt dem Test und geht Stufe 7 vor, [13.9](#anfang)). **Eingeschoben (7. Dezember 2026, 0.6.6): Planetenwerkstatt und Fernbild** vor dem Asteroidengürtel, weil alle weiteren Körper davon profitieren. Die Werkstatt ist vorerst ein Werkzeug zum Entwickeln. Später soll sie ein Editor für den Spieler werden, auch in der Live-Version, nach dem Mittelweg: Regler über die Schichten, dazu einzelne Dinge setzen (eine Kette hierhin, ein Krater dorthin), nur für das Standard-System. Das hat keine Eile. **Eingeschoben (8. Dezember 2026, 0.6.10–0.6.11): Nahansicht** vor dem Asteroidengürtel: Gleiten statt Ploppen, Detail pro Bildpunkt, schärfere Ränder (siehe [Abschnitt 6](#oberflaechen)). Danach der Gürtel (gebaut in 0.6.12), außerdem das **Weltblatt** ([13.2](#sonne)).
 <a id="wunschliste"></a>
    **Wunschliste vor dem Ende der Browserversion** (vom Spieler, 8. Dezember 2026; A ist mit 0.6.28 erledigt). **Entscheidung dazu:** Stufe 7 (Module) wird wahrscheinlich der Auslöser für den Umzug ([Browser oder Godot](#godot)); die letzte Version 7.x ist dann auch die letzte Browserversion, danach ändert sich dort wenig. Darum soll die Browserversion vorher alles haben, was gut spielbar macht. Reihenfolge (entschieden 8. Dezember 2026): erst die Fehler, dann was Grundlage ist (Mobil, mehrere Flugkörper), dann die kleinen Wünsche und die Welt. Grundsatz: Was später teuer zu ändern ist (Datenmodell, Eingabe, wie viele Fahrzeuge es gibt), kommt vor die Funktionen, die darauf bauen; optimiert wird erst, wenn eine Messung es zeigt (`npm run messung`, [Abschnitt 9](#grenzen)).
 
    **Weiterarbeiten (Vorschläge vom 8. Dezember 2026, vom Spieler übernommen):**
    1. **Mobil abschließen:** die letzte Prüfung am Telefon (Grafik Mittel gegen Hoch im schnellen Tiefflug über Dünenkamm). Tablet und Telefon laufen sonst gut.
    2. **D. Kleine Wünsche:** bis auf **Ziel durch Klick auf den Körper** erledigt (Glanz 0.6.41, Weltraumhafen 0.6.43/0.6.44, Flammenfarben 0.6.44, Symbole auf der Karte 0.6.45, Schall in schwerer Luft 0.6.47).
-   3. **Erkundungs-Test** ([stufen/erkundung.md](stufen/erkundung.md)) vor E statt hinter den Modulen (Frage 27): Die Seele des Spiels ist die Neugier ([1a](#seele)), aber bis heute zieht wenig den Spieler irgendwohin. Der Namensgeber-Modus (0.6.46) ist dafür der erste Schritt und schon gebaut.
-   4. **E. Welt, gekürzt** (Frage 26): vor Stufe 7 nur Planetenschein und Wolken als Schicht (der Namensgeber-Modus ist mit 0.6.46 fertig). Kollision mit Bäumen und Steinen, äußere Planeten und Refraktion sind je eine größere Arbeit und kommen nach einem Umzug, sonst wird doppelt gebaut.
-   5. **Stufe 7, Module.**
+   3. **Erkundungs-Test** ([stufen/erkundung.md](stufen/erkundung.md)) vor E statt hinter den Modulen (Frage 27): Die Seele des Spiels ist die Neugier ([1a](#seele)), aber bis heute zieht wenig den Spieler irgendwohin. Der Namensgeber-Modus (0.6.46) ist dafür der erste Schritt und schon gebaut. **Das erste Instrument ist das Notizbuch des Astronauten** (13.9), kein fest eingebautes Modul: billiger zu bauen und näher an der Sache.
+   4. **Der Anfang: Hüpfer und Notizbuch** (Wunsch des Spielers vom 8. Dezember 2026, noch nicht gebaut; Welt in [13.9](#anfang), Fahrzeug in [Abschnitt 5](#huepfer)): Das Spiel beginnt mit einem luftdichten Cockpit, ein paar umgebauten Feuerwerksraketen und dem Notizbuch, nicht mit dem Falken. Kommt **nach** dem Erkundungs-Test (der prüft das Messen billig mit dem vorhandenen Schiff) und **vor** Stufe 7, weil Fahrzeugliste, Sitze und Modulplätze ein Datenmodell sind, das sonst doppelt gebaut würde. Offene Werte und Namen: Frage 28.
+   5. **E. Welt, gekürzt** (Frage 26): vor Stufe 7 nur Planetenschein und Wolken als Schicht (der Namensgeber-Modus ist mit 0.6.46 fertig). Kollision mit Bäumen und Steinen, äußere Planeten und Refraktion sind je eine größere Arbeit und kommen nach einem Umzug, sonst wird doppelt gebaut.
+   6. **Stufe 7, Module.**
    - **Nebenbei, nur wenn nötig:** Ferne Fahrzeuge nur auf der Bahn rechnen (C, noch offen), erst wenn die Messung oder das Spiel es zeigt.
-   - **Vor dem Weltblatt** entscheidet der Spieler die Fragen 23 bis 25 (schwere Atome, Größe der Lebewesen, Wärme für Vulkane); 15 und 16 erst, wenn E dran ist, 7 hat Zeit.
+   - **Vor dem Weltblatt** sind die Fragen 23 bis 25 beantwortet (8. Dezember 2026, [13.8](#schwerluft)); offen bleiben 3, 4, 7 und 10 (Sterne, äußere Planeten, Dichten) sowie 16 (Refraktion, erst mit E) und 28 (Werte und Name des Hüpfers).
    - **A. Fehler**
      - ✅ **Achsneigung sah nach Taumeln aus** (seit 0.6.21, behoben in 0.6.26): Das Gelände hatte seine Pole (Eiskappen, Klima) auf ±y, die Drehachse war um 22,5° dagegen gekippt, der Drehpol lag neben der Eiskappe. Jetzt wird die Oberfläche auf die Achse gelegt (Kippung, danach Drehung um die Achse). Die Landschaft samt Basis bleibt dabei, wie sie war; nur der ganze Planet liegt anders im Raum. Die Basis liegt damit auf 7,6° Süd, beim Start geht dort die Sonne gerade auf. Spielstände Version 4, ältere stellen ein gelandetes Schiff auf denselben Fleck. Dabei fiel ein Fehler in den Scheinkräften auf (ω im falschen System), den der Autopilot-Test fand.
      - ✅ **Astronaut stand nach dem Taumeln unter dem Falken auf** statt auf ihm (behoben in 0.6.28): Das Aufstehen suchte nur unter dem Schwerpunkt, 0,9 m weit. Lag er quer über der Kante des Rückens, traf der Strahl daneben, und er landete auf dem Boden darunter. Jetzt sucht es auch unter den Kugeln, die gerade aufliegen, und nimmt die höchste tragende Stelle; findet es keine, rutscht er von der Kante. Ein Test wirft ihn 24-mal auf den Rücken des Falken (`rise.test.ts`).
@@ -416,7 +468,7 @@ Jede Stufe bekommt vor dem Bauen einen eigenen, kurzen Plan.
      - ✅ **Teil 1 (0.6.31): Mannschaft, Astronauten als Flugkörper, Spielstände, Wechseln.** Der erste Falke fliegt mit Juri; weitere Namen: Valentina, Sigmund, Sally, Alexander, Mae, Thomas, Swetlana, Neil, Samantha. Astronauten draußen haben je ein eigenes Modell und rechnen weiter, auch unbeaufsichtigt (stehen, schweben, landen); im Zeitraffer drehen sie mit dem Boden oder ziehen ihre Bahn. Ü und + (englisch [ und ], der Code `BracketLeft` / `BracketRight`) wechseln zwischen allen Schiffen und Astronauten draußen; Manöverknoten bleiben bei ihrem Schiff. Spielstände Version 5 halten alle Schiffe mit Mannschaft, alle Astronauten draußen und wer gesteuert wird; ältere sind ein Falke mit Juri. Notruf nur, wenn jemand an Bord ist.
      - ✅ **Zerstörte Schiffe wie in KSP** (entschieden 8. Dezember 2026, gebaut in 0.6.32): Ob gesteuert oder nicht, die Mannschaft ist vermisst. In den Einstellungen „Vermisste kehren zurück“: an (Standard) nach 6 Stunden Spielzeit in die Basis, aus nie. In der Basis warten zu Beginn Valentina, Sigmund und Sally (mit Juri vier, wie in KSP); ein neuer Falke bekommt seinen Piloten von dort, ist dort niemand, wird jemand Neues angeworben (seit 0.6.34 entfällt der erste Falke mit Juri: alle vier beginnen in der Basis).
      - ✅ **Teil 2 (0.6.32): Ziele.** Ein Ziel ist ein Körper, eine Landestation (die Basis und die Stationen mit Tank), ein Schiff oder ein Astronaut draußen (`orbit/target.ts`). Jedes weiß, wo es zu jeder Zeit sein wird: Körper auf ihrer Bahn, Stationen und Ruhende drehen mit ihrem Körper, Fliegende ziehen eine Kepler-Bahn um ihren Körper. Damit gehen nächste Annäherung, Abgleich, Navball relativ zum Ziel und der Autopilot (nicht zu etwas am Boden) für alle. Die Kartenliste zeigt oben die anderen Flugkörper und die Stationen, dann die Körper. Die nächste Annäherung überspringt den Anfang, solange der Abstand nur wächst: zwei Flugkörper, die auseinandertreiben, treffen sich eine Bahn später, nicht „jetzt“. Grenzen: Die Vorhersage reicht etwa eine Bahn weit; ein Flugkörper als Ziel wird nur innerhalb des Einflussbereichs seines Körpers vorausgerechnet; T im Flug wählt weiter nur Körper.
-     - ✅ **Teil 3 (0.6.33): Weltraumcenter.** Ein Bildschirm im Menü (`ui/center.ts`), Knopf „Weltraumcenter“ im Start- und im Pausenmenü; die Fahrzeuge draußen bleiben, wo sie sind. Neues Schiff: Fahrzeug (zuerst nur der Falke, später mehr und selbst gebaut), Start auf dem Landeplatz oder der Startbahn, Mannschaft aus der Basis (bis zu den Sitzen; vorgewählt ist der Erste dort; „Anwerben“, solange weniger in der Basis sind, als Sitze da sind). Neue Schiffe heißen Falke, Falke 2, … Liste aller Flugkörper mit Ort und Mannschaft: hinwechseln oder bergen. Basis und Vermisste mit Rückkehrzeit. Alles mit großen Knöpfen, auch für Touch.
+     - ✅ **Teil 3 (0.6.33): Weltraumcenter.** Ein Bildschirm im Menü (`ui/center.ts`), Knopf „Weltraumcenter“ im Start- und im Pausenmenü; die Fahrzeuge draußen bleiben, wo sie sind. Neues Schiff: Fahrzeug (zuerst nur der Falke, später mehr und selbst gebaut; **mit „Der Anfang“ wird der Hüpfer das erste Fahrzeug**, Weiterarbeiten 4), Start auf dem Landeplatz oder der Startbahn, Mannschaft aus der Basis (bis zu den Sitzen; vorgewählt ist der Erste dort; „Anwerben“, solange weniger in der Basis sind, als Sitze da sind). Neue Schiffe heißen Falke, Falke 2, … Liste aller Flugkörper mit Ort und Mannschaft: hinwechseln oder bergen. Basis und Vermisste mit Rückkehrzeit. Alles mit großen Knöpfen, auch für Touch.
        - **Bergen wie in KSP** (entschieden 8. Dezember 2026, Frage 21): Was auf Grünhafen gelandet ist oder steht, lässt sich bergen: die Mannschaft geht in die Basis, das Schiff ist weg. Was beim Start auf dem Platz steht (40 m), wird geborgen. Wird das Gesteuerte geborgen, ist nichts mehr gesteuert, und das Spiel geht erst im Weltraumcenter weiter. Im Weltraumcenter läuft die Zeit weiter wie in KSP (seit 0.6.35, in Echtzeit; Zeitraffer dort noch nicht), im Pausenmenü steht sie.
        - ✅ **Ohne Pflichtschiff, Start im Weltraumcenter, Menü nach einem Verlust** (gewünscht 8. Dezember 2026, gebaut in 0.6.34): Das Spiel braucht kein Schiff mehr; in 0.6.33 hielt es eins fest, weil der Code an „dem geflogenen Schiff“ hing, ein Spielgrund war das nie. Ein neues Spiel beginnt im Weltraumcenter, ohne Schiff, alle vier in der Basis (Frage 22). Nach einem Notruf (Mannschaft in die Basis, Schiff geborgen; zu Fuß der Astronaut), einem zerstörten Schiff oder einem verlorenen Astronauten ohne Schiff fragt ein Menü: neue Runde mit dem Falken (auf dem Startplatz des alten, mit dessen Mannschaft, wenn sie in der Basis ist), zum nächsten steuerbaren Flugkörper (Schiff mit Pilot oder Astronaut, vom Ort des Verlusts aus) oder ins Weltraumcenter. Einstellung „Nach Notruf oder Absturz gleich neu starten“ (Standard aus) überspringt das Menü. Ein Astronaut kann ohne Schiff draußen sein. Spielstände Version 6 halten auch „kein Schiff“.
      - **Der Astronaut als Flugkörper:** Seit 0.6.31 gleich mit den Schiffen: Karte, Zeitraffer, Bezugssystem, Spielstände, Wechseln; seit 0.6.32 auch als Ziel. Noch anders: keine Manöverknoten (Jetpack mit 150 m/s), kein Autopilot.
@@ -450,7 +502,7 @@ Jede Stufe bekommt vor dem Bauen einen eigenen, kurzen Plan.
 - Screenshots der Ansichten entstehen automatisch mit Chrome ohne Fenster (Playwright; bei den Mockups noch Puppeteer). Für Planeten macht `scripts/werkstatt.mjs` Bildblätter samt Messwerten.
 - Leistung wird mit Chrome **mit echter Grafikkarte** und ohne 60-Hz-Bremse gemessen (`--disable-gpu-vsync --disable-frame-rate-limit`), sonst zeigen alle Szenen nur 60 fps. Maßstab ist die Zeit pro Bild, auch die der langsamsten 5 %. Der MacBook Air wird warm und drosselt, und andere Programme laufen mit: Werte von verschiedenen Tageszeiten sind nicht vergleichbar. Vergleiche deshalb immer **im Wechsel** mit dem alten Stand (alter Commit in einem Worktree, abwechselnd gemessen).
 - **Bei jeder Version `npm run messung`** (etwa 2 min, Chrome mit Fenster): Start, Abstieg und Tiefflug, Ergebnis in `messungen/`, Vergleich mit der vorigen Version. Ein Rückschritt wird vor dem Deploy erklärt oder behoben. Zahlen nur vom selben Rechner vergleichen. Die Zahlen hängen stark davon ab, was der Rechner sonst tut (0.6.28 unter Last: alles doppelt so langsam, die alte Version im selben Moment ebenso). Bei einem Rückschritt deshalb die vorige Version gleich danach messen (`git worktree` auf den letzten Commit); eine Messung unter Last bekommt einen `hinweis` und `ausgelassen_beim_vergleich`.
-- **Nach jedem Update dieses Dokuments gegenlesen** (Wunsch des Spielers, 8. Dezember 2026, gilt ab 0.6.47): Passen Entscheidungen, Tabellen, Fragen und Wunschlisten noch zum gebauten Stand? Widersprüche werden aufgehoben, veraltete Zusätze gestrichen, erledigte Punkte abgehakt, und der Stand oben wird fortgeschrieben. Was dabei auffiel, wird an der Stelle vermerkt (in 0.6.47: „Ziel per Klick" trug noch die längst entschiedene „offene Frage 14", und der Name „Kopernikus" galt noch als „nicht ganz fest", obwohl er seit 0.6.18 der Standard ist).
+- **Nach jedem Update dieses Dokuments gegenlesen** (Wunsch des Spielers, 8. Dezember 2026, gilt ab 0.6.47): Passen Entscheidungen, Tabellen, Fragen und Wunschlisten noch zum gebauten Stand? Widersprüche werden aufgehoben, veraltete Zusätze gestrichen, erledigte Punkte abgehakt, und der Stand oben wird fortgeschrieben. Was dabei auffiel, wird an der Stelle vermerkt (in 0.6.47: „Ziel per Klick" trug noch die längst entschiedene „offene Frage 14", und der Name „Kopernikus" galt noch als „nicht ganz fest", obwohl er seit 0.6.18 der Standard ist; am 8. Dezember 2026 beim Erweitern um [1b](#ist) und [13.9](#anfang): „Vor dem Weltblatt entscheidet der Spieler die Fragen 23 bis 25“ war überholt, sie sind seit [13.8](#schwerluft) beantwortet, und in Abschnitt 10, C stand noch „zuerst nur der Falke“).
 - **„Deployed und live"** wird nur gesagt, wenn es am Server geprüft ist: Live-Datei, Version, Commit und HTTP-Status (Wunsch des Spielers, 8. Dezember 2026).
 
 <a id="fragen"></a>
@@ -458,7 +510,7 @@ Jede Stufe bekommt vor dem Bauen einen eigenen, kurzen Plan.
 
 | # | Frage | Stand |
 |---|---|---|
-| 1 | Was wächst am meisten: Können, Schiff oder Wissen? | Vorschlag: Können führt, das Schiff wächst mit, Wissen als Lockruf. Seit 7. Dezember 2026 schalten Funde passende Module frei, also treibt Wissen das Schiff. Neuer Vorschlag: „Können bringt dich hin, Wissen schaltet frei, das Schiff wächst mit.“ Noch nicht endgültig entschieden. |
+| 1 | Was wächst am meisten: Können, Schiff oder Wissen? | Vorschlag: Können führt, das Schiff wächst mit, Wissen als Lockruf. Seit 7. Dezember 2026 schalten Funde passende Module frei, also treibt Wissen das Schiff. Neuer Vorschlag: „Können bringt dich hin, Wissen schaltet frei, das Schiff wächst mit.“ Noch nicht endgültig entschieden. **Stand 8. Dezember 2026:** Wissen schaltet keine Macht mehr frei, sondern **Instrumente** ([1b](#frontier), [stufen/erkundung.md](stufen/erkundung.md)); das Schiff wächst mit der **Geschichte der Raumfahrt** (Hüpfer → Falke, [13.9](#anfang)), nicht mit Punkten. Damit lautet die Fassung: „Können bringt dich hin, Wissen öffnet die Augen, das Schiff wächst mit der Zeit.“ |
 | 2 | Wie groß ist der Tank? | 1 900 m/s seit 8. Dezember 2026 (vorher 1 200 m/s), siehe Frage 11; ~450 m/s wäre „knapp ein Nachbarplanet“, ~750 m/s „hin und zurück“ |
 | 3 | Was kostet die Reise zu anderen Sternen, damit die Entfernung zählt? | offen: kein Rückweg, nur das Mitgenommene, die Heimat verändert sich. Mit c = 300 km/s und Zeitdehnung (Abschnitt 13.1) bekommt „die Heimat verändert sich“ eine physikalische Grundlage. |
 | 4 | Wie reist man zu anderen Sternen, langsamer als das Licht? | offen; erst wenn das Standard-System spielbar ist |
@@ -484,7 +536,9 @@ Jede Stufe bekommt vor dem Bauen einen eigenen, kurzen Plan.
 | 24 | Wie groß sind die Lebewesen und die Astronauten, wenn alles 8-mal so schwer ist? | **erledigt mit Frage 23 (8. Dezember 2026): sie bleiben, wie sie sind** – ohne 8-fach schwere Atome gibt es keinen Grund für kleinere Lebewesen ([13.8](#schwerluft)) |
 | 25 | Woher hat Grünhafen die Wärme für Vulkane, die die Luft nachliefern? | **beantwortet (8. Dezember 2026):** Bildungswärme bei junger Oberfläche oder Radioaktivität 10–30× Kruste bei alter (0,07–0,2 W/m², Dosis 7–17 mSv/a); die Gezeiten tragen kaum, seit Kiesel mit der Drehung läuft, von der Sonne kommt nichts ([13.8](#schwerluft)) |
 | 26 | Kommt die ganze Wunschliste E vor Stufe 7, oder nur ein Teil? | **entschieden 8. Dezember 2026 (Vorschlag übernommen):** vor Stufe 7 nur Namensgeber-Modus, Planetenschein und Wolken als Schicht. Kollision mit Bäumen und Steinen, äußere Planeten und Refraktion sind je eine größere Arbeit und kämen nach einem Umzug ([Browser oder Godot](#godot)) doppelt |
-| 27 | Kommt der kleine Erkundungs-Test ([stufen/erkundung.md](stufen/erkundung.md)) vor E statt hinter die Module? | **entschieden 8. Dezember 2026 (Vorschlag übernommen): ja.** Die Seele des Spiels ist die Neugier ([1a](#seele)), aber bis heute zieht wenig den Spieler irgendwohin. Passt zum Namensgeber-Modus |
+| 27 | Kommt der kleine Erkundungs-Test ([stufen/erkundung.md](stufen/erkundung.md)) vor E statt hinter die Module? | **entschieden 8. Dezember 2026 (Vorschlag übernommen): ja.** Die Seele des Spiels ist die Neugier ([1a](#seele)), aber bis heute zieht wenig den Spieler irgendwohin. Passt zum Namensgeber-Modus. Erstes Instrument ist das Notizbuch |
+| 28 | Mit welchem Fahrzeug beginnt ein neues Spiel? | **entschieden 8. Dezember 2026 (Wunsch des Spielers): nicht mit dem Falken**, sondern mit einem luftdichten Cockpit, ein paar umgebauten Feuerwerksraketen und einem Notizbuch ([13.9](#anfang), [Abschnitt 5](#huepfer)). **Offen:** Name des Fahrzeugs („Hüpfer“ ist ein Vorschlag), die Startwerte, wie der Falke später verfügbar wird (erster Fund? erste Bahn? steht im Weltraumcenter bereit?) und ob es zwischen beiden noch ein drittes Fahrzeug gibt |
+| 29 | In welcher Sprache spricht das Spiel über seine Welt? | **entschieden 8. Dezember 2026 (Wunsch des Spielers): von innen.** Die Leute kennen nur dieses Universum; kein Vergleich mit einem anderen, nie „Erde“, nie „bei uns“, kein Verwundern über die eigene Schwere. Funde sind die **ersten** dieser Welt und staunen über das Eigene („Es gibt sehr schwere Teilchen in unserer Luft“), Namen beschreiben, was man sieht (Schwerluft, Steinwärme, der hängende Mond). Maße bleiben m, s, kg, K. Stilregel in [13.9](#anfang) |
 
 <a id="weltenbau"></a>
 ## 13. Weltenbau: Gesetze dieses Universums
@@ -575,6 +629,7 @@ Entschieden am 8. Dezember 2026.
 - **Was die Physik dazu beiträgt:** Eine Umlaufbahn kostet nur 250 m/s, eine Rakete braucht kaum mehr Treibstoff als ihr eigenes Gewicht. Raumfahrt braucht hier keine riesige Industrie, keine langen Lieferketten und keine Massenfertigung; eine kleine, geschickte Gesellschaft schafft sie. Rohstoffe liegen auf den Monden, im Gürtel und in den Ringen und sind billig zu erreichen. Abbau und schmutzige Arbeit können den Planeten verlassen.
 - **Was die Fläche verlangt:** 400 km² Land tragen ohne Zufuhr eher Zehntausende als Millionen. Eine kleine Bevölkerung ist Voraussetzung, keine Wahl.
 - Welche Ordnung so eine Gesellschaft hat (der Spieler denkt an Syndikalismus, also Betriebe in der Hand der Arbeitenden), legt die Physik nicht fest. Klein, verteilt, ohne lange Lieferketten: Damit kommen mehrere Ordnungen gut aus. Das ist eine Frage der Geschichte, nicht der Gesetze dieser Welt.
+- **Die Raumfahrt ist jung und die Wissenschaft jünger** (8. Dezember 2026, [13.9](#anfang)): Weil eine Bahn nur 250 m/s kostet und ein Bündel Feuerwerksraketen sie fast schafft, fliegen sie, **bevor** sie verstehen. Raketenbau ist Handwerk wie Segeln: Kessel, Treibladung, Erfahrung, Tabellen. Von Zehntausenden fliegen ein paar Dutzend, und von denen hält einer ein Notizbuch. Die Physik ist unfertig, und das ist keine Schwäche der Welt, sondern die Stelle, an der der Spieler anfängt.
 
 <a id="luft"></a>
 ### 13.6 Luft und Schnee
@@ -698,4 +753,50 @@ Durchgerechnet am 8. Dezember 2026 (Version 0.6.40) auf den Zahlen von Koperniku
 **Was das für die Fragen 23–25 heißt:** Frage 23 (alle Atome 8-mal schwerer) wird **nicht gebraucht**; Frage 24 (Größe der Lebewesen) bleibt, wie sie ist; Frage 25 (Wärme) ist beantwortet: Bildungswärme bei junger Oberfläche **oder** Radioaktivität 10–30× Kruste bei alter – beides zusammen trägt, die Gezeiten tragen kaum.
 
 **Gebaut in 0.6.40:** Kiesels Bahn `i = π`, Phase gespiegelt (`2π − 1,2`), damit er auf demselben Fleck startet; `day: 'locked'` dreht ihn automatisch richtig herum; Test in `src/physics/spin.test.ts`. `scaleHeight` bleibt 450·k. **Offen:** Druck und Dichte der Luft (Vorschlag 0,3 bar, ρ 2,8 kg/m³), O₂-Anteil, Feldstärke, Radontäler, das Weltblatt.
+
+<a id="anfang"></a>
+### 13.9 Der Anfang: junge Raumfahrt, Wissenschaft von innen
+
+Entschieden am 8. Dezember 2026 (Wunsch des Spielers), auf den Zahlen von Kopernikus. Folgen für den Plan: [Abschnitt 5](#huepfer), Fragen 28 und 29.
+
+**Die Entscheidung.** Das Spiel beginnt nicht mit dem Falken und seinen 1 900 m/s, sondern mit einem **luftdichten Cockpit für einen**, ein paar **umgebauten Feuerwerksraketen** und einem **Notizbuch**. Und die Wissenschaft dieser Welt ist früher als ihre Raumfahrt: **Sie fliegen, bevor sie verstehen.** Die Leute auf Grünhafen kennen nur *dieses* Universum. Sie können sich nicht wundern, dass es anders wäre als ein anderes; wundern kann sie nur ihre eigene Welt.
+
+**Warum das aus den Gesetzen folgt.** Eine Umlaufbahn dicht über Grünhafen kostet 250 m/s, das Entkommen 353 m/s. Ein Bündel umgebauter Feuerwerksraketen kommt rechnerisch in diese Nähe: Kapsel 180 kg, 60 kg Treibstoff, Ausströmgeschwindigkeit 1 400 m/s ergeben 1 400 · ln(240/180) ≈ **400 m/s** im Leeren. Dass daraus trotzdem keine Bahn wird, liegt an der Luft und an der fehlenden Steuerung – nicht am Impuls. Raumfahrt braucht hier also keine Industrie, keine Lieferketten, keine Massenfertigung ([13.5](#gesellschaft)) – und wer sie so billig haben kann, hat sie früh und mit wenig Theorie. Auch Ballons tragen weit: Bei 2,8 kg/m³ hebt die Luft mehr als doppelt so viel wie bei uns, ein Ballon steigt fast bis an den Rand der Luft. Die ersten Höhen dieser Welt kamen nicht mit Raketen.
+
+**Der Gegner ist die Luft, nicht die Schwerkraft.** Bei 2,8 kg/m³ (Vorschlag, [13.8](#schwerluft)) ist der Staudruck bei 250 m/s fast 0,9 bar: Die Luft ist bei Bahngeschwindigkeit eine Wand. Darum fliegt der Anfang **Hüpfer** von 2 bis 6 km, und darum hat der Falke später 1 900 m/s für Strecken, die ideal 750 m/s kosten. Die Raumfahrt dieser Welt ist eine Geschichte über Luft, nicht über Gravitation – das ist der Unterschied zu KSP, wo die Schwerkraft der Gegner ist und die Luft oft nur eine Randnotiz.
+
+**Die Umkehrung: Handwerk vor Lehrbuch.** Ihre Raketentechnik ist wie die Navigation der Polynesier ([1a](#seele)): Erfahrung, Tabellen, Weitergabe, kein Lehrbuch. Man weiß, *dass* es geht, und lange nicht, *warum*.
+
+| Sie wissen (gemessen, mit Handwerkszeug) | Sie vermuten (halb richtig) | Niemand weiß es |
+|---|---|---|
+| Der Tag dauert 20 Minuten, die Sonne geht im Westen auf | Die Luft wird oben kalt, weil die Berge sie kühlen (richtig ist die Abkühlung beim Aufsteigen, [13.6](#luft)) | Warum die Sonne leuchtet, ohne Brennstoff zu verlieren ([13.2](#sonne)) |
+| Der Schall läuft 120 m/s (mit dem Echo gemessen); er ist ihr Maß für Tempo | Der Mond steht schief, weil er an Grünhafen „hängt“ (richtig: gebundene Drehung, aber niemand rechnet es nach) | Dass die Luft aus **einem** sehr schweren Gas besteht |
+| Schnee ab etwa 450 m, Gipfel um 600 m | Der Boden ist warm, weil er „reift“ (richtig: Bildungswärme und Radioaktivität, [13.8](#schwerluft)) | Dass der Mond langsam fällt ([13.8](#schwerluft)) |
+| Bahnen als Handwerk: Tabellen für Startfenster, Anflugwinkel, Treibstoff | Sterne sind Löcher in einer Hülle | Was die Kruste strahlt und warum |
+
+**Die Sprache der Funde (Stilregel, entschieden).** Alle Texte – Logbuch, Meldungen, Schiffscomputer, Namen – sprechen **von innen**:
+
+- Kein Vergleich mit einem anderen Universum, nie „Erde“, nie „bei uns“, nie „anders als normal“. Auch nicht „diese Teilchen sind übelst schwer“, sondern die Verwunderung, die hier möglich ist: **„Es gibt sehr schwere Teilchen in unserer Luft?“**
+- Namen beschreiben, was man sieht und fühlt: Schwerluft, Steinwärme, der hängende Mond, die schnellen Tage, der Rückwärtsplanet.
+- Maße bleiben m, s, kg, K. Einheiten sind Werkzeug, keine Herkunft.
+- Das HUD darf „Mach 2,0“ sagen, weil der Spieler das kennt; die Leute dieser Welt sagen „dreifach Schall“.
+- Die **Simulation bleibt ehrlich** und rechnet mit den heutigen Zahlen. Nur die *Texte* sind früh, und die Instrumente sind es auch.
+
+**Das Notizbuch ist das erste Instrument.** Kein Modul, kein Schiffsteil, sondern ein Heft, das der Astronaut mitnimmt. Seiten entstehen aus Beobachtungen: Höhe, Druck, Temperatur, was man sieht, was man daraus schließt. Die ersten Einträge sind banal („in 3 km ist die Luft halb so dicht“), die letzten erschüttern die Welt („der Mond fällt“, „die Sonne verbrennt nichts“). Es ist damit der Anfang des Logbuchs aus [stufen/erkundung.md](stufen/erkundung.md) und der Ort, an dem Wissen zu besseren Instrumenten führt: Wer die Luft versteht, baut ein besseres Barometer; wer die Strahlung sieht, baut ein Zählrohr.
+
+**Die Fahrzeuge dieser Welt** (Vorschlag, Name offen, Frage 28):
+
+| Fahrzeug | Was es kann | Was es nicht kann |
+|---|---|---|
+| **Hüpfer** (Anfang) | Kapsel, Feuerwerk, Flossen; 2–6 km hoch, zurück per Fallschirm; Barometer, Thermometer, Notizbuch | Karte, Autopilot, Schweben, Fahrwerk, richtiges Steuern |
+| **Falke** (später) | 1 900 m/s, Flügel, VTOL, Karte, Autopilot, Landen überall | bauen: Er ist das Schiff, das man bekommt |
+
+**Folgen fürs Spiel (noch nichts gebaut):**
+
+- Ein neues Spiel beginnt im Weltraumcenter (Frage 22) – dort steht als erstes Fahrzeug der **Hüpfer**, nicht der Falke. Das braucht eine Fahrzeugliste, eine Fahrzeugart im Spielstand (Version 7) und Werte je Fahrzeug im Flugmodell ([Abschnitt 5](#huepfer)).
+- HUD und Instrumente hängen am Fahrzeug: Der Hüpfer hat keinen Kartenknopf, keinen Autopiloten und keinen Schwebemodus.
+- Der **Erkundungs-Test** ([stufen/erkundung.md](stufen/erkundung.md)) läuft zuerst billig mit dem Falken und dem Notizbuch; **„Der Anfang“** (Hüpfer, Fahrzeugliste, Startfahrzeug) kommt danach und **vor** Stufe 7.
+- Der Falke kommt nicht durch Punkte, sondern durch ein Ereignis: die erste Bahn oder der erste große Fund. Das ist eine inhaltliche Stufe, kein Grind ([1b](#frontier)).
+
+
 
