@@ -227,8 +227,8 @@ export class Menu {
       check('Begrenzter Treibstoff', s.limitedFuel, (v) => (s.limitedFuel = v)),
       el('p', {
         className: 'note',
-        textContent: 'Der Tank des Falken reicht für etwa 1 200 m/s mit der Rakete. In der Luft atmen die Triebwerke und sind etwa zehnmal sparsamer, '
-          + 'aber nur so stark, wie die Luft trägt. Aufgetankt wird gelandet auf dem Landeplatz daheim. Leer: Notruf.',
+        textContent: 'Der Tank des Falken reicht für etwa 1 900 m/s mit der Rakete. In der Luft atmen die Triebwerke und sind etwa zehnmal sparsamer, '
+          + 'aber nur so stark, wie die Luft trägt. Aufgetankt wird gelandet auf einer Landestation mit Tank: daheim und auf einigen anderen Planeten. Leer: Notruf.',
       }),
       check('Entwickler-Panel', s.devPanel, (v) => (s.devPanel = v)),
       el('p', {

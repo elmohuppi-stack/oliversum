@@ -175,6 +175,10 @@ export function checkSystem(data: SystemData): Report {
       const gap = orbitGap(ob, orbitAt(o));
       if (gap < d.radius + e.radius + top + (o.atmosphere ? o.atmosphere.top * k : 0)) {
         err(b.id, `${b.name} und ${o.name} kreisen so dicht, dass sie zusammenstoßen.`);
+      } else if (gap < d.soi + e.soi && b.g >= 2 && o.g >= 2) {
+        // two planets whose spheres overlap: in a high orbit around one, the other pulls about as hard (no
+        // patched conics can get that right); small bodies (moons of the belt, the comet) only pass
+        err(b.id, `Die Einflussbereiche von ${b.name} und ${o.name} überlappen (Bahnen ${fmt(gap)} auseinander, nötig ${fmt(d.soi + e.soi)}). Weiter auseinander legen.`);
       } else if (gap < d.soi + e.soi) {
         info(b.id, `Die Einflussbereiche von ${b.name} und ${o.name} überlappen; dort zieht der relativ nähere Körper.`);
       }

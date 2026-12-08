@@ -127,8 +127,10 @@ export function buildBody(b: BodyData, k: number, sunDir: Dir = toStarFrom(b.orb
     atmosphere,
     pad,
     padHeight,
-    padRadius: b.base ? 15 : 0,
-    padTop: b.base ? 0.9 : 0,
+    padRadius: b.base || b.station ? 15 : 0,
+    padTop: b.base || b.station ? 0.9 : 0,
+    refuel: b.base || !!b.station,
+    station: !b.base && !!b.station,
     runway,
     height,
     color: (d, h, slope) => r.color(d, h / k, slope, angDist(d, pad, radius)),
@@ -172,7 +174,7 @@ export function buildSystem(data: SystemData): StarSystem {
   const sunGm = data.star.g * sunRadius * sunRadius;
   const sunDef: PlanetDef = {
     id: 'sun', name: data.star.name, kind: 'Stern', radius: sunRadius, g: data.star.g, gm: sunGm, seaLevel: null, liquid: 'water',
-    soi: Infinity, atmosphere: null, pad: { x: 0, y: 1, z: 0 }, padHeight: 0, padRadius: 0, padTop: 0, runway: null,
+    soi: Infinity, atmosphere: null, pad: { x: 0, y: 1, z: 0 }, padHeight: 0, padRadius: 0, padTop: 0, refuel: false, station: false, runway: null,
     height: () => 0, color: () => [1, 0.8, 0.4], forest: () => -1, star: true,
   };
   const sun: Body = { def: sunDef, orbit: null, parent: null, position: new Vector3(), velocity: new Vector3() };

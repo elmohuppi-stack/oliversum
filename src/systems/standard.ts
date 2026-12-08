@@ -37,17 +37,17 @@ export const STANDARD: SystemData = {
     },
     {
       id: 'glut', name: 'Glutstein', kind: 'Vulkanplanet', type: 'vulkan', seed: 20, radius: 1100, g: 7,
-      orbit: { a: 20000, phase: HOME_PHASE + 0.35 }, seaLevel: 0, liquid: 'lava', base: false, params: {},
+      orbit: { a: 18000, phase: HOME_PHASE + 0.35 }, seaLevel: 0, liquid: 'lava', base: false, params: {},
       atmosphere: { color: 0xd9894a, sunset: 0xff5a2a, scale: 1.12, scaleHeight: 300, top: 1400, drag: 0.08, zenith: 0x2a1a14, horizon: 0x7a5040, fog: 0x5a4034 },
     },
     {
       id: 'duene', name: 'Dünenkamm', kind: 'Wüstenplanet', type: 'wueste', seed: 30, radius: 2000, g: 6,
-      orbit: { a: 62000, phase: HOME_PHASE + 0.65 }, seaLevel: null, base: false, params: {},
+      orbit: { a: 88000, phase: HOME_PHASE + 0.65 }, seaLevel: null, base: false, station: true, params: {},
       atmosphere: { color: 0xe8b07a, sunset: 0xff8a5a, scale: 1.08, scaleHeight: 350, top: 1600, drag: 0.03, zenith: 0x6a4a3a, horizon: 0xe0b890, fog: 0xd8b090 },
     },
     {
       id: 'frost', name: 'Frostkern', kind: 'Eisplanet', type: 'eis', seed: 40, radius: 1700, g: 4,
-      orbit: { a: 82000, phase: HOME_PHASE - 0.25 }, seaLevel: null, base: false, params: {},
+      orbit: { a: 148000, phase: HOME_PHASE - 0.25 }, seaLevel: null, base: false, station: true, params: {},
       atmosphere: null,
     },
     {
@@ -57,19 +57,20 @@ export const STANDARD: SystemData = {
       atmosphere: null,
     },
     {
-      // the comet: from near Glutstein (23 km) out past Frostkern (113 km), tilted 20°, once in 78 min.
-      // The periapsis lies on the node, which keeps it at least 14 km off Grünhafen's orbit and 3 km off
+      // the comet: from near Glutstein (23 km) out between Dünenkamm and Frostkern (113 km), tilted 29°, once in 78 min.
+      // The periapsis lies on the node; the tilt keeps it 19 km over Grünhafen's orbit and 20 km over
+      // Dünenkamm's where it crosses them (outside the inner three quarters of their spheres), 5 km off
       // Glutstein's. It starts 53 km out, 7 minutes before the periapsis, falling in: the tail is just waking up.
       id: 'wanderer', name: 'Wanderer', kind: 'Komet', type: 'komet', seed: 60, radius: 300, g: 0.1,
-      orbit: { a: 68000, e: 0.66, i: 0.35, node: HOME_PHASE + 1.0, peri: 0, phase: HOME_PHASE + 1.0 - 0.6 },
+      orbit: { a: 68000, e: 0.66, i: 0.5, node: HOME_PHASE + 1.0, peri: 0, phase: HOME_PHASE + 1.0 - 0.6 },
       seaLevel: null, base: false, params: {}, atmosphere: null,
     },
   ],
 };
 
 // ---------- the asteroid belt (decided 7.12.2026, see stufen/6-inhalt.md, Teil 4) ----------
-/** the belt lies outside Frostkern's sphere of influence (to 99 km), from BELT_IN to BELT_OUT (Groß metres) */
-export const BELT_IN = 100000, BELT_OUT = 110000;
+/** the belt lies outside Frostkern's sphere of influence (to 179 km), from BELT_IN to BELT_OUT (Groß metres) */
+export const BELT_IN = 183000, BELT_OUT = 193000;
 /** Kiesel's density: the gravity grows with the radius, 0.4 m/s² at 550 m */
 export const beltG = (radius: number) => (0.4 * radius) / 550;
 

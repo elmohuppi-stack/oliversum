@@ -32,6 +32,8 @@ export interface BodyData {
   liquid?: 'water' | 'lava';
   /** the home planet with the base, the runway and repairs; exactly one body has it */
   base: boolean;
+  /** a landing station with a tank (pad and fuel, no runway, no repairs) */
+  station?: boolean;
   /** shape of the surface; missing values take the archetype's defaults */
   params: Record<string, number>;
   /**

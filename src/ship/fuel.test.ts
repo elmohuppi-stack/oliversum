@@ -31,9 +31,9 @@ function hovering(p: PlanetDef): ShipState {
 const frost = () => allPlanets('gross').find((p) => p.id === 'frost')!;
 
 describe('fuel', () => {
-  it('a full tank holds about 1 200 m/s with the rocket', () => {
-    expect(deltaV(FALKE, FALKE.fuelMass)).toBeGreaterThan(1190);
-    expect(deltaV(FALKE, FALKE.fuelMass)).toBeLessThan(1210);
+  it('a full tank holds about 1 900 m/s with the rocket', () => {
+    expect(deltaV(FALKE, FALKE.fuelMass)).toBeGreaterThan(1890);
+    expect(deltaV(FALKE, FALKE.fuelMass)).toBeLessThan(1910);
     expect(deltaV(FALKE, 0)).toBe(0);
   });
 
@@ -52,8 +52,8 @@ describe('fuel', () => {
       empty += ev.filter((e) => e.type === 'empty').length;
     }
     const dv = s.vel.distanceTo(v0);
-    expect(dv).toBeGreaterThan(1180);
-    expect(dv).toBeLessThan(1215);
+    expect(dv).toBeGreaterThan(1880);
+    expect(dv).toBeLessThan(1915);
     expect(firstAccel).toBeCloseTo(FALKE.mainAccel, 1);
     expect(lastAccel / firstAccel).toBeCloseTo(lightness(FALKE, 0), 1);
     expect(empty).toBe(1);
@@ -77,7 +77,7 @@ describe('fuel', () => {
     expect(ice.air).toBe(0);
     // Frostkern pulls with 4 m/s² instead of 9, and still the rocket burns far more
     expect(ice.used).toBeGreaterThan(home.used * 3);
-    expect(ice.used).toBeGreaterThan(0.2);
+    expect(ice.used).toBeGreaterThan(0.12);
   });
 
   it('high up the air carries less, and the rocket takes over', () => {

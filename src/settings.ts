@@ -54,7 +54,7 @@ export const defaultSettings = (): Settings => ({
   music: true,
   musicVolume: 0.35,
   bindings: { ...DEFAULT_BINDINGS },
-  planetSize: 'gross',
+  planetSize: 'test',
   showNavball: true,
   showHints: false,
   cameraMode: 'chase',

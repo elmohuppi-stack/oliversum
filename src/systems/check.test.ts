@@ -20,7 +20,7 @@ describe('checking a system', () => {
     expect(by('home').hohmannDv).toBeNull();
     expect(by('duene').hohmannDv!).toBeGreaterThan(365);
     expect(by('duene').hohmannDv!).toBeLessThan(378);
-    expect(by('duene').hohmannTime! / 60).toBeCloseTo(26, 0);
+    expect(by('duene').hohmannTime! / 60).toBeCloseTo(36.5, 0);
     expect(by('home').seaShare).toBeGreaterThan(0.1);
     expect(by('frost').seaShare).toBe(0);
   });
@@ -35,7 +35,7 @@ describe('checking a system', () => {
     expect(by('duene').hohmannDv!).toBeLessThan(587);
     expect(by('frost').hohmannDv!).toBeCloseTo(523, -1);
     expect(by('glut').hohmannDv!).toBeCloseTo(539, -1);
-    expect(by('duene').hohmannTime! / 60).toBeCloseTo(41, 0);
+    expect(by('duene').hohmannTime! / 60).toBeCloseTo(57, 0);
   });
 
   it('warns about low gravity, but builds', () => {

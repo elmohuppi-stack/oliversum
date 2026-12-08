@@ -58,6 +58,10 @@ export interface PlanetDef {
   padHeight: number;
   padRadius: number;
   padTop: number;
+  /** a tank on the pad (the base, or a landing station): landed on it, the ship fills up */
+  refuel: boolean;
+  /** only a landing station (pad and tanks), not the whole base */
+  station: boolean;
   /** runway next to the base, or null */
   runway: Runway | null;
   /** terrain height over the base radius in the unit direction d */

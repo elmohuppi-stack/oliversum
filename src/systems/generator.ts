@@ -179,6 +179,7 @@ export function generate(opts: GenerateOptions): Generated {
     });
     uniqueNames(data, locks);
     chooseHome(data, locks);
+    spread(data, locks);
     data.bodies.push(...moons);
   };
 
@@ -192,6 +193,35 @@ export function generate(opts: GenerateOptions): Generated {
     report = checkSystem(data);
   }
   return { data, report, attempts };
+}
+
+/**
+ * Pushes free orbits outwards until no two planets' spheres of influence overlap (6 % to spare). A
+ * sphere grows with the orbit, by a fixed share for each planet: (gm / gm of the star)^0.4.
+ */
+function spread(data: SystemData, locks: Locks) {
+  const starGm = data.star.g * data.star.radius ** 2;
+  const share = (b: BodyData) => Math.pow((b.g * b.radius ** 2) / starGm, 0.4);
+  // everything on a nearly round orbit around the star is in the way (the belt too); the comet passes
+  const round_ = (b: BodyData) => !b.parent && (b.orbit.e ?? 0) < 0.1;
+  const all = data.bodies.filter(round_).sort((x, y) => x.orbit.a - y.orbit.a);
+  const placed = all.filter((b) => locks.has(`${b.id}.orbit`) || b.type === 'brocken');
+  const clear = (b: BodyData, a: number, o: BodyData) => {
+    const sb = share(b), so = share(o);
+    return a > o.orbit.a ? a * (1 - sb) >= o.orbit.a * (1 + so) * 1.06 : a * (1 + sb) * 1.06 <= o.orbit.a * (1 - so);
+  };
+  for (const b of all) {
+    if (placed.includes(b)) continue;
+    let a = b.orbit.a;
+    // outwards past whatever is in the way, until it is clear of all placed so far
+    for (let guard = 0; guard < 50; guard++) {
+      const hit = placed.find((o) => !clear(b, a, o));
+      if (!hit) break;
+      a = Math.max(a, (hit.orbit.a * (1 + share(hit)) * 1.07) / Math.max(0.2, 1 - share(b)));
+    }
+    b.orbit.a = round(a, 100);
+    placed.push(b);
+  }
 }
 
 /** two bodies with the same drawn name: the later ones get II, III … */

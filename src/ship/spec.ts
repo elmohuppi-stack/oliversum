@@ -90,11 +90,12 @@ export interface ShipSpec {
 
 export const FALKE: ShipSpec = {
   name: 'Falke',
-  // 1 200 m/s with the rocket: 320 s · g0 · ln(14 660 / 10 000). Generous on purpose (7.12.2026), tuned while playing.
+  // 1 900 m/s with the rocket: 507 s · g0 · ln(14 660 / 10 000). Raised from 1 200 m/s (isp 320) on 8.12.2026 for
+  // the size „Test“, by a better engine rather than more fuel: mass and handling stay as they were.
   dryMass: 10000,
   fuelMass: 4660,
-  isp: 320,
-  ispAir: 3200,
+  isp: 507,
+  ispAir: 5070,
   hoverAccel: 22,
   hoverSpeed: 40,
   climbSpeed: 14,

@@ -778,7 +778,8 @@ async function start() {
         sound.beep('land');
         const dist = angDist(ship.pos.clone().normalize(), planet.pad, planet.radius);
         const onPad = dist < planet.padRadius;
-        if (onPad && ship.hull < HULL_MAX) {
+        if (onPad && planet.station) hud.toast(`Gelandet an der Landestation von ${planet.name}${ship.fuel < FALKE.fuelMass ? ' · Tank wird gefüllt' : ''}`);
+        else if (onPad && ship.hull < HULL_MAX) {
           ship.hull = HULL_MAX;
           hud.toast('Gelandet am Landeplatz · Hülle repariert');
         } else if (onPad) hud.toast('Gelandet am Landeplatz');
@@ -1406,8 +1407,8 @@ async function start() {
         }
         for (const e of step(ship, controls, planet, FALKE, DT, obstacles, { infiniteFuel: !settings.limitedFuel })) onEvent(e);
         stepFleet(cur);
-        // filling up: landed on the pad at home, a full tank in about 15 s
-        if (ship.mode === 'landed' && curBody === home.body && ship.fuel < FALKE.fuelMass
+        // filling up: landed on a pad with a tank (home or a landing station), a full tank in about 15 s
+        if (ship.mode === 'landed' && planet.refuel && ship.fuel < FALKE.fuelMass
           && angDist(ship.pos.clone().normalize(), planet.pad, planet.radius) < planet.padRadius) {
           ship.fuel = Math.min(FALKE.fuelMass, ship.fuel + (FALKE.fuelMass / 15) * DT);
           if (ship.fuel === FALKE.fuelMass) hud.toast('Vollgetankt');

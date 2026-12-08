@@ -228,7 +228,7 @@ export function runway(p: PlanetDef): Group {
   return g;
 }
 
-/** landing pad, fuel station, habitat domes, antenna */
+/** landing pad, fuel station, habitat domes, antenna; a landing station (p.station) has no domes */
 export function base(p: PlanetDef): { group: Group; update(t: number): void } {
   const g = new Group();
   const concrete = mat(0x6d6f73, 0.95);
@@ -258,14 +258,16 @@ export function base(p: PlanetDef): { group: Group; update(t: number): void } {
   const pipe = new Mesh(new CylinderGeometry(0.35, 0.35, 16, 8), dark);
   pipe.rotation.z = Math.PI / 2; pipe.scale.y = 0.75; pipe.position.set(5.2, 1.2, 2.6); tanks.add(pipe);
   tanks.position.set(-27, 0, 9); tanks.rotation.y = 0.5; g.add(tanks);
-  // habitat domes with a walkway
-  const domeMat = mat(0xa7b0b8, 0.4, 0.2);
-  for (const [x, z, r] of [[24, -14, 7], [33, -4, 4.5]]) {
-    add(new Mesh(new SphereGeometry(r, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), domeMat)).position.set(x, 0.2, z);
-    add(new Mesh(new BoxGeometry(2, 2.6, 1.2), dark)).position.set(x - r * 0.9, 1.3, z);
+  // habitat domes with a walkway (only at home)
+  if (!p.station) {
+    const domeMat = mat(0xa7b0b8, 0.4, 0.2);
+    for (const [x, z, r] of [[24, -14, 7], [33, -4, 4.5]]) {
+      add(new Mesh(new SphereGeometry(r, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), domeMat)).position.set(x, 0.2, z);
+      add(new Mesh(new BoxGeometry(2, 2.6, 1.2), dark)).position.set(x - r * 0.9, 1.3, z);
+    }
+    const walk = add(new Mesh(new BoxGeometry(12, 1.6, 2.2), white));
+    walk.position.set(23, 0.8, -3); walk.rotation.y = -0.5;
   }
-  const walk = add(new Mesh(new BoxGeometry(12, 1.6, 2.2), white));
-  walk.position.set(23, 0.8, -3); walk.rotation.y = -0.5;
   // antenna with a blinking light
   add(new Mesh(new CylinderGeometry(0.25, 0.45, 18, 6), white)).position.set(30, 9, 12);
   const dish = add(new Mesh(new SphereGeometry(3, 24, 8, 0, Math.PI * 2, 0, Math.PI / 3), white));

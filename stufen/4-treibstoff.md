@@ -6,9 +6,9 @@ Stand: 7. Dezember 2026. Kurzer Plan und Stand für Stufe 4 aus [plan.md](../pla
 
 | Frage | Entscheidung |
 |---|---|
-| Tankgröße | **großzügig, etwa 1 200 m/s** mit der Rakete. Ein Wert in der Spec, wird beim Spielen nachgestellt. Knappheit kommt später über Module und Stationen. |
+| Tankgröße | **großzügig, etwa 1 200 m/s** mit der Rakete (seit 0.6.16: 1 900 m/s über einen höheren spezifischen Impuls, 507 s statt 320 s). Ein Wert in der Spec, wird beim Spielen nachgestellt. Knappheit kommt später über Module und Stationen. |
 | Propeller-Modus | **automatisch, Schub je nach Luft.** In Luft atmen die Triebwerke, etwa zehnmal sparsamer, aber nur so stark, wie die Luft trägt. Was mehr verlangt wird, liefert die Rakete. |
-| Auftanken | **nur gelandet auf dem Landeplatz daheim**, voll in etwa 15 Sekunden. Woanders leer: Notruf. |
+| Auftanken | **nur gelandet auf dem Landeplatz daheim**, voll in etwa 15 Sekunden. Woanders leer: Notruf. Seit 0.6.16 auch auf den Landestationen von Dünenkamm und Frostkern (Landeplatte und Tanks, ohne Reparatur). |
 
 ## Gebaut
 
