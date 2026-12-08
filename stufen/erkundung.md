@@ -93,6 +93,6 @@ So bleibt **Können** der Weg und **Wissen** der Lohn.
 ## Reihenfolge (entschieden am 7. Dezember 2026)
 
 1. **Stufe 6 ohne „Orte und Logbuch“ weiter:** Wanderer, Asteroidengürtel, Gelände im Worker mit den Außenplaneten und Ringfels, Tag und Nacht. Die Funde brauchen diese Körper und die Drehung.
-2. **Früher, kleiner Test:** Ein fest eingebautes Instrument im Falken, etwa ein Teilchenzähler. Dazu **eine einzige Kette** über Grünhafen und Kiesel, ohne Punkte und ohne Freischalten. Prüfen: Macht das Spaß?
+2. **Früher, kleiner Test:** Ein fest eingebautes Instrument im Falken, etwa ein Teilchenzähler. Dazu **eine einzige Kette** über Grünhafen und Kiesel, ohne Punkte und ohne Freischalten. Prüfen: Macht das Spaß? **Zeitpunkt (entschieden 8. Dezember 2026, Frage 27 im Plan):** nach den kleinen Wünschen (D) und vor der gekürzten Welt (E), zusammen mit dem Namensgeber-Modus.
 3. **Stufe 7, Module,** zusammen mit Instrumenten als Modulen.
 4. **Danach Wissenschaft voll:** Fachgebiete, Freischalten, Logbuch, Funde im Generator.
