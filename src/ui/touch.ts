@@ -28,7 +28,8 @@ const LAYOUT: Record<TouchContext, { left: Btn[]; right: Btn[]; sticks: boolean 
   landed: { left: [TAP('Rollen', 'toggleFlight'), TAP('Ganz', 'toggleFull'), TAP('Aussteigen', 'board')], right: [TAP('Ziel', 'target'), HOLD('Bremse', 'brake')], sticks: true },
   hover: { left: [TAP('Flug', 'toggleFlight'), TAP('Ganz', 'toggleFull')], right: [TAP('Ziel', 'target'), TAP('Auto', 'autopilot'), HOLD('Abgleich', 'matchTarget'), HOLD('Bremse', 'brake')], sticks: true },
   flight: { left: [TAP('Schweben', 'toggleFlight'), TAP('Ganz', 'toggleFull'), TAP('Voll', 'throttleFull'), TAP('Null', 'throttleCut')], right: [TAP('Ziel', 'target'), TAP('Auto', 'autopilot'), TAP('Manöver', 'alignNode'), HOLD('Abgleich', 'matchTarget')], sticks: true },
-  full: { left: [TAP('Ganz aus', 'toggleFull'), HOLD('▲ hoch', 'gUp'), HOLD('▼ runter', 'gDown'), TAP('Aussteigen', 'board')], right: [TAP('Ziel', 'target'), TAP('Manöver', 'alignNode'), HOLD('Abgleich', 'matchTarget'), HOLD('Bremse', 'brake')], sticks: true },
+  // like a cross: the rows fill from below, so links, runter, rechts below and hoch above between the two
+  full: { left: [HOLD('links', 'gLeft'), HOLD('runter', 'gDown'), HOLD('rechts', 'gRight'), TAP('Ganz aus', 'toggleFull'), HOLD('hoch', 'gUp'), TAP('Aus- steigen', 'board')], right: [TAP('Ziel', 'target'), TAP('Manöver', 'alignNode'), HOLD('Abgleich', 'matchTarget'), HOLD('Bremse', 'brake')], sticks: true },
   foot: { left: [TAP('Einsteigen', 'board')], right: [TAP('Sprung', 'aJump'), HOLD('Jet ▲', 'aUp'), HOLD('Jet ▼', 'aDown')], sticks: true },
   map: { left: [], right: [TAP('Nächster', 'mapNext'), TAP('Ziel', 'target')], sticks: false },
   none: { left: [], right: [], sticks: false },
@@ -210,6 +211,9 @@ export class TouchControls {
     const lay = LAYOUT[ctx];
     this.leftCol.replaceChildren(...lay.left.map((b) => this.button(b)));
     this.rightCol.replaceChildren(...lay.right.map((b) => this.button(b)));
+    // more than four: three a row, so they stay in two rows
+    this.leftCol.classList.toggle('many', lay.left.length > 4);
+    this.rightCol.classList.toggle('many', lay.right.length > 4);
     this.l.el.classList.toggle('hidden', !lay.sticks);
     this.r.el.classList.toggle('hidden', !lay.sticks);
   }

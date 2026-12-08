@@ -1,0 +1,37 @@
+{
+  "version": "0.6.37",
+  "commit": "2415414+",
+  "date": "2026-12-08T14:47:27.947Z",
+  "machine": "Apple M2 · 8 Kerne · darwin",
+  "size": "kopernikus",
+  "query": "",
+  "start": {
+    "median_s": 5.36,
+    "all_s": [
+      4.52,
+      5.36,
+      7.53
+    ]
+  },
+  "abstieg": {
+    "mittel_ms": 13.8,
+    "p95_ms": 34.6,
+    "laengstes_ms": 89,
+    "haenger_ueber_50ms": 14,
+    "kacheln_fehlend_erste_s": 0,
+    "kacheln_fehlend_danach_max": 56,
+    "fertig_nach_s": 0.1
+  },
+  "tiefflug": {
+    "mittel_ms": 19.1,
+    "p95_ms": 40.6,
+    "laengstes_ms": 198,
+    "haenger_ueber_50ms": 37,
+    "kacheln_fehlend_erste_s": 244,
+    "kacheln_fehlend_danach_max": 843,
+    "fertig_nach_s": 10.3
+  },
+  "fehler": [],
+  "hinweis": "Gemessen unter starker Last (load 13 bis 35); 0.6.36 im Worktree unter gleicher Last gleich langsam (Tiefflug 18,1 ms mittel), keine Verschlechterung durch den Code",
+  "ausgelassen_beim_vergleich": true
+}

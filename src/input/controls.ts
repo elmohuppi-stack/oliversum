@@ -60,7 +60,8 @@ export interface TouchSticks {
 /**
  * The touch sticks on top of the keys. Hover and landed like a drone (mode 2): left turns and climbs, right
  * moves sideways and forward. Flight: right is the pilot's stick (pitch, roll), left yaws (its up and down is
- * the throttle, read by the caller). Full control: right pitches and rolls, left moves sideways and forward.
+ * the throttle, read by the caller). Full control: right pitches and rolls, left yaws and moves forward and
+ * back (sideways, up and down are buttons): all three turns on the sticks, to point the ship anywhere.
  */
 function addTouch(mode: Mode, t: TouchSticks, invert: boolean, invertX: boolean, c: Controls) {
   const lx = dead(t.left.x), ly = dead(t.left.y), rx = dead(t.right.x), ry = dead(t.right.y);
@@ -76,8 +77,8 @@ function addTouch(mode: Mode, t: TouchSticks, invert: boolean, invertX: boolean,
     c.turn.z = clamp(c.turn.z + px, -1, 1);
   } else {
     c.turn.x = clamp(c.turn.x + py, -1, 1);
+    c.turn.y = clamp(c.turn.y + lx, -1, 1);
     c.turn.z = clamp(c.turn.z + px, -1, 1);
-    c.move.x = clamp(c.move.x + lx, -1, 1);
     c.move.z = clamp(c.move.z - ly, -1, 1);
   }
 }

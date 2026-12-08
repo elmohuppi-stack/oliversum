@@ -23,7 +23,7 @@ import { airDensity } from './physics/gravity';
 import { groundRadius, seaRadius, surfaceRadius } from './physics/ground';
 import { carry, northOf, surfaceVel, toBody, toFixed, turning } from './physics/spin';
 import { FIRST_CREW, FIRST_PILOT, loadStore, makeSave, parseSave, restoreShip, restoreWalker, writeStore, type SaveGame, type SavedCrew } from './save';
-import { loadSettings, saveSettings } from './settings';
+import { loadSettings, saveSettings, type Graphics } from './settings';
 import { Autopilot, type AutopilotPhase, type AutopilotView } from './ship/autopilot';
 import { CourseHold } from './ship/hold';
 import { buildFalke, collisionOf } from './ship/falke-model';
@@ -338,7 +338,8 @@ async function start() {
 
   const composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
-  composer.addPass(new UnrealBloomPass(new Vector2(innerWidth, innerHeight), 0.9, 0.6, 0.92));
+  const bloom = new UnrealBloomPass(new Vector2(innerWidth, innerHeight), 0.9, 0.6, 0.92);
+  composer.addPass(bloom);
   composer.addPass(new OutputPass());
 
   addEventListener('resize', () => {
@@ -707,8 +708,30 @@ async function start() {
     sound.configure(settings.sound, settings.sfxVolume, settings.music, settings.musicVolume);
     if (settings.inputMode !== 'mouse') input.unlock();
     document.body.classList.toggle('touch', touchMode());
+    applyGraphics();
   };
   const loadedSize = settings.planetSize;
+  /** the graphics level: sharpness (pixels per screen point), glow, shadows, the fine detail of the ground */
+  let graphicsNow: Graphics | null = null;
+  const applyGraphics = () => {
+    const g = settings.graphics;
+    if (g === graphicsNow) return;
+    graphicsNow = g;
+    const ratio = Math.min(devicePixelRatio, g === 'high' ? 2 : g === 'medium' ? 1.5 : 1);
+    renderer.setPixelRatio(ratio);
+    renderer.setSize(innerWidth, innerHeight);
+    composer.setPixelRatio(ratio);
+    composer.setSize(innerWidth, innerHeight);
+    bloom.enabled = g !== 'low';
+    light.castShadow = g !== 'low';
+    const size = g === 'high' ? 2048 : 1024;
+    if (light.shadow.mapSize.x !== size) {
+      light.shadow.mapSize.set(size, size);
+      light.shadow.map?.dispose();
+      light.shadow.map = null;
+    }
+    if (!(params.get('terrain') ?? '').includes('nodetail')) for (const pl of places) pl.terrain.detail = g !== 'low';
+  };
   applySettings();
   const mouseMode = () => settings.inputMode === 'mouse';
 

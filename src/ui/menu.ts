@@ -286,6 +286,12 @@ export class Menu {
           + 'Mittel: 910 m Radius, 8 bis 37 km. Groß: 2,6 km Radius, 24 bis 106 km. Ein kleines bisschen größer: 26 km Radius, 240 bis 1 060 km. '
           + 'Schwerkraft und Schiff bleiben gleich. Ein Wechsel baut die Welt neu auf, du startest wieder am Landeplatz.',
       }),
+      choice('Grafik', s.graphics, [['high', 'Hoch'], ['medium', 'Mittel'], ['low', 'Niedrig']], (v) => (s.graphics = v)),
+      el('p', {
+        className: 'note',
+        textContent: 'Hoch: scharf (bis zur doppelten Pixeldichte), mit Glühen, feinen Schatten und dem feinen Korn im Boden. Mittel: etwas weniger scharf, gröbere Schatten; so beginnen Telefon und Tablet. '
+          + 'Niedrig: einfache Pixeldichte, ohne Glühen, Schatten und Korn, für schwächere Geräte. Ruckelt es, eine Stufe niedriger.',
+      }),
       check('Begrenzter Treibstoff', s.limitedFuel, (v) => (s.limitedFuel = v)),
       el('p', {
         className: 'note',
@@ -304,12 +310,14 @@ export class Menu {
         textContent: 'Aus (Standard): Nach einem Notruf oder wenn das Schiff zerstört ist, fragt ein Menü, wie es weitergeht: neue Runde mit demselben Schiff, zum nächsten Flugkörper oder ins Weltraumcenter. '
           + 'An: gleich eine neue Runde, das spart Zeit.',
       }),
-      check('Entwickler-Panel', s.devPanel, (v) => (s.devPanel = v)),
-      el('p', {
-        className: 'note',
-        textContent: 'Mit F2 (änderbar): das Sternsystem als Daten, mit Reglern, Schlössern und Würfeln für jeden Wert. '
-          + 'Ein eigenes System ersetzt das Standard-System, bis du im Panel zurückschaltest. Die Planetengröße gilt dann für das eigene System.',
-      }),
+      ...(s.inputMode === 'touch' ? [] : [
+        check('Entwickler-Panel', s.devPanel, (v) => (s.devPanel = v)),
+        el('p', {
+          className: 'note',
+          textContent: 'Mit F2 (änderbar): das Sternsystem als Daten, mit Reglern, Schlössern und Würfeln für jeden Wert. '
+            + 'Ein eigenes System ersetzt das Standard-System, bis du im Panel zurückschaltest. Die Planetengröße gilt dann für das eigene System.',
+        }),
+      ]),
       el('h2', { textContent: 'Steuerung' }),
       choice('Eingabe', s.inputMode, [['keyboard', 'Nur Tastatur'], ['mouse', 'Maus und Tastatur'], ['touch', 'Touch']], (v) => (s.inputMode = v)),
       el('p', {
@@ -318,7 +326,7 @@ export class Menu {
           ? 'Die Maus ist ein Steuerknüppel wie im Cockpit: Maus nach vorne drückt die Nase runter, zurückziehen hebt sie, seitlich rollt. Beim Schweben dreht die Maus das Schiff und fährt vor und zurück. Rechte Maustaste halten: umsehen.'
           : s.inputMode === 'touch'
           ? 'Für Telefon und Tablet, quer gehalten. Zwei Sticks: Beim Schweben wie bei einer Drohne, links drehen und steigen, rechts seitwärts und vorwärts. '
-            + 'Im Flug ist rechts der Steuerknüppel (nicken, rollen), links gieren, nach oben und unten die Schubstufe. In der Ganzkontrolle rechts nicken und rollen, links seitwärts und vorwärts, hoch und runter mit Knöpfen. '
+            + 'Im Flug ist rechts der Steuerknüppel (nicken, rollen), links gieren, nach oben und unten die Schubstufe. In der Ganzkontrolle rechts nicken und rollen, links gieren und vorwärts, hoch, runter und seitwärts mit Knöpfen. '
             + 'Zu Fuß links gehen, rechts umsehen. Die Knöpfe wechseln mit der Lage; gestrichelte hält man gedrückt. Auf dem freien Bildschirm ziehen: umsehen, mit zwei Fingern: zoomen. ☰ oben: Menü.'
           : 'Mit gedrückter Maustaste ziehen dreht die Kamera, das Mausrad zoomt.',
       }),
@@ -335,9 +343,10 @@ export class Menu {
       check('Kamera senkrecht umkehren (Maus runter = Kamera nach oben)', s.invertLookY, (v) => (s.invertLookY = v)),
     );
 
-    this.panel.append(el('h2', { textContent: 'Tasten' }), el('p', { className: 'note', textContent: 'Auf eine Taste klicken, dann die neue Taste drücken. Esc bricht ab, Entf macht die Belegung frei. Rot: dieselbe Taste gilt zur selben Zeit für zwei Dinge. Auf verschiedene Lagen (Schweben, Flug, Ganzkontrolle, zu Fuß) darf eine Taste Verschiedenes tun.' }));
+    if (s.inputMode === 'touch') this.panel.append(el('p', { className: 'note', textContent: 'Die Tastenbelegung gibt es mit „Nur Tastatur“ oder „Maus und Tastatur“; mit Touch drücken die Knöpfe die belegten Tasten.' }));
+    else this.panel.append(el('h2', { textContent: 'Tasten' }), el('p', { className: 'note', textContent: 'Auf eine Taste klicken, dann die neue Taste drücken. Esc bricht ab, Entf macht die Belegung frei. Rot: dieselbe Taste gilt zur selben Zeit für zwei Dinge. Auf verschiedene Lagen (Schweben, Flug, Ganzkontrolle, zu Fuß) darf eine Taste Verschiedenes tun.' }));
     const clash = clashes(s.bindings);
-    for (const group of GROUPS) {
+    for (const group of s.inputMode === 'touch' ? [] : GROUPS) {
       const table = el('div', { className: 'keys' });
       for (const [action, label] of group.actions) {
         const code = s.bindings[action];
@@ -351,7 +360,7 @@ export class Menu {
     }
     const reset = el('button', { className: 'small', textContent: 'Standardtasten wiederherstellen' });
     reset.addEventListener('click', () => { s.bindings = { ...DEFAULT_BINDINGS }; this.changed(); this.render(); });
-    this.panel.append(reset);
+    if (s.inputMode !== 'touch') this.panel.append(reset);
 
     this.panel.append(
       el('h2', { textContent: 'Ton' }),

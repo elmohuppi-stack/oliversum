@@ -5,11 +5,14 @@ import { CAMERA_MODES, type CameraMode } from './view/camera';
 import type { FootView } from './view/foot-camera';
 
 export type InputMode = 'keyboard' | 'mouse' | 'touch';
+/** how much the graphics cost: high (sharp, glow, shadows), medium, low (for weaker phones) */
+export type Graphics = 'high' | 'medium' | 'low';
 /** off: no effects. fun: always. realistic: silent outside an atmosphere, except impacts. */
 export type SoundMode = 'off' | 'fun' | 'realistic';
 
 export interface Settings {
   inputMode: InputMode;
+  graphics: Graphics;
   /** mouse stick: pixels of mouse travel for full deflection */
   stickRange: number;
   /** mouse forward = nose up instead of the pilot's nose down */
@@ -47,8 +50,9 @@ export interface Settings {
 const KEY = 'oliversum.settings.v1';
 
 export const defaultSettings = (): Settings => ({
-  // phones and tablets start with the touch controls
-  inputMode: typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches ? 'touch' : 'keyboard',
+  // phones and tablets start with the touch controls and medium graphics
+  inputMode: coarse() ? 'touch' : 'keyboard',
+  graphics: coarse() ? 'medium' : 'high',
   stickRange: 260,
   invertStick: false,
   invertStickX: false,
@@ -70,6 +74,8 @@ export const defaultSettings = (): Settings => ({
   autoRetry: false,
 });
 
+const coarse = () => typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
+
 export function loadSettings(): Settings {
   const d = defaultSettings();
   try {
@@ -85,6 +91,7 @@ export function loadSettings(): Settings {
       if (s.bindings.toggleNavball === 'KeyC') s.bindings.toggleNavball = '';
     }
     if (s.footView !== 'first' && s.footView !== 'third') delete s.footView;
+    if (s.graphics !== 'high' && s.graphics !== 'medium' && s.graphics !== 'low') delete s.graphics;
     // the old free camera is the normal camera now (7.12.2026); 'free' is no mode any more
     if ((s.cameraMode as string) === 'free') s.cameraMode = 'normal';
     if (!CAMERA_MODES.includes(s.cameraMode as CameraMode)) delete s.cameraMode;

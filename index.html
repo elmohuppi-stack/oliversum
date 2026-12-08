@@ -90,6 +90,8 @@
   #touch .tCol.left { left: max(14px, env(safe-area-inset-left)); }
   #touch .tCol.right { right: max(14px, env(safe-area-inset-right)); flex-direction: row-reverse; }
   #touch .tCol .tBtn { flex: 1 1 40%; }
+  #touch .tCol.many { width: 230px; }
+  #touch .tCol.many .tBtn { flex-basis: 28%; min-width: 0; font-size: 11px; padding-left: 4px; padding-right: 4px; }
   /* the map: no ship panel and no navball, the list and the info take the height */
   body.touch.mapOpen #hShip, body.touch.mapOpen #navDock { display: none; }
   /* list on the left over the whole height, the bar and the info on the right, the buttons below them */
@@ -98,6 +100,11 @@
   body.touch #mapInfo { left: auto; right: max(10px, env(safe-area-inset-right)); top: 62px; bottom: auto !important; max-width: 300px; }
   body.touch.mapOpen #touch .tTop { left: auto; right: max(10px, env(safe-area-inset-right)); transform: none; top: 8px !important; }
   body.touch.mapOpen #touch .tCol.right { bottom: 14px; }
+  /* the maneuver panel between the list and the buttons, a little smaller */
+  body.touch #mapNode { left: 248px; bottom: 8px; transform: none; font-size: 10px; padding: 6px 8px; gap: 4px; }
+  body.touch #mapNode button { font-size: 10px; padding: 4px 6px; }
+  body.touch #mapNode input { width: 56px; }
+  body.touch #mapNode .nrow span { width: 50px; }
   #touch .tBtn { pointer-events: auto; font: inherit; font-size: 12px; letter-spacing: .5px; color: #cfefff; min-width: 46px; min-height: 40px; padding: 6px 11px;
     background: rgba(2,10,18,.55); border: 1px solid rgba(120,200,255,.45); border-radius: 8px; touch-action: none; }
   #touch .tBtn.hold { border-style: dashed; }

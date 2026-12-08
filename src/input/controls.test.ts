@@ -92,10 +92,9 @@ describe('touch sticks', () => {
     expect(read('flight', t(0, 0, 0, 1), true).turn.x).toBe(-1);
   });
 
-  it('full control: right pitches and rolls, left moves sideways and forward', () => {
-    const c = read('full', t(1, -1, 0, -1));
-    expect(c.move.x).toBe(1);
-    expect(c.move.z).toBe(1);
-    expect(c.turn.x).toBe(-1);
+  it('full control: right pitches and rolls, left yaws and moves forward (all three turns on the sticks)', () => {
+    const c = read('full', t(1, -1, 1, -1));
+    expect([c.turn.x, c.turn.y, c.turn.z]).toEqual([-1, 1, 1]);
+    expect([c.move.x, c.move.z]).toEqual([0, 1]);
   });
 });

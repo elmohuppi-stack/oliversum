@@ -224,8 +224,10 @@ export class MapView {
     canvas.addEventListener('pointerup', (e) => {
       const d = this.down;
       this.down = null;
-      if (!this.open || !d || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 5 || e.button !== 0) return;
-      const hit = this.pick(e.clientX, e.clientY, 14);
+      // a finger is less exact than the mouse: it may slip a little and hits less precisely
+      const finger = e.pointerType === 'touch';
+      if (!this.open || !d || Math.hypot(e.clientX - d.x, e.clientY - d.y) > (finger ? 12 : 5) || e.button !== 0) return;
+      const hit = this.pick(e.clientX, e.clientY, finger ? 28 : 14);
       if (hit === null) {
         this.select(-1);
         this.offer = null;
@@ -236,7 +238,7 @@ export class MapView {
     });
     // turning or zooming the map drops the offer
     canvas.addEventListener('pointermove', (e) => {
-      if (this.down && Math.hypot(e.clientX - this.down.x, e.clientY - this.down.y) > 5) this.offer = null;
+      if (this.down && Math.hypot(e.clientX - this.down.x, e.clientY - this.down.y) > (e.pointerType === 'touch' ? 12 : 5)) this.offer = null;
     });
     canvas.addEventListener('wheel', () => (this.offer = null), { passive: true });
     addEventListener('pointermove', (e) => {

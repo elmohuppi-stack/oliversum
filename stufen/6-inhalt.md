@@ -337,4 +337,13 @@ Entschieden am 8. Dezember 2026: Mannschaft wie in KSP, Weltraumcenter als Bilds
 - **Belegung:** Schweben und gelandet wie eine Drohne (Mode 2), Flug rechts Knüppel und links gieren und Schub, Ganzkontrolle rechts drehen und links schieben, zu Fuß links gehen und rechts umsehen. Die Knöpfe wechseln mit der Lage (gelandet, Schweben, Flug, Ganzkontrolle, zu Fuß, Karte); was beim Wechsel gehalten war, wird losgelassen.
 - **Aussehen:** Navball unten in der Mitte, Modus-Feld oben links, Höhe und Tempo oben rechts, alles kleiner, auf niedrigen Bildschirmen noch kleiner; je Seite zwei Knöpfe in einer Reihe über dem Stick. In der Karte die Liste links über die ganze Höhe, Leiste und Info rechts, ohne Navball und Modus-Feld. Hochkant ein Hinweis „Bitte das Gerät quer halten“. Vollbild beim Losspielen.
 - **Tests:** Belegung der Sticks (3 neue). Im Browser als Telefon geprüft (siehe Plan), am Desktop die Abläufe aus 0.6.34 noch einmal, unverändert.
-- **Noch nicht:** Grafik-Stufen, Gieren in der Ganzkontrolle mit Touch, Manöverknoten mit Touch geprüft, echte Geräte.
+- **Noch nicht:** Grafik-Stufen, Gieren in der Ganzkontrolle mit Touch, Manöverknoten mit Touch geprüft, echte Geräte (alles außer den echten Geräten in 0.6.37).
+
+## Zwischendurch 0.6.37: Mobil, Teil 2: Grafik-Stufen, Ganzkontrolle, Manöver mit dem Finger
+
+- **Grafik** (`settings.graphics`, `applyGraphics` in `main.ts`): Hoch, Mittel, Niedrig. Sie stellen die Pixeldichte (2, 1,5, 1), das Glühen (Bloom an, an, aus), die Schatten (2048, 1024, keine) und das Geländedetail (an, an, aus; nicht, wenn `?terrain=nodetail` gesetzt ist). Auf Geräten mit grobem Zeiger ist Mittel vorgewählt, sonst Hoch.
+- **Ganzkontrolle mit Touch:** links gieren (x) und vorwärts und zurück (y), rechts nicken und rollen. Seitwärts, hoch und runter sind Halte-Knöpfe als Kreuz (links, runter, rechts unten, hoch darüber); bei mehr als vier Knöpfen stehen drei in einer Reihe.
+- **Karte mit dem Finger:** Tippen darf 12 px wackeln (Maus 5), Bahn und Griffe fangen in 28 px (Maus 14). Das Feld der Manöverwerte sitzt neben der Liste, nicht über ihr.
+- **Einstellungen auf dem Telefon:** keine Tastenliste, kein „Tasten zurücksetzen“, kein Entwickler-Panel; ein Hinweis sagt, dass die Knöpfe die Tasten drücken.
+- **Tests:** Belegung der Ganzkontrolle angepasst. Im Browser als Telefon geprüft (siehe Plan).
+- **Noch nicht:** echte Geräte (Teil 3).
