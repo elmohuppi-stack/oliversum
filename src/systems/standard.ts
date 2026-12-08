@@ -41,10 +41,10 @@ export const STANDARD: SystemData = {
       // 1000 times the gravitational constant. Its orbit is the reference plane of the system.
       id: 'home', name: 'Grünhafen', kind: 'Heimatplanet', type: 'erde', seed: 10, radius: 2600, g: 9.81,
       orbit: { a: 42000, phase: HOME_PHASE }, seaLevel: 0, base: true, params: {},
-      // 8.12.2026: a day of one hour at Kopernikus (sun to sun; turning once takes 30 min, as its year is only
-      // 59 min), north on the side of −y like the orbit's pole, the axis tilted exactly 22.5° (leaning so that
-      // the base lies at 14° north)
-      day: atKopernikus(3600), tilt: 22.5 * DEG, tiltDir: 1.5 * Math.PI,
+      // 8.12.2026: an anomaly like Venus: it turns backwards, once in 30 min against the stars at Kopernikus;
+      // with its year of 59 min the sun rises in the west every 19.9 min. North on the side of −y like the
+      // orbit's pole, the axis tilted exactly 22.5° (leaning so that the base lies at 14° north)
+      turn: -atKopernikus(1800), tilt: 22.5 * DEG, tiltDir: 1.5 * Math.PI,
       atmosphere: { color: 0x7cc0ff, sunset: 0xffa36b, scale: 1.13, scaleHeight: 450, top: 2600, drag: 0.06, zenith: 0x1d3f7a, horizon: 0x9cc6f0, fog: 0xa9c8e8 },
     },
     {

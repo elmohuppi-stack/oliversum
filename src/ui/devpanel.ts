@@ -263,8 +263,9 @@ export class DevPanel {
       this.num('Richtung des aufsteigenden Knotens (rad)', () => b.orbit.node ?? 0, (v) => (b.orbit.node = v), { min: 0, max: 6.28, step: 0.01 }),
       this.num('Lage des sonnennächsten Punkts (rad)', () => b.orbit.peri ?? 0, (v) => (b.orbit.peri = v), { min: 0, max: 6.28, step: 0.01 }),
       this.num('Seed der Oberfläche', () => b.seed, (v) => (b.seed = Math.round(v)), { step: 1, lock: L('seed') }),
-      this.select('Drehung', b.day === 'locked' ? 'locked' : b.day ? 'free' : 'none', [['none', 'keine'], ['free', 'eigener Tag'], ['locked', 'gebunden (Mond)']], (v) => {
+      this.select('Drehung', b.turn ? 'turn' : b.day === 'locked' ? 'locked' : b.day ? 'free' : 'none', [['none', 'keine'], ['free', 'eigener Tag'], ['turn', 'Drehung gegen die Sterne'], ['locked', 'gebunden (Mond)']], (v) => {
         b.day = v === 'locked' ? 'locked' : v === 'free' ? 2304 : undefined;
+        b.turn = v === 'turn' ? -1152 : undefined;
         this.render();
       }, L('rotation')),
       this.check('Atmosphäre', !!b.atmosphere, (v) => {
@@ -280,7 +281,13 @@ export class DevPanel {
         this.num('Luftwiderstand (1/s)', () => a.drag, (v) => (a.drag = v), { min: 0, max: 0.5, step: 0.005, sub: true }),
       );
     }
-    if (typeof b.day === 'number') {
+    if (typeof b.turn === 'number') {
+      card.append(
+        this.num('Drehung gegen die Sterne (s bei Groß; < 0 rückwärts)', () => b.turn as number, (v) => (b.turn = v || 1), { min: -20000, max: 20000, step: 10, sub: true }),
+        this.num('Achsneigung (°)', () => ((b.tilt ?? 0) * 180) / Math.PI, (v) => (b.tilt = (v * Math.PI) / 180), { min: 0, max: 180, step: 0.5, sub: true }),
+        this.num('Neigungsrichtung (rad)', () => b.tiltDir ?? 0, (v) => (b.tiltDir = v), { min: 0, max: 6.28, step: 0.01, sub: true }),
+      );
+    } else if (typeof b.day === 'number') {
       card.append(
         this.num('Tag, Sonne zu Sonne (s bei Groß; < 0 rückwärts)', () => b.day as number, (v) => (b.day = v || 1), { min: -20000, max: 20000, step: 10, sub: true }),
         this.num('Achsneigung (°)', () => ((b.tilt ?? 0) * 180) / Math.PI, (v) => (b.tilt = (v * Math.PI) / 180), { min: 0, max: 180, step: 0.5, sub: true }),

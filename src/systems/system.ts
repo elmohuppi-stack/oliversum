@@ -87,19 +87,20 @@ export function setTime(sys: StarSystem, t: number) {
 /**
  * How a body turns, from its data at scale k: the solar day gives the sidereal rate together with the year
  * (turning the same way as it goes round, one turn more per year: 1/sidereal = 1/solar + 1/year); a locked
- * moon turns once per orbit. The axis is the orbit's pole (the direction of its motion's angular momentum),
+ * moon turns once per orbit. `turn` gives the turn against the stars directly instead. The axis is the orbit's pole (the direction of its motion's angular momentum),
  * tilted by `tilt` towards `tiltDir`. Null for a body that does not turn.
  */
 export function spinOf(bd: BodyData, orbit: Orbit, parentOrbit: Orbit | null, k: number) {
-  if (bd.day === undefined || bd.day === 0) return null;
+  if ((bd.day === undefined || bd.day === 0) && !bd.turn) return null;
   const pole = new Vector3().crossVectors(orbit.P, orbit.Q).normalize();
-  if (bd.day === 'locked') return newSpin(pole, orbit.n);
+  if (bd.day === 'locked' && !bd.turn) return newSpin(pole, orbit.n);
   const lean = bd.tilt ?? 0, dir = bd.tiltDir ?? 0;
   const toward = orbit.P.clone().multiplyScalar(Math.cos(dir)).addScaledVector(orbit.Q, Math.sin(dir));
   const axis = pole.clone().multiplyScalar(Math.cos(lean)).addScaledVector(toward, Math.sin(lean));
   // the year: a planet's own orbit, a moon's planet's
+  if (bd.turn) return newSpin(axis, (2 * Math.PI) / (bd.turn * Math.sqrt(k)));
   const year = (parentOrbit ?? orbit).n;
-  return newSpin(axis, (2 * Math.PI) / (bd.day * Math.sqrt(k)) + year);
+  return newSpin(axis, (2 * Math.PI) / ((bd.day as number) * Math.sqrt(k)) + year);
 }
 
 /** unit direction from a body towards the star at time 0, for a circle in the reference plane */

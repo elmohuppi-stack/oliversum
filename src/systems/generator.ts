@@ -122,8 +122,8 @@ const KOP = Math.sqrt(6350 / 2600);
  * Kopernikus, one in seven turns backwards (an anomaly, like Venus), the axis mostly up to 30° tilted,
  * now and then lying on its side (like Uranus).
  */
-export function drawRotation(seed: number, id: string, moon: boolean): Pick<BodyData, 'day' | 'tilt' | 'tiltDir'> {
-  if (moon) return { day: 'locked', tilt: undefined, tiltDir: undefined };
+export function drawRotation(seed: number, id: string, moon: boolean): Pick<BodyData, 'day' | 'turn' | 'tilt' | 'tiltDir'> {
+  if (moon) return { day: 'locked', turn: undefined, tilt: undefined, tiltDir: undefined };
   const p = (f: string) => `${id}.rotation.${f}`;
   const minutes = 30 * 6 ** draw(seed, p('day'));
   const back = draw(seed, p('back')) < 1 / 7;
@@ -131,6 +131,7 @@ export function drawRotation(seed: number, id: string, moon: boolean): Pick<Body
   const tilt = lying ? range(seed, p('tilt'), [60, 98]) : 30 * draw(seed, p('tilt')) ** 1.5;
   return {
     day: round(((back ? -1 : 1) * minutes * 60) / KOP, 1),
+    turn: undefined,
     tilt: round((tilt * Math.PI) / 180, 0.001),
     tiltDir: round(range(seed, p('dir'), [0, Math.PI * 2]), 0.01),
   };

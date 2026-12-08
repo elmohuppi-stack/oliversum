@@ -45,10 +45,13 @@ export function surfaceVel(p: PlanetDef, pos: Vector3, vel: Vector3, out = new V
   return out.negate().add(vel);
 }
 
-/** the north pole: the spin axis (a body spinning backwards has its north on the other side), else −y */
+/**
+ * the north pole: the end of the axis on the side of the orbit's pole (as for Venus: a body turning
+ * backwards keeps its north, its ground just moves west), else −y
+ */
 export function northOf(p: PlanetDef, out = new Vector3()): Vector3 {
-  if (!p.spin || p.spin.rate === 0) return out.set(0, -1, 0);
-  return out.copy(p.spin.axis).multiplyScalar(Math.sign(p.spin.rate));
+  if (!p.spin) return out.set(0, -1, 0);
+  return out.copy(p.spin.axis);
 }
 
 /**

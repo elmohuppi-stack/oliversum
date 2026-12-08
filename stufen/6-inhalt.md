@@ -8,7 +8,7 @@ Stand: 8. Dezember 2026. Kurzer Plan und Stand für Stufe 6 aus [plan.md](../pla
 |---|---|
 | Womit anfangen? | **Kiesel zuerst:** Monde in der Bahnmechanik, dann Kiesel als kleiner Kratermond um Grünhafen. Danach Orte und Logbuch. |
 | Wie fühlt sich Kiesel zu Fuß an? | **Jetpack bis in die Umlaufbahn:** zuerst 0,4 m/s², seit 0.6.17 0,7 m/s². Ein Sprung geht etwa 15 m hoch, mit etwa 20 m/s kreist man um den Mond, ab etwa 28 m/s fliegt man weg. |
-| Tag und Nacht | **Echte Drehung wie in KSP:** Boden, Luft und gelandete Schiffe drehen mit, ein Start nach Osten spart Treibstoff. Vorgezogen und gebaut in 0.6.21 (siehe unten). |
+| Tag und Nacht | **Echte Drehung wie in KSP:** Boden, Luft und gelandete Schiffe drehen mit, ein Start im Drehsinn spart Treibstoff. Vorgezogen und gebaut in 0.6.21, Grünhafen seit 0.6.23 rückwärts (siehe unten). |
 
 ## Teile, in dieser Reihenfolge
 
@@ -214,13 +214,14 @@ Entschieden am 8. Dezember 2026.
 
 Entschieden am 8. Dezember 2026 (der Spieler: „Norden auf −y, Tageslänge 1 Stunde, eine Neigung von genau 22,5°“).
 
-- **Tageslänge:** Grünhafens Jahr dauert bei Kopernikus nur 59 min. Eine Drehung in einer Stunde hätte einen Tag (Sonne zu Sonne) von 85 h ergeben, deshalb ist der **Sonnentag** eine Stunde lang. Eine Drehung dauert 29,8 min, der Äquator zieht mit 22 m/s, die Basis auf 14° Nord mit 21,6 m/s. In den Daten steht die Tageslänge bei Groß (2 304 s); sie wächst wie alle Zeiten mit √Größe.
+- **Tageslänge (seit 0.6.23 rückwärts):** Grünhafens Jahr dauert bei Kopernikus nur 59 min. In 0.6.21 war der Sonnentag eine Stunde lang (eine Drehung in 29,8 min nach Osten); Tag und Jahr fast gleich lang gefiel dem Spieler nicht. Jetzt dreht sich Grünhafen als **Anomalie** rückwärts, einmal in 30 min gegen die Sterne (in den Daten `turn`, bei Groß −1 152 s, wächst mit √Größe). Weil Drehung und Umlauf sich nun addieren, geht die Sonne alle 19,9 min auf, im Westen. Der Äquator zieht mit 22 m/s nach Westen, die Basis auf 14° Nord mit 21,5 m/s.
 - **Achse:** die Bahnachse (Norden −y), genau 22,5° geneigt, so gelegt, dass die Basis in den Tropen liegt (14° Nord). Die Jahreszeiten sind kurz: ein Jahr ist eine knappe Stunde.
 - **Die anderen** (Vorschlag, nachstimmbar): Glutstein Tag 2 h, dreht sich damit in 14,6 min, fast gebunden an die Sonne (sein Jahr: 17 min), 2°. Dünenkamm Tag 1,5 h (Drehung 60 min), 12°. Frostkern Tag 45 min (Drehung 40 min), 30°. Kiesel ist gebunden und zeigt Grünhafen immer dieselbe Seite. Der Wanderer dreht sich in 17 min, 60° gekippt. Brocken drehen sich nicht.
 - **Physik:** Das Bezugssystem dreht sich nicht mit; die Bahnen bleiben Kepler-Bahnen. Der Boden steht im Körpersystem (zur Zeit 0 gleich den festen Richtungen). Nahe am Körper (bis zur Luftoberkante oder 1,5 Radien) rechnen Schiff und Astronaut jeden Schritt im mitdrehenden System, mit Coriolis- und Fliehkraft, und drehen danach mit der Stellung am Ende des Schritts zurück; gelandet und schwebend immer. So gelten Landen, Schlafen, Schweben, Bremsen, Räder und Luft unverändert über dem Boden. Ein Wurf über Frostkern folgt mit und ohne Drehung derselben Bahn (Test, ohne die Scheinkräfte wären es 2,9 m daneben).
-- **Gelandete Schiffe** ziehen mit dem Boden mit, auch im Zeitraffer und beim Sprung in der Zeit. Ihre echte Geschwindigkeit ist die des Bodens (22 m/s): Wer aussteigt oder abhebt, hat sie mit, ein Start nach Osten schenkt sie.
+- **Gelandete Schiffe** ziehen mit dem Boden mit, auch im Zeitraffer und beim Sprung in der Zeit. Ihre echte Geschwindigkeit ist die des Bodens (22 m/s): Wer aussteigt oder abhebt, hat sie mit. Auf Grünhafen zeigt sie nach Westen, gegen alle Bahnen: Eine Umlaufbahn kostet dort etwa 44 m/s mehr als auf einem Planeten, der sich wie die Erde dreht.
 - **Anzeigen:** Navball und Geschwindigkeit oben rechts zeigen nahe am Körper „Boden“ (Tempo über dem Boden), weiter draußen „Bahn“. Norden der Navball ist die Achse. „Kurs halten“ hält das Tempo durch die Luft und dreht seinen Kurs mit dem Boden. Die freie Kamera („normal“) dreht ihre Bezugsrichtung mit.
 - **Bild:** Gelände, Bäume, Basis und Meer drehen als Gruppe; die Karte dreht die Kugeln mit, ihr Relief wird mit der Sonne im Körpersystem beleuchtet. Tag und Nacht entstehen von selbst.
 - **Spielstände:** Version 3. Ältere Stände kommen aus einer Welt ohne Drehung; sie werden beim Laden mit der Stellung des Körpers gedreht, ein gelandetes Schiff steht danach auf demselben Fleck.
 - **Generator (0.6.22):** Monde gebunden; Planeten mit einem Tag von 30 min bis 3 h bei Kopernikus (gleich verteilt im Verhältnis), jeder siebte rückwärts, die Achse meist bis 30° geneigt (kleine Neigungen häufiger), jeder zehnte liegt auf der Seite (60–98°), Richtung der Neigung zufällig. Eigenes Schloss „Drehung“ und Regler im Entwickler-Panel.
+- **Norden** bleibt bei einem rückwärts drehenden Körper auf der Seite des Bahnpols (wie bei der Venus), der Boden zieht dann nach Westen der Navball.
 - **Offen:** Kiesel bei Schiffen in seiner Nähe prüfen; ob 22 m/s am Äquator beim Landen stören (Landeplatz trifft man jetzt „im Flug“).

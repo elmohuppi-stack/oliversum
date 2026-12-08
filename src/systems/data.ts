@@ -47,6 +47,8 @@ export interface BodyData {
    * moon). Missing: it does not turn.
    */
   day?: number | 'locked';
+  /** instead of the day: one turn against the stars (s, Groß), negative for backwards; wins over day */
+  turn?: number;
   /** axial tilt against the pole of its orbit (rad), leaning towards tiltDir (rad, in the orbit plane from
    *  the periapsis direction along the motion) */
   tilt?: number;

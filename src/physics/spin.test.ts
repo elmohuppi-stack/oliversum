@@ -18,16 +18,21 @@ beforeAll(() => {
 });
 
 describe('turning bodies', () => {
-  it('Grünhafen: a day of one hour at Kopernikus, a turn in 30 min, north on −y, tilted 22.5°', () => {
+  it('Grünhafen: turns backwards in 30 min at Kopernikus (the sun rises in the west every 20 min), north on −y, tilted 22.5°', () => {
     const s = home.def.spin!;
     const year = (2 * Math.PI) / home.orbit!.n;
     const sidereal = (2 * Math.PI) / s.rate;
-    const solar = 1 / (1 / sidereal - 1 / year);
-    expect(solar).toBeCloseTo(3600, 3);
-    expect(sidereal / 60).toBeCloseTo(29.8, 1);
+    expect(sidereal).toBeCloseTo(-1800, 6);
+    // sun to sun: the turn backwards and the way round the sun add up
+    const solar = 1 / (1 / -sidereal + 1 / year);
+    expect(solar / 60).toBeCloseTo(19.9, 1);
+    // the ground moves west: against the east of the navball (north × up)
+    const pad = toFixed(home.def, home.def.pad).multiplyScalar(home.def.radius);
+    const east = new Vector3().crossVectors(northOf(home.def), pad).normalize();
+    expect(groundVel(home.def, pad).dot(east)).toBeLessThan(-20);
     expect(northOf(home.def).angleTo(new Vector3(0, -1, 0)) * DEG).toBeCloseTo(22.5, 6);
     // the equator moves about 22 m/s
-    expect(s.rate * home.def.radius).toBeCloseTo(22.3, 1);
+    expect(Math.abs(s.rate) * home.def.radius).toBeCloseTo(22.2, 1);
     // the base lies at 14° north
     expect(Math.asin(toFixed(home.def, home.def.pad).dot(northOf(home.def))) * DEG).toBeCloseTo(14.2, 0);
   });
