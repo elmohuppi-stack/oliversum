@@ -139,6 +139,27 @@ describe('astronaut', () => {
     expect(upOf(a.pos).angleTo(new Vector3(0, 1, 0).applyQuaternion(a.rot))).toBeLessThan(0.01);
   });
 
+  it('thrown down with speed and spin he comes to rest and gets up (no rolling for ever)', () => {
+    // his three spheres in a row would roll like a wheel without losing anything; arms and legs do not
+    const p = gruenhafen('gross');
+    const pad = new Vector3(p.pad.x, p.pad.y, p.pad.z);
+    let seed = 1;
+    const r = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    for (let k = 0; k < 8; k++) {
+      const side = new Vector3(r() - 0.5, r() - 0.5, r() - 0.5).cross(pad).normalize();
+      const dir = pad.clone().normalize().addScaledVector(side, (20 + 180 * r()) / p.radius).normalize();
+      const a = newAstronaut(dir.clone().multiplyScalar(groundRadius(p, dir)), new Vector3(), new Quaternion());
+      standUp(a);
+      a.pos.setLength(a.pos.length() + 1 + 10 * r());
+      a.vel.copy(side).multiplyScalar(8 * r());
+      a.spin.set(r() - 0.5, r() - 0.5, r() - 0.5).multiplyScalar(6);
+      a.pose = 'air';
+      a.jet = 0;
+      run(a, p, 10);
+      expect(a.pose, `Fall ${k}`).toBe('stand');
+    }
+  });
+
   it('coming down tilted he falls over, upright he lands on his feet', () => {
     const p = gruenhafen('gross');
     const a = standing(p);

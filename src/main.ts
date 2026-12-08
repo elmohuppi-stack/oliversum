@@ -67,6 +67,7 @@ declare global {
       map: () => MapView;
       setTarget: (i: number) => void;
       terrain: () => ReturnType<Terrain['stats']>;
+      setDetail: (on: boolean) => void;
       /** puts the ship at rest at a height over the landing spot of planet i */
       teleport: (i: number, height: number) => void;
       /** puts the ship on the start of Grünhafen's runway, nose along it */
@@ -442,6 +443,7 @@ async function start() {
     map: () => map,
     setTarget: (i) => setTarget(i < 0 ? null : system.bodies[i]),
     terrain: () => (curPlace() ?? home).terrain.stats(),
+    setDetail: (on) => places.forEach((pl) => { pl.terrain.detail = on; }),
     teleport: (i, height) => {
       const pl = places[i];
       const p = pl.body.def;

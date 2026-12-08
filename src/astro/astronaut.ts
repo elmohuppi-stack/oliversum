@@ -59,6 +59,11 @@ export const ASTRONAUT = {
   /** tumbling over the ground */
   bounce: 0.15,
   friction: 0.7,
+  /**
+   * lying on the ground, how fast rolling and sliding die out, 1/s: his spheres in a row would roll
+   * like a wheel for ever, arms and legs do not (a roll of 4 m/s is down to a walk in about a second)
+   */
+  rollDamp: 2,
 };
 
 /** standing on his feet, in the air (jumping, falling or floating), lying, getting up */
@@ -476,6 +481,17 @@ function tumble(a: Astronaut, inp: FootInput, p: PlanetDef, dt: number, ev: Foot
     // tumbling over the ground he leaves it for a moment; only thrown up high is he flying again
     if (a.pose === 'down' && a.altitude > 1) a.pose = 'air';
     return;
+  }
+
+  if (a.pose === 'down') {
+    // arms and legs catch on the ground: the roll and the sliding die out (relative to what he lies on)
+    const k = Math.exp(-ASTRONAUT.rollDamp * dt);
+    a.spin.multiplyScalar(k);
+    supportVel(a, supVel);
+    rel.copy(a.vel).sub(supVel);
+    const vUp = rel.dot(up);
+    rel.addScaledVector(up, -vUp).multiplyScalar(1 - k);
+    a.vel.sub(rel);
   }
 
   if (a.pose === 'air') {

@@ -7,7 +7,7 @@
 // in the colour, small bumps in the light) fades in, finer the closer the camera; it is only a look, the
 // collision does not see it.
 import {
-  BufferAttribute, BufferGeometry, Color, Data3DTexture, DataUtils, Group, HalfFloatType, LinearFilter, Mesh, MeshStandardMaterial, RedFormat, RepeatWrapping, SRGBColorSpace, Vector3,
+  BufferAttribute, BufferGeometry, Color, Data3DTexture, DataUtils, Group, HalfFloatType, LinearFilter, LinearMipmapLinearFilter, Mesh, MeshStandardMaterial, RGBAFormat, RepeatWrapping, SRGBColorSpace, Vector3,
 } from 'three';
 import type { FarMaps } from './bakePool';
 import type { PlanetDef } from './types';
@@ -78,50 +78,44 @@ uniform samplerCube uNormalMap;
 uniform float uFar, uNear, uFull, uDetail, uDebugLod, uSeaR, uSharpen, uTexel;
 uniform vec3 uLava;
 
-// tiling value noise from a small 3D texture: one fetch per octave; each octave is shifted and turned, so
-// the repeat (every 64 wavelengths) does not show
+// tiling noise from a small 3D texture: value and its slope in one fetch (the slope gives the bumps in the
+// light without screen derivatives, so the GPU's 8-bit mixing between texels does not show as hatching).
+// The texture holds 16 noise cells, 4 texels each; it repeats every 16 wavelengths.
 uniform highp sampler3D uNoise;
-// smoothed between the texels (else the light shows the grid of the texture)
-float dNoise(vec3 p) {
-  vec3 i = floor(p), f = fract(p);
-  f = f * f * (3.0 - 2.0 * f);
-  return texture(uNoise, (i + f + 0.5) * (1.0 / 64.0)).r * 2.0 - 1.0;
-}
-// the same, mixed here: the GPU mixes texels with only 8 bits, which shows as fine hatching where one
-// texel covers many pixels
-float dNoiseExact(vec3 p) {
-  vec3 fi = floor(p), f = fract(p);
-  f = f * f * (3.0 - 2.0 * f);
-  ivec3 c = ivec3(mod(fi, 64.0)), c1 = (c + 1) & 63;
-  float a = mix(texelFetch(uNoise, c, 0).r, texelFetch(uNoise, ivec3(c1.x, c.y, c.z), 0).r, f.x);
-  float b = mix(texelFetch(uNoise, ivec3(c.x, c1.y, c.z), 0).r, texelFetch(uNoise, ivec3(c1.x, c1.y, c.z), 0).r, f.x);
-  float d = mix(texelFetch(uNoise, ivec3(c.x, c.y, c1.z), 0).r, texelFetch(uNoise, ivec3(c1.x, c.y, c1.z), 0).r, f.x);
-  float e = mix(texelFetch(uNoise, ivec3(c.x, c1.y, c1.z), 0).r, texelFetch(uNoise, c1, 0).r, f.x);
-  return mix(mix(a, b, f.y), mix(d, e, f.y), f.z) * 2.0 - 1.0;
-}
-// detail from DETAIL_WL metres down; an octave fades out before it gets smaller than about three pixels
-const float DETAIL_WL = 24.0;
-void detailAt(vec3 p, float px, out float h, out float g) {
-  h = 0.0; g = 0.0;
-  float wl = DETAIL_WL, amp = 1.0;
-  mat3 turn = mat3(0.00, 0.80, 0.60, -0.80, 0.36, -0.48, -0.60, -0.48, 0.64);
-  vec3 q = p / wl;
-  for (int i = 0; i < 9; i++) {
-    float fade = smoothstep(3.0 * px, 9.0 * px, wl);
+// a point near the camera, on a 384 m grid (a whole number of repeats of every octave, also turned): the
+// detail is worked out relative to it, so that centimetre octaves keep their precision on a planet
+// kilometres wide
+uniform vec3 uDetailO;
+vec4 dNoise4(vec3 q) { return texture(uNoise, q * 0.0625 + 0.0078125); }
+float dNoise(vec3 q) { return dNoise4(q).r; }
+// three turns, each three times a rotation with whole numbers in it: the turned noise still repeats
+// on whole cells, and the cells of neighbouring octaves do not line up (no square patches)
+const mat3 DT0 = mat3(2.0, 2.0, -1.0, 2.0, -1.0, 2.0, -1.0, 2.0, 2.0);
+const mat3 DT1 = mat3(-1.0, 2.0, 2.0, 2.0, -1.0, 2.0, 2.0, 2.0, -1.0);
+const mat3 DT2 = mat3(2.0, -2.0, 1.0, 2.0, 1.0, -2.0, 1.0, 2.0, 2.0);
+// detail from DETAIL_WL metres down to about a centimetre; an octave fades out before it gets smaller
+// than about three pixels. The fine octaves are nearly as strong as the coarse ones: the eye reads the
+// fine grain as sharpness.
+const float DETAIL_WL = 8.0;
+void detailAt(vec3 p, float px, out vec3 grad, out float g, out float tuft, out float blade) {
+  grad = vec3(0.0); g = 0.0; tuft = 0.0; blade = 0.0;
+  p -= uDetailO;
+  float wl = DETAIL_WL, amp = 1.0, ampB = 1.0;
+  for (int i = 0; i < 11; i++) {
+    float fade = smoothstep(3.0 * px, 8.0 * px, wl);
     if (fade <= 0.0) break;
-    float n = wl > 24.0 * px ? dNoiseExact(q + float(i) * 17.31) : dNoise(q + float(i) * 17.31);
-    h += n * amp * wl * fade;
-    g += n * amp * fade;
-    q = turn * q * 2.0;
-    wl *= 0.5; amp *= 0.62;
+    int k = i - 3 * (i / 3);
+    mat3 T = k == 0 ? DT0 : k == 1 ? DT1 : DT2;
+    vec4 n = dNoise4(T * p / (3.0 * wl) + float(i) * vec3(5.37, 11.13, 3.71));
+    // slope per metre is T^T·slope/(3·wl), the height ampB·wl·n
+    vec3 d = transpose(T) * n.yzw / 3.0;
+    grad += d * (ampB * fade);
+    g += n.x * amp * fade;
+    // clumps a hand to a metre wide, and single bright blades and pebbles of a few centimetres
+    if (wl <= 1.0 && wl > 0.2) tuft += smoothstep(0.15, 0.5, n.x) * fade;
+    if (wl <= 0.13) blade = max(blade, smoothstep(0.25, 0.55, -n.x) * fade);
+    wl *= 0.5; amp *= 0.8; ampB *= 0.85;
   }
-}
-vec3 bumpN(vec3 pos, vec3 n, float h) {
-  vec3 sx = dFdx(pos), sy = dFdy(pos);
-  vec3 r1 = cross(sy, n), r2 = cross(n, sx);
-  float det = dot(sx, r1);
-  vec3 grad = sign(det) * (dFdx(h) * r1 + dFdy(h) * r2);
-  return normalize(abs(det) * n - grad);
 }
 `;
 
@@ -132,21 +126,59 @@ function dirAt(face: number, a: number, b: number, out: Vector3): Vector3 {
   return out.set(n[0] + u[0] * ta + v[0] * tb, n[1] + u[1] * ta + v[1] * tb, n[2] + u[2] * ta + v[2] * tb).normalize();
 }
 
-/** 64³ random values, shared by all terrains; the GPU interpolates between them */
+/**
+ * 64³ texels of tiling gradient noise with its slope (r: value about -1..1; g, b, a: slope per noise
+ * cell), shared by all terrains. 16 cells with a random gradient at each corner and a quintic blend, 4
+ * texels per cell; the GPU mixes between the texels. Gradient noise rather than value noise: cut at a
+ * threshold (clumps, blades) value noise shows its grid as square patches.
+ */
 let noiseTex: Data3DTexture | null = null;
 function noise3d(): Data3DTexture {
   if (noiseTex) return noiseTex;
-  // half floats: 8 bits would show as contour lines in the light
-  const S = 64, data = new Uint16Array(S * S * S);
+  const S = 64, P = 16, grads = new Float32Array(P * P * P * 3);
   let x = 0x9e3779b9;
-  for (let i = 0; i < data.length; i++) {
+  const rnd = () => {
     x ^= x << 13; x ^= x >>> 17; x ^= x << 5;
-    data[i] = DataUtils.toHalfFloat((x >>> 0) / 4294967295);
+    return (x >>> 0) / 4294967295;
+  };
+  for (let i = 0; i < P * P * P; i++) {
+    // a random direction
+    const z = rnd() * 2 - 1, a = rnd() * Math.PI * 2, r = Math.sqrt(1 - z * z);
+    grads.set([r * Math.cos(a), r * Math.sin(a), z], i * 3);
   }
+  const fade = (t: number) => t * t * t * (t * (t * 6 - 15) + 10);
+  const perlin = (px: number, py: number, pz: number) => {
+    const ix = Math.floor(px), iy = Math.floor(py), iz = Math.floor(pz);
+    const fx = px - ix, fy = py - iy, fz = pz - iz, u = fade(fx), v = fade(fy), w = fade(fz);
+    let sum = 0;
+    for (let c = 0; c < 8; c++) {
+      const cx = c & 1, cy = (c >> 1) & 1, cz = c >> 2;
+      const gi = (((ix + cx) & 15) + ((iy + cy) & 15) * P + ((iz + cz) & 15) * P * P) * 3;
+      const dot = grads[gi] * (fx - cx) + grads[gi + 1] * (fy - cy) + grads[gi + 2] * (fz - cz);
+      sum += dot * (cx ? u : 1 - u) * (cy ? v : 1 - v) * (cz ? w : 1 - w);
+    }
+    return sum;
+  };
+  const val = new Float32Array(S * S * S * 4), e = 1e-3;
+  let sq = 0;
+  for (let k = 0; k < S; k++) for (let j = 0; j < S; j++) for (let i = 0; i < S; i++) {
+    const px = i / 4, py = j / 4, pz = k / 4, o = (i + j * S + k * S * S) * 4;
+    val[o] = perlin(px, py, pz);
+    val[o + 1] = (perlin(px + e, py, pz) - perlin(px - e, py, pz)) / (2 * e);
+    val[o + 2] = (perlin(px, py + e, pz) - perlin(px, py - e, pz)) / (2 * e);
+    val[o + 3] = (perlin(px, py, pz + e) - perlin(px, py, pz - e)) / (2 * e);
+    sq += val[o] * val[o];
+  }
+  // scaled to a spread of 0.35, like evenly random values mixed between cells
+  const scale = 0.35 / Math.sqrt(sq / (S * S * S));
+  const data = new Uint16Array(S * S * S * 4);
+  for (let i = 0; i < data.length; i++) data[i] = DataUtils.toHalfFloat(val[i] * scale);
   const t = new Data3DTexture(data, S, S, S);
-  t.format = RedFormat;
+  t.format = RGBAFormat;
   t.type = HalfFloatType;
-  t.minFilter = t.magFilter = LinearFilter;
+  t.minFilter = LinearMipmapLinearFilter;
+  t.magFilter = LinearFilter;
+  t.generateMipmaps = true;
   t.wrapS = t.wrapT = t.wrapR = RepeatWrapping;
   t.unpackAlignment = 1;
   t.needsUpdate = true;
@@ -184,7 +216,7 @@ export class Terrain {
   private far = {
     uFar: { value: 0 }, uNear: { value: 0 }, uFull: { value: 1 }, uSeaR: { value: 0 }, uLiftNear: { value: 0 }, uLiftFull: { value: 1 },
     uColorMap: { value: null as FarMaps['color'] | null }, uNormalMap: { value: null as FarMaps['normal'] | null }, uLava: { value: new Color(0, 0, 0) },
-    uMorphOn: { value: 1 }, uDetail: { value: 1 }, uSharpen: { value: 1 }, uTexel: { value: 1 }, uDebugLod: { value: 0 }, uNoise: { value: noise3d() },
+    uMorphOn: { value: 1 }, uDetail: { value: 1 }, uSharpen: { value: 1 }, uTexel: { value: 1 }, uDebugLod: { value: 0 }, uNoise: { value: noise3d() }, uDetailO: { value: new Vector3() },
   };
   /** geomorphing, detail per pixel and the level colours; for the workshop and comparisons */
   set morphing(on: boolean) { this.far.uMorphOn.value = on ? 1 : 0; }
@@ -223,17 +255,23 @@ export class Terrain {
           float farWet = (1.0 - farC.a) * fFar;
           // generated detail: grain in the colour and small bumps, stronger on steep rock, none on water
           float dPx = length(fwidth(vPDir));
-          float dH = 0.0, dG = 0.0;
+          vec3 dGrad = vec3(0.0);
+          float dG = 0.0, dTuft = 0.0, dBlade = 0.0;
           vec3 dUp = normalize(mat3(vAx, vAy, vAz) * normalize(vPDir));
           float dSteep = smoothstep(0.25, 0.6, 1.0 - dot(normalize(vNormal), dUp));
           float dSkirt = 1.0 - smoothstep(0.0, 0.05, fract(vLvl));
           float dWet = max(farWet, uSeaR > 0.0 ? 1.0 - smoothstep(uSeaR - 0.3, uSeaR + 0.3, length(vPDir)) : 0.0);
-          if (uDetail > 0.5) detailAt(vPDir, dPx, dH, dG);
+          if (uDetail > 0.5) detailAt(vPDir, dPx, dGrad, dG, dTuft, dBlade);
           float dOn = (1.0 - dWet) * dSkirt;
-          dH *= (0.07 + 0.16 * dSteep) * dOn;
-          // brightness grain, and on grass a little hue: drier yellow patches and darker, lusher ones
-          diffuseColor.rgb *= 1.0 + dG * (0.28 + 0.12 * dSteep) * dOn;
-          diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(1.12, 1.05, 0.78), clamp(dH * 0.6 / (0.07 + 0.16 * dSteep + 1e-3) / DETAIL_WL * 6.0, 0.0, 1.0) * (1.0 - dSteep) * dOn);
+          // green ground gets grass colours, the rest (rock, sand, snow) the same pattern in its own colour
+          float dGreen = smoothstep(0.0, 0.06, diffuseColor.g - max(diffuseColor.r, diffuseColor.b)) * dOn;
+          // broad grain, then drier yellow patches and lusher darker ones on grass
+          diffuseColor.rgb *= 1.0 + dG * (0.2 + 0.12 * dSteep) * dOn;
+          diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(1.15, 1.06, 0.72), clamp(dG * 0.5, 0.0, 1.0) * dGreen);
+          // clumps: shadow between them; blades and pebbles: bright specks
+          diffuseColor.rgb *= 1.0 - 0.32 * clamp(dTuft, 0.0, 1.0) * dOn;
+          vec3 dBladeC = mix(diffuseColor.rgb * 1.4, diffuseColor.rgb * vec3(1.5, 1.4, 0.8), dGreen);
+          diffuseColor.rgb = mix(diffuseColor.rgb, dBladeC, clamp(dBlade, 0.0, 1.0) * 0.75 * dOn);
           if (uDebugLod > 0.5) {
             vec3 lc = 0.5 + 0.5 * cos(6.2832 * (floor(vLvl) * 0.13 + vec3(0.0, 0.33, 0.67)));
             diffuseColor.rgb = mix(diffuseColor.rgb, lc, 0.75);
@@ -244,7 +282,11 @@ export class Terrain {
             vec3 farN = normalize(mat3(vAx, vAy, vAz) * (texture(uNormalMap, farDir).xyz * 2.0 - 1.0));
             normal = normalize(mix(normal, farN, fFar));
           }
-          if (uDetail > 0.5 && dH != 0.0) normal = bumpN(-vViewPosition, normal, dH);`)
+          if (uDetail > 0.5 && dOn > 0.0) {
+            // the slope of the detail, tilted onto the surface: stronger on steep rock
+            vec3 dG3 = mat3(vAx, vAy, vAz) * dGrad * ((0.1 + 0.18 * dSteep) * dOn);
+            normal = normalize(normal - (dG3 - dot(dG3, normal) * normal));
+          }`)
         .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += uLava * farWet;');
     };
   }
@@ -298,6 +340,8 @@ export class Terrain {
   /** call every frame with the camera position in the planet frame; builds chunks for at most budgetMs */
   update(cam: Vector3, budgetMs = 4) {
     this.cam.copy(cam);
+    // the detail's origin: near the camera, on the 384 m grid that every turned octave repeats on
+    this.far.uDetailO.value.set(Math.round(cam.x / 384) * 384, Math.round(cam.y / 384) * 384, Math.round(cam.z / 384) * 384);
     for (const r of this.roots) this.resolve(r);
     this.build(budgetMs);
   }
