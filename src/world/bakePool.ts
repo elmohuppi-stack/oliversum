@@ -4,6 +4,7 @@ import { CubeTexture, DataTexture, LinearFilter, LinearMipmapLinearFilter, NoCol
 import type { SystemData } from '../systems/data';
 import { bakeRes, type BakeLayer } from './bake';
 import type { BakeJob } from './bake.worker';
+import type { CacheJob, CacheReply } from './farCache.worker';
 
 export interface FarMaps {
   color: CubeTexture;
@@ -67,8 +68,15 @@ function cube(faces: Uint8Array[], res: number, srgb: boolean): CubeTexture {
   return c;
 }
 
-/** bakes one body of the system; radius is its radius at the system's scale (decides the resolution) */
-export async function bakeBody(data: SystemData, bodyId: string, radius: number, layer: BakeLayer = 'color', res = bakeRes(radius)): Promise<FarMaps> {
+/** the raw faces of a far look: six RGBA faces of colour (alpha 0 under the sea) and of normals */
+export interface FarFaces {
+  res: number;
+  color: Uint8Array[];
+  normal: Uint8Array[];
+}
+
+/** bakes the raw faces of one body at res texels per face edge */
+export async function bakeFaces(data: SystemData, bodyId: string, res: number, layer: BakeLayer = 'color'): Promise<FarFaces> {
   pool();
   const key = JSON.stringify([data.scale, data.bodies.find((b) => b.id === bodyId), layer, nextId]);
   const rows = Math.max(8, Math.floor(65536 / res));
@@ -85,5 +93,69 @@ export async function bakeBody(data: SystemData, bodyId: string, radius: number,
     }
   }
   await Promise.all(jobs);
-  return { color: cube(color, res, true), normal: cube(normal, res, false), res, texel: (radius * Math.PI) / 2 / res };
+  return { res, color, normal };
+}
+
+/** the cube textures of raw faces; radius is the body's radius at the system's scale */
+export function farMaps(faces: FarFaces, radius: number): FarMaps {
+  const { res } = faces;
+  return { color: cube(faces.color, res, true), normal: cube(faces.normal, res, false), res, texel: (radius * Math.PI) / 2 / res };
+}
+
+/** bakes one body of the system; radius is its radius at the system's scale (decides the resolution) */
+export async function bakeBody(data: SystemData, bodyId: string, radius: number, layer: BakeLayer = 'color', res = bakeRes(radius)): Promise<FarMaps> {
+  return farMaps(await bakeFaces(data, bodyId, res, layer), radius);
+}
+
+// ---------- the store in the browser (farCache.worker.ts) ----------
+
+let cacheWorker: Worker | null | undefined;
+const cacheWaiting = new Map<number, (r: CacheReply) => void>();
+let cacheId = 1;
+
+function cacheCall(job: CacheJob, transfer: Transferable[] = []): Promise<CacheReply> {
+  if (cacheWorker === undefined) {
+    try {
+      cacheWorker = typeof indexedDB !== 'undefined' && typeof OffscreenCanvas !== 'undefined'
+        ? new Worker(new URL('./farCache.worker.ts', import.meta.url), { type: 'module' }) : null;
+    } catch {
+      cacheWorker = null;
+    }
+    if (cacheWorker) cacheWorker.onmessage = (e: MessageEvent<CacheReply>) => {
+      cacheWaiting.get(e.data.id)?.(e.data);
+      cacheWaiting.delete(e.data.id);
+    };
+  }
+  if (!cacheWorker) return Promise.resolve({ id: job.id });
+  return new Promise((done) => {
+    cacheWaiting.set(job.id, done);
+    cacheWorker!.postMessage(job, transfer);
+  });
+}
+
+/**
+ * What decides how a body looks: the size, its data and its parent's (the sun's direction at time 0 comes from
+ * both orbits), and the resolution. The game's version goes with it, the code may have changed the looks.
+ */
+export function farKey(data: SystemData, bodyId: string, res: number): string {
+  const bd = data.bodies.find((b) => b.id === bodyId);
+  const parent = bd?.parent ? data.bodies.find((b) => b.id === bd.parent) : null;
+  return JSON.stringify([data.scale, bd, parent?.orbit ?? null, res]);
+}
+
+/** a stored far look, or null */
+export async function cachedFaces(key: string, version: string): Promise<FarFaces | null> {
+  const r = await cacheCall({ op: 'get', id: cacheId++, key, version });
+  return r.res && r.color && r.normal ? { res: r.res, color: r.color, normal: r.normal } : null;
+}
+
+/** keeps a far look for the next start (copies the faces, they stay in use here) */
+export function storeFaces(key: string, version: string, faces: FarFaces): void {
+  const color = faces.color.map((f) => f.slice()), normal = faces.normal.map((f) => f.slice());
+  void cacheCall({ op: 'put', id: cacheId++, key, version, res: faces.res, color, normal }, [...color, ...normal].map((a) => a.buffer));
+}
+
+/** forgets the stored looks of other versions */
+export function pruneFaces(version: string): void {
+  void cacheCall({ op: 'prune', id: cacheId++, version });
 }

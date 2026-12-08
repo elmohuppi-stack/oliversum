@@ -32,7 +32,8 @@ import { lightness } from './ship/fuel';
 import { FALKE } from './ship/spec';
 import { ARCHETYPES, paramsOf } from './systems/archetypes';
 import { cometGlow } from './world/comet';
-import { bakeBody, type FarMaps } from './world/bakePool';
+import { bakeBody, bakeFaces, cachedFaces, farKey, farMaps, pruneFaces, storeFaces, type FarMaps } from './world/bakePool';
+import { bakeRes } from './world/bake';
 import { activeSystem, isStandard, loadLocks, olderStandard, sameSystem, saveOwnSystem, withSize } from './systems/active';
 import { buildSystem, setTime, standardData, standardSystem, type Body, type StarSystem } from './systems/standard';
 import { DevPanel } from './ui/devpanel';
@@ -81,6 +82,8 @@ declare global {
 }
 
 const DT = 1 / 120;
+/** texels per face edge of the first, coarse far look of every body */
+const FAR_COARSE = 128;
 /** time warp levels; only without thrust, on the conic */
 const WARP = [1, 5, 25, 100, 1000];
 /** the physics time warp goes up to this */
@@ -192,17 +195,50 @@ async function start() {
     return buildPlace(b, k, !bd || (paramsOf(bd).tholin ?? 0) < 0.5);
   });
   for (const pl of places) world.add(pl.group);
-  // the far look (colour and light for every pixel from orbit), baked in workers, the home planet first;
-  // the map shows the bodies with it too
+  // the far look (colour and light for every pixel from orbit), baked in workers; the map shows the bodies
+  // with it too. First what the browser kept from the last start, then every body coarse (a second for all),
+  // then fine, the most needed first: the body one is at, the target, then the nearest.
   const farLooks = new Map<Body, FarMaps>();
   const onFar: { fn: ((b: Body, maps: FarMaps) => void) | null } = { fn: null };
+  /** lower comes first; set once the ship and the target exist */
+  const farNeed: { fn: ((b: Body) => number) | null } = { fn: null };
+  // in the dev server the code changes without a new version: keep nothing there unless asked (?farcache)
+  const keepFar = !import.meta.env.DEV || params.has('farcache');
+  const showFar = (pl: Place, maps: FarMaps) => {
+    pl.terrain.setFar(maps);
+    farLooks.set(pl.body, maps);
+    onFar.fn?.(pl.body, maps);
+  };
   void (async () => {
-    for (const pl of places) {
+    if (keepFar) pruneFaces(VERSION_LONG);
+    const todo: Place[] = [];
+    // what the browser kept: all asked at once, they arrive in order, the home planet first
+    await Promise.all(places.map(async (pl) => {
+      const res = bakeRes(pl.body.def.radius);
+      const kept = keepFar && res > FAR_COARSE ? await cachedFaces(farKey(system.data, pl.body.def.id, res), VERSION_LONG) : null;
+      if (kept) showFar(pl, farMaps(kept, pl.body.def.radius));
+      else todo.push(pl);
+    }));
+    todo.sort((a, b) => places.indexOf(a) - places.indexOf(b));
+    // coarse for all (small bodies are done with that)
+    for (const pl of todo) {
       try {
-        const maps = await bakeBody(system.data, pl.body.def.id, pl.body.def.radius);
-        pl.terrain.setFar(maps);
-        farLooks.set(pl.body, maps);
-        onFar.fn?.(pl.body, maps);
+        const res = Math.min(FAR_COARSE, bakeRes(pl.body.def.radius));
+        showFar(pl, await bakeBody(system.data, pl.body.def.id, pl.body.def.radius, 'color', res));
+      } catch (e) {
+        console.warn('Fernbild grob', pl.body.def.name, e);
+      }
+    }
+    // fine, the most needed first (asked anew after each body)
+    const fine = todo.filter((pl) => bakeRes(pl.body.def.radius) > FAR_COARSE);
+    while (fine.length) {
+      const need = farNeed.fn;
+      const i = need ? fine.reduce((best, pl, j) => (need(pl.body) < need(fine[best].body) ? j : best), 0) : 0;
+      const pl = fine.splice(i, 1)[0], id = pl.body.def.id, res = bakeRes(pl.body.def.radius);
+      try {
+        const faces = await bakeFaces(system.data, id, res);
+        showFar(pl, farMaps(faces, pl.body.def.radius));
+        if (keepFar) storeFaces(farKey(system.data, id, res), VERSION_LONG, faces);
       } catch (e) {
         console.warn('Fernbild', pl.body.def.name, e);
       }
@@ -446,6 +482,8 @@ async function start() {
   };
   setFrame(home.body);
   const helio = new Vector3();
+  // the fine far looks: the body the ship is at first, then the target (as if five times nearer), then the nearest
+  farNeed.fn = (b) => (b === curBody ? -1 : Math.max(0, b.position.distanceTo(helio) - b.def.radius) * (b === target ? 0.2 : 1));
   /** switches the frame when the ship leaves its sphere of influence or enters another one */
   const checkFrame = () => {
     const old = curBody;
