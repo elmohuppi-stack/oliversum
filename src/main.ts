@@ -1514,9 +1514,9 @@ async function start() {
     }
   };
   /** one step for every astronaut nobody controls, each in his own frame: he stands, or floats and lands */
-  const stepWalkers = () => {
+  const stepWalkers = (all = false) => {
     for (const w of [...walkers]) {
-      if (w === me) continue;
+      if (w === me && !all) continue;
       const solids = fleet.filter((c) => c.frame === w.frame && c.s.pos.distanceToSquared(w.a.pos) < 80 * 80).map((c) => shipSolid(c.s, FALKE, true));
       for (const e of stepAstronaut(w.a, noIn, w.frame.def, DT, { infiniteFuel: !settings.limitedFuel, solids })) {
         if (e.type !== 'lost') continue;
@@ -1531,6 +1531,16 @@ async function start() {
     }
   };
   const noIn = noFootInput();
+  /** the missing come back to the base after a while (if the settings let them) */
+  const returnMissing = () => {
+    if (!settings.missingReturn) return;
+    for (const m of [...missing]) {
+      if (m.back > t) continue;
+      missing.splice(missing.indexOf(m), 1);
+      base.push(m.name);
+      hud.toast(`${m.name} ist wieder da · wartet in der Basis`);
+    }
+  };
   /** developer panel: another Falke next to the player, to try several ships */
   const addShip = (): string => {
     const f = astro ?? ship;
@@ -1880,15 +1890,7 @@ async function start() {
           if (applySave(store.quick)) hud.toast('Schnellspeicher geladen');
         } else hud.toast(`Noch nichts schnell gespeichert (${keyName(b.quickSave)})`);
       }
-      // the missing come back to the base after a while (if the settings let them)
-      if (settings.missingReturn) {
-        for (const m of [...missing]) {
-          if (m.back > t) continue;
-          missing.splice(missing.indexOf(m), 1);
-          base.push(m.name);
-          hud.toast(`${m.name} ist wieder da · wartet in der Basis`);
-        }
-      }
+      returnMissing();
       autoTimer -= dt;
       if (autoTimer <= 0) {
         autoTimer = 30;
@@ -2018,6 +2020,22 @@ async function start() {
         checkFrame();
         acc -= DT;
       }
+    } else if (started && menu.centerOpen) {
+      // in the space center the time goes on (as in KSP): every craft flies on by itself, the one controlled too
+      input.clearPresses();
+      input.takeWheel();
+      acc += dt;
+      while (acc >= DT) {
+        stepFleet(null);
+        stepWalkers(true);
+        t += DT;
+        setTime(system, t);
+        acc -= DT;
+      }
+      const f = me ? me.frame : cur?.frame;
+      if (f && f !== curBody) setFrame(f);
+      returnMissing();
+      menu.centerTick();
     } else {
       input.clearPresses();
       input.takeWheel();

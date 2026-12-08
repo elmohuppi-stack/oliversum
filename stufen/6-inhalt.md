@@ -324,3 +324,9 @@ Entschieden am 8. Dezember 2026: Mannschaft wie in KSP, Weltraumcenter als Bilds
 - **Zerstört, während der Astronaut draußen ist:** kein neuer Falke mehr auf dem Landeplatz, er ist dann ohne Schiff. Ein unbeaufsichtigter Astronaut, der verloren geht, kommt ohne Schiff in die Basis.
 - **Spielstände Version 6:** `noShip` für „kein Schiff“ (das gespeicherte Schiff ist dann nur ein Platzhalter). Nach dem Bergen im Weltraumcenter wird gleich automatisch gespeichert.
 - **Geprüft im Spiel:** neues Spiel bis zum Start; Notruf, Menü, neue Runde; Absturz mit einem zweiten Schiff draußen, „Zu Falke 2 (Valentina)“; das Gesteuerte geborgen, „Weiter“ führt ins Weltraumcenter; Neuladen und Fortsetzen; Automatik beim Notruf; zu Fuß ohne Schiff, Notruf zu Fuß.
+
+## Zwischendurch 0.6.35: Die Zeit läuft im Weltraumcenter
+
+- Wie in KSP: Solange das Weltraumcenter offen ist, läuft die Spielzeit in Echtzeit weiter. Alle Schiffe fliegen von selbst weiter, auch das gesteuerte, und alle Astronauten ebenso; Vermisste kehren zurück. Im Pausenmenü, in den Einstellungen und im Menü nach einem Verlust steht die Zeit weiter still. Das Weltraumcenter zeigt sich neu, wenn sich etwas ändert (zweimal je Sekunde geprüft). Geprüft: Ein Falke auf einer Kreisbahn fliegt in 5 s Weltraumcenter 800 m weiter und bleibt auf seiner Bahn.
+- Noch nicht: Zeitraffer im Weltraumcenter (in KSP gibt es ihn dort, nützlich, um auf Vermisste zu warten).
+- Plan: neuer Abschnitt 13.7 (Klima, Geologie, schwere Atome) mit den Fragen 23 bis 25; in 13.6 korrigiert, dass gewöhnlicher Sauerstoff mit nur einem schweren Gas in Tagen entwiche.

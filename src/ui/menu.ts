@@ -140,6 +140,16 @@ export class Menu {
     if (on) this.center.open();
   }
 
+  /** the space center is shown (the time goes on there) */
+  get centerOpen() {
+    return this.open && !this.centerPanel.classList.contains('hidden');
+  }
+
+  /** every frame while the space center is open: shown anew when something in it changed */
+  centerTick() {
+    this.center.refresh();
+  }
+
   /** after an emergency call or a loss: three ways on */
   showLost(o: LostInfo) {
     this.open = true;

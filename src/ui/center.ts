@@ -70,7 +70,25 @@ export class Center {
     this.render();
   }
 
+  /** what the screen shows, to see whether it changed */
+  private shown = '';
+  private lastCheck = 0;
+
+  /** shown anew when the crafts, the base or the missing changed (checked twice a second, minutes for the missing) */
+  refresh() {
+    const now = performance.now();
+    if (now - this.lastCheck < 500) return;
+    this.lastCheck = now;
+    if (this.key() !== this.shown) this.render();
+  }
+
+  private key() {
+    const api = this.api();
+    return JSON.stringify([api.busy(), api.crafts(), api.base(), api.missing().map((m) => [m.name, m.hours === null ? null : Math.ceil(m.hours * 60)]), api.onSite(this.site)]);
+  }
+
   render() {
+    this.shown = this.key();
     const api = this.api(), p = this.panel;
     const base = api.base();
     // the choice holds only who is still at the base; at first the first one there flies
