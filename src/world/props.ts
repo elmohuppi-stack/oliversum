@@ -45,6 +45,8 @@ function roughness(p: PlanetDef, d: Dir): number {
 export function sea(p: PlanetDef): Mesh {
   const material = p.liquid === 'lava'
     ? new MeshStandardMaterial({ color: 0x3a0a02, emissive: 0xff4a10, emissiveIntensity: 1.4, roughness: 0.6 })
+    : p.liquid === 'methane'
+    ? new MeshStandardMaterial({ color: 0x4a3420, transparent: true, opacity: 0.9, roughness: 0.15, metalness: 0.1 })
     : new MeshStandardMaterial({ color: 0x0f3f6e, transparent: true, opacity: 0.86, roughness: 0.12, metalness: 0.05 });
   const m = new Mesh(new SphereGeometry(p.radius + (p.seaLevel ?? 0), 320, 200), material);
   m.receiveShadow = true;

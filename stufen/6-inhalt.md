@@ -17,7 +17,7 @@ Stand: 8. Dezember 2026. Kurzer Plan und Stand für Stufe 6 aus [plan.md](../pla
 3. **Wanderer**, der Komet mit Schweif (0.6.5).
    - Danach eingeschoben: **Planetenwerkstatt und Fernbild** (0.6.6).
 4. **Asteroidengürtel**, dicht, mit Instancing.
-5. **Gelände im Worker**, danach größere Außenplaneten und **Ringfels** mit Ringen.
+5. **Gelände im Worker**, danach größere Außenplaneten und ✅ **Ringfels** mit Ringen und vier Monden (0.6.24). Gasplaneten später.
 6. ✅ **Tag und Nacht** mit echter Drehung (vorgezogen, 0.6.21).
 
 ## Teil 1: Monde und Kiesel
@@ -176,7 +176,7 @@ Brocken haben dieselbe Dichte wie Kiesel bis 0.6.16, die Schwerkraft wächst als
 - **Lage:** fast kreisrunde, leicht geneigte Bahnen, nach außen gereiht, so dass sich keine zwei Bahnen näher kommen als die beiden Radien. Feste Zufallszahlen, also bei jedem Spiel gleich.
 - **Kleine Brocken** (1,5–70 m) in `src/world/belt.ts`: Der Gürtel ist in Ringe geteilt, die als Ganzes mit der Kreisbahngeschwindigkeit ihrer Mitte umlaufen; jede Zelle eines Rings erzeugt ihre Brocken aus festen Zufallszahlen. Nur Zellen nahe der Kamera entstehen (kleine bis 1,8 km, große bis 11 km), gezeichnet mit Instancing. Rund um die großen und mittleren Brocken bleibt frei. Aus der Ferne zeigt ein Staubband, wo der Gürtel liegt.
 - **Kollision mit kleinen Brocken** (Stand 0.6.19): Für den Falken ist ein Brocken eine bewegte Kugel in seiner mittleren Größe, die gegen das Dreiecksmodell des Falken stößt (vorher gegen seine rund 20 Rumpfpunkte, zwischen denen ein Brocken von 2–5 m einfach hindurchflog). Für den Astronauten hat jeder Brocken seine gezeichnete Form (dieselben Dreiecke, klumpig und gestreckt) und dreht sich wie gezeichnet; die Oberfläche eines großen Brockens bewegt sich dadurch mit bis zu 7 m/s. Rutscht etwas doch ins Innere, schiebt ein fester Kern (0,68 des Radius) es nach außen. Auf Brocken mit Dreiecken kann er stehen. Vorher (0.6.15) waren sie für ihn glatte Kugeln mit 0,92 des Radius ohne Drehung: bis zu 30 % neben der sichtbaren Form, und die sichtbare Drehung fehlte, daher wirkte es chaotisch.
-- **Noch nicht:** Abbau, Ringfels.
+- **Noch nicht:** Abbau. (Ringfels: 0.6.24, Teil 5.)
 
 - Verworfen: beide Schwerkräfte zugleich ohne Vorhersage. Das hätte einen neuen Bodenkontakt gebraucht, Zeitraffer in der Nähe verhindert, und eine Bahn um den Brocken wäre nicht zu sehen gewesen.
 
@@ -225,3 +225,27 @@ Entschieden am 8. Dezember 2026 (der Spieler: „Norden auf −y, Tageslänge 1 
 - **Generator (0.6.22):** Monde gebunden; Planeten mit einem Tag von 30 min bis 3 h bei Kopernikus (gleich verteilt im Verhältnis), jeder siebte rückwärts, die Achse meist bis 30° geneigt (kleine Neigungen häufiger), jeder zehnte liegt auf der Seite (60–98°), Richtung der Neigung zufällig. Eigenes Schloss „Drehung“ und Regler im Entwickler-Panel.
 - **Norden** bleibt bei einem rückwärts drehenden Körper auf der Seite des Bahnpols (wie bei der Venus), der Boden zieht dann nach Westen der Navball.
 - **Offen:** Kiesel bei Schiffen in seiner Nähe prüfen; ob 22 m/s am Äquator beim Landen stören (Landeplatz trifft man jetzt „im Flug“).
+
+## Teil 5: Ringfels mit Ringen und Monden (0.6.24)
+
+Wunsch vom 8. Dezember 2026: „Ringfels mit Ringen, ein paar Monde, Schäferhundmonde? Und Gasplaneten?“ Entschieden mit dem Spieler: **felsig jetzt, Gas später**; die Ringe **aus Brocken, fliegbar**; Monde: **Schäferhundmonde, ein Lückenmond und ein großer Mond**, wie bei Saturn klein bis auf einen großen weit draußen. Ob der große eher wie Titan oder wie Enceladus wird, sollte eine Überraschung sein: **Titan** (Dämmer).
+
+Werte bei Kopernikus (in den Daten bei Groß, alles ÷ 2,44):
+
+| Körper | Radius | Bahn | Schwerkraft | Einfluss bis | Besonderheit |
+|---|---|---|---|---|---|
+| Ringfels | 5 860 m | 732 km um die Sonne, außerhalb des Gürtels | 5 m/s² | 223 km | Hochland, keine Luft, Landestation mit Tank auf 8° Nord; Tag 40 min, Achse 20° geneigt; Kreisbahn 171 m/s, Flucht 242 m/s, Flug von Grünhafen 602 m/s in 4,1 h |
+| Hüter | 293 m | 8,25 km um Ringfels (6 min) | 4 m/s² | 0,7 km | Schäferhund am Innenrand, länglich |
+| Nuss | 220 m | 11,1 km (9,4 min) | 2,5 m/s² | 0,6 km | in der Lücke, rund |
+| Treiber | 366 m | 14,05 km (13,3 min) | 2 m/s² | 1,1 km | Schäferhund am Außenrand, metallisch |
+| Dämmer | 1 710 m | 146 km (7,5 h) | 1,4 m/s² | 32,9 km | Titan: Dunstluft bis 2,7 km, zweieinhalbmal so zäh wie auf Grünhafen; Tholinstaub, Dünen, Methanseen (17 %) |
+
+- **Ringe:** 8,5–13,7 km vom Mittelpunkt (2,7–7,8 km über dem Boden), Lücke bei 10,7–11,5 km, etwa ±50 m dick, in Ringfels' Äquator. Die Monde kreisen in derselben Ebene, im Drehsinn des Planeten. Vom Landeplatz aus steht der Ringbogen mit Lücke am Himmel.
+- **Ein Code für Gürtel und Ringe** (`src/world/belt.ts`): Ein Feld aus Brocken um einen Mittelpunkt (die Sonne oder einen Planeten), in einer Ebene, mit Lücken und weichen Rändern, die Dichte in Bändern. Die Ringe haben kleinere Brocken (0,6–22 m, dichter als der Gürtel). Jedes Band läuft als Ganzes um, mit dem Tempo seiner Mitte: ein Brocken am Rand eines Bandes weicht bis zu 6 % von seiner Kreisbahn ab, dafür verschieben sich Nachbarn nie gegeneinander. Um die Monde herum bleibt frei.
+- **Ringscheibe** (`src/world/ring.ts`): Aus der Ferne zeigt eine Scheibe dieselbe Dichte wie die Brocken, mit dem Schatten des Planeten, beidseitig beleuchtet. In der Nähe blendet sie aus (ab 1 km bei Kopernikus), dort sieht man die einzelnen Brocken. Auch die Karte zeigt die Ringe.
+- **Hochland** (neuer Typ `hochland`): Hochebenen auf wenigen Stufen, steile, dunkel geschichtete Abbrüche, Gräben. Geprüft in der Planetenwerkstatt: Abbrüche 0,12 breit (vorher 0,1) senkt den Anteil über 50° von 2,5 auf 1,7 %, ohne dass es anders aussieht. Noch nicht im Generator.
+- **Kleine, dichte Monde:** So nah am Planeten halten kleine Körper nur, was sie berühren. Damit ihr Einflussbereich mindestens ihre eigene Größe misst (die Prüfung verlangt das), sind sie sehr dicht. Ihre Unebenheit ist klein (3 m), sonst wäre auf so kleinen Körpern bis zu 23 % der Fläche steiler als 50°.
+- **Dämmer:** Eismond mit dem neuen Regler „Tholin-Schicht“: orangebrauner Staub aus dem Dunst, dunkle Dünen in den Senken. Unter einer dicken Schicht wachsen keine Eisnadeln. Methan ist eine eigene Flüssigkeit, dunkelbraun mit Glanz.
+- **Prüfung:** Der Sicherheitsabstand eines Mondes über dem Gelände seines Planeten (100 m) schrumpft jetzt mit der Größe, sonst passten die Schäferhunde bei „ein kleines bisschen kleiner“ (×0,025) nicht.
+- **Tests:** Monde in der Äquatorebene, Brocken flach im Ring und mit Kreisbahntempo, Lücke leer, kein Brocken am Hüter.
+- **Offen:** Schatten der Ringe auf Ringfels; Hochland im Generator; Ringe im Generator; Gasplaneten als eigener Körper später; Abbau.

@@ -10,7 +10,8 @@ describe('checking a system', () => {
       expect(r.problems.filter((p) => p.level === 'error'), size).toEqual([]);
       expect(r.ok).toBe(true);
     }
-  });
+    // six sizes of about 3.5 s each
+  }, 90_000);
 
   it('works out the numbers from plan.md (Groß, without losses)', () => {
     const r = checkSystem(standardData('gross'));

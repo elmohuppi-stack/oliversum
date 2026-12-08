@@ -159,7 +159,8 @@ export function checkSystem(data: SystemData): Report {
     if (par) {
       const pd = derived[data.bodies.indexOf(par)];
       const pTop = par.atmosphere ? par.atmosphere.top * k : 0;
-      if (ob.pe - d.radius < pd.radius + pTop + 100) err(b.id, `${b.name} kreist zu nah an ${par.name}, durch die Luft oder in den Boden.`);
+      // the margin for the mountains shrinks with them
+      if (ob.pe - d.radius < pd.radius + pTop + 100 * Math.min(1, k)) err(b.id, `${b.name} kreist zu nah an ${par.name}, durch die Luft oder in den Boden.`);
       else if (ob.ap + d.soi > pd.soi) err(b.id, `${b.name}: Bahn und Einflussbereich reichen über den Einflussbereich von ${par.name} (${fmt(pd.soi)}) hinaus. Näher heran oder leichter.`);
     }
     if (d.soi < 2 * d.radius) err(b.id, `${b.name}: Der Einflussbereich (${fmt(d.soi)}) ist kleiner als der doppelte Radius. Weiter weg vom Stern oder mehr Schwerkraft.`);

@@ -18,6 +18,8 @@ import { BELT_IN, BELT_OUT, positionAt, type Body, type StarSystem } from '../sy
 import { orbitPoint, type Orbit } from '../systems/kepler';
 import type { FarMaps } from '../world/bakePool';
 import { globeMaterial } from '../world/globe';
+import type { FieldSpec } from '../world/belt';
+import { ringDisk, type RingDisk } from '../world/ring';
 import { clamp } from '../world/noise';
 import { atmosphereRim } from '../world/sky';
 
@@ -105,6 +107,7 @@ export class MapView {
   private pitch = 0.9;
   private distance = 0;
   private bodyMeshes = new Map<Body, Group>();
+  private rings: { body: Body; disk: RingDisk }[] = [];
   private orbitRings = new Map<Body, Object3D>();
   private paths: Line[] = [];
   private ghost: LineLoop;
@@ -115,6 +118,7 @@ export class MapView {
   private target: Body | null = null;
   private col = new Color();
   private v = new Vector3();
+  private v2 = new Vector3();
   // maneuver nodes
   private plan: Plan | null = null;
   private flat: FlatSeg[] = [];
@@ -271,6 +275,16 @@ export class MapView {
   }
 
   /** the baked far look of a body: from now on it looks as from space (the maps belong to the terrain) */
+  /** a planet's rings as a disk around its globe */
+  addRing(b: Body, spec: FieldSpec) {
+    const g = this.bodyMeshes.get(b);
+    if (!g) return;
+    const disk = ringDisk(spec, this.sys.scale, b.def.radius, 0);
+    disk.mesh.position.set(0, 0, 0);
+    g.add(disk.mesh);
+    this.rings.push({ body: b, disk });
+  }
+
   setLook(b: Body, maps: FarMaps) {
     const globe = this.globes.get(b);
     if (!globe) return;
@@ -644,6 +658,7 @@ export class MapView {
     for (const [b, g] of this.bodyMeshes) g.position.copy(b.position);
     // the bodies turn (only the globe: the circles around it stay)
     for (const [b, globe] of this.globes) if (b.def.spin) globe.quaternion.copy(b.def.spin.q);
+    for (const r of this.rings) r.disk.update(this.v.set(0, 0, 0), this.v2.copy(r.body.position).negate());
     // the sun sits at the origin of the system
     for (const l of this.looks) {
       l.sun.copy(l.body.position).negate().normalize();

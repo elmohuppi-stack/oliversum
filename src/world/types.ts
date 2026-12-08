@@ -61,7 +61,7 @@ export interface PlanetDef {
   /** height of the sea surface over the base radius, null without sea */
   seaLevel: number | null;
   /** what the sea is made of: water brakes, lava brakes harder and burns */
-  liquid: 'water' | 'lava';
+  liquid: 'water' | 'lava' | 'methane';
   /** sphere of influence: only inside it does the planet pull; Infinity when alone */
   soi: number;
   atmosphere: Atmosphere | null;

@@ -26,6 +26,8 @@ const HOME_PHASE = 0.55;
 /** a time at Kopernikus (s), in Groß seconds: times go with the square root of the size */
 const atKopernikus = (seconds: number) => seconds / Math.sqrt(SIZE_SCALE.kopernikus);
 const DEG = Math.PI / 180;
+/** Ringfels' axis: tilted 20° (like Saturn's 27°, a little less), so its rings are seen open from the inner planets */
+const RING_TILT = 20 * DEG, RING_TILT_DIR = 0.8;
 /** unit direction from Grünhafen towards the sun */
 export const SUN_DIR: Dir = toStar(HOME_PHASE);
 
@@ -66,6 +68,8 @@ export const STANDARD: SystemData = {
       day: atKopernikus(45 * 60), tilt: 30 * DEG, tiltDir: 2,
       atmosphere: null,
     },
+    // Ringfels, then the moons in the order of their planets (as the generator keeps them); see ringfels()
+    ringfels()[0],
     {
       // a small moon for the astronaut: a jump goes 15 m high, the jetpack reaches orbit (about 20 m/s).
       // 8.12.2026: from 15 to 12 km and 0.4 to 0.7 m/s², so that its sphere stays about 1.2 km (1.24 km, 1.2 km since
@@ -74,6 +78,7 @@ export const STANDARD: SystemData = {
       orbit: { a: 12000, phase: 1.2 }, parent: 'home', seaLevel: null, base: false, params: {}, day: 'locked',
       atmosphere: null,
     },
+    ...ringfels().slice(1),
     {
       // the comet: from near Glutstein (23 km) out between Dünenkamm and Frostkern (113 km), tilted 29°, once in 78 min.
       // The periapsis lies on the node; the tilt keeps it 19 km over Grünhafen's orbit and 20 km over
@@ -85,6 +90,52 @@ export const STANDARD: SystemData = {
     },
   ],
 };
+
+// ---------- Ringfels (decided 8.12.2026, see stufen/6-inhalt.md, Teil 5) ----------
+
+/**
+ * The plane of Ringfels' equator as orbit elements: its moons and rings circle in it. Ringfels' own orbit is a
+ * circle in the reference plane, so its axis is the pole (−y) leaned by the tilt towards tiltDir (from +x
+ * towards +z), and an orbit whose pole is that axis has inclination = tilt and its node 90° behind.
+ */
+export function ringPlane(): { i: number; node: number } {
+  const ax = Math.sin(RING_TILT) * Math.cos(RING_TILT_DIR), az = Math.sin(RING_TILT) * Math.sin(RING_TILT_DIR);
+  return { i: RING_TILT, node: Math.atan2(-ax, az) };
+}
+
+/**
+ * A rocky planet of high plains far out (300 km, beyond the belt; its sphere of 91 km keeps 16 km off the belt),
+ * without air, so its rings stand in a black sky. The rings from 3.5 to 5.6 km (1.46–2.33 radii), with a gap
+ * at 4.4–4.7 km that the small moon Nuss keeps clear; the shepherd moons Hüter and Treiber run just inside
+ * and outside them. Small bodies so close to a planet only hold on to what touches them: they are very dense,
+ * so that their spheres reach at least their own size again (the check asks for that); their ground is smooth
+ * (rough 3 m), or on bodies this small most of it would be steeper than 50°. Far out the big moon
+ * Dämmer: thick orange haze and dark methane lakes, like Titan, in low gravity: a glider's world.
+ */
+function ringfels(): BodyData[] {
+  const plane = ringPlane();
+  const moon = (id: string, name: string, kind: string, radius: number, g: number, a: number, phase: number, seed: number, params: Record<string, number>): BodyData => ({
+    id, name, kind, type: 'brocken', seed, radius, g, orbit: { a, phase, ...plane }, parent: 'ring',
+    seaLevel: null, base: false, atmosphere: null, params, day: 'locked',
+  });
+  return [
+    {
+      id: 'ring', name: 'Ringfels', kind: 'Ringplanet', type: 'hochland', seed: 70, radius: 2400, g: 5,
+      orbit: { a: 300000, phase: HOME_PHASE + 2.2 }, seaLevel: null, base: false, station: true, params: {}, atmosphere: null,
+      day: atKopernikus(40 * 60), tilt: RING_TILT, tiltDir: RING_TILT_DIR,
+      rings: { inner: 3500, outer: 5600, gaps: [[4380, 4720]], thick: 20 },
+    },
+    moon('hueter', 'Hüter', 'Schäferhundmond', 120, 4, 3380, 0.4, 71, { stretch: 0.35, lumps: 0.12, craters: 12, kind: 0, rough: 3 }),
+    moon('nuss', 'Nuss', 'Lückenmond', 90, 2.5, 4550, 2.5, 72, { stretch: 0.05, lumps: 0.08, craters: 6, kind: 0, rough: 3 }),
+    moon('treiber', 'Treiber', 'Schäferhundmond', 150, 2, 5760, 4.3, 73, { stretch: 0.3, lumps: 0.18, craters: 15, kind: 2, rough: 3 }),
+    {
+      id: 'daemmer', name: 'Dämmer', kind: 'Dunstmond', type: 'eis', seed: 74, radius: 700, g: 1.4,
+      orbit: { a: 60000, phase: 5.1, ...plane }, parent: 'ring', seaLevel: -10, liquid: 'methane', base: false, params: { base: 70, hills: 110, crevasse: 4, tholin: 0.9 },
+      atmosphere: { color: 0xe0a050, sunset: 0xb85a20, scale: 1.3, scaleHeight: 380, top: 1100, drag: 0.15, zenith: 0x5a3a18, horizon: 0xc89050, fog: 0xb27a3a },
+      day: 'locked',
+    },
+  ];
+}
 
 // ---------- the asteroid belt (decided 7.12.2026, see stufen/6-inhalt.md, Teil 4) ----------
 /** the belt lies outside Frostkern's sphere of influence (to 179 km), from BELT_IN to BELT_OUT (Groß metres) */

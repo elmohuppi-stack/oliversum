@@ -302,7 +302,7 @@ export class DevPanel {
     if (b.seaLevel !== null) {
       card.append(
         this.num('Meeresspiegel (m)', () => b.seaLevel ?? 0, (v) => (b.seaLevel = v), { min: -300, max: 600, step: 5, sub: true }),
-        this.select('Flüssigkeit', b.liquid ?? 'water', [['water', 'Wasser'], ['lava', 'Lava']], (v) => {
+        this.select('Flüssigkeit', b.liquid ?? 'water', [['water', 'Wasser'], ['lava', 'Lava'], ['methane', 'Methan']], (v) => {
           b.liquid = v;
           this.changed();
         }),

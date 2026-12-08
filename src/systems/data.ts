@@ -3,7 +3,7 @@
 // (radii, heights, orbits, atmospheres), surface gravity stays.
 import type { Atmosphere } from '../world/types';
 
-export type ArchetypeId = 'erde' | 'vulkan' | 'wueste' | 'eis' | 'krater' | 'komet' | 'brocken';
+export type ArchetypeId = 'erde' | 'vulkan' | 'wueste' | 'eis' | 'hochland' | 'krater' | 'komet' | 'brocken';
 
 export interface BodyData {
   /** unique in the system; saves refer to bodies by it */
@@ -29,7 +29,8 @@ export interface BodyData {
   atmosphere: Atmosphere | null;
   /** height of the sea over the base radius (m, Groß), null without sea */
   seaLevel: number | null;
-  liquid?: 'water' | 'lava';
+  /** methane: dark lakes like on Titan; behaves like water */
+  liquid?: 'water' | 'lava' | 'methane';
   /** the home planet with the base, the runway and repairs; exactly one body has it */
   base: boolean;
   /** a landing station with a tank (pad and fuel, no runway, no repairs) */
@@ -53,6 +54,9 @@ export interface BodyData {
    *  the periapsis direction along the motion) */
   tilt?: number;
   tiltDir?: number;
+  /** rings of rocks and ice around its equator (m, Groß, from the centre): from inner to outer, empty in the
+   *  gaps; thick: how far the rocks swing out of the plane */
+  rings?: { inner: number; outer: number; gaps: [number, number][]; thick: number };
 }
 
 export interface StarData {

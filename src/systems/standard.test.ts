@@ -11,11 +11,11 @@ import { allPlanets, gruenhafen, positionAt, setTime, standardSystem, velocityAt
 describe('planets', () => {
   const planets = allPlanets();
 
-  it('are four, clearly different: gravity, air, sea', () => {
-    expect(planets.map((p) => p.name)).toEqual(['Grünhafen', 'Glutstein', 'Dünenkamm', 'Frostkern']);
-    expect(new Set(planets.map((p) => p.g)).size).toBe(4);
-    expect(planets.filter((p) => p.atmosphere === null).map((p) => p.id)).toEqual(['frost']);
-    expect(planets.map((p) => (p.seaLevel === null ? 'none' : p.liquid))).toEqual(['water', 'lava', 'none', 'none']);
+  it('are five, clearly different: gravity, air, sea', () => {
+    expect(planets.map((p) => p.name)).toEqual(['Grünhafen', 'Glutstein', 'Dünenkamm', 'Frostkern', 'Ringfels']);
+    expect(new Set(planets.map((p) => p.g)).size).toBe(5);
+    expect(planets.filter((p) => p.atmosphere === null).map((p) => p.id)).toEqual(['frost', 'ring']);
+    expect(planets.map((p) => (p.seaLevel === null ? 'none' : p.liquid))).toEqual(['water', 'lava', 'none', 'none', 'none']);
   });
 
   it('have no unrealistically steep slopes', () => {

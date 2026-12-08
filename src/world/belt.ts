@@ -1,15 +1,17 @@
-// The small rocks of the asteroid belt (under 70 m radius at Groß): no gravity, only obstacles. There are far
-// too many to keep, so they come from fixed random values: the belt is cut into rings ("bands") of one cell
+// The small rocks of the asteroid belt and of planetary rings: no gravity, only obstacles. There are far
+// too many to keep, so they come from fixed random values: a field is cut into rings ("bands") of one cell
 // width, each turning as a whole at the speed of a circular orbit at its middle; each cell of a band holds a
 // few rocks. Only the cells near the camera are made, and a rock is drawn only where it is big enough to see.
 // A rock moves on its band's circle, slightly tilted, so it rises and sinks over an orbit like a real one.
-// From far away a band of dust shows where the belt is.
+// The belt circles the sun in the reference plane; a ring circles its planet in the planet's equator, and
+// has gaps. From far away the belt shows a band of dust, a ring a disk (see ring.ts).
 import {
   AdditiveBlending, BufferAttribute, BufferGeometry, Color, Group, IcosahedronGeometry, InstancedMesh, Matrix4, MeshStandardMaterial,
   Points, PointsMaterial, Quaternion, Vector3,
 } from 'three';
 import { TriMesh } from '../physics/trimesh';
 import { BELT_IN, BELT_OUT } from '../systems/standard';
+import type { BodyData } from '../systems/data';
 import type { Body, StarSystem } from '../systems/system';
 import { rng, simplex3 } from './noise';
 
@@ -28,7 +30,7 @@ export interface BeltRock {
   mesh: TriMesh;
 }
 
-interface Tier {
+export interface Tier {
   /** cell size and band width, m (Groß) */
   cell: number;
   /** mean rocks per cell */
@@ -39,18 +41,88 @@ interface Tier {
   /** how far cells are made, m (Groß) */
   range: number;
 }
+
+/** what a field is: where, how wide and thick, around what, and its rocks */
+export interface FieldSpec {
+  /** what it circles; null: the sun */
+  center: Body | null;
+  /** from and to (m, Groß, from the centre); the rocks swing up to thick out of the plane */
+  inner: number;
+  outer: number;
+  thick: number;
+  /** empty rings within (m, Groß) */
+  gaps: [number, number][];
+  /** turns the field's own frame (plane y = 0, moving from +x towards +z) into the centre's frame */
+  plane: Quaternion;
+  tiers: Tier[];
+  /** colours the rocks are drawn from */
+  kinds: number[];
+  /** how much darker or lighter one rock may be than its kind, 0..1 */
+  shade: number;
+  seed: number;
+  /** bodies that move through it: no rocks right beside them */
+  avoid: Body[];
+}
+
 /** small rocks close by, bigger ones further: both reach about as far as they can be seen */
-const TIERS: Tier[] = [
+const BELT_TIERS: Tier[] = [
   { cell: 200, perCell: 2.5, rMin: 1.5, rMax: 15, range: 1800 },
   { cell: 1000, perCell: 1.3, rMin: 15, rMax: 70, range: 11000 },
 ];
-/** a rock is drawn up to this many times its radius away (and a little more) */
-const SEE = 150;
 /** the belt's thickness: rocks swing up to this far (m, Groß) out of the plane */
 const THICK = 900;
+/** a rock is drawn up to this many times its radius away (and a little more) */
+const SEE = 150;
 const VARIANTS = 5;
 const MAX_PER_VARIANT = 1200;
-const KINDS = [new Color(0x7a7063), new Color(0x3c3834), new Color(0x7d7a76)];
+
+/** the asteroid belt of the standard system */
+export function beltSpec(sys: StarSystem): FieldSpec {
+  return {
+    center: null, inner: BELT_IN, outer: BELT_OUT, thick: THICK, gaps: [], plane: new Quaternion(), tiers: BELT_TIERS,
+    kinds: [0x7a7063, 0x3c3834, 0x7d7a76], shade: 0.4, seed: 0,
+    avoid: sys.bodies.filter((b) => b.def.archetype === 'brocken' && !b.parent),
+  };
+}
+
+/** a planet's rings, from its data: in its equator (its spin axis, else its orbit's pole), around it */
+export function ringSpec(sys: StarSystem, body: Body, rings: NonNullable<BodyData['rings']>, seed: number): FieldSpec {
+  const axis = body.def.spin ? body.def.spin.axis.clone() : body.orbit ? new Vector3().crossVectors(body.orbit.P, body.orbit.Q).normalize() : new Vector3(0, -1, 0);
+  return {
+    center: body, inner: rings.inner, outer: rings.outer, thick: rings.thick, gaps: rings.gaps,
+    plane: new Quaternion().setFromUnitVectors(new Vector3(0, -1, 0), axis),
+    // ice: much smaller and denser than the belt, a few boulders
+    tiers: [
+      { cell: 60, perCell: 3, rMin: 0.6, rMax: 5, range: 700 },
+      { cell: 300, perCell: 1.6, rMin: 5, rMax: 22, range: 3300 },
+    ],
+    kinds: [0xd6dbe0, 0xbdb4a6, 0x9aa3ad], shade: 0.25, seed,
+    avoid: sys.bodies.filter((b) => b.parent === body && b.orbit && b.orbit.a < rings.outer * sys.scale * 1.5),
+  };
+}
+
+/**
+ * how full a field is at distance r from its centre (m, Groß): 0 in a gap and outside, up to 1, with soft
+ * edges and bands of more and less, the same for the rocks and the disk that stands for them from afar
+ */
+export function fieldDensity(f: Pick<FieldSpec, 'inner' | 'outer' | 'gaps' | 'seed'>, r: number): number {
+  const w = (f.outer - f.inner) * 0.03;
+  let d = smoothstep(f.inner, f.inner + w, r) * (1 - smoothstep(f.outer - w, f.outer, r));
+  for (const [a, b] of f.gaps) {
+    const g = Math.min(w, (b - a) * 0.15);
+    d *= 1 - smoothstep(a, a + g, r) * (1 - smoothstep(b - g, b, r));
+  }
+  if (f.gaps.length === 0 && f.seed === 0) return d;
+  // bands: a few broad ones and many fine ones, never quite empty
+  const u = (r - f.inner) / (f.outer - f.inner);
+  const bands = 0.62 + 0.22 * Math.sin(u * 17 + f.seed) + 0.1 * Math.sin(u * 61 + 2 * f.seed) + 0.06 * Math.sin(u * 151);
+  return d * Math.min(1, Math.max(0.15, bands));
+}
+
+const smoothstep = (a: number, b: number, x: number) => {
+  const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
+  return t * t * (3 - 2 * t);
+};
 
 interface Rock {
   /** circle radius, angle at time 0, tilt and its direction, size, spin */
@@ -93,8 +165,8 @@ function rockGeometry(seed: number): BufferGeometry {
 export class Belt {
   /** drawn at the render origin (positions relative to the camera's sun-frame position) */
   readonly group = new Group();
-  /** the dust band, in the sun frame (add to the world group) */
-  readonly dust: Points;
+  /** the dust band of the belt, in the sun frame (add to the world group); null for a ring */
+  readonly dust: Points | null = null;
   private meshes: InstancedMesh[] = [];
   /** per variant: the triangles at radius 1 (9 numbers each), and how far the shape reaches */
   private shapes: { tris: Float32Array; bound: number }[] = [];
@@ -102,30 +174,36 @@ export class Belt {
   private frame = 0;
   private gm: number;
   private k: number;
-  private bodies: Body[];
+  private f: FieldSpec;
+  private qi = new Quaternion();
+  private kinds: Color[];
   private m = new Matrix4();
   private q = new Quaternion();
   private s = new Vector3();
   private p = new Vector3();
   private v = new Vector3();
   private o = new Vector3();
+  private lp = new Vector3();
 
-  constructor(sys: StarSystem) {
+  constructor(sys: StarSystem, spec: FieldSpec = beltSpec(sys)) {
     this.k = sys.scale;
-    this.gm = sys.sun.def.gm;
-    this.bodies = sys.bodies.filter((b) => b.def.archetype === 'brocken');
+    this.f = spec;
+    this.gm = spec.center ? spec.center.def.gm : sys.sun.def.gm;
+    this.qi.copy(spec.plane).invert();
+    this.kinds = spec.kinds.map((c) => new Color(c));
     const mat = new MeshStandardMaterial({ roughness: 0.95, metalness: 0.05, flatShading: true });
     for (let i = 0; i < VARIANTS; i++) {
-      const geo = rockGeometry(31 + i * 17);
+      const geo = rockGeometry(31 + i * 17 + spec.seed * 101);
       this.shapes.push(trianglesOf(geo));
       const im = new InstancedMesh(geo, mat, MAX_PER_VARIANT);
       im.count = 0;
       im.frustumCulled = false;
-      im.setColorAt(0, KINDS[0]);
+      im.setColorAt(0, this.kinds[0]);
       this.meshes.push(im);
       this.group.add(im);
     }
-    // dust: many faint points in the belt, turning with its middle
+    if (spec.center) return;
+    // the belt's dust: many faint points in it, turning with its middle
     const N = 40000, r = rng(991), pos = new Float32Array(N * 3), k = this.k;
     for (let i = 0; i < N; i++) {
       const rr = (BELT_IN + (BELT_OUT - BELT_IN) * r()) * k, l = r() * Math.PI * 2;
@@ -142,7 +220,11 @@ export class Belt {
     this.dust.frustumCulled = false;
   }
 
-  /** angular speed of a circle of radius r (sun frame, real metres) */
+  get spec(): FieldSpec {
+    return this.f;
+  }
+
+  /** angular speed of a circle of radius r (real metres) */
   private n(r: number) {
     return Math.sqrt(this.gm / (r * r * r));
   }
@@ -154,26 +236,31 @@ export class Belt {
       c.used = this.frame;
       return c;
     }
-    const T = TIERS[tier], k = this.k;
-    const rnd = rng((tier * 1000003 + band * 7919 + j * 104729) ^ 0x5bd1e995);
-    // Poisson-like count around the mean
+    const T = this.f.tiers[tier], k = this.k;
+    const rnd = rng((tier * 1000003 + band * 7919 + j * 104729 + this.f.seed * 15485863) ^ 0x5bd1e995);
+    const r0 = (this.f.inner + band * T.cell) * k, dl = (Math.PI * 2) / cells;
+    // Poisson-like count around the mean, less where the field is thin
+    const mean = T.perCell * fieldDensity(this.f, this.f.inner + (band + 0.5) * T.cell);
     let count = 0;
-    for (let x = rnd(); x > Math.exp(-T.perCell) && count < 12; x *= rnd()) count++;
-    const r0 = (BELT_IN + band * T.cell) * k, dl = (Math.PI * 2) / cells;
+    for (let x = rnd(); x > Math.exp(-mean) && count < 12; x *= rnd()) count++;
     const rocks: Rock[] = [];
+    const thick = this.f.thick * k;
     for (let i = 0; i < count; i++) {
       const u = rnd();
       // many small, few big
       const radius = T.rMin * (T.rMax / T.rMin) ** (u * u * u) * k;
+      const r = r0 + rnd() * T.cell * k;
+      // a rock in a gap belongs to its edge: leave it out
+      if (fieldDensity(this.f, r / k) < 0.02) continue;
       rocks.push({
-        r: r0 + rnd() * T.cell * k,
+        r,
         l0: (j + rnd()) * dl,
-        // the swing out of the plane: mostly small, some up to THICK
-        tilt: Math.asin(Math.min(0.5, ((rnd() + rnd() - 1) * THICK * k) / r0)),
+        // the swing out of the plane: mostly small, some up to the thickness
+        tilt: Math.asin(Math.min(0.5, ((rnd() + rnd() - 1) * thick) / r0)),
         node: rnd() * Math.PI * 2,
         radius,
         variant: Math.floor(rnd() * VARIANTS),
-        color: KINDS[Math.floor(rnd() * 3)].clone().multiplyScalar(0.8 + 0.4 * rnd()),
+        color: this.kinds[Math.floor(rnd() * this.kinds.length)].clone().multiplyScalar(1 - this.f.shade / 2 + this.f.shade * rnd()),
         axis: new Vector3(rnd() - 0.5, rnd() - 0.5, rnd() - 0.5).normalize(),
         spinRate: (rnd() - 0.5) * 0.2,
       });
@@ -183,7 +270,7 @@ export class Belt {
     return c;
   }
 
-  /** where a rock is at time t: on its band's circle, tilted (sun frame); velocity too */
+  /** where a rock is at time t: on its band's circle, tilted; in the field's own frame (written to pos, vel) */
   private place(rock: Rock, nBand: number, t: number, pos: Vector3, vel: Vector3) {
     const l = rock.l0 + nBand * t;
     // the circle, tilted about the line of nodes, like planeDir in kepler.ts
@@ -195,28 +282,38 @@ export class Belt {
     vel.set(vx * cn - vz * sn, vy, vx * sn + vz * cn).multiplyScalar(rock.r * nBand);
   }
 
-  /** every rock of the cells within range of p (sun frame) at time t */
+  /** every rock of the cells within range of p (sun frame) at time t, given in the sun frame */
   private each(p: Vector3, t: number, extra: number, fn: (rock: Rock, pos: Vector3, vel: Vector3) => void) {
-    const k = this.k;
-    const rp = Math.hypot(p.x, p.z), lp = Math.atan2(p.z, p.x);
-    TIERS.forEach((T, ti) => {
+    const k = this.k, f = this.f, c = f.center;
+    // the point in the field's own frame
+    const lp = this.lp.copy(p);
+    if (c) lp.sub(c.position);
+    lp.applyQuaternion(this.qi);
+    const rp = Math.hypot(lp.x, lp.z), ang = Math.atan2(lp.z, lp.x);
+    f.tiers.forEach((T, ti) => {
       // for contacts: also the cells of rocks whose centre is further, but whose shape reaches in
       const range = Math.min(T.range * k, extra > 0 ? extra + T.rMax * k * 1.6 : Infinity);
-      if (Math.abs(p.y) > THICK * k + range) return;
+      if (Math.abs(lp.y) > f.thick * k + range) return;
       const w = T.cell * k;
-      const b0 = Math.max(0, Math.floor((rp - range - BELT_IN * k) / w)), b1 = Math.min(Math.ceil(((BELT_OUT - BELT_IN) * k) / w) - 1, Math.floor((rp + range - BELT_IN * k) / w));
+      const b0 = Math.max(0, Math.floor((rp - range - f.inner * k) / w)), b1 = Math.min(Math.ceil(((f.outer - f.inner) * k) / w) - 1, Math.floor((rp + range - f.inner * k) / w));
       for (let b = b0; b <= b1; b++) {
-        const rb = BELT_IN * k + (b + 0.5) * w;
+        const rb = f.inner * k + (b + 0.5) * w;
         const nb = this.n(rb);
         const cells = Math.round((2 * Math.PI * rb) / w);
         const dl = (2 * Math.PI) / cells;
         // which cells are near the camera now: they have turned by nb·t since time 0
-        const lc = lp - nb * t, half = range / rb;
+        const lc = ang - nb * t, half = Math.min(Math.PI, range / rb);
         const j0 = Math.floor((lc - half) / dl), j1 = Math.floor((lc + half) / dl);
         for (let j = j0; j <= j1; j++) {
           const jj = ((j % cells) + cells) % cells;
           for (const rock of this.cell(ti, b, jj, cells).rocks) {
             this.place(rock, nb, t, this.p, this.v);
+            this.p.applyQuaternion(f.plane);
+            this.v.applyQuaternion(f.plane);
+            if (c) {
+              this.p.add(c.position);
+              this.v.add(c.velocity);
+            }
             fn(rock, this.p, this.v);
           }
         }
@@ -224,15 +321,15 @@ export class Belt {
     });
   }
 
-  /** a rock inside or right beside a belt body is left out (the bodies move through the bands) */
+  /** a rock inside or right beside a body that moves through the field is left out */
   private blocked(pos: Vector3, radius: number): boolean {
-    for (const b of this.bodies) {
+    for (const b of this.f.avoid) {
       if (pos.distanceToSquared(b.position) < (b.def.radius * 1.5 + radius) ** 2) return true;
     }
     return false;
   }
 
-  /** draws the rocks near the camera; camHelio: the render origin in the sun frame. Positions of the belt bodies must be set. */
+  /** draws the rocks near the camera; camHelio: the render origin in the sun frame. Positions of the bodies must be set. */
   update(t: number, camHelio: Vector3) {
     this.frame++;
     const counts = new Array(VARIANTS).fill(0);
@@ -256,14 +353,14 @@ export class Belt {
       if (im.instanceColor) im.instanceColor.needsUpdate = true;
     });
     // the dust turns with the belt's middle
-    this.dust.rotation.y = -this.n(((BELT_IN + BELT_OUT) / 2) * this.k) * t;
+    if (this.dust) this.dust.rotation.y = -this.n(((BELT_IN + BELT_OUT) / 2) * this.k) * t;
     // forget cells not used for a while
     if (this.frame % 120 === 0) for (const [key, c] of this.cells) if (this.frame - c.used > 240) this.cells.delete(key);
   }
 
   /** the rocks within range of p (sun frame) at time t, for collisions; bodies' positions must be set */
-  near(p: Vector3, t: number, range: number, out: BeltRock[]): BeltRock[] {
-    out.length = 0;
+  near(p: Vector3, t: number, range: number, out: BeltRock[], append = false): BeltRock[] {
+    if (!append) out.length = 0;
     this.each(p, t, range, (rock, pos, vel) => {
       const shape = this.shapes[rock.variant], bound = shape.bound * rock.radius;
       if (pos.distanceTo(p) > range + bound) return;

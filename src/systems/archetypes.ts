@@ -41,7 +41,7 @@ export interface Archetype {
   /** sea level when switched on, and whether it is there by default */
   sea: number;
   defaultSea: boolean;
-  liquid: 'water' | 'lava';
+  liquid: 'water' | 'lava' | 'methane';
   /** things on the ground: forests, rocks (count, colour, spread in Groß metres), ice needles; beacon colour */
   props: { trees: boolean; rocks: [number, number, number]; iceNeedles: boolean; beacon: number };
   /** reasonable sizes (Groß metres) and gravity for the generator */
@@ -294,6 +294,9 @@ const eis: Archetype = {
     { key: 'base', label: 'Grundhöhe', def: 120, min: 0, max: 600, step: 5, gen: [60, 180], len: true },
     { key: 'hills', label: 'Höhe der Eisrücken', def: 300, min: 0, max: 1200, step: 10, gen: [150, 400], len: true },
     { key: 'crevasse', label: 'Tiefe der Spalten', def: 10, min: 0, max: 80, step: 1, gen: [5, 25], len: true },
+    // what falls out of a thick hazy air (as on Titan): orange-brown dust over the ice, dark dunes in the low
+    // ground; from 0.5 on no ice needles grow
+    { key: 'tholin', label: 'Tholin-Schicht (Staub aus dem Dunst)', def: 0, min: 0, max: 1, step: 0.05, gen: [0, 0] },
   ],
   atmosphere: { color: 0xbfe0ff, sunset: 0xffc8a0, scale: 1.06, scaleHeight: 300, top: 1200, drag: 0.02, zenith: 0x2a4a7a, horizon: 0xc8dcf0, fog: 0xd0e0f0 },
   defaultAir: false, sea: 0, defaultSea: false, liquid: 'water',
@@ -322,7 +325,73 @@ const eis: Archetype = {
         col = lerp3(col, hex(0x8cc0e6), Math.max(v.crevasse, smooth(0.15, 0.35, slope) * 0.7));
         col = lerp3(col, hex(0x5a6270), smooth(0.35, 0.55, slope) * 0.8);
         col = lerp3(col, hex(0xb8c8d8), clamp(-h / 80, 0, 0.5));
-        if (padDist < 30) col = lerp3(col, hex(0xa8b4c0), 0.4 * (1 - padDist / 30));
+        if (P.tholin > 0) {
+          // the dust: pale orange on the heights, dark brown dunes and gullies in the low ground
+          const dune = 0.5 + 0.5 * Math.sin(40 * (d.x * 0.8 + d.z * 0.6) + 6 * fbm(n2, d.x, d.y, d.z, 2, 6));
+          let dust = lerp3(hex(0xb08050), hex(0x6a4428), smooth(40, -40, h) * 0.7 + dune * 0.25);
+          dust = lerp3(dust, hex(0x3e2a1c), smooth(0.3, 0.55, slope) * 0.6);
+          col = lerp3(col, dust, P.tholin);
+          if (padDist < 30) col = lerp3(col, hex(0x8a7a6a), 0.4 * (1 - padDist / 30));
+        } else if (padDist < 30) col = lerp3(col, hex(0xa8b4c0), 0.4 * (1 - padDist / 30));
+        return col;
+      },
+    };
+  },
+};
+
+// ---------- Hochland (Ringfels): wide plateaus on a few levels, broken off at steep escarpments, rifts, no air ----------
+const hochland: Archetype = {
+  id: 'hochland', label: 'Hochlandplanet',
+  params: [
+    { key: 'base', label: 'Grundhöhe', def: 60, min: 0, max: 400, step: 5, gen: [30, 100], len: true },
+    { key: 'step', label: 'Höhe einer Stufe', def: 90, min: 10, max: 400, step: 5, gen: [70, 150], len: true },
+    { key: 'levels', label: 'Zahl der Stufen', def: 3, min: 1, max: 5, step: 1, gen: [2, 4], int: true },
+    { key: 'edge', label: 'Breite der Abbrüche (Noise-Einheiten)', def: 0.12, min: 0.03, max: 0.3, step: 0.01, gen: [0.1, 0.16] },
+    { key: 'rift', label: 'Tiefe der Gräben', def: 50, min: 0, max: 300, step: 5, gen: [30, 110], len: true },
+    { key: 'rough', label: 'Unebenheit', def: 8, min: 0, max: 40, step: 1, gen: [4, 14], len: true },
+  ],
+  atmosphere: { color: 0xc0c4d8, sunset: 0xe0b0a0, scale: 1.06, scaleHeight: 300, top: 900, drag: 0.02, zenith: 0x22283a, horizon: 0x9aa0b8, fog: 0xa0a6bc },
+  defaultAir: false, sea: 0, defaultSea: false, liquid: 'water',
+  props: { trees: false, rocks: [1100, 0x5c5852, 3000], iceNeedles: false, beacon: 0xd8b8ff },
+  radius: [1500, 3200], g: [4, 9], refRadius: 2400,
+  surface(b, P) {
+    const s = b.seed;
+    const n1 = simplex3(s + 1), n2 = simplex3(s + 2), n3 = simplex3(s + 3), n4 = simplex3(s + 4);
+    const levels = Math.max(1, Math.round(P.levels));
+    // the noise values where one level breaks off to the next, spread over the noise's usual range
+    const edges = Array.from({ length: levels }, (_, i) => -0.45 + (0.9 * (i + 0.5)) / levels);
+    const terrain = (d: Dir) => {
+      const base = fbm(n1, d.x, d.y, d.z, 4, 0.9, 0.4) * P.base;
+      const m = fbm(n2, d.x, d.y, d.z, 3, 1.1, 0.35);
+      let plat = 0, near = Infinity;
+      for (const e of edges) {
+        plat += smooth(e - P.edge, e + P.edge, m);
+        near = Math.min(near, Math.abs(m - e) / P.edge);
+      }
+      // long straight-ish rifts along the zero lines of another noise, cutting the plateaus
+      const rn = Math.abs(fbm(n4, d.x, d.y, d.z, 2, 0.8, 0.3));
+      const rift = 1 - smooth(0.02, 0.09, rn);
+      const rough = fbm(n3, d.x, d.y, d.z, 4, 9, 0.5) * P.rough;
+      return { h: base + plat * P.step - rift * P.rift + rough, plat, near, rift };
+    };
+    return {
+      raw: (d) => {
+        const v = terrain(d);
+        // on a plateau, well away from its edge and from the rifts
+        return { h: v.h, ok: v.near > 1.1 && v.rift < 0.02 };
+      },
+      padScore: (d, _h, sun) => dot(d, sun) - Math.abs(d.y) * 0.4 + terrain(d).plat * 0.15,
+      color: (d, h, slope, padDist) => {
+        const v = terrain(d);
+        // pale dust on the plateaus, darker the lower the level
+        const level = clamp(v.plat / levels, 0, 1);
+        let col = lerp3(hex(0x6e6862), hex(0xbab3a6), level);
+        col = lerp3(col, lerp3(col, hex(0x8e877c), 0.5), smooth(-0.3, 0.4, fbm(n3, d.x, d.y, d.z, 2, 7)));
+        // the escarpments show their layers: dark slate with lighter bands
+        const band = 0.5 + 0.5 * Math.sin(h * 0.12 + fbm(n1, d.x, d.y, d.z, 2, 5) * 2);
+        col = lerp3(col, lerp3(hex(0x3e3a44), hex(0x6a6470), band), smooth(0.1, 0.3, slope));
+        col = lerp3(col, hex(0x2e2c30), v.rift * 0.6);
+        if (padDist < 30) col = lerp3(col, hex(0x9a948a), 0.4 * (1 - padDist / 30));
         return col;
       },
     };
@@ -505,7 +574,7 @@ const brocken: Archetype = {
   },
 };
 
-export const ARCHETYPES: Record<ArchetypeId, Archetype> = { erde, vulkan, wueste, eis, krater, komet, brocken };
+export const ARCHETYPES: Record<ArchetypeId, Archetype> = { erde, vulkan, wueste, eis, hochland, krater, komet, brocken };
 
 /** the body's parameters with the archetype's defaults filled in */
 export function paramsOf(b: BodyData): Record<string, number> {

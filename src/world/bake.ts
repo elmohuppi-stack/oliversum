@@ -53,6 +53,8 @@ const lerp3 = (a: RGB, b: RGB, t: number): RGB => [a[0] + (b[0] - a[0]) * t, a[1
 
 /** the colour of the open sea over ground at depth (metres), seen from above */
 const DEEP: RGB = hex(0x0b2f57), SHALLOW: RGB = hex(0x2a7f8f), LAVA: RGB = hex(0xff5a1a);
+/** methane lakes: nearly black, a little brown at the shore */
+const M_DEEP: RGB = hex(0x241a10), M_SHALLOW: RGB = hex(0x4e3a24);
 
 /** false colours: height from deep blue over green and brown to white */
 function heightColor(h: number, radius: number): RGB {
@@ -114,7 +116,9 @@ export function bakeStrip(p: PlanetDef, f: number, res: number, y0: number, y1: 
         rgb = [out.r, out.g, out.b];
         if (wet) {
           const depth = sea! - h;
-          rgb = p.liquid === 'lava' ? LAVA : lerp3(lerp3(rgb, SHALLOW, 0.55), DEEP, smooth(0, depthScale, depth) * 0.9 + 0.1);
+          rgb = p.liquid === 'lava' ? LAVA
+            : p.liquid === 'methane' ? lerp3(lerp3(rgb, M_SHALLOW, 0.7), M_DEEP, smooth(0, depthScale, depth) * 0.9 + 0.1)
+            : lerp3(lerp3(rgb, SHALLOW, 0.55), DEEP, smooth(0, depthScale, depth) * 0.9 + 0.1);
         }
       }
       color[o] = rgb[0] * 255; color[o + 1] = rgb[1] * 255; color[o + 2] = rgb[2] * 255; color[o + 3] = wet ? 0 : 255;

@@ -1,5 +1,6 @@
 // Oliversum: flight prototype in the Standard system (Grünhafen and three more planets).
-import { Belt, type BeltRock } from './world/belt';
+import { Belt, ringSpec, type BeltRock } from './world/belt';
+import { ringDisk, type RingDisk } from './world/ring';
 import {
   ACESFilmicToneMapping, AmbientLight, Color, DirectionalLight, Fog, Group, HemisphereLight, Object3D, PCFShadowMap,
   PerspectiveCamera, Quaternion, Scene, Vector2, Vector3, WebGLRenderer,
@@ -29,7 +30,7 @@ import { basisQuat, HULL_MAX, landedOn, noControls, spawnOnPad, step, tangent, t
 import { shipContacts, shipSolid } from './ship/contacts';
 import { lightness } from './ship/fuel';
 import { FALKE } from './ship/spec';
-import { ARCHETYPES } from './systems/archetypes';
+import { ARCHETYPES, paramsOf } from './systems/archetypes';
 import { cometGlow } from './world/comet';
 import { bakeBody, type FarMaps } from './world/bakePool';
 import { activeSystem, isStandard, loadLocks, olderStandard, sameSystem, saveOwnSystem, withSize } from './systems/active';
@@ -110,7 +111,8 @@ interface Place {
   update(t: number): void;
 }
 
-function buildPlace(body: Body, k: number): Place {
+/** needles: whether ice needles grow (not under the tholin dust of a hazy moon) */
+function buildPlace(body: Body, k: number, needles = true): Place {
   const p = body.def;
   const group = new Group();
   const terrain = new Terrain(p);
@@ -134,7 +136,7 @@ function buildPlace(body: Body, k: number): Place {
       forest = trees(p, k);
       group.add(forest);
     }
-    if (props.iceNeedles) group.add(iceNeedles(p, k));
+    if (props.iceNeedles && needles) group.add(iceNeedles(p, k));
     const [count, color, spread] = props.rocks;
     group.add(rocks(p, count, color, spread * k));
     if (p.padRadius > 0) {
@@ -185,7 +187,10 @@ async function start() {
   const world = new Group();
   scene.add(world);
   await nextFrame();
-  const places = system.bodies.map((b) => buildPlace(b, k));
+  const places = system.bodies.map((b) => {
+    const bd = system.data.bodies.find((d) => d.id === b.def.id);
+    return buildPlace(b, k, !bd || (paramsOf(bd).tholin ?? 0) < 0.5);
+  });
   for (const pl of places) world.add(pl.group);
   // the far look (colour and light for every pixel from orbit), baked in workers, the home planet first;
   // the map shows the bodies with it too
@@ -210,11 +215,23 @@ async function start() {
   for (const pl of places) pl.group.position.copy(pl.body.position);
   const theSun = sun(system.sun.def.radius);
   world.add(theSun.group);
-  // the small rocks of the asteroid belt (only systems that have one)
-  const belt = system.bodies.some((b) => b.def.archetype === 'brocken') ? new Belt(system) : null;
-  if (belt) {
-    scene.add(belt.group);
-    world.add(belt.dust);
+  // the small rocks of the asteroid belt (only systems that have one) and of the planets' rings; a ring is
+  // also a disk from afar
+  const fields: Belt[] = [];
+  if (system.bodies.some((b) => b.def.archetype === 'brocken' && !b.parent)) fields.push(new Belt(system));
+  const disks: { disk: RingDisk; body: Body }[] = [];
+  system.data.bodies.forEach((bd, i) => {
+    const body = bd.rings && system.bodies.find((b) => b.def.id === bd.id);
+    if (!body || !bd.rings) return;
+    const f = new Belt(system, ringSpec(system, body, bd.rings, i + 1));
+    fields.push(f);
+    const disk = ringDisk(f.spec, k, body.def.radius, 400 * k);
+    world.add(disk.mesh);
+    disks.push({ disk, body });
+  });
+  for (const f of fields) {
+    scene.add(f.group);
+    if (f.dust) world.add(f.dust);
   }
   const rocks: BeltRock[] = [];
 
@@ -330,6 +347,7 @@ async function start() {
     accel: () => FALKE.mainAccel * lightness(FALKE, ship.fuel),
   });
   for (const [b, maps] of farLooks) map.setLook(b, maps);
+  for (const { disk, body } of disks) map.addRing(body, disk.spec);
   onFar.fn = (b, maps) => map.setLook(b, maps);
   const navball = new Navball($('navball'));
   // navball and key hints, bottom right: each with a button and a key, remembered
@@ -1358,8 +1376,8 @@ async function start() {
           // the ships near him are solid (their triangles): he bumps into them and can stand on them;
           // so are the small rocks of the belt, with the shape they are drawn with, turning as they are drawn
           const solids = fleet.filter((c) => c.frame === curBody && c.s.pos.distanceToSquared(astro!.pos) < 80 * 80).map((c) => shipSolid(c.s, FALKE, true));
-          if (belt) {
-            for (const r of belt.near(up.copy(curBody.position).add(astro.pos), t, 30, rocks)) {
+          for (const f of fields) {
+            for (const r of f.near(up.copy(curBody.position).add(astro.pos), t, 30, rocks)) {
               solids.push({
                 state: { pos: r.pos.sub(curBody.position), vel: r.vel.sub(curBody.velocity), rot: r.rot, spin: r.spin },
                 mass: 1e9, inertia: new Vector3(1, 1, 1), boxes: [], fixed: false, mesh: r.mesh, ball: r.radius * 0.68,
@@ -1419,8 +1437,8 @@ async function start() {
         }
         obstacles[0].center.copy(curBody.position).negate();
         obstacles.length = 1;
-        if (belt) {
-          for (const r of belt.near(up.copy(curBody.position).add(ship.pos), t, 300 * k, rocks)) {
+        for (const f of fields) {
+          for (const r of f.near(up.copy(curBody.position).add(ship.pos), t, 300 * k, rocks)) {
             obstacles.push({ center: r.pos.sub(curBody.position), radius: r.radius, hot: false, vel: r.vel.sub(curBody.velocity) });
           }
         }
@@ -1460,7 +1478,8 @@ async function start() {
       astroView.group.quaternion.copy(astro.rot);
       astroView.update(astro.thrust.length() / ASTRONAUT.jetAccel, time);
     }
-    belt?.update(t, helio);
+    for (const f of fields) f.update(t, helio);
+    for (const { disk, body } of disks) disk.update(body.position, up.copy(body.position).negate());
     const engine = engineLevel(ship);
     btnRcs.classList.toggle('on', ship.rcsOn);
     boom.update(running ? dt : 0);
