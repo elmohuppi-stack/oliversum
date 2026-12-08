@@ -347,3 +347,11 @@ Entschieden am 8. Dezember 2026: Mannschaft wie in KSP, Weltraumcenter als Bilds
 - **Einstellungen auf dem Telefon:** keine Tastenliste, kein „Tasten zurücksetzen“, kein Entwickler-Panel; ein Hinweis sagt, dass die Knöpfe die Tasten drücken.
 - **Tests:** Belegung der Ganzkontrolle angepasst. Im Browser als Telefon geprüft (siehe Plan).
 - **Noch nicht:** echte Geräte (Teil 3).
+
+## Zwischendurch 0.6.38: Asteroidengürtel wieder da, Kartenliste klappbar, Ton auf dem Telefon
+
+- **Gürtel:** Seit 0.6.24 legte `main.ts` den Gürtel nicht mehr an (`!b.parent`, die Brocken haben aber die Sonne als Elternkörper). Damit fehlten das Staubband und alle kleinen Brocken. Jetzt `b.parent === system.sun`. Das Staubband nimmt keinen Nebel mehr an und liegt wie die Sterne vor dem Himmel in der Zeichenreihenfolge (`renderOrder −2`), der es tagsüber und in dichter Luft verdeckt. Geprüft im Browser: Von der Bahn um Grünhafen ist das helle Band wieder quer über den Himmel zu sehen.
+- **Kartenliste klappbar:** Kopf „Liste“ klappt die ganze Liste ein und aus. Gruppen: Flugkörper (offen), Stationen, die Monde je Planet (▸ neben dem Planeten) und der Asteroidengürtel, alle zu Beginn zu außer den Flugkörpern. Eine Gruppe öffnet sich von selbst, wenn die Ansicht oder das Ziel darin liegt, außer man hat sie von Hand zugeklappt. Der Zustand bleibt, solange das Spiel läuft.
+- **Ton:** Auf Touch-Geräten läuft der Ton mit größerem Puffer (`latencyHint: 'playback'`) gegen Knacken, wenn das Telefon ausgelastet ist. Am echten Gerät noch zu prüfen.
+- **Plan:** Photosynthese und was schwerere Atome doch ändern (Schwingungen, Wasserstoff-Chemie, Treibhauseffekt) in 13.7; Frage 14 entschieden.
+

@@ -216,7 +216,11 @@ export class Belt {
     g.setAttribute('position', new BufferAttribute(pos, 3));
     this.dust = new Points(g, new PointsMaterial({
       color: 0x8a7e6c, size: 1.6, sizeAttenuation: false, transparent: true, opacity: 0.55, depthWrite: false, blending: AdditiveBlending,
+      // like the stars: no fog (the belt lies hundreds of km out, in the fog's reach, and the fog made it black
+      // at night), drawn before the sky, which covers it by day and in thick air
+      fog: false,
     }));
+    this.dust.renderOrder = -2;
     this.dust.frustumCulled = false;
   }
 

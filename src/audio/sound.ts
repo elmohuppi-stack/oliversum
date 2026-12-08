@@ -39,7 +39,10 @@ export class Sound {
     }
     const AC = window.AudioContext;
     if (!AC) return;
-    const ctx = (this.ctx = new AC());
+    // on phones and tablets a larger audio buffer: the sound is a few hundredths of a second later, but it
+    // does not crackle when the device is busy (terrain workers, drawing); with a mouse, as quick as it goes
+    const coarse = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
+    const ctx = (this.ctx = new AC({ latencyHint: coarse ? 'playback' : 'interactive' }));
     this.master = ctx.createGain();
     this.master.connect(ctx.destination);
     this.sfx = ctx.createGain();

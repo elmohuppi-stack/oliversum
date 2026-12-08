@@ -274,6 +274,15 @@
   .mapRow.on button:first-child { border-color: #4fe3ff; color: #4fe3ff; }
   .mapRow button.tgt.on { border-color: #c78bff; color: #c78bff; }
   .mapRow button:hover { border-color: #fff; }
+  /* folding: the head of the list and of each group, rows inside a group set in */
+  .mapRow button.fold { width: 26px; padding: 3px 0; text-align: center; color: #8fb8cc; }
+  .mapRow.head button { width: auto; border-color: transparent; color: #8fb8cc; padding-left: 2px; }
+  .mapRow.head button:hover { border-color: rgba(120,200,255,.3); color: #fff; }
+  .mapRow.head.top button { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+  .mapRow.head.sub { margin-top: 4px; }
+  .mapRow.in { padding-left: 14px; }
+  .mapRow.in button:first-child { width: 136px; }
+  #mapPanel.folded { padding: 4px 8px; }
 
   /* ---------- menu ---------- */
   #overlay, #loading { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(0,2,8,.72); }

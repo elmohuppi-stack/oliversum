@@ -603,11 +603,16 @@ export class MapView {
   /** which crafts and stations the list shows (it is drawn again when that changes) */
   private targetsKey = '';
 
+  /** the list folded to its head, and which groups are open (stations, a planet's moons, the belt) */
+  private folded = false;
+  private openGroups = new Set<string>(['crafts']);
+
   private renderPanel(target: Target | null) {
     this.target = target;
+    const keepScroll = this.panel.scrollTop;
     this.panel.replaceChildren();
     /** a row: the name shows where it is (focus), the button makes it the target */
-    const row = (name: string, focus: Body | null, tg: Target | null, cls = '') => {
+    const row = (name: string, focus: Body | null, tg: Target | null, cls = '', fold?: { key: string; open: boolean }) => {
       const r = document.createElement('div');
       r.className = 'mapRow' + cls + (!tg && this.focus === focus ? ' on' : '');
       const n = document.createElement('button');
@@ -628,17 +633,94 @@ export class MapView {
         });
         r.append(t);
       }
+      if (fold) r.append(this.foldButton(fold.key, fold.open, target));
       this.panel.append(r);
     };
+    /** a group's head: only the fold button and a name */
+    const head = (key: string, name: string, open: boolean, cls = '') => {
+      const r = document.createElement('div');
+      r.className = 'mapRow head' + cls;
+      const f = this.foldButton(key, open, target);
+      f.textContent = `${open ? '▾' : '▸'} ${name}`;
+      r.append(f);
+      this.panel.append(r);
+    };
+    // the head of the whole list
+    const top = document.createElement('div');
+    top.className = 'mapRow head top';
+    const tb = document.createElement('button');
+    tb.textContent = this.folded ? '▸ Liste' : '▾ Liste';
+    tb.title = this.folded ? 'Liste aufklappen' : 'Liste einklappen';
+    tb.addEventListener('click', () => {
+      this.folded = !this.folded;
+      this.renderPanel(target);
+    });
+    top.append(tb);
+    this.panel.append(top);
+    this.panel.classList.toggle('folded', this.folded);
+    const more = this.api.targets();
+    this.targetsKey = more.map((x) => x.id).join('|');
+    if (this.folded) return;
+    /** open when chosen, or when what is looked at or aimed at is inside */
+    const isOpen = (key: string, inside: (b: Body | null, id: string | null) => boolean) =>
+      this.openGroups.has(key) || (!this.closedByHand.has(key) && (inside(this.focus, null) || (target ? inside(target.body ?? null, target.id) : false)));
+
     // the craft followed (the ship flown or the astronaut controlled), the other crafts and the landing
     // stations, then the bodies
     row(this.followedName, null, null);
-    const more = this.api.targets();
-    this.targetsKey = more.map((x) => x.id).join('|');
-    for (const x of more) row(x.name, x.around(), x, x.id.startsWith('station:') ? ' station' : ' craft');
+    const crafts = more.filter((x) => !x.id.startsWith('station:')), stations = more.filter((x) => x.id.startsWith('station:'));
+    if (crafts.length) {
+      const open = isOpen('crafts', (_b, id) => !!id && crafts.some((x) => x.id === id));
+      head('crafts', `Flugkörper (${crafts.length})`, open, ' sub');
+      if (open) for (const x of crafts) row(x.name, x.around(), x, ' craft in');
+    }
+    if (stations.length) {
+      const open = isOpen('stations', (_b, id) => !!id && stations.some((x) => x.id === id));
+      head('stations', `Stationen (${stations.length})`, open, ' sub');
+      if (open) for (const x of stations) row(x.name, x.around(), x, ' station in');
+    }
     row('Sonne', this.sys.sun, null, ' sun');
-    for (const b of this.known()) row(b.def.name, b, bodyTarget(b));
+    const known = this.known();
+    const belt = known.filter((b) => b.def.archetype === 'brocken' && b.parent === this.sys.sun);
+    const kids = (p: Body) => known.filter((b) => b.parent === p);
+    const within = (p: Body, b: Body | null) => { for (let x = b; x; x = x.parent) if (x.parent === p) return true; return false; };
+    let beltShown = false;
+    for (const b of known) {
+      if (b.parent !== this.sys.sun) continue;
+      if (belt.includes(b)) {
+        if (beltShown) continue;
+        beltShown = true;
+        const open = isOpen('belt', (x) => !!x && belt.includes(x));
+        head('belt', `Asteroidengürtel (${belt.length})`, open, ' sub');
+        if (open) for (const r of belt) row(r.def.name, r, bodyTarget(r), ' in');
+        continue;
+      }
+      const moons = kids(b);
+      const key = 'moons:' + b.def.id, open = moons.length > 0 && isOpen(key, (x) => within(b, x));
+      row(b.def.name, b, bodyTarget(b), '', moons.length ? { key, open } : undefined);
+      if (open) for (const m of moons) row(m.def.name, m, bodyTarget(m), ' in');
+    }
+    this.panel.scrollTop = keepScroll;
   }
+
+  /** opens or closes a group of the list */
+  private foldButton(key: string, open: boolean, target: Target | null) {
+    const f = document.createElement('button');
+    f.className = 'fold';
+    f.textContent = open ? '▾' : '▸';
+    f.title = open ? 'Zuklappen' : 'Aufklappen';
+    f.addEventListener('click', () => {
+      if (open) this.openGroups.delete(key);
+      else this.openGroups.add(key);
+      // closed by hand: it stays closed even with the focus inside, until opened again
+      if (open) this.closedByHand.add(key);
+      else this.closedByHand.delete(key);
+      this.renderPanel(target);
+    });
+    return f;
+  }
+
+  private closedByHand = new Set<string>();
 
   /** the bodies one knows of: hidden ones only after a visit */
   private known(): Body[] {

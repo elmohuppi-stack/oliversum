@@ -289,7 +289,7 @@ async function start() {
   // the small rocks of the asteroid belt (only systems that have one) and of the planets' rings; a ring is
   // also a disk from afar
   const fields: Belt[] = [];
-  if (system.bodies.some((b) => b.def.archetype === 'brocken' && !b.parent)) fields.push(new Belt(system));
+  if (system.bodies.some((b) => b.def.archetype === 'brocken' && b.parent === system.sun)) fields.push(new Belt(system));
   const disks: { disk: RingDisk; body: Body }[] = [];
   system.data.bodies.forEach((bd, i) => {
     const body = bd.rings && system.bodies.find((b) => b.def.id === bd.id);
