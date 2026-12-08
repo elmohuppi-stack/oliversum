@@ -51,9 +51,10 @@ export const STANDARD: SystemData = {
       atmosphere: null,
     },
     {
-      // a small moon for the astronaut: a jump goes 25 m high, the jetpack reaches orbit (about 15 m/s)
-      id: 'kiesel', name: 'Kiesel', kind: 'Mond', type: 'krater', seed: 50, radius: 550, g: 0.4,
-      orbit: { a: 15000, phase: 1.2 }, parent: 'home', seaLevel: null, base: false, params: {},
+      // a small moon for the astronaut: a jump goes 15 m high, the jetpack reaches orbit (about 20 m/s).
+      // 8.12.2026: from 15 to 12 km and 0.4 to 0.7 m/s², so that its sphere stays 1.24 km
+      id: 'kiesel', name: 'Kiesel', kind: 'Mond', type: 'krater', seed: 50, radius: 550, g: 0.7,
+      orbit: { a: 12000, phase: 1.2 }, parent: 'home', seaLevel: null, base: false, params: {},
       atmosphere: null,
     },
     {

@@ -92,7 +92,7 @@ Alle Zahlen sind Startwerte und werden beim Spielen nachgestimmt.
 |---|---|
 | Sonne | Radius 5 000 m, GM = 5,64 · 10⁸ m³/s² (kein gewöhnlicher Stern, [Abschnitt 4b](#sonne)) |
 | Planeten | Radius 1 000–3 000 m, Oberflächenschwerkraft 5–12 m/s² |
-| Monde, Kometen, Brocken | Radius 300–800 m und kleiner, Schwerkraft auch weit unter 5 m/s² (Kiesel 0,4 m/s², Wanderer 0,1 m/s²) |
+| Monde, Kometen, Brocken | Radius 300–800 m und kleiner, Schwerkraft auch weit unter 5 m/s² (Kiesel 0,7 m/s², Wanderer 0,1 m/s²) |
 | Bahnradien | etwa 18 bis 193 km (Gürtel); die Einflussbereiche zweier Planeten dürfen sich nie überlappen (seit 0.6.16, sonst zieht in einer hohen Umlaufbahn der Nachbar fast so stark wie der eigene Planet) |
 | Umlaufzeiten | etwa 11 Minuten (innen) bis gut 4 Stunden (Frostkern), der Gürtel etwa 6 Stunden |
 | Flug zum Nachbarplaneten | 20 km: knapp 2 Minuten bei 200 m/s; Hohmann-Transfer Grünhafen → Dünenkamm: etwa 37 Minuten, also nur mit Zeitraffer sinnvoll |
@@ -107,7 +107,7 @@ Die Tabelle gilt für die Größe „Groß“; „Mittel“ (×0,35) und „Klei
 | Sonne | kompakter Glutkörper | 5 000 m | – | leuchtend, zu nah heran beschädigt das Schiff; woher die Energie kommt, ist ein Rätsel ([4b](#sonne)) |
 | Glutstein | Vulkanplanet | 1 100 m | 18 km | Lavaseen, drei Vulkane, rauchige Atmosphäre |
 | Grünhafen | Heimatplanet | 2 600 m | 42 km | Meere, Wälder, Berge, Landeplatz mit Tankstation, Wohnkuppeln, Antenne |
-| Kiesel | Mond von Grünhafen | 550 m | 15 km um Grünhafen | Kraterlandschaft, 0,4 m/s² (gebaut 0.6.0, Bahn weiter außen als zuerst gedacht, siehe [stufen/6-inhalt.md](stufen/6-inhalt.md)) |
+| Kiesel | Mond von Grünhafen | 550 m | 12 km um Grünhafen | Kraterlandschaft, 0,7 m/s² (gebaut 0.6.0; seit 0.6.17 näher und schwerer, damit der Einflussbereich bei 1,24 km bleibt, siehe [stufen/6-inhalt.md](stufen/6-inhalt.md)) |
 | Dünenkamm | Wüstenplanet | 2 000 m | 88 km | Tafelberge mit Gesteinsschichten, Canyons, Dünenfelder; Landestation mit Tank |
 | Frostkern | Eisplanet | 1 700 m | 148 km | Gletscherspalten, Eisnadeln, sechs Geysire; Landestation mit Tank |
 | Ringfels | Ringplanet | 2 400 m | etwa 290 km | Hochebenen, Ringsystem mit Lücke; noch nicht gebaut, liegt außerhalb des Gürtels (entschieden 8. Dezember 2026; genaue Bahn je nach Masse, sein Einflussbereich muss den Gürtel freilassen) |
@@ -121,7 +121,7 @@ Die Tabelle gilt für die Größe „Groß“; „Mittel“ (×0,35) und „Klei
 | Sonne | 12,2 km | – | – | – | – | – | – |
 | Glutstein | 2 690 m | 44,0 km | 8,2 km | 137 m/s | 194 m/s | 541 m/s | 18 min |
 | Grünhafen | 6 350 m | 102,6 km | 42,1 km | 239 m/s | 338 m/s | – | – |
-| Kiesel | 1 340 m | 36,6 km um Grünhafen | 3,0 km | 23 m/s | 33 m/s | – | – |
+| Kiesel | 1 340 m | 29,3 km um Grünhafen | 3,0 km | 31 m/s | 43 m/s | – | – |
 | Dünenkamm | 4 890 m | 214,9 km | 60,8 km | 171 m/s | 242 m/s | 583 m/s | 57 min |
 | Frostkern | 4 150 m | 361,5 km | 76,3 km | 129 m/s | 182 m/s | 526 m/s | 101 min |
 | Wanderer | 730 m | a = 166 km | 2,0 km | 9 m/s | 12 m/s | – | – |
@@ -138,7 +138,7 @@ Stand 0.6.16 (Planeten weiter außen, siehe [Abschnitt 3](#massstab)). Zum Vergl
 - Daraus entsteht eine natürliche Steigerung: innen billig, schnell und verspielt, außen teuer, langsam und planungsintensiv. Die Knappheit des Treibstoffs wächst mit der Entfernung, ohne Zusatzregeln.
 - Haken 1: Der Falke (15 m, 20 m/s²) ist für einen Mond zum Abhüpfen zu groß und zu stark. Dafür braucht es den Astronauten mit Jetpack, deshalb wird er vorgezogen.
 - Haken 2: Große Außenplaneten kosten Leistung. „Ein kleines bisschen größer“ (26 km) ruckelt in Bodennähe schon leicht (Messung in Abschnitt 9). Außenplaneten deutlich über 3 km Radius brauchen vorher den Umbau, bei dem das Gelände in einem Web Worker entsteht.
-- Ob man von einem Körper zu Fuß abhüpfen kann, hängt nicht von der Größe des Systems ab, sondern von der Fluchtgeschwindigkeit v = √(2·g·r) des einzelnen Körpers. Grünhafen bei „Groß“: etwa 216 m/s. Kiesel (550 m) bräuchte etwa 0,02 m/s² Schwerkraft, damit man mit 5 m/s davonspringt. Die Regel „Schwerkraft am Boden 5–12 m/s²“ gilt deshalb nur für Planeten (entschieden am 7. Dezember 2026); Kiesel hat 0,4 m/s², der Jetpack bringt dort in die Umlaufbahn.
+- Ob man von einem Körper zu Fuß abhüpfen kann, hängt nicht von der Größe des Systems ab, sondern von der Fluchtgeschwindigkeit v = √(2·g·r) des einzelnen Körpers. Grünhafen bei „Groß“: etwa 216 m/s. Kiesel (550 m) bräuchte etwa 0,02 m/s² Schwerkraft, damit man mit 5 m/s davonspringt. Die Regel „Schwerkraft am Boden 5–12 m/s²“ gilt deshalb nur für Planeten (entschieden am 7. Dezember 2026); Kiesel hat 0,7 m/s² (bis 0.6.16: 0,4), der Jetpack bringt dort in die Umlaufbahn.
 
 <a id="guertel"></a>
 **Ringe und ein dichter Asteroidengürtel** verbinden klein und groß: Weltraumspielplatz und Outer Wilds mit Rohstoffsammeln und KSP. Tausende Brocken lassen sich mit Instancing zeichnen, Kollision braucht nur die Brocken nahe am Schiff. Auf Brocken mit 20 m Radius entsteht das Spielplatz-Gefühl von selbst. Echte Gürtel sind fast leer, ein dichter ist eine bewusste Spiel-Entscheidung. Abbau setzt Rohstoffe und Inventar voraus. Kiesel (0.6.0) und Wanderer (0.6.5) sind gebaut, Ringfels steht in der Tabelle, ist aber noch nicht gebaut. **Entscheidungen zum Gürtel** (7. Dezember 2026, gebaut in 0.6.12; Einzelheiten in [stufen/6-inhalt.md](stufen/6-inhalt.md), Teil 4): Brocken haben die Dichte von Kiesel; über 200 m Radius benannt und mit Einflussbereich (3–5 Stück), 70–200 m mit verstecktem Einflussbereich, der erst nach einem Besuch auf der Karte erscheint, unter 70 m ohne Schwerkraft, bis auf einige dichte Ausnahmen. Lage außerhalb von Frostkern, seit 0.6.16 bei 183–193 km (vorher 100–110 km, dann wanderten die Planeten nach außen).
@@ -403,7 +403,7 @@ Jede Stufe bekommt vor dem Bauen einen eigenen, kurzen Plan.
 | 2 | Wie groß ist der Tank? | 1 900 m/s seit 8. Dezember 2026 (vorher 1 200 m/s), siehe Frage 11; ~450 m/s wäre „knapp ein Nachbarplanet“, ~750 m/s „hin und zurück“ |
 | 3 | Was kostet die Reise zu anderen Sternen, damit die Entfernung zählt? | offen: kein Rückweg, nur das Mitgenommene, die Heimat verändert sich. Mit c = 300 km/s und Zeitdehnung (Abschnitt 4a) bekommt „die Heimat verändert sich“ eine physikalische Grundlage. |
 | 4 | Wie reist man zu anderen Sternen, langsamer als das Licht? | offen; erst wenn das Standard-System spielbar ist |
-| 5 | Wie klein dürfen Monde und Asteroiden werden, und darf ihre Schwerkraft unter 5 m/s² fallen? | **ja** (7. Dezember 2026): Kiesel hat 0,4 m/s², der Jetpack bringt in die Umlaufbahn |
+| 5 | Wie klein dürfen Monde und Asteroiden werden, und darf ihre Schwerkraft unter 5 m/s² fallen? | **ja** (7. Dezember 2026): Kiesel hat 0,7 m/s² (seit 0.6.17, vorher 0,4), der Jetpack bringt in die Umlaufbahn |
 | 6 | Astronaut in der Ich-Perspektive oder von außen? | **beides**, X wechselt (7. Dezember 2026) |
 | 7 | Wie groß werden die äußeren Planeten? | offen; über 3 km Radius erst nach dem Gelände-Umbau (Kacheln im Worker) |
 | 8 | Soll der Jetpack auf Grünhafen abheben (wie Outer Wilds) oder nur auf leichteren Körpern (wie KSP)? | vorerst KSP: 8 m/s² gegen 9 m/s² auf Grünhafen, der Heimatplanet gehört dem Schiff |

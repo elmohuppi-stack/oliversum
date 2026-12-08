@@ -7,7 +7,7 @@ Stand: 7. Dezember 2026. Kurzer Plan und Stand für Stufe 6 aus [plan.md](../pla
 | Frage | Entscheidung |
 |---|---|
 | Womit anfangen? | **Kiesel zuerst:** Monde in der Bahnmechanik, dann Kiesel als kleiner Kratermond um Grünhafen. Danach Orte und Logbuch. |
-| Wie fühlt sich Kiesel zu Fuß an? | **Jetpack bis in die Umlaufbahn:** etwa 0,4 m/s². Ein Sprung geht gut 25 m hoch, mit etwa 15 m/s kreist man um den Mond, ab etwa 21 m/s fliegt man weg. |
+| Wie fühlt sich Kiesel zu Fuß an? | **Jetpack bis in die Umlaufbahn:** zuerst 0,4 m/s², seit 0.6.17 0,7 m/s². Ein Sprung geht etwa 15 m hoch, mit etwa 20 m/s kreist man um den Mond, ab etwa 28 m/s fliegt man weg. |
 | Tag und Nacht | **Echte Drehung wie in KSP:** Boden, Luft und gelandete Schiffe drehen mit, ein Start nach Osten spart Treibstoff. Kommt als eigener Teil spät in Stufe 6. |
 
 ## Teile, in dieser Reihenfolge
@@ -22,7 +22,7 @@ Stand: 7. Dezember 2026. Kurzer Plan und Stand für Stufe 6 aus [plan.md](../pla
 
 ## Teil 1: Monde und Kiesel
 
-**Zahlen bei „Groß“:** Kiesel hat 550 m Radius und 0,4 m/s² am Boden. Er kreist in 15 km Abstand um Grünhafen, einmal in etwa 25 Minuten mit 64 m/s.
+**Zahlen bei „Groß“:** Kiesel hat 550 m Radius und 0,7 m/s² am Boden. Er kreist in 12 km Abstand um Grünhafen, einmal in etwa 18 Minuten mit 72 m/s. (Bis 0.6.16: 0,4 m/s² in 15 km. Weil die Planeten nach außen gewandert sind, rückte er näher; mit mehr Schwerkraft bleibt sein Einflussbereich bei 1,24 km.)
 
 **Warum 15 km statt 6,5 km wie in plan.md:** Ein so leichter Mond zieht nur in einem kleinen Bereich stärker als sein Planet. Bei 6,5 km Abstand wäre dieser Einflussbereich kleiner als der Mond selbst. Bei 15 km reicht er bis etwa 1,2 km, also gut 650 m über den Boden, und liegt noch innerhalb des Einflussbereichs von Grünhafen (17 km). Eine tiefe Umlaufbahn für den Jetpack passt hinein. Den Mond zu treffen ist so knifflig wie Minmus in KSP.
 
@@ -158,7 +158,7 @@ Noch offen: Aus 100–300 m wirken Schneegrenzen weiter weich, weil die Farbrege
 
 ### Entscheidungen (7. Dezember 2026)
 
-Brocken haben dieselbe Dichte wie Kiesel, die Schwerkraft wächst also mit dem Radius (0,4 m/s² × r / 550 m). Größen gelten als Radius bei Groß.
+Brocken haben dieselbe Dichte wie Kiesel bis 0.6.16, die Schwerkraft wächst also mit dem Radius (0,4 m/s² × r / 550 m). Kiesel ist seit 0.6.17 dichter (0,7 m/s²), die Brocken bleiben so. Größen gelten als Radius bei Groß.
 
 | Stufe | Radius | Schwerkraft | Karte und Vorhersage |
 |---|---|---|---|

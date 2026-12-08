@@ -198,15 +198,15 @@ describe('Kiesel, the moon', () => {
   const home = sys.bodies[0];
   const moon = sys.bodies.find((b) => b.def.id === 'kiesel')!;
 
-  it('circles Grünhafen, about 25 minutes per orbit, and travels with it around the sun', () => {
+  it('circles Grünhafen 12 km out, about 18 minutes per orbit, and travels with it around the sun', () => {
     expect(moon.parent).toBe(home);
     const rel = (t: number) => positionAt(moon, t).sub(positionAt(home, t));
     const vrel = (t: number) => velocityAt(moon, t).sub(velocityAt(home, t));
-    expect(rel(123).length()).toBeCloseTo(15000, 6);
-    expect(vrel(123).length()).toBeCloseTo(Math.sqrt(home.def.gm / 15000), 6);
+    expect(rel(123).length()).toBeCloseTo(12000, 6);
+    expect(vrel(123).length()).toBeCloseTo(Math.sqrt(home.def.gm / 12000), 6);
     const T = (2 * Math.PI) / moon.orbit!.n;
-    expect(T / 60).toBeGreaterThan(22);
-    expect(T / 60).toBeLessThan(28);
+    expect(T / 60).toBeGreaterThan(15);
+    expect(T / 60).toBeLessThan(21);
     expect(rel(40 + T).distanceTo(rel(40))).toBeLessThan(1e-6);
   });
 
@@ -225,10 +225,15 @@ describe('Kiesel, the moon', () => {
     expect(vel.clone().add(moon.velocity).distanceTo(helioV)).toBeLessThan(1e-9);
   });
 
-  it('is light enough for the jetpack: a jump goes about 25 m high, orbit at about 15 m/s, escape below 25 m/s', () => {
+  it('is light enough for the jetpack: a jump goes about 15 m high, orbit at about 20 m/s, escape below 30 m/s', () => {
     const p = moon.def;
-    expect(4.5 ** 2 / (2 * p.g)).toBeGreaterThan(22);
-    expect(Math.sqrt(p.gm / p.radius)).toBeLessThan(16);
-    expect(Math.sqrt((2 * p.gm) / p.radius)).toBeLessThan(25);
+    expect(4.5 ** 2 / (2 * p.g)).toBeGreaterThan(13);
+    expect(Math.sqrt(p.gm / p.radius)).toBeLessThan(21);
+    expect(Math.sqrt((2 * p.gm) / p.radius)).toBeLessThan(30);
+  });
+
+  it('keeps its sphere of about 1.24 km, closer to Grünhafen and heavier', () => {
+    expect(moon.def.soi).toBeGreaterThan(1150);
+    expect(moon.def.soi).toBeLessThan(1330);
   });
 });
