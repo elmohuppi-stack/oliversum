@@ -47,7 +47,7 @@ const tiltOf = (s: ShipState) => new Vector3(0, 1, 0).applyQuaternion(s.rot).ang
 describe('planet and gravity', () => {
   it('has the surface gravity from the plan', () => {
     const g = gravityAt(P, new Vector3(0, P.radius, 0));
-    expect(g.length()).toBeCloseTo(9, 6);
+    expect(g.length()).toBeCloseTo(9.81, 6);
     expect(g.y).toBeLessThan(0);
   });
 

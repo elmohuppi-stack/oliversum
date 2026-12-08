@@ -27,7 +27,7 @@ Stand: 7. Dezember 2026. Kurzer Plan und Stand für Stufe 5 aus [plan.md](../pla
 
 | Körper | Schwerkraft | Jetpack hebt ab? | Fluchtgeschwindigkeit |
 |---|---|---|---|
-| Grünhafen | 9,0 m/s² | nein, verlängert nur Sprünge | 216 m/s |
+| Grünhafen | 9,81 m/s² | nein, verlängert nur Sprünge | 226 m/s |
 | Glutstein | 7,0 m/s² | knapp | 124 m/s |
 | Dünenkamm | 6,0 m/s² | ja | 155 m/s |
 | Frostkern | 4,0 m/s² | gut | 117 m/s |

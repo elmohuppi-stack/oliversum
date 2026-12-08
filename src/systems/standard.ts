@@ -34,28 +34,32 @@ export const STANDARD: SystemData = {
   star: { name: 'Sonne', radius: 5000, g: 22.56 },
   bodies: [
     {
-      id: 'home', name: 'Grünhafen', kind: 'Heimatplanet', type: 'erde', seed: 10, radius: 2600, g: 9,
+      // 9.81 m/s² since 0.6.20 (was 9): at Kopernikus (12.7 km across) with the Earth's density that is exactly
+      // 1000 times the gravitational constant. Its orbit is the reference plane of the system.
+      id: 'home', name: 'Grünhafen', kind: 'Heimatplanet', type: 'erde', seed: 10, radius: 2600, g: 9.81,
       orbit: { a: 42000, phase: HOME_PHASE }, seaLevel: 0, base: true, params: {},
       atmosphere: { color: 0x7cc0ff, sunset: 0xffa36b, scale: 1.13, scaleHeight: 450, top: 2600, drag: 0.06, zenith: 0x1d3f7a, horizon: 0x9cc6f0, fog: 0xa9c8e8 },
     },
     {
       id: 'glut', name: 'Glutstein', kind: 'Vulkanplanet', type: 'vulkan', seed: 20, radius: 1100, g: 7,
-      orbit: { a: 18000, phase: HOME_PHASE + 0.35 }, seaLevel: 0, liquid: 'lava', base: false, params: {},
+      // tilted 3.5° against Grünhafen's orbit (since 0.6.20), like the other planets a little: a transfer needs a small plane change
+      orbit: { a: 18000, i: (3.5 * Math.PI) / 180, node: 1.0, phase: HOME_PHASE + 0.35 }, seaLevel: 0, liquid: 'lava', base: false, params: {},
       atmosphere: { color: 0xd9894a, sunset: 0xff5a2a, scale: 1.12, scaleHeight: 300, top: 1400, drag: 0.08, zenith: 0x2a1a14, horizon: 0x7a5040, fog: 0x5a4034 },
     },
     {
       id: 'duene', name: 'Dünenkamm', kind: 'Wüstenplanet', type: 'wueste', seed: 30, radius: 2000, g: 6,
-      orbit: { a: 88000, phase: HOME_PHASE + 0.65 }, seaLevel: null, base: false, station: true, params: {},
+      orbit: { a: 88000, i: (1.5 * Math.PI) / 180, node: 4.8, phase: HOME_PHASE + 0.65 }, seaLevel: null, base: false, station: true, params: {},
       atmosphere: { color: 0xe8b07a, sunset: 0xff8a5a, scale: 1.08, scaleHeight: 350, top: 1600, drag: 0.03, zenith: 0x6a4a3a, horizon: 0xe0b890, fog: 0xd8b090 },
     },
     {
       id: 'frost', name: 'Frostkern', kind: 'Eisplanet', type: 'eis', seed: 40, radius: 1700, g: 4,
-      orbit: { a: 148000, phase: HOME_PHASE - 0.25 }, seaLevel: null, base: false, station: true, params: {},
+      orbit: { a: 148000, i: (2.5 * Math.PI) / 180, node: 4.2, phase: HOME_PHASE - 0.25 }, seaLevel: null, base: false, station: true, params: {},
       atmosphere: null,
     },
     {
       // a small moon for the astronaut: a jump goes 15 m high, the jetpack reaches orbit (about 20 m/s).
-      // 8.12.2026: from 15 to 12 km and 0.4 to 0.7 m/s², so that its sphere stays 1.24 km
+      // 8.12.2026: from 15 to 12 km and 0.4 to 0.7 m/s², so that its sphere stays about 1.2 km (1.24 km, 1.2 km since
+      // Grünhafen has 9.81 m/s²)
       id: 'kiesel', name: 'Kiesel', kind: 'Mond', type: 'krater', seed: 50, radius: 550, g: 0.7,
       orbit: { a: 12000, phase: 1.2 }, parent: 'home', seaLevel: null, base: false, params: {},
       atmosphere: null,

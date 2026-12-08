@@ -1,6 +1,6 @@
 # Oliversum – Plan
 
-Stand: 8. Dezember 2026 (Version 0.6.19). Dieses Dokument hält fest, was entschieden ist, wie das Spiel aufgebaut wird und in welcher Reihenfolge es entsteht. Es wird mit jeder Ausbaustufe fortgeschrieben. Einzelheiten zu den Stufen stehen in `stufen/`, hier nur die Linie.
+Stand: 8. Dezember 2026 (Version 0.6.20). Dieses Dokument hält fest, was entschieden ist, wie das Spiel aufgebaut wird und in welcher Reihenfolge es entsteht. Es wird mit jeder Ausbaustufe fortgeschrieben. Einzelheiten zu den Stufen stehen in `stufen/`, hier nur die Linie.
 
 ## Inhalt
 
@@ -93,6 +93,7 @@ Alle Zahlen sind Startwerte und werden beim Spielen nachgestimmt.
 | Sonne | Radius 5 000 m, GM = 5,64 · 10⁸ m³/s² (kein gewöhnlicher Stern, [Abschnitt 4b](#sonne)) |
 | Planeten | Radius 1 000–3 000 m, Oberflächenschwerkraft 5–12 m/s² |
 | Monde, Kometen, Brocken | Radius 300–800 m und kleiner, Schwerkraft auch weit unter 5 m/s² (Kiesel 0,7 m/s², Wanderer 0,1 m/s²) |
+| Bahnneigung | Grünhafens Bahn ist die Bezugsebene. Glutstein 3,5°, Dünenkamm 1,5°, Frostkern 2,5° (seit 0.6.20): ein kleiner Ebenenwechsel beim Flug, höchstens einige Kilometer neben der Ebene, die Einflussbereiche trifft man trotzdem. Der Wanderer ist 29° geneigt, die Brocken bis 1,4°. Umlaufsinn: alle Bahnen laufen im Uhrzeigersinn, von +y („Norden“ der Navball) aus gesehen ([offene Frage 12](#fragen)). |
 | Bahnradien | etwa 18 bis 193 km (Gürtel); die Einflussbereiche zweier Planeten dürfen sich nie überlappen (seit 0.6.16, sonst zieht in einer hohen Umlaufbahn der Nachbar fast so stark wie der eigene Planet) |
 | Umlaufzeiten | etwa 11 Minuten (innen) bis gut 4 Stunden (Frostkern), der Gürtel etwa 6 Stunden |
 | Flug zum Nachbarplaneten | 20 km: knapp 2 Minuten bei 200 m/s; Hohmann-Transfer Grünhafen → Dünenkamm: etwa 37 Minuten, also nur mit Zeitraffer sinnvoll |
@@ -105,11 +106,11 @@ Alle Zahlen sind Startwerte und werden beim Spielen nachgestimmt.
 | Körper | Art | Radius | Bahn | Besonderheit |
 |---|---|---|---|---|
 | Sonne | kompakter Glutkörper | 5 000 m | – | leuchtend, zu nah heran beschädigt das Schiff; woher die Energie kommt, ist ein Rätsel ([4b](#sonne)) |
-| Glutstein | Vulkanplanet | 1 100 m | 18 km | Lavaseen, drei Vulkane, rauchige Atmosphäre |
-| Grünhafen | Heimatplanet | 2 600 m | 42 km | Meere, Wälder, Berge, Landeplatz mit Tankstation, Wohnkuppeln, Antenne |
-| Kiesel | Mond von Grünhafen | 550 m | 12 km um Grünhafen | Kraterlandschaft, 0,7 m/s² (gebaut 0.6.0; seit 0.6.17 näher und schwerer, damit der Einflussbereich bei 1,24 km bleibt, siehe [stufen/6-inhalt.md](stufen/6-inhalt.md)) |
-| Dünenkamm | Wüstenplanet | 2 000 m | 88 km | Tafelberge mit Gesteinsschichten, Canyons, Dünenfelder; Landestation mit Tank |
-| Frostkern | Eisplanet | 1 700 m | 148 km | Gletscherspalten, Eisnadeln, sechs Geysire; Landestation mit Tank |
+| Glutstein | Vulkanplanet | 1 100 m | 18 km, 3,5° geneigt | Lavaseen, drei Vulkane, rauchige Atmosphäre |
+| Grünhafen | Heimatplanet | 2 600 m | 42 km, Bezugsebene | 9,81 m/s² (seit 0.6.20, vorher 9: bei Kopernikus mit Erddichte genau die 1000-fache Gravitationskonstante). Meere, Wälder, Berge, Landeplatz mit Tankstation, Wohnkuppeln, Antenne |
+| Kiesel | Mond von Grünhafen | 550 m | 12 km um Grünhafen | Kraterlandschaft, 0,7 m/s² (gebaut 0.6.0; seit 0.6.17 näher und schwerer, sein Einflussbereich misst 1,2 km, siehe [stufen/6-inhalt.md](stufen/6-inhalt.md)) |
+| Dünenkamm | Wüstenplanet | 2 000 m | 88 km, 1,5° geneigt | Tafelberge mit Gesteinsschichten, Canyons, Dünenfelder; Landestation mit Tank |
+| Frostkern | Eisplanet | 1 700 m | 148 km, 2,5° geneigt | Gletscherspalten, Eisnadeln, sechs Geysire; Landestation mit Tank |
 | Ringfels | Ringplanet | 2 400 m | etwa 290 km | Hochebenen, Ringsystem mit Lücke; noch nicht gebaut, liegt außerhalb des Gürtels (entschieden 8. Dezember 2026; genaue Bahn je nach Masse, sein Einflussbereich muss den Gürtel freilassen) |
 | Wanderer | Komet | 300 m | Ellipse, a = 68 km, e = 0,66, 29° geneigt | Schweif zeigt von der Sonne weg, nur nahe der Sonne; 0,1 m/s² (gebaut 0.6.5, siehe [stufen/6-inhalt.md](stufen/6-inhalt.md)) |
 
@@ -119,16 +120,16 @@ Alle Zahlen sind Startwerte und werden beim Spielen nachgestimmt.
 | Körper | Radius | Bahn | Einfluss bis | Kreisbahn am Boden | Flucht | Flug von Grünhafen | Dauer |
 |---|---|---|---|---|---|---|---|
 | Sonne | 12,2 km | – | – | – | – | – | – |
-| Glutstein | 2 690 m | 44,0 km | 8,2 km | 137 m/s | 194 m/s | 541 m/s | 18 min |
-| Grünhafen | 6 350 m | 102,6 km | 42,1 km | 239 m/s | 338 m/s | – | – |
-| Kiesel | 1 340 m | 29,3 km um Grünhafen | 3,0 km | 31 m/s | 43 m/s | – | – |
-| Dünenkamm | 4 890 m | 214,9 km | 60,8 km | 171 m/s | 242 m/s | 583 m/s | 57 min |
-| Frostkern | 4 150 m | 361,5 km | 76,3 km | 129 m/s | 182 m/s | 526 m/s | 101 min |
+| Glutstein | 2 690 m | 44,0 km | 8,2 km | 137 m/s | 194 m/s | 556 m/s | 18 min |
+| Grünhafen | 6 350 m | 102,6 km | 43,6 km | 250 m/s | 353 m/s | – | – |
+| Kiesel | 1 340 m | 29,3 km um Grünhafen | 2,9 km | 31 m/s | 43 m/s | – | – |
+| Dünenkamm | 4 890 m | 214,9 km | 60,8 km | 171 m/s | 242 m/s | 598 m/s | 57 min |
+| Frostkern | 4 150 m | 361,5 km | 76,3 km | 129 m/s | 182 m/s | 541 m/s | 101 min |
 | Wanderer | 730 m | a = 166 km | 2,0 km | 9 m/s | 12 m/s | – | – |
 | Gürtel | Knolle 930 m | 447–471 km | Knolle 10,2 km | 16 m/s | 23 m/s | 378–383 m/s | 131–137 min |
 
-Stand 0.6.16 (Planeten weiter außen, siehe [Abschnitt 3](#massstab)). Zum Vergleich bei Groß: Kreisbahn um Grünhafen 153 m/s, Flucht 216 m/s, Flug zu Dünenkamm 373 m/s. Geschwindigkeiten wachsen mit √2,44 ≈ 1,56, Abstände und Zeiten mit 2,44 bzw. 1,56. Was daraus folgt:
-- **Treibstoff:** Der Falke hatte 1 200 m/s, abgestimmt bei Groß; seit 0.6.16 sind es 1 900 m/s, dazu Landestationen auf Dünenkamm und Frostkern. Bei Kopernikus kostet Grünhafen–Dünenkamm hin und zurück ohne Verluste 1 166 m/s, gerechnet ganz mit der Rakete. In der Luft atmen die Triebwerke und sparen beim Aufstieg und bei der Landung durch die Atmosphäre; wie viel, muss ein Probeflug zeigen. Knapp wird es so oder so ([offene Frage 11](#fragen), verwandt mit [Frage 2](#fragen)).
+Stand 0.6.20 (Grünhafen 9,81 m/s²; die Flüge gerechnet ohne den Ebenenwechsel, den die geneigten Bahnen zusätzlich kosten: bei Glutstein etwa 17 m/s, bei Dünenkamm 3 m/s, bei Frostkern 4 m/s, am Knoten gebrannt). Zum Vergleich bei Groß: Kreisbahn um Grünhafen 160 m/s, Flucht 226 m/s, Flug zu Dünenkamm 382 m/s. Geschwindigkeiten wachsen mit √2,44 ≈ 1,56, Abstände und Zeiten mit 2,44 bzw. 1,56. Was daraus folgt:
+- **Treibstoff:** Der Falke hatte 1 200 m/s, abgestimmt bei Groß; seit 0.6.16 sind es 1 900 m/s, dazu Landestationen auf Dünenkamm und Frostkern. Bei Kopernikus kostet Grünhafen–Dünenkamm hin und zurück ohne Verluste etwa 1 200 m/s, gerechnet ganz mit der Rakete. In der Luft atmen die Triebwerke und sparen beim Aufstieg und bei der Landung durch die Atmosphäre; wie viel, muss ein Probeflug zeigen. Knapp wird es so oder so ([offene Frage 11](#fragen), verwandt mit [Frage 2](#fragen)).
 - **Fernbild:** 1024² je Würfelseite heißt bei Kopernikus 9,7 m je Bildpunkt statt 4 m (offen: feiner backen). Aus 50–300 m wirken Ränder (Waldrand, Schnee) weicher. Aus der Nähe ändert sich nichts, das Detail rechnet in Metern.
 - **Leistung:** eine Stufe mehr im Gelände (feinste Stufe 8 statt 7), aus der Nähe etwa 5 % mehr Dreiecke. Höhen wachsen mit (höchster Berg 620 m), die Steilheit bleibt gleich.
 - **Kleine Brocken:** Die zwei dichten (48 und 41 m bei Groß) sind bei Kopernikus zu über der Hälfte steiler als 50°. Ihre Form gehört nachgestellt (offen).
@@ -138,7 +139,7 @@ Stand 0.6.16 (Planeten weiter außen, siehe [Abschnitt 3](#massstab)). Zum Vergl
 - Daraus entsteht eine natürliche Steigerung: innen billig, schnell und verspielt, außen teuer, langsam und planungsintensiv. Die Knappheit des Treibstoffs wächst mit der Entfernung, ohne Zusatzregeln.
 - Haken 1: Der Falke (15 m, 20 m/s²) ist für einen Mond zum Abhüpfen zu groß und zu stark. Dafür braucht es den Astronauten mit Jetpack, deshalb wird er vorgezogen.
 - Haken 2: Große Außenplaneten kosten Leistung. „Ein kleines bisschen größer“ (26 km) ruckelt in Bodennähe schon leicht (Messung in Abschnitt 9). Außenplaneten deutlich über 3 km Radius brauchen vorher den Umbau, bei dem das Gelände in einem Web Worker entsteht.
-- Ob man von einem Körper zu Fuß abhüpfen kann, hängt nicht von der Größe des Systems ab, sondern von der Fluchtgeschwindigkeit v = √(2·g·r) des einzelnen Körpers. Grünhafen bei „Groß“: etwa 216 m/s. Kiesel (550 m) bräuchte etwa 0,02 m/s² Schwerkraft, damit man mit 5 m/s davonspringt. Die Regel „Schwerkraft am Boden 5–12 m/s²“ gilt deshalb nur für Planeten (entschieden am 7. Dezember 2026); Kiesel hat 0,7 m/s² (bis 0.6.16: 0,4), der Jetpack bringt dort in die Umlaufbahn.
+- Ob man von einem Körper zu Fuß abhüpfen kann, hängt nicht von der Größe des Systems ab, sondern von der Fluchtgeschwindigkeit v = √(2·g·r) des einzelnen Körpers. Grünhafen bei „Groß“: etwa 226 m/s. Kiesel (550 m) bräuchte etwa 0,02 m/s² Schwerkraft, damit man mit 5 m/s davonspringt. Die Regel „Schwerkraft am Boden 5–12 m/s²“ gilt deshalb nur für Planeten (entschieden am 7. Dezember 2026); Kiesel hat 0,7 m/s² (bis 0.6.16: 0,4), der Jetpack bringt dort in die Umlaufbahn.
 
 <a id="guertel"></a>
 **Ringe und ein dichter Asteroidengürtel** verbinden klein und groß: Weltraumspielplatz und Outer Wilds mit Rohstoffsammeln und KSP. Tausende Brocken lassen sich mit Instancing zeichnen, Kollision braucht nur die Brocken nahe am Schiff (seit 0.6.19: für den Falken Kugeln gegen sein Dreiecksmodell, für den Astronauten die gezeichnete Form samt Drehung). Auf Brocken mit 20 m Radius entsteht das Spielplatz-Gefühl von selbst. Echte Gürtel sind fast leer, ein dichter ist eine bewusste Spiel-Entscheidung. Abbau setzt Rohstoffe und Inventar voraus. Kiesel (0.6.0) und Wanderer (0.6.5) sind gebaut, Ringfels steht in der Tabelle, ist aber noch nicht gebaut. **Entscheidungen zum Gürtel** (7. Dezember 2026, gebaut in 0.6.12; Einzelheiten in [stufen/6-inhalt.md](stufen/6-inhalt.md), Teil 4): Brocken haben die Dichte von Kiesel; über 200 m Radius benannt und mit Einflussbereich (3–5 Stück), 70–200 m mit verstecktem Einflussbereich, der erst nach einem Besuch auf der Karte erscheint, unter 70 m ohne Schwerkraft, bis auf einige dichte Ausnahmen. Lage außerhalb von Frostkern, seit 0.6.16 bei 183–193 km (vorher 100–110 km, dann wanderten die Planeten nach außen).
@@ -218,10 +219,12 @@ Entschieden am 8. Dezember 2026.
 
   | Körper | Orbit am Boden | Fluchtgeschwindigkeit | Bahngeschwindigkeit um die Sonne |
   |---|---|---|---|
-  | Grünhafen | 153 m/s | 216 m/s | 116 m/s |
-  | Dünenkamm | 110 m/s | 155 m/s | 95 m/s |
-  | Glutstein | 88 m/s | 124 m/s | 168 m/s |
-  | Frostkern | 82 m/s | 117 m/s | 83 m/s |
+  | Grünhafen | 160 m/s | 226 m/s | 116 m/s |
+  | Dünenkamm | 110 m/s | 155 m/s | 80 m/s |
+  | Glutstein | 88 m/s | 124 m/s | 177 m/s |
+  | Frostkern | 82 m/s | 117 m/s | 62 m/s |
+
+  (Stand 0.6.20: Grünhafen 9,81 m/s², Bahnen seit 0.6.16 weiter außen.)
 
   | Flug von Grünhafen | Sparsam (Hohmann, Boden bis Boden) | Flugzeit | Direkt mit 200 m/s |
   |---|---|---|---|
@@ -407,7 +410,8 @@ Jede Stufe bekommt vor dem Bauen einen eigenen, kurzen Plan.
 | 5 | Wie klein dürfen Monde und Asteroiden werden, und darf ihre Schwerkraft unter 5 m/s² fallen? | **ja** (7. Dezember 2026): Kiesel hat 0,7 m/s² (seit 0.6.17, vorher 0,4), der Jetpack bringt in die Umlaufbahn |
 | 6 | Astronaut in der Ich-Perspektive oder von außen? | **beides**, X wechselt (7. Dezember 2026) |
 | 7 | Wie groß werden die äußeren Planeten? | offen; über 3 km Radius erst nach dem Gelände-Umbau (Kacheln im Worker) |
-| 8 | Soll der Jetpack auf Grünhafen abheben (wie Outer Wilds) oder nur auf leichteren Körpern (wie KSP)? | vorerst KSP: 8 m/s² gegen 9 m/s² auf Grünhafen, der Heimatplanet gehört dem Schiff |
+| 8 | Soll der Jetpack auf Grünhafen abheben (wie Outer Wilds) oder nur auf leichteren Körpern (wie KSP)? | vorerst KSP: 8 m/s² gegen 9,81 m/s² auf Grünhafen, der Heimatplanet gehört dem Schiff |
 | 9 | Wo liegen Asteroidengürtel und Ringfels? | **entschieden (8. Dezember 2026):** Ringfels liegt außerhalb des Gürtels. Mit den Planeten wanderte der Gürtel später am selben Tag auf 183–193 km, Ringfels damit auf etwa 290 km. |
-| 10 | Welche Gravitationskonstante und welche Dichten gelten in dieser Welt? | offen; kommt mit dem Weltblatt ([4b](#sonne)). Grünhafen bei „Groß“ (2 600 m, 9 m/s²) wäre mit 1000-facher Konstante etwa 12 400 kg/m³ dicht, mit Erddichte bräuchte es etwa die 2 250-fache. Bei der Standardgröße Kopernikus (Grünhafen 12,7 km breit) reicht mit Erddichte etwa die 920-fache Konstante (bei 9,81 m/s² genau die 1000-fache). |
+| 10 | Welche Gravitationskonstante und welche Dichten gelten in dieser Welt? | offen; kommt mit dem Weltblatt ([4b](#sonne)). **Anker seit 0.6.20:** Grünhafen hat 9,81 m/s²; bei der Standardgröße Kopernikus (12,7 km breit) ist das mit Erddichte genau die 1000-fache Konstante. Bei „Groß“ (2 600 m) wäre Grünhafen mit 1000-facher Konstante etwa 13 500 kg/m³ dicht, mit Erddichte bräuchte es etwa die 2 450-fache. |
 | 11 | Wie viel Treibstoff hat der Falke bei Kopernikus (damals „Test“)? | **entschieden (8. Dezember 2026):** 1 900 m/s (sparsamere Triebwerke statt mehr Treibstoff, Masse und Flugverhalten bleiben), dazu Landestationen mit Tank auf Dünenkamm und Frostkern. |
+| 12 | In welche Richtung drehen sich die Planeten, wenn die Rotation kommt, und wo ist Norden? | offen (8. Dezember 2026, Hinweis vom Spieler): Alle Bahnen laufen von +y aus gesehen im Uhrzeigersinn, und die Navball nennt +y „Norden“. Drehen sich die Planeten im selben Sinn wie ihre Bahn (der Normalfall), bewegt sich der Boden nach Westen der Navball, die Sonne ginge im Westen auf. Auf der Erde ist Norden die Seite, von der aus sie sich gegen den Uhrzeigersinn dreht. Möglichkeiten: (a) Norden auf −y legen: Bahnen und Drehung laufen von Norden aus gegen den Uhrzeigersinn, Drehung nach Osten wie auf der Erde (Kompass und Kurs der Navball tauschen N und S); (b) Norden bleibt, die Planeten drehen gegen ihre Bahn (eine Anomalie wie bei der Venus); (c) Norden bleibt, die Sonne geht im Westen auf. Vorschlag: (a), zusammen mit der Rotation. |

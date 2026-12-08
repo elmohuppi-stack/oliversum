@@ -57,7 +57,7 @@ Ein Planet (Grünhafen) und der Falke. Man startet auf dem Landeplatz, hebt im S
 
 | Größe | Wert |
 |---|---|
-| Schwerkraft Grünhafen | 9 m/s² an der Oberfläche, GM = 6,08 · 10⁷ m³/s² |
+| Schwerkraft Grünhafen | 9 m/s² an der Oberfläche, GM = 6,08 · 10⁷ m³/s² (seit 0.6.20: 9,81 m/s², siehe plan.md) |
 | Kreisbahn knapp über den Bergen (r = 3 300 m) | etwa 136 m/s, Umlauf etwa 2,5 min |
 | Fluchtgeschwindigkeit an der Oberfläche | etwa 216 m/s |
 | Luftwiderstand | 0,06/s am Boden, nimmt mit der Luftdichte ab (Skalenhöhe 450 m, Ende bei 2 600 m) |

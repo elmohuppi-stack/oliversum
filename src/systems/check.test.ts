@@ -15,11 +15,11 @@ describe('checking a system', () => {
   it('works out the numbers from plan.md (Groß, without losses)', () => {
     const r = checkSystem(standardData('gross'));
     const by = (id: string) => r.derived.find((d) => d.id === id)!;
-    expect(by('home').vOrbit).toBeCloseTo(153, 0);
-    expect(by('home').vEscape).toBeCloseTo(216.3, 0);
+    expect(by('home').vOrbit).toBeCloseTo(159.7, 0);
+    expect(by('home').vEscape).toBeCloseTo(225.9, 0);
     expect(by('home').hohmannDv).toBeNull();
-    expect(by('duene').hohmannDv!).toBeGreaterThan(365);
-    expect(by('duene').hohmannDv!).toBeLessThan(378);
+    expect(by('duene').hohmannDv!).toBeGreaterThan(376);
+    expect(by('duene').hohmannDv!).toBeLessThan(389);
     expect(by('duene').hohmannTime! / 60).toBeCloseTo(36.5, 0);
     expect(by('home').seaShare).toBeGreaterThan(0.1);
     expect(by('frost').seaShare).toBe(0);
@@ -29,12 +29,12 @@ describe('checking a system', () => {
     const r = checkSystem(standardData('kopernikus'));
     const by = (id: string) => r.derived.find((d) => d.id === id)!;
     expect(by('home').radius).toBeCloseTo(6350, 0);
-    expect(by('home').vOrbit).toBeCloseTo(239, 0);
-    expect(by('home').vEscape).toBeCloseTo(338, 0);
-    expect(by('duene').hohmannDv!).toBeGreaterThan(575);
-    expect(by('duene').hohmannDv!).toBeLessThan(587);
-    expect(by('frost').hohmannDv!).toBeCloseTo(523, -1);
-    expect(by('glut').hohmannDv!).toBeCloseTo(539, -1);
+    expect(by('home').vOrbit).toBeCloseTo(249.6, 0);
+    expect(by('home').vEscape).toBeCloseTo(353, 0);
+    expect(by('duene').hohmannDv!).toBeGreaterThan(592);
+    expect(by('duene').hohmannDv!).toBeLessThan(604);
+    expect(by('frost').hohmannDv!).toBeCloseTo(541, -1);
+    expect(by('glut').hohmannDv!).toBeCloseTo(556, -1);
     expect(by('duene').hohmannTime! / 60).toBeCloseTo(57, 0);
   });
 

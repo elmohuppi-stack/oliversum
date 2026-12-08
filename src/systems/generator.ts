@@ -145,8 +145,9 @@ export function generate(opts: GenerateOptions): Generated {
 
   // which bodies: those of the base, then new ones up to the count
   // moons are not drawn (yet): they stay as they are and come after the planets
-  // comets (eccentric or inclined orbits) and asteroids too: the generator only lays out circles so far
-  const special = (b: BodyData) => !!b.parent || (b.orbit.e ?? 0) > 0 || (b.orbit.i ?? 0) !== 0 || b.type === 'brocken';
+  // comets (eccentric or steep orbits) and asteroids too: the generator only lays out circles so far. A planet
+  // tilted by a few degrees is still a circle for that (the standard planets are, since 0.6.20)
+  const special = (b: BodyData) => !!b.parent || (b.orbit.e ?? 0) > 0.05 || Math.abs(b.orbit.i ?? 0) > 0.15 || b.type === 'brocken';
   const kept = base ? base.bodies.filter((b) => !special(b)) : [];
   const moons = base ? base.bodies.filter(special).map((b) => ({ ...b, orbit: { ...b.orbit }, params: { ...b.params } })) : [];
   let count = kept.length;

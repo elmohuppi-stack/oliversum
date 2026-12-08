@@ -200,3 +200,12 @@ Meldungen vom 8. Dezember 2026: Der Falke prallt nicht an kleinen Brocken ab; de
 - **Astronaut und kleine Brocken:** echte Form und Drehung statt glatter Kugel (siehe Teil 4 oben).
 - **Drehung nach Stößen:** Jede Berührung in der Luft, die keine saubere Landung war, warf ihn um und gab pauschal 2,5 rad/s Kipp-Drall dazu, auch in der Schwerelosigkeit. Gemessen: 0,5 m/s seitlich gegen den Falken ergab 2,5 rad/s, und er wurde dabei sogar schneller (1,0 m/s danach). Jetzt: 0,48 rad/s und 0,32 m/s, von oben gar keine Drehung; 2 m/s ergeben 0,9 rad/s. Ein Schiff, das mit 3,5 m/s in den stehenden Astronauten fährt, dreht ihn mit höchstens 1,8 rad/s, mit 8 m/s mit 4,3 rad/s.
 
+
+## Zwischendurch 0.6.20: Grünhafen mit 9,81 m/s², geneigte Bahnen
+
+Entschieden am 8. Dezember 2026.
+
+- **Grünhafen 9,81 m/s²** (vorher 9): Bei Kopernikus ist Grünhafen damit mit Erddichte genau eine Erde bei 1000-facher Gravitationskonstante. Folgen bei Kopernikus: Kreisbahn am Boden 250 m/s (vorher 239), Flucht 353 m/s (338), Einflussbereich 43,6 km (42,1), Flug zu Dünenkamm 598 m/s (583). Kiesels Einflussbereich schrumpft dadurch von 1,24 auf 1,2 km; er bleibt, wo er ist.
+- **Geneigte Bahnen:** Glutstein 3,5°, Dünenkamm 1,5°, Frostkern 2,5° gegen Grünhafens Bahn, die Knotenlinien verteilt. Ein Ebenenwechsel am Knoten kostet bei Kopernikus etwa 17, 3 und 4 m/s. Die Bahnen liegen höchstens 2,7, 5,6 und 15,8 km neben der Ebene, weniger als die Einflussbereiche groß sind: Man trifft sie auch ohne Korrektur, aber nicht mehr genau. Dünenkamms Knotenlinie ist so gelegt, dass der Wanderer mehr Abstand hält als vorher (20,5 km statt etwa 19 km bei Groß).
+- **Generator:** Er nahm jede geneigte Bahn für einen Kometen und ließ sie beim Verteilen aus; mit den geneigten Planeten stellte er neue Planeten mitten in Dünenkamms Einflussbereich. Jetzt gelten Bahnen erst ab e > 0,05 oder mehr als 8,6° Neigung als Sonderfall.
+- **Offen (Frage 12 im Plan):** Alle Bahnen laufen von „Norden“ der Navball (+y) aus im Uhrzeigersinn. Für die Rotation heißt das: Norden nach −y legen, sonst dreht ein Planet im Bahnsinn nach Westen.
