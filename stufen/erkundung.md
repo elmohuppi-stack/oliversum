@@ -53,8 +53,23 @@ Die Ionen am Pol kommen tatsächlich so vor: Jupiter strahlt Röntgenlicht von d
 
 Die Frage des Spielers (8. Dezember 2026): Wenn jemand „die Berge kühlen die Luft“ widerlegt – wie läuft das im Spiel ab, und wie merkt das Spiel, dass er es verstanden hat? Das Spiel kann nicht in den Kopf sehen, es prüft **Spuren** des Verstehens. Drei, alle billig, alle ohne Sprachmodell und ohne Server:
 
-1. **Die widersprechende Vergleichsmessung.** Zwei Messungen an *verschiedenen* Orten, aber *gleicher* Höhe: 900 m über dem Meer (weit und breit keine Berge) und 900 m über dem Gebirge. Ist es an beiden Stellen gleich kalt, können die Berge nicht die Ursache sein. Das Spiel braucht dafür nur Temperatur, Höhe und Ort – alles gibt es schon (`airTemperature`, Höhe über Grund).
-2. **Die Vorhersage.** Das Spiel fragt: „Wie kalt ist es in 900 m, wenn unten 15 °C sind?“ Der Spieler tippt eine Zahl. Liegt sie in der Toleranz (etwa ±3 K), ist das Gesetz verstanden; sonst bleibt die Seite offen. Eine Zahl lässt sich raten – deshalb (3).
+### Was ist am einfachsten zu messen?
+
+Frage des Spielers (8. Dezember 2026). Geordnet nach Aufwand, mit dem, was die Welt schon hergibt:
+
+| Rang | Was | Womit | Warum es einfach ist |
+|---|---|---|---|
+| **1** | **Temperatur mit der Höhe** | Thermometer, ein Berg, ein Heft | eine Fahrt, eine Zahl; der Verlauf ist steil (62 K je km), also deutlich messbar: auf 620 m ist es **38 K** kälter als am Meer |
+| **2** | **Luftdruck mit der Höhe** | Barometer | dieselbe Fahrt, zweite Zahl: die Luft wird dünner, alle 760 m um die Hälfte; zusammen mit 1 der Beweis, dass die Luft ein Stapel ist |
+| 3 | **Schallgeschwindigkeit** (120 m/s) | Echo an einem Felshang, zwei Leute, eine Uhr | kein Gerät, aber Zeitmessung; sie ist ihr Maß für Tempo |
+| 4 | **Tag und Sonnenhöhe** (20 min, Aufgang im Westen) | Uhr und Schatten | ganz ohne Gerät – aber das wissen sie schon (Tabellen, Kalender) |
+| 5 | **Schwerkraft** (9,81 m/s²) | Fallversuch, Pendel | genau zu messen ist schwer, und sie spüren sie täglich |
+| 6 | **Küste, Tiefe, Strömung** | Boot und Lot | braucht das Boot, also die langsame Zeit |
+
+**Empfehlung: 1 und 2 in einer Fahrt.** Beides braucht kein Raumschiff, kein neues Gerät und keine Flugkunst – ein Berg, ein Thermometer, ein Barometer, das Heft. Mit dem **Auto** auf einen Berg (Frage 33 im Plan) ist es sogar ganz ohne Fliegen möglich; heute tut es der Falke im Schwebeflug.
+
+1. **Die widersprechende Vergleichsmessung.** Zwei Messungen an *verschiedenen* Orten, aber *gleicher* Höhe: 450 m über dem Meer (weit und breit keine Berge) und 450 m am Berghang. Ist es an beiden Stellen gleich kalt, können die Berge nicht die Ursache sein. Das Spiel braucht dafür nur Temperatur, Höhe und Ort – alles gibt es schon (`airTemperature`, Höhe über Grund).
+2. **Die Vorhersage.** Das Spiel fragt: „Wie kalt ist es in 450 m, wenn unten am Meer 15 °C sind?“ Der Spieler tippt eine Zahl. Liegt sie in der Toleranz (etwa ±3 K), ist das Gesetz verstanden; sonst bleibt die Seite offen. Eine Zahl lässt sich raten – deshalb (3).
 3. **Die Anwendung.** Das Gesetz muss *anderswo* stimmen: Aus demselben Temperaturverlauf folgen die Schneegrenze (450 m), ein Landeplatz ohne Frost und der Auftrieb in dünner Luft (wer hoch landen will, braucht mehr Schub). Erst wenn der Spieler das Gesetz *benutzt*, ist es seines – und **Bauen ist der härteste Test** (Frage 31 im Plan).
 
 **Drei Zustände einer Notizbuch-Seite:**
@@ -62,7 +77,7 @@ Die Frage des Spielers (8. Dezember 2026): Wenn jemand „die Berge kühlen die 
 | Zustand | Was auf der Seite steht |
 |---|---|
 | **Offene Frage** | die Volksweisheit, ohne Urteil („die Berge kühlen die Luft“) |
-| **Widerlegt** | die Messung, die sie widerlegt, mit Höhe, Ort, Wert und Datum: „900 m über dem Meer ist es genauso kalt“ |
+| **Widerlegt** | die Messung, die sie widerlegt, mit Höhe, Ort, Wert und Datum: „450 m über dem Meer ist es genauso kalt wie am Hang“ |
 | **Verstanden** | das Gesetz, die Vorhersage, die aufging, und der Ort, an dem man es braucht |
 
 **Was das Spiel ausdrücklich nicht macht:**
@@ -78,7 +93,16 @@ Die Frage des Spielers (8. Dezember 2026): Wenn jemand „die Berge kühlen die 
 - Funde variieren (siehe oben): Wer die Antwort auswendig lernt, findet in einem anderen System andere Ursachen
 - Gesetze dürfen **wieder aufbrechen**: Widerspricht eine neue Messung, wird die Seite wieder offen. Das ist kein Fehler, sondern die Geschichte dieser Welt (die Sonne, der fallende Mond)
 
-**Warum „die Berge kühlen die Luft“ die erste Frage ist:** Sie braucht keine neue Physik (Temperatur mit der Höhe gibt es seit 0.6.47), kein neues Gerät (Barometer, Thermometer, das Heft) und keine neue Taste – nur zwei Flüge. Damit ist sie der billigste mögliche Test für die Frage „Macht Messen Spaß?“ (Haken 3). Und es ist genau das, was diese Leute glauben würden: Berge sind kalt, also kühlen sie die Luft.
+**Warum „die Berge kühlen die Luft“ die erste Frage ist:** Sie braucht keine neue Physik (Temperatur mit der Höhe gibt es seit 0.6.47), kein neues Gerät (Barometer, Thermometer, das Heft) und keine neue Taste – nur **eine Fahrt auf einen Berg und einen Flug über das Meer** (später beides mit Auto und Ballon, Frage 33 im Plan). Damit ist sie der billigste mögliche Test für die Frage „Macht Messen Spaß?“ (Haken 3). Und es ist genau das, was diese Leute glauben würden: Berge sind kalt, also kühlen sie die Luft.
+
+**Die erste Kette im Ganzen** (so wird sie gebaut, wenn der Test dran ist):
+
+1. Auf den Berg fahren (oder schweben) und an vier Stellen Temperatur und Druck ins Heft schreiben: am Meer, 200 m, 450 m, 620 m.
+2. Das Heft rechnet: es wird **kalt** nach oben (62 K je km) und **dünn** (alle 760 m halb so dicht).
+3. Die Volksweisheit steht als **offene Frage** daneben: „Die Berge kühlen die Luft.“
+4. Über dem Meer auf 450 m steigen und messen: genauso kalt → die Berge sind **widerlegt**, mit der Messung als Beleg.
+5. **Gesetz:** Luft kühlt, wenn sie aufsteigt und sich ausdehnt – nicht weil Gestein sie kühlt. Das Heft fragt nach einer **Vorhersage**; geht sie auf, ist das Gesetz **verstanden**.
+6. **Anwendung:** daraus folgt die Schneegrenze (450 m), ein Landeplatz ohne Frost und warum der Ballon oben weniger trägt. Wer das benutzt, hat es begriffen.
 
 **Im Code (Vorschlag, reine Logik ohne DOM und WebGL, damit testbar wie `kepler` und `sound`):** `src/systems/notebook.ts`
 
@@ -154,5 +178,5 @@ So bleibt **Können** der Weg und **Wissen** der Lohn.
 1. **Stufe 6 ohne „Orte und Logbuch“ weiter:** Wanderer, Asteroidengürtel, Gelände im Worker mit den Außenplaneten und Ringfels, Tag und Nacht. Die Funde brauchen diese Körper und die Drehung.
 2. **Früher, kleiner Test:** Das **Notizbuch des Astronauten** als einziges Instrument – kein Modul, keine Punkte, kein Freischalten. Dazu **eine einzige Kette** über Grünhafen und Kiesel, in der Sprache der Welt ([plan.md 13.9](../plan.md#anfang)). Prüfen: Macht das Spaß? **Zeitpunkt (entschieden 8. Dezember 2026, Frage 27 im Plan):** nach den kleinen Wünschen (D) und vor der gekürzten Welt (E), zusammen mit dem Namensgeber-Modus.
 3. **Stufe 7, Module – und damit der Weg zum Schiffbau:** erst Teile am Falken (Tanks, Triebwerke, Sitze, Instrumente), dann der Hangar, in dem der Spieler seine Schiffe selbst baut ([plan.md Frage 31](../plan.md#fragen), [Abschnitt 5](../plan.md#schiff)). Kein Kolonisieren.
-4. **Der Anfang** (gedacht am 8. Dezember 2026, **zurückgestellt**): Hüpfer, luftdichtes Cockpit, Notizbuch als Startfahrzeug ([plan.md 13.9](../plan.md#anfang)). Der Falke bleibt vorerst das Startfahrzeug, weil man mit ihm die anderen Körper gut erprobt; die Kapsel kommt, wenn der Outer-Wilds-Teil gut ausgebaut ist.
+4. **Die langsame Zeit** (entschieden 8. Dezember 2026): Auto, Boot, Ballon und Frühflugzeug, dazu Parkplatz, Hafen und Ballonfeld am Weltraumcenter; **Raketen erst später** ([plan.md Frage 33](../plan.md#fragen), [Abschnitt 5](../plan.md#schiff)). Hierher gehört die erste Messkette ohne Raumschiff: mit dem Auto auf den Berg, mit dem Ballon über das Meer. **Der Hüpfer** (Kapsel, Feuerwerk, [plan.md 13.9](../plan.md#anfang)) ist darin der **letzte** Schritt und bleibt zurückgestellt.
 5. **Danach Wissenschaft voll:** Fachgebiete, Freischalten von Instrumenten, Logbuch, Funde im Generator.
