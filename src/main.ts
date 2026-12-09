@@ -11,6 +11,7 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { ASTRONAUT, atRest, floating, look, newAstronaut, noFootInput, standUp, stepAstronaut, type Astronaut, type FootEvent } from './astro/astronaut';
 import { Sound } from './audio/sound';
+import { remoteAt } from './audio/remote';
 import { keyName, loadKeyLayout, normalizeCode, type Action } from './input/bindings';
 import { hintFor, modeRequest, readControls } from './input/controls';
 import { stepThrottle } from './input/throttle';
@@ -1538,12 +1539,16 @@ async function start() {
   };
   /** what happens to a ship nobody flies (or the one the astronaut left) */
   const onCraftEvent = (c: Craft, e: ShipEvent) => {
-    const near = (c.frame === curBody ? c.s.pos.distanceTo(astro?.pos ?? ship.pos) : Infinity) < 2000;
-    if (e.type === 'bump' && near) sound.impact(e.speed);
-    if (e.type === 'hit' && near) hud.toast(`${c.name} beschädigt · Hülle ${e.hull}/3`, true);
+    const d = c.frame === curBody ? c.s.pos.distanceTo(astro?.pos ?? ship.pos) : Infinity;
+    // what another craft does reaches the ear through the air: fainter and later with distance, nothing
+    // without air (13.11, 8.12.2026)
+    const alt = c.s.pos.length() - c.frame.def.radius - (c.frame.def.seaLevel ?? 0);
+    const hear = remoteAt(d, soundSpeed(c.frame.def, alt));
+    if (e.type === 'bump') sound.impact(e.speed, hear.delay, hear.gain);
+    if (e.type === 'hit' && d < 2000) hud.toast(`${c.name} beschädigt · Hülle ${e.hull}/3`, true);
     if (e.type !== 'destroyed') return;
-    if (near) {
-      sound.explosion();
+    if (hear.gain > 0.01) {
+      sound.explosion(hear.delay, hear.gain);
       const r = c.s.pos.length();
       boomFrame = c.frame;
       boomPos.copy(c.s.pos);
@@ -1557,7 +1562,7 @@ async function start() {
   };
   /** one step for every ship nobody flies (skip: the one flown), each in its own frame, and their bumps */
   const stepFleet = (skip: Craft | null) => {
-    const opts = { infiniteFuel: !settings.limitedFuel };
+    const opts = { infiniteFuel: !settings.limitedFuel, time };
     for (const c of [...fleet]) {
       if (c === skip) continue;
       craftSun.radius = system.sun.def.radius;
@@ -1868,6 +1873,9 @@ async function start() {
   /** sound in the heavy air (8.12.2026): the last Mach number of every ship, for the boom at Mach 1 */
   const lastMach = new Map<string, number>();
   const boomAt = new Vector3(), listenPos = new Vector3();
+  /** noise of other craft, rebuilt every frame (13.11) */
+  const remoteVoices: { gain: number; muffle: number; pan: number }[] = [];
+  const camRight = new Vector3(), remoteDir = new Vector3(), windTmp = new Vector3();
   const targetInfo: TargetInfo = { name: '', rel: new Vector3(), dist: 0, closing: 0, side: 0, relVel: new Vector3(), approach: '' };
   const navVel = new Vector3();
   const overGround = new Vector3(), northV = new Vector3();
@@ -2108,7 +2116,7 @@ async function start() {
           }
         }
         // without a pilot nothing steers: the ship lies or flies as it is
-        for (const e of step(ship, piloted() ? controls : idle, planet, FALKE, DT, obstacles, { infiniteFuel: !settings.limitedFuel })) onEvent(e);
+        for (const e of step(ship, piloted() ? controls : idle, planet, FALKE, DT, obstacles, { infiniteFuel: !settings.limitedFuel, time })) onEvent(e);
         stepFleet(cur);
         stepWalkers();
         // filling up: landed on a pad with a tank (home or a landing station), a full tank in about 15 s
@@ -2209,7 +2217,7 @@ async function start() {
         ? {
             engine,
             rcs: Math.abs(c.x) / FALKE.controlAccel.x + Math.abs(c.y) / FALKE.controlAccel.y + Math.abs(c.z) / FALKE.controlAccel.z + ship.rcs.length() / FALKE.rcsAccel,
-            airSpeed: surfaceVel(planet, ship.pos, ship.vel, overGround).length(),
+            airSpeed: ship.airVel.length(),
             air: airDensity(planet, seaAlt),
             scrape: ship.scrape,
           }
@@ -2300,6 +2308,8 @@ async function start() {
       north: northOf(planet, northV),
     });
     const stall = ship.stalled && air > 0.05 && ship.mode === 'flight' && !ship.touching && surfaceVel(planet, ship.pos, ship.vel, overGround).length() > 15;
+    // the wind the ship feels (13.11): the speed over the ground is vel, the speed through the air airVel
+    const windSpeed = windTmp.copy(ship.vel).sub(ship.airVel).length();
     const shipDist = astro ? nearestCraft().d : 0;
     hud.setStatus([
       astro && shipDist === Infinity ? 'Kein Schiff in der Nähe' : astro ? `Schiff ${shipDist < 10000 ? `${shipDist.toFixed(0)} m` : `${(shipDist / 1000).toFixed(1)} km`}${shipDist <= ASTRONAUT.reach ? ` · ${keyName(b.board)} einsteigen` : ''}` : '',
@@ -2307,6 +2317,7 @@ async function start() {
       hold ? 'Kurs halten' : '',
       warp ? `Zeitraffer ${WARP[warp]}×` : phys > 1 ? `Zeitraffer ${phys}× · Physik` : '',
       stall ? 'Strömungsabriss' : '',
+      !astro && windSpeed > 0.5 ? `Wind ${windSpeed.toFixed(0)} m/s` : '',
       aligning ? 'Ausrichten aufs Manöver' : '',
       nodeMsg,
     ].filter(Boolean).join(' · '));
@@ -2338,15 +2349,40 @@ async function start() {
     listenPos.copy(astro ? astro.pos : ship.pos).add(curBody.position);
     for (const c of fleet) {
       const alt = c.s.pos.length() - c.frame.def.radius - (c.frame.def.seaLevel ?? 0);
-      const mach = machOf(c.frame.def, alt, c.s.vel.length());
+      const mach = machOf(c.frame.def, alt, c.s.airVel.length());
       const before = lastMach.get(c.name) ?? 0;
       lastMach.set(c.name, mach);
       if (mach <= 1.02 || before > 1.02) continue;
       boomAt.copy(c.s.pos).add(c.frame.position);
       const d = boomAt.distanceTo(listenPos);
       const cSound = soundSpeed(c.frame.def, alt);
-      sound.boom(Math.min(1, 80 / Math.max(20, d)), cSound > 0 ? d / cSound : 0);
+      // the same falloff and travel time as every other sound from outside (13.11): nothing without air
+      const rb = remoteAt(d, cSound);
+      sound.boom(rb.gain, rb.delay);
     }
+    // noise of other craft (13.11): engines and thrusters arrive from outside — fainter, duller, four voices
+    remoteVoices.length = 0;
+    camRight.setFromMatrixColumn(camera.matrixWorld, 0).normalize();
+    const addRemote = (pos: Vector3, frame: typeof curBody, thrust: number) => {
+      if (frame !== curBody || thrust < 0.05) return;
+      boomAt.copy(pos).add(frame.position);
+      const d = boomAt.distanceTo(listenPos);
+      const alt2 = pos.length() - frame.def.radius - (frame.def.seaLevel ?? 0);
+      const r = remoteAt(d, soundSpeed(frame.def, alt2), thrust);
+      if (r.gain < 0.02) return;
+      remoteDir.copy(boomAt).sub(listenPos).normalize();
+      remoteVoices.push({ gain: r.gain, muffle: r.muffle, pan: remoteDir.dot(camRight) });
+    };
+    for (const c of fleet) {
+      if (c === cur && !astro) continue;
+      addRemote(c.s.pos, c.frame, Math.min(1, c.s.engine + c.s.rcs.length() / FALKE.rcsAccel));
+    }
+    for (const w of walkers) {
+      if (w === me) continue;
+      addRemote(w.a.pos, w.frame, Math.min(1, w.a.thrust.length() / ASTRONAUT.jetAccel));
+    }
+    remoteVoices.sort((a, b) => b.gain - a.gain);
+    sound.remote(remoteVoices);
     if (map.open) {
       const a = pred?.approach;
       mapInfo.innerHTML = [

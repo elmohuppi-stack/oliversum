@@ -32,6 +32,8 @@ export interface Atmosphere {
   top: number;
   /** linear drag at sea level, 1/s */
   drag: number;
+  /** wind at the ground, m/s (8.12.2026, plan 13.11); missing or 0: the air stands still */
+  wind?: number;
   /** sky seen from the ground: zenith, horizon, haze */
   zenith: number;
   horizon: number;

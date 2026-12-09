@@ -25,6 +25,8 @@ export class Sound {
   private rcs!: GainNode;
   private wind!: { gain: GainNode; filter: BiquadFilterNode };
   private scrapeGain!: GainNode;
+  /** a few voices for the noise of other craft (13.11) */
+  private remotes: { gain: GainNode; filter: BiquadFilterNode; pan: StereoPannerNode }[] = [];
   private music: Music | null = null;
   mode: SoundMode = 'fun';
   private sfxVolume = 0.7;
@@ -83,6 +85,22 @@ export class Sound {
     this.rcs = loop('highpass', 2600).gain;
     this.wind = loop('lowpass', 400, 0.5);
     this.scrapeGain = loop('bandpass', 900, 1.8).gain;
+    // four voices for other craft: the same noise, dulled by distance and panned left or right
+    this.remotes = Array.from({ length: 4 }, () => {
+      const src = ctx.createBufferSource();
+      src.buffer = this.noise;
+      src.loop = true;
+      src.playbackRate.value = 0.55 + Math.random() * 0.4;
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.value = 500;
+      const gain = ctx.createGain();
+      gain.gain.value = 0;
+      const pan = ctx.createStereoPanner();
+      src.connect(filter).connect(gain).connect(pan).connect(this.sfx);
+      src.start();
+      return { gain, filter, pan };
+    });
 
     const musicBus = ctx.createGain();
     musicBus.connect(this.master);
@@ -132,11 +150,31 @@ export class Sound {
     this.scrapeGain.gain.setTargetAtTime(Math.min(1, f.scrape / 8) * 0.5, t, 0.05);
   }
 
-  /** a crash or a bump; travels through the hull, so it is heard everywhere */
-  impact(speed: number) {
-    if (!this.ctx || this.mode === 'off') return;
-    const ctx = this.ctx, t = ctx.currentTime;
+  /**
+   * Noise of other craft in the air, nearest first (8.12.2026, 13.11): engines and thrusters of ships and
+   * jetpacks other than one's own. gain 0..1 already has the distance in it, muffle 0..1 the air's dulling,
+   * pan −1 (left) … 1 (right).
+   */
+  remote(list: { gain: number; muffle: number; pan: number }[]) {
+    if (!this.ctx) return;
+    const t = this.ctx.currentTime;
+    for (let i = 0; i < this.remotes.length; i++) {
+      const v = this.remotes[i], s = list[i];
+      const g = this.mode === 'off' ? 0 : Math.max(0, Math.min(1, s?.gain ?? 0)) * 0.5;
+      v.gain.gain.setTargetAtTime(g, t, 0.12);
+      if (s) {
+        v.filter.frequency.setTargetAtTime(900 - 780 * Math.max(0, Math.min(1, s.muffle)), t, 0.2);
+        v.pan.pan.setTargetAtTime(Math.max(-1, Math.min(1, s.pan)), t, 0.1);
+      }
+    }
+  }
+
+  /** a crash or a bump; travels through the hull, so it is heard everywhere. delay: seconds until it arrives */
+  impact(speed: number, delay = 0, volume = 1) {
+    if (!this.ctx || this.mode === 'off' || volume <= 0.002) return;
+    const ctx = this.ctx, t = ctx.currentTime + Math.max(0, delay);
     const strength = Math.min(1, speed / 15);
+    const v = Math.min(1, volume);
     // crunch
     const src = ctx.createBufferSource();
     src.buffer = this.noise;
@@ -146,7 +184,7 @@ export class Sound {
     f.frequency.value = 600 + strength * 2400;
     const g = ctx.createGain();
     g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(0.25 + strength * 0.75, t + 0.01);
+    g.gain.exponentialRampToValueAtTime((0.25 + strength * 0.75) * v, t + 0.01);
     g.gain.exponentialRampToValueAtTime(0.0001, t + 0.25 + strength * 0.6);
     src.connect(f).connect(g).connect(this.sfx);
     src.start(t, Math.random());
@@ -157,7 +195,7 @@ export class Sound {
     o.frequency.exponentialRampToValueAtTime(35, t + 0.35);
     const og = ctx.createGain();
     og.gain.setValueAtTime(0.0001, t);
-    og.gain.exponentialRampToValueAtTime(0.3 + strength * 0.6, t + 0.01);
+    og.gain.exponentialRampToValueAtTime((0.3 + strength * 0.6) * v, t + 0.01);
     og.gain.exponentialRampToValueAtTime(0.0001, t + 0.45);
     o.connect(og).connect(this.sfx);
     o.start(t);
@@ -196,11 +234,12 @@ export class Sound {
     o.stop(t + 0.4);
   }
 
-  /** the ship blows up: a crash, then a long low rumble */
-  explosion() {
-    this.impact(40);
-    if (!this.ctx || this.mode === 'off') return;
-    const ctx = this.ctx, t = ctx.currentTime;
+  /** the ship blows up: a crash, then a long low rumble. delay and volume as in impact() */
+  explosion(delay = 0, volume = 1) {
+    this.impact(40, delay, volume);
+    if (!this.ctx || this.mode === 'off' || volume <= 0.002) return;
+    const ctx = this.ctx, t = ctx.currentTime + Math.max(0, delay);
+    const v = Math.min(1, volume);
     const src = ctx.createBufferSource();
     src.buffer = this.noise;
     src.loop = true;
@@ -211,7 +250,7 @@ export class Sound {
     f.frequency.exponentialRampToValueAtTime(120, t + 2.2);
     const g = ctx.createGain();
     g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(1, t + 0.03);
+    g.gain.exponentialRampToValueAtTime(v, t + 0.03);
     g.gain.exponentialRampToValueAtTime(0.0001, t + 2.4);
     src.connect(f).connect(g).connect(this.sfx);
     src.start(t, Math.random());
@@ -221,7 +260,7 @@ export class Sound {
     o.frequency.exponentialRampToValueAtTime(22, t + 1.2);
     const og = ctx.createGain();
     og.gain.setValueAtTime(0.0001, t);
-    og.gain.exponentialRampToValueAtTime(0.9, t + 0.02);
+    og.gain.exponentialRampToValueAtTime(0.9 * v, t + 0.02);
     og.gain.exponentialRampToValueAtTime(0.0001, t + 1.4);
     o.connect(og).connect(this.sfx);
     o.start(t);

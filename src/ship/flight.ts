@@ -3,6 +3,7 @@
 // Gear legs are springs, hull points take impulses at their lever arm. Planet frame, no DOM, no WebGL.
 import { Matrix4, Quaternion, Vector3 } from 'three';
 import { airDensity, gravityAt } from '../physics/gravity';
+import { windAt } from '../physics/wind';
 import { soundSpeed } from '../physics/sound';
 import { aero, newAeroResult } from './aero';
 import { airThrust, burn, lightness } from './fuel';
@@ -53,6 +54,8 @@ export const noControls = (): Controls => ({ move: new Vector3(), turn: new Vect
 export interface ShipState {
   pos: Vector3;
   vel: Vector3;
+  /** velocity through the air: vel minus the wind there (same as vel without wind); for aero, Mach and sound */
+  airVel: Vector3;
   rot: Quaternion;
   /** angular velocity, world frame, rad/s */
   spin: Vector3;
@@ -193,6 +196,7 @@ export function landedAt(p: PlanetDef, spec: ShipSpec, upDir: Vector3, heading: 
   return {
     pos,
     vel: new Vector3(),
+    airVel: new Vector3(),
     rot: basisQuat(up, heading),
     spin: new Vector3(),
     heading,
@@ -233,6 +237,7 @@ const up = new Vector3(), right = new Vector3(), g = new Vector3(), cmd = new Ve
 const shipUp = new Vector3(), dHat = new Vector3(), tb = new Vector3(), ctrl = new Vector3(), wB = new Vector3(), surf = new Vector3();
 const arm = new Vector3(), wp = new Vector3(), dir = new Vector3(), n = new Vector3(), vp = new Vector3(), vt = new Vector3();
 const F = new Vector3(), tmp = new Vector3(), tmp2 = new Vector3(), corrN = new Vector3();
+const windV = new Vector3();
 const fwdW = new Vector3(), roll = new Vector3(), side = new Vector3();
 const aeroOut = newAeroResult();
 const qa = new Quaternion(), qb = new Quaternion(), qInv = new Quaternion(), qe = new Quaternion(), ident = new Quaternion();
@@ -271,6 +276,8 @@ function attitudePD(s: ShipState, spec: ShipSpec, q: Quaternion, out: Vector3) {
 export interface StepOptions {
   /** the tank never empties (a setting) */
   infiniteFuel?: boolean;
+  /** game time in seconds, for the wind (13.11); missing: the wind stands still at time 0 */
+  time?: number;
 }
 
 const qEnd = new Quaternion(), gv = new Vector3();
@@ -369,6 +376,10 @@ function stepIn(s: ShipState, c: Controls, p: PlanetDef, spec: ShipSpec, dt: num
   const rho = airDensity(p, seaAlt);
   // thicker or thinner air than on Grünhafen (whose drag value is 0.06)
   const air = p.atmosphere ? (rho * p.atmosphere.drag) / 0.06 : 0;
+  // the wind there, and the speed through the air (8.12.2026, plan 13.11): lift, drag and Mach use this, not
+  // the speed over the ground; without air the wind is zero and both are the same
+  windAt(p, s.pos, opts.time ?? 0, windV);
+  s.airVel.copy(s.vel).sub(windV);
   const groundAlt = s.pos.length() - groundRadius(p, up);
   s.altitude = s.pos.length() - surfaceRadius(p, up);
   const overWater = s.altitude < groundAlt - 1e-6;
@@ -542,7 +553,7 @@ function stepIn(s: ShipState, c: Controls, p: PlanetDef, spec: ShipSpec, dt: num
   }
 
   // ---------- integrate (semi-implicit Euler keeps orbits stable) ----------
-  aero(spec.aero, s.vel, s.rot, s.spin, air, aeroOut, s.nacelle, soundSpeed(p, seaAlt));
+  aero(spec.aero, s.airVel, s.rot, s.spin, air, aeroOut, s.nacelle, soundSpeed(p, seaAlt));
   // the air's force is the same; a lighter ship feels more of it
   aeroOut.force.multiplyScalar(k);
   aeroOut.torque.multiplyScalar(k);
