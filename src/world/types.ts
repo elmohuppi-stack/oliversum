@@ -32,6 +32,8 @@ export interface Atmosphere {
   top: number;
   /** height of the cloud deck over sea level, m (plan 13.12: where the heavy gas condenses); missing: no deck */
   deck?: number;
+  /** height of the low water cloud base over sea level, m (plan 13.12 point 9: ~305 m on Grünhafen); missing: none */
+  deckLow?: number;
   /** air pressure at sea level, Pa (9.12.2026, plan 13.12); missing: 0.3 bar. Only for the instruments: the
    *  flight model still works on `drag` and the air factor */
   p0?: number;

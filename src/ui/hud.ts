@@ -226,7 +226,8 @@ export class Hud {
     const airAlt = Math.max(0, foot ? foot.altitude : s.altitude - spec.groundOffset);
     this.alt.textContent = fmtDist(airAlt);
     // the world's pressure next to the altitude (9.12.2026): only where the body's data knows one
-    this.press.textContent = p.star || !p.atmosphere || !p.atmosphere.p0 ? '–' : fmtPress(airPressure(p, airAlt));
+    // the pressure belongs to the altitude over SEA level, not over the local ground (9.12.2026)
+    this.press.textContent = p.star || !p.atmosphere || !p.atmosphere.p0 ? '–' : fmtPress(airPressure(p, Math.max(0, s.altitude)));
     this.apPeK.textContent = `Bahn um ${p.name} · Apo · Peri`;
     if (target) {
       const c = target.closing;

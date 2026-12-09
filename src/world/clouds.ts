@@ -13,8 +13,9 @@ const smoothstep = (a: number, b: number, x: number) => {
   return t * t * (3 - 2 * t);
 };
 
-/** 'deck': the thick main layer; 'veil': a thin, patchier layer higher up */
-export type CloudMode = 'deck' | 'veil';
+/** 'deck': the thick main layer of heavy gas; 'veil': a thin, patchier layer higher up; 'water': the low water
+ * clouds at ~305 m (9.12.2026, plan 13.12 point 9) - finer, whiter, and with weaker belts than the heavy deck */
+export type CloudMode = 'deck' | 'veil' | 'water';
 
 /**
  * Density 0..1 of a cloud layer on an equirectangular grid (row 0 at +90°, row h−1 at −90°): bands along the
@@ -23,9 +24,10 @@ export type CloudMode = 'deck' | 'veil';
  */
 export function cloudField(seed: number, w: number, h: number, mode: CloudMode = 'deck', out = new Float32Array(w * h)): Float32Array {
   const n = simplex3(seed);
-  const freq = mode === 'deck' ? 6.5 : 9.5;
-  const lo = mode === 'deck' ? 0.46 : 0.58;
-  const hi = mode === 'deck' ? 0.74 : 0.92;
+  const freq = mode === 'water' ? 11 : mode === 'deck' ? 6.5 : 9.5;
+  const belt = mode === 'water' ? 0.24 : 0.36;
+  const lo = mode === 'water' ? 0.54 : mode === 'deck' ? 0.46 : 0.58;
+  const hi = mode === 'water' ? 0.8 : mode === 'deck' ? 0.74 : 0.92;
   let k = 0;
   for (let j = 0; j < h; j++) {
     const lat = (0.5 - (j + 0.5) / h) * Math.PI;
@@ -37,7 +39,7 @@ export function cloudField(seed: number, w: number, h: number, mode: CloudMode =
       const band = Math.cos(BANDS * 2 * lat + 0.3 * n(x * 2.1, sy * 2.1, z * 2.1));
       const turb = fbm(n, x * freq + 5, sy * freq, z * freq, 5, 2.2, 0.55);
       // the belts count more than the noise, so several rows of clouds are visible next to clear ones
-      const d = 0.5 + 0.36 * band + 0.2 * turb;
+      const d = 0.5 + belt * band + 0.2 * turb;
       out[k++] = smoothstep(lo, hi, d);
     }
   }
@@ -45,13 +47,13 @@ export function cloudField(seed: number, w: number, h: number, mode: CloudMode =
 }
 
 const seedOf = (p: PlanetDef, mode: CloudMode) => {
-  let h = mode === 'deck' ? 11 : 37;
+  let h = mode === 'deck' ? 11 : mode === 'water' ? 53 : 37;
   for (let i = 0; i < p.id.length; i++) h = (h * 31 + p.id.charCodeAt(i)) | 0;
   return (h ^ Math.round(p.radius * 10) ^ Math.round((p.atmosphere?.deck ?? 0) * 10)) | 0;
 };
 
 /** one shell at a height, with a generated texture; it casts a shadow and drifts with the wind */
-function shell(p: PlanetDef, radius: number, mode: CloudMode, drift: number, w = 512, h = 256) {
+function shell(p: PlanetDef, radius: number, mode: CloudMode, drift: number, w = 512, h = 256, shadow = true) {
   const field = cloudField(seedOf(p, mode), w, h, mode);
   const canvas = document.createElement('canvas');
   canvas.width = w;
@@ -72,10 +74,11 @@ function shell(p: PlanetDef, radius: number, mode: CloudMode, drift: number, w =
   // still shapes the top - before, the glow made the deck look flat and unlit.
   const material = new MeshLambertMaterial({
     map, alphaTest: 0.5, transparent: false, depthWrite: true, side: DoubleSide,
-    emissive: new Color(0x2f3a4a), emissiveIntensity: 0.5,
+    // the low water clouds are brighter in themselves: they are white, and the sun only lights their tops
+    emissive: new Color(mode === 'water' ? 0x5a6675 : 0x2f3a4a), emissiveIntensity: mode === 'water' ? 0.75 : 0.5,
   });
   const mesh = new Mesh(new SphereGeometry(radius, 96, 48), material);
-  mesh.castShadow = true;
+  mesh.castShadow = shadow;
   mesh.receiveShadow = false;
   mesh.renderOrder = 1;
   return { mesh, update: (t: number) => { map.offset.x = ((t * drift) % 1 + 1) % 1; } };
@@ -91,5 +94,8 @@ export function cloudDeck(p: PlanetDef): { group: Group; update(t: number): void
   const main = shell(p, base + deck, 'deck', 1 / turn);
   const veil = shell(p, base + deck * 1.35, 'veil', 1 / (turn * 1.6), 256, 128);
   group.add(main.mesh, veil.mesh);
-  return { group, update: (t) => { main.update(t); veil.update(t); } };
+  // the low water clouds (9.12.2026, plan 13.12 point 9): a thin white layer at ~305 m, no shadow of its own
+  const low = (p.atmosphere?.deckLow ?? 0) > 0 ? shell(p, base + p.atmosphere!.deckLow!, 'water', 1 / (turn * 0.8)) : null;
+  if (low) group.add(low.mesh);
+  return { group, update: (t) => { main.update(t); veil.update(t); low?.update(t); } };
 }

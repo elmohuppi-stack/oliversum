@@ -47,4 +47,16 @@ describe('cloud deck', () => {
     expect(Array.from(a)).toEqual(Array.from(b));
     expect(Array.from(a)).not.toEqual(Array.from(c));
   });
+  it('has a low water layer: finer and patchier than the heavy deck', () => {
+    const water = cloudField(7, 128, 64, 'water');
+    const deck = cloudField(7, 128, 64, 'deck');
+    const cover = (f: Float32Array) => f.reduce((s, v) => s + (v > 0.5 ? 1 : 0), 0) / f.length;
+    const edges = (f: Float32Array) => { let e = 0; for (let i = 1; i < f.length; i++) if ((f[i] > 0.5) !== (f[i - 1] > 0.5)) e++; return e; };
+    expect(cover(water)).toBeGreaterThan(0.15);
+    expect(cover(water)).toBeLessThan(0.8);
+    // finer: more cloud edges than the thick deck, because the water clouds break up more
+    expect(edges(water)).toBeGreaterThan(edges(deck));
+    // and deterministic like the others
+    expect(Array.from(cloudField(7, 128, 64, 'water'))).toEqual(Array.from(water));
+  });
 });

@@ -70,7 +70,7 @@ const erde: Archetype = {
     { key: 'hills', label: 'Hügel', def: 6, min: 0, max: 60, step: 1, gen: [2, 14], len: true },
     { key: 'snow', label: 'Schneegrenze', def: 185, min: 0, max: 1500, step: 5, gen: [160, 230], len: true },
   ],
-  atmosphere: { color: 0x7cc0ff, sunset: 0xffa36b, scale: 1.3, scaleHeight: 450, top: 2600, deck: 500, drag: 0.06, p0: 30000, wind: 8, ground: 288, zenith: 0x1d3f7a, horizon: 0x9cc6f0, fog: 0xa9c8e8 },
+  atmosphere: { color: 0x7cc0ff, sunset: 0xffa36b, scale: 1.3, scaleHeight: 450, top: 2600, deck: 500, deckLow: 125, drag: 0.06, p0: 30000, wind: 8, ground: 288, zenith: 0x1d3f7a, horizon: 0x9cc6f0, fog: 0xa9c8e8 },
   defaultAir: true, sea: 0, defaultSea: true, liquid: 'water',
   props: { trees: true, rocks: [1400, 0x8a8274, 3000], iceNeedles: false, beacon: 0x9fffb0 },
   radius: [1200, 3200], g: [6, 11], refRadius: 2600,

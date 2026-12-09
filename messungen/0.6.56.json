@@ -1,0 +1,37 @@
+{
+  "version": "0.6.56",
+  "touch": false,
+  "commit": "83a39cc+",
+  "date": "2026-12-09T19:02:47.368Z",
+  "machine": "Apple M2 · 8 Kerne · darwin",
+  "size": "kopernikus",
+  "query": "",
+  "start": {
+    "median_s": 2.21,
+    "all_s": [
+      2.09,
+      2.21,
+      3.7
+    ]
+  },
+  "abstieg": {
+    "mittel_ms": 6.5,
+    "p95_ms": 15.1,
+    "laengstes_ms": 131,
+    "haenger_ueber_50ms": 1,
+    "kacheln_fehlend_erste_s": 0,
+    "kacheln_fehlend_danach_max": 8,
+    "fertig_nach_s": 0
+  },
+  "tiefflug": {
+    "mittel_ms": 8,
+    "p95_ms": 15.4,
+    "laengstes_ms": 26,
+    "haenger_ueber_50ms": 0,
+    "kacheln_fehlend_erste_s": 184,
+    "kacheln_fehlend_danach_max": 18,
+    "fertig_nach_s": 0
+  },
+  "fehler": [],
+  "hinweis": "Trotz hoher Last (Load 13-24 auf 8 Kernen) kamen gute Zahlen heraus: Start 2,21 s, Abstieg 6,5/15,1 ms, Tiefflug 8,0/15,4 ms gegen 7,9/14,9 bei 0.6.54.1 und 10,1/23,6 bei 0.6.55 (der 0.6.55-Lauf war Last gepraegt). Die dritte, tiefe Wolkenschale (305 m, ohne eigenen Schatten) kostet damit messbar nichts."
+}
