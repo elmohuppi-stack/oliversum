@@ -1,6 +1,6 @@
 # Oliversum – Plan
 
-Stand: 8. Dezember 2026 (Version 0.6.52; am selben Tag um [1b](#ist), [13.9](#anfang) und 13.10–13.19 sowie die Fragen 28–50 erweitert – gebaut davon sind **Wind und Fremdgeräusche** (0.6.48), die **richtiggestellten Atmosphären** (0.6.49), **Windbänder und Wolkendecke** (0.6.50), **Temperatur je Körper** (0.6.51) und **Klang je Körper** (0.6.52), der Rest ist Entwurf –, dazu die Beschlüsse-Tabelle in [2](#entscheidungen) und der Weltenbau-Fahrplan in [14](#fahrplan)). Dieses Dokument hält fest, was entschieden ist, wie das Spiel aufgebaut wird und in welcher Reihenfolge es entsteht. Es wird mit jeder Ausbaustufe fortgeschrieben. Einzelheiten zu den Stufen stehen in `stufen/`, hier nur die Linie.
+Stand: 8. Dezember 2026 (Version 0.6.52; am selben Tag um [1b](#ist), [13.9](#anfang) und 13.10–13.21 sowie die Fragen 28–53 erweitert – gebaut davon sind **Wind und Fremdgeräusche** (0.6.48), die **richtiggestellten Atmosphären** (0.6.49), **Windbänder und Wolkendecke** (0.6.50), **Temperatur je Körper** (0.6.51) und **Klang je Körper** (0.6.52), der Rest ist Entwurf –, dazu die Beschlüsse-Tabelle in [2](#entscheidungen) und der Weltenbau-Fahrplan in [14](#fahrplan)). Dieses Dokument hält fest, was entschieden ist, wie das Spiel aufgebaut wird und in welcher Reihenfolge es entsteht. Es wird mit jeder Ausbaustufe fortgeschrieben. Einzelheiten zu den Stufen stehen in `stufen/`, hier nur die Linie.
 
 ## Inhalt
 
@@ -20,7 +20,7 @@ Stand: 8. Dezember 2026 (Version 0.6.52; am selben Tag um [1b](#ist), [13.9](#an
 - [11. Prüfen](#pruefen)
 - [12. Offene Fragen](#fragen)
 - [14. Weltenbau-Fahrplan](#fahrplan)
-- [13. Weltenbau: Gesetze dieses Universums](#weltenbau) · [Licht](#licht) · [Sonne](#sonne) · [Zeit](#zeit) · [Leben](#leben) · [Gesellschaft](#gesellschaft) · [Luft](#luft) · [Klima](#klima) · [Schwerluft](#schwerluft) · [Anfang](#anfang) · [Schwerluft im Universum](#schwerluftuniversum) · [Luft im Spiel](#luftspiel) · [Luftschichten](#luftschichten) · [Luftchemie](#luftchemie) · [Molekül](#luftmolekuel) · [Alter](#alter) · [Systemgeschichte](#systemgeschichte) · [Geologie](#geologie) · [Planetengeologie](#planetengeologie) · [Frostgrenze](#frostgrenze) · [Langzeit](#langzeit)
+- [13. Weltenbau: Gesetze dieses Universums](#weltenbau) · [Licht](#licht) · [Sonne](#sonne) · [Zeit](#zeit) · [Leben](#leben) · [Gesellschaft](#gesellschaft) · [Luft](#luft) · [Klima](#klima) · [Schwerluft](#schwerluft) · [Anfang](#anfang) · [Schwerluft im Universum](#schwerluftuniversum) · [Luft im Spiel](#luftspiel) · [Luftschichten](#luftschichten) · [Luftchemie](#luftchemie) · [Molekül](#luftmolekuel) · [Alter](#alter) · [Systemgeschichte](#systemgeschichte) · [Geologie](#geologie) · [Planetengeologie](#planetengeologie) · [Frostgrenze](#frostgrenze) · [Langzeit](#langzeit) · [Sonnenantrieb](#sonneantrieb) · [Universum](#universum)
 
 <a id="universum"></a>
 ## 0. Zuerst das Universum (Regel ab 8. Dezember 2026)
@@ -624,7 +624,10 @@ Jede Stufe bekommt vor dem Bauen einen eigenen, kurzen Plan.
 | 47 | Wie schnell erodiert Grünhafen, und wie alt ist die Oberfläche? | **offen** ([13.15](#geologie)). Die Haut über dem Magmaozean ist dünn und jung, die Inseln tragen aber Wälder; die 34-m-Ejekta-Schicht ist auf den Hochländern weg und in den Becken als Markerschicht erhalten. Zu klären: Erosionsrate (Regen, Wind, steile Hänge), Alter der Oberfläche, und ob die schwere Luft (0,3 bar ≈ 3 m Gestein) die Strahlung ausreichend abschirmt |
 | 48 | Glutstein: 800 K (wie die Daten) oder 1 300 K (echte Lavaseen)? | **entschieden 8. Dezember 2026 (Idee des Spielers): weder A noch B, sondern C** – die Meere sind **Metallschmelzen** (Zinn 505, Wismut 545, Blei 600, Zink 693 K – bei 800 K flüssig), die Kruste ist schwimmende Silikatschlacke, die Exosphäre Metalldampf und Schwefel. Die 800 K bleiben, keine Datenänderung. **Seit 9. Dezember 2026 überholt (Frage 49):** Glutstein hat **500 K** und Schwefelseen; die Metallseen sind die Vergangenheit ([13.19](#langzeit)). **A (frühere Empfehlung)** ([13.17](#planetengeologie)). Bei 800 K ist Basalt an der Oberfläche fest – die „Lavaseen“ im Code (`liquid: lava`) wären erstarrte Schlacke. **A:** Oberfläche 1 300 K → echte Lava, dunkelrot glühend, Schall **255 m/s**, Skalenhöhe **6 955 m**, `top` muss mitwachsen; dafür wird die Landung dort **tödlich** (Hitzeschild/heat-Regel nötig). **B:** 800 K behalten, Meere als Schlacke zeichnen. A kostet eine Datenänderung (ground 800 → 1300, H, top, Schall, Weltblatt) und eine Spielregel, B nur eine Farbänderung |
 | 49 | Passt die Oberflächentemperatur zu den Bahnen – und was wird aus Glutsteins Meeren? | **entschieden (9. Dezember 2026)**: Daten an die Bahnen gezogen – **Glutstein 500 K** (Skalenhöhe 2 677 m, Schall 159 m/s, λ 1,0), **Dünenkamm 200 K** (1 249 m, Schall 100 m/s, λ 3,9 – hält seine dünne Luft knapp), Ringfels 110 K (nur Prosa). Glutsteins Meere sind **flüssiger Schwefel** (388–718 K); **die Metallseen gab es früher** – sie erstarrten, als das Treibhaus ausleckte ([13.19](#langzeit)). Umsetzung 0.6.54 |
-| 50 | Was treibt die Sonne – und wie alt ist das System wirklich? | **offen, Vorschlag** ([13.19](#langzeit)): 0,72 W/m² über 4,6 Mrd Jahre sind 2·10²⁶ J; ein Körper von 5,0·10¹⁶ kg hat nur 5·10²² J Wärme und 1,4·10²² J Gravitation (G = 1000×), Fusion braucht 1,6·10²⁹ kg – es fehlt der Faktor 10 000. Vorschlag: die Sonne als **erklärte Anomalie** (dritte neben G und Grünhafens Rückwärtsdrehung), Alter aus Gestein und Gürtel; Alternative: kaltes Restlicht, das über die Zeit dunkler wird (Frostgrenze wandert nach innen, Grünhafens Luft friert aus) |
+| 50 | Was treibt die Sonne – und wie alt ist das System wirklich? | **offen, Vorschlag in [13.20](#sonneantrieb) (9. Dezember 2026)**: 4,3·10³¹ J in 4,6 Mrd Jahren; Bildungswärme reicht 326 Tage, metallischer Wasserstoff 260 Jahre, Radioaktivität bräuchte **41 Sonnenmassen Uran**, Fusion 10,6 Sonnenmassen (und scheitert an der Coulomb-Barriere, nicht an der schwachen Kraft). Vorschlag: Glutkörper als **erklärte Anomalie** – ein Kern von 814 m bei 5 000 K in einer Corona bis 12 km; Alter aus Gestein und Gürtel |
+| 51 | Wie sieht der Glutkörper aus – heißer Kern in Corona oder 1 291 K als Ganzes? | **offen, Vorschlag** ([13.20](#sonneantrieb)): **A (Empfehlung)** Kern 814 m bei 5 000 K + Corona bis 12 km – helles Licht, Photosynthese möglich, 12 km im Spiel = Corona. **B** die ganze 12-km-Kugel strahlt 1 291 K – dunkelrot, 2 W/m² sichtbar, Leben nur chemotroph ([13.4](#leben)). Beides physikalisch sauber; A passt zum hellen Himmel des Spiels |
+| 52 | Ist metallischer Wasserstoff metastabil (ein Weltgesetz)? | **offen** ([13.21](#universum)): Druckgetragen ist er es ohnehin (Brauner Zwerg, 1 690 km bei G = 1000×). Metastabil hieße: bleibt metallisch ohne Druck – dann speichert ein Brauner Zwerg 4,8·10⁷ J/kg und ein zerrissener gibt sie als Blitz frei. Real unbewiesen (Silvera), hier als Weltgesetz möglich; Folge für die Raumfahrt (Treibstoff?) |
+| 53 | Wie weit ist das weitere Universum – und ist unser System typisch? | **offen** ([13.21](#universum)): nächster Stern (über 33 700 km), Häufigkeit von Glutkörpern, Herkunft des Wanderers; Grundstimmung „Weite und Stille" (Z. 53) |
 
 <a id="weltenbau"></a>
 ## 13. Weltenbau: Gesetze dieses Universums
@@ -1165,8 +1168,9 @@ Nach der Atmosphäre ist der Weltenbau noch nicht zu Ende – er fängt jetzt er
 | 4 | ✅ **Langzeitstabilität** (gebaut 9. Dezember 2026, [13.19](#langzeit)) | Von der Entstehung **bis heute** gedacht (Korrektur des Spielers): Hill-Radien zeigen 1,8–2,3 mutual Hill-Radien – eng, aber ruhig (e ≈ 0); Kiesel bei 0,84 r_H nur rückwärts stabil, schon innerhalb der Roche-Grenze; Ringe jung; Glutsteins Metallseen als erstarrte Vergangenheit; **Befund: die Sonne kann 4,6 Mrd Jahre nicht brennen** (Frage 50) | 13.19 |
 | 5 | **Gesellschaft und Technik** | Zehntausende auf 294 km²: Ordnung, Bildung, Schrift, Werkzeug, Wissenschaftsstand; wer fliegt, wer zahlt, wer entscheidet; die Raumfahrt als Handwerk ([13.9](#anfang)); das Notizbuch als Kulturtechnik | 13.5 erweitern |
 | 6 | **Raumfahrt-Technik** (13.19) | Vom Feuerwerk zur Bahn (Isp 507 s, Fluorid-Chemie): Was ist der Treibstoff, was der Oxidator? Werkstoffe (Fluorid-Korrosion!), Kühlung, Lebenserhaltung, Funk (c = 300 km/s, also Laufzeit), Navigation mit Tabellen, Stationen, später der Sternenantrieb | 13.18 |
+| 7 | **Kosmische Geschichte und Universum** (neu 9. Dezember 2026, [13.21](#universum)) | Wo steht das System: Leiter der Körper mit G = 1000× (Gasriese < 1 690 km, Brauner Zwerg 1 690–33 700 km = metallischer Wasserstoff, Stern > 33 700 km), die Wolke, die Scheibe, Theia, die Einfänge – und was draußen ist (Frage 53) | 13.21 |
 
-**Reihenfolge-Vorschlag:** 1 → 3 → 4 → 2 → 5 → 6. Grund: Geologie und Geschichte legen fest, *was* es gibt; die Stabilität sagt, was bleibt; Biologie hängt an Geologie und Klima; Gesellschaft und Technik zuletzt, weil sie auf allem anderen aufbauen. Der Spieler kann die Reihenfolge ändern – das ist sein Plan.
+**Reihenfolge-Vorschlag:** 1 → 3 → 4 → 7 → 2 → 5 → 6. Grund: Geologie und Geschichte legen fest, *was* es gibt; die Stabilität sagt, was bleibt; Biologie hängt an Geologie und Klima; Gesellschaft und Technik zuletzt, weil sie auf allem anderen aufbauen. Der Spieler kann die Reihenfolge ändern – das ist sein Plan.
 
 **Regel bleibt:** Jede Antwort mit Zahlen kommt ins Weltblatt (`src/world/sheet.test.ts`); jede Anomalie braucht eine Erklärung, sonst wird sie eine offene Frage (Abschnitt 12).
 
@@ -1314,8 +1318,62 @@ Die Faustregel für Milliarden Jahre ist Δ ≳ 3,5 mutual Hill-Radien (TRAPPIST
 - **Die Luft ist jung** (13.14): 50-mal die heutige Masse in 4,6 Mrd Jahren, Haltezeit 91 Mio Jahre bei 150 K – wer sie misst, misst den letzten Ausstoß, nicht die Ursuppe.
 - **Der Gürtel ist eisig** ([13.18](#frostgrenze)): Er ist seit der Entstehung außerhalb der Frostgrenze geblieben – die Bahnen sind nicht gewandert.
 
-**3. Der Befund, der nicht passt: die Sonne kann nicht 4,6 Mrd Jahre brennen.** Sie strahlt 0,72 W/m² (1,35·10⁹ W). Über 4,6 Mrd Jahre sind das 2·10²⁶ J. Ein Körper von 5,0·10¹⁶ kg hat aber nur seine Wärme (5·10²² J) und seine Gravitation (1,4·10¹⁹ J, mit G = 1000× real 1,4·10²² J) – **es fehlt der Faktor 10 000**. Kernfusion braucht 0,08 Sonnenmassen (1,6·10²⁹ kg), also 13 Größenordnungen mehr. **Die Sonne ist damit die dritte Anomalie des Systems** (neben G = 1000× real und Grünhafens Rückwärtsdrehung) – oder das System ist jung, was allem anderen widerspricht.
+**3. Der Befund, der nicht passt: die Sonne kann nicht 4,6 Mrd Jahre brennen.** (Zahlen korrigiert am 9. Dezember 2026 – in der ersten Fassung stand hier 0,72 W/m², das ist Grünhafens **innere** Wärme, nicht die Sonne.) Die Sonne gibt bei Grünhafen **2 229 W/m²** (1,64× Erde, aus 288 K bei Albedo 0,3), also 2,9·10¹⁴ W. Über 4,6 Mrd Jahre sind das **4,3·10³¹ J**. Ein Körper von 5,0·10¹⁶ kg hat als Gravitationsenergie aber nur 8,3·10²¹ J – das reicht **326 Tage**. Es fehlt der Faktor 5·10⁹, und keine irdische Quelle hilft (Rechnung in [13.20](#sonneantrieb)). **Die Sonne ist damit die dritte Anomalie des Systems** (neben G = 1000× real und Grünhafens Rückwärtsdrehung) – oder das System ist jung, was allem anderen widerspricht.
 
 **Vorschlag (Frage 50):** Die Sonne als **erklärte Anomalie** führen (die Weltgesetze sind nicht die unseren – das ist die Prämisse des Spiels) und ihr einen Namen geben; das Alter des Systems kommt dann aus den Steinen (Radioaktivität, [13.15](#geologie)) und dem eisigen Gürtel, nicht aus der Sonne. Alternative: die Sonne ohne Fusion als **kaltes Restlicht** deuten – dann müsste sie über die Zeit dunkler werden, und die Frostgrenze wanderte nach innen (Grünhafens Luft würde ausfrieren) – das wäre eine Geschichte für die ferne Zukunft, nicht für die Gegenwart.
 
 **4. Die nächsten Milliarden Jahre (kurz):** Kiesel fällt herein → ein Ring um Grünhafen für ~10⁷ Jahre. Die Ringe von Ringfels erneuern sich, solange Brocken nachkommen. Der Gürtel bleibt ruhig, solange nichts ihn stört – und das System hat keine Riesenplaneten, die wandern könnten. Der Wanderer verliert bei jedem Vorbeiflug Eis (13.17) und ist in einigen Tausend Umläufen aufgebraucht. Die Sonne bleibt, was sie ist: eine Anomalie, die freundlich genug ist, Leben zu erlauben.
+
+<a id="sonneantrieb"></a>
+### 13.20 Was die Sonne antreibt – und warum keine irdische Antwort reicht
+
+Frage des Spielers (9. Dezember 2026), nachdem [13.19](#langzeit) den Energiebedarf ausgerechnet hatte. Er hatte recht: **die Sonne als Anomalie ist keine Verlegenheit, sondern die einzige Antwort, die die Zahlen zulassen.** Erst die Zahlen sauber (in 13.19 standen falsche):
+
+- **Sonnenkonstante bei Grünhafen: 2 229 W/m²** (aus 288 K bei Albedo 0,3: S = 4σT⁴/(1−A)) – 1,64× die Erde.
+- **Leuchtkraft: 2,9·10¹⁴ W** (S · 4πd², d = 102 577 m).
+- **In 4,6 Mrd Jahren: 4,3·10³¹ J.**
+
+Vier Antriebe, vier Zahlen:
+
+| Antrieb | Vorrat im Körper | reicht für | Urteil |
+|---|---|---|---|
+| **Bildungswärme** (0,6·GM²/R) | 8,3·10²¹ J | **326 Tage** | ✗ Faktor 5·10⁹ zu wenig |
+| **Metallischer Wasserstoff** (4,8·10⁷ J/kg) | 2,4·10²⁴ J | **260 Jahre** | ✗ Faktor 10⁷ |
+| **Radioaktivität** (U/Th-Kette, 2,1·10¹³ J/kg) | bräuchte 2,0·10¹⁸ kg | – | ✗ **41 Sonnenmassen Uran** |
+| **Kernfusion** (8·10¹³ J/kg) | bräuchte 5,3·10¹⁷ kg | – | ✗ 10,6 Sonnenmassen – aber *erneuerbar*: ein echter Stern hätte genug |
+
+**Warum „die schwache Kraft stärker" nicht hilft.** Die Fusion scheitert nicht an der schwachen Kraft, sondern an der **Coulomb-Barriere**: im Innern herrschen bei 2 000 K kT = 0,17 eV, die Barriere liegt bei ~0,4 MeV – der Faktor 10⁶. Die schwache Kraft ist nur der *zweite* Schritt (p+p → Deuterium); der erste ist die elektrische Abstoßung. Wer die aufhebt, hebt die Chemie und damit alles andere auf.
+
+**Warum die Anomalie eine Aussage ist und kein Notausgang.** In diesem Universum ist G 1000× real – also ist die **Mindestmasse für Fusion 1000× kleiner**: ein Stern braucht hier 1,6·10²⁶ kg (Radius 33 700 km bei 1 000 kg/m³), keine 1,6·10²⁹. Die Sonne hat 5,0·10¹⁶ kg: **sie ist 10¹⁰-fach zu leicht für einen Stern** und 10⁴-fach zu leicht für einen Braunen Zwerg (13.21). Sie ist ein **Glutkörper** – ein Steinball von 12 km und 6 590 kg/m³, der 2,9·10¹⁴ W abstrahlt.
+
+**Und die Physik sagt, wie dieser Glutkörper aussehen muss.** Wäre die ganze 12-km-Kugel der Strahler, wäre ihre Oberfläche **1 291 K** – dunkelrot, sichtbares Licht nur etwa 0,1 %, am Boden 2 W/m²: eine Dämmerungswelt ohne Photosynthese. Für *helles* Licht bei dieser Leuchtkraft muss der Strahler **klein und heiß** sein: 2,9·10¹⁴ W bei 5 000 K brauchen einen Radius von **814 m** (Scheibe 0,91° – 1,7× die irdische Sonne). Und die Gravitation des Körpers erlaubt ohnehin nur eine **glühende Haut**: seine Bindungsenergie ist 1,65·10⁵ J/kg, die Wärmeenergie bei 1 300 K aber 1,3·10⁶ J/kg – ein *durchgehend* heißer 12-km-Körper würde sich selbst auflösen. **Der Glutkörper ist also innen kalt und außen heiß: eine glühende Schale.**
+
+**Vorschlag (Frage 51):** Der Glutkörper besteht aus einem **Kern von 814 m bei 5 000 K** und einer **Corona bis 12 km**. Das erklärt drei Dinge auf einmal: die Größe im Spiel (12 km = Corona, optisch dünn und darum erlaubt), die Helligkeit (5 000 K, breites Spektrum, Photosynthese möglich) und die Anomalie (die Schale wird von etwas gespeist, das wir nicht kennen – der Kern ist die Anomalie, nicht der Körper). **Der andere Zweig** wäre der 12-km-Strahler mit 1 291 K: eine dunkelrote Dämmerungswelt, Leben nur chemotroph an Hydrothermalquellen ([13.4](#leben)) – physikalisch genauso sauber, aber es widerspricht dem hellen Himmel, den das Spiel zeigt.
+
+<a id="universum"></a>
+### 13.21 Die kosmische Geschichte und das weitere Universum (neu, 9. Dezember 2026)
+
+Wunsch des Spielers im selben Zug: nicht nur *dieses* System bauen, sondern sagen, **wo es steht**. Mit G = 1000× real sind die Himmelskörper *anders* als bei uns – und das ist der Schlüssel zu einer ganzen Klasse von Körpern.
+
+**Die Leiter der Körper** (Dichte 1 000 kg/m³ für Wasserstoff, Zentrumsdruck P = ⅔πGρ²R²):
+
+| Körper | Bedingung | Radius | Masse |
+|---|---|---|---|
+| Gasriese | kein metallischer Wasserstoff im Innern | < 1 690 km | < 2,0·10²² kg |
+| **Brauner Zwerg** | **metallischer Wasserstoff** (400 GPa im Zentrum) | **1 690 – 33 700 km** | 2,0·10²² – 1,6·10²⁶ kg |
+| Stern | Fusion (0,08 M☉ / 1000) | > 33 700 km | > 1,6·10²⁶ kg |
+| **Glutkörper** (unsere Sonne) | keins von beiden | 12 km | 5,0·10¹⁶ kg |
+
+**Die Idee des Spielers trägt – für das Universum, nicht für die Sonne.** Ein Brauner Zwerg ist genau das: ein **Klumpen mit einem Ozean aus metallischem Wasserstoff**. Geformt wird er nicht durch Druck von außen, sondern durch **die eigene Schwerkraft**: Eine Wasserstoffwolke zieht sich zusammen, bis das Zentrum 400 GPa erreicht – in diesem Universum schon bei **1 690 km** Radius (2,0·10²² kg), weil G 1000× größer ist. Danach ist der Ozean druckgetragen und stabil; der Körper ist ein Gasriese oder Brauner Zwerg. Ob er **metastabil** ist (bleibt metallisch, wenn der Druck fällt) ist eine *zusätzliche* Annahme – real unbewiesen (Silvera 2016), hier wäre sie ein **Weltgesetz** (Frage 52). Folge, wenn ja: ein zerrissener Brauner Zwerg **gibt seine Energie frei** (4,8·10⁷ J/kg) – ein Blitz am Himmel.
+
+**Und darum hat dieses System keinen Gasriesen:** ein 1 690-km-Körper wäre **größer als die Sonne** (12 km). Die ganze Anlage ist eine *kleine*: Planeten von 1–9 km um einen Glutkörper von 12 km.
+
+**Die Geschichte des Systems in fünf Schritten** (die Gegenwart ist der Beweis, [13.19](#langzeit)):
+
+1. **Die Wolke** war AGB-angereichert – daher der Fluorreichtum der Luft ([13.13](#luftmolekuel)) und die Radioaktivität der Kruste (60–85×, [13.15](#geologie)).
+2. **Die Scheibe** formte innen Glutstein, Grünhafen, Dünenkamm und Frostkern, draußen den Gürtel; die Frostgrenze lag bei 294 km ([13.18](#frostgrenze)), also ist der Gürtel eisig.
+3. **Der Theia-Einschlag** kippte die Achse auf 22,5° und drehte Grünhafen rückwärts ([13.16](#systemgeschichte)).
+4. **Der Mond kam später** (< 1 Mio Jahre, rückwärts, aus dem Gürtel, [13.14](#alter)); **Ringfels' Ringe** sind jung.
+5. **Der Wanderer** ist ein Komet von außen – und **die Sonne ist der Ausreißer**: kein Stern, sondern ein Glutkörper. Die eigentliche Geschichte des Systems ist die eines **gescheiterten Sterns**, um den sich Planeten gebildet haben.
+
+**Was draußen ist (offen, Frage 53).** Der nächste *echte* Stern wäre ein Körper über 33 700 km – in diesem Universum möglich, aber wie weit weg? Die Grundstimmung des Spiels ist „Weite und Stille" (Z. 53): viele Systeme, keine Nachbarn in Reichweite. Der Plan braucht trotzdem eine Antwort: wie weit ist der nächste Stern, sind Glutkörper häufig (ist unser System typisch?), und woher kommt der Wanderer.

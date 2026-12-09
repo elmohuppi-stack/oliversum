@@ -4,7 +4,7 @@
 // readable BEFORE instruments are built. Change something in the world and this test says what moved.
 import { describe, expect, it } from 'vitest';
 import { buildBody } from '../systems/system';
-import { SIZE_SCALE, STANDARD } from '../systems/standard';
+import { SIZE_SCALE, standardSystem, STANDARD } from '../systems/standard';
 import { ARCHETYPES } from '../systems/archetypes';
 import { soundSpeed, T_GROUND } from '../physics/sound';
 
@@ -15,6 +15,8 @@ const MOL = 222;
 const G = 6.674e-11 * 1000;
 const home = buildBody(STANDARD.bodies[0], SIZE_SCALE.kopernikus);
 const k = SIZE_SCALE.kopernikus;
+/** the built system: the sun (GM = g·R²) and Grünhafen's orbit radius anchor every temperature (plan 13.20) */
+const sys = standardSystem('kopernikus');
 
 describe('world sheet', () => {
   it('prints the universe and holds it together', () => {
@@ -41,6 +43,18 @@ describe('world sheet', () => {
     const nExo = 1 / (5e-19 * H), rhoExo = nExo * m, zExo = H * Math.log(rho0 / rhoExo);
     const snowGame = ARCHETYPES.erde.params.find((x) => x.key === 'snow')!.def * k;
 
+    // The sun (plan 13.20): the solar constant is anchored by Grünhafen's 288 K (albedo 0.3), and nothing ordinary
+    // can power it - so this sheet prints how far off every terrestrial source is, and what the glowing body must be.
+    const dSun = sys.bodies[0].orbit!.a, Rsun = sys.sun.def.radius, Msun = sys.sun.def.gm / G;
+    const solar = (4 * SIG * T_GROUND ** 4) / 0.7;
+    const lum = solar * 4 * Math.PI * dSun ** 2;
+    const need = lum * 4.6e9 * 3.156e7;
+    const formation = (0.6 * G * Msun ** 2) / Rsun;
+    const core = Math.sqrt(lum / (4 * Math.PI * SIG * 5000 ** 4));
+    const wholeBall = (lum / (4 * Math.PI * Rsun ** 2 * SIG)) ** 0.25;
+    const rMetal = Math.sqrt(4e11 / ((2 / 3) * Math.PI * G * 1000 ** 2));
+    const rFusion = ((3 * 1.6e26) / (4 * Math.PI * 1000)) ** (1 / 3);
+
     const rows: [string, string, string][] = [
       ['Radius, Schwerkraft', `${(R / 1000).toFixed(2)} km, ${g.toFixed(2)} m/s²`, 'Kopernikus'],
       ['Masse, Dichte', `${(M / 1e15).toFixed(2)} · 10¹⁵ kg, ${rho.toFixed(0)} kg/m³`, 'G = 1000 × wirklich'],
@@ -61,6 +75,11 @@ describe('world sheet', () => {
       ['Luft wandert', `${advection.toFixed(0)} min um 10 km`, 'also einmal am Tag'],
       ['Exobase', `${(zExo / 1000).toFixed(0)} km = ${(zExo / R).toFixed(1)} R`, `Spiel schneidet bei ${(home.atmosphere!.top / R).toFixed(1)} R ab`],
       ['Schall am Boden', `${soundSpeed(home, 0).toFixed(0)} m/s`, '√(γkT/m), γ = 1,33'],
+      ['Sonne: Konstante, Leuchten', `${solar.toFixed(0)} W/m², ${(lum / 1e14).toFixed(1)}·10¹⁴ W`, 'aus 288 K und A = 0,3 (13.20)'],
+      ['Sonne: Bedarf in 4,6 Mrd a', `${(need / 1e31).toFixed(1)}·10³¹ J`, 'die Anomalie'],
+      ['Sonne: Bildungswärme', `${(formation / need).toExponential(0)} davon = ${(formation / lum / 86400).toFixed(0)} Tage`, '0,6·GM²/R – ihr einziger Vorrat'],
+      ['Glutkörper: Kern / 12 km', `${core.toFixed(0)} m bei 5 000 K, ${wholeBall.toFixed(0)} K als Ganzes`, 'hell oder dunkelrot (Frage 51)'],
+      ['Metall-H, Fusion', `${(rMetal / 1000).toFixed(0)} km / ${(rFusion / 1000).toFixed(0)} km`, 'Brauner Zwerg, Stern (13.21)'],
     ];
     console.log('\nWELTBLATT GRÜNHAFEN (Kopernikus)\n' + rows.map(([a, b, c]) => `  ${a.padEnd(24)} ${b.padEnd(38)} ${c}`).join('\n') + '\n');
 
@@ -96,6 +115,17 @@ describe('world sheet', () => {
     expect(advection).toBeLessThan(20);
     expect(zExo / R).toBeGreaterThan(3.4); // the air is physically thicker than 3 planet radii
     expect(zExo / R).toBeLessThan(4.2);
+    // the sun (13.20): the anchor gives 2 229 W/m², and no ordinary source comes within nine orders of magnitude
+    expect(solar).toBeCloseTo(2229, 0);
+    expect(lum / 1e14).toBeCloseTo(2.95, 1);
+    expect(need / formation).toBeGreaterThan(1e9); // formation heat lasts days, not billions of years
+    expect(formation / lum / 86400).toBeLessThan(400);
+    expect(core).toBeGreaterThan(800); // a bright sun needs a small, hot core ...
+    expect(core).toBeLessThan(830);
+    expect(wholeBall).toBeGreaterThan(1270); // ... because the whole 12-km ball would be a dark red ember
+    expect(wholeBall).toBeLessThan(1310);
+    expect(rMetal / 1000).toBeCloseTo(1692, 0); // this world's brown dwarf starts at 1 690 km (13.21)
+    expect(rFusion / 1000).toBeCloseTo(33678, -1); // and a real star at ~33 700 km
   });
 
   it('every body of the system has its own air story', () => {
