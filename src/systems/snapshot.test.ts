@@ -7,7 +7,9 @@
 // got 9.81 m/s² instead of 9: only g, gm and the spheres changed (and "test" is called "kopernikus"). In 0.6.43
 // the spaceport on Grünhafen was turned 45° clockwise: only its runway and the ground along it changed, and
 // only on the home planet (the other bodies did not). In 0.6.48 the air got wind (atmosphere.wind): only that
-// key was added, heights, colours and pads stayed exactly the same.
+// key was added, heights, colours and pads stayed exactly the same. In 0.6.49 the air of Glutstein and
+// Dünenkamm became what physics allows (almost none: scale height, drag, top, wind) and Grünhafen got a
+// thicker visible rim (scale 1.13 -> 1.30): only the atmospheres changed, no ground.
 // To take the snapshot again: SNAPSHOT_WRITE=1 npx vitest run src/systems/snapshot.test.ts
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';

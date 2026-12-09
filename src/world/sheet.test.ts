@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { buildBody } from '../systems/system';
 import { SIZE_SCALE, STANDARD } from '../systems/standard';
 import { ARCHETYPES } from '../systems/archetypes';
-import { MOLECULE, soundSpeed, T_GROUND } from '../physics/sound';
+import { soundSpeed, T_GROUND } from '../physics/sound';
 
 const KB = 1.380649e-23, U = 1.66053907e-27, SIG = 5.670374e-8;
 /** the decided gas of the heavy air (plan 13.8); sound.ts rounds it to 220 u, which costs half a percent */
@@ -99,6 +99,8 @@ describe('world sheet', () => {
   });
 
   it('every body of the system has its own air story', () => {
+    // λ = R/H decides how long a body keeps its air (13.6); the drag value is what the ship feels (13.11)
+    const story: Record<string, { lambda: number; air: number }> = {};
     for (const b of STANDARD.bodies) {
       const p = buildBody(b, k);
       const a = p.atmosphere;
@@ -107,12 +109,29 @@ describe('world sheet', () => {
         expect(soundSpeed(p, 0)).toBe(0);
         continue;
       }
+      const lambda = p.radius / a.scaleHeight;
+      const air = a.drag / 0.06;
+      story[b.id] = { lambda, air };
+      // the Falke's design point is air = 1: stall 56 m/s, belly first 63 m/s (plan 13.11)
+      const stall = 56 / Math.sqrt(air), sink = 63 / Math.sqrt(air);
       const gas = (KB * T_GROUND) / (a.scaleHeight * p.g) / U;
       console.log(
-        `  ${b.name.padEnd(12)} H ${a.scaleHeight.toFixed(0).padStart(5)} m  drag ${a.drag.toFixed(2)}  wind ${(a.wind ?? 0).toString().padStart(2)} m/s` +
-          `  (H verlangt ${gas.toFixed(0)} u bei ${T_GROUND} K)`,
+        `  ${b.name.padEnd(12)} H ${a.scaleHeight.toFixed(0).padStart(5)} m  λ ${lambda.toFixed(1)}  drag ${a.drag.toFixed(3)}` +
+          ` (Luftfaktor ${air.toFixed(2)}, Abriss ${stall.toFixed(0)} m/s, Sinken ${sink.toFixed(0)} m/s)` +
+          `  wind ${(a.wind ?? 0).toString().padStart(2)} m/s  [H verlangt ${gas.toFixed(0)} u bei ${T_GROUND} K]`,
       );
     }
-    expect(true).toBe(true);
+    // only Grünhafen holds air for long; the others are thin or gone (13.10, Frage 40)
+    expect(story.home.lambda).toBeGreaterThan(5);
+    expect(story.duene.lambda).toBeGreaterThan(2.2);
+    expect(story.duene.lambda).toBeLessThan(3.0);
+    expect(story.glut.lambda).toBeGreaterThan(0.5);
+    expect(story.glut.lambda).toBeLessThan(0.8);
+    // Dämmer's shell is dust, not gas, so its λ means nothing: it is thick in the air model
+    expect(story.daemmer.air).toBeGreaterThan(2);
+    // and only Grünhafen has air worth flying in: the others are dust and ash
+    expect(story.home.air).toBeCloseTo(1, 2);
+    expect(story.duene.air).toBeCloseTo(0.2, 2);
+    expect(story.glut.air).toBeLessThan(0.15);
   });
 });
