@@ -1,6 +1,6 @@
 # Oliversum – Plan
 
-Stand: 8. Dezember 2026 (Version 0.6.49; am selben Tag um [1b](#ist), [13.9](#anfang), [13.10](#schwerluftuniversum), [13.11](#luftspiel) und die Fragen 28–41 erweitert – gebaut davon sind **Wind und die Geräusche anderer Flugkörper** (0.6.48), der Rest ist Entwurf –, dazu die Beschlüsse-Tabelle in [2](#entscheidungen)). Dieses Dokument hält fest, was entschieden ist, wie das Spiel aufgebaut wird und in welcher Reihenfolge es entsteht. Es wird mit jeder Ausbaustufe fortgeschrieben. Einzelheiten zu den Stufen stehen in `stufen/`, hier nur die Linie.
+Stand: 8. Dezember 2026 (Version 0.6.49; am selben Tag um [1b](#ist), [13.9](#anfang), [13.10](#schwerluftuniversum), [13.11](#luftspiel) und die Fragen 28–43 erweitert – gebaut davon sind **Wind und die Geräusche anderer Flugkörper** (0.6.48), der Rest ist Entwurf –, dazu die Beschlüsse-Tabelle in [2](#entscheidungen)). Dieses Dokument hält fest, was entschieden ist, wie das Spiel aufgebaut wird und in welcher Reihenfolge es entsteht. Es wird mit jeder Ausbaustufe fortgeschrieben. Einzelheiten zu den Stufen stehen in `stufen/`, hier nur die Linie.
 
 ## Inhalt
 
@@ -19,7 +19,7 @@ Stand: 8. Dezember 2026 (Version 0.6.49; am selben Tag um [1b](#ist), [13.9](#an
 - [10. Ausbaustufen](#stufen)
 - [11. Prüfen](#pruefen)
 - [12. Offene Fragen](#fragen)
-- [13. Weltenbau: Gesetze dieses Universums](#weltenbau) · [Licht](#licht) · [Sonne](#sonne) · [Zeit](#zeit) · [Leben](#leben) · [Gesellschaft](#gesellschaft) · [Luft](#luft) · [Klima](#klima) · [Schwerluft](#schwerluft) · [Anfang](#anfang) · [Schwerluft im Universum](#schwerluftuniversum) · [Luft im Spiel](#luftspiel) · [Luftschichten](#luftschichten) · [Luftchemie](#luftchemie)
+- [13. Weltenbau: Gesetze dieses Universums](#weltenbau) · [Licht](#licht) · [Sonne](#sonne) · [Zeit](#zeit) · [Leben](#leben) · [Gesellschaft](#gesellschaft) · [Luft](#luft) · [Klima](#klima) · [Schwerluft](#schwerluft) · [Anfang](#anfang) · [Schwerluft im Universum](#schwerluftuniversum) · [Luft im Spiel](#luftspiel) · [Luftschichten](#luftschichten) · [Luftchemie](#luftchemie) · [Molekül](#luftmolekuel) · [Alter](#alter)
 
 <a id="universum"></a>
 ## 0. Zuerst das Universum (Regel ab 8. Dezember 2026)
@@ -612,6 +612,8 @@ Jede Stufe bekommt vor dem Bauen einen eigenen, kurzen Plan.
 | 39 | Bekommt der Wind Bänder statt Rauschen? | **entschieden 8. Dezember 2026 (Spieler): ja, Bänder.** Die Drehung ist schnell und die Troposphäre neutral, also gibt es **zonale Bänder** statt Stürmen ([13.12](#luftschichten)). Der Wind aus 0.6.48 ist glattes Rauschen; Bänder (Ost–West, rückwärts wegen der Anomalie, 8–15 m/s) wären physikalisch richtiger und für den Ballon schöner |
 | 40 | Atmosphären-Daten der anderen Körper richtigstellen | **beschlossen 8. Dezember 2026 (Spieler): Glutstein und Dünenkamm haben fast keine Luft, viel weniger als im Spiel** ([13.13](#luftchemie)). Vorschlag zum Umbau: **Dünenkamm** Skalenhöhe 1 870 m, `drag` 0,03 → **0,012**, Hülle = Staub; **Glutstein** Skalenhöhe 4 280 m (heiß!), `drag` 0,08 → **0,008**, Hülle = Asche, weit und dünn. Folge: Landen dort ist Raketenarbeit, das Fliegen ist wie über einem fast luftlosen Körper. **Gebaut in 0.6.49** (Schnappschuss neu, Weltblatt-Befund: Glutstein λ 0,6 – Luftfaktor 0,13, Abriss 153 m/s; Dünenkamm λ 2,6 – 0,20, 125 m/s) |
 | 41 | Gibt es stabile superschwere Kerne (Insel der Stabilität) in diesem Universum? | **entschieden 8. Dezember 2026 (Empfehlung, Spieler hat gefragt): nicht als Fundament.** Die Luft besteht aus **Molekülen** (13.13); die Kernphysik bleibt gewöhnlich. Als **späteren Fund** ist *ein* stabiles superschweres Nuklid in Spuren erlaubt – eine Wissenschaftskette, kein Weltmotor |
+| 42 | Wie alt ist das System? | **Empfehlung 8. Dezember 2026: Milliarden Jahre** (4,6 Mrd, wie die Erde) – Wälder, gereiftes Ökosystem, Krater und die Luft im Gleichgewicht verlangen es. Die Gezeiten-Uhr datiert etwas anderes: **Kiesel wurde vor weniger als ~1 Mio Jahren eingefangen** und ist 2,6 km vor dem Attraktor, wandert 2 cm/a ([13.14](#alter)). Alternative A (System 0,1–1 Mio Jahre) würde 13.4 zerstören |
+| 43 | Welches Molekül ist die Luft, und was heißt das für die Häufigkeit? | **entschieden 8. Dezember 2026:** ein **Perfluorkohlenstoff-Gemisch** (C₃F₈ 188 u / C₄F₁₀ 238 u, im Mittel 222 u), aus Vulkanen, chemisch inert, IR-aktiv; Wolkendecke als Band bei 1,1–1,6 km. **Damit ist das Sonnensystem fluorreich** (nicht das Universum): die Wolke, aus der es entstand, war von einem AGB-/Wolf-Rayet-Stern angereichert. Folgen: Flussspat-Kruste, Fluorid-Ozean, halogenfeste Lebewesen ([13.13](#luftmolekuel)) |
 
 <a id="weltenbau"></a>
 ## 13. Weltenbau: Gesetze dieses Universums
@@ -1068,6 +1070,29 @@ Frage des Spielers (8. Dezember 2026): Wenn das Gas 222 u schwer ist, ist es dan
 
 **Kosten, ehrlich gesagt:** Fluor ist im Universum selten (entsteht vor allem in AGB-Sternen, nicht in Supernovae). Eine fluorreiche Kruste ist also eine Besonderheit, aber keine Anomalie – sie erklärt sich über die Geschichte des Körpers (Anreicherung in einer kleinen, differentierten Kruste). Frische Vulkangase sind aggressiv (HF), der Ozean wäscht sie aus; das stabile Molekül bleibt.
 
+<a id="luftmolekuel"></a>
+**Welches Molekül es genau ist** (Frage des Spielers, 8. Dezember 2026). Gesucht: ~220 u, bei 288 K gasförmig, bei etwa 200 K kondensierend, IR-aktiv, aus **häufigen** Elementen. Die reinen Edelgase fallen aus (Xe 131 u ist zu leicht, Rn 222 u ist radioaktiv), die Metallfluoride (MoF₆ 210, WF₆ 298) brauchen seltene Metalle. Es bleibt die Familie, die nur **Kohlenstoff und Fluor** braucht – und das ist genau die richtige Antwort:
+
+| Molekül | Masse | Siedepunkt (1 bar) | Siedepunkt bei 0,08 bar | Wolkendecke |
+|---|---|---|---|---|
+| CF₄ | 88 u | 145 K | – | entkommt (λ 2,3) |
+| C₂F₆ | 138 u | 195 K | – | entkommt langsam |
+| **C₃F₈** (Perfluorpropan) | **188 u** | 236 K | **~191 K** | **1,6 km** |
+| **C₄F₁₀** (Perfluorbutan) | **238 u** | 271 K | **~219 K** | **1,1 km** |
+| C₅F₁₂ | 288 u | 302 K | ~262 K | 0,4 km (zu warm) |
+
+**Die Luft ist also ein Perfluorkohlenstoff-Gemisch, im Mittel ~222 u** (68 % C₄F₁₀, 32 % C₃F₈). Zwei Dinge passen dabei von selbst:
+
+1. **Die Wolkendecke wird ein Band, keine Kante:** C₄F₁₀ kondensiert bei ~219 K (1,1 km), C₃F₈ bei ~191 K (1,6 km). Genau die 1,3 km aus [Frage 37](#fragen), aber als Dunstschicht von 1,1 bis 1,6 km – so sehen echte Wolken aus.
+2. **Die Fraktionierung erklärt die Masse:** CF₄ (88 u) und C₂F₆ (138 u) sind leicht und längst entkommen (λ 2,3 bzw. 3,6), die schweren Perfluorbutane bleiben. Was heute in der Luft ist, ist die **schwere Schwanzflosse** der ursprünglichen Vulkangase – dieselbe Regel wie in [13.10](#schwerluftuniversum), nur mit Zahlen.
+
+**Und ja: dann muss dieses Sonnensystem fluorreich sein.** Nicht das Universum – die kosmische Häufigkeit bleibt wie unsere –, sondern **die Wolke, aus der das System entstand**: Kohlenstoff ist häufig (4. Element), Fluor entsteht in AGB-Sternen und in den Winden von Wolf-Rayet-Sternen. Ein System, das aus einer solchen angereicherten Wolke entstand, ist **hunderte Male fluorreicher** als der Durchschnitt – das ist ein realer astrophysikalischer Weg, keine neue Physik. Folgen, die die Welt färben:
+
+- **Die Kruste ist fluoridisch:** Flussspat (CaF₂) statt Kalk, Kryolith, Fluorapatit; der „Kalk“ der Berge ist ein Fluorid.
+- **Der Ozean ist eine Fluorid-Lauge** (Natriumfluorid löst sich gut in Wasser): nicht giftig in kleinen Mengen, aber gewöhnungsbedürftig – die Lebewesen dieser Welt haben einen anderen Umgang mit Halogenen als wir.
+- **Andere Systeme haben andere Lüfte:** Wo die Wolke nicht fluorreich war, gibt es keine schwere Luft – dort ist die Atmosphäre dünn oder fort ([13.10](#schwerluftuniversum)). Das erklärt die Vielfalt, ohne dass jedes System eine eigene Regel braucht.
+
+
 **Damit ist keine neue Kernphysik nötig.** Kein superschweres Isotop, keine Insel der Stabilität, keine neuen Teilchen – nur schwere Chemie.
 
 **Die beiden anderen Wege, und was sie kosten** (beide vom Spieler angedacht):
@@ -1085,5 +1110,29 @@ Frage des Spielers (8. Dezember 2026): Wenn das Gas 222 u schwer ist, ist es dan
 | Dämmer | ~90 K | Staub, keine Gasschichtung | – | drag 0,15 | Staub (entschieden), Staub-Skalenhöhe ~0,9 km bleibt |
 
 **Merksatz:** In diesem System hat **nur Grünhafen Luft**. Die anderen haben Staub und Asche – ihre Hüllen sehen aus wie Luft, sind aber keine. Damit wird auch das Landen dort zu reiner Raketenarbeit, was [Abschnitt 5](#schiff) ohnehin wollte, und die „dicke Luft“ auf Glutstein ist ein **Datenfehler, der beim Umbau verschwindet** (Frage 40).
+
+<a id="alter"></a>
+### 13.14 Wie alt ist das System? Die Gezeiten als Uhr
+
+Frage des Spielers (8. Dezember 2026): Kiesel läuft 2,6 km **vor** dem synchronen Radius (29,3 statt 31,9 km) und driftet dorthin. Wie lange braucht er – und lässt sich daraus ein Alter ablesen?
+
+**Die Drift.** Für einen retrograde laufenden Mond ist da/dt = 3·(k₂/Q)·(m/M)·(R/a)⁵·n·a · (n−Ω)/n (das letzte Glied, weil das Drehmoment bei Ω = n verschwindet). Mit den Zahlen von Kopernikus (M = 5,93·10¹⁵ kg, R = 6 350 m, Kiesel m = 1,89·10¹³ kg, a = 29,3 km, n = 3,967·10⁻³/s, Ω = 3,491·10⁻³/s, (n−Ω)/n = 0,12):
+
+| k₂/Q (Steifheit der Kruste) | Wanderung | 2,6 km bis zum Attraktor |
+|---|---|---|
+| 10⁻⁵ (kalte, starre Kruste – Standard) | **0,02 m/a** | **~130 000 Jahre** |
+| 10⁻⁶ (sehr starr) | 0,002 m/a | ~1,3 Mio Jahre |
+| 10⁻⁷ (extrem) | 0,0002 m/a | ~13 Mio Jahre |
+
+**Was das heißt.** Kiesel sitzt 2,6 km vor dem Ziel. Bei jeder plausiblen Steifheit wäre er in **0,1 bis 1 Mio Jahren** angekommen und würde dort bleiben (bei Ω = n ist das Drehmoment null). Daraus folgen genau zwei Geschichten:
+
+- **A: Das System ist jung (0,1–1 Mio Jahre).** Dann passt der Mond ohne Zusatzannahme – aber es gibt keine Wälder, keine gereifte Biosphäre, kaum Krater und eine Oberfläche, die noch 0,44 W/m² Bildungswärme abgibt (5× Erde, überall frischer Vulkanismus). Der Preis ist hoch.
+- **B (Empfehlung): Das System ist alt (Milliarden Jahre), und Kiesel ist ein Neuzugang.** Er wurde vor **weniger als ~1 Mio Jahren** eingefangen – wie Triton bei Neptun – und ist deshalb noch nicht am Attraktor. Dafür spricht alles andere: Kiesel ist stark verkratert (ein alter Körper), das Ökosystem ist gereift ([13.4](#leben)), die Luft ist im Gleichgewicht (Nachschub × Verlustzeit, [13.8](#schwerluft)), und die Radioaktivität der Kruste trägt den Vulkanismus seit Milliarden Jahren.
+
+**Die Uhr, die der Spieler ablesen kann:** Kiesel entfernt sich mit **etwa 2 cm je Jahr** vom Planeten (die Erde–Mond-Entfernung ist 3,8 cm/a – dieselbe Größenordnung) und wird in einigen hunderttausend Jahren genau über der Basis stehen bleiben. Mit Laser oder Radar über Jahre gemessen ist das ein echter Fund: „Der Mond kommt näher an seinen Platz – er war vor kurzem noch nicht hier." Dazu wächst die Tageslänge beim Einfangen um einige zehn Sekunden (Rechnung in [13.8](#schwerluft): 42 s) – auch das ist in alten Aufzeichnungen der Leute zu finden.
+
+**Antwort auf die Frage nach der Zahl:** Das **System** ist nicht 1, 3, 10, 20, 50 oder 100 Mio Jahre alt, sondern **Milliarden** (4,6 Mrd, wie die Erde) – sonst gäbe es keine Wälder und kein gereiftes Leben. Was die Gezeiten-Uhr datiert, ist **die Ankunft des Mondes: vor weniger als etwa 1 Mio Jahren**. Wer die Uhr auf das System selbst anwendet, landet bei 0,1–1 Mio Jahren (Geschichte A) und verliert dabei die Biosphäre.
+
+**Offen:** ob es bei Geschichte B bleibt (Empfehlung) oder A gewählt wird – dann müsste [13.4](#leben) neu geschrieben werden (Leben von außen, keine Wälder) – und ob Kiesel wirklich ein Einfänger ist oder ein Überrest eines früheren Rings.
 
 **Was das für die Kernfrage bedeutet:** Ich würde die Luft auf **Moleküle** stellen (13.13) und die Kernphysik in Ruhe lassen. Dann bleibt das Universum eines, das man nachrechnen kann – mit wenigen Anomalien (rückwärts drehender Planet, Sonne ohne Fusion), die jeweils eine Erklärung haben.
