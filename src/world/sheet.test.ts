@@ -46,7 +46,8 @@ describe('world sheet', () => {
     const lamAir = (g * R * R * MOL * U) / (R * KB * 137);
     const lamO2 = (g * R * R * 32 * U) / (R * KB * 137);
     const pO2 = 0.3e5 * 0.15;
-    const lightVsEarth = (2229 / 1361) * 0.5 / 0.25; // per area AND time: Grünhafen's half-lit 20-minute day against the Earth's
+    const absorbed = (2229 * 0.7) / 4; // mean absorbed flux: the short day changes nothing, it only spreads
+    const lightVsEarth = 2229 / 1361; // against the Earth's solar constant
 
     // The sun (plan 13.20): the solar constant is anchored by Grünhafen's 288 K (albedo 0.3), and nothing ordinary
     // can power it - so this sheet prints how far off every terrestrial source is, and what the glowing body must be.
@@ -89,7 +90,7 @@ describe('world sheet', () => {
       ['Exobase', `${(zExo / 1000).toFixed(0)} km = ${(zExo / R).toFixed(1)} R`, `Spiel schneidet bei ${(home.atmosphere!.top / R).toFixed(1)} R ab`],
       ['Schall am Boden', `${soundSpeed(home, 0).toFixed(0)} m/s`, '√(γkT/m), γ = 1,23'],
       ['Luft: Sauerstoff', `${(pO2 / 1000).toFixed(1)} kPa (15 % von 0,3 bar)`, 'Atmung ja, Feuer nein (16 kPa)'],
-      ['Licht am Boden', `${lightVsEarth.toFixed(1)}× Erdlicht je Fläche und Zeit`, 'Wachstum ist schnell (13.4)'],
+      ['Licht, mittlere Einstrahlung', `390 W/m² = ${lightVsEarth.toFixed(2)}× Erde → 288 K`, 'aus der Temperatur bestimmt (13.20)'],
       ['λ bei 137 K (kalt)', `O₂ ${lamO2.toFixed(2)}, Luft ${lamAir.toFixed(2)}`, 'kalt bremst den Verlust (13.4)'],
       ['Sonne: Konstante, Leuchten', `${solar.toFixed(0)} W/m², ${(lum / 1e14).toFixed(1)}·10¹⁴ W`, 'aus 288 K und A = 0,3 (13.20)'],
       ['Sonne: Bedarf in 4,6 Mrd a', `${(need / 1e31).toFixed(1)}·10³¹ J`, 'die Anomalie'],
@@ -135,8 +136,9 @@ describe('world sheet', () => {
     // oxygen: enough to breathe, too little to burn, and the cold top is what slows its loss (13.4)
     expect(pO2 / 1000).toBeGreaterThan(4);
     expect(pO2 / 1000).toBeLessThan(5);
-    expect(lightVsEarth).toBeGreaterThan(2.8); // the day is short, but the sun is bright: growth is fast
-    expect(lightVsEarth).toBeLessThan(3.8);
+    expect(lightVsEarth).toBeGreaterThan(1.5); // 390 W/m² absorbed against the Earth's 238: it is 288 K, not an oven
+    expect(lightVsEarth).toBeLessThan(1.8);
+    expect((absorbed / SIG) ** 0.25).toBeCloseTo(288, 0); // that is exactly why the world is comfortable
     expect(lamO2).toBeGreaterThan(1.6); // the cold exosphere (137 K) raises lambda ...
     expect(lamO2).toBeLessThan(1.9);
     expect(lamAir).toBeGreaterThan(11.5); // ... and the heavy gas is 7x better held
