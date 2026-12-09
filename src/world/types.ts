@@ -30,6 +30,8 @@ export interface Atmosphere {
   scaleHeight: number;
   /** above this altitude (over sea level) there is no air at all */
   top: number;
+  /** height of the cloud deck over sea level, m (plan 13.12: where the heavy gas condenses); missing: no deck */
+  deck?: number;
   /** linear drag at sea level, 1/s */
   drag: number;
   /** wind at the ground, m/s (8.12.2026, plan 13.11); missing or 0: the air stands still */

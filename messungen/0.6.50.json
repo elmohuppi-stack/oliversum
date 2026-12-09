@@ -1,0 +1,37 @@
+{
+  "version": "0.6.50",
+  "touch": false,
+  "commit": "305636c+",
+  "date": "2026-12-09T13:38:30.175Z",
+  "machine": "Apple M2 \u00b7 8 Kerne \u00b7 darwin",
+  "size": "kopernikus",
+  "query": "",
+  "start": {
+    "median_s": 6.34,
+    "all_s": [
+      4.6,
+      6.34,
+      13.59
+    ]
+  },
+  "abstieg": {
+    "mittel_ms": 15.7,
+    "p95_ms": 41.4,
+    "laengstes_ms": 178,
+    "haenger_ueber_50ms": 27,
+    "kacheln_fehlend_erste_s": 0,
+    "kacheln_fehlend_danach_max": 93,
+    "fertig_nach_s": 1.8
+  },
+  "tiefflug": {
+    "mittel_ms": 20.6,
+    "p95_ms": 46.5,
+    "laengstes_ms": 173,
+    "haenger_ueber_50ms": 36,
+    "kacheln_fehlend_erste_s": 219,
+    "kacheln_fehlend_danach_max": 762,
+    "fertig_nach_s": 11.3
+  },
+  "fehler": [],
+  "hinweis": "Wolkendecke gegenueber 0.6.49 scheinbar +5 ms (18,1 gegen 12,9 ms im Tiefflug). A/B mit demselben Build: mit Wolken 18,1 / 43,1 ms, ohne Wolken (&clouds=0) 21,4 / 46,3 ms - die Wolken kosten also nichts Messbares, die Spanne zu 0.6.49 ist Last/Session-Rauschen. Regel aus Abschnitt 11: Zahlen im Wechsel mit dem alten Stand messen."
+}

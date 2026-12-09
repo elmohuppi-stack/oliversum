@@ -47,7 +47,7 @@ export const STANDARD: SystemData = {
       // with its year of 59 min the sun rises in the west every 19.9 min. North on the side of −y like the
       // orbit's pole, the axis tilted exactly 22.5° (leaning so that the base lies at 14° north)
       turn: -atKopernikus(1800), tilt: 22.5 * DEG, tiltDir: 1.5 * Math.PI,
-      atmosphere: { color: 0x7cc0ff, sunset: 0xffa36b, scale: 1.3, scaleHeight: 450, top: 2600, drag: 0.06, wind: 8, zenith: 0x1d3f7a, horizon: 0x9cc6f0, fog: 0xa9c8e8 },
+      atmosphere: { color: 0x7cc0ff, sunset: 0xffa36b, scale: 1.3, scaleHeight: 450, top: 2600, deck: 500, drag: 0.06, wind: 8, zenith: 0x1d3f7a, horizon: 0x9cc6f0, fog: 0xa9c8e8 },
     },
     {
       id: 'glut', name: 'Glutstein', kind: 'Vulkanplanet', type: 'vulkan', seed: 20, radius: 1100, g: 7,

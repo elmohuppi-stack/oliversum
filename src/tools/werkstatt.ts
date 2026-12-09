@@ -18,6 +18,7 @@ import { bakeBody } from '../world/bakePool';
 import { randDir, rng, type Dir } from '../world/noise';
 import { sea } from '../world/props';
 import { atmosphereRim, skyDome, stars } from '../world/sky';
+import { cloudDeck } from '../world/clouds';
 import { Terrain } from '../world/terrain';
 import type { PlanetDef } from '../world/types';
 import { relief, reliefText } from './relief';
@@ -122,6 +123,8 @@ async function build() {
   if (planet.seaLevel !== null) group.add(sea(planet));
   rim = planet.atmosphere ? atmosphereRim(planet, sunDir) : null;
   if (rim) group.add(rim.mesh);
+  // the cloud deck too (13.12), so it can be looked at from space and from below
+  if (planet.atmosphere?.deck) group.add(cloudDeck(planet).group);
   scene.add(group);
   spot = q.get('at') === 'pad' ? planet.pad : mountainSpot(planet, sunDir);
   reliefLines = reliefText(relief(planet));

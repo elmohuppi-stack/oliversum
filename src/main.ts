@@ -58,6 +58,7 @@ import { Explosion } from './view/explosion';
 import { angDist, clamp, smooth } from './world/noise';
 import { base, beacon, iceNeedles, rocks, runway, sea, trees } from './world/props';
 import { atmosphereRim, skyDome, stars, sun } from './world/sky';
+import { cloudDeck } from './world/clouds';
 import { Terrain } from './world/terrain';
 
 declare global {
@@ -112,6 +113,9 @@ const PACK_FUEL = 0.15;
 const FOG_NEAR = 1500;
 const FOG_FAR = 9000;
 const params = new URLSearchParams(location.search);
+
+/** the cloud deck can be switched off for measurements: ?clouds=0 */
+const cloudsOn = !(params.get('clouds') ?? '').includes('0');
 const autostart = params.has('autostart');
 
 const $ = (id: string) => document.getElementById(id)!;
@@ -149,6 +153,8 @@ function buildPlace(body: Body, k: number, needles = true, source: ChunkSource |
     group.add(x.group);
     updates.push(x.update);
   };
+  // the cloud deck (13.12, Frage 37): only where the heavy gas condenses
+  if (p.atmosphere?.deck && cloudsOn) add(cloudDeck(p));
   if (p.archetype) {
     const props = ARCHETYPES[p.archetype].props;
     if (props.trees) {
