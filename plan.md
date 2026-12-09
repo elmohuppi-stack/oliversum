@@ -4,6 +4,7 @@ Stand: 8. Dezember 2026 (Version 0.6.48; am selben Tag um [1b](#ist), [13.9](#an
 
 ## Inhalt
 
+- [0. Zuerst das Universum](#universum)
 - [1. Idee](#idee)
 - [1a. Seele des Spiels](#seele) · [Kerne](#kerne)
 - [1b. Was dieses Spiel ist – und was es nicht ist](#ist) · [Vergleich](#ist) · [Grenze zu Frontier](#frontier)
@@ -18,7 +19,21 @@ Stand: 8. Dezember 2026 (Version 0.6.48; am selben Tag um [1b](#ist), [13.9](#an
 - [10. Ausbaustufen](#stufen)
 - [11. Prüfen](#pruefen)
 - [12. Offene Fragen](#fragen)
-- [13. Weltenbau: Gesetze dieses Universums](#weltenbau) · [Licht](#licht) · [Sonne](#sonne) · [Zeit](#zeit) · [Leben](#leben) · [Gesellschaft](#gesellschaft) · [Luft](#luft) · [Klima](#klima) · [Schwerluft](#schwerluft) · [Anfang](#anfang) · [Schwerluft im Universum](#schwerluftuniversum) · [Luft im Spiel](#luftspiel)
+- [13. Weltenbau: Gesetze dieses Universums](#weltenbau) · [Licht](#licht) · [Sonne](#sonne) · [Zeit](#zeit) · [Leben](#leben) · [Gesellschaft](#gesellschaft) · [Luft](#luft) · [Klima](#klima) · [Schwerluft](#schwerluft) · [Anfang](#anfang) · [Schwerluft im Universum](#schwerluftuniversum) · [Luft im Spiel](#luftspiel) · [Luftschichten](#luftschichten)
+
+<a id="universum"></a>
+## 0. Zuerst das Universum (Regel ab 8. Dezember 2026)
+
+Wunsch des Spielers, nach einem Gespräch über Atmosphären: **Erst wissen, in welchem Universum wir sind, dann Forschung dafür bauen.** Der Grund: Der Outer-Wilds-Teil (Notizbuch, Messungen, Funde) hängt an der physikalischen Funktionsweise dieser Welt. Ändert sich die Welt später, müssen alle Messungen und das Sternsystem nachgezogen werden – das soll vorher passieren, nicht danach.
+
+Daraus folgt:
+
+1. **Weltenbau und innere Logik haben Vorrang**, bis sie stehen. Anderes (Erkundungs-Test, Module, kleine Wünsche) **pausiert** so lange.
+2. **Die Werte müssen beim Entwickeln abrufbar sein, nicht erst im Spiel.** Dafür gibt es das **Weltblatt**: alle Konstanten, Dichten, Skalenhöhen, Zeiten und Temperaturen an einer Stelle, und ein **Test** (`src/world/sheet.test.ts`), der sie ausrechnet, ausgibt und prüft. Jede Änderung, die die Welt verschiebt, fällt dort sofort auf – ohne dass man erst ein Instrument im Spiel bauen muss.
+3. **Anomalien: so wenige wie möglich, jede mit Erklärung.** Eine Anomalie ist erlaubt und interessant (rückwärts drehender Planet, Sonne ohne Fusion), aber sie muss **aus der Physik folgen** und irgendwann erklärt werden können. „Die alten Aliens waren es" ist wie „Gott war es": Wenn es zu oft kommt, läuft das Universum nicht mehr auf Physik, sondern auf einen aufgepfropften Willen. Aliens dürfen höchstens **nebenbei** eine Anomalie erzeugen – und sind selbst durch die Physik begrenzt.
+4. **Prüfregel:** Wer eine neue Anomalie vorschlägt, nennt gleich ihre Erklärung und was sie kostet. Wer keine Erklärung hat, schreibt sie als offene Frage in [Abschnitt 12](#fragen), nicht als Tatsache in den Weltenbau.
+
+
 
 <a id="idee"></a>
 ## 1. Idee
@@ -482,6 +497,8 @@ Jede Stufe bekommt vor dem Bauen einen eigenen, kurzen Plan.
    **Wunschliste vor dem Ende der Browserversion** (vom Spieler, 8. Dezember 2026; A ist mit 0.6.28 erledigt). **Entscheidung dazu:** Stufe 7 (Module) wird wahrscheinlich der Auslöser für den Umzug ([Browser oder Godot](#godot)); die letzte Version 7.x ist dann auch die letzte Browserversion, danach ändert sich dort wenig. Darum soll die Browserversion vorher alles haben, was gut spielbar macht. Reihenfolge (entschieden 8. Dezember 2026): erst die Fehler, dann was Grundlage ist (Mobil, mehrere Flugkörper), dann die kleinen Wünsche und die Welt. Grundsatz: Was später teuer zu ändern ist (Datenmodell, Eingabe, wie viele Fahrzeuge es gibt), kommt vor die Funktionen, die darauf bauen; optimiert wird erst, wenn eine Messung es zeigt (`npm run messung`, [Abschnitt 9](#grenzen)).
 
    **Weiterarbeiten (Vorschläge vom 8. Dezember 2026, vom Spieler übernommen):**
+
+   **Vor allem anderen (Regel [0](#universum)): das Universum.** Zuerst das **Weltblatt** (`src/world/sheet.test.ts` rechnet und prüft alle Werte, ohne Spiel) und die offenen Weltenbau-Fragen **37–39**; der Erkundungs-Test, die langsamen Fahrzeuge und die kleinen Wünsche **pausieren** so lange. Grund: Der Outer-Wilds-Teil hängt an der Physik dieser Welt, und Umbauten am System sollen vorher passieren, nicht nach den ersten Messungen.
    1. **Mobil abschließen:** die letzte Prüfung am Telefon (Grafik Mittel gegen Hoch im schnellen Tiefflug über Dünenkamm). Tablet und Telefon laufen sonst gut.
    2. **D. Kleine Wünsche:** bis auf **Ziel durch Klick auf den Körper** erledigt (Glanz 0.6.41, Weltraumhafen 0.6.43/0.6.44, Flammenfarben 0.6.44, Symbole auf der Karte 0.6.45, Schall in schwerer Luft 0.6.47).
    3. **Erkundungs-Test** ([stufen/erkundung.md](stufen/erkundung.md)) vor E statt hinter den Modulen (Frage 27): Die Seele des Spiels ist die Neugier ([1a](#seele)), aber bis heute zieht wenig den Spieler irgendwohin. Der Namensgeber-Modus (0.6.46) ist dafür der erste Schritt und schon gebaut. **Das erste Instrument ist das Notizbuch des Astronauten**, kein fest eingebautes Modul: billiger zu bauen, näher an der Sache – und mit dem **Falken** gut zu erproben (der Falke bleibt vorerst das Startfahrzeug, siehe 6.).
@@ -589,6 +606,9 @@ Jede Stufe bekommt vor dem Bauen einen eigenen, kurzen Plan.
 | 34 | Wie viel Wasserfläche hat Grünhafen? | **entschieden 8. Dezember 2026 (Vorschlag übernommen): 42 % Wasser**, `landBias` von 0,12 auf **−0,08** – „ein bisschen mehr Wasser“ für die Boote. Gemessen (Kopernikus, flächengewichtet, 200 000 Punkte): Land **294 km²**, größte Insel 181 km², dazu eine Nachbarinsel von 5 km², Meer −250 m, Gipfel 567 m (Schneegrenze 450 m bleibt darunter), Landeplatz 135 m und Startbahn trocken (mit `buildBody` geprüft). **Nicht als Artenverlust gezählt:** An Land sind es etwas weniger Arten, im Meer dafür deutlich mehr – Riffe und Schelfe tragen weit mehr, als ihre Fläche vermuten lässt ([13.4](#leben)). Folgen beim Bauen: Basis und Landeplatz rücken, Schnappschuss und Fernbilder neu, Spielstände mit gelandetem Schiff stehen anders. **Noch nicht gebaut** (eine Zeile in `src/systems/standard.ts` plus Schnappschuss) |
 | 35 | Gibt es die Schwerluft nur auf Grünhafen, und was ist mit einer Luft ohne sie? | **entschieden 8. Dezember 2026 (gerechnet, [13.10](#schwerluftuniversum)):** Das Gas ist **die Luft dieses Universums** – überall dort, wo Gestein ausgast und der Körper sie halten kann (sie kommt aus dem Zerfall schwerer Kerne, wie Radon mit 222 u). Eine Luft **ohne** sie kann auf diesen kleinen Körpern nicht bestehen: Stickstoff wäre in Tagen fort, erst ein Körper von ~90 km Radius hielte auch gewöhnliche Luft (keiner im System, keiner in den Planetengrößen des Spiels). Was es gibt: **kurzfristige Hüllen** (Dämmers Geysire, Glutsteins Verlust) und Mischungen, die je Körper anders sind (Fraktionierung, Geologie). **Offen:** Namen und Spielwerte der Mischungen (Spektrometer je Körper) und ob `check.ts` die Warnung „Gas unter 150 u“ bekommt. **Nachgerechnet am selben Tag (Frage des Spielers):** Gewöhnliche Luft ist doch möglich, wenn **Größe, Dichte und Kälte zusammenkommen** – ein Eisenkern von 10 km Radius bei 90 K (λ 15,7) oder schon 26 km Erddichte bei 288 K (λ 12,2); solche Körper gibt es nur draußen, und man erkennt sie am fehlenden 222-u-Signal ([13.10](#schwerluftuniversum)) |
 | 36 | Luft: was beim Durchsehen auffiel ([13.11](#luftspiel)) | **Stand 0.6.48:** (1) ✅ **Wind gebaut** – glattes Feld je Körper (8/12/6/14 m/s), stärker oben, Böen, wirkt auf Auftrieb, Widerstand und Mach, im HUD als „Wind x m/s“; (4) ✅ **Dämmers Hülle ist Staub** (entschieden 8. Dezember 2026), `drag` 0,15 bleibt. **Offen:** (2) **keine Temperatur je Körper** – Glutstein schallt wie Grünhafen, obwohl heiß; (3) **Luftatmung bei 1 gedeckelt** – Glutsteins 1,33 wirkt nur als Auftrieb/Widerstand |
+| 37 | Bei welcher Temperatur kondensiert das Schwerluftgas – und damit: wie hoch liegt die Wolkendecke? | **offen.** Vorschlag **200 K** → Wolkendecke in **1,3 km**, darunter die Troposphäre, darüber die strahlende Schicht ([13.12](#luftschichten)). Das ist die Tropopause dieses Planeten und zugleich die sichtbare Wolkenhöhe; eine zweite „Schneegrenze" für den ausgefrorenen Feststoff des Gases folgt daraus. Bei 150 K läge die Decke auf 2,2 km, bei 100 K auf 3,0 km |
+| 38 | Wie dick wird der Luftsaum gezeichnet? | **offen.** Physikalisch reicht die Luft bis **3,8 R** (Exobase bei 24 km), das Spiel schneidet bei 1 R ab und zeichnet den Saum bei 1,13 R. Vom All aus wäre Grünhafen ein weicher Ball; größer gezeichnet kostet es Nebel und Bild, kleiner gelassen ist es eine bewusste Stilisierung (Abschnitt 6) |
+| 39 | Bekommt der Wind Bänder statt Rauschen? | **offen.** Die Drehung ist schnell und die Troposphäre neutral, also gibt es **zonale Bänder** statt Stürmen ([13.12](#luftschichten)). Der Wind aus 0.6.48 ist glattes Rauschen; Bänder (Ost–West, rückwärts wegen der Anomalie, 8–15 m/s) wären physikalisch richtiger und für den Ballon schöner |
 
 <a id="weltenbau"></a>
 ## 13. Weltenbau: Gesetze dieses Universums
@@ -971,6 +991,53 @@ Der Luftfaktor ist die einzige Größe, die zwischen den Körpern wirkt: `air = 
 
 **Was noch fehlt, damit es ganz stimmig ist:** Temperatur je Körper (Schall, Auftrieb) und die Deckelung der Luftatmung klären. Wind und Dämmers Staub sind seit 0.6.48 erledigt; es bleibt der Unterschied zwischen „fühlt sich richtig an“ und „ist absolut gerechnet“.
 
+<a id="luftschichten"></a>
+### 13.12 Die Luftschichten: Konvektion, Tropopause und Wetter
 
+Durchgerechnet am 8. Dezember 2026 (Frage des Spielers). Zahlen für Kopernikus: R = 6 350 m, g = 9,81 m/s², Gas 222 u, Boden 288 K, **H = 1 099 m** (R/H = 5,8), Druck 0,3 bar (Vorschlag) → Luftsäule p/g = **3 058 kg/m²**, Dichte am Boden **2,78 kg/m³**.
 
+**1. Der Temperaturverlauf im Spiel ist der einer konvektiven Luft.** Die 62 K je km sind genau die **trockenadiabatische** Abkühlung: Γ = g/c_p. Mit c_p = 4k/m (sechs Freiheitsgrade, also ein vielatomiges Gas) kommen **65 K/km** heraus, mit fünf 75, mit sieben 58. Das Spiel rechnet also nicht irgendeine Kurve, sondern die Adiabate – solange die Konvektion reicht, ist der ganze Luftraum Troposphäre.
 
+**2. Wo die Konvektion aufhört.** Zwei Grenzen, die frühere zählt:
+
+- **Strahlungsgrenze:** Konvektion endet, wo die Luft dünn genug ist, dass Wärme direkt ins All strahlt (τ ≈ 1). Die Gesamtdicke hängt nur am Druck und an der Absorption: τ = κ · p/g; mit κ = 0,01–0,02 m²/kg sind das 30–60, und τ = 1 liegt bei **3,0–4,5 km** (2,7–4,1 H).
+- **Kondensation:** Die Adiabate erreicht **0 K bei 4,4 km** – vorher muss etwas die Kurve abflachen, und das kann nur das schwere Gas selbst: Es **kondensiert**, gibt Wärme ab, die Kurve wird flacher. Wo, hängt an seiner Siedetemperatur: bei 200 K in **1,3 km**, bei 150 K in **2,2 km**, bei 100 K in **3,0 km**.
+
+**Also ist die Tropopause der Wolkenrand.** Darüber hört die feuchte Konvektion auf, die Wolkendecke strahlt ins All: die Grenze zwischen Wetter und Nichts, sichtbar von unten und von oben.
+
+| Höhe | Was | Temperatur |
+|---|---|---|
+| 0 – Wolkenrand | Troposphäre, adiabatisch, Konvektion, Wind, Wetter | 288 K bis zum Kondensationspunkt |
+| Wolkenrand – 1 R | strahlend, dunstig, kaum Bewegung | fast gleichbleibend, kalt |
+| 1 R – 3,8 R | Thermosphäre und Exosphäre, nur Spuren | vom Stern aufgeheizt – **hier entscheidet die Sonne** |
+| darüber | All | – |
+
+**3. Eine Stratosphäre wie bei uns gibt es nicht.** Sie entsteht auf der Erde, weil Ozon UV schluckt und die Luft von oben heizt. Grünhafen hat kaum Sauerstoff ([13.8](#schwerluft)), also keinen Ozonschild: über der Tropopause wird es **nicht wärmer**, außer durch die UV-Strahlung des Sterns ([13.2](#sonne)). Ob der obere Dunst warm oder kalt ist, **entscheidet das Spektrum der Sonne** – und damit, wie schnell die Luft entweicht (13.8: bei 150 K hält sie 90 Mio Jahre, bei 288 K nur 0,6 Mio).
+
+**4. Kühlt das schwere Gas die Oberschicht immer?** Nein, zwei Dinge sind zu trennen:
+
+- **Masse hilft immer:** kleineres H, kleineres λ, längere Haltezeit. Das ist reine Mechanik.
+- **Ein kalter Gipfel** ist keine Folge der Masse, sondern der **Strahlung**. Ein Gas kühlt seine Oberschicht nur, wenn es im Infraroten gut strahlt und das Photosphärenniveau hoch in der Säule liegt. Ein schweres, aber IR-durchsichtiges Gas (Xenon) hätte einen **warmen** Gipfel und verlöre schneller. Unser Gas ist vielatomig, also IR-aktiv – eine Eigenschaft dieses Gases, kein Naturgesetz.
+- Es ist eine **Rückkopplung**: schwer und IR-aktiv → kalte Oberschicht → längere Haltezeit. Sie kann kippen, wenn die Sonne oben stärker heizt, als das Gas strahlt.
+
+**5. Der Planet ist thermisch fast einförmig – das Wetter ist senkrecht.** Nachgerechnet:
+
+- **Tag und Nacht:** Die tägliche Eindringtiefe im Boden ist bei 30-Minuten-Drehung nur **15 mm**; in den 10 Minuten Nacht verliert der Boden 234 kJ/m² und kühlt um **6 K**. Die Luftsäule hat 458 kJ/(m²·K) und kühlt in derselben Nacht um **0,5 K**. **Die Nacht ist dunkel, aber nicht kalt.**
+- **Waagerecht:** Luft wandert in **17 Minuten** um den halben Planeten (10 km bei 10 m/s), also einmal am Tag. Tag- und Nachtseite gleichen sich aus; Pol und Äquator trennen vielleicht 10–20 K.
+- **Senkrecht:** 62 K je km. Die Schneegrenze bei 450 m liegt **28 K** unter dem Meer, die Wolkendecke bei 1,3 km **88 K**. **Das Klima ist eine Höhenlage, kein Breitengrad.**
+
+**6. Stürme gibt es nicht, Bänder schon.** Die Drehung ist schnell (Ω = 3,49·10⁻³/s, Coriolis **48-mal** die Erde), bei 10 km und 20 m/s ist die Rossby-Zahl 0,29 – die Drehung bestimmt die Strömung. Aber eine Troposphäre auf der Adiabate ist **neutral**, und ein neutraler Luftraum kennt keine barokline Instabilität: keine Fronten, keine Tiefs. Was bleibt, sind **zonale Bänder** (Ost–West) wie bei den Gasriesen – bei rückwärts drehendem Grünhafen rückwärts. Der Wind aus 0.6.48 (8 m/s, glattes Rauschen) ist dafür eine erste Näherung; Bänder wären schöner (Frage 39).
+
+**7. Die Luft ist physikalisch dicker als der halbe Planet.** Die Exobase (wo die freie Weglänge H erreicht) liegt bei **24 km = 3,8 R**; das Spiel schneidet bei 1 R ab (6,35 km, dort sind noch 0,3 % Dichte, also 8 g/m³). Vom All aus wäre Grünhafen ein **weicher Ball mit großem Saum**, keine scharfe Kugel. Ob das Spiel den Saum größer zeichnet oder den Schnitt lässt, ist eine Bildentscheidung (Frage 38).
+
+**8. Was das für die anderen Körper heißt:**
+
+| Körper | Bild |
+|---|---|
+| Grünhafen | im Gleichgewicht: Wolkendecke bei ~1,3 km, kalte Oberschicht, hält ~10 Mio Jahre |
+| Dünenkamm | dünn und trocken; Gipfel kalt (am Rand der Luft ~148 K), hält lange; Staub statt Wolken |
+| Glutstein | **kein Gleichgewicht**: heiße Lava unten, adiabatisch oben → warmer Gipfel (~440 K) → die Luft **leckt** und wird von Vulkanen nachgeliefert. Deshalb ist sie dünn. **Korrektur zu [13.10](#schwerluftuniversum):** „eiskalte Oberschicht“ war falsch gedacht – ein Vulkanplanet mit heißem Boden hat oben keine Kälte, er hat nur Nachschub |
+| Dämmer | Staub und Geysire, keine Schichtung ([13.11](#luftspiel)) |
+| Frostkern, Kiesel | nichts |
+
+**Offen:** Kondensationstemperatur des Gases (= Höhe der Wolkendecke), wie dick der Luftsaum gezeichnet wird, ob der Wind Bänder bekommt (Fragen 37–39).

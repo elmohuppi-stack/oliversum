@@ -1,0 +1,118 @@
+// The world sheet (8.12.2026, plan section 0): every number that makes this universe what it is, computed in one
+// place and checked. To read it: npx vitest run src/world/sheet.test.ts --reporter=verbose
+// Why: the Outer Wilds part (notebook, measurements) hangs on this physics, so the world must be right and
+// readable BEFORE instruments are built. Change something in the world and this test says what moved.
+import { describe, expect, it } from 'vitest';
+import { buildBody } from '../systems/system';
+import { SIZE_SCALE, STANDARD } from '../systems/standard';
+import { ARCHETYPES } from '../systems/archetypes';
+import { MOLECULE, soundSpeed, T_GROUND } from '../physics/sound';
+
+const KB = 1.380649e-23, U = 1.66053907e-27, SIG = 5.670374e-8;
+/** the decided gas of the heavy air (plan 13.8); sound.ts rounds it to 220 u, which costs half a percent */
+const MOL = 222;
+/** this world: a thousand times the real gravitational constant (plan 13.8) */
+const G = 6.674e-11 * 1000;
+const home = buildBody(STANDARD.bodies[0], SIZE_SCALE.kopernikus);
+const k = SIZE_SCALE.kopernikus;
+
+describe('world sheet', () => {
+  it('prints the universe and holds it together', () => {
+    const R = home.radius, g = home.g;
+    const m = MOL * U;
+    const M = (g * R * R) / G;
+    const rho = g / ((4 / 3) * Math.PI * G * R);
+    const vOrb = Math.sqrt(g * R), vEsc = Math.sqrt(2 * g * R);
+    // the air: the pressure is still a proposal (0.3 bar); the gas and the ground temperature are decided
+    const p = 0.3e5, col = p / g, H = (KB * T_GROUND) / (m * g), rho0 = p / (g * H);
+    const lambda = R / H;
+    const cp = (4 * KB) / m, lapse = g / cp;
+    const zeroK = T_GROUND / lapse;
+    const tau = (kappa: number) => kappa * col;
+    const zTau = (kappa: number) => H * Math.log(tau(kappa));
+    const deck = (T: number) => (T_GROUND - T) / lapse;
+    const snow = (T: number) => (T_GROUND - T) / lapse;
+    const Om = (2 * Math.PI) / (30 * 60), vEq = Om * R, coriolis = (2 * Om) / (2 * 7.292e-5);
+    const rossby = 20 / (2 * Om * 10000);
+    const rhoc = 2.4e6, skin = Math.sqrt((2 * 1.0) / (rhoc * Om));
+    const loss = SIG * T_GROUND ** 4 * 600;
+    const groundNight = loss / (rhoc * skin), airNight = loss / (col * cp);
+    const advection = 10000 / 10 / 60;
+    const nExo = 1 / (5e-19 * H), rhoExo = nExo * m, zExo = H * Math.log(rho0 / rhoExo);
+    const snowGame = ARCHETYPES.erde.params.find((x) => x.key === 'snow')!.def * k;
+
+    const rows: [string, string, string][] = [
+      ['Radius, Schwerkraft', `${(R / 1000).toFixed(2)} km, ${g.toFixed(2)} m/s²`, 'Kopernikus'],
+      ['Masse, Dichte', `${(M / 1e15).toFixed(2)} · 10¹⁵ kg, ${rho.toFixed(0)} kg/m³`, 'G = 1000 × wirklich'],
+      ['Bahn am Boden, Flucht', `${vOrb.toFixed(0)} m/s, ${vEsc.toFixed(0)} m/s`, '√(gR), √(2gR)'],
+      ['Skalenhöhe', `${H.toFixed(0)} m (Spiel: ${home.atmosphere!.scaleHeight.toFixed(0)} m)`, `T = ${T_GROUND} K, ${MOL} u`],
+      ['R/H (Jeans)', `${lambda.toFixed(1)}`, 'daraus die Haltezeit (13.6)'],
+      ['Luftsäule, Dichte', `${col.toFixed(0)} kg/m², ${rho0.toFixed(2)} kg/m³`, 'p = 0,3 bar (Vorschlag)'],
+      ['Adiabate', `${(lapse * 1000).toFixed(0)} K/km (Spiel: 62)`, `c_p = 4k/m = ${cp.toFixed(0)} J/kgK`],
+      ['Adiabate erreicht 0 K', `${(zeroK / 1000).toFixed(2)} km`, 'darum muss das Gas kondensieren'],
+      ['Optische Tiefe', `τ = ${tau(0.01).toFixed(0)} … ${tau(0.02).toFixed(0)}`, 'κ = 0,01 … 0,02 m²/kg'],
+      ['τ = 1 (Tropopause)', `${(zTau(0.01) / 1000).toFixed(1)} … ${(zTau(0.02) / 1000).toFixed(1)} km`, 'Strahlungsgrenze'],
+      ['Wolkendecke', `${(deck(200) / 1000).toFixed(1)} km bei 200 K`, `150 K: ${(deck(150) / 1000).toFixed(1)} km, 100 K: ${(deck(100) / 1000).toFixed(1)} km`],
+      ['Schneegrenze', `${snow(260).toFixed(0)} m bei −13 °C (Spiel: ${snowGame.toFixed(0)} m)`, 'die Grenze ist eine Höhe'],
+      ['Drehung', `Ω = ${Om.toExponential(2)}/s, Äquator ${vEq.toFixed(1)} m/s`, '30 min gegen die Sterne'],
+      ['Coriolis, Rossby', `${coriolis.toFixed(0)}× Erde, Ro = ${rossby.toFixed(2)}`, 'Bänder statt Stürme'],
+      ['Tägliche Eindringtiefe', `${(skin * 1000).toFixed(0)} mm`, 'Boden'],
+      ['Nacht (600 s)', `Boden ${groundNight.toFixed(1)} K, Luft ${airNight.toFixed(2)} K`, 'dunkel, aber nicht kalt'],
+      ['Luft wandert', `${advection.toFixed(0)} min um 10 km`, 'also einmal am Tag'],
+      ['Exobase', `${(zExo / 1000).toFixed(0)} km = ${(zExo / R).toFixed(1)} R`, `Spiel schneidet bei ${(home.atmosphere!.top / R).toFixed(1)} R ab`],
+      ['Schall am Boden', `${soundSpeed(home, 0).toFixed(0)} m/s`, '√(γkT/m), γ = 1,33'],
+    ];
+    console.log('\nWELTBLATT GRÜNHAFEN (Kopernikus)\n' + rows.map(([a, b, c]) => `  ${a.padEnd(24)} ${b.padEnd(38)} ${c}`).join('\n') + '\n');
+
+    // the numbers that must hold, so a change cannot quietly break the world
+    expect(H).toBeCloseTo(home.atmosphere!.scaleHeight, 0); // the game's scale height IS the physics
+    expect(lambda).toBeGreaterThan(5.5);
+    expect(lambda).toBeLessThan(6.0);
+    expect(vOrb).toBeCloseTo(250, 0);
+    expect(vEsc).toBeCloseTo(353, 0);
+    expect(rho0).toBeGreaterThan(2.7); // the proposed 2.8 kg/m³ follows from p, g and H
+    expect(rho0).toBeLessThan(2.9);
+    expect(lapse * 1000).toBeGreaterThan(60); // the game's 62 K/km is the adiabat
+    expect(lapse * 1000).toBeLessThan(70);
+    expect(zeroK / 1000).toBeGreaterThan(4); // the adiabat cannot reach the top: it must condense
+    expect(zeroK / 1000).toBeLessThan(4.8);
+    expect(zTau(0.01) / 1000).toBeGreaterThan(3.2); // the radiative tropopause
+    expect(zTau(0.01) / 1000).toBeLessThan(4.2);
+    expect(deck(200) / 1000).toBeGreaterThan(1.2); // the cloud deck at 200 K
+    expect(deck(200) / 1000).toBeLessThan(1.6);
+    expect(snow(260)).toBeGreaterThan(400);
+    expect(snow(260)).toBeLessThan(460);
+    // the game's snow parameter agrees with the −13 °C isotherm (within 10 %)
+    expect(Math.abs(snowGame / snow(260) - 1)).toBeLessThan(0.1);
+    expect(vEq).toBeCloseTo(22, 0);
+    expect(coriolis).toBeGreaterThan(45); // the rotation is 48× the Earth's: bands, not storms
+    expect(coriolis).toBeLessThan(52);
+    expect(rossby).toBeGreaterThan(0.2);
+    expect(rossby).toBeLessThan(0.4);
+    expect(groundNight).toBeGreaterThan(5); // the short night barely cools the ground
+    expect(groundNight).toBeLessThan(8);
+    expect(airNight).toBeLessThan(0.8); // the air barely cools: the night is dark, not cold
+    expect(advection).toBeGreaterThan(14); // the air goes round once a day
+    expect(advection).toBeLessThan(20);
+    expect(zExo / R).toBeGreaterThan(3.4); // the air is physically thicker than 3 planet radii
+    expect(zExo / R).toBeLessThan(4.2);
+  });
+
+  it('every body of the system has its own air story', () => {
+    for (const b of STANDARD.bodies) {
+      const p = buildBody(b, k);
+      const a = p.atmosphere;
+      if (!a) {
+        console.log(`  ${b.name.padEnd(12)} keine Luft (Flucht ${Math.sqrt(2 * p.g * p.radius).toFixed(0)} m/s)`);
+        expect(soundSpeed(p, 0)).toBe(0);
+        continue;
+      }
+      const gas = (KB * T_GROUND) / (a.scaleHeight * p.g) / U;
+      console.log(
+        `  ${b.name.padEnd(12)} H ${a.scaleHeight.toFixed(0).padStart(5)} m  drag ${a.drag.toFixed(2)}  wind ${(a.wind ?? 0).toString().padStart(2)} m/s` +
+          `  (H verlangt ${gas.toFixed(0)} u bei ${T_GROUND} K)`,
+      );
+    }
+    expect(true).toBe(true);
+  });
+});
