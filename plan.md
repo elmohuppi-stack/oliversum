@@ -1,6 +1,6 @@
 # Oliversum – Plan
 
-Stand: 8. Dezember 2026 (Version 0.6.48; am selben Tag um [1b](#ist), [13.9](#anfang), [13.10](#schwerluftuniversum), [13.11](#luftspiel) und die Fragen 28–36 erweitert – gebaut davon sind **Wind und die Geräusche anderer Flugkörper** (0.6.48), der Rest ist Entwurf –, dazu die Beschlüsse-Tabelle in [2](#entscheidungen)). Dieses Dokument hält fest, was entschieden ist, wie das Spiel aufgebaut wird und in welcher Reihenfolge es entsteht. Es wird mit jeder Ausbaustufe fortgeschrieben. Einzelheiten zu den Stufen stehen in `stufen/`, hier nur die Linie.
+Stand: 8. Dezember 2026 (Version 0.6.48; am selben Tag um [1b](#ist), [13.9](#anfang), [13.10](#schwerluftuniversum), [13.11](#luftspiel) und die Fragen 28–41 erweitert – gebaut davon sind **Wind und die Geräusche anderer Flugkörper** (0.6.48), der Rest ist Entwurf –, dazu die Beschlüsse-Tabelle in [2](#entscheidungen)). Dieses Dokument hält fest, was entschieden ist, wie das Spiel aufgebaut wird und in welcher Reihenfolge es entsteht. Es wird mit jeder Ausbaustufe fortgeschrieben. Einzelheiten zu den Stufen stehen in `stufen/`, hier nur die Linie.
 
 ## Inhalt
 
@@ -19,7 +19,7 @@ Stand: 8. Dezember 2026 (Version 0.6.48; am selben Tag um [1b](#ist), [13.9](#an
 - [10. Ausbaustufen](#stufen)
 - [11. Prüfen](#pruefen)
 - [12. Offene Fragen](#fragen)
-- [13. Weltenbau: Gesetze dieses Universums](#weltenbau) · [Licht](#licht) · [Sonne](#sonne) · [Zeit](#zeit) · [Leben](#leben) · [Gesellschaft](#gesellschaft) · [Luft](#luft) · [Klima](#klima) · [Schwerluft](#schwerluft) · [Anfang](#anfang) · [Schwerluft im Universum](#schwerluftuniversum) · [Luft im Spiel](#luftspiel) · [Luftschichten](#luftschichten)
+- [13. Weltenbau: Gesetze dieses Universums](#weltenbau) · [Licht](#licht) · [Sonne](#sonne) · [Zeit](#zeit) · [Leben](#leben) · [Gesellschaft](#gesellschaft) · [Luft](#luft) · [Klima](#klima) · [Schwerluft](#schwerluft) · [Anfang](#anfang) · [Schwerluft im Universum](#schwerluftuniversum) · [Luft im Spiel](#luftspiel) · [Luftschichten](#luftschichten) · [Luftchemie](#luftchemie)
 
 <a id="universum"></a>
 ## 0. Zuerst das Universum (Regel ab 8. Dezember 2026)
@@ -606,9 +606,11 @@ Jede Stufe bekommt vor dem Bauen einen eigenen, kurzen Plan.
 | 34 | Wie viel Wasserfläche hat Grünhafen? | **entschieden 8. Dezember 2026 (Vorschlag übernommen): 42 % Wasser**, `landBias` von 0,12 auf **−0,08** – „ein bisschen mehr Wasser“ für die Boote. Gemessen (Kopernikus, flächengewichtet, 200 000 Punkte): Land **294 km²**, größte Insel 181 km², dazu eine Nachbarinsel von 5 km², Meer −250 m, Gipfel 567 m (Schneegrenze 450 m bleibt darunter), Landeplatz 135 m und Startbahn trocken (mit `buildBody` geprüft). **Nicht als Artenverlust gezählt:** An Land sind es etwas weniger Arten, im Meer dafür deutlich mehr – Riffe und Schelfe tragen weit mehr, als ihre Fläche vermuten lässt ([13.4](#leben)). Folgen beim Bauen: Basis und Landeplatz rücken, Schnappschuss und Fernbilder neu, Spielstände mit gelandetem Schiff stehen anders. **Noch nicht gebaut** (eine Zeile in `src/systems/standard.ts` plus Schnappschuss) |
 | 35 | Gibt es die Schwerluft nur auf Grünhafen, und was ist mit einer Luft ohne sie? | **entschieden 8. Dezember 2026 (gerechnet, [13.10](#schwerluftuniversum)):** Das Gas ist **die Luft dieses Universums** – überall dort, wo Gestein ausgast und der Körper sie halten kann (sie kommt aus dem Zerfall schwerer Kerne, wie Radon mit 222 u). Eine Luft **ohne** sie kann auf diesen kleinen Körpern nicht bestehen: Stickstoff wäre in Tagen fort, erst ein Körper von ~90 km Radius hielte auch gewöhnliche Luft (keiner im System, keiner in den Planetengrößen des Spiels). Was es gibt: **kurzfristige Hüllen** (Dämmers Geysire, Glutsteins Verlust) und Mischungen, die je Körper anders sind (Fraktionierung, Geologie). **Offen:** Namen und Spielwerte der Mischungen (Spektrometer je Körper) und ob `check.ts` die Warnung „Gas unter 150 u“ bekommt. **Nachgerechnet am selben Tag (Frage des Spielers):** Gewöhnliche Luft ist doch möglich, wenn **Größe, Dichte und Kälte zusammenkommen** – ein Eisenkern von 10 km Radius bei 90 K (λ 15,7) oder schon 26 km Erddichte bei 288 K (λ 12,2); solche Körper gibt es nur draußen, und man erkennt sie am fehlenden 222-u-Signal ([13.10](#schwerluftuniversum)) |
 | 36 | Luft: was beim Durchsehen auffiel ([13.11](#luftspiel)) | **Stand 0.6.48:** (1) ✅ **Wind gebaut** – glattes Feld je Körper (8/12/6/14 m/s), stärker oben, Böen, wirkt auf Auftrieb, Widerstand und Mach, im HUD als „Wind x m/s“; (4) ✅ **Dämmers Hülle ist Staub** (entschieden 8. Dezember 2026), `drag` 0,15 bleibt. **Offen:** (2) **keine Temperatur je Körper** – Glutstein schallt wie Grünhafen, obwohl heiß; (3) **Luftatmung bei 1 gedeckelt** – Glutsteins 1,33 wirkt nur als Auftrieb/Widerstand |
-| 37 | Bei welcher Temperatur kondensiert das Schwerluftgas – und damit: wie hoch liegt die Wolkendecke? | **offen.** Vorschlag **200 K** → Wolkendecke in **1,3 km**, darunter die Troposphäre, darüber die strahlende Schicht ([13.12](#luftschichten)). Das ist die Tropopause dieses Planeten und zugleich die sichtbare Wolkenhöhe; eine zweite „Schneegrenze" für den ausgefrorenen Feststoff des Gases folgt daraus. Bei 150 K läge die Decke auf 2,2 km, bei 100 K auf 3,0 km |
-| 38 | Wie dick wird der Luftsaum gezeichnet? | **offen.** Physikalisch reicht die Luft bis **3,8 R** (Exobase bei 24 km), das Spiel schneidet bei 1 R ab und zeichnet den Saum bei 1,13 R. Vom All aus wäre Grünhafen ein weicher Ball; größer gezeichnet kostet es Nebel und Bild, kleiner gelassen ist es eine bewusste Stilisierung (Abschnitt 6) |
-| 39 | Bekommt der Wind Bänder statt Rauschen? | **offen.** Die Drehung ist schnell und die Troposphäre neutral, also gibt es **zonale Bänder** statt Stürmen ([13.12](#luftschichten)). Der Wind aus 0.6.48 ist glattes Rauschen; Bänder (Ost–West, rückwärts wegen der Anomalie, 8–15 m/s) wären physikalisch richtiger und für den Ballon schöner |
+| 37 | Bei welcher Temperatur kondensiert das Schwerluftgas – und damit: wie hoch liegt die Wolkendecke? | **entschieden 8. Dezember 2026 (Spieler): 200 K.** Vorschlag war → Wolkendecke in **1,3 km**, darunter die Troposphäre, darüber die strahlende Schicht ([13.12](#luftschichten)). Das ist die Tropopause dieses Planeten und zugleich die sichtbare Wolkenhöhe; eine zweite „Schneegrenze" für den ausgefrorenen Feststoff des Gases folgt daraus. Bei 150 K läge die Decke auf 2,2 km, bei 100 K auf 3,0 km |
+| 38 | Wie dick wird der Luftsaum gezeichnet? | **geklärt 8. Dezember 2026:** Die Exosphäre bis 3,8 R ist **unsichtbar** (Vakuum); sichtbar ist der Dunst bis 1–4 km über dem Grund, also **1,15–1,4 R**. Das Spiel zeichnet 1,13 R – etwas knapp. **Entscheidung: 1,25–1,4 R** (etwa 2 km Saum, Abschnitt 6) |
+| 39 | Bekommt der Wind Bänder statt Rauschen? | **entschieden 8. Dezember 2026 (Spieler): ja, Bänder.** Die Drehung ist schnell und die Troposphäre neutral, also gibt es **zonale Bänder** statt Stürmen ([13.12](#luftschichten)). Der Wind aus 0.6.48 ist glattes Rauschen; Bänder (Ost–West, rückwärts wegen der Anomalie, 8–15 m/s) wären physikalisch richtiger und für den Ballon schöner |
+| 40 | Atmosphären-Daten der anderen Körper richtigstellen | **beschlossen 8. Dezember 2026 (Spieler): Glutstein und Dünenkamm haben fast keine Luft, viel weniger als im Spiel** ([13.13](#luftchemie)). Vorschlag zum Umbau: **Dünenkamm** Skalenhöhe 1 870 m, `drag` 0,03 → **0,012**, Hülle = Staub; **Glutstein** Skalenhöhe 4 280 m (heiß!), `drag` 0,08 → **0,008**, Hülle = Asche, weit und dünn. Folge: Landen dort ist Raketenarbeit, das Fliegen ist wie über einem fast luftlosen Körper. Wird in einem eigenen Schritt gebaut (mit Schnappschuss und Messung) |
+| 41 | Gibt es stabile superschwere Kerne (Insel der Stabilität) in diesem Universum? | **entschieden 8. Dezember 2026 (Empfehlung, Spieler hat gefragt): nicht als Fundament.** Die Luft besteht aus **Molekülen** (13.13); die Kernphysik bleibt gewöhnlich. Als **späteren Fund** ist *ein* stabiles superschweres Nuklid in Spuren erlaubt – eine Wissenschaftskette, kein Weltmotor |
 
 <a id="weltenbau"></a>
 ## 13. Weltenbau: Gesetze dieses Universums
@@ -896,7 +898,7 @@ Frage des Spielers (8. Dezember 2026): Gibt es das schwere Gas (~220 u, [13.8](#
 
 **Was es stattdessen gibt: kurzfristige Hüllen.** Dämmers Dunst ist keine Luft, sondern eine Fontäne aus dem Inneren (wie bei Enceladus und Triton), und an Glutstein reißt die Luft oben ab. Beides sieht man vom Orbit: ein Schweif, ein Dunstmond, ein Verlust, der nie aufhört. Das sind Lockrufe und Messungen zugleich – ein Spektrometer zeigt dasselbe Gas, nur dünner und schneller.
 
-**Woher das Gas kommt (und warum es überall ist):** aus dem Gestein. Schwere, radioaktive Kerne zerfallen und geben schwere Gase ab – auf der Erde ist das **Radon mit 222 u**, fast genau die Masse unserer Schwerluft ([13.8](#schwerluft) hat es schon als Warnzeichen in Tälern). Ein kleiner, dichter, radioaktiver Körper gast es also reichlich aus; jeder Körper kann es haben, wenn er es nur halten kann. Deshalb ist die Schwerluft keine Eigenheit von Grünhafen, sondern **die Luft dieses Universums** – sie steht in jeder Atmosphäre, in unterschiedlicher Mischung.
+**Woher das Gas kommt (und warum es überall ist):** aus dem Gestein – aber **nicht aus radioaktivem Zerfall**. Die Luft besteht aus **schweren Molekülen** (Schwefel- und Kohlenstofffluoride, im Mittel ~220 u, [13.13](#luftchemie)), die Vulkane zusammen mit Schwefel und Fluorwasserstoff ausgasen. **Radon** (222 u) hat nur zufällig fast dieselbe Masse; es bleibt, was es ist – ein seltenes, radioaktives Spurengas und Warnzeichen in Tälern ([13.8](#schwerluft)). Jeder Körper kann solche schweren Moleküle ausgasen, wenn er Vulkane hat und sie halten kann. Deshalb ist die Schwerluft keine Eigenheit von Grünhafen, sondern **die Luft dieses Universums** – sie steht in jeder Atmosphäre, in unterschiedlicher Mischung.
 
 **Die Mischung unterscheidet sich trotzdem**, auf zweierlei Weise – beides ist Physik:
 
@@ -1028,7 +1030,7 @@ Durchgerechnet am 8. Dezember 2026 (Frage des Spielers). Zahlen für Kopernikus:
 
 **6. Stürme gibt es nicht, Bänder schon.** Die Drehung ist schnell (Ω = 3,49·10⁻³/s, Coriolis **48-mal** die Erde), bei 10 km und 20 m/s ist die Rossby-Zahl 0,29 – die Drehung bestimmt die Strömung. Aber eine Troposphäre auf der Adiabate ist **neutral**, und ein neutraler Luftraum kennt keine barokline Instabilität: keine Fronten, keine Tiefs. Was bleibt, sind **zonale Bänder** (Ost–West) wie bei den Gasriesen – bei rückwärts drehendem Grünhafen rückwärts. Der Wind aus 0.6.48 (8 m/s, glattes Rauschen) ist dafür eine erste Näherung; Bänder wären schöner (Frage 39).
 
-**7. Die Luft ist physikalisch dicker als der halbe Planet.** Die Exobase (wo die freie Weglänge H erreicht) liegt bei **24 km = 3,8 R**; das Spiel schneidet bei 1 R ab (6,35 km, dort sind noch 0,3 % Dichte, also 8 g/m³). Vom All aus wäre Grünhafen ein **weicher Ball mit großem Saum**, keine scharfe Kugel. Ob das Spiel den Saum größer zeichnet oder den Schnitt lässt, ist eine Bildentscheidung (Frage 38).
+**7. Sichtbar ist nur der Dunst, nicht die Exosphäre.** Die **Exobase** (wo die freie Weglänge H erreicht) liegt bei **24 km = 3,8 R** – aber dort ist die Luft so dünn, dass sie nichts streut: unsichtbar. Was man als Saum sieht, ist die Streuung bis etwa **1–2 Skalenhöhen** über dem Boden. Mit dem Chapman-Weg (√(2πRH) = 6,6 km) und einem Streuquerschnitt von 5·10⁻³⁰ bis 2·10⁻²⁹ m² wird der Saum bei **1–4 km über dem Boden unsichtbar**, also bei **1,15–1,4 R**. Das Spiel zeichnet 1,13 R (830 m) – dieselbe Größenordnung, nur etwas knapp. **Empfehlung: 1,25–1,4 R** (etwa 2 km Saum). Die „3,8 R“ sind echt, aber sie sind Vakuum.
 
 **8. Was das für die anderen Körper heißt:**
 
@@ -1041,3 +1043,46 @@ Durchgerechnet am 8. Dezember 2026 (Frage des Spielers). Zahlen für Kopernikus:
 | Frostkern, Kiesel | nichts |
 
 **Offen:** Kondensationstemperatur des Gases (= Höhe der Wolkendecke), wie dick der Luftsaum gezeichnet wird, ob der Wind Bänder bekommt (Fragen 37–39).
+
+<a id="luftchemie"></a>
+### 13.13 Woraus die Luft besteht: Moleküle statt neuer Kerne
+
+Frage des Spielers (8. Dezember 2026): Wenn das Gas 222 u schwer ist, ist es dann nicht Radon – und Radon ist radioaktiv (3,8 Tage Halbwertszeit)? Müssten dann nicht die Kerne anders funktionieren, oder gibt es eine ganze Klasse neuer Teilchen – und wenn es stabile superschwere Gase gibt, warum nicht auch superschwere Feststoffe? Dazu: Glutstein und Dünenkamm dürften kaum Luft haben, viel weniger als im Spiel.
+
+**Der Fehler zuerst: Ich hatte Radon als Quelle genannt.** Das war falsch gedacht. Richtig ist: Radon ist nur ein **Vergleich für die Masse** (222 u) und bleibt, was es ist – ein seltenes radioaktives Spurengas aus dem Zerfall von Uran und Thorium, ein Warnzeichen in Tälern ([13.8](#schwerluft)). Als Hauptgas wäre es nach Tagen weg.
+
+**Die Luft besteht aus Molekülen, nicht aus neuen Kernen.** 220 u sind mit gewöhnlichen Atomen leicht zu erreichen:
+
+| Molekül | Masse | gasförmig bei 288 K? | Bemerkung |
+|---|---|---|---|
+| SF₆ (Schwefelhexafluorid) | 146 u | ja (sublimiert 209 K) | berühmt inert, schwer, stark IR-aktiv |
+| XeF₄ | 207 u | ja (sublimiert 390 K) | Edelgasfluorid |
+| MoF₆ | 210 u | ja (siedet 307 K) | Übergangsmetallfluorid |
+| **C₄F₁₀** (Perfluorbutan) | 238 u | ja (siedet 271 K) | sehr stabil, ungiftig |
+| TeF₆ | 242 u | ja (siedet 507 K) | |
+| S₂F₁₀ (Dischwefeldecafluorid) | 254 u | knapp (siedet 302 K) | Schwefel und Fluor – beides Vulkangase |
+| WF₆ | 298 u | ja (siedet 290 K) | das schwerste bekannte Gas |
+
+**Empfehlung: Schwefel- und Kohlenstofffluoride, gemischt, im Mittel etwa 220 u.** Gründe: Vulkane geben genau das aus, was man dafür braucht (Schwefel, Fluorwasserstoff); SF₆ und Perfluorkohlenstoffe sind **chemisch fast inert** – die Luft wäre nicht ätzend, obwohl sie aus Fluor besteht; und sie hat starke Infrarotbanden, also die Eigenschaft, die für den kalten Gipfel gebraucht wird ([13.12](#luftschichten)). Ein Spektrometer sieht eine **S–F-Signatur**, und die Mischung hängt an der Geologie – das ist die Variation aus [13.10](#schwerluftuniversum).
+
+**Kosten, ehrlich gesagt:** Fluor ist im Universum selten (entsteht vor allem in AGB-Sternen, nicht in Supernovae). Eine fluorreiche Kruste ist also eine Besonderheit, aber keine Anomalie – sie erklärt sich über die Geschichte des Körpers (Anreicherung in einer kleinen, differentierten Kruste). Frische Vulkangase sind aggressiv (HF), der Ozean wäscht sie aus; das stabile Molekül bleibt.
+
+**Damit ist keine neue Kernphysik nötig.** Kein superschweres Isotop, keine Insel der Stabilität, keine neuen Teilchen – nur schwere Chemie.
+
+**Die beiden anderen Wege, und was sie kosten** (beide vom Spieler angedacht):
+
+- **Insel der Stabilität, real in diesem Universum.** Stabile superschwere Kerne (etwa um Z = 114–126, dort, wo sie in unserer Welt nur Minuten bis Jahre leben). Dann gäbe es wirklich superschwere Gase *und* Feststoffe (Dichten 30–40 t/m³), und die Luft wäre ein superschweres Edelgas mit 220 u. **Preis:** Das ist eine *grundlegende* Änderung der Kernphysik, mit Folgen für Kerne, Chemie (relativistische Effekte, unbekannte Bindungen), Geologie und Radioaktivität. Sie wäre die größte Anomalie des Spiels und müsste nach Regel [0](#universum) erklärt werden. **Empfehlung: nicht als Fundament.** Als *späterer Fund* ist sie reizvoll: **ein** stabiles superschweres Nuklid in Spuren im Gestein, das niemand einordnen kann – eine Wissenschaftskette, kein Weltmotor. Die Welt läuft weiter auf gewöhnlicher Physik, und die Ausnahme bleibt eine Ausnahme.
+- **Eine Klasse neuer Teilchen** (statt Kerne). **Empfehlung: nein.** Das ist das „Gott war es“ der Physik: Teilchen, die man frei erfinden kann, erklären alles und damit nichts. Sie dürfen als *Vermutung* in einem Text stehen, nie als Mechanik.
+
+**Und Glutstein und Dünenkamm haben fast keine Luft – der Spieler hat recht.** Mit einem einzigen Gas (222 u) und ihren Oberflächentemperaturen folgt:
+
+| Körper | Oberfläche | Skalenhöhe bei 222 u | λ | im Spiel heute | physikalisch richtig |
+|---|---|---|---|---|---|
+| Grünhafen | 288 K | 1 100 m | 5,8 | drag 0,06 | 0,3 bar, im Gleichgewicht (Wolkendecke 1,3 km) |
+| Dünenkamm | ~300 K | 1 870 m | 2,6 | drag 0,03 | **etwa 1 % von Grünhafen**, drag ~0,012; die Hülle ist Staub |
+| Glutstein | ~800 K | 4 280 m | **0,6** | drag 0,08 (**dicker als Grünhafen!**) | **Io-artige Exosphäre**, 10⁻⁵ bar; drag ~0,008; die Hülle ist Asche und reicht weit (H ist groß, der Druck winzig) |
+| Dämmer | ~90 K | Staub, keine Gasschichtung | – | drag 0,15 | Staub (entschieden), Staub-Skalenhöhe ~0,9 km bleibt |
+
+**Merksatz:** In diesem System hat **nur Grünhafen Luft**. Die anderen haben Staub und Asche – ihre Hüllen sehen aus wie Luft, sind aber keine. Damit wird auch das Landen dort zu reiner Raketenarbeit, was [Abschnitt 5](#schiff) ohnehin wollte, und die „dicke Luft“ auf Glutstein ist ein **Datenfehler, der beim Umbau verschwindet** (Frage 40).
+
+**Was das für die Kernfrage bedeutet:** Ich würde die Luft auf **Moleküle** stellen (13.13) und die Kernphysik in Ruhe lassen. Dann bleibt das Universum eines, das man nachrechnen kann – mit wenigen Anomalien (rückwärts drehender Planet, Sonne ohne Fusion), die jeweils eine Erklärung haben.
