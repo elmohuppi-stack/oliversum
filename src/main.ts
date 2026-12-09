@@ -21,7 +21,7 @@ import { coast } from './orbit/warp';
 import { burnLeft, plan, type ManeuverNode, type Plan } from './orbit/maneuver';
 import { bodyTarget, craftTarget, stationTarget, type Target } from './orbit/target';
 import { airDensity } from './physics/gravity';
-import { machOf, SOUND_GROUND, soundSpeed } from './physics/sound';
+import { airTemperature, machOf, SOUND_GROUND, soundSpeed } from './physics/sound';
 import { groundRadius, seaRadius, surfaceRadius } from './physics/ground';
 import { carry, northOf, surfaceVel, toBody, toFixed, turning } from './physics/spin';
 import { FIRST_CREW, FIRST_PILOT, loadStore, makeSave, parseSave, restoreShip, restoreWalker, writeStore, type SaveGame, type SavedCrew } from './save';
@@ -2319,6 +2319,9 @@ async function start() {
     const stall = ship.stalled && air > 0.05 && ship.mode === 'flight' && !ship.touching && surfaceVel(planet, ship.pos, ship.vel, overGround).length() > 15;
     // the wind the ship feels (13.11): the speed over the ground is vel, the speed through the air airVel
     const windSpeed = windTmp.copy(ship.vel).sub(ship.airVel).length();
+    // the temperature of the air the ship is in (9.12.2026, plan 13.12)
+    const shipAlt = ship.pos.length() - planet.radius - (planet.seaLevel ?? 0);
+    const airT = planet.atmosphere && shipAlt <= planet.atmosphere.top ? airTemperature(planet, Math.max(0, shipAlt)) : null;
     const shipDist = astro ? nearestCraft().d : 0;
     hud.setStatus([
       astro && shipDist === Infinity ? 'Kein Schiff in der Nähe' : astro ? `Schiff ${shipDist < 10000 ? `${shipDist.toFixed(0)} m` : `${(shipDist / 1000).toFixed(1)} km`}${shipDist <= ASTRONAUT.reach ? ` · ${keyName(b.board)} einsteigen` : ''}` : '',
@@ -2327,6 +2330,7 @@ async function start() {
       warp ? `Zeitraffer ${WARP[warp]}×` : phys > 1 ? `Zeitraffer ${phys}× · Physik` : '',
       stall ? 'Strömungsabriss' : '',
       !astro && windSpeed > 0.5 ? `Wind ${windSpeed.toFixed(0)} m/s` : '',
+      !astro && airT !== null ? `${(airT - 273.15).toFixed(0)} °C` : '',
       aligning ? 'Ausrichten aufs Manöver' : '',
       nodeMsg,
     ].filter(Boolean).join(' · '));

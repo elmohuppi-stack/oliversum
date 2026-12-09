@@ -21,6 +21,7 @@
   .hp { position: absolute; padding: 8px 12px; }
   .hp .k { font-size: 10px; opacity: .7; }
   .hp .v { font-size: 19px; font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .hp .v.sub { font-size: 12px; opacity: .8; margin-top: 3px; }
   #hR { position: absolute; right: 18px; top: 18px; display: grid; gap: 8px; text-align: right; min-width: 290px; white-space: nowrap; }
   #hR .hp { position: relative; }
   #hShip { left: 18px; bottom: 18px; width: 250px; }
@@ -346,7 +347,7 @@
 
 <div id="hud">
   <div id="hR">
-    <div class="hp"><div class="k" id="hAltK">Höhe über Grund</div><div class="v" id="hAlt">0 m</div></div>
+    <div class="hp"><div class="k" id="hAltK">Höhe über Grund</div><div class="v" id="hAlt">0 m</div><div class="v sub" id="hPress">–</div></div>
     <div class="hp"><div class="k">Geschwindigkeit · waagerecht</div><div class="v"><span id="hSpd">0.0 m/s</span> · <span id="hHs">0.0</span></div></div>
     <div class="hp"><div class="k" id="hApPeK">Apoapsis · Periapsis</div><div class="v" id="hApPe">–</div></div>
   </div>

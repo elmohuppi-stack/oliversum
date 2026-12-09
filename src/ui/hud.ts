@@ -2,6 +2,7 @@
 import { PerspectiveCamera, Vector3 } from 'three';
 import { deltaV, lightness } from '../ship/fuel';
 import { machOf } from '../physics/sound';
+import { airPressure } from '../physics/gravity';
 import { orbitFromState } from '../orbit/kepler';
 import { HULL_MAX, type Mode, type ShipState } from '../ship/flight';
 import type { ShipSpec } from '../ship/spec';
@@ -48,6 +49,8 @@ export interface FootHud {
 export const MODE_NAME: Record<Mode, string> = { landed: 'Gelandet', hover: 'Schweben', flight: 'Flug', full: 'Ganzkontrolle' };
 
 export const fmtDist = (m: number) => (Math.abs(m) >= 10000 ? `${(m / 1000).toFixed(1)} km` : `${Math.round(m)} m`);
+/** pressure for the HUD: bar, mbar or Pa, whichever reads best (9.12.2026) */
+export const fmtPress = (pa: number) => (pa <= 0 ? '–' : pa >= 10000 ? `${(pa / 1e5).toFixed(2)} bar` : pa >= 100 ? `${Math.round(pa / 100)} mbar` : `${pa.toFixed(1)} Pa`);
 
 export class Hud {
   private mode = $('hMode');
@@ -57,6 +60,7 @@ export class Hud {
   private hs = $('hHs');
   private apPe = $('hApPe');
   private altK = $('hAltK');
+  private press = $('hPress');
   private apPeK = $('hApPeK');
   private tgtPanel = $('nTgt');
   private tgtName = $('nTName');
@@ -219,7 +223,10 @@ export class Hud {
     // one hint per line in the fold-out box
     this.keys.textContent = hint.split(' · ').join('\n');
     this.altK.textContent = p.star ? 'Abstand zur Sonne' : 'Höhe über Grund';
-    this.alt.textContent = fmtDist(Math.max(0, foot ? foot.altitude : s.altitude - spec.groundOffset));
+    const airAlt = Math.max(0, foot ? foot.altitude : s.altitude - spec.groundOffset);
+    this.alt.textContent = fmtDist(airAlt);
+    // the world's pressure next to the altitude (9.12.2026): only where the body's data knows one
+    this.press.textContent = p.star || !p.atmosphere || !p.atmosphere.p0 ? '–' : fmtPress(airPressure(p, airAlt));
     this.apPeK.textContent = `Bahn um ${p.name} · Apo · Peri`;
     if (target) {
       const c = target.closing;

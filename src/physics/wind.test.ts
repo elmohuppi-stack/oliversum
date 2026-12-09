@@ -4,7 +4,7 @@
 import { describe, expect, it } from 'vitest';
 import { Vector3 } from 'three';
 import { standardSystem } from '../systems/standard';
-import { windAt } from './wind';
+import { heightFactor, JET, windAt } from './wind';
 
 const sys = standardSystem('kopernikus');
 const body = (id: string) => sys.bodies.find((b) => b.def.id === id)!.def;
@@ -50,7 +50,7 @@ describe('wind', () => {
     expect(flips).toBeGreaterThanOrEqual(2);
   });
 
-  it('is smooth, bounded by the body wind, and stronger with height', () => {
+  it('is smooth, bounded by the body wind, and a jet with height', () => {
     const p = body('home');
     const a = over(p, new Vector3(1, 0, 0), 200);
     const b = over(p, new Vector3(1, 0, 0), 200).add(new Vector3(0, 20, 0));
@@ -66,6 +66,22 @@ describe('wind', () => {
       return sum / 12;
     };
     expect(avg(high)).toBeGreaterThan(avg(low) * 1.3);
+  });
+
+  it('is a jet: 55 % at the ground, 130 % at the core, 85 % at the top', () => {
+    const top = 6349;
+    expect(heightFactor(0, top)).toBeCloseTo(0.55, 2);
+    expect(heightFactor(JET * top, top)).toBeCloseTo(1.3, 2);
+    expect(heightFactor(top, top)).toBeCloseTo(0.85, 2);
+    // up to the core it grows, above it falls again
+    expect(heightFactor(0.5 * JET * top, top)).toBeGreaterThan(heightFactor(0, top));
+    expect(heightFactor(0.5 * (1 + JET) * top, top)).toBeLessThan(heightFactor(JET * top, top));
+    // and it never leaves the band
+    for (let a = 0; a <= top; a += 137) {
+      const f = heightFactor(a, top);
+      expect(f).toBeGreaterThan(0.5);
+      expect(f).toBeLessThan(1.35);
+    }
   });
 
   it('gusts with time and is the same on every start', () => {

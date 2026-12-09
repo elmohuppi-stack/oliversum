@@ -14,3 +14,13 @@ export function airDensity(p: PlanetDef, altitude: number): number {
   if (!a || altitude > a.top) return 0;
   return Math.exp(-Math.max(0, altitude) / a.scaleHeight);
 }
+
+/** the pressure at sea level if a body does not say otherwise, Pa: 0.3 bar (plan 13.12) */
+export const P_SEA = 30_000;
+
+/** air pressure at an altitude over sea level, Pa: the same exp(-h/H) as the density; 0 without air or above it */
+export function airPressure(p: PlanetDef, altitude: number): number {
+  const a = p.atmosphere;
+  if (!a || altitude > a.top) return 0;
+  return (a.p0 ?? P_SEA) * Math.exp(-Math.max(0, altitude) / a.scaleHeight);
+}

@@ -29,8 +29,20 @@ function fieldsOf(p: PlanetDef): Fields {
   return f;
 }
 
-/** the strength of the wind at the ground as a share of the body's wind: 55 %, growing to 130 % near the top */
-const heightFactor = (alt: number, top: number) => 0.55 + 0.75 * Math.min(1, Math.max(0, alt) / Math.max(1, 0.7 * top));
+/** where the jet core sits, as a share of the air's top: about 2.9 km on Grünhafen (9.12.2026, plan 13.12) */
+export const JET = 0.45;
+
+/**
+ * The strength of the wind as a share of the body's wind: 55 % at the ground, 130 % at the jet core, 85 % at the
+ * top. A jet, not a monotonic increase: the air is fast where the bands squeeze it, and slower again above the
+ * clouds and at the ground. Smooth at the core (the slope is 0 there from both sides).
+ */
+export function heightFactor(alt: number, top: number): number {
+  const x = Math.min(1, Math.max(0, alt) / Math.max(1, top));
+  return x <= JET
+    ? 0.55 + 0.75 * Math.sin((Math.PI * x) / (2 * JET))
+    : 1.3 - 0.45 * Math.sin((Math.PI * (x - JET)) / (2 * (1 - JET)));
+}
 /** how many bands from pole to pole (about two per hemisphere, as on the gas giants) */
 /** how many bands from pole to pole; the cloud deck uses the same number so clouds sit on the jets */
 export const BANDS = 2.1;
