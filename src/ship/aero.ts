@@ -2,7 +2,8 @@
 // to a stall, then collapses to what a flat plate gives. Drag after the idea of KSP's drag cubes: each
 // ship axis has its own drag area (the nose is slim, the belly is a wall), weighted by how much the air
 // comes from that side. Air also turns the ship into the wind (fins, wings behind the centre of mass)
-// and damps its spin. The planets do not turn, so the air stands still in the planet frame.
+// and damps its spin. The air stands still in the planet frame (it turns with the ground, so there is no wind:
+// plan 13.11, point 1).
 // Ship frame: +Z forward, +Y up, +X left. Pure: no DOM, no WebGL.
 import { Quaternion, Vector3 } from 'three';
 

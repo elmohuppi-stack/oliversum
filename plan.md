@@ -1,6 +1,6 @@
 # Oliversum – Plan
 
-Stand: 8. Dezember 2026 (Version 0.6.47; am selben Tag um [1b](#ist), [13.9](#anfang), [13.10](#schwerluftuniversum) und die Fragen 28–35 erweitert, dazu die Beschlüsse-Tabelle in [2](#entscheidungen) – gebaut ist davon noch nichts). Dieses Dokument hält fest, was entschieden ist, wie das Spiel aufgebaut wird und in welcher Reihenfolge es entsteht. Es wird mit jeder Ausbaustufe fortgeschrieben. Einzelheiten zu den Stufen stehen in `stufen/`, hier nur die Linie.
+Stand: 8. Dezember 2026 (Version 0.6.47; am selben Tag um [1b](#ist), [13.9](#anfang), [13.10](#schwerluftuniversum), [13.11](#luftspiel) und die Fragen 28–36 erweitert, dazu die Beschlüsse-Tabelle in [2](#entscheidungen) – gebaut ist davon noch nichts). Dieses Dokument hält fest, was entschieden ist, wie das Spiel aufgebaut wird und in welcher Reihenfolge es entsteht. Es wird mit jeder Ausbaustufe fortgeschrieben. Einzelheiten zu den Stufen stehen in `stufen/`, hier nur die Linie.
 
 ## Inhalt
 
@@ -18,7 +18,7 @@ Stand: 8. Dezember 2026 (Version 0.6.47; am selben Tag um [1b](#ist), [13.9](#an
 - [10. Ausbaustufen](#stufen)
 - [11. Prüfen](#pruefen)
 - [12. Offene Fragen](#fragen)
-- [13. Weltenbau: Gesetze dieses Universums](#weltenbau) · [Licht](#licht) · [Sonne](#sonne) · [Zeit](#zeit) · [Leben](#leben) · [Gesellschaft](#gesellschaft) · [Luft](#luft) · [Klima](#klima) · [Schwerluft](#schwerluft) · [Anfang](#anfang) · [Schwerluft im Universum](#schwerluftuniversum)
+- [13. Weltenbau: Gesetze dieses Universums](#weltenbau) · [Licht](#licht) · [Sonne](#sonne) · [Zeit](#zeit) · [Leben](#leben) · [Gesellschaft](#gesellschaft) · [Luft](#luft) · [Klima](#klima) · [Schwerluft](#schwerluft) · [Anfang](#anfang) · [Schwerluft im Universum](#schwerluftuniversum) · [Luft im Spiel](#luftspiel)
 
 <a id="idee"></a>
 ## 1. Idee
@@ -290,7 +290,7 @@ Stand 0.6.20 (Grünhafen 9,81 m/s²; die Flüge gerechnet ohne den Ebenenwechsel
 - **Was die Zahlen zeigen:**
   - *Der Transfer selbst kostet fast nichts* (10–28 m/s), weil die Planeten langsam um die Sonne laufen. Über 90 % gehen für Starten und Landen drauf. Meisterschaft der Bahnen zeigt sich hier also vor allem in der **Zeit** (sparsam in 26 Minuten oder doppelter Treibstoff in 2 Minuten), weniger im Treibstoff. Das ist eine andere Art von Meisterschaft als in KSP.
   - *Ein Tank von etwa 450 m/s* reichte mit guter Bahn gerade zu einem Nachbarplaneten, aber nicht zurück. Der Rückweg müsste an einer Station oder durch Sammeln nachgetankt werden. Nur eine Rechengröße, keine Festlegung.
-  - *Schweben mit Raketenschub frisst den Tank:* Auf Grünhafen kostet eine Minute Schweben etwa 540 m/s.
+  - *Schweben mit Raketenschub frisst den Tank:* Auf Grünhafen kostet eine Minute Schweben rund 590 m/s (nachgerechnet am 8. Dezember 2026, [13.11](#luftspiel); im Plan stand vorher 540).
 - **Lösung fürs Schweben: Propeller-Modus.** Die Triebwerke haben einen VTOL-Propellermodus, der sich wie ein Düsentriebwerk an der Luft abstützt und deshalb viel weniger Treibstoff verbraucht. Er funktioniert nur in der Atmosphäre. Luftatmende Antriebe sind in Wirklichkeit etwa zehnmal sparsamer als Raketen. Folge: Landen ohne Atmosphäre (Frostkern, Monde, Asteroiden) wird teuer und anspruchsvoll, und das ist gewollt.
 - **Masse statt Beschleunigung** (gebaut am 7. Dezember 2026, vor dem Treibstoff): Die Spec in `src/ship/spec.ts` rechnet mit echter Masse, Schub und Verbrauch statt mit Beschleunigungen. Das braucht die Raketengleichung und später Module, die das Schiff schwerer machen.
 - **Module:** Zuerst der Falke mit austauschbaren Modulen (Tanks, Triebwerke, Propeller-Modus, Scanner). Das Schiff bleibt immer starr. Masse, Schwerpunkt und Trägheit werden aber gleich als Summe der Teile gerechnet und der Schub greift an der Position des Triebwerks an. Das ergibt echtes KSP-Gefühl (Schub am Schwerpunkt vorbei dreht das Schiff) ohne Physik-Bibliothek, und freier Schiffbau aus Teilen wird vor allem Editor-Arbeit. Andocken und abgeworfene Stufen brauchen mehrere Körper und sind ein eigener Schritt.
@@ -486,7 +486,7 @@ Jede Stufe bekommt vor dem Bauen einen eigenen, kurzen Plan.
    2. **D. Kleine Wünsche:** bis auf **Ziel durch Klick auf den Körper** erledigt (Glanz 0.6.41, Weltraumhafen 0.6.43/0.6.44, Flammenfarben 0.6.44, Symbole auf der Karte 0.6.45, Schall in schwerer Luft 0.6.47).
    3. **Erkundungs-Test** ([stufen/erkundung.md](stufen/erkundung.md)) vor E statt hinter den Modulen (Frage 27): Die Seele des Spiels ist die Neugier ([1a](#seele)), aber bis heute zieht wenig den Spieler irgendwohin. Der Namensgeber-Modus (0.6.46) ist dafür der erste Schritt und schon gebaut. **Das erste Instrument ist das Notizbuch des Astronauten**, kein fest eingebautes Modul: billiger zu bauen, näher an der Sache – und mit dem **Falken** gut zu erproben (der Falke bleibt vorerst das Startfahrzeug, siehe 6.).
    4. **E. Welt, gekürzt** (Frage 26): vor Stufe 7 nur Planetenschein und Wolken als Schicht (der Namensgeber-Modus ist mit 0.6.46 fertig). Kollision mit Bäumen und Steinen, äußere Planeten und Refraktion sind je eine größere Arbeit und kommen nach einem Umzug, sonst wird doppelt gebaut.
-   5. **Die langsame Zeit** (entschieden 8. Dezember 2026, Wunsch des Spielers; [Abschnitt 5](#schiff), [1b](#ist)): **zuerst mehr Wasser** (Frage 34 entschieden: `landBias` −0,08, dann 42 % Wasser und 294 km² Land; Schnappschuss neu), dann **Parkplatz und Auto** (am wenigsten Arbeit, zeigt am meisten), dann **Ballonfeld und Ballon**, dann **Hafen und Boot**, dann das **Frühflugzeug**. Dazu eine Fahrzeugliste und ein Zeitraffer für Wege (Frage 33). Das ist die Outer-Wilds-Arbeit: derselbe Planet, aber groß, langsam und messbar – und die erste Messkette wird damit ohne Raumschiff möglich.
+   5. **Die langsame Zeit** (entschieden 8. Dezember 2026, Wunsch des Spielers; [Abschnitt 5](#schiff), [1b](#ist)): **zuerst mehr Wasser** (Frage 34 entschieden: `landBias` −0,08, dann 42 % Wasser und 294 km² Land; Schnappschuss neu), dann **Parkplatz und Auto** (am wenigsten Arbeit, zeigt am meisten), dann **Ballonfeld und Ballon** – **vor dem Ballon muss der Wind gebaut werden** ([13.11](#luftspiel) Punkt 1: heute steht die Luft still, ein Ballon triebe nirgendwohin) –, dann **Hafen und Boot**, dann das **Frühflugzeug**. Dazu eine Fahrzeugliste und ein Zeitraffer für Wege (Frage 33). Das ist die Outer-Wilds-Arbeit: derselbe Planet, aber groß, langsam und messbar – und die erste Messkette wird damit ohne Raumschiff möglich.
    6. **Stufe 7, Module – und damit der Weg zum Schiffbau und zu den Raketen** (entschieden 8. Dezember 2026, [Abschnitt 5](#schiff), [1b](#ist)): erst Module am Falken (Tanks, Triebwerke, Sitze, Instrumente), dann der Hangar, in dem der Spieler seine Schiffe selbst baut, wie in KSP, aber mit der ehrlichen Physik dieser Welt. Kein Kolonisieren. Raketen und Raketensessel erst hier (Frage 32).
    7. **Der Anfang: Hüpfer und Notizbuch** (gedacht 8. Dezember 2026, **zurückgestellt**, kommt nach 5 und 6): Der starke Falke bleibt vorerst das Startfahrzeug, weil man mit ihm die anderen Körper gut erprobt; die Kapsel mit Feuerwerk ist der letzte Schritt der langsamen Zeit, nicht ihr erster ([13.9](#anfang), [Abschnitt 5](#huepfer), Frage 28).
    - **Nebenbei, nur wenn nötig:** Ferne Fahrzeuge nur auf der Bahn rechnen (C, noch offen), erst wenn die Messung oder das Spiel es zeigt.
@@ -587,6 +587,7 @@ Jede Stufe bekommt vor dem Bauen einen eigenen, kurzen Plan.
 | 33 | Wie wird die langsame Zeit nicht langweilig? | **entschieden 8. Dezember 2026: Auto, Boot, Ballon und Frühflugzeug gehören dazu, mit Parkplatz, Hafen und Ballonfeld am Weltraumcenter** ([1b](#ist), [Abschnitt 5](#schiff)). **Offen:** die Startwerte (Auto 15 m/s, Boot 6, Ballon 3 steigend, Frühflugzeug 35), ob es einen **Zeitraffer für Wege** gibt (heute nur im Stand und fürs Schiff; einmal um die größte Insel sind mit dem Boot gut zwei Stunden), ob die Insel **Wege und Anleger** bekommt, die man anfährt, und in welcher Reihenfolge gebaut wird (Vorschlag: Auto zuerst, Ballon zweitens) |
 | 34 | Wie viel Wasserfläche hat Grünhafen? | **entschieden 8. Dezember 2026 (Vorschlag übernommen): 42 % Wasser**, `landBias` von 0,12 auf **−0,08** – „ein bisschen mehr Wasser“ für die Boote. Gemessen (Kopernikus, flächengewichtet, 200 000 Punkte): Land **294 km²**, größte Insel 181 km², dazu eine Nachbarinsel von 5 km², Meer −250 m, Gipfel 567 m (Schneegrenze 450 m bleibt darunter), Landeplatz 135 m und Startbahn trocken (mit `buildBody` geprüft). **Nicht als Artenverlust gezählt:** An Land sind es etwas weniger Arten, im Meer dafür deutlich mehr – Riffe und Schelfe tragen weit mehr, als ihre Fläche vermuten lässt ([13.4](#leben)). Folgen beim Bauen: Basis und Landeplatz rücken, Schnappschuss und Fernbilder neu, Spielstände mit gelandetem Schiff stehen anders. **Noch nicht gebaut** (eine Zeile in `src/systems/standard.ts` plus Schnappschuss) |
 | 35 | Gibt es die Schwerluft nur auf Grünhafen, und was ist mit einer Luft ohne sie? | **entschieden 8. Dezember 2026 (gerechnet, [13.10](#schwerluftuniversum)):** Das Gas ist **die Luft dieses Universums** – überall dort, wo Gestein ausgast und der Körper sie halten kann (sie kommt aus dem Zerfall schwerer Kerne, wie Radon mit 222 u). Eine Luft **ohne** sie kann auf diesen kleinen Körpern nicht bestehen: Stickstoff wäre in Tagen fort, erst ein Körper von ~90 km Radius hielte auch gewöhnliche Luft (keiner im System, keiner in den Planetengrößen des Spiels). Was es gibt: **kurzfristige Hüllen** (Dämmers Geysire, Glutsteins Verlust) und Mischungen, die je Körper anders sind (Fraktionierung, Geologie). **Offen:** Namen und Spielwerte der Mischungen (Spektrometer je Körper) und ob `check.ts` die Warnung „Gas unter 150 u“ bekommt. **Nachgerechnet am selben Tag (Frage des Spielers):** Gewöhnliche Luft ist doch möglich, wenn **Größe, Dichte und Kälte zusammenkommen** – ein Eisenkern von 10 km Radius bei 90 K (λ 15,7) oder schon 26 km Erddichte bei 288 K (λ 12,2); solche Körper gibt es nur draußen, und man erkennt sie am fehlenden 222-u-Signal ([13.10](#schwerluftuniversum)) |
+| 36 | Luft: vier Lücken, die beim Durchsehen auffielen ([13.11](#luftspiel)) | **offen:** (1) **Wind fehlt** – die Luft steht still, für Ballon, Wolken und Wetter muss er gebaut werden; (2) **keine Temperatur je Körper** – Glutstein schallt wie Grünhafen, obwohl heiß; (3) **Luftatmung bei 1 gedeckelt** – Glutsteins 1,33 wirkt nur als Auftrieb/Widerstand; (4) **Dämmers Luft** – der Code gibt ihr die dickste Luft (2,50), [13.10](#schwerluftuniversum) sagt, sie könne keine halten (Flucht 69 m/s): `drag` senken **oder** den Dunst als Staub erklären. Alle vier sind klein, aber sie trennen „fühlt sich richtig an“ von „ist gerechnet“ |
 
 <a id="weltenbau"></a>
 ## 13. Weltenbau: Gesetze dieses Universums
@@ -920,6 +921,53 @@ Daraus folgt:
 | Wasser | 18 u | 373 K | 10,1 – entkommt trotzdem (und friert aus) |
 
 Also: Eine sehr kalte Welt mit gewöhnlicher Luft wäre kein Erden-, sondern ein **Titan**: dicke Stickstoffluft mit Methan, darunter Methanseen, CO₂ als Eis am Boden, kein Wasser in der Luft. Eine **Kohlendioxid**-Welt müsste dagegen wärmer sein (über 195 K), und dann braucht sie mehr Größe oder Dichte: 16 km mit 10 500 kg/m³ halten CO₂ bei 250 K gerade (λ 16). Beides sind echte Orte, beide sind trocken, und **keiner** ist ohne Leben atembar.
+
+**Gemerkte Idee (8. Dezember 2026):** Solche Körper gehören nicht ins Heimatsystem, aber sie sind ein guter Baustein für **andere Sternensysteme** – als Ziel der Inseln ([Fragen 3 und 4](#fragen)) oder als äußerer Planet ([Frage 7](#fragen)). Dort wären sie der Beweis, dass die Regel gilt und eine Ausnahme kennt.
+
+<a id="luftspiel"></a>
+### 13.11 Was von der Luft im Spiel steckt – und was nur Welt ist
+
+Durchgesehen am 8. Dezember 2026 (Frage des Spielers): Code gegen Weltenbau, in drei Stufen des Wissens – **sicher** (gebaut und getestet), **weniger sicher** (entschieden, Zahlen sind Startwerte), **offen** (nicht entschieden oder im Spiel nicht vorhanden).
+
+**Die Luft im Code, Körper für Körper** (Kopernikus, `src/systems/standard.ts` und `src/ship/flight.ts`):
+
+| Körper | Skalenhöhe | Luft bis | `drag` | Luftfaktor | Luftatmung | Abriss | Sinken Bauch / Nase |
+|---|---|---|---|---|---|---|---|
+| Grünhafen | 1 099 m | 6,35 km | 0,06 | 1,00 | ganz | ~56 m/s | 63 / 381 m/s |
+| Glutstein | 733 m | 3,42 km | 0,08 | 1,33 | ganz (gedeckelt) | ~48 m/s | 55 / 330 m/s |
+| Dünenkamm | 855 m | 3,91 km | 0,03 | 0,50 | halb (Isp 922) | ~79 m/s | 89 / 539 m/s |
+| Dämmer | 928 m | 2,69 km | 0,15 | 2,50 | ganz (gedeckelt) | ~35 m/s | 40 / 241 m/s |
+| Frostkern, Kiesel, Brocken | – | – | 0 | 0 | – | kein Auftrieb | kein Widerstand |
+
+Der Luftfaktor ist die einzige Größe, die zwischen den Körpern wirkt: `air = Dichte(relativ) · drag / 0,06` (0,06 ist Grünhafens Wert). Auftrieb, Widerstand, Luftatmung und der Klang hängen daran; die **absolute** Dichte steht nirgends im Code.
+
+**Sicher (gebaut und getestet):**
+
+- **Dichte fällt exponentiell** mit der Skalenhöhe, über `top` ist sie null (0,3 % übrig, dann hart zu).
+- **Schall 120 m/s** am Boden, mit der Höhe langsamer (62 K je km, Deckel bei 80 K), ohne Luft null (`sound.ts`, mit Test). Mach 1 also bei 120 m/s: der Falke ist über dem Grund **fast immer im Überschall**.
+- **Mach-Widerstand** (bis 0,85 unverändert, 1,6 bei Mach 1, 1,25 ab Mach 2), **Knall mit Laufzeit**, **Stoßkegel**, **„Mach“ im HUD** (0.6.47).
+- **Auftrieb und Widerstand** aus dem KSP-Würfel: Abriss bei 16°, Nase schlank (0,03), Bauch eine Wand (1,1), induzierter Widerstand; Endgeschwindigkeit Bauch voran 63 m/s, Nase voran 381 m/s – beides aus dem Modell nachgerechnet und stimmig.
+- **Luftatmung** 10× sparsamer (Isp 507 → 5 070), Anteil = Luftfaktor, gedeckelt bei 1.
+- **Treibstoff:** voll 14 660 kg, leer 10 000 kg, **Δv 1 902 m/s** (nachgerechnet aus Isp 507).
+- **Schweben** kostet **rund 590 m/s Δv je Minute** (1 637 kg Treibstoff; mit Luftatmung dieselben 590 m/s, aber 10× mehr Δv im Tank, also 10× länger). Im Plan stand 540 – nachgerechnet sind es 590.
+- **Frostkern hat keine Luft:** kein Auftrieb, kein Widerstand, kein Schall, kein Luftatmen – Landen dort ist reine Raketenarbeit.
+
+**Weniger sicher** (entschieden, aber Startwerte): Druck und Dichte der Luft (Vorschlag 0,3 bar, ρ 2,8 kg/m³ – **nicht im Code**), die Skalenhöhen je Körper (450/300/350/380 m bei „Groß“), die `drag`-Werte (0,03–0,15), der O₂-Anteil, die Gasmischungen, die Oberschichttemperaturen, die Winde.
+
+**Offen oder falsch im Code** (gefunden beim Durchsehen):
+
+1. **Kein Wind.** `aero.ts` rechnet in einem luftruhigen System (der Kommentar dort ist veraltet: „The planets do not turn“ – sie drehen sich seit 0.6.21). Es gibt keine Böen, keine Thermik, keinen Höhenwind. **Für den Ballon und die Wolken muss Wind erst gebaut werden**, sonst treibt ein Ballon nirgendwohin.
+2. **Keine Temperatur je Körper.** `airTemperature` gilt überall gleich (288 K am Boden), also schallt Glutstein wie Grünhafen – obwohl heiße Luft schneller schallt (c ~ √T). Entweder bekommt jeder Körper eine Bodentemperatur, oder es bleibt bewusst gleich (dann 13.6 anpassen).
+3. **Luftatmung ist bei 1 gedeckelt.** Glutsteins Luftfaktor 1,33 wirkt nur als **mehr Auftrieb und mehr Widerstand**, nicht als bessere Luftatmung. Gewollt? Wenn ja, gehört es in 13.10; wenn nein, muss die Deckelung weg.
+4. **Dämmer widerspricht 13.10.** Der Code gibt Dämmer die **dickste** Luft (Faktor 2,50) – 13.10 sagt, sie könne keine stabile Luft halten (Fluchtgeschwindigkeit 69 m/s, die Luft wäre schneller). Zwei Wege: `drag` auf etwa 0,05 senken (dann ist der Dunst nur Bild) **oder** den Dunst als **Staub und Asche** erklären – Staub entkommt nicht nach Jeans und bremst wirklich; dann bleibt 13.10 richtig, und das Fliegen bleibt zäh.
+5. **Die Daten folgen der Fraktionierung** (schöner Befund): Aus Skalenhöhe und Schwerkraft folgt bei 288 K eine Gasmasse von **222 u** für Grünhafen, **467 u** für Glutstein und **467 u** für Dünenkamm – genau die Reihenfolge „je kleiner, desto schwerer die Luft“ aus 13.10. (Dieselben Zahlen ergeben sich mit 222 u über einer 137 K kalten Oberschicht; beides ist zulässig, die Fraktionierung ist die einfachere Erklärung. Dämmer käme auf 1 843 u und könnte sie trotzdem nicht halten.)
+
+**Fliegt der Falke also „wie er soll“?** Im Verhalten **ja**, in den absoluten Zahlen **nein**:
+
+- *Ja:* Schwere Luft heißt hier langsam fliegen, viel Auftrieb, viel Widerstand. Der Falke reißt bei ~56 m/s ab, fliegt waagerecht bei etwa 100 m/s und 5° Anstellwinkel – dabei schon **Mach 0,85** –, ist bei 120 m/s **Mach 1** (Widerstand ×1,6, Knall, Stoßkegel) und bei 240 m/s Mach 2. Bauch voran fällt er mit 63 m/s (kein Absturz, ein Bremsfallschirm), Nase voran mit 381 m/s. Zwischen den Körpern stimmt es ebenfalls: Dünenkamm fliegt sich dünn (Abriss 79 m/s), Glutstein zäh (48), Dämmer sehr zäh (35), Frostkern gar nicht.
+- *Nein:* Die 2,8 kg/m³ und 0,3 bar werden nicht gerechnet; der Unterschied zwischen den Körpern ist **ein handgesetzter Koeffizient**, nicht aus Druck, Temperatur und Gashülle hergeleitet. Und weil Wind und Temperatur je Körper fehlen, fliegt sich jede Luft mechanisch wie Grünhafen, nur dünner oder dicker.
+
+**Was noch fehlt, damit es ganz stimmig ist:** Wind (Ballon, Wolken, Wetter), Temperatur je Körper (Schall, Auftrieb), die Deckelung der Luftatmung klären, Dämmers Luft entscheiden. Alle vier sind klein – sie sind der Unterschied zwischen „fühlt sich richtig an“ und „ist gerechnet“.
 
 
 
