@@ -325,6 +325,11 @@ export function step(s: ShipState, c: Controls, p: PlanetDef, spec: ShipSpec, dt
   const ev = stepIn(s, cb, p, spec, dt, obB, opts);
   // out again, where the body has turned to at the end of the step
   leave(p, s, spinAhead(p, dt, qEnd));
+  // the speed through the air is not part of the rigid state, so it has to be taken out of the body frame too:
+  // stepIn set it there (for the aero); the HUD and the sound compare it with the world-frame speed
+  // (9.12.2026: the HUD showed 22 m/s of "wind" on the pad and 118 m/s in flight - a frame mix-up)
+  windAt(p, s.pos, opts.time ?? 0, windV);
+  s.airVel.copy(s.vel).sub(windV);
   return ev;
 }
 const aimB = new Vector3(), aimUpB = new Vector3();
@@ -361,6 +366,11 @@ function stepIn(s: ShipState, c: Controls, p: PlanetDef, spec: ShipSpec, dt: num
   s.rcsTurn.set(0, 0, 0);
   s.engine = 0;
   s.airShare = 0;
+  // the wind and the speed through the air belong to the state, not to the wakefulness: a parked ship drifts with
+  // the surface and still feels the air moving (9.12.2026 - the HUD showed 22 m/s of "wind" on the pad, because
+  // this line used to be skipped for a sleeping ship and the speed through the air stayed at zero)
+  windAt(p, s.pos, opts.time ?? 0, windV);
+  s.airVel.copy(s.vel).sub(windV);
   if (s.asleep) {
     s.nacelle = Math.PI / 2;
     return ev;
@@ -376,10 +386,6 @@ function stepIn(s: ShipState, c: Controls, p: PlanetDef, spec: ShipSpec, dt: num
   const rho = airDensity(p, seaAlt);
   // thicker or thinner air than on Grünhafen (whose drag value is 0.06)
   const air = p.atmosphere ? (rho * p.atmosphere.drag) / 0.06 : 0;
-  // the wind there, and the speed through the air (8.12.2026, plan 13.11): lift, drag and Mach use this, not
-  // the speed over the ground; without air the wind is zero and both are the same
-  windAt(p, s.pos, opts.time ?? 0, windV);
-  s.airVel.copy(s.vel).sub(windV);
   const groundAlt = s.pos.length() - groundRadius(p, up);
   s.altitude = s.pos.length() - surfaceRadius(p, up);
   const overWater = s.altitude < groundAlt - 1e-6;

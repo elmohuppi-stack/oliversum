@@ -2,6 +2,7 @@ import { Vector3 } from 'three';
 import { describe, expect, it } from 'vitest';
 import { bodyAt, switchFrame } from '../orbit/frames';
 import { gravityAt } from '../physics/gravity';
+import { windAt } from '../physics/wind';
 import { groundNormal, groundRadius } from '../physics/ground';
 import { noControls, spawnOnPad, step, type ShipEvent } from '../ship/flight';
 import { FALKE } from '../ship/spec';
@@ -253,5 +254,23 @@ describe('Kiesel, the moon', () => {
     const home = standardSystem('kopernikus').bodies[0].def;
     expect(home.atmosphere!.deckLow).toBeCloseTo(305, 0);
     expect(home.atmosphere!.deck).toBeCloseTo(1221, 0);
+  });
+  it('knows the wind it feels - also while it sleeps on the pad', () => {
+    const p = standardSystem('kopernikus').bodies[0].def;
+    // parked: the ship drifts with the surface, so the speed through the air is the speed minus the wind
+    const s = spawnOnPad(p, FALKE);
+    // two steps: the first one lets the ship take on the surface's speed, the second keeps the air in step
+    step(s, noControls(), p, FALKE, 1 / 60);
+    step(s, noControls(), p, FALKE, 1 / 60);
+    const felt = s.vel.clone().sub(s.airVel).length();
+    expect(felt).toBeCloseTo(windAt(p, s.pos, 0).length(), 3);
+    expect(felt).toBeLessThan(15); // not the 22 m/s of the turning surface it stands on
+    // and in flight the same holds
+    s.asleep = false;
+    s.mode = 'flight';
+    s.vel.copy(windAt(p, s.pos, 0)).add(new Vector3(0, 0, 170));
+    step(s, noControls(), p, FALKE, 1 / 60);
+    step(s, noControls(), p, FALKE, 1 / 60);
+    expect(s.vel.clone().sub(s.airVel).length()).toBeCloseTo(windAt(p, s.pos, 0).length(), 3);
   });
 });
