@@ -20,7 +20,7 @@ Stand: 8. Dezember 2026 (Version 0.6.52; am selben Tag um [1b](#ist), [13.9](#an
 - [11. Prüfen](#pruefen)
 - [12. Offene Fragen](#fragen)
 - [14. Weltenbau-Fahrplan](#fahrplan)
-- [13. Weltenbau: Gesetze dieses Universums](#weltenbau) · [Licht](#licht) · [Sonne](#sonne) · [Zeit](#zeit) · [Leben](#leben) · [Gesellschaft](#gesellschaft) · [Luft](#luft) · [Klima](#klima) · [Schwerluft](#schwerluft) · [Anfang](#anfang) · [Schwerluft im Universum](#schwerluftuniversum) · [Luft im Spiel](#luftspiel) · [Luftschichten](#luftschichten) · [Luftchemie](#luftchemie) · [Molekül](#luftmolekuel) · [Alter](#alter) · [Systemgeschichte](#systemgeschichte) · [Geologie](#geologie) · [Planetengeologie](#planetengeologie) · [Frostgrenze](#frostgrenze) · [Langzeit](#langzeit) · [Sonnenantrieb](#sonneantrieb) · [Universum](#weltall)
+- [13. Weltenbau: Gesetze dieses Universums](#weltenbau) · [Licht](#licht) · [Sonne](#sonne) · [Zeit](#zeit) · [Leben](#leben) · [Gesellschaft](#gesellschaft) · [Luft](#luft) · [Klima](#klima) · [Schwerluft](#schwerluft) · [Anfang](#anfang) · [Schwerluft im Universum](#schwerluftuniversum) · [Luft im Spiel](#luftspiel) · [Luftschichten](#luftschichten) · [Luftchemie](#luftchemie) · [Molekül](#luftmolekuel) · [Alter](#alter) · [Systemgeschichte](#systemgeschichte) · [Geologie](#geologie) · [Planetengeologie](#planetengeologie) · [Frostgrenze](#frostgrenze) · [Langzeit](#langzeit) · [Lebensbedingungen](#lebenbedingungen) · [Sonnenantrieb](#sonneantrieb) · [Universum](#weltall)
 
 <a id="universum"></a>
 ## 0. Zuerst das Universum (Regel ab 8. Dezember 2026)
@@ -628,7 +628,11 @@ Jede Stufe bekommt vor dem Bauen einen eigenen, kurzen Plan.
 | 51 | Wie sieht der Glutkörper aus – heißer Kern in Corona oder 1 291 K als Ganzes? | **entschieden (9. Dezember 2026, Idee des Spielers)**: Der Körper ist **~10 km**, darüber eine **optisch dünne leuchtende Schale bei 10–12 km** – sie *ist* die Photosphäre (5 000 K, 0,44 % Emissionsgrad eines Schwarzkörpers). Damit stimmen die 12 km im Spiel mit der Physik überein, das Licht ist ein **Linienspektrum** des verdampften Gesteins, und der Körper darunter bleibt innen kalt ([13.20](#sonneantrieb)). Der 1 291-K-Zweig (Dämmerungswelt) entfällt |
 | 52 | Ist metallischer Wasserstoff metastabil (ein Weltgesetz)? | **entschieden (9. Dezember 2026): ja.** Er bleibt metallisch, wenn der Druck fällt – ein **Weltgesetz** (real unbewiesen, Silvera 2016). Folgen: Ein Brauner Zwerg **speichert** 4,8·10⁷ J/kg, ein zerrissener gibt sie als **Blitz** frei; und metallischer Wasserstoff wird damit zu einem *Vorrat*, nicht nur zu einem Zustand (Raumfahrt?) ([13.21](#weltall)) |
 | 53 | Wie weit ist das weitere Universum – und ist unser System typisch? | **entschieden (9. Dezember 2026, vorläufig und leicht änderbar)**: Der nächste Stern liegt bei **10⁴–10⁵ × der Sonne–Grünhafen-Strecke**, also **1,0·10⁹–1,0·10¹⁰ m** = **3,4–34 Lichtsekunden**; mit 250 m/s wäre er in **47–475 Tagen** zu erreichen. Das Universum ist damit rund 10⁶-fach dichter besetzt als unseres (Sterne sind hier nur 33 700 km groß), der Himmel zeigt wenige helle Punkte – „Weite und Stille" bleibt ([13.21](#weltall)) |
-| 54 | Was **regelt** die Sonne – wenn der Brennstoff (1 % der Masse-Energie) kein Problem ist? | **offen, das ist die eigentliche Anomalie** ([13.20](#sonneantrieb)): Ein schwarzes Loch könnte 2,9·10¹⁴ W liefern (0,17 Sonnenmassen in 4,6 Mrd Jahren, 58 g/s), würde sich aber in **1 100 Jahren verdoppeln** (Eddington: 26 000 Jahre); Hawking scheitert um Faktor 10⁶. Etwas hält die Sonne gleichmäßig am Brennen – was? |
+| 54 | **Woher** kommt die Energie der Sonne – wenn nicht aus ihr selbst? | **offen, das ist die eigentliche Anomalie** ([13.20](#sonneantrieb)): Mit c = 300 km/s ([13.1](#licht)) ist die Ruheenergie der Sonne 4,5·10²⁷ J – der Bedarf ist **9 454-fach größer**. Vernichtung bräuchte rund 9 400 Sonnenmassen, Akkretion 165 000, Hawking 1,1 g (lebt 10⁻⁷ s). **Kein lokaler Vorrat reicht, nicht einmal die ganze Sonne.** Damit ist die Sonne kein Brenner, sondern eine Öffnung – die Frage ist nicht „welcher Brennstoff", sondern „woher" |
+| 55 | Wie groß darf Leben im Meer werden – und wie löst es den Sauerstoff-Deckel? | **offen** ([13.4](#lebenbedingungen)): O₂ entweicht, die Luft ist O₂-frei; gelöst sind in Riffen ~1–2 kPa, das trägt Fische, aber kaum 10-Tonnen-Wale. Optionen: Kiemen mit Fluorcarbon-Transporter, kalte sauerstoffreiche Tiefe, langsame Riesen |
+| 56 | Was lebt an Land – und wie, ohne Atmung? | **offen** ([13.4](#lebenbedingungen)): Pflanzen, Pilz-artige, Kleinstlebewesen als Teppich; Vermehrung und Stoffwechsel nur anaerob (Gärung, Nitrat-, Sulfat- oder Fluorid-Reduktion). Große Landtiere gibt es damit nicht – die bisherige Annahme „Pflanzenfresser bis einige hundert Kilogramm“ ist zu prüfen |
+| 57 | Woher kommt der Stickstoff? | **offen** ([13.4](#lebenbedingungen)): Die Luft hat kein N₂, nur 222 u Perfluorkohlenstoff. Stickstoff muss aus Gestein kommen (Nitrate, Ammonium) – das macht Leben N-limitiert und jeden Eiweißkörper teuer |
+| 58 | Welche Farben hat diese Biosphäre – und wie sieht sie vom Ballon aus? | **offen** ([13.4](#lebenbedingungen)): Das Licht ist ein Linienspektrum (Fe, Si, O), kein Sonnenkontinuum; Pflanzenpigmente sind darauf geeicht, irdisches Chlorophyll wäre fast blind. Erwartung: Teppich statt Wald, Farben außerhalb unserer Grün-Skala |
 
 <a id="weltenbau"></a>
 ## 13. Weltenbau: Gesetze dieses Universums
@@ -656,7 +660,9 @@ Entschieden am 7. Dezember 2026.
   - **Zeitdehnung:** Nahe c vergeht an Bord weniger Zeit als daheim, die Heimat verändert sich während der Reise (offene Frage 3).
   - **Höchstgeschwindigkeit:** Nichts wird schneller als c.
   - **Verzögerung:** Signale und Bilder ferner Sterne kommen verspätet an.
-  - **Größe Schwarzer Löcher:** Der Schwarzschild-Radius ist r = 2·GM/c². Bei unserer Sonne wären das gut 1 cm. Ein Schwarzes Loch mit 1 km Radius bräuchte etwa die 80 000-fache Masse der Sonne.
+  - **Lichtzeiten im System (9. Dezember 2026 nachgerechnet):** Sonne → Grünhafen **0,34 s**, Sonne → Gürtel 1,5 s, zum nächsten Stern ([13.21](#weltall)) **57 min bis 9,5 h**. Ein Sonnenuntergang ist damit 0,34 s später zu sehen, als er stattfindet – messbar, und ein schöner erster Forschungsauftrag.
+- **Was c sonst noch bestimmt:** Der Lichtdruck am Boden ist 7,4·10⁻³ Pa (1000× irdisch, immer noch nichts gegen 1 bar). Und die Feinstrukturkonstante α = e²/(4πε₀ħc) wäre mit c/1000 rund **7,3** statt 1/137 – dann gäbe es keine Atome. **Die elektrische Kopplung muss also mitziehen** (wie G um 1000×): c ist hier ein *kinematischer* Wert, kein neuer Freiheitsgrad. Was bleibt: Zeitdehnung, Höchstgeschwindigkeit, Verzögerung.
+- **Größe Schwarzer Löcher:** Der Schwarzschild-Radius ist r = 2·GM/c². Bei unserer Sonne wären das gut 1 cm. Ein Schwarzes Loch mit 1 km Radius bräuchte etwa die 80 000-fache Masse der Sonne.
 - **Haken:**
   - Für Fahrt nahe c braucht es einen eigenen Sternenantrieb, etwa 250-mal mehr Δv als der Falke heute hat.
   - Nahe an einem Schwarzen Loch stimmen Kepler-Bahnen nicht mehr. Dort braucht es ein eigenes Schwerkraftmodell, etwa das Paczyński-Wiita-Potential, wie es Spiele oft nutzen.
@@ -687,6 +693,31 @@ Entschieden am 8. Dezember 2026.
 
 <a id="leben"></a>
 ### 13.4 Leben: Biologie von Grünhafen und Exobiologie
+
+<a id="lebenbedingungen"></a>
+**Teil 1: Die Bedingungen (9. Dezember 2026).** Bevor von Arten und Nahrungsnetzen die Rede sein kann, muss klar sein, was hier überhaupt *möglich* ist. Die Zahlen stehen schon im Plan (13.6, 13.8, 13.11, 13.12, 13.14, 13.20); hier werden sie zum Lebensraum.
+
+| Bedingung | Zahl | Was sie erzwingt |
+|---|---|---|
+| **Licht** | 2 229 W/m² (1,64× Erde), aber **Linienspektrum** eines 5 000 K heißen Plasma (13.20) | Photosynthese ist *reichlich* möglich – aber nur auf den Linien, die da sind. Die Pigmente dieser Welt sind nicht Chlorophyll: Sie sind auf Fe-, Si- und O-Linien **gepolt**. Die Farben der Pflanzen sind darum andere, und ein irdisches Blatt wäre hier fast blind |
+| **Tag** | 19,9 min Sonne zu Sonne (13.3) | Kein Tagesrhythmus, wie wir ihn kennen: Ein „Tag“ ist kürzer als ein Mittagessen. Organismen brauchen **Minutentakte**; Schlaf ist ein Nicken, kein Drittel des Lebens. Die Nacht kühlt den Boden um 5–8 K (Weltblatt) – genug, um Leben zu zwingen, nachtaktiv *oder* nachtgefroren zu sein |
+| **Luftdruck** | 0,3 bar (13.12) | **Wasser siedet bei 69 °C.** Mehr geht an der Oberfläche nicht – Leben über 69 °C gibt es nur unter Wasser (in 100 m Tiefe bei 5 bar: ~150 °C), also **nur an Hydrothermalquellen**. Die Quellen sind damit nicht nur ein Lebensraum, sondern das *einzige* Heißwasser-Labor der Welt |
+| **Luft selbst** | 2,78 kg/m³, ~222 u, Perfluorkohlenstoff (13.13) | Sie ist **chemisch träge** (C–F ist die stärkste Bindung der organischen Chemie) und enthält **keinen Sauerstoff und keinen Stickstoff**. Daraus folgt fast alles Weitere |
+| **Sauerstoff** | entweicht (32 u, 13.12) | Die Luft ist **O₂-frei** (ein Zehntausendstel dessen, was irdisches Leben atmet). Und damit: **es gibt kein Feuer.** Diese Welt hat nie eine Flamme gesehen – keine Verbrennung, keine Holzkohle, keine Bronzezeit. Ofen und Schmelze laufen über **Sonnenlicht** (2 229 W/m², gebündelt) und über Fluorkohlenwasserstoffe mit eigenem Oxidator ([Fahrplan](#fahrplan)) |
+| **Stickstoff** | fehlt (kein N₂) | Stickstoff ist **Gestein**: Nitrate und Ammonium aus der Verwitterung, knapp und teuer. Leben ist hier **N-limitiert** – jeder Eiweißkörper ist ein Bergbauprodukt |
+| **Fluor** | überall häufig (13.13) | Leben baut **C–F-Bindungen** ein, wie die Erde C–H: fluorierte Membranen, fluorierte Wachse als Hautschutz, vielleicht fluorsubstituierte Botenstoffe. Ein irdischer Organismus wäre hier *nicht* giftig für die Welt – die Welt ist giftig für ihn (Fluorid) |
+
+**Die drei großen Folgerungen.**
+
+1. **An Land gibt es keine Atmer.** Ohne O₂ keine Atmung, ohne Stickstoff keine Proteine – der Landlebensraum trägt **Pflanzen, Pilze-artige und Kleinstlebewesen**, aber keine großen Tiere. Wo das Licht ist, ist das Leben: ein **Teppich**, kein Wald mit Räubern. Großes Leben ist **im Meer**, wo die Photosynthese ihren Sauerstoff *im Wasser* hält (unter der Oberfläche, wo er nicht entweicht) – und dort auch nur so viel, wie die Photosynthese liefert.
+2. **Die Riffe sind der Höhepunkt.** In flachen, warmen, hellen Meeren gibt es Licht *und* Sauerstoff *und* Kalk – das ist der Ort, an dem diese Welt große, schnelle, vielfältige Lebewesen hervorbringen kann (bisherige Entscheidungen zu Riffen und Inseln gelten weiter).
+3. **Die Biosphäre leckt.** Ihr Sauerstoff entweicht in den Weltraum; ihre Stickstoffquellen sind Steine. Beides hinterlässt Spuren im Gestein (Oxidationshorizonte aus Milliarden Jahren) und im Verhalten der Luft ([13.14](#alter)) – *messbar*, und damit ein Forschungsauftrag, kein Hintergrundwissen.
+
+**Offene Fragen (neu):**
+- **Frage 55:** Wie groß darf Leben im Meer werden? Sauerstoff ist der Deckel (Teil 1, Punkt 1) – bei ~2 kPa gelöstem O₂ in Riffen trägt es Fische, aber kaum 10-Tonnen-Wale. Wie löst die Welt das (Kiemen mit Fluorcarbon-Transporter? kalte, sauerstoffreiche Tiefe?)?
+- **Frage 56:** Was lebt an Land genau – und wie *vermehrt* es sich ohne Atmung (Gärung, Nitrat-, Sulfat-, oder Fluorid-Reduktion)?
+- **Frage 57:** Wie kommt der Stickstoff ins Leben (Nitrat-Minen, symbiotische Bakterien am Gestein, Verwitterung im Regen)?
+- **Frage 58:** Welche *Farben* haben die Pflanzen, wenn das Licht ein Linienspektrum ist – und was sieht der Spieler vom Ballon aus (Teppich statt Wald)?
 
 Überlegungen vom 8. Dezember 2026. Entschieden ist nur: echte Zeit (13.3), und **der Anzug wird nicht umgebaut**. Das Wesen im Anzug passt in den heutigen Körperbau.
 
@@ -1164,7 +1195,7 @@ Nach der Atmosphäre ist der Weltenbau noch nicht zu Ende – er fängt jetzt er
 | # | Thema | Leitfragen | Wohin |
 |---|---|---|---|
 | 1 | ✅ **Geologie** (erledigt: [13.15](#geologie) und planetar [13.17](#planetengeologie)) | Plattentektonik gibt es bei 6 km Radius nicht – wie entstehen Ketten, Vulkane, Becken? (Ein-Platten-Modell wie Mars und Io?) Wie alt ist die Kruste, wie schnell erodiert sie (Regen, Wind, steile Abkühlung)? Wo liegen Erze, Fluorit, Lava, Geysire? Was treibt den Kern (171 MPa, ganz flüssig)? Warum dreht Grünhafen rückwärts? | 13.15 |
-| 2 | **Biologie und Ökologie** | Wer lebt im Meer (Riffe), an Land (Wälder), in der Luft? Nahrungsketten bei 20-Minuten-Tagen; Photosynthese mit dem Spektrum dieser Sonne; Wachstum (Jahresringe in 59-Minuten-Jahren, Holz in Tagen?); wie viele Arten trägt die Insel; wo steht der Mensch? | 13.4 erweitern |
+| 2 | **Biologie und Ökologie** (in Arbeit: Teil 1 „Die Bedingungen“ 9. Dezember 2026, [13.4](#lebenbedingungen)) | Wer lebt im Meer (Riffe), an Land (Wälder), in der Luft? Nahrungsketten bei 20-Minuten-Tagen; Photosynthese mit dem Spektrum dieser Sonne; Wachstum (Jahresringe in 59-Minuten-Jahren, Holz in Tagen?); wie viele Arten trägt die Insel; wo steht der Mensch? | 13.4 erweitern |
 | 3 | **Geschichte des Systems** | Aus welcher Wolke kam es (AGB-angereichert, fluorreich, [13.13](#luftmolekuel))? Wanderung der Planeten, Resonanzen, Gürtel, Ringfels' Ringe, der Wanderer (woher?), Kiesels Einfang vor < 1 Mio Jahren, die Anomalie Grünhafens (Einschlag? Gezeiten?); planetare Geschichten je Körper (Glutstein: junge Lava? Frostkern: Ozean unter Eis?) | 13.16 |
 | 4 | ✅ **Langzeitstabilität** (gebaut 9. Dezember 2026, [13.19](#langzeit)) | Von der Entstehung **bis heute** gedacht (Korrektur des Spielers): Hill-Radien zeigen 1,8–2,3 mutual Hill-Radien – eng, aber ruhig (e ≈ 0); Kiesel bei 0,84 r_H nur rückwärts stabil, schon innerhalb der Roche-Grenze; Ringe jung; Glutsteins Metallseen als erstarrte Vergangenheit; **Befund: die Sonne kann 4,6 Mrd Jahre nicht brennen** (Frage 50) | 13.19 |
 | 5 | **Gesellschaft und Technik** | Zehntausende auf 294 km²: Ordnung, Bildung, Schrift, Werkzeug, Wissenschaftsstand; wer fliegt, wer zahlt, wer entscheidet; die Raumfahrt als Handwerk ([13.9](#anfang)); das Notizbuch als Kulturtechnik | 13.5 erweitern |
@@ -1351,16 +1382,20 @@ Vier Antriebe, vier Zahlen:
 
 **Entschieden (Frage 51, 9. Dezember 2026 – Idee des Spielers): der Körper ist ~10 km, darüber liegt die leuchtende Schale bei 10–12 km.** Sie *ist* die Photosphäre: optisch dünn, 5 000 K, 0,44 % Emissionsgrad – und darum erscheint die Sonne im Spiel mit 12 km genau richtig. Der Körper darunter ist innen kalt (seine Haut sieht ~1 090 K, weil die Schale auch nach innen strahlt), die Schale liefert das Licht. Zwei Folgen: Das Licht ist **kein Schwarzkörperspektrum, sondern ein Linienspektrum** des verdampften Gesteins (Fe, Si, O) – die Farben dieser Welt sind *andere* als unsere, und Pflanzen müssten auf *diese* Linien geeicht sein ([13.4](#leben)). Und die 12 km sind keine Zeichnung, sondern ein physikalisches Maß.
 
-**E = mc² – und was ein schwarzes Loch leisten könnte (Idee des Spielers).** Die Ruheenergie der Sonnenmasse ist **4,5·10³³ J**; gebraucht werden 4,3·10³¹ J – also **0,95 % der Masse-Energie**. Das ist die entscheidende Zahl: Der *Brennstoff* ist kein Problem, 1 % der Sonne reicht rechnerisch für 4,6 Mrd Jahre. Vier Wege, sie freizusetzen:
+**E = mc² – und was ein schwarzes Loch leisten könnte (Idee des Spielers).** *Nachtrag 9. Dezember 2026: Die Rechnung war mit der irdischen Lichtgeschwindigkeit gemacht. Hier ist c = 300 km/s ([13.1](#licht)) – und das ändert alles.*
 
-| Weg | Rechnung | Urteil |
+Die Ruheenergie der Sonnenmasse ist damit nur **4,5·10²⁷ J**. Gebraucht werden 4,3·10³¹ J – **rund das 9 400-fache der ganzen Sonne**. Mit der echten Lichtgeschwindigkeit wären es 0,95 % gewesen, ein beruhigender Vorrat; mit c = 300 km/s ist der Vorrat **10 000-fach zu klein**, und zwar nicht durch eine Unannehmlichkeit, sondern durch E = mc² selbst. Damit fällt jede lokale Quelle weg – auch die beste:
+
+| Weg | mit c = 300 km/s | Urteil |
 |---|---|---|
-| **Vernichtung** (100 %) | 4,8·10¹⁴ kg, also 0,95 % der Sonne | energetisch ✓, aber kein Antimaterie-Vorrat ✗ |
-| **Schwarzes Loch, Akkretion** (5,7 % Wirkungsgrad) | 8,3·10¹⁵ kg = **0,17 Sonnenmassen**, Rate **58 g/s** | energetisch ✓✓ |
-| **Hawking-Strahlung** | für 2,9·10¹⁴ W bräuchte es 1,1·10⁶ kg – die leben **3,5 Jahre**; für 4,6 Mrd Jahre 1,2·10⁹ kg – die geben nur **2,5·10⁸ W** | ✗ (mit G = 1000× ist sie 10⁶-fach schwächer) |
-| **viele kleine Löcher** | sie verschmelzen (dynamische Reibung) zu einem, und jedes wächst exponentiell | ✗ dieselbe Rechnung |
+| **Vernichtung** (100 %) | 4,8·10²⁰ kg = **rund 9 400 Sonnenmassen** | ✗ |
+| **Schwarzes Loch, Akkretion** (5,7 %) | 8,3·10²¹ kg = **165 000 Sonnenmassen**, 57 t/s | ✗ |
+| **Hawking-Strahlung** | für 2,9·10¹⁴ W bräuchte es 1,1 g (!) – die leben 10⁻⁷ s | ✗ (c⁶ im Zähler: 10¹⁸-fach schwächer) |
+| **viele kleine Löcher** | sie verschmelzen, gleiche Rechnung | ✗ |
 
-**Und darum ist das schwarze Loch energetisch richtig und dynamisch falsch.** Ein Loch von 2,0·10⁹ kg frisst in diesem dichten Körper (Bondi: Ṁ = 4πG²M²ρ/c³) genau 58 g/s – aber dann **verdoppelt es sich alle 1 100 Jahre** und hätte die Sonne längst verschluckt. Selbst Eddington-begrenzt (e-Falt 26 000 Jahre) wäre es nach 4,6 Mrd Jahren 10⁵-fach zu schwer.
+**Das ist ein starkes Ergebnis, kein Rückschlag.** Bei irdischem c war die Sonne „nur" ein Regelungsproblem (1 % der Masse reicht, aber ein Loch würde sich in 1 100 Jahren verdoppeln). Bei c = 300 km/s ist die Sonne **energetisch unmöglich aus sich selbst**: Ihre ganze Masse-Energie deckt kaum ein Zehntausendstel dessen, was sie seit 4,6 Mrd Jahren ausgibt. Ein schwarzes Loch, das die fehlende Energie liefern sollte, müsste 165 000 Sonnenmassen verschlingen – es wäre größer als das System.
+
+**Die Energie kommt also nicht aus der Sonne.** Sie muss von außen kommen – aus etwas, das 10⁴-mal mehr liefert, als in der Sonne steckt.
 
 **Was das heißt (Frage 54):** Die Energie ist erklärt – 1 % der Masse-Energie, und ein schwarzes Loch könnte sie tatsächlich liefern. Offen ist nicht der *Brennstoff*, sondern die **Regelung**: Etwas hält die Sonne 4,6 Mrd Jahre *gleichmäßig* am Brennen. *Das* ist die Anomalie – nicht ihr Vorrat.
 
@@ -1390,4 +1425,4 @@ Wunsch des Spielers im selben Zug: nicht nur *dieses* System bauen, sondern sage
 4. **Der Mond kam später** (< 1 Mio Jahre, rückwärts, aus dem Gürtel, [13.14](#alter)); **Ringfels' Ringe** sind jung.
 5. **Der Wanderer** ist ein Komet von außen – und **die Sonne ist der Ausreißer**: kein Stern, sondern ein Glutkörper. Die eigentliche Geschichte des Systems ist die eines **gescheiterten Sterns**, um den sich Planeten gebildet haben.
 
-**Was draußen ist (entschieden, Frage 53 – vorläufig).** Der nächste Stern liegt bei **10⁴–10⁵ × der Strecke Sonne–Grünhafen** (102 577 m), also bei **1,0·10⁹ bis 1,0·10¹⁰ m** – das sind **3,4 bis 34 Lichtsekunden**. Mit 250 m/s wäre er in **47 bis 475 Tagen** zu erreichen; das Spiel könnte also interstellar werden, ohne die Physik zu verlassen. Weil Sterne hier nur 33 700 km groß sind und so dicht stehen, ist dieses Universum rund **10⁶-fach dichter besetzt** als unseres – und trotzdem sieht man am Himmel nur wenige helle Punkte (ein sonnenähnlicher Stern in 10⁴ Bahnradien liefert am Boden 2·10⁻⁵ W/m², also einen Punkt wie Venus). Das ist ausdrücklich **vorläufig und leicht änderbar**: Die Zahl sagt sonst fast nichts aus, aber sie hält das System an einem Ort im Universum fest.
+**Was draußen ist (entschieden, Frage 53 – vorläufig).** Der nächste Stern liegt bei **10⁴–10⁵ × der Strecke Sonne–Grünhafen** (102 577 m), also bei **1,0·10⁹ bis 1,0·10¹⁰ m** – das sind **57 Minuten bis 9,5 Stunden** (Licht braucht bei 300 km/s so lange). Mit 250 m/s wäre er in **47 bis 475 Tagen** zu erreichen; das Spiel könnte also interstellar werden, ohne die Physik zu verlassen. Weil Sterne hier nur 33 700 km groß sind und so dicht stehen, ist dieses Universum rund **10⁶-fach dichter besetzt** als unseres – und trotzdem sieht man am Himmel nur wenige helle Punkte (ein sonnenähnlicher Stern in 10⁴ Bahnradien liefert am Boden 2·10⁻⁵ W/m², also einen Punkt wie Venus). Das ist ausdrücklich **vorläufig und leicht änderbar**: Die Zahl sagt sonst fast nichts aus, aber sie hält das System an einem Ort im Universum fest.

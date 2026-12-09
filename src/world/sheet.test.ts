@@ -50,14 +50,16 @@ describe('world sheet', () => {
     const lum = solar * 4 * Math.PI * dSun ** 2;
     const need = lum * 4.6e9 * 3.156e7;
     const formation = (0.6 * G * Msun ** 2) / Rsun;
-    const rest = Msun * 3e8 ** 2; // E = mc²: the fuel is NOT the problem
+    const C = 3e5; // this world's speed of light (plan 13.1)...
+    const rest = Msun * C ** 2; // ... so E = mc² is ten thousand times TOO SMALL
     const eta = 1 - Math.sqrt(8 / 9); // Schwarzschild accretion efficiency
-    const fed = need / (eta * 3e8 ** 2); // how much matter a black hole would have to eat
+    const fed = need / (eta * C ** 2); // how much matter a black hole would have to eat
     const rate = fed / (4.6e9 * 3.156e7);
     const bondi = (4 * Math.PI * G ** 2 * 6590) / 3000 ** 3; // Ṁ = bondi · M² in the sun's rock
     const hole = Math.sqrt(rate / bondi);
     const doubling = 1 / (bondi * hole) / 3.156e7;
     const shell = 814 ** 2 / Rsun ** 2; // the glowing shell's emissivity next to a blackbody of its temperature
+    const lightTime = dSun / C; // the sun's light is 0.34 s old
     const rMetal = Math.sqrt(4e11 / ((2 / 3) * Math.PI * G * 1000 ** 2));
     const rFusion = ((3 * 1.6e26) / (4 * Math.PI * 1000)) ** (1 / 3);
 
@@ -84,8 +86,9 @@ describe('world sheet', () => {
       ['Sonne: Konstante, Leuchten', `${solar.toFixed(0)} W/m², ${(lum / 1e14).toFixed(1)}·10¹⁴ W`, 'aus 288 K und A = 0,3 (13.20)'],
       ['Sonne: Bedarf in 4,6 Mrd a', `${(need / 1e31).toFixed(1)}·10³¹ J`, 'die Anomalie'],
       ['Sonne: Bildungswärme', `${(formation / need).toExponential(0)} davon = ${(formation / lum / 86400).toFixed(0)} Tage`, '0,6·GM²/R – ihr einziger Vorrat'],
-      ['Ruheenergie E = mc²', `${(rest / 1e33).toFixed(1)}·10³³ J, Bedarf ${((need / rest) * 100).toFixed(2)} %`, 'der Vorrat reicht (13.20)'],
-      ['Schwarzes Loch als Motor', `${hole.toExponential(1)} kg, ${(fed / Msun).toFixed(2)} Sonnenmassen, ${(rate * 1000).toFixed(0)} g/s`, `verdoppelt in ${doubling.toFixed(0)} a ✗`],
+      ['Ruheenergie E = mc²', `${(rest / 1e27).toFixed(1)}·10²⁷ J, Bedarf ${(need / rest).toFixed(0)}-fach größer`, 'c = 300 km/s: der Vorrat reicht NICHT'],
+      ['Schwarzes Loch als Motor', `${hole.toExponential(1)} kg, ${(fed / Msun).toExponential(1)} Sonnenmassen, ${(rate / 1000).toFixed(0)} t/s`, `verdoppelt in ${doubling.toFixed(1)} a ✗`],
+      ['Sonnenlicht ist alt', `${lightTime.toFixed(2)} s von der Sonne`, 'c = 300 km/s (13.1)'],
       ['Glutkörper: Schale', `10 km Körper, 12 km Schale, ${(shell * 100).toFixed(2)} % Emissionsgrad`, 'Linienspektrum (Frage 51)'],
       ['Metall-H, Fusion', `${(rMetal / 1000).toFixed(0)} km / ${(rFusion / 1000).toFixed(0)} km`, 'Brauner Zwerg, Stern (13.21)'],
     ];
@@ -128,16 +131,14 @@ describe('world sheet', () => {
     expect(lum / 1e14).toBeCloseTo(2.95, 1);
     expect(need / formation).toBeGreaterThan(1e9); // formation heat lasts days, not billions of years
     expect(formation / lum / 86400).toBeLessThan(400);
-    // E = mc²: the fuel is not the problem - 1 % of the sun would do (13.20)
-    expect((need / rest) * 100).toBeGreaterThan(0.9);
-    expect((need / rest) * 100).toBeLessThan(1.0);
-    // ... and a black hole could deliver it, but would double in a thousand years: the anomaly is the regulation
-    expect(fed / Msun).toBeGreaterThan(0.15);
-    expect(fed / Msun).toBeLessThan(0.2);
-    expect(rate * 1000).toBeGreaterThan(40); // grams per second
-    expect(rate * 1000).toBeLessThan(70);
-    expect(doubling).toBeGreaterThan(900);
-    expect(doubling).toBeLessThan(1400);
+    // E = mc² with this world's c = 300 km/s: the sun's whole rest energy is 10 000x too small (13.20)
+    expect(need / rest).toBeGreaterThan(9000);
+    expect(need / rest).toBeLessThan(10000);
+    // a black hole would have to eat 165 000 suns - no local source can do it
+    expect(fed / Msun).toBeGreaterThan(1e5);
+    expect(rate / 1000).toBeGreaterThan(50); // tonnes per second
+    expect(doubling).toBeLessThan(2); // and it would double within a year
+    expect(lightTime).toBeCloseTo(0.34, 2); // the sun's light is a third of a second old
     // the glowing shell is a thin plasma: 0.44 % of a blackbody at 5 000 K (Frage 51)
     expect(shell * 100).toBeCloseTo(0.44, 1);
     expect(rMetal / 1000).toBeCloseTo(1692, 0); // this world's brown dwarf starts at 1 690 km (13.21)
