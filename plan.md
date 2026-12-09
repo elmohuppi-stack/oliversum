@@ -721,6 +721,405 @@ Entschieden am 8. Dezember 2026.
 **Was noch offen ist** (wird besprochen, nicht als Fragen geführt – Regel seit 9. Dezember 2026: nur *große* Fragen kommen in die Tabelle): die **Größenobergrenze** für Meeres- und Landleben (O₂ ist der Deckel), die **Stickstoffquelle** (kein N₂ in der Luft), und welche **Farben** eine Photosynthese auf einem Linienspektrum hervorbringt.
 
 
+<a id="gesellschaft"></a>
+### 13.5 Die Gesellschaft der Raumfahrer
+
+Überlegung vom 8. Dezember 2026 (Wunsch des Spielers), nichts entschieden.
+
+- **Ziel:** Das Volk, das die Raketen baut, hat das dichte Ökosystem nicht verdrängt. Es lebt stabil und mit viel Achtung vor der Natur, nicht ganz ohne Streit.
+- **Was die Physik dazu beiträgt:** Eine Umlaufbahn kostet nur 250 m/s, eine Rakete braucht kaum mehr Treibstoff als ihr eigenes Gewicht. Raumfahrt braucht hier keine riesige Industrie, keine langen Lieferketten und keine Massenfertigung; eine kleine, geschickte Gesellschaft schafft sie. Rohstoffe liegen auf den Monden, im Gürtel und in den Ringen und sind billig zu erreichen. Abbau und schmutzige Arbeit können den Planeten verlassen.
+- **Was die Fläche verlangt:** 294 km² Land (und 212 km² Meer, Frage 34) tragen ohne Zufuhr eher Zehntausende als Millionen – das Meer ernährt dabei mit, mehr als das Land (Fisch, Muscheln, Algen, [13.4](#leben)). Eine kleine Bevölkerung ist Voraussetzung, keine Wahl.
+- Welche Ordnung so eine Gesellschaft hat (der Spieler denkt an Syndikalismus, also Betriebe in der Hand der Arbeitenden), legt die Physik nicht fest. Klein, verteilt, ohne lange Lieferketten: Damit kommen mehrere Ordnungen gut aus. Das ist eine Frage der Geschichte, nicht der Gesetze dieser Welt.
+- **Die Raumfahrt ist jung und die Wissenschaft jünger** (8. Dezember 2026, [13.9](#anfang)): Weil eine Bahn nur 250 m/s kostet und ein Bündel Feuerwerksraketen sie fast schafft, fliegen sie, **bevor** sie verstehen. Raketenbau ist Handwerk wie Segeln: Kessel, Treibladung, Erfahrung, Tabellen. Von Zehntausenden fliegen ein paar Dutzend, und von denen hält einer ein Notizbuch. Die Physik ist unfertig, und das ist keine Schwäche der Welt, sondern die Stelle, an der der Spieler anfängt.
+- **Das Meer ist älter als die Raumfahrt** (8. Dezember 2026, Frage 34): Mit 42 % Wasser, 294 km² Land und 212 km² Meer ist Grünhafen ein Planet der **Seefahrer**. Fisch, Muscheln und Algen sind die verlässliche Nahrung; Boote sind nicht neu, sondern nach dem Feuer die älteste Technik – Rümpfe, Segel, Ruder, Lotsenwissen, Riffe als Gefahr und als Fanggrund. Auch das erklärt die kleine, bewegliche Gesellschaft: Wer über das Wasser kommt, braucht keine Straßen und keine Schwerindustrie, und wer die Küsten kennt, kennt die halbe Welt. Darum steht der **Hafen** am Weltraumcenter, lange bevor es Raketen gibt, und die Astronauten dieser Welt können schwimmen und segeln, bevor sie fliegen.
+
+<a id="luft"></a>
+### 13.6 Luft und Schnee
+
+Überlegung vom 8. Dezember 2026: zwei Wege des Spielers, warum Grünhafen seine Luft hält, und seine Frage zum Schnee. **Entschieden am selben Tag: Weg 2, als schwerere Moleküle** (Frage 20).
+
+**Nachgerechnet** (Kopernikus: Radius 6 350 m, 9,81 m/s², Fluchtgeschwindigkeit 353 m/s):
+- Ob ein Körper seine Luft hält, hängt an einem einzigen Verhältnis, dem Jeans-Parameter λ = Radius / Skalenhöhe (gemeint ist die Skalenhöhe ganz oben, wo die Teilchen frei fliegen). Wie schnell die Teilchen bei einer Temperatur sind, steckt schon in der Skalenhöhe H = k·T / (m·g). Bei der Erde ist λ für Stickstoff an der heißen Obergrenze etwa 200; ab etwa 16 hält eine Luft Milliarden Jahre.
+- Echter Stickstoff bei 15 °C hätte auf Grünhafen 8,7 km Skalenhöhe, mehr als der Radius. Diese Luft flöge in Stunden weg; das stand bisher in 13.4.
+- Das Spiel hat aber 1,1 km (`scaleHeight` 450 bei Groß, mal 2,44). Bei 15 °C geht das nur mit Teilchen, die 2,8-mal langsamer sind als Stickstoff, also mit Molekülen von etwa 220 u (Stickstoff: 28 u). Dann ist λ = 5,8, und die Luft hält grob eine Million Jahre (Abschätzung nach Jeans, Obergrenze so warm wie der Boden; ist sie doppelt so warm, 80 000 Jahre). Das sind 9 Milliarden Grünhafen-Jahre, erdgeschichtlich aber kurz.
+- Für Milliarden Jahre bräuchte es etwa 400 m Skalenhöhe (λ ≈ 16).
+
+**Weg 1: Die Luft ist eine sanfte Flüssigkeit.** Vom Spieler: Die Teilchen entkommen nicht so leicht, der Schall bleibt schnell; die Dichte nimmt nach oben kaum ab und endet abrupt an der Grenze zum All; nach oben wird es eher weniger kühl, weil die Konvektion stärker ist. Weiter gedacht:
+- **Halten:** ja, solange über der Oberfläche kaum Dampf ist (wie Wasser, das nicht ins All verdunstet).
+- **Kühl nach oben:** stimmt, und der Grund ist noch einfacher: Ein Fluid, das sich beim Aufsteigen nicht ausdehnt, kühlt dabei nicht ab. Die Temperatur bleibt bis oben fast gleich.
+- **Druck** nimmt linear ab statt exponentiell. 1 bar am Boden bräuchte bei 1,2 kg/m³ eine 8,6 km dicke Schicht, mehr als der Radius; bei der heutigen Obergrenze (6,3 km) wären es 0,75 bar.
+- **Eine Luft mit Oberfläche:** aus dem All eine scharfe Kante, vielleicht Wellen und Gezeiten (durch Kiesel und die Sonne). Was leichter ist als die Luft (Ballons, Pollen, vielleicht Wolken), steigt bis zur Oberfläche und schwimmt dort.
+- **Fliegen:** in jeder Höhe gleich, ohne die dünnere Luft weiter oben, die heute den Aufstieg prägt. Beim Eintritt aus dem All trifft man sofort auf volle Dichte: bei 250 m/s 37,5 kPa Staudruck auf einmal, ein Bauchklatscher. Ganz flach könnte man abprallen wie ein Stein auf dem Wasser.
+- **Schnee:** Kälte mit der Höhe gibt es kaum. Schnee nur an den Polen oder auf Gipfeln, die aus der Luft ragen; dort eher Raureif an der Grenze als Schneefall.
+- **Physik:** Eine Flüssigkeit mit der Dichte von Luft heißt: Teilchen, die so weit auseinander sind wie in einem Gas, halten trotzdem zusammen. Das bräuchte eine Anziehung über viele Nanometer, die es bei uns nicht gibt, also ein neues Gesetz dieser Welt.
+- **Im Spiel:** neues Luftmodell (gleiche Dichte, harte Grenze), neue Darstellung von Himmel und Luftrand, Schnee neu verteilen.
+
+**Weg 2: Die Teilchen bewegen sich bei gleicher Temperatur langsamer.** Vom Spieler, mit seiner Frage, was Temperatur dann überhaupt bedeutet:
+- **Temperatur** ist die Energie je Teilchen und Bewegungsrichtung (½·m·v² = 3/2·k·T). Gleiche Temperatur und langsamer heißt deshalb einfach: **schwerere Teilchen**. Das ist gewöhnliche Physik, auch die Erde kennt solche Gase: Xenon (131 u), Schwefelhexafluorid (146 u, damit spricht man mit tiefer Stimme). Fürs Spiel bräuchte es etwa 220 u. Chemie, Bindungen und elektromagnetische Kraft bleiben, wie sie sind.
+- **Die Vermutung des Spielers** trifft einen wichtigen Punkt: Für die Chemie zählt k·T im Vergleich zu den Bindungsenergien. Sollten dieselben Moleküle (Stickstoff, Sauerstoff) langsamer sein, müsste k·T kleiner sein, und die Chemie wäre wie in einer viel kälteren Welt, Wasser fröre. Ausgleichen ließe sich das nur, wenn alle Bindungsenergien mitgingen, und das ändert auch die Größe der Atome, die Farben (das Licht für Pflanzen und Augen) und die Festigkeit der Gesteine. Darum besser: schwerere Teilchen, sonst nichts.
+- **Schall:** etwa 110–120 m/s, ein Drittel des Schalls auf der Erde. Der Falke flöge in der Luft oft schneller als der Schall. Widerstandsanstieg um Mach 1, Knall und Stoßkegel wären echt; heute rechnet das Flugmodell ohne. Ein Knall in 1 km Abstand käme 9 s später an. Tiefe Stimmen, und Ohren hören die Richtung leichter, weil der Schall länger von einem Ohr zum anderen braucht.
+- **Schnee:** Aufsteigende Luft kühlt je Skalenhöhe um einen festen Teil ihrer Temperatur ab (82 K bei zweiatomigen, etwa 36 K bei schweren vielatomigen Molekülen). Mit 1,1 km Skalenhöhe sind das ohne Feuchte 33–75 K je km, 0 °C also schon nach 200–460 m, mit Feuchte etwas höher. Genau das zeigt das Spiel heute: Schneegrenze um 450 m (`snow` 185 bei Groß), höchster Berg 620 m. Weg 2 erklärt den Schnee also schon.
+- **Leichte Gase entkommen trotzdem:** Sauerstoff (32 u) und Wasserdampf (18 u) haben eigene, viel größere Skalenhöhen und gehen oben verloren. Wasser bleibt, weil die steile Abkühlung es schon tief ausfriert (eine Kältefalle wie die Tropopause der Erde, nur viel tiefer). ~~Sauerstoff muss das Leben ständig nachliefern~~ (korrigiert am 8. Dezember 2026, siehe [13.7](#klima)): Gewöhnlicher Sauerstoff hätte λ ≈ 0,8 und wäre in Tagen fort, kein Leben käme mit dem Nachliefern hinterher. Mit nur einem schweren Gas gäbe es also gar keinen Sauerstoff in der Luft; das löst erst die Idee des Spielers, alle Atome schwerer zu machen (13.7). Vielleicht sieht man einen schwachen Schweif aus entweichendem Gas, und ein Teil davon landet auf Kiesel (ein dünner Hauch dort?).
+- **Halten:** grob eine Million Jahre bei heutigen 1,1 km, länger mit Nachschub aus Vulkanen oder vom Leben. Für Milliarden Jahre müsste die Skalenhöhe auf 400 m, dann läge Schnee fast am Meer. Eine Luft mit Nachschub passt besser, und woher der Nachschub kommt, ist eine Frage für die Forschung.
+- **Im Spiel:** fast nichts zu ändern. Mit 0.6.47 gebaut: der Schall ist berechnet (120 m/s am Boden mit γ = 1,33, weniger mit der Höhe) und trägt die Mach-Effekte des Falken – Einzelheiten in [13.8](#schwerluft) und der Wunschliste D.
+
+**Zum Schnee (Frage des Spielers: ein paar Gipfel höher machen, und ist die Skalenhöhe zu groß?):** Mit Erdluft (6,5 K je km) läge die Schneegrenze bei 15 °C am Meer auf 2,3 km, in den Tropen auf 4–5 km. Ein paar Gipfel so hoch zu machen, ginge, sie wären aber 35–75 % des Radius: keine Berge mehr, sondern Stacheln auf der Kugel. Dort oben wäre die Luft bei 1,1 km Skalenhöhe fast weg (in 2,3 km Höhe noch 12 %), und es fiele kaum Schnee. Das Problem ist also umgekehrt: Die Skalenhöhe ist nicht zu groß, sondern für echte Luft bei dieser Temperatur viel zu klein. Echte Luft hätte 8,7 km. Mit Weg 2 passt alles zusammen: kleine Skalenhöhe, steile Abkühlung, Schnee auf wenigen hundert Metern.
+
+**Empfehlung, so entschieden:** Weg 2, als schwerere Teilchen. Er erklärt Luft, Schnee und Höhe mit gewöhnlicher Physik, ändert am Spiel fast nichts und bringt Neues: Überschall, langsamen Schall. Weitergedacht in [13.7](#klima): am besten als schwerere Atome, nicht als ein einzelnes schweres Gas. Weg 1 ist fürs Auge reizvoller (eine Luft mit Oberfläche, Bauchklatscher beim Eintritt), braucht aber ein neues Naturgesetz und ein neues Flugmodell. Beide lassen sich nicht mischen: Weg 1 nimmt die Kälte mit der Höhe, Weg 2 braucht sie.
+
+<a id="klima"></a>
+### 13.7 Klima, Geologie und schwere Atome
+
+Überlegung vom 8. Dezember 2026. Die Fragen des Spielers:
+- Wenn über Millionen Jahre alle Gase entweichen und das Leben nur Sauerstoff nachliefert, besteht die Luft dann irgendwann nur noch aus Sauerstoff? Und mit den Vulkanen aus Sauerstoff und CO₂?
+- Liefern Vulkane und Leben auch andere Gase?
+- Könnten nicht einfach Sauerstoff, CO₂ und alles andere schwerer sein, ja alle Atome? Dann bestünden die Dinge aus weniger Atomen und entwichen langsamer.
+
+**Die Gase entweichen nicht gleich schnell.** Das Tempo hängt über den Jeans-Parameter (13.6) fast exponentiell an der Masse: Die leichten gehen zuerst, die schweren bleiben. Mit nur einem schweren Gas (220 u) und sonst gewöhnlichen Molekülen dreht sich die Sorge also um. Sauerstoff (λ ≈ 0,8) und CO₂ (λ ≈ 1,2) würden sich nicht anreichern, sie wären in Tagen fort. Die Luft bestünde nur aus dem schweren Gas, und niemand könnte sie atmen. In 13.6 stand dazu „Sauerstoff aus dem Leben“; das war falsch und ist dort korrigiert.
+
+**Auch gehaltene Gase reichern sich nicht einfach an, weil sie verbraucht werden.** So hält es die Erde:
+- **Quellen:**
+  - Vulkane liefern vor allem Wasserdampf, dazu CO₂, Schwefeldioxid, Stickstoff, Schwefelwasserstoff und etwas Wasserstoff.
+  - Das Leben liefert Sauerstoff (Photosynthese) und CO₂ (Atmung). Dazu kommen Methan, Stickstoff von Bakterien, die Nitrat abbauen, Lachgas und Schwefelgase aus dem Meer.
+- **Senken:**
+  - Sauerstoff verbrauchen Atmung, Verwesung, rostendes Gestein und die reduzierenden Gase der Vulkane.
+  - CO₂ verbraucht die Photosynthese, vor allem aber die Verwitterung: Regen löst Gestein, und das CO₂ landet als Kalk im Meer. Wird es wärmer, verwittert mehr, und das CO₂ sinkt. Das ist ein Thermostat über Jahrmillionen. Vulkane geben das CO₂ zurück, wo Kalk in die Tiefe gerät.
+- **Stickstoff** ist träge und wird kaum verbraucht. Darum ist er auf der Erde das Hauptgas, obwohl er nur langsam aus dem Inneren kommt.
+
+Die Luft wird also nicht zu reinem Sauerstoff und CO₂. Sie stellt sich auf ein Gleichgewicht aus Quellen und Senken ein. Auf Grünhafen kommt das Entweichen als weitere Senke dazu. Sind alle Gase gleich schwer gemacht, wirkt diese Senke auf alle etwa gleich stark.
+
+**Die Idee des Spielers: alle Atome schwerer.** Zum Beispiel wären Proton und Neutron je etwa 8-mal so schwer, das Elektron bliebe gleich. Das ist Weg 2 aus 13.6 für die ganze Materie statt für ein besonderes Gas. Es ist eleganter: eine Regel statt eines Sondergases.
+- **Was bleibt:** Die Chemie hängt an den Elektronen. Atome sind gleich groß, Bindungen gleich stark, Farben und Licht gleich. Wasser gefriert fast wie bei uns, nur etwas wärmer (siehe „Was die Masse doch ändert“ unten). Sauerstoff bleibt Sauerstoff und wird geatmet.
+- **Die Luft:**
+  - Stickstoff hätte 224 u, Sauerstoff 256 u und CO₂ 352 u. Alle wären etwa so schwer wie das Gas aus 13.6 und hielten etwa gleich lange.
+  - Wasserdampf (144 u) ist der leichteste und entkäme schneller. Er friert aber in der steilen Kälte schon tief unten aus, wie in einer Kältefalle.
+  - Wasserstoff (16 u) und Helium (32 u) entkommen weiterhin. Die Luft enthält davon nichts, wie auf der Erde.
+  - Wie in 13.6: Schall etwa 120 m/s, trockene Luft kühlt um 75 K je km ab, Schnee liegt schon auf wenigen hundert Metern.
+- **Alles ist 8-mal dichter:** Wasser 8 t/m³, Gestein etwa 22 t/m³, Eisen 63 t/m³. Das räumt im Weltenbau auf:
+  - Grünhafen mit Erddichte braucht heute die 1000-fache Gravitationskonstante. Mit 8-mal schwerer Materie reicht die 125-fache.
+  - Die Sonne (16 000 kg/m³) und die dichten Monde werden gewöhnliche Brocken und sind nicht mehr dichter als Eisen.
+- **Gleich groß heißt 8-mal so schwer, gleich schwer heißt 8-mal weniger Atome** (und dann halb so groß). Beides stimmt. Was ein Körper aushält, hängt aber an seiner Größe: Muskeln und Knochen haben die gleiche Chemie und die gleiche Festigkeit, ihr Querschnitt zählt. Was er tragen muss, hängt an seiner Masse. Ein Lebewesen, das bei 9,81 m/s² so gut läuft und springt wie wir, müsste deshalb etwa 8-mal kleiner sein: **Menschen um 22 cm**, Bäume viel niedriger. Das ist die größte Folge und eine Frage fürs Spiel (Frage 24).
+- **Energie je Kilogramm ist 8-mal kleiner**, weil die Chemie je Molekül gleich bleibt. Das gilt für Nahrung, Treibstoff, Wärmespeicher und Schmelzwärme. Ein Raketenstrahl ist bei gleicher Chemie √8 ≈ 2,8-mal langsamer: Mit Sauerstoff und Kerosin etwa 1,2 km/s statt 3,3 km/s. Das passt zum Falken (1 900 m/s Δv) und zu den kleinen Bahngeschwindigkeiten (250 m/s dicht über Grünhafen).
+- **Photosynthese** (Frage des Spielers, 8. Dezember 2026): Sie geht. Licht wird von den Elektronen geschluckt, deshalb schlucken Blattfarbstoffe dieselben Farben, die Pflanzen bleiben grün, und ein Lichtteilchen bringt dieselbe Energie. Je Lichtmenge baut eine Pflanze gleich viele Zuckermoleküle; jedes wiegt 8-mal so viel. Sie wächst also in Kilogramm 8-mal so schnell, und jedes Kilogramm hat 8-mal weniger Energie. Das geht auf: Ein Tier gleicher Größe hat gleich viele Zellen, braucht gleich viel Energie und frisst darum gleich viel Volumen, nur schwerer. Ein Feld nährt so viele Zellen wie bei uns.
+- **Was die Masse doch ändert:** Schwingungen in Molekülen hängen an der Masse der Atome. Bei 8-facher Masse schwingen sie √8-mal langsamer, und der Wasserstoff ist schwerer als jedes Isotop bei uns.
+  - **Langsamere Chemie mit Wasserstoff:** Reaktionen, die ein Proton weiterreichen oder es durch eine Schwelle tunneln lassen, laufen viel langsamer. Schon schweres Wasser (Wasserstoff doppelt so schwer) bremst Enzyme bei uns um das Mehrfache. Beim Wasserspalten der Photosynthese ist das zentral. Leben, das dort entstanden ist, hat seine Enzyme darauf eingestellt, es ist vielleicht langsamer. Leben von der Erde könnte dort nicht leben.
+  - **Wasser:** Schweres Wasser gefriert bei 3,8 °C und siedet bei 101,4 °C. Mit 8-mal schwererem Wasserstoff wäre der Unterschied größer, grob geschätzt gefriert es um 10 °C. Das ist geschätzt, nicht gerechnet.
+  - **Ein anderer Treibhauseffekt:** Gase halten Wärme mit ihren Schwingungen fest, und die liegen jetzt bei √8-mal längeren Wellen. CO₂ schluckt dann bei etwa 42 µm statt 15 µm, am Rand der Wärmestrahlung des Bodens, und wärmt kaum. Wasserdampf schluckt bei etwa 18 µm statt 6,3 µm, mitten darin, und wärmt mehr. Der Thermostat aus Verwitterung und CO₂ (oben) wirkte schwächer, Wasserdampf und vielleicht Methan stärker. Das ist frei gestaltbar und eine Frage für das Klima der Welten.
+  - **Langsamere Teilchen:** Gase stoßen √8-mal seltener zusammen und Teilchen in Gasen wandern langsamer. Das ist ja der Sinn: Die Luft entweicht langsamer.
+- **Offen:** Was schwerere Kernteilchen für Kerne, Radioaktivität und Sterne bedeuten. Die Sonne hat ohnehin keine Fusion (13.2). Ob es im Inneren Radioaktivität als Wärmequelle gibt, ist frei wählbar.
+
+**Geologie: Woher kommt die Wärme für Vulkane?** Ein Körper mit 6,35 km Radius kühlt schnell aus: In einigen 100 000 bis einer Million Jahren ist er durchgekühlt (Zeit etwa Radius² durch die Wärmeleitzahl des Gesteins, 13.8 rechnet es nach). Schwere Atome ändern daran nichts, weil sich die höhere Dichte und die kleinere Wärme je Kilogramm aufheben. Vulkane, die Gas nachliefern, brauchen also eine Wärmequelle:
+- **Gezeiten:** Grünhafen hat einen Mond und dreht sich rückwärts. Seit 0.6.40 läuft Kiesel aber **mit** der Drehung (13.8), und damit bremsen die Gezeiten die Drehung nicht mehr: sie ziehen den Mond zum synchronen Radius und heizen nur, solange das System noch nicht gebunden ist (höchstens 13 MW, 0,026 W/m², je nach Gezeiten-Q). Als Wärmequelle tragen sie also wenig; sie sind der Grund, warum der Mond noch nicht eingefangen ist.
+- **Radioaktivität:** wie auf der Erde, aber in einem so kleinen Körper braucht es **10–30× die Konzentration der Erdkruste** (0,07–0,2 W/m², Dosis dann 7–17 mSv/a, 13.8). Das ist heiße Granit-Kruste, kein Erz.
+- **Grünhafen ist jung:** Die Bildungswärme allein gibt nach 1 Mio Jahren noch 0,44 W/m² (5× Erde) und nach 10 Mio Jahren 0,044. Ein junger Planet braucht keinen Nachschub. Dann müsste aber das Leben schnell gekommen sein, vielleicht von woanders.
+- **Glutstein**, der Vulkanplanet (1 100 m Radius bei Groß), bekommt von der Sonne **keine** Wärme durch Gezeiten: Die Sonnengezeiten sind 1,6·10⁷-mal schwächer als die Kiesels (M/d³: 4,6·10⁻⁸ gegen 0,75), auf Glutstein heben sie den Boden ganze 9 mm. Er lebt von Bildungswärme und Radioaktivität wie Grünhafen.
+
+**Im Spiel ändert sich nichts.** Mit dem schweren Gas (13.8, entschieden: 220 u) wird die Idee „alle Atome 8-mal schwerer“ **nicht mehr gebraucht**: Sauerstoff bleibt ein Spurengas im biologischen Kreislauf, die Atome bleiben normal, die Lebewesen behalten ihre Größe. Das geplante Weltblatt rechnet also mit den heutigen Dichten und der 1000-fachen Konstante (Frage 10). Fragen 23–25 sind damit beantwortet, siehe [13.8](#schwerluft). **Stand 8. Dezember 2026:** Der Spieler hat das Gas entschieden (220 u) und Kiesel mit der Drehung laufen lassen (0.6.40); als Nächstes geht es mit Mobil (B), Teil 3 weiter.
+
+<a id="schwerluft"></a>
+### 13.8 Schwerluft, Magnetfeld, alter Planet, Mond mit der Drehung
+
+Durchgerechnet am 8. Dezember 2026 (Version 0.6.40) auf den Zahlen von Kopernikus: R = 6 350 m, g = 9,81 m/s², v_esc = 353 m/s, Fläche 507 km², Masse 5,93·10¹⁵ kg, G = 1000 × real. **Entschieden:** Hauptgas **220 u** (Frage 20, Weg 2 in der Fassung „ein schweres Gas statt schwerer Atome“), und **Kiesel läuft mit der Drehung** (gebaut in 0.6.40). Der Rest ist Rechnung und Vorschlag; Zahlen sind Größenordnungen.
+
+**Zwei Uhren, die man nicht verwechseln darf.** Die Verlustzeit τ der Luft ist eine **Rate, kein Alter**; verloren ist 1 − e^(−t/τ). Ein 100 000 Jahre alter Planet mit τ = 90 Mio a hat ein Tausendstel seiner Luft verloren – kein Widerspruch, eine unbenutzte Reserve.
+
+| T oben | τ (220 u, 1 bar) | verloren nach 1 Mio a | nach 10 Mio a |
+|---|---|---|---|
+| 150 K | 91 Mio a | 1 % | 10 % |
+| 200 K | 6,6 Mio a | 14 % | 78 % |
+| 250 K | 1,4 Mio a | 52 % | 100 % |
+| 288 K | 0,6 Mio a | 81 % | 100 % |
+
+- **Die Gasmasse folgt aus der Skalenhöhe des Spiels.** 1 099 m (450·k bei Kopernikus) sind bei 15 °C genau **222 u**. Xe (131 u) hätte bei dieser Höhe −103 °C, dann wären die Meere Eis; mit Xe müsste `scaleHeight` auf 1,9 km. **Schall 120 m/s** bei 220 u und γ = 1,33 (mit γ = 1,4 wären es 135, mit Xe 175): das Spiel rechnet seit 0.6.47 mit den 120 m/s ([13.6](#luft)).
+- **Der Hebel ist die Temperatur oben, nicht die Masse.** 220 u halten bei 150 K 90 Mio a, bei 288 K 0,6 Mio. Ein **schweres vielatomiges Gas strahlt im Infraroten gut** und kühlt seine eigene Oberschicht; nur deshalb darf ein junger, aktiver Planet oben kalt sein. Diese Zahl (Vorschlag: **200 K**) gehört als Weltenbau-Wert in die Daten, sie folgt nicht aus der Oberflächentemperatur.
+- **Erdluft wäre sofort weg:** N₂ bei 15 °C hat hier 408 m/s thermische Geschwindigkeit, mehr als die Fluchtgeschwindigkeit 353 m/s (λ = 0,75; unter λ ≈ 3 ist die Jeans-Formel ohnehin nicht mehr gültig, dann bläst die Luft hydrodynamisch ab). Das schwere Gas ist also keine Laune.
+- **Sauerstoff ist ein Spurengas im Kreislauf:** 20 % O₂ bei 1 bar wären in 17 000 a (288 K) bis 35 000 a (150 K) fort (bei 0,3 bar dauert es dreimal so lange); auf der Erde setzt die Photosynthese den Luftsauerstoff in 1 000–10 000 a um. Das Leben kann mitkommen, aber nur knapp (oberhalb der Homopause sind leichte Gase sogar angereichert, wo sie entweichen).
+- **Die Luft ist ein Fluss, kein Vorrat:** Gleichgewichtssäule = Nachschub × τ. Bei 0,3 bar und 200 K (τ = 2 Mio a) sind 1,5·10⁻³ kg/m²a nötig, also 2,5× Erd-Vulkan-CO₂ (6·10⁻⁴). Ein Planet mit 10–30× Krusten-Radioaktivität liefert 0,6–1,5× Erd-CO₂, also stellt sich ein Druck um 0,3–0,5 bar von selbst ein. **Druck und Nachschub bedingen sich gegenseitig.**
+
+**Das Magnetfeld hält die Luft nicht, es schließt den Ionenkanal.** Ein Feld sieht neutrale Atome nicht; der Jeans-Verlauf läuft ungebremst. Und das „Förderband“ wirkt nur auf Plasma: Ein entweichendes Teilchen ist in 8–11 s über eine Skalenhöhe weg, vorher ionisiert sind bei 10⁻⁶ bis 10⁻⁴ /s nur **0,0008 % bis 0,08 %**. Was das Feld wirklich leistet:
+- Es schließt den Ionenschwund (Erde ~1 kg/s, Mars ohne Feld 2–3 kg/s **plus** Sputtering): Faktor 10–100, nicht 1000. Der Gewinn gilt nur, wenn die Sonne einen Wind hat.
+- Bei 10⁻³–10⁻² T steht die Magnetosphäre 40–60 Radien weit (250–380 km) und **umschließt Kiesel** bei 29 km: Polarlicht auf beiden Körpern, eine Flussröhre wie Io–Jupiter.
+- **Das Bild ist umgekehrt:** Am Pol entweicht das Plasma, die Polarlichter sind der Rückweg in die Luft, nicht das Leck. „An den Polen wird es zurückgeschoben“ stimmt also nur für den kleinen Plasmateil.
+
+**Geologie: Der Kern ist flüssig, die Wärme kommt aus Bildung und Radioaktivität.** Druck im Zentrum 171 MPa (Eisenkern 77 MPa, Erde 360 000), Eisenschmelzpunkt dort ~1 810–1 830 K: Der Kern ist **ganz flüssig**, es gibt keinen festen inneren Kern. Ein Dynamo ohne inneren Kern ist ein **thermischer** (kein Kompositions-Auftrieb): schwächer und weniger stabil, aber mit der 30-min-Drehung (48× Erde) plausibel; 10⁻³–10⁻² T kosten etwa 1 MW ohmsche Dissipation.
+- **Square-cube:** Kühlzeit R²/κ = 1,3 Mio a (Fels), 13 000 a für einen 3-km-Eisenkern. Der Wärmestrom ohne Quellen ist q = 1,4·10¹³/t W/m²: **4,4 W/m² nach 100 000 a, 0,44 nach 1 Mio, 0,044 nach 10 Mio** (Erde 0,087, Io ~2).
+- **Radioaktivität:** Erdkrusten-Konzentration (U 2,7 ppm, Th 10 ppm, K 2,3 %) gibt nur 0,012 W/m², weil die Fläche je Masse 1000× größer ist als bei der Erde. **10–30× Kruste** (etwa 30–40 ppm U, 100–300 ppm Th, Monazit-Niveau) geben 0,07–0,2 W/m², also Erd- bis 2,5-fach-Erde-Wärmestrom – und eine Dosis von **7–17 mSv/a** (Erde 2,4; Guarapari 175, Ramsar 260: dort leben Menschen). Eine alte heiße Welt mit Erz-Gehalt (380 ppm U-Äquivalent) wäre dagegen mit 50–700 mSv/a lebensfeindlich. **Radioaktivität ist der Nachbrenner, nicht der Motor** – für eine *junge* Welt (so war es hier gemeint). Für eine Milliarden Jahre alte ist sie **der Motor**: dann braucht es 60–85× Kruste, siehe [13.15](#geologie).
+- **Radon** (222 u) ist das schwerste häufige Gas, also schwerer als die Schwerluft: eigene Skalenhöhe 0,9×, es sinkt und sammelt sich in **Tälern und Höhlen** – ein Ort, ein Warngerät, ein Lockruf.
+
+**Die Anomalie wählt den Mond.** Das Gezeiten-Drehmoment hängt an der *relativen* Winkelgeschwindigkeit zwischen Flutberg und Mond, signiert: T ∝ (Ω − n). Daraus folgt (korrigiert am 8. Dezember 2026):
+- **Gegen die Drehung** laufend (n entgegengesetzt zu Ω, wie Triton): Der Mond verliert immer Bahnenergie und **fällt herein**.
+- **Mit der Drehung** laufend (wie Kiesel seit 0.6.40: beide rückwärts, also im gleichen Sinn): Es gilt die normale Gezeitenregel – **innerhalb** des synchronen Radius (n > Ω) verliert der Mond Bahndrehmoment und **fällt nach innen** (wie Phobos), **außerhalb** (n < Ω) gewinnt er und **wandert nach außen bis zum Attraktor** (wie Deimos). **Der Attraktor ist also nur von außen stabil** – die frühere Fassung („von beiden Seiten zum synchronen Radius gezogen") war falsch.
+- **Folge für Kiesel:** Bei 29,3 km (innen, n = 3,967·10⁻³/s > Ω = 3,491·10⁻³/s) würde er in ~1 Mio Jahren **auf Grünhafen stürzen**. Damit er bleibt, gehört er **2,6 km außerhalb** des Attraktors: **a = 34,5 km** (n = 3,105·10⁻³/s, Umlauf 33,7 min). Dann wandert er langsam nach innen **bis 31,9 km** und bleibt dort stehen – der einzige stabile Platz. Die Bindung dauert mit schwacher Kopplung (kalt-starre Kruste, k₂/Q ~ 10⁻⁵) **10⁴–10⁵ Jahre** (13.14), die Tageslänge ändert sich dabei um 42 s. Der Spieler will das System noch nicht eingenistet: Die Störung durch Sonne und Planeten (Sonne 4·10⁻¹⁰, Planeten bis 5·10⁻⁴ der Anziehung Grünhafens) ist zu klein, um die Annäherung zu verlangsamen – sie sorgt nur dafür, dass die Bahn nicht exakt am Attraktor sitzt. Die Geschichte dazu ist ein **später Einfänger** (wie Triton), während die früheren vorwärts laufenden Monde längst Ringe sind.
+- **Sichtbar:** Die Flut ist 0,21 m (Erde 0,36), kein Problem für die Basis auf 130 m. Weil Kiesels Bahn 22,5° gegen den Äquator steht, wandert er langsam in der Länge (**eine Runde über alle Längen in etwa 10 h**) und **nickt dabei ±22,5°** mit seiner 26,4-min-Umlaufzeit – er steht also nicht fest, und alle Seiten sehen ihn. Ein Test in `spin.test.ts` hält das fest.
+
+**Was das für die Fragen 23–25 heißt:** Frage 23 (alle Atome 8-mal schwerer) wird **nicht gebraucht**; Frage 24 (Größe der Lebewesen) bleibt, wie sie ist; Frage 25 (Wärme) ist beantwortet: Bildungswärme bei junger Oberfläche **oder** Radioaktivität 10–30× Kruste bei alter – beides zusammen trägt, die Gezeiten tragen kaum.
+
+**Gebaut in 0.6.40:** Kiesels Bahn `i = π`, Phase gespiegelt (`2π − 1,2`), damit er auf demselben Fleck startet; `day: 'locked'` dreht ihn automatisch richtig herum; Test in `src/physics/spin.test.ts`. `scaleHeight` bleibt 450·k. **Offen:** Druck und Dichte der Luft (Vorschlag 0,3 bar, ρ 2,8 kg/m³), O₂-Anteil, Feldstärke, Radontäler, die Mischungen je Körper ([13.10](#schwerluftuniversum)), das Weltblatt.
+
+<a id="anfang"></a>
+### 13.9 Der Anfang: junge Raumfahrt, Wissenschaft von innen
+
+Entschieden am 8. Dezember 2026 (Wunsch des Spielers), auf den Zahlen von Kopernikus. Folgen für den Plan: [Abschnitt 5](#huepfer), Fragen 28 und 29.
+
+**Stand 8. Dezember 2026: Der ganz frühe Anfang ist zurückgestellt.** Solange der Erkundungsteil dünn ist, bleibt der starke Falke das Startfahrzeug – mit ihm lassen sich Planeten, Monde, Ringe und der Gürtel gut erproben. Und der Anfang wird **breiter** gedacht als hier beschrieben: nicht nur eine Kapsel, sondern eine **langsame Zeit** mit Auto, Boot, Ballon und Frühflugzeug, in der **Raketen erst später** kommen ([1b](#ist), [Abschnitt 5](#schiff), Frage 32). Die Kapsel („Hüpfer“) ist darin der **letzte** Schritt, nicht der erste. Das Folgende bleibt als Entwurf stehen, weil es die Welt erklärt, nicht weil es als Nächstes gebaut wird.
+
+**Die Entscheidung.** Das Spiel beginnt nicht mit dem Falken und seinen 1 900 m/s, sondern mit einem **luftdichten Cockpit für einen**, ein paar **umgebauten Feuerwerksraketen** und einem **Notizbuch**. Und die Wissenschaft dieser Welt ist früher als ihre Raumfahrt: **Sie fliegen, bevor sie verstehen.** Die Leute auf Grünhafen kennen nur *dieses* Universum. Sie können sich nicht wundern, dass es anders wäre als ein anderes; wundern kann sie nur ihre eigene Welt.
+
+**Warum das aus den Gesetzen folgt.** Eine Umlaufbahn dicht über Grünhafen kostet 250 m/s, das Entkommen 353 m/s. Ein Bündel umgebauter Feuerwerksraketen kommt rechnerisch in diese Nähe: Kapsel 180 kg, 60 kg Treibstoff, Ausströmgeschwindigkeit 1 400 m/s ergeben 1 400 · ln(240/180) ≈ **400 m/s** im Leeren. Dass daraus trotzdem keine Bahn wird, liegt an der Luft und an der fehlenden Steuerung – nicht am Impuls. Raumfahrt braucht hier also keine Industrie, keine Lieferketten, keine Massenfertigung ([13.5](#gesellschaft)) – und wer sie so billig haben kann, hat sie früh und mit wenig Theorie. Auch Ballons tragen weit: Bei 2,8 kg/m³ hebt die Luft mehr als doppelt so viel wie bei uns, ein Ballon steigt fast bis an den Rand der Luft. Die ersten Höhen dieser Welt kamen nicht mit Raketen.
+
+**Der Gegner ist die Luft, nicht die Schwerkraft.** Bei 2,8 kg/m³ (Vorschlag, [13.8](#schwerluft)) ist der Staudruck bei 250 m/s fast 0,9 bar: Die Luft ist bei Bahngeschwindigkeit eine Wand. Darum fliegt der Anfang **Hüpfer** von 2 bis 6 km, und darum hat der Falke später 1 900 m/s für Strecken, die ideal 750 m/s kosten. Die Raumfahrt dieser Welt ist eine Geschichte über Luft, nicht über Gravitation – das ist der Unterschied zu KSP, wo die Schwerkraft der Gegner ist und die Luft oft nur eine Randnotiz.
+
+**Die Umkehrung: Handwerk vor Lehrbuch.** Ihre Raketentechnik ist wie die Navigation der Polynesier ([1a](#seele)): Erfahrung, Tabellen, Weitergabe, kein Lehrbuch. Man weiß, *dass* es geht, und lange nicht, *warum*.
+
+| Sie wissen (gemessen, mit Handwerkszeug) | Sie vermuten (halb richtig) | Niemand weiß es |
+|---|---|---|
+| Der Tag dauert 20 Minuten, die Sonne geht im Westen auf | Die Luft wird oben kalt, weil die Berge sie kühlen (richtig ist die Abkühlung beim Aufsteigen, [13.6](#luft)) | Warum die Sonne leuchtet, ohne Brennstoff zu verlieren ([13.2](#sonne)) |
+| Der Schall läuft 120 m/s (mit dem Echo gemessen); er ist ihr Maß für Tempo | Der Mond steht schief, weil er an Grünhafen „hängt“ (richtig: gebundene Drehung, aber niemand rechnet es nach) | Dass die Luft aus **einem** sehr schweren Gas besteht |
+| Schnee ab etwa 450 m, Gipfel um 600 m | Der Boden ist warm, weil er „reift“ (richtig: Bildungswärme und Radioaktivität, [13.8](#schwerluft)) | Dass der Mond langsam fällt ([13.8](#schwerluft)) |
+| Bahnen als Handwerk: Tabellen für Startfenster, Anflugwinkel, Treibstoff | Sterne sind Löcher in einer Hülle | Was die Kruste strahlt und warum |
+
+**Die Sprache der Funde (Stilregel, entschieden).** Alle Texte – Logbuch, Meldungen, Schiffscomputer, Namen – sprechen **von innen**:
+
+- Kein Vergleich mit einem anderen Universum, nie „Erde“, nie „bei uns“, nie „anders als normal“. Auch nicht „diese Teilchen sind übelst schwer“, sondern die Verwunderung, die hier möglich ist: **„Es gibt sehr schwere Teilchen in unserer Luft?“**
+- Namen beschreiben, was man sieht und fühlt: Schwerluft, Steinwärme, der hängende Mond, die schnellen Tage, der Rückwärtsplanet.
+- Maße bleiben m, s, kg, K. Einheiten sind Werkzeug, keine Herkunft.
+- Das HUD darf „Mach 2,0“ sagen, weil der Spieler das kennt; die Leute dieser Welt sagen „dreifach Schall“.
+- Die **Simulation bleibt ehrlich** und rechnet mit den heutigen Zahlen. Nur die *Texte* sind früh, und die Instrumente sind es auch.
+
+**Das Notizbuch ist das erste Instrument.** Kein Modul, kein Schiffsteil, sondern ein Heft, das der Astronaut mitnimmt. Seiten entstehen aus Beobachtungen: Höhe, Druck, Temperatur, was man sieht, was man daraus schließt. Die ersten Einträge sind banal („in 3 km ist die Luft halb so dicht“), die letzten erschüttern die Welt („der Mond fällt“, „die Sonne verbrennt nichts“). Es ist damit der Anfang des Logbuchs aus [stufen/erkundung.md](stufen/erkundung.md) und der Ort, an dem Wissen zu besseren Instrumenten führt: Wer die Luft versteht, baut ein besseres Barometer; wer die Strahlung sieht, baut ein Zählrohr.
+
+**Die Fahrzeuge dieser Welt** (Vorschlag, Name offen, Frage 28):
+
+| Fahrzeug | Was es kann | Was es nicht kann |
+|---|---|---|
+| **Hüpfer** (Anfang) | Kapsel, Feuerwerk, Flossen; 2–6 km hoch, zurück per Fallschirm; Barometer, Thermometer, Notizbuch | Karte, Autopilot, Schweben, Fahrwerk, richtiges Steuern |
+| **Falke** (später) | 1 900 m/s, Flügel, VTOL, Karte, Autopilot, Landen überall | bauen: Er ist das Schiff, das man bekommt |
+
+**Folgen fürs Spiel (noch nichts gebaut):**
+
+- Ein neues Spiel beginnt im Weltraumcenter (Frage 22) – dort steht als erstes Fahrzeug der **Hüpfer**, nicht der Falke. Das braucht eine Fahrzeugliste, eine Fahrzeugart im Spielstand (Version 7) und Werte je Fahrzeug im Flugmodell ([Abschnitt 5](#huepfer)).
+- HUD und Instrumente hängen am Fahrzeug: Der Hüpfer hat keinen Kartenknopf, keinen Autopiloten und keinen Schwebemodus.
+- Der **Erkundungs-Test** ([stufen/erkundung.md](stufen/erkundung.md)) läuft zuerst billig mit dem Falken und dem Notizbuch; **„Der Anfang“** (Hüpfer, Fahrzeugliste, Startfahrzeug) kommt danach und **vor** Stufe 7.
+- Der Falke kommt nicht durch Punkte, sondern durch ein Ereignis: die erste Bahn oder der erste große Fund. Das ist eine inhaltliche Stufe, kein Grind ([1b](#frontier)).
+
+<a id="schwerluftuniversum"></a>
+### 13.10 Die Schwerluft im Universum: wo sie vorkommt und was eine Luft hält
+
+Frage des Spielers (8. Dezember 2026): Gibt es das schwere Gas (~220 u, [13.8](#schwerluft)) nur auf Grünhafen oder überall? Und was ist mit einem Planeten, dessen Luft dieses Gas **nicht** enthält?
+
+**Kurzantwort:** Das Gas ist überall – es ist die Luft dieses Universums, so wie Stickstoff die unsere ist. Was sich unterscheidet, ist nicht das Gas, sondern **wie viel Luft ein Körper halten kann**. Und eine Luft *ohne* das schwere Gas gibt es auf diesen kleinen Körpern nicht: Sie wäre längst fort.
+
+**Ein einziges Verhältnis entscheidet:** λ = R · g · m / (k · T) mit R Radius, g Schwerkraft, m Molekülmasse, T Temperatur der Oberschicht. Ab λ ≈ 16 hält eine Luft Milliarden Jahre, bei λ ≈ 6 etwa eine Million, unter λ ≈ 2 verschwindet sie in Jahrtausenden ([13.6](#luft), [13.8](#schwerluft)).
+
+| Körper | R bei Kopernikus | g | λ (Oberschicht 288 K) | λ (Oberschicht eisig) | Was das heißt |
+|---|---|---|---|---|---|
+| Grünhafen | 6,35 km | 9,81 | 5,8 | **8,3** bei 200 K | hält rund 10 Millionen Jahre, Vulkane liefern nach |
+| Glutstein | 2,69 km | 7 | 1,7 | **3,7** bei 137 K | hält nur mit Vulkanen **und** eiskalter Oberschicht |
+| Dünenkamm | 4,89 km | 6 | 2,7 | **3,7** bei 137 K | dünn, verliert langsam |
+| Dämmer | 1,71 km | 1,4 | 0,22 | 0,7 bei 90 K | **keine stabile Luft**, nur eine Geysir-Hülle |
+| Frostkern | 4,15 km | 4 | 1,5 | – | Luft längst fort (in etwa 10 000 Jahren) |
+| Kiesel, Wanderer, Brocken | 0,3–1,3 km | ≤ 0,7 | ≤ 0,1 | – | nichts |
+
+**Der Hebel ist die Temperatur oben, nicht die Größe** (wie in [13.8](#schwerluft)): Mit einer **eisigen Oberschicht** – ein schweres vielatomiges Gas strahlt im Infraroten stark und kühlt sich selbst – halten alle drei luftigen Körper ihre Luft. Das erklärt zugleich die Skalenhöhen, die im Spiel stehen: 300 m bei Glutstein und 350 m bei Dünenkamm (bei „Groß“) passen genau zu einem 222 u schweren Gas über einer 137 K kalten Oberschicht. Die Daten und die Physik sagen also dasselbe, ohne dass etwas geändert werden muss.
+
+**Eine Luft ohne das Schwergas kann es hier nicht geben.** Gewöhnlicher Stickstoff hat bei 15 °C rund 410 m/s (wahrscheinlichste Geschwindigkeit), die Fluchtgeschwindigkeit von Grünhafen ist 353 m/s: Erdluft wäre in Tagen fort ([13.8](#schwerluft)). Damit ein Körper N₂ halten könnte, bräuchte er bei Erdgravitation und 288 K **etwa 90 km Radius** (λ = 10) – das Vierzehnfache von Grünhafen, ein Körper von 180 km Durchmesser; dichter und kälter geht es auch kleiner (siehe unten). So einen gibt es im Standard-System nicht und in keiner Planetengröße des Spiels. Folge: **Kein Körper dieses Systems hat „normale“ Luft, und das ist ein Gesetz, kein Zufall.** Ein so großer Körper wäre ein anderer Ort: dicke, alte Luft, Wetter, vielleicht ein meerbedeckter Riese – ein Ziel für die Inseln ([Fragen 3 und 4](#fragen)) und ein echtes Staunen.
+
+**Was es stattdessen gibt: kurzfristige Hüllen.** Dämmers Dunst ist keine Luft, sondern eine Fontäne aus dem Inneren (wie bei Enceladus und Triton), und an Glutstein reißt die Luft oben ab. Beides sieht man vom Orbit: ein Schweif, ein Dunstmond, ein Verlust, der nie aufhört. Das sind Lockrufe und Messungen zugleich – ein Spektrometer zeigt dasselbe Gas, nur dünner und schneller.
+
+**Woher das Gas kommt (und warum es überall ist):** aus dem Gestein – aber **nicht aus radioaktivem Zerfall**. Die Luft besteht aus **schweren Molekülen** (Schwefel- und Kohlenstofffluoride, im Mittel ~220 u, [13.13](#luftchemie)), die Vulkane zusammen mit Schwefel und Fluorwasserstoff ausgasen. **Radon** (222 u) hat nur zufällig fast dieselbe Masse; es bleibt, was es ist – ein seltenes, radioaktives Spurengas und Warnzeichen in Tälern ([13.8](#schwerluft)). Jeder Körper kann solche schweren Moleküle ausgasen, wenn er Vulkane hat und sie halten kann. Deshalb ist die Schwerluft keine Eigenheit von Grünhafen, sondern **die Luft dieses Universums** – sie steht in jeder Atmosphäre, in unterschiedlicher Mischung.
+
+**Die Mischung unterscheidet sich trotzdem**, auf zweierlei Weise – beides ist Physik:
+
+- **Fraktionierung:** Leichte Anteile gehen zuerst. Ein kleiner, heißer Körper behält nur die schwersten Moleküle. Deshalb ist die Luft von Dünenkamm und Glutstein im Mittel schwerer als die von Grünhafen: **Je kleiner der Körper, desto schwerer seine Luft.**
+- **Geologie:** Was das Gestein ausgast, ist verschieden. Vulkane geben Schwefel- und Chlorverbindungen dazu (Glutstein, wie Io), Leben gibt Sauerstoff (Grünhafen), Methan und organische Nebel kommen aus einem Ozean unter Eis (Dämmer), Staub aus Wüsten (Dünenkamm). Ein **Spektrometer** liest das, und dieselbe Messung ergibt auf jedem Körper ein anderes Bild.
+
+**Die drei Gesetze, die der Spieler entdecken kann:**
+
+1. **Je kleiner der Körper, desto schwerer seine Luft** – zwei Messungen mit dem Spektrometer genügen.
+2. **Unter einer Grenze gibt es gar keine Luft** (Frostkern, Kiesel) – und das ist eine Frage wert.
+3. **Eine Luft ohne das Schwergas ist in Tagen fort** – deshalb hat kein Körper hier „normale“ Luft; wer eine findet, ist entweder weit von zu Hause oder hat eine Fontäne vor sich.
+
+**Folge für den Generator:** Eine erfundene Atmosphäre muss zu einem Gas von mindestens etwa 150 u passen, sonst ist sie in Jahren fort. Das lässt sich aus den Daten nachrechnen: m = k · T / (H · g), mit H als Skalenhöhe. Vorschlag: eine **Warnung in der Prüfung** (`src/systems/check.ts`, wo schon „unmögliche Systeme“ gemeldet werden): „Atmosphäre: Skalenhöhe H bei g verlangt ein Gas von m u – unter 150 u wäre sie fort.“ Bei Grünhafen kommen so 222 u heraus, bei Glutstein und Dünenkamm 137 K Oberschicht, bei Dämmer gar keine Luft.
+
+**Und wenn ein Körper größer, dichter und kälter ist?** (Frage des Spielers, 8. Dezember 2026) – **Ja, dann geht es**, sobald Größe, Dichte und Kälte zusammenkommen. Für Stickstoff (28 u) gilt λ = R · g / (297 · T), R in Metern, T in Kelvin; ab λ ≈ 16 hält eine Luft Milliarden Jahre, ab ≈ 10 einige hundert Millionen ([13.6](#luft)).
+
+| Körper | Dichte | g | Flucht | λ (60 K) | λ (90 K) | λ (150 K) | λ (288 K) |
+|---|---|---|---|---|---|---|---|
+| Grünhafen, 6,35 km | 5 530 | 9,8 | 353 m/s | 3,5 | 2,3 | 1,4 | 0,7 |
+| 10 km, Erddichte | 5 530 | 15,5 | 556 m/s | 8,7 | 5,8 | 3,5 | 1,8 |
+| 10 km, Eisen | 7 900 | 22,1 | 665 m/s | 12,4 | 8,3 | 5,0 | 2,6 |
+| **10 km, Eisenkern** | 15 000 | 41,9 | 916 m/s | **23,5** | **15,7** | 9,4 | 4,9 |
+| 16 km, 9 600 | 9 600 | 42,9 | 1 172 m/s | 38,6 | 25,7 | 15,4 | 8,0 |
+| 26 km, Erddichte | 5 530 | 40,2 | 1 446 m/s | 58,7 | 39,1 | 23,5 | **12,2** |
+
+Daraus folgt:
+
+- **Ein Eisenkern von 10 km Radius bei 90 K** (λ 15,7) hält Stickstoff – der erste Ort mit gewöhnlicher Luft.
+- **Extremdichte ist nicht nötig:** 26 km mit Erddichte halten N₂ selbst bei 288 K noch rund 100 Millionen Jahre (λ 12,2). Größe allein tut es also fast.
+- **Kohlendioxid ist viel leichter zu halten** (44 u; auf 12 km mit 20 000 kg/m³ bei 90 K wäre λ 47). **Wasserdampf (18 u) bleibt das Sorgenkind** – solche Welten sind trocken oder vereist, ihre Feuchte friert in einer Kältefalle aus (wie bei [13.6](#luft) beschrieben).
+- **Was es kostet:** Fluchtgeschwindigkeiten von 900–1 400 m/s und Schwerkraft bis **7 g**. Mit dem Falken (1 900 m/s) erreichbar, aber Landen und Starten sind dort eine eigene Kunst – ein solcher Körper braucht ein eigenes Fahrzeug ([Frage 31](#fragen)). Die Luft ist relativ zum Körper dick (Skalenhöhe 640 m bei 10 km Radius, also bis etwa 3 km hoch) – vom Orbit sieht man einen dicken Saum, Wolken, Wetter.
+- **Was es bedeutet:** Ist so eine Luft ohne Schwergas da, ist sie **nicht atembar**, solange kein Leben Sauerstoff nachliefert (Sauerstoff ist ein Spurengas, [13.8](#schwerluft)). Eine **bewohnte** Welt mit gewöhnlicher Luft wäre der größte Fund dieses Universums.
+- **Wo es so etwas gibt:** nicht im Standard-System (kein Körper erreicht λ 10). Draußen bei den Inseln ([Fragen 3 und 4](#fragen)) oder als äußerer Planet ([Frage 7](#fragen)) – und der Spieler erkennt es sofort: **im Spektrum fehlt die 222-u-Linie.** Die erste Luft, die nicht unsere ist.
+
+**Vorsicht bei der Temperatur** (8. Dezember 2026, beim Nachrechnen aufgefallen): Die Oberschicht muss kalt sein, damit λ groß wird – aber das Gas muss am Boden auch **gasförmig bleiben**. Bei 1 bar gilt:
+
+| Gas | Masse | bleibt Gas ab | λ bei 90 K, 10 km Eisenkern |
+|---|---|---|---|
+| Stickstoff | 28 u | **77 K** (siedet) | **15,7** – hält |
+| Methan | 16 u | 111 K | 9,0 – hält einige 100 Mio a |
+| Kohlenmonoxid | 28 u | 82 K | 15,7 – hält |
+| Kohlendioxid | 44 u | 195 K | 24,7 – wäre am Boden **gefroren** |
+| Wasser | 18 u | 373 K | 10,1 – entkommt trotzdem (und friert aus) |
+
+Also: Eine sehr kalte Welt mit gewöhnlicher Luft wäre kein Erden-, sondern ein **Titan**: dicke Stickstoffluft mit Methan, darunter Methanseen, CO₂ als Eis am Boden, kein Wasser in der Luft. Eine **Kohlendioxid**-Welt müsste dagegen wärmer sein (über 195 K), und dann braucht sie mehr Größe oder Dichte: 16 km mit 10 500 kg/m³ halten CO₂ bei 250 K gerade (λ 16). Beides sind echte Orte, beide sind trocken, und **keiner** ist ohne Leben atembar.
+
+**Gemerkte Idee (8. Dezember 2026):** Solche Körper gehören nicht ins Heimatsystem, aber sie sind ein guter Baustein für **andere Sternensysteme** – als Ziel der Inseln ([Fragen 3 und 4](#fragen)) oder als äußerer Planet ([Frage 7](#fragen)). Dort wären sie der Beweis, dass die Regel gilt und eine Ausnahme kennt.
+
+<a id="luftspiel"></a>
+### 13.11 Was von der Luft im Spiel steckt – und was nur Welt ist
+
+Durchgesehen am 8. Dezember 2026 (Frage des Spielers): Code gegen Weltenbau, in drei Stufen des Wissens – **sicher** (gebaut und getestet), **weniger sicher** (entschieden, Zahlen sind Startwerte), **offen** (nicht entschieden oder im Spiel nicht vorhanden).
+
+**Die Luft im Code, Körper für Körper** (Kopernikus, `src/systems/standard.ts` und `src/ship/flight.ts`):
+
+| Körper | Skalenhöhe | Luft bis | `drag` | Luftfaktor | Luftatmung | Abriss | Sinken Bauch / Nase |
+|---|---|---|---|---|---|---|---|
+| Grünhafen | 1 099 m | 6,35 km | 0,06 | 1,00 | ganz | ~56 m/s | 63 / 381 m/s |
+| Glutstein | 4 274 m | 5,37 km | 0,008 | 0,13 | kaum (Isp 570) | ~153 m/s | 173 / 1 046 m/s |
+| Dünenkamm | 1 868 m | 8,55 km | 0,012 | 0,20 | wenig (Isp 620) | ~125 m/s | 141 / 852 m/s |
+| Dämmer | 928 m | 2,69 km | 0,15 | 2,50 | ganz (gedeckelt) | ~35 m/s | 40 / 241 m/s |
+| Frostkern, Kiesel, Brocken | – | – | 0 | 0 | – | kein Auftrieb | kein Widerstand |
+
+Der Luftfaktor ist die einzige Größe, die zwischen den Körpern wirkt: `air = Dichte(relativ) · drag / 0,06` (0,06 ist Grünhafens Wert). Auftrieb, Widerstand, Luftatmung und der Klang hängen daran; die **absolute** Dichte steht nirgends im Code.
+
+**Sicher (gebaut und getestet):**
+
+- **Dichte fällt exponentiell** mit der Skalenhöhe, über `top` ist sie null (0,3 % übrig, dann hart zu).
+- **Schall 120 m/s** am Boden, mit der Höhe langsamer (62 K je km, Deckel bei 80 K), ohne Luft null (`sound.ts`, mit Test). Mach 1 also bei 120 m/s: der Falke ist über dem Grund **fast immer im Überschall**.
+- **Mach-Widerstand** (bis 0,85 unverändert, 1,6 bei Mach 1, 1,25 ab Mach 2), **Knall mit Laufzeit**, **Stoßkegel**, **„Mach“ im HUD** (0.6.47).
+- **Auftrieb und Widerstand** aus dem KSP-Würfel: Abriss bei 16°, Nase schlank (0,03), Bauch eine Wand (1,1), induzierter Widerstand; Endgeschwindigkeit Bauch voran 63 m/s, Nase voran 381 m/s – beides aus dem Modell nachgerechnet und stimmig.
+- **Luftatmung** 10× sparsamer (Isp 507 → 5 070), Anteil = Luftfaktor, gedeckelt bei 1.
+- **Treibstoff:** voll 14 660 kg, leer 10 000 kg, **Δv 1 902 m/s** (nachgerechnet aus Isp 507).
+- **Schweben** kostet **rund 590 m/s Δv je Minute** (1 637 kg Treibstoff; mit Luftatmung dieselben 590 m/s, aber 10× mehr Δv im Tank, also 10× länger). Im Plan stand 540 – nachgerechnet sind es 590.
+- **Frostkern hat keine Luft:** kein Auftrieb, kein Widerstand, kein Schall, kein Luftatmen – Landen dort ist reine Raketenarbeit.
+- **Geräusche anderer Flugkörper** (gebaut in 0.6.48, war ein Fehler: es gab nur den Knall): Motoren und Steuerdüsen anderer Schiffe und Jetpacks kommen **von außen** – leiser, dumpfer und mit Laufzeit (`src/audio/remote.ts`: auf 1 km ein Fünftel so laut, gut 8 s später, die Höhen weg; nichts ohne Luft, nichts über 4 km). Vier Stimmen, nach Entfernung sortiert, links und rechts gepannt. Knall, Aufprall und Explosion anderer Flugkörper laufen über dieselbe Formel, statt wie vorher im Umkreis von 2 km ohne Laufzeit zu knallen. Test in `src/audio/remote.test.ts`.
+
+**Weniger sicher** (entschieden, aber Startwerte): Druck und Dichte der Luft (Vorschlag 0,3 bar, ρ 2,8 kg/m³ – **nicht im Code**), die Skalenhöhen je Körper (450/300/350/380 m bei „Groß“), die `drag`-Werte (0,03–0,15), der O₂-Anteil, die Gasmischungen, die Oberschichttemperaturen, die Winde.
+
+**Offen oder falsch im Code** (gefunden beim Durchsehen):
+
+1. ✅ **Kein Wind** (gebaut in 0.6.48): Bis dahin stand die Luft im Planetenbezug still, es gab keine Böen, keine Thermik, keinen Höhenwind. Jetzt bläst jeder luftige Körper ein glattes Feld (`src/physics/wind.ts`): Richtung aus einem Rauschen, Stärke aus den Daten (`wind` m/s am Boden: Grünhafen 8, Glutstein 12, Dünenkamm 6, Dämmer 14), **mit der Höhe stärker** (55 % am Boden bis 130 % oben), mit langsamen Böen und ohne Luft oder über `top` null. Es wirkt auf Auftrieb, Widerstand, Mach und den Windklang; das HUD zeigt „Wind 8 m/s“. Der Wind ist der Grund, warum ein Ballon überhaupt treiben kann. Test in `src/physics/wind.test.ts` (waagerecht, glatt, stärker oben, dreht mit der Zeit, deterministisch, null ohne Luft).
+2. **Keine Temperatur je Körper.** `airTemperature` gilt überall gleich (288 K am Boden), also schallt Glutstein wie Grünhafen – obwohl heiße Luft schneller schallt (c ~ √T). Entweder bekommt jeder Körper eine Bodentemperatur, oder es bleibt bewusst gleich (dann 13.6 anpassen).
+3. ✅ **Luftatmung ist bei 1 gedeckelt – und das ist die Physik** (entschieden 8. Dezember 2026, 0.6.51): Dichtere Luft gibt einem luftatmenden Triebwerk mehr **Masse**nstrom und damit mehr *Schub*, aber keinen besseren **spezifischen Impuls**. Der Isp (5 070 s) ist eine Eigenschaft des Triebwerks, nie der Luft; ein Körper mit dichterer Luft als Grünhafen gewinnt also keinen Treibstoff, nur Auftrieb und Widerstand. Test in `fuel.test.ts` (`airThrust(3) === 1`).
+4. ✅ **Dämmer** (entschieden am 8. Dezember 2026, Wunsch des Spielers): Dämmers Hülle ist **Staub und Asche**, kein Gas. Der `drag` 0,15 bleibt also, denn Staub entkommt nicht nach Jeans und bremst wirklich; 13.10 gilt weiter (keine stabile Luft), und das Fliegen dort bleibt zäh. Wer dort misst, findet Gesteinsstaub, kein Gas.
+5. **Die Daten folgen der Fraktionierung** (schöner Befund): Aus Skalenhöhe und Schwerkraft folgt bei 288 K eine Gasmasse von **222 u** für Grünhafen, **467 u** für Glutstein und **467 u** für Dünenkamm – genau die Reihenfolge „je kleiner, desto schwerer die Luft“ aus 13.10. (Dieselben Zahlen ergeben sich mit 222 u über einer 137 K kalten Oberschicht; beides ist zulässig, die Fraktionierung ist die einfachere Erklärung. Dämmer käme auf 1 843 u und könnte sie trotzdem nicht halten.)
+
+**Fliegt der Falke also „wie er soll“?** Im Verhalten **ja**, in den absoluten Zahlen **nein**:
+
+- *Ja:* Schwere Luft heißt hier langsam fliegen, viel Auftrieb, viel Widerstand. Der Falke reißt bei ~56 m/s ab, fliegt waagerecht bei etwa 100 m/s und 5° Anstellwinkel – dabei schon **Mach 0,85** –, ist bei 120 m/s **Mach 1** (Widerstand ×1,6, Knall, Stoßkegel) und bei 240 m/s Mach 2. Bauch voran fällt er mit 63 m/s (kein Absturz, ein Bremsfallschirm), Nase voran mit 381 m/s. Zwischen den Körpern stimmt es ebenfalls: Dünenkamm fliegt sich dünn (Abriss 79 m/s), Glutstein zäh (48), Dämmer sehr zäh (35), Frostkern gar nicht.
+- *Nein:* Die 2,8 kg/m³ und 0,3 bar werden nicht gerechnet; der Unterschied zwischen den Körpern ist **ein handgesetzter Koeffizient**, nicht aus Druck, Temperatur und Gashülle hergeleitet. Und weil die Temperatur je Körper fehlt und die Dichte absolut nicht gerechnet wird, fliegt sich jede Luft mechanisch wie Grünhafen, nur dünner oder dicker (der Wind kam mit 0.6.48 dazu).
+
+**Was noch fehlt, damit es ganz stimmig ist:** Temperatur je Körper (Schall, Auftrieb) und die Deckelung der Luftatmung klären. Wind und Dämmers Staub sind seit 0.6.48 erledigt; es bleibt der Unterschied zwischen „fühlt sich richtig an“ und „ist absolut gerechnet“.
+
+<a id="luftschichten"></a>
+### 13.12 Die Luftschichten: Konvektion, Tropopause und Wetter
+
+Durchgerechnet am 8. Dezember 2026 (Frage des Spielers). Zahlen für Kopernikus: R = 6 350 m, g = 9,81 m/s², Gas 222 u, Boden 288 K, **H = 1 099 m** (R/H = 5,8), Druck 0,3 bar (Vorschlag) → Luftsäule p/g = **3 058 kg/m²**, Dichte am Boden **2,78 kg/m³**.
+
+**1. Der Temperaturverlauf im Spiel ist der einer konvektiven Luft.** Die 62 K je km sind genau die **trockenadiabatische** Abkühlung: Γ = g/c_p. Mit c_p = 4k/m (sechs Freiheitsgrade, also ein vielatomiges Gas) kommen **65 K/km** heraus, mit fünf 75, mit sieben 58. Das Spiel rechnet also nicht irgendeine Kurve, sondern die Adiabate – solange die Konvektion reicht, ist der ganze Luftraum Troposphäre.
+
+**2. Wo die Konvektion aufhört.** Zwei Grenzen, die frühere zählt:
+
+- **Strahlungsgrenze:** Konvektion endet, wo die Luft dünn genug ist, dass Wärme direkt ins All strahlt (τ ≈ 1). Die Gesamtdicke hängt nur am Druck und an der Absorption: τ = κ · p/g; mit κ = 0,01–0,02 m²/kg sind das 30–60, und τ = 1 liegt bei **3,0–4,5 km** (2,7–4,1 H).
+- **Kondensation:** Die Adiabate erreicht **0 K bei 4,4 km** – vorher muss etwas die Kurve abflachen, und das kann nur das schwere Gas selbst: Es **kondensiert**, gibt Wärme ab, die Kurve wird flacher. Wo, hängt an seiner Siedetemperatur: bei 200 K in **1,3 km**, bei 150 K in **2,2 km**, bei 100 K in **3,0 km**.
+
+**Also ist die Tropopause der Wolkenrand.** Darüber hört die feuchte Konvektion auf, die Wolkendecke strahlt ins All: die Grenze zwischen Wetter und Nichts, sichtbar von unten und von oben.
+
+| Höhe | Was | Temperatur |
+|---|---|---|
+| 0 – Wolkenrand | Troposphäre, adiabatisch, Konvektion, Wind, Wetter | 288 K bis zum Kondensationspunkt |
+| Wolkenrand – 1 R | strahlend, dunstig, kaum Bewegung | fast gleichbleibend, kalt |
+| 1 R – 3,8 R | Thermosphäre und Exosphäre, nur Spuren | vom Stern aufgeheizt – **hier entscheidet die Sonne** |
+| darüber | All | – |
+
+**Gebaut in 0.6.51:** Jede Atmosphäre trägt jetzt ihre **Bodentemperatur** (`ground`, K: Grünhafen 288, Glutstein 800, Dünenkamm 300, Dämmer 90) und kühlt mit **ihrer eigenen Adiabate** g/c_p ab (65 K/km auf Grünhafen, 47 auf Glutstein, 40 auf Dünenkamm). Der Schall folgt: **120 / 200 / 122 / 67 m/s**. Das Weltblatt prüft, dass die Skalenhöhe der Daten zu kT/(mg) mit der eigenen Temperatur passt (innerhalb 6 %). **Und der Klang folgt der Temperatur** (gebaut in 0.6.52): In einem Gas skalieren *alle* Frequenzen mit der Schallgeschwindigkeit – wie Helium (hoch) und Schwefelhexafluorid (tief) auf der Erde. Der Faktor ist c(Körper)/c(Grünhafen): Grünhafen 1,00, Dünenkamm 1,02, **Glutstein 1,67** (alles klingt höher und dünner), **Dämmer 0,56** (dumpf und tief). Er wirkt auf Motoren, Düsen, Wind, Knall, Aufprall, Explosion und die Stimmen anderer Flugkörper (`Sound.setAir`); nur die Cockpit-Piepser bleiben auf ihrer Tonhöhe, weil sie Elektronik sind. Die Laufzeit (1 km ≈ 8 s bei 120 m/s) war schon vorher temperaturabhängig: auf Glutstein sind es nur 5 s.
+
+**3. Eine Stratosphäre wie bei uns gibt es nicht.** Sie entsteht auf der Erde, weil Ozon UV schluckt und die Luft von oben heizt. Grünhafen hat kaum Sauerstoff ([13.8](#schwerluft)), also keinen Ozonschild: über der Tropopause wird es **nicht wärmer**, außer durch die UV-Strahlung des Sterns ([13.2](#sonne)). Ob der obere Dunst warm oder kalt ist, **entscheidet das Spektrum der Sonne** – und damit, wie schnell die Luft entweicht (13.8: bei 150 K hält sie 90 Mio Jahre, bei 288 K nur 0,6 Mio).
+
+**4. Kühlt das schwere Gas die Oberschicht immer?** Nein, zwei Dinge sind zu trennen:
+
+- **Masse hilft immer:** kleineres H, kleineres λ, längere Haltezeit. Das ist reine Mechanik.
+- **Ein kalter Gipfel** ist keine Folge der Masse, sondern der **Strahlung**. Ein Gas kühlt seine Oberschicht nur, wenn es im Infraroten gut strahlt und das Photosphärenniveau hoch in der Säule liegt. Ein schweres, aber IR-durchsichtiges Gas (Xenon) hätte einen **warmen** Gipfel und verlöre schneller. Unser Gas ist vielatomig, also IR-aktiv – eine Eigenschaft dieses Gases, kein Naturgesetz.
+- Es ist eine **Rückkopplung**: schwer und IR-aktiv → kalte Oberschicht → längere Haltezeit. Sie kann kippen, wenn die Sonne oben stärker heizt, als das Gas strahlt.
+
+**5. Der Planet ist thermisch fast einförmig – das Wetter ist senkrecht.** Nachgerechnet:
+
+- **Tag und Nacht:** Die tägliche Eindringtiefe im Boden ist bei 30-Minuten-Drehung nur **15 mm**; in den 10 Minuten Nacht verliert der Boden 234 kJ/m² und kühlt um **6 K**. Die Luftsäule hat 458 kJ/(m²·K) und kühlt in derselben Nacht um **0,5 K**. **Die Nacht ist dunkel, aber nicht kalt.**
+- **Waagerecht:** Luft wandert in **17 Minuten** um den halben Planeten (10 km bei 10 m/s), also einmal am Tag. Tag- und Nachtseite gleichen sich aus; Pol und Äquator trennen vielleicht 10–20 K.
+- **Senkrecht:** 62 K je km. Die Schneegrenze bei 450 m liegt **28 K** unter dem Meer, die Wolkendecke bei 1,3 km **88 K**. **Das Klima ist eine Höhenlage, kein Breitengrad.**
+
+**6. Stürme gibt es nicht, Bänder schon.** Die Drehung ist schnell (Ω = 3,49·10⁻³/s, Coriolis **48-mal** die Erde), bei 10 km und 20 m/s ist die Rossby-Zahl 0,29 – die Drehung bestimmt die Strömung. Aber eine Troposphäre auf der Adiabate ist **neutral**, und ein neutraler Luftraum kennt keine barokline Instabilität: keine Fronten, keine Tiefs. Was bleibt, sind **zonale Bänder** (Ost–West) wie bei den Gasriesen – bei rückwärts drehendem Grünhafen rückwärts. Der Wind bekommt seit 0.6.50 **zonale Bänder** (Frage 39): etwa zwei Jets je Halbkugel, mit der Drehung, mit Böen – wie bei einem Gasriesen, nicht wie ein Sturm.
+
+**7. Sichtbar ist nur der Dunst, nicht die Exosphäre.** Die **Exobase** (wo die freie Weglänge H erreicht) liegt bei **24 km = 3,8 R** – aber dort ist die Luft so dünn, dass sie nichts streut: unsichtbar. Was man als Saum sieht, ist die Streuung bis etwa **1–2 Skalenhöhen** über dem Boden. Mit dem Chapman-Weg (√(2πRH) = 6,6 km) und einem Streuquerschnitt von 5·10⁻³⁰ bis 2·10⁻²⁹ m² wird der Saum bei **1–4 km über dem Boden unsichtbar**, also bei **1,15–1,4 R**. Das Spiel zeichnet 1,13 R (830 m) – dieselbe Größenordnung, nur etwas knapp. **Empfehlung: 1,25–1,4 R** (etwa 2 km Saum). Die „3,8 R“ sind echt, aber sie sind Vakuum.
+
+**8. Was das für die anderen Körper heißt:**
+
+| Körper | Bild |
+|---|---|
+| Grünhafen | im Gleichgewicht: Wolkendecke bei ~1,3 km, kalte Oberschicht, hält ~10 Mio Jahre |
+| Dünenkamm | dünn und trocken; Gipfel kalt (am Rand der Luft ~148 K), hält lange; Staub statt Wolken |
+| Glutstein | **kein Gleichgewicht**: heiße Lava unten, adiabatisch oben → warmer Gipfel (~440 K) → die Luft **leckt** und wird von Vulkanen nachgeliefert. Deshalb ist sie dünn. **Korrektur zu [13.10](#schwerluftuniversum):** „eiskalte Oberschicht“ war falsch gedacht – ein Vulkanplanet mit heißem Boden hat oben keine Kälte, er hat nur Nachschub |
+| Dämmer | Staub und Geysire, keine Schichtung ([13.11](#luftspiel)) |
+| Frostkern, Kiesel | nichts |
+
+**Offen:** Kondensationstemperatur des Gases (= Höhe der Wolkendecke), wie dick der Luftsaum gezeichnet wird, ob der Wind Bänder bekommt (Fragen 37–39).
+
+<a id="luftchemie"></a>
+### 13.13 Woraus die Luft besteht: Moleküle statt neuer Kerne
+
+Frage des Spielers (8. Dezember 2026): Wenn das Gas 222 u schwer ist, ist es dann nicht Radon – und Radon ist radioaktiv (3,8 Tage Halbwertszeit)? Müssten dann nicht die Kerne anders funktionieren, oder gibt es eine ganze Klasse neuer Teilchen – und wenn es stabile superschwere Gase gibt, warum nicht auch superschwere Feststoffe? Dazu: Glutstein und Dünenkamm dürften kaum Luft haben, viel weniger als im Spiel.
+
+**Der Fehler zuerst: Ich hatte Radon als Quelle genannt.** Das war falsch gedacht. Richtig ist: Radon ist nur ein **Vergleich für die Masse** (222 u) und bleibt, was es ist – ein seltenes radioaktives Spurengas aus dem Zerfall von Uran und Thorium, ein Warnzeichen in Tälern ([13.8](#schwerluft)). Als Hauptgas wäre es nach Tagen weg.
+
+**Die Luft besteht aus Molekülen, nicht aus neuen Kernen.** 220 u sind mit gewöhnlichen Atomen leicht zu erreichen:
+
+| Molekül | Masse | gasförmig bei 288 K? | Bemerkung |
+|---|---|---|---|
+| SF₆ (Schwefelhexafluorid) | 146 u | ja (sublimiert 209 K) | berühmt inert, schwer, stark IR-aktiv |
+| XeF₄ | 207 u | ja (sublimiert 390 K) | Edelgasfluorid |
+| MoF₆ | 210 u | ja (siedet 307 K) | Übergangsmetallfluorid |
+| **C₄F₁₀** (Perfluorbutan) | 238 u | ja (siedet 271 K) | sehr stabil, ungiftig |
+| TeF₆ | 242 u | ja (siedet 507 K) | |
+| S₂F₁₀ (Dischwefeldecafluorid) | 254 u | knapp (siedet 302 K) | Schwefel und Fluor – beides Vulkangase |
+| WF₆ | 298 u | ja (siedet 290 K) | das schwerste bekannte Gas |
+
+**Empfehlung: Schwefel- und Kohlenstofffluoride, gemischt, im Mittel etwa 220 u.** Gründe: Vulkane geben genau das aus, was man dafür braucht (Schwefel, Fluorwasserstoff); SF₆ und Perfluorkohlenstoffe sind **chemisch fast inert** – die Luft wäre nicht ätzend, obwohl sie aus Fluor besteht; und sie hat starke Infrarotbanden, also die Eigenschaft, die für den kalten Gipfel gebraucht wird ([13.12](#luftschichten)). Ein Spektrometer sieht eine **S–F-Signatur**, und die Mischung hängt an der Geologie – das ist die Variation aus [13.10](#schwerluftuniversum).
+
+**Kosten, ehrlich gesagt:** Fluor ist im Universum selten (entsteht vor allem in AGB-Sternen, nicht in Supernovae). Eine fluorreiche Kruste ist also eine Besonderheit, aber keine Anomalie – sie erklärt sich über die Geschichte des Körpers (Anreicherung in einer kleinen, differentierten Kruste). Frische Vulkangase sind aggressiv (HF), der Ozean wäscht sie aus; das stabile Molekül bleibt.
+
+<a id="luftmolekuel"></a>
+**Welches Molekül es genau ist** (Frage des Spielers, 8. Dezember 2026). Gesucht: ~220 u, bei 288 K gasförmig, bei etwa 200 K kondensierend, IR-aktiv, aus **häufigen** Elementen. Die reinen Edelgase fallen aus (Xe 131 u ist zu leicht, Rn 222 u ist radioaktiv), die Metallfluoride (MoF₆ 210, WF₆ 298) brauchen seltene Metalle. Es bleibt die Familie, die nur **Kohlenstoff und Fluor** braucht – und das ist genau die richtige Antwort:
+
+| Molekül | Masse | Siedepunkt (1 bar) | Siedepunkt bei 0,08 bar | Wolkendecke |
+|---|---|---|---|---|
+| CF₄ | 88 u | 145 K | – | entkommt (λ 2,3) |
+| C₂F₆ | 138 u | 195 K | – | entkommt langsam |
+| **C₃F₈** (Perfluorpropan) | **188 u** | 236 K | **~191 K** | **1,6 km** |
+| **C₄F₁₀** (Perfluorbutan) | **238 u** | 271 K | **~219 K** | **1,1 km** |
+| C₅F₁₂ | 288 u | 302 K | ~262 K | 0,4 km (zu warm) |
+
+**Die Luft ist also ein Perfluorkohlenstoff-Gemisch, im Mittel ~222 u** (68 % C₄F₁₀, 32 % C₃F₈). Zwei Dinge passen dabei von selbst:
+
+1. **Die Wolkendecke wird ein Band, keine Kante:** C₄F₁₀ kondensiert bei ~219 K (1,1 km), C₃F₈ bei ~191 K (1,6 km). Genau die 1,3 km aus [Frage 37](#fragen), aber als Dunstschicht von 1,1 bis 1,6 km – so sehen echte Wolken aus.
+2. **Die Fraktionierung erklärt die Masse:** CF₄ (88 u) und C₂F₆ (138 u) sind leicht und längst entkommen (λ 2,3 bzw. 3,6), die schweren Perfluorbutane bleiben. Was heute in der Luft ist, ist die **schwere Schwanzflosse** der ursprünglichen Vulkangase – dieselbe Regel wie in [13.10](#schwerluftuniversum), nur mit Zahlen.
+
+**Und ja: dann ist Fluor in diesem Universum häufig – überall, nicht nur hier.** Das ist **eine** Hintergrundentscheidung, so wie die 1000-fache Gravitationskonstante: Fluor entsteht in AGB- und Wolf-Rayet-Sternen, und in diesem Universum tun sie das reichlich. Damit sind **schwere, flüchtige Verbindungen überall häufig**, und fast jedes System kann schwere Luft haben. Das ist wichtig für den Generator: Sonst gäbe es in den meisten Systemen **keine oder fast keine Atmosphäre**, und die anderen Welten wären langweilig. Die Vielfalt kommt dann aus Schwerkraft, Temperatur und Geologie – nicht aus einem seltenen Element. (In *unserer* Welt ist Fluor selten; hier ist es ein Salz der Kruste.) Folgen, die die Welt färben:
+
+- **Die Kruste ist fluoridisch:** Flussspat (CaF₂) statt Kalk, Kryolith, Fluorapatit; der „Kalk“ der Berge ist ein Fluorid.
+- **Der Ozean ist eine Fluorid-Lauge** (Natriumfluorid löst sich gut in Wasser): nicht giftig in kleinen Mengen, aber gewöhnungsbedürftig – die Lebewesen dieser Welt haben einen anderen Umgang mit Halogenen als wir.
+- **Andere Systeme haben andere Lüfte:** Wo die Wolke nicht fluorreich war, gibt es keine schwere Luft – dort ist die Atmosphäre dünn oder fort ([13.10](#schwerluftuniversum)). Das erklärt die Vielfalt, ohne dass jedes System eine eigene Regel braucht.
+
+
 **Damit ist keine neue Kernphysik nötig.** Kein superschweres Isotop, keine Insel der Stabilität, keine neuen Teilchen – nur schwere Chemie.
 
 **Die beiden anderen Wege, und was sie kosten** (beide vom Spieler angedacht):
