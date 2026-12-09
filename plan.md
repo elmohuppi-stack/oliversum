@@ -1591,6 +1591,29 @@ Die Sonne hat 5,03·10¹⁶ kg – **Grünhafen ist 11,8 % davon**, die Sonne nu
 | **Planeten leichter** | Masse ÷8 hebt die Verhältnisse auf 3,5 | Schwerkraft 9,81 → **1,2 m/s²** – der Falke fliegt nicht mehr |
 | **System jünger** | alles bleibt, wie es ist | keine Wälder, keine gereifte Biosphäre (13.14) |
 
+**Entschieden (9. Dezember 2026, Empfehlung des Spielers angenommen): die Abstände auf ~2,5 und die Verhältnisse vom Resonanzbereich weg.** Der Orbit-Entwurf ist jetzt *gerechnet*, nicht geraten – mit zwei Regeln, die der Rechner gleichzeitig erfüllen muss: **Δ ≥ 2,5 mutual Hill-Radien** und **Periode mindestens 5 % neben jeder kleinen Zahl** (2, 2,5, 3, 3⅓, 3,5, 4, 4,5, 5 – die Resonanzen, die pumpen). Ergebnis (Kopernikus):
+
+| Körper | alt | **neu** | Δ/R_H | Periode | Verhältnis zur nächsten Bahn |
+|---|---|---|---|---|---|
+| Glutstein | 44,0 km | **39,0 km** (−11 %) | 2,54 | 14 min | 4,27 (6,6 % weg) |
+| Grünhafen | 102,6 km | **102,6 km** (bleibt) | – | 59 min | – |
+| Dünenkamm | 214,9 km | **288,9 km** (+34 %) | 2,53 | 281 min | 4,73 (5,0 % weg) |
+| Frostkern | 361,5 km | **620,9 km** (+72 %) | 2,64 | 884 min | 3,15 (5,0 % weg) |
+| Ringfels | 732 km | **1 334 km** (+82 %) | 2,53 | 2 784 min | – |
+
+Was das mitbringt und kostet:
+- **Glutstein wird heißer** (T_eq 440 → 467 K), und das ist ein *Gewinn*: Sein Treibhaus aus [13.19](#langzeit) muss nur noch +37 K statt +60 K leisten.
+- **Das äußere System wächst** (Ringfels' Jahr 19 h → 46 h). Die Flüge dorthin dauern länger – der Zeitraffer trägt es, das „innen klein, außen groß" aus [3](#massstab) wird stärker.
+- **Der Gürtel rückt mit** (448–462 → ~750–780 km, zwischen Frostkern und Ringfels).
+- **Der Wanderer** kreuzt weiter die inneren Bahnen (R5) und muss als **Neuzugang** gelten.
+- **Preis der Ehrlichkeit:** 2,5 ist die *empirische* Grenze (die dichtesten bekannten Systeme stehen bei 5–10), nicht die sichere 3,5. Ob 2,5 über 4·10¹³ Umläufe hält, sagt erst die **n-Körper-Simulation** – sie ist der nächste Schritt, sobald der Spieler ihn freigibt.
+
+**Und die Energie?** Der Spieler hat gefragt, ob ein *schwererer* Stern das alte Energieproblem (Frage 54) mittlöst. **Nein – nachgerechnet, und zwar aus einem grundsätzlichen Grund.**
+- **Der Bedarf ist spezifisch:** 4,3·10³¹ J für 5,03·10¹⁶ kg sind **8,5·10¹⁴ J je Kilogramm** – das ist **9 452·c²** (bei c = 300 km/s) und **10,6-mal Uranspaltung**. Mit c = 300 km/s ist *Materie-Energie-Umwandlung* also **schwächer als Kernspaltung**, und der Bedarf liegt 10 000-fach darüber. Kein lokaler Prozess reicht – auch nicht die vollständige Vernichtung.
+- **Ein schwererer Stern hilft nicht**, weil die Bahnen mitwachsen müssen: Bei gleicher Umlaufzeit gilt a ∝ M^⅓, und damit muss die Leuchtkraft als a² ∝ M^⅔ mitwachsen. Das Verhältnis E_ruhe/E_bedarf wächst nur mit M^⅓: Selbst **×9 400 Sonnenmasse** decken erst **0,2 %** des Bedarfs.
+- **Die gute Nachricht:** Der Orbit-Fix ist **energetisch neutral** – Grünhafen bleibt bei 102,6 km, also bleibt die Sonnenkonstante 2 229 W/m² und der Bedarf exakt derselbe.
+- **Folge:** Frage 54 bleibt offen und ist *kategorial*, nicht mengenmäßig: Es fehlt nicht Brennstoff, es fehlt die *Energieart*.
+
 **Empfehlung (zur Entscheidung des Spielers):**
 1. **Abstände auf ~2,5** – der billigste echte Schritt (Glutstein −10 %, Dünenkamm +33 %, Frostkern +45 %, Ringfels +35 %; der Gürtel rückt mit). Damit steht das System an der Grenze, an der die dichtesten bekannten Systeme stehen.
 2. **Resonanzen exakt machen** (R3): die Bahnen so legen, dass die Periodenverhältnisse *ganze* Zahlen sind (3:1, 2:1) – dann schützt die Resonanz, was der Abstand allein nicht schützt.
