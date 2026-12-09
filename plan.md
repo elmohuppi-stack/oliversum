@@ -1,6 +1,6 @@
 # Oliversum – Plan
 
-Stand: 8. Dezember 2026 (Version 0.6.47; am selben Tag um [1b](#ist), [13.9](#anfang) und die Fragen 28–34 erweitert – gebaut ist davon noch nichts). Dieses Dokument hält fest, was entschieden ist, wie das Spiel aufgebaut wird und in welcher Reihenfolge es entsteht. Es wird mit jeder Ausbaustufe fortgeschrieben. Einzelheiten zu den Stufen stehen in `stufen/`, hier nur die Linie.
+Stand: 8. Dezember 2026 (Version 0.6.47; am selben Tag um [1b](#ist), [13.9](#anfang), [13.10](#schwerluftuniversum) und die Fragen 28–35 erweitert – gebaut ist davon noch nichts). Dieses Dokument hält fest, was entschieden ist, wie das Spiel aufgebaut wird und in welcher Reihenfolge es entsteht. Es wird mit jeder Ausbaustufe fortgeschrieben. Einzelheiten zu den Stufen stehen in `stufen/`, hier nur die Linie.
 
 ## Inhalt
 
@@ -18,7 +18,7 @@ Stand: 8. Dezember 2026 (Version 0.6.47; am selben Tag um [1b](#ist), [13.9](#an
 - [10. Ausbaustufen](#stufen)
 - [11. Prüfen](#pruefen)
 - [12. Offene Fragen](#fragen)
-- [13. Weltenbau: Gesetze dieses Universums](#weltenbau) · [Licht](#licht) · [Sonne](#sonne) · [Zeit](#zeit) · [Leben](#leben) · [Gesellschaft](#gesellschaft) · [Luft](#luft) · [Klima](#klima) · [Schwerluft](#schwerluft) · [Anfang](#anfang)
+- [13. Weltenbau: Gesetze dieses Universums](#weltenbau) · [Licht](#licht) · [Sonne](#sonne) · [Zeit](#zeit) · [Leben](#leben) · [Gesellschaft](#gesellschaft) · [Luft](#luft) · [Klima](#klima) · [Schwerluft](#schwerluft) · [Anfang](#anfang) · [Schwerluft im Universum](#schwerluftuniversum)
 
 <a id="idee"></a>
 ## 1. Idee
@@ -568,6 +568,7 @@ Jede Stufe bekommt vor dem Bauen einen eigenen, kurzen Plan.
 | 32 | Was schaltet die Raketen frei, wenn der Anfang langsam ist? | **entschieden 8. Dezember 2026 (Wunsch des Spielers): Am Anfang gar keine Raketen und keine Raketensessel, das kommt ein bisschen später** ([1b](#ist), [Abschnitt 5](#schiff)). **Offen, wie:** (a) **Ort** – die Werkstatt kann Raketen bauen, sobald der Spieler den Platz und die Zutat gefunden hat (ein Lockruf, kein Kauf, kein Grind); (b) **Programm** – die Werkstatt wächst, wenn etwas geschafft ist (erster Ballonflug über die Schneegrenze, erster Gipfel, erste Messkette); (c) **Erkenntnis** – ein bestimmter Satz im Notizbuch (passt zu [13.9](#anfang), ist aber „Wissen schaltet Macht frei“, das sonst Frontier gehört). **Vorschlag:** (a) und (b) zusammen, ohne Punkte, ohne Geld; (c) nur, wo es erzählerisch sitzt |
 | 33 | Wie wird die langsame Zeit nicht langweilig? | **entschieden 8. Dezember 2026: Auto, Boot, Ballon und Frühflugzeug gehören dazu, mit Parkplatz, Hafen und Ballonfeld am Weltraumcenter** ([1b](#ist), [Abschnitt 5](#schiff)). **Offen:** die Startwerte (Auto 15 m/s, Boot 6, Ballon 3 steigend, Frühflugzeug 35), ob es einen **Zeitraffer für Wege** gibt (heute nur im Stand und fürs Schiff; einmal um die größte Insel sind mit dem Boot gut zwei Stunden), ob die Insel **Wege und Anleger** bekommt, die man anfährt, und in welcher Reihenfolge gebaut wird (Vorschlag: Auto zuerst, Ballon zweitens) |
 | 34 | Wie viel Wasserfläche hat Grünhafen? | **Wunsch des Spielers (8. Dezember 2026): mehr Wasser**, damit Boote etwas zu tun haben. **Gemessen am 8. Dezember 2026** (Kopernikus, flächengewichtet, 200 000 Punkte): heute **21,9 % Wasser**, 396 km² Land, größte Insel 252 km², Gipfel 626 m, Meer −201 m tief. Mit dem Regler `landBias` (−0,05 … −0,08): **34 … 42 % Wasser**, Land 320 … 294 km², Gipfel 605 … 567 m, Basis und Startbahn bleiben trocken (geprüft). Mit −0,14: 47 % Wasser, 267 km². **Vorschlag: −0,08 (42 % Wasser)**. Offen: der genaue Wert, und ob es ein echtes **Archipel** werden soll – dafür reicht der Wasserstand nicht, die Kontinentform müsste anders (bei allen Werten bleibt es eine große Insel mit Beilanden). Folgen: Basis und Startbahn rücken (jeder Wert verschiebt den Platz), Schnappschuss und Fernbilder neu, Gipfel 567 m (Schneegrenze 450 m bleibt darunter), 7 % weniger Arten ([13.4](#leben)) |
+| 35 | Gibt es die Schwerluft nur auf Grünhafen, und was ist mit einer Luft ohne sie? | **entschieden 8. Dezember 2026 (gerechnet, [13.10](#schwerluftuniversum)):** Das Gas ist **die Luft dieses Universums** – überall dort, wo Gestein ausgast und der Körper sie halten kann (sie kommt aus dem Zerfall schwerer Kerne, wie Radon mit 222 u). Eine Luft **ohne** sie kann auf diesen kleinen Körpern nicht bestehen: Stickstoff wäre in Tagen fort, erst ein Körper von ~90 km Radius hielte auch gewöhnliche Luft (keiner im System, keiner in den Planetengrößen des Spiels). Was es gibt: **kurzfristige Hüllen** (Dämmers Geysire, Glutsteins Verlust) und Mischungen, die je Körper anders sind (Fraktionierung, Geologie). **Offen:** Namen und Spielwerte der Mischungen (Spektrometer je Körper) und ob `check.ts` die Warnung „Gas unter 150 u“ bekommt |
 
 <a id="weltenbau"></a>
 ## 13. Weltenbau: Gesetze dieses Universums
@@ -579,7 +580,7 @@ Eigener Abschnitt seit 8. Dezember 2026 (Wunsch des Spielers): was in dieser Wel
 - **Licht:** c = 300 km/s ([13.1](#licht)).
 - **Die Sonne** ist ein kompakter glühender Körper ohne Fusion, ihre Energiequelle ein Rätsel ([13.2](#sonne)).
 - **Zeit:** Die Spielzeit ist die echte Zeit (entschieden 8. Dezember 2026, [13.3](#zeit)).
-- **Luft:** Grünhafens Luft besteht aus schweren Molekülen (etwa 220 u), langsam bei gewöhnlicher Temperatur: Sie hält, kühlt steil mit der Höhe ab (Schnee auf wenigen hundert Metern), und der Schall ist mit etwa 110–120 m/s langsam (entschieden 8. Dezember 2026, Frage 20, [13.6](#luft)). Vorschlag: alle Atome schwerer, dann ist auch Sauerstoff schwer und atembar (Frage 23, [13.7](#klima)).
+- **Luft:** Grünhafens Luft besteht aus schweren Molekülen (etwa 220 u), langsam bei gewöhnlicher Temperatur: Sie hält, kühlt steil mit der Höhe ab (Schnee auf wenigen hundert Metern), und der Schall ist mit etwa 110–120 m/s langsam (entschieden 8. Dezember 2026, Frage 20, [13.6](#luft)). **Sie ist die Luft des ganzen Universums**, nicht eine Eigenheit von Grünhafen, und ein Körper ohne sie kann keine Luft halten ([13.10](#schwerluftuniversum)). Das Hauptgas ist kein Atmosphären-Rest, sondern kommt aus dem Gestein ([13.8](#schwerluft)).
 - **Drehsinn:** Die Bahnen laufen von Norden (−y) aus gesehen gegen den Uhrzeigersinn, die Planeten drehen sich meist mit. **Grünhafen ist eine Anomalie** und dreht sich rückwärts (Frage 12, [Drehung](#drehung)).
 - **Ringfels und seine Monde:** Schäferhunde, ein Lückenmond, ein Dunstmond mit Methanseen wie Titan (0.6.24).
 - **Weltblatt** (geplant): die Konstanten und Dichten an einer Stelle, mit einem Test, der Schwerkraft, Fluchtgeschwindigkeiten, Umlaufzeiten und Temperaturen nachrechnet.
@@ -781,7 +782,7 @@ Durchgerechnet am 8. Dezember 2026 (Version 0.6.40) auf den Zahlen von Koperniku
 
 **Was das für die Fragen 23–25 heißt:** Frage 23 (alle Atome 8-mal schwerer) wird **nicht gebraucht**; Frage 24 (Größe der Lebewesen) bleibt, wie sie ist; Frage 25 (Wärme) ist beantwortet: Bildungswärme bei junger Oberfläche **oder** Radioaktivität 10–30× Kruste bei alter – beides zusammen trägt, die Gezeiten tragen kaum.
 
-**Gebaut in 0.6.40:** Kiesels Bahn `i = π`, Phase gespiegelt (`2π − 1,2`), damit er auf demselben Fleck startet; `day: 'locked'` dreht ihn automatisch richtig herum; Test in `src/physics/spin.test.ts`. `scaleHeight` bleibt 450·k. **Offen:** Druck und Dichte der Luft (Vorschlag 0,3 bar, ρ 2,8 kg/m³), O₂-Anteil, Feldstärke, Radontäler, das Weltblatt.
+**Gebaut in 0.6.40:** Kiesels Bahn `i = π`, Phase gespiegelt (`2π − 1,2`), damit er auf demselben Fleck startet; `day: 'locked'` dreht ihn automatisch richtig herum; Test in `src/physics/spin.test.ts`. `scaleHeight` bleibt 450·k. **Offen:** Druck und Dichte der Luft (Vorschlag 0,3 bar, ρ 2,8 kg/m³), O₂-Anteil, Feldstärke, Radontäler, die Mischungen je Körper ([13.10](#schwerluftuniversum)), das Weltblatt.
 
 <a id="anfang"></a>
 ### 13.9 Der Anfang: junge Raumfahrt, Wissenschaft von innen
@@ -828,6 +829,46 @@ Entschieden am 8. Dezember 2026 (Wunsch des Spielers), auf den Zahlen von Kopern
 - HUD und Instrumente hängen am Fahrzeug: Der Hüpfer hat keinen Kartenknopf, keinen Autopiloten und keinen Schwebemodus.
 - Der **Erkundungs-Test** ([stufen/erkundung.md](stufen/erkundung.md)) läuft zuerst billig mit dem Falken und dem Notizbuch; **„Der Anfang“** (Hüpfer, Fahrzeugliste, Startfahrzeug) kommt danach und **vor** Stufe 7.
 - Der Falke kommt nicht durch Punkte, sondern durch ein Ereignis: die erste Bahn oder der erste große Fund. Das ist eine inhaltliche Stufe, kein Grind ([1b](#frontier)).
+
+<a id="schwerluftuniversum"></a>
+### 13.10 Die Schwerluft im Universum: wo sie vorkommt und was eine Luft hält
+
+Frage des Spielers (8. Dezember 2026): Gibt es das schwere Gas (~220 u, [13.8](#schwerluft)) nur auf Grünhafen oder überall? Und was ist mit einem Planeten, dessen Luft dieses Gas **nicht** enthält?
+
+**Kurzantwort:** Das Gas ist überall – es ist die Luft dieses Universums, so wie Stickstoff die unsere ist. Was sich unterscheidet, ist nicht das Gas, sondern **wie viel Luft ein Körper halten kann**. Und eine Luft *ohne* das schwere Gas gibt es auf diesen kleinen Körpern nicht: Sie wäre längst fort.
+
+**Ein einziges Verhältnis entscheidet:** λ = R · g · m / (k · T) mit R Radius, g Schwerkraft, m Molekülmasse, T Temperatur der Oberschicht. Ab λ ≈ 16 hält eine Luft Milliarden Jahre, bei λ ≈ 6 etwa eine Million, unter λ ≈ 2 verschwindet sie in Jahrtausenden ([13.6](#luft), [13.8](#schwerluft)).
+
+| Körper | R bei Kopernikus | g | λ (Oberschicht 288 K) | λ (Oberschicht eisig) | Was das heißt |
+|---|---|---|---|---|---|
+| Grünhafen | 6,35 km | 9,81 | 5,8 | **8,3** bei 200 K | hält rund 10 Millionen Jahre, Vulkane liefern nach |
+| Glutstein | 2,69 km | 7 | 1,7 | **3,7** bei 137 K | hält nur mit Vulkanen **und** eiskalter Oberschicht |
+| Dünenkamm | 4,89 km | 6 | 2,7 | **3,7** bei 137 K | dünn, verliert langsam |
+| Dämmer | 1,71 km | 1,4 | 0,22 | 0,7 bei 90 K | **keine stabile Luft**, nur eine Geysir-Hülle |
+| Frostkern | 4,15 km | 4 | 1,5 | – | Luft längst fort (in etwa 10 000 Jahren) |
+| Kiesel, Wanderer, Brocken | 0,3–1,3 km | ≤ 0,7 | ≤ 0,1 | – | nichts |
+
+**Der Hebel ist die Temperatur oben, nicht die Größe** (wie in [13.8](#schwerluft)): Mit einer **eisigen Oberschicht** – ein schweres vielatomiges Gas strahlt im Infraroten stark und kühlt sich selbst – halten alle drei luftigen Körper ihre Luft. Das erklärt zugleich die Skalenhöhen, die im Spiel stehen: 300 m bei Glutstein und 350 m bei Dünenkamm (bei „Groß“) passen genau zu einem 222 u schweren Gas über einer 137 K kalten Oberschicht. Die Daten und die Physik sagen also dasselbe, ohne dass etwas geändert werden muss.
+
+**Eine Luft ohne das Schwergas kann es hier nicht geben.** Gewöhnlicher Stickstoff hat bei 15 °C rund 410 m/s (wahrscheinlichste Geschwindigkeit), die Fluchtgeschwindigkeit von Grünhafen ist 353 m/s: Erdluft wäre in Tagen fort ([13.8](#schwerluft)). Damit ein Körper N₂ halten könnte, bräuchte er bei Erdgravitation **etwa 90 km Radius** (λ = 10) – das Vierzehnfache von Grünhafen, ein Körper von 180 km Durchmesser. So einen gibt es im Standard-System nicht und in keiner Planetengröße des Spiels. Folge: **Kein Körper dieses Systems hat „normale“ Luft, und das ist ein Gesetz, kein Zufall.** Ein so großer Körper wäre ein anderer Ort: dicke, alte Luft, Wetter, vielleicht ein meerbedeckter Riese – ein Ziel für die Inseln ([Fragen 3 und 4](#fragen)) und ein echtes Staunen.
+
+**Was es stattdessen gibt: kurzfristige Hüllen.** Dämmers Dunst ist keine Luft, sondern eine Fontäne aus dem Inneren (wie bei Enceladus und Triton), und an Glutstein reißt die Luft oben ab. Beides sieht man vom Orbit: ein Schweif, ein Dunstmond, ein Verlust, der nie aufhört. Das sind Lockrufe und Messungen zugleich – ein Spektrometer zeigt dasselbe Gas, nur dünner und schneller.
+
+**Woher das Gas kommt (und warum es überall ist):** aus dem Gestein. Schwere, radioaktive Kerne zerfallen und geben schwere Gase ab – auf der Erde ist das **Radon mit 222 u**, fast genau die Masse unserer Schwerluft ([13.8](#schwerluft) hat es schon als Warnzeichen in Tälern). Ein kleiner, dichter, radioaktiver Körper gast es also reichlich aus; jeder Körper kann es haben, wenn er es nur halten kann. Deshalb ist die Schwerluft keine Eigenheit von Grünhafen, sondern **die Luft dieses Universums** – sie steht in jeder Atmosphäre, in unterschiedlicher Mischung.
+
+**Die Mischung unterscheidet sich trotzdem**, auf zweierlei Weise – beides ist Physik:
+
+- **Fraktionierung:** Leichte Anteile gehen zuerst. Ein kleiner, heißer Körper behält nur die schwersten Moleküle. Deshalb ist die Luft von Dünenkamm und Glutstein im Mittel schwerer als die von Grünhafen: **Je kleiner der Körper, desto schwerer seine Luft.**
+- **Geologie:** Was das Gestein ausgast, ist verschieden. Vulkane geben Schwefel- und Chlorverbindungen dazu (Glutstein, wie Io), Leben gibt Sauerstoff (Grünhafen), Methan und organische Nebel kommen aus einem Ozean unter Eis (Dämmer), Staub aus Wüsten (Dünenkamm). Ein **Spektrometer** liest das, und dieselbe Messung ergibt auf jedem Körper ein anderes Bild.
+
+**Die drei Gesetze, die der Spieler entdecken kann:**
+
+1. **Je kleiner der Körper, desto schwerer seine Luft** – zwei Messungen mit dem Spektrometer genügen.
+2. **Unter einer Grenze gibt es gar keine Luft** (Frostkern, Kiesel) – und das ist eine Frage wert.
+3. **Eine Luft ohne das Schwergas ist in Tagen fort** – deshalb hat kein Körper hier „normale“ Luft; wer eine findet, ist entweder weit von zu Hause oder hat eine Fontäne vor sich.
+
+**Folge für den Generator:** Eine erfundene Atmosphäre muss zu einem Gas von mindestens etwa 150 u passen, sonst ist sie in Jahren fort. Das lässt sich aus den Daten nachrechnen: m = k · T / (H · g), mit H als Skalenhöhe. Vorschlag: eine **Warnung in der Prüfung** (`src/systems/check.ts`, wo schon „unmögliche Systeme“ gemeldet werden): „Atmosphäre: Skalenhöhe H bei g verlangt ein Gas von m u – unter 150 u wäre sie fort.“ Bei Grünhafen kommen so 222 u heraus, bei Glutstein und Dünenkamm 137 K Oberschicht, bei Dämmer gar keine Luft.
+
 
 
 
