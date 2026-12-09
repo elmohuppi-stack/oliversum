@@ -1169,7 +1169,7 @@ Nach der Atmosphäre ist der Weltenbau noch nicht zu Ende – er fängt jetzt er
 | 4 | ✅ **Langzeitstabilität** (gebaut 9. Dezember 2026, [13.19](#langzeit)) | Von der Entstehung **bis heute** gedacht (Korrektur des Spielers): Hill-Radien zeigen 1,8–2,3 mutual Hill-Radien – eng, aber ruhig (e ≈ 0); Kiesel bei 0,84 r_H nur rückwärts stabil, schon innerhalb der Roche-Grenze; Ringe jung; Glutsteins Metallseen als erstarrte Vergangenheit; **Befund: die Sonne kann 4,6 Mrd Jahre nicht brennen** (Frage 50) | 13.19 |
 | 5 | **Gesellschaft und Technik** | Zehntausende auf 294 km²: Ordnung, Bildung, Schrift, Werkzeug, Wissenschaftsstand; wer fliegt, wer zahlt, wer entscheidet; die Raumfahrt als Handwerk ([13.9](#anfang)); das Notizbuch als Kulturtechnik | 13.5 erweitern |
 | 6 | **Raumfahrt-Technik** (13.19) | Vom Feuerwerk zur Bahn (Isp 507 s, Fluorid-Chemie): Was ist der Treibstoff, was der Oxidator? Werkstoffe (Fluorid-Korrosion!), Kühlung, Lebenserhaltung, Funk (c = 300 km/s, also Laufzeit), Navigation mit Tabellen, Stationen, später der Sternenantrieb | 13.18 |
-| 7 | **Kosmische Geschichte und Universum** (neu 9. Dezember 2026, [13.21](#weltall)) | Wo steht das System: Leiter der Körper mit G = 1000× (Gasriese < 1 690 km, Brauner Zwerg 1 690–33 700 km = metallischer Wasserstoff, Stern > 33 700 km), die Wolke, die Scheibe, Theia, die Einfänge – und was draußen ist (Frage 53) | 13.21 |
+| 7 | ✅ **Kosmische Geschichte und Universum** (geschrieben 9. Dezember 2026, [13.21](#weltall)) | Wo steht das System: Leiter der Körper mit G = 1000× (Gasriese < 1 690 km, Brauner Zwerg 1 690–33 700 km = metallischer Wasserstoff, Stern > 33 700 km), die Wolke, die Scheibe, Theia, die Einfänge – und was draußen ist (Frage 53) | 13.21 |
 
 **Reihenfolge-Vorschlag:** 1 → 3 → 4 → 7 → 2 → 5 → 6. Grund: Geologie und Geschichte legen fest, *was* es gibt; die Stabilität sagt, was bleibt; Biologie hängt an Geologie und Klima; Gesellschaft und Technik zuletzt, weil sie auf allem anderen aufbauen. Der Spieler kann die Reihenfolge ändern – das ist sein Plan.
 
@@ -1360,7 +1360,7 @@ Vier Antriebe, vier Zahlen:
 | **Hawking-Strahlung** | für 2,9·10¹⁴ W bräuchte es 1,1·10⁶ kg – die leben **3,5 Jahre**; für 4,6 Mrd Jahre 1,2·10⁹ kg – die geben nur **2,5·10⁸ W** | ✗ (mit G = 1000× ist sie 10⁶-fach schwächer) |
 | **viele kleine Löcher** | sie verschmelzen (dynamische Reibung) zu einem, und jedes wächst exponentiell | ✗ dieselbe Rechnung |
 
-**Und darum ist das schwarze Loch energetisch richtig und dynamisch falsch.** Ein Loch von 2,0·10⁹ kg frisst in diesem dichten Körper (Bondi: Ṁ = 4πG²M²ρ/c³) genau 58 g/s – aber dann **verdoppelt es sich alle 1 100 Jahre** und hätte die Sonne längst verschluckt. Selbst Eddington-begrenzt (e-Falt 26 000 Jahre) wäre es nach 4,6 Mrd Jahren 10⁵-fach zu schwer. 
+**Und darum ist das schwarze Loch energetisch richtig und dynamisch falsch.** Ein Loch von 2,0·10⁹ kg frisst in diesem dichten Körper (Bondi: Ṁ = 4πG²M²ρ/c³) genau 58 g/s – aber dann **verdoppelt es sich alle 1 100 Jahre** und hätte die Sonne längst verschluckt. Selbst Eddington-begrenzt (e-Falt 26 000 Jahre) wäre es nach 4,6 Mrd Jahren 10⁵-fach zu schwer.
 
 **Was das heißt (Frage 54):** Die Energie ist erklärt – 1 % der Masse-Energie, und ein schwarzes Loch könnte sie tatsächlich liefern. Offen ist nicht der *Brennstoff*, sondern die **Regelung**: Etwas hält die Sonne 4,6 Mrd Jahre *gleichmäßig* am Brennen. *Das* ist die Anomalie – nicht ihr Vorrat.
 
