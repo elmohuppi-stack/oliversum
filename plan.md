@@ -1665,3 +1665,18 @@ Was das kostet und was es bringt:
 **Das ist die Entscheidung, die ansteht.** c = 300 km/s wurde am 7. Dezember gewählt ([13.1](#licht)) – für die Lichtlaufzeit (0,34 s im System) und die Zeitdehnung bei Sternreisen. Der Preis ist hoch: **E = mc² wird nutzlos** (10 000-fach zu schwach), und die Feinstrukturkonstante müsste mitgezogen werden, damit es überhaupt Atome gibt. Mit dem echten c bleibt α normal (kein zusätzliches Weltgesetz), die Lichtlaufzeit im System schrumpft auf 0,34 ms (unbedeutend), die Zeitdehnung bei Sternreisen bleibt – und die Sonne ist **kein Rätsel mehr, sondern ein 1-%-Problem**: Sie müsste knapp 1 % ihrer Masse in 4,6 Mrd Jahren umgesetzt haben. Ein Wirkungsgrad, den man diskutieren kann (Akkretion schafft 5,7 %), statt einer Unmöglichkeit.
 
 **Empfehlung:** **c = 3·10⁸ m/s.** Die 0,34 Sekunden Lichtlaufzeit waren ein hübsches Detail, aber sie kosten das ganze Energie-Kapitel. Mit dem echten c wird Frage 54 von „unmöglich“ zu „wie kommt die Sonne an 1 % ihrer Masse?“ – und das ist eine Frage, die eine Welt tragen kann.
+
+**Der Weg der 1 % – und was die Sonnennatur sonst noch entscheidet (Fragen des Spielers, 9. Dezember 2026).**
+
+**Die 1 % waren richtig – für einen Stern mit dem echten c.** 13.20 wurde zuerst versehentlich mit c = 3·10⁸ m/s gerechnet (das war der Fehler, den der Spieler entdeckte) und ergab **0,944 %**. Mit c = 300 km/s wurde daraus **944 000 %** – unmöglich, weil E ∝ c². **Mit der Empfehlung (echtes c, Sonne ×50, Bahnen ×3,68) sind es 0,256 %** – *weniger* als die ursprüngliche 1 %, weil die ×50-Masse die ×13,7-Leuchtkraft überholt.
+
+| Frage | c = 300 km/s (heute) | **c = 3·10⁸ + Sonne ×50 (Vorschlag)** |
+|---|---|---|
+| **Energie** | unmöglich (944 000 % der Masse) | **0,26 % der Masse in 4,6 Mrd Jahren** |
+| **Spektrum** | Linienspektrum (13.20) | **bleibt Linienspektrum** – und zwar *erzwungen*: 2 229 W/m² aus 12 km verlangen eine optisch dünne Schale; ein Schwarzkörper wäre 1 291 K (dunkelrot, 2 W/m² sichtbar, keine Photosynthese) oder 814 m groß (ein Kern von 1,6 km) |
+| **Sonnenwind** | nur *radioaktiv* denkbar – aber das braucht 40 Sonnenmassen Uran ([13.20](#sonneantrieb)) → **ausgeschlossen** | **normaler thermischer Wind** (0,044 kg/s) |
+| **Massenverlust → Wanderung** | – | **0,26 % der Masse** verloren → **alle Bahnen wachsen um 0,26 %**: Grünhafen +969 m in 4,6 Mrd Jahren. Klein, aber **messbar** (Radar über Jahrzehnte) – und verträglich mit [13.19](#langzeit) („die Bahnen sind nicht gewandert") |
+| **Entwicklung der Sonne** | – | **gleichmäßig**: die 0,26 % sind ein konstanter Fluss. Kein Hellwerden wie bei Fusionssternen (kein Kern), also auch keine verschobene habitabile Zone |
+| **Stabilität** | unabhängig ([13.22](#stabilitaet)) | unabhängig |
+
+**Der Kern der Sache:** Die *Stabilität* hängt am **Massenverhältnis** (R7, [13.22](#stabilitaet)), die *Energie* am **c**. Beide Fragen sind **unabhängig** – aber die *Sonnennatur* (Spektrum, Wind, Wanderung) hängt an *beidem*, weil die Masse ×50 und das c gemeinsam bestimmen, was die Sonne ist und was sie verliert. Und ein Nebenbefund: **Das Linienspektrum ist keine Stilfrage.** Ein 5 000 K heißer Schwarzkörper kann 12 km groß sein *oder* 2 229 W/m² liefern, aber nicht beides – die Biologie aus [13.4](#lebenbedingungen) („grün ist eine Eisenlinie") hängt also an der Geometrie der Sonne, nicht an ihrem Geschmack.
