@@ -143,6 +143,7 @@ export function buildBody(b: BodyData, k: number, sunDir: Dir = toStarFrom(b.orb
   const atmosphere = b.atmosphere && {
     ...b.atmosphere, scaleHeight: b.atmosphere.scaleHeight * k, top: b.atmosphere.top * k,
     deck: b.atmosphere.deck === undefined ? undefined : b.atmosphere.deck * k,
+    deckLow: b.atmosphere.deckLow === undefined ? undefined : b.atmosphere.deckLow * k,
   };
   return {
     id: b.id,

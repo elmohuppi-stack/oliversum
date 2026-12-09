@@ -227,7 +227,9 @@ export class Hud {
     this.alt.textContent = fmtDist(airAlt);
     // the world's pressure next to the altitude (9.12.2026): only where the body's data knows one
     // the pressure belongs to the altitude over SEA level, not over the local ground (9.12.2026)
-    this.press.textContent = p.star || !p.atmosphere || !p.atmosphere.p0 ? '–' : fmtPress(airPressure(p, Math.max(0, s.altitude)));
+    // over SEA level, taken from the position like the Mach number does - s.altitude is over the local ground
+    const seaAlt = Math.max(0, pos.length() - p.radius - (p.seaLevel ?? 0));
+    this.press.textContent = p.star || !p.atmosphere || !p.atmosphere.p0 ? '–' : fmtPress(airPressure(p, seaAlt));
     this.apPeK.textContent = `Bahn um ${p.name} · Apo · Peri`;
     if (target) {
       const c = target.closing;

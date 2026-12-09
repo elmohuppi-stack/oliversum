@@ -74,8 +74,9 @@ function shell(p: PlanetDef, radius: number, mode: CloudMode, drift: number, w =
   // still shapes the top - before, the glow made the deck look flat and unlit.
   const material = new MeshLambertMaterial({
     map, alphaTest: 0.5, transparent: false, depthWrite: true, side: DoubleSide,
-    // the low water clouds are brighter in themselves: they are white, and the sun only lights their tops
-    emissive: new Color(mode === 'water' ? 0x5a6675 : 0x2f3a4a), emissiveIntensity: mode === 'water' ? 0.75 : 0.5,
+    // the same dim self-glow as the deck: the water clouds are white enough from the texture, and a brighter glow
+    // turned them into a blinding white patch in the first build (9.12.2026, after the player's screenshot)
+    emissive: new Color(0x2f3a4a), emissiveIntensity: 0.5,
   });
   const mesh = new Mesh(new SphereGeometry(radius, 96, 48), material);
   mesh.castShadow = shadow;
