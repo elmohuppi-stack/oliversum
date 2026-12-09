@@ -20,7 +20,7 @@ Stand: 8. Dezember 2026 (Version 0.6.52; am selben Tag um [1b](#ist), [13.9](#an
 - [11. Prüfen](#pruefen)
 - [12. Offene Fragen](#fragen)
 - [14. Weltenbau-Fahrplan](#fahrplan)
-- [13. Weltenbau: Gesetze dieses Universums](#weltenbau) · [Licht](#licht) · [Sonne](#sonne) · [Zeit](#zeit) · [Leben](#leben) · [Gesellschaft](#gesellschaft) · [Luft](#luft) · [Klima](#klima) · [Schwerluft](#schwerluft) · [Anfang](#anfang) · [Schwerluft im Universum](#schwerluftuniversum) · [Luft im Spiel](#luftspiel) · [Luftschichten](#luftschichten) · [Luftchemie](#luftchemie) · [Molekül](#luftmolekuel) · [Alter](#alter) · [Systemgeschichte](#systemgeschichte)
+- [13. Weltenbau: Gesetze dieses Universums](#weltenbau) · [Licht](#licht) · [Sonne](#sonne) · [Zeit](#zeit) · [Leben](#leben) · [Gesellschaft](#gesellschaft) · [Luft](#luft) · [Klima](#klima) · [Schwerluft](#schwerluft) · [Anfang](#anfang) · [Schwerluft im Universum](#schwerluftuniversum) · [Luft im Spiel](#luftspiel) · [Luftschichten](#luftschichten) · [Luftchemie](#luftchemie) · [Molekül](#luftmolekuel) · [Alter](#alter) · [Systemgeschichte](#systemgeschichte) · [Geologie](#geologie)
 
 <a id="universum"></a>
 ## 0. Zuerst das Universum (Regel ab 8. Dezember 2026)
@@ -620,6 +620,7 @@ Jede Stufe bekommt vor dem Bauen einen eigenen, kurzen Plan.
 | 44 | Bleibt Kiesel bei 29,3 km (und fällt) oder zieht er auf 34,5 km (und bleibt)? | **entschieden 8. Dezember 2026 (Spieler): er bleibt, wie er ist (29,3 km).** Die Empfehlung war: bleiben. 29,3 km liegt eindeutig *innen* (Attraktor 31,9 km), also fällt der Mond nach innen und ist in 1–10 Mio Jahren ein Ring oder ein Einschlag – das passt zur stillen, endlichen Stimmung, kostet keine Datenänderung und macht ihn zum Besucher mit Verfallsdatum. Alternative: a = 34,5 km (2,6 km *außerhalb*) – dann treibt er langsam nach außen (wie Deimos), überlebt, und die Gezeiten-Uhr sagt nur noch „er war vor kurzem noch näher am Attraktor“. Kostet Sichtgröße, Flut, `spin.test.ts` und einen neuen Schnappschuss |
 | 45 | Woher kommt Kiesel: Gürtel-Fragment oder Sternenvorbeiflug? | **Empfehlung 8. Dezember 2026: Gürtel-Fragment** (19 m/s relativ, Flucht 164 m/s – der Einfang ist leicht, nur die Kreisbahn ist das Glück; ein Vorbeiflug würde die Planetenbahnen umrühren, [13.16](#systemgeschichte)). **Offen:** welche Spuren das entscheiden (Isotope, Einschlagalter auf Kiesel) |
 | 46 | Wie alt ist die Ejekta-Schicht des Anomalie-Einschlags, und war es der einzige? | **offen.** Die Rechnung gibt ~34 m Ejekta und ~4 m Schmelze ([13.16](#systemgeschichte)); messbar wäre die Schicht in der Geologie (13.15) und über Isotope. Ob es weitere große Einschläge gab (Krater, Ringe), gehört zur Geologie |
+| 47 | Wie schnell erodiert Grünhafen, und wie alt ist die Oberfläche? | **offen** ([13.15](#geologie)). Die Haut über dem Magmaozean ist dünn und jung, die Inseln tragen aber Wälder; die 34-m-Ejekta-Schicht ist auf den Hochländern weg und in den Becken als Markerschicht erhalten. Zu klären: Erosionsrate (Regen, Wind, steile Hänge), Alter der Oberfläche, und ob die schwere Luft (0,3 bar ≈ 3 m Gestein) die Strahlung ausreichend abschirmt |
 
 <a id="weltenbau"></a>
 ## 13. Weltenbau: Gesetze dieses Universums
@@ -824,7 +825,7 @@ Durchgerechnet am 8. Dezember 2026 (Version 0.6.40) auf den Zahlen von Koperniku
 
 **Geologie: Der Kern ist flüssig, die Wärme kommt aus Bildung und Radioaktivität.** Druck im Zentrum 171 MPa (Eisenkern 77 MPa, Erde 360 000), Eisenschmelzpunkt dort ~1 810–1 830 K: Der Kern ist **ganz flüssig**, es gibt keinen festen inneren Kern. Ein Dynamo ohne inneren Kern ist ein **thermischer** (kein Kompositions-Auftrieb): schwächer und weniger stabil, aber mit der 30-min-Drehung (48× Erde) plausibel; 10⁻³–10⁻² T kosten etwa 1 MW ohmsche Dissipation.
 - **Square-cube:** Kühlzeit R²/κ = 1,3 Mio a (Fels), 13 000 a für einen 3-km-Eisenkern. Der Wärmestrom ohne Quellen ist q = 1,4·10¹³/t W/m²: **4,4 W/m² nach 100 000 a, 0,44 nach 1 Mio, 0,044 nach 10 Mio** (Erde 0,087, Io ~2).
-- **Radioaktivität:** Erdkrusten-Konzentration (U 2,7 ppm, Th 10 ppm, K 2,3 %) gibt nur 0,012 W/m², weil die Fläche je Masse 1000× größer ist als bei der Erde. **10–30× Kruste** (etwa 30–40 ppm U, 100–300 ppm Th, Monazit-Niveau) geben 0,07–0,2 W/m², also Erd- bis 2,5-fach-Erde-Wärmestrom – und eine Dosis von **7–17 mSv/a** (Erde 2,4; Guarapari 175, Ramsar 260: dort leben Menschen). Eine alte heiße Welt mit Erz-Gehalt (380 ppm U-Äquivalent) wäre dagegen mit 50–700 mSv/a lebensfeindlich. **Radioaktivität ist der Nachbrenner, nicht der Motor.**
+- **Radioaktivität:** Erdkrusten-Konzentration (U 2,7 ppm, Th 10 ppm, K 2,3 %) gibt nur 0,012 W/m², weil die Fläche je Masse 1000× größer ist als bei der Erde. **10–30× Kruste** (etwa 30–40 ppm U, 100–300 ppm Th, Monazit-Niveau) geben 0,07–0,2 W/m², also Erd- bis 2,5-fach-Erde-Wärmestrom – und eine Dosis von **7–17 mSv/a** (Erde 2,4; Guarapari 175, Ramsar 260: dort leben Menschen). Eine alte heiße Welt mit Erz-Gehalt (380 ppm U-Äquivalent) wäre dagegen mit 50–700 mSv/a lebensfeindlich. **Radioaktivität ist der Nachbrenner, nicht der Motor** – für eine *junge* Welt (so war es hier gemeint). Für eine Milliarden Jahre alte ist sie **der Motor**: dann braucht es 60–85× Kruste, siehe [13.15](#geologie).
 - **Radon** (222 u) ist das schwerste häufige Gas, also schwerer als die Schwerluft: eigene Skalenhöhe 0,9×, es sinkt und sammelt sich in **Tälern und Höhlen** – ein Ort, ein Warngerät, ein Lockruf.
 
 **Die Anomalie wählt den Mond.** Das Gezeiten-Drehmoment hängt an der *relativen* Winkelgeschwindigkeit zwischen Flutberg und Mond, signiert: T ∝ (Ω − n). Daraus folgt (korrigiert am 8. Dezember 2026):
@@ -1154,7 +1155,7 @@ Nach der Atmosphäre ist der Weltenbau noch nicht zu Ende – er fängt jetzt er
 
 | # | Thema | Leitfragen | Wohin |
 |---|---|---|---|
-| 1 | **Geologie** | Plattentektonik gibt es bei 6 km Radius nicht – wie entstehen Ketten, Vulkane, Becken? (Ein-Platten-Modell wie Mars und Io?) Wie alt ist die Kruste, wie schnell erodiert sie (Regen, Wind, steile Abkühlung)? Wo liegen Erze, Fluorit, Lava, Geysire? Was treibt den Kern (171 MPa, ganz flüssig)? Warum dreht Grünhafen rückwärts? | 13.15 |
+| 1 | ✅ **Geologie** (erledigt: [13.15](#geologie)) | Plattentektonik gibt es bei 6 km Radius nicht – wie entstehen Ketten, Vulkane, Becken? (Ein-Platten-Modell wie Mars und Io?) Wie alt ist die Kruste, wie schnell erodiert sie (Regen, Wind, steile Abkühlung)? Wo liegen Erze, Fluorit, Lava, Geysire? Was treibt den Kern (171 MPa, ganz flüssig)? Warum dreht Grünhafen rückwärts? | 13.15 |
 | 2 | **Biologie und Ökologie** | Wer lebt im Meer (Riffe), an Land (Wälder), in der Luft? Nahrungsketten bei 20-Minuten-Tagen; Photosynthese mit dem Spektrum dieser Sonne; Wachstum (Jahresringe in 59-Minuten-Jahren, Holz in Tagen?); wie viele Arten trägt die Insel; wo steht der Mensch? | 13.4 erweitern |
 | 3 | **Geschichte des Systems** | Aus welcher Wolke kam es (AGB-angereichert, fluorreich, [13.13](#luftmolekuel))? Wanderung der Planeten, Resonanzen, Gürtel, Ringfels' Ringe, der Wanderer (woher?), Kiesels Einfang vor < 1 Mio Jahren, die Anomalie Grünhafens (Einschlag? Gezeiten?); planetare Geschichten je Körper (Glutstein: junge Lava? Frostkern: Ozean unter Eis?) | 13.16 |
 | 4 | **Langzeitstabilität** | Bahnen über Milliarden Jahre: Resonanzen, Hill-Radien, Kollisionen; Kiesel fällt in 1–10 Mio Jahren ([13.14](#alter)); wie alt sind die Ringe, zerfallen sie?; die Sonne ohne Fusion – was macht sie langfristig?; der Wanderer | 13.17 |
@@ -1186,3 +1187,41 @@ Wunsch des Spielers (8. Dezember 2026): erst die Geschichte, und darin zuerst **
 **5. Was der Spieler davon findet** (Lockrufe, keine Erzählung): die **Ejekta-Schicht** (~34 m) im Gestein mit fremder Isotopensignatur; **Kiesels fremde Zusammensetzung** im Spektrometer; die **2 cm/a**, mit Laser gemessen; und die **leere Vergangenheit** – keine alten Gezeitenaufzeichnungen im Gestein, keine Mondlegenden in der tiefsten Schicht. Der Mond ist neuer als die Fossilien.
 
 **Offen:** Frage 45 (Gürtel-Fragment oder Vorbeiflug?), Frage 46 (wie alt ist die Ejekta-Schicht, und war es der einzige Einschlag?).
+
+<a id="geologie"></a>
+### 13.15 Geologie: Woher die Wärme kommt – und wie sie sich äußert
+
+Wunsch des Spielers (8. Dezember 2026), mit einer scharfen Frage: Die Luft braucht über 4,6 Mrd Jahre **stetigen** Vulkanismus (13.14: rund 50 Luftmassen). Woher kommt die Energie – **ohne Kiesel**, der die meiste Zeit nicht da war?
+
+**Die Bilanz.**
+
+| Quelle | Was sie liefert | Reicht sie? |
+|---|---|---|
+| Bildungswärme | 4,4 W/m² nach 100 000 a, **0,44 nach 1 Mio**, 0,04 nach 10 Mio Jahren | nein: nach ~1 Mio Jahren weg (R²/κ = 1,3 Mio a) |
+| Gezeiten (Kiesel) | heute 0,026 W/m², davor **0** – es gab keinen Mond | nein, und für die Geschichte irrelevant |
+| Sonne | 1,6·10⁷-mal schwächer als die Gezeiten | nein |
+| **Radioaktivität** | bei Erd-Krustenkonzentration nur 0,012 W/m² – **aber skalierbar** | **ja**, wenn sie stark genug ist |
+
+**Also ist die Radioaktivität nicht der Nachbrenner, sondern der Motor** (Korrektur zu [13.8](#schwerluft)). Für eine 4,6 Mrd Jahre alte Welt mit Vulkanen braucht es **0,7–1,0 W/m²**, also **60–85-mal die Konzentration der Erdkruste** (U ~200 ppm, Th ~600 ppm, K ein Vielfaches):
+
+| Wärmestrom | Zentrum | was daraus folgt |
+|---|---|---|
+| 0,5 W/m² (42×) | 1 346 K | nur der Kern schmilzt, Silikat bleibt fest – knapp zu kalt |
+| **0,72 W/m² (60×)** | **1 812 K** | **Eisen schmilzt genau** – der Kern ist flüssig, wie [13.8](#schwerluft) es braucht |
+| 1,0 W/m² (83×) | 2 405 K | Silikat schmilzt bis 3 km Tiefe: ein Magmaozean unter dünner Haut |
+
+Die Dosis dabei: **14–40 mSv/a** (Erde 2,4; Guarapari 175, Ramsar 260 – dort leben Menschen). Also: eine **Hochstrahlungswelt**, in der man lebt, aber nicht sorglos. Insgesamt setzt der Planet 360–510 MW um; über 4,6 Mrd Jahre ist das **5·10²⁵ J**, neun Millionen Kelvin mal seine Wärmekapazität – die Wärme ist reichlich da, sie muss nur heraus.
+
+**Der Aufbau: ein Pizzaofen.** Wärme fließt hier **leitend** (bei 6 km Größe konvektiert nichts Ordentliches: die Rayleigh-Zahl bleibt klein). Der Temperaturverlauf ist deshalb fast eine Gerade vom Kern zur Oberfläche: bei 0,72–1,0 W/m² liegt die Silikat-Schmelze bei **1,5–3 km Tiefe**, darüber eine feste Haut, darunter ein **Magmaozean**, in der Mitte ein **flüssiger Eisenkern**. Die Haut ist dünn – darum ist der Vulkanismus *überall* möglich, wo sie reißt, und die Luft wird seit Milliarden Jahren nachgeliefert.
+
+**Wie sich das äußert (die zweite Frage).**
+
+- **Keine Plattentektonik.** Bei 6 km Radius gibt es keine Subduktion, keine Faltung, keine Plattengrenzen. Vulkane liegen **nicht** an Grenzen, sondern an **Rissen** – und Risse entstehen, wenn die Haut beim Abkühlen schrumpft.
+- **Schrumpfung statt Gebirgsbildung:** 1 700 K Abkühlung ergeben **1,7 % kleineren Radius = 108 m**. Das klingt wenig, ist aber eine globale Spannung: **Runzelrücken** von einigen zehn Metern (wie Merkurs Lobate Scarps) und Risse, durch die Magma aufsteigt.
+- **Die „Ketten“ im Gelände sind Vulkanreihen und Runzelrücken.** Wo ein Riss die Haut öffnet, sitzen die Vulkane in einer Linie (wie die isländische Riftzone) – das erklärt, warum die Berge im Gelände als Ketten erscheinen und nicht als einzelne Kegel; die höchsten Gipfel (bis 620 m) sind **Schildvulkane und Lavaplateaus**, keine gefalteten Berge.
+- **Becken sind dünne Kruste.** Wo die Haut dünn ist, sackt sie isostatisch ab – dort liegen die **Meere** (42 % Wasser, [13.4](#leben)); die Inseln sind die dickeren Stellen.
+- **Heiße Quellen, Geysire, Solfataren.** Wasser trifft die Hitze: Hydrothermalquellen am Meeresboden (der beste Ort für den Ursprung des Lebens), Geysire an Land, **Solfataren mit Schwefel und Fluorid** – das ist die Quelle der Luft ([13.13](#luftmolekuel)). Auch **Frostkern** hat darunter einen Ozean mit Quellen (13.4), obwohl seine Oberfläche Eis ist.
+- **Ruhig, nicht feurig.** Ohne Mond gibt es **keinen Gezeitenvulkanismus** (anders als Io): die Aktivität ist *stetig und bescheiden* – genug für die Luft, zu wenig für ein Schlaraffenland aus Lava. Das passt zum Bild einer stillen Welt.
+- **Die Ejekta-Schicht von 13.16** (~34 m) ist auf den Hochländern längst erodiert; in den Becken liegt sie als **Markerschicht** – dort findet man sie.
+
+**Offen:** Wie schnell erodiert es (Regen, Wind, steile Hänge)? Wie alt ist die Oberfläche (die Haut ist dünn, also jung – aber die Inseln tragen Wälder)? Ist die Haut eine Platte oder viele Schollen? Und: reicht 60× Kruste für die Dosis, oder braucht es eine Abschirmung durch die Atmosphäre (die schwere Luft hilft: 0,3 bar sind ~3 m Gestein)?
