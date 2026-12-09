@@ -1642,3 +1642,26 @@ Was das kostet und was es bringt:
 - **Die Sonne** wird bei gleichem Radius 1,6·10⁵ kg/m³ dicht (entartete Materie) und hat 1 100 m/s² Oberflächenschwerkraft – sie ist damit endgültig ein *kompakter Rest*, wie [13.20](#sonneantrieb) es beschreibt.
 - **Die Energie:** Die Ruheenergie wächst ×50, aber die Leuchtkraft muss als d² um ×13,7 mitwachsen; das Verhältnis verbessert sich nur ×3,7 und bleibt bei 4·10⁻⁴. **Frage 54 bleibt offen** und kategorial.
 - **Die 2,5-Idee ist überholt:** richtig gedacht, aber nicht hinreichend. Der Abstand ist *notwendig*, das Massenverhältnis ist *entscheidend*.
+
+**Was c entscheidet (9. Dezember 2026, nach einer Frage des Spielers).** Der Spieler hat den Kern getroffen: **Die Energie-Frage ist keine Frage der Masse, sondern eine Frage der Gesetze.** Nachgerechnet, mit drei Arten, das System „einzustellen“:
+
+| Was man festhält | Was passiert | Ergebnis |
+|---|---|---|
+| **Nur die Bahnen** (d bleibt) | Das Verhältnis E_ruhe/Bedarf wächst **linear** mit M | Parität bei **M = 4,75·10²⁰ kg (9 444×)** – aber das Jahr wäre dann **37 s** statt 59 min |
+| **Nur die Umlaufzeiten** (das Spielgefühl) | a ∝ M^⅓, der Bedarf ∝ a², also das Verhältnis ∝ M^⅓ | ×9 412 Sonnenmasse decken **0,22 %** – hoffnungslos |
+| **Alles frei** | Bahn und Masse dürfen sich frei einstellen | Die Parität verlangt v = **1,71·10⁶ m/s = 5,7·c** – **überlichtschnell**, also unphysikalisch |
+
+**Der Schuldige ist c.** Die spezifische Energie *jeder* Materie-Energie-Umwandlung ist c² – bei c = 300 km/s sind das **9·10¹⁰ J/kg**, der Bedarf liegt bei **8,5·10¹⁴ J/kg**: Faktor **9 452**. Kein Massen- und kein Bahn-Trick kann das schließen, weil er auf beiden Seiten derselben Gleichung steht.
+
+**Mit dem echten c = 3·10⁸ m/s** – und nur damit – sieht es anders aus:
+
+| | c = 300 km/s | **c = 3·10⁸ m/s** |
+|---|---|---|
+| Spezifische Energie | 9·10¹⁰ J/kg | **9·10¹⁶ J/kg** |
+| Ruheenergie der Sonne | 4,53·10²⁷ J | **4,53·10³³ J** |
+| E_ruhe / Bedarf | **0,0001** | **106** |
+| Was bleibt zu erklären? | alles – es gibt keine Quelle | **nur der Wirkungsgrad**: 0,94 % der Sonnenmasse in 4,6 Mrd Jahren |
+
+**Das ist die Entscheidung, die ansteht.** c = 300 km/s wurde am 7. Dezember gewählt ([13.1](#licht)) – für die Lichtlaufzeit (0,34 s im System) und die Zeitdehnung bei Sternreisen. Der Preis ist hoch: **E = mc² wird nutzlos** (10 000-fach zu schwach), und die Feinstrukturkonstante müsste mitgezogen werden, damit es überhaupt Atome gibt. Mit dem echten c bleibt α normal (kein zusätzliches Weltgesetz), die Lichtlaufzeit im System schrumpft auf 0,34 ms (unbedeutend), die Zeitdehnung bei Sternreisen bleibt – und die Sonne ist **kein Rätsel mehr, sondern ein 1-%-Problem**: Sie müsste knapp 1 % ihrer Masse in 4,6 Mrd Jahren umgesetzt haben. Ein Wirkungsgrad, den man diskutieren kann (Akkretion schafft 5,7 %), statt einer Unmöglichkeit.
+
+**Empfehlung:** **c = 3·10⁸ m/s.** Die 0,34 Sekunden Lichtlaufzeit waren ein hübsches Detail, aber sie kosten das ganze Energie-Kapitel. Mit dem echten c wird Frage 54 von „unmöglich“ zu „wie kommt die Sonne an 1 % ihrer Masse?“ – und das ist eine Frage, die eine Welt tragen kann.
