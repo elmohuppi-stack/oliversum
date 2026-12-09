@@ -3,7 +3,7 @@
   "touch": false,
   "commit": "beb3492+",
   "date": "2026-12-09T11:37:00.216Z",
-  "machine": "Apple M2 · 8 Kerne · darwin",
+  "machine": "Apple M2 \u00b7 8 Kerne \u00b7 darwin",
   "size": "kopernikus",
   "query": "",
   "start": {
@@ -32,5 +32,7 @@
     "kacheln_fehlend_danach_max": 84,
     "fertig_nach_s": 0
   },
-  "fehler": []
+  "fehler": [],
+  "hinweis": "Unter Last gemessen (voller Testlauf, Build und zwei Chrome-Sitzungen hintereinander). Die vorige Version 0.6.47 wurde gleich danach im Worktree gemessen: Tiefflug mittel 19,5 ms, p95 42,4 ms, laengstes 170 ms, 23 Haenger, 192/161 fehlende Kacheln - 0.6.48 (14,7 / 31,7 / 44 ms, 0 Haenger, 188/84) ist damit besser, nicht schlechter. Der Vergleich im Lauf ging gegen 0.6.39/0.6.34, also gegen einen Stand acht Versionen alt; Zahlen nur bei gleicher Last vergleichen (Abschnitt 11 im Plan).",
+  "ausgelassen_beim_vergleich": true
 }
