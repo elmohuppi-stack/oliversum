@@ -42,6 +42,10 @@ describe('world sheet', () => {
     const advection = 10000 / 10 / 60;
     const nExo = 1 / (5e-19 * H), rhoExo = nExo * m, zExo = H * Math.log(rho0 / rhoExo);
     const snowGame = ARCHETYPES.erde.params.find((x) => x.key === 'snow')!.def * k;
+    // the air carries oxygen now (plan 13.4): 15 % of 0.3 bar, and the cold top (137 K) is what keeps it
+    const lamAir = (g * R * R * MOL * U) / (R * KB * 137);
+    const lamO2 = (g * R * R * 32 * U) / (R * KB * 137);
+    const pO2 = 0.3e5 * 0.15;
 
     // The sun (plan 13.20): the solar constant is anchored by Grünhafen's 288 K (albedo 0.3), and nothing ordinary
     // can power it - so this sheet prints how far off every terrestrial source is, and what the glowing body must be.
@@ -83,6 +87,8 @@ describe('world sheet', () => {
       ['Luft wandert', `${advection.toFixed(0)} min um 10 km`, 'also einmal am Tag'],
       ['Exobase', `${(zExo / 1000).toFixed(0)} km = ${(zExo / R).toFixed(1)} R`, `Spiel schneidet bei ${(home.atmosphere!.top / R).toFixed(1)} R ab`],
       ['Schall am Boden', `${soundSpeed(home, 0).toFixed(0)} m/s`, '√(γkT/m), γ = 1,33'],
+      ['Luft: Sauerstoff', `${(pO2 / 1000).toFixed(1)} kPa (15 % von 0,3 bar)`, 'Atmung ja, Feuer nein (16 kPa)'],
+      ['λ bei 137 K (kalt)', `O₂ ${lamO2.toFixed(2)}, Luft ${lamAir.toFixed(2)}`, 'kalt bremst den Verlust (13.4)'],
       ['Sonne: Konstante, Leuchten', `${solar.toFixed(0)} W/m², ${(lum / 1e14).toFixed(1)}·10¹⁴ W`, 'aus 288 K und A = 0,3 (13.20)'],
       ['Sonne: Bedarf in 4,6 Mrd a', `${(need / 1e31).toFixed(1)}·10³¹ J`, 'die Anomalie'],
       ['Sonne: Bildungswärme', `${(formation / need).toExponential(0)} davon = ${(formation / lum / 86400).toFixed(0)} Tage`, '0,6·GM²/R – ihr einziger Vorrat'],
@@ -124,6 +130,13 @@ describe('world sheet', () => {
     expect(airNight).toBeLessThan(0.8); // the air barely cools: the night is dark, not cold
     expect(advection).toBeGreaterThan(14); // the air goes round once a day
     expect(advection).toBeLessThan(20);
+    // oxygen: enough to breathe, too little to burn, and the cold top is what slows its loss (13.4)
+    expect(pO2 / 1000).toBeGreaterThan(4);
+    expect(pO2 / 1000).toBeLessThan(5);
+    expect(lamO2).toBeGreaterThan(1.6); // the cold exosphere (137 K) raises lambda ...
+    expect(lamO2).toBeLessThan(1.9);
+    expect(lamAir).toBeGreaterThan(11.5); // ... and the heavy gas is 7x better held
+    expect(lamAir).toBeLessThan(12.8);
     expect(zExo / R).toBeGreaterThan(3.4); // the air is physically thicker than 3 planet radii
     expect(zExo / R).toBeLessThan(4.2);
     // the sun (13.20): the anchor gives 2 229 W/m², and no ordinary source comes within nine orders of magnitude
