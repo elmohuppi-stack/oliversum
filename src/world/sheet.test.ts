@@ -46,6 +46,8 @@ describe('world sheet', () => {
     const lamAir = (g * R * R * MOL * U) / (R * KB * 137);
     const lamO2 = (g * R * R * 32 * U) / (R * KB * 137);
     const pO2 = 0.3e5 * 0.15;
+    // CO2 follows from the volcanic flux (13.14) times its residence time (13.7): 3.4e-5 kg/m2/a over ~1e5 a
+    const co2ppm = ((3.4e-5 * 1e5 * g) / 0.3e5) * 1e6;
     const absorbed = (2229 * 0.7) / 4; // mean absorbed flux: the short day changes nothing, it only spreads
     const lightVsEarth = 2229 / 1361; // against the Earth's solar constant
 
@@ -90,6 +92,7 @@ describe('world sheet', () => {
       ['Exobase', `${(zExo / 1000).toFixed(0)} km = ${(zExo / R).toFixed(1)} R`, `Spiel schneidet bei ${(home.atmosphere!.top / R).toFixed(1)} R ab`],
       ['Schall am Boden', `${soundSpeed(home, 0).toFixed(0)} m/s`, '√(γkT/m), γ = 1,23'],
       ['Luft: Sauerstoff', `${(pO2 / 1000).toFixed(1)} kPa (15 % von 0,3 bar)`, 'Atmung ja, Feuer nein (16 kPa)'],
+      ['Luft: Kohlendioxid', `${co2ppm.toFixed(0)} ppm (${((co2ppm * 0.3e5) / 1e6).toFixed(0)} Pa)`, 'Fluss × Verweilzeit; Pflanzen ab 150 ppm'],
       ['Licht, mittlere Einstrahlung', `390 W/m² = ${lightVsEarth.toFixed(2)}× Erde → 288 K`, 'aus der Temperatur bestimmt (13.20)'],
       ['λ bei 137 K (kalt)', `O₂ ${lamO2.toFixed(2)}, Luft ${lamAir.toFixed(2)}`, 'kalt bremst den Verlust (13.4)'],
       ['Sonne: Konstante, Leuchten', `${solar.toFixed(0)} W/m², ${(lum / 1e14).toFixed(1)}·10¹⁴ W`, 'aus 288 K und A = 0,3 (13.20)'],
@@ -136,6 +139,8 @@ describe('world sheet', () => {
     // oxygen: enough to breathe, too little to burn, and the cold top is what slows its loss (13.4)
     expect(pO2 / 1000).toBeGreaterThan(4);
     expect(pO2 / 1000).toBeLessThan(5);
+    expect(co2ppm).toBeGreaterThan(150); // photosynthesis needs at least ~150 ppm
+    expect(co2ppm).toBeLessThan(5000); // ... and the weathering thermostat keeps it bounded
     expect(lightVsEarth).toBeGreaterThan(1.5); // 390 W/m² absorbed against the Earth's 238: it is 288 K, not an oven
     expect(lightVsEarth).toBeLessThan(1.8);
     expect((absorbed / SIG) ** 0.25).toBeCloseTo(288, 0); // that is exactly why the world is comfortable

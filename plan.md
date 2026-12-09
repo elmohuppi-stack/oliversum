@@ -755,6 +755,9 @@ Entschieden am 8. Dezember 2026.
 
 Daraus folgt die Arbeitsteilung der drei Stoffe: **Sauerstoff ist die Anzeige** (er zeigt, dass Leben läuft), **Kohlendioxid ist der Thermostat** (er regelt die Temperatur über Jahrmillionen), **Stickstoff ist die Währung** (er ist knapp, und wer ihn hat, wächst).
 
+**Wie viel CO₂ ist da? (Frage des Spielers, 9. Dezember 2026: „kein Treibhauseffekt – also kein CO₂ – also keine Photosynthese?")** Die Schlussfolgerung stimmt nicht, und die Verwechslung ist verbreitet: **Ein fehlender Treibhauseffekt heißt nicht fehlendes CO₂.** Der Treibhauseffekt ist eine *Wirkung* (ein paar Kelvin), CO₂ ist ein *Stoff*. Die Menge folgt aus dem Fluss: Vulkane liefern 3,4·10⁻⁵ kg/m²/a ([13.14](#alter)), die Verwitterung nimmt es ([13.7](#klima)), und die Verweilzeit liegt bei 10⁴–10⁵ Jahren – daraus ergibt sich eine Säule von **1–3 kg/m²**, also **0,03–0,1 kPa oder 1 000–3 000 ppm**. Das ist **das Zwei- bis Siebenfache der Erde** und für Photosynthese reichlich (Pflanzen brauchen ab etwa 150 ppm). Diese Welt ist also nicht CO₂-arm – sie ist nur **treibhaus-arm**, weil ihre Luft dünn ist und die Sonne allein schon 390 W/m² liefert.
+- **Warum es trotzdem *etwas* Treibhaus gibt:** Die schwere Luft ist IR-aktiv (sie *muss* es sein, sonst hätte sie keinen kalten Gipfel, [13.12](#luftschichten)). Sie fängt einen Teil der Wärmestrahlung – grob 10–20 K. Dafür ist die **Wolkendecke** hell: Die Albedo 0,3 ist ein *Fit*, der die Wolken schon enthält; real liegt sie eher bei 0,35–0,4. Treibhaus und Wolken heben sich auf, und am Ende stehen die 288 K, die aus 390 W/m² folgen.
+
 **2. Die Zonen liegen übereinander, nicht nebeneinander.** [13.12](#luftschichten) hat es ausgerechnet: Zwischen Pol und Äquator liegen 10–20 K, zwischen Meer und 100 m Höhe **6,2 K**. Das Klima dieser Welt ist eine **Höhenlage**, kein Breitengrad – und damit ist auch die Biosphäre geschichtet wie ein Schnitt durch einen Berg:
 
 | Höhe | Zone | Was dort lebt |
@@ -785,7 +788,13 @@ Also: **keine Warmblüter, große langsame Wechselwarme, kleine Gliederfüßer, 
 | **Quellnetz** (unabhängig von der Sonne) | Hydrothermalquellen in 250 m Tiefe | Chemosynthese (Schwefelwasserstoff) → Würmer, Muscheln, Krebse | dichte, kleine Lebensgemeinschaften – **hier gibt es Leben ohne Licht** |
 | **Stickstoffnetz** (die Notlösung) | überall an Land | **fleischfressende Pflanzen**, Pilzartige, enge Recyclingketten | weil Stickstoff nur im Gestein steckt ([13.7](#klima)), ist er der Engpass: Wer ihn fängt, gewinnt |
 
-**5. Das Meer ist die größere Hälfte.** 212 km² Meer gegen 294 km² Land, und das Meer trägt mehr: Riffe auf weniger als 1 % der Fläche, aber ein Viertel der Arten (13.4). Drei Zonen, drei Rhythmen: das **Riff** (0–30 m, warm, hell, laut), das **offene Meer** (30–250 m, tief genug für Dämmerlicht) und die **Quellen** (auf 250 m, 25 bar, 200 °C). Die Flut ist nur **0,21 m** hoch, also gibt es **keine Wattflächen und keine Gezeitenzone** – das Leben am Wasser spielt sich unter Wasser ab, und die Küste ist eine *Wellen*-Küste, keine *Tiden*-Küste. Für die Gesellschaft ([13.5](#gesellschaft)) heißt das: Der **Fischgrund ist das Riff**, und das Lotsenwissen, von dem sie lebt, ist Riffwissen.
+**5. Das Meer ist die größere Hälfte – und es ist ein Medusenmeer.** (Idee des Spielers, 9. Dezember 2026: „Quallen brauchen viel weniger Sauerstoff als Fische.") Das stimmt und es ändert das Bild: Nesseltiere atmen über die Haut, ohne Kiemen und ohne Herz, und halten **0,5–1 mg/L** aus, wo Fische 4–5 mg/L brauchen. In einer Welt mit 1,8 mg/L ist das der Unterschied zwischen „geht nicht" und „gedeiht". Die Folge:
+- **Das offene Meer gehört den Quallen**, Rippenquallen und Salpen (den filtrierenden Manteltieren). Sie sind 95 % Wasser, treiben, filtern und brauchen kaum Sauerstoff – **die Lebensweise dieser See ist das Driften, nicht das Jagen**.
+- **Schnelle Jäger fehlen.** Tintenfische und Thunfisch-artige Schwimmer brauchen viel Sauerstoff; sie gibt es hier nicht. Was jagt, jagt langsam: Krebse, Seesterne, Schnecken, zähe kleine Fische im flachsten, sauerstoffreichsten Wasser.
+- **Für die Küche der Gesellschaft** ([13.5](#gesellschaft)) heißt das: Muscheln, Krebse, Algen – und Quallen sind *kein* Brot (95 % Wasser, wenig Eiweiß), eher Suppe oder Zutat.
+- Die **Riffbewohner umgehen den Deckel** ohnehin durch Symbiose (Punkt 4): Korallen und Riesenmuscheln mit Algen im Gewebe.
+
+212 km² Meer gegen 294 km² Land, und das Meer trägt mehr: Riffe auf weniger als 1 % der Fläche, aber ein Viertel der Arten (13.4). Drei Zonen, drei Rhythmen: das **Riff** (0–30 m, warm, hell, laut), das **offene Meer** (30–250 m, tief genug für Dämmerlicht) und die **Quellen** (auf 250 m, 25 bar, 200 °C). Die Flut ist nur **0,21 m** hoch, also gibt es **keine Wattflächen und keine Gezeitenzone** – das Leben am Wasser spielt sich unter Wasser ab, und die Küste ist eine *Wellen*-Küste, keine *Tiden*-Küste. Für die Gesellschaft ([13.5](#gesellschaft)) heißt das: Der **Fischgrund ist das Riff**, und das Lotsenwissen, von dem sie lebt, ist Riffwissen.
 
 **6. Es gibt zwei Biosphären, nicht eine.** Das ist die größte Folge dieser Runde. Leben reist zwischen den Körpern (13.4, Lithopanspermie ist hier fast sicher), und **Frostkern hat einen Ozean unter 376 m Eis** ([13.17](#planetengeologie)). Also:
 
@@ -1135,6 +1144,7 @@ Durchgerechnet am 8. Dezember 2026 (Frage des Spielers). Zahlen für Kopernikus:
 **4. Kühlt das schwere Gas die Oberschicht immer?** Nein, zwei Dinge sind zu trennen:
 
 - **Masse hilft immer:** kleineres H, kleineres λ, längere Haltezeit. Das ist reine Mechanik.
+- **Woher die Kälte oben kommt** (Präzisierung 9. Dezember 2026): in erster Linie von der **Kondensation** (Punkt 2) – die Adiabate flacht ab, wo das Gas ausfällt, und darüber liegt die Wolkendecke mit etwa 200 K. Die IR-Aktivität erklärt nur, *dass* diese Oberschicht ihre Wärme loswird. Beides ist nötig, aber die Kondensation ist der Motor.
 - **Ein kalter Gipfel** ist keine Folge der Masse, sondern der **Strahlung**. Ein Gas kühlt seine Oberschicht nur, wenn es im Infraroten gut strahlt und das Photosphärenniveau hoch in der Säule liegt. Ein schweres, aber IR-durchsichtiges Gas (Xenon) hätte einen **warmen** Gipfel und verlöre schneller. Unser Gas ist vielatomig, also IR-aktiv – eine Eigenschaft dieses Gases, kein Naturgesetz.
 - Es ist eine **Rückkopplung**: schwer und IR-aktiv → kalte Oberschicht → längere Haltezeit. Sie kann kippen, wenn die Sonne oben stärker heizt, als das Gas strahlt.
 
