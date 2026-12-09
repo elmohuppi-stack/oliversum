@@ -9,10 +9,10 @@ const kop = STANDARD.bodies[0];
 const home = (size: keyof typeof SIZE_SCALE) => buildBody(kop, SIZE_SCALE[size]);
 
 describe('sound in the air', () => {
-  it('is about 120 m/s at the ground of Grünhafen, and less higher up', () => {
+  it('is about 116 m/s at the ground of Grünhafen, and less higher up', () => {
     const p = home('kopernikus');
     const ground = soundSpeed(p, 0);
-    expect(ground).toBeGreaterThan(115);
+    expect(ground).toBeGreaterThan(113);
     expect(ground).toBeLessThan(125);
     // colder air is slower: at 1 km about 10 % less (the air cools by 62 K per km)
     expect(soundSpeed(p, 1000)).toBeLessThan(ground * 0.95);

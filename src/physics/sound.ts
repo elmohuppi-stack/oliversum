@@ -4,8 +4,9 @@
 // sound: hot Glutstein is fast, icy Dämmer slow. Colder air higher up is slower still; without air nothing travels.
 import type { PlanetDef } from '../world/types';
 
-/** ratio of the specific heats: the heavy, many-atomic gas of Grünhafen is about 1.33 (diatomic air would be 1.4) */
-export const GAMMA = 1.33;
+/** ratio of the specific heats: the C4F10/C5F12 mix with 15 % oxygen is about 1.23 (plan 13.13); the adiabat keeps
+ * the decided 65 K/km (c_p = 4k/m), which is a gas of 6.5 degrees of freedom at this gamma - both fit */
+export const GAMMA = 1.23;
 /** the mass of the air's molecules, u (the heavy gas of plan 13.6) */
 export const MOLECULE = 220;
 /** the ground temperature when a body's data does not say otherwise, K (15 °C) */
@@ -25,7 +26,7 @@ export const lapseOf = (p: PlanetDef) => p.g / CP;
 export const airTemperature = (p: PlanetDef, altitude: number) =>
   Math.max(T_LID, groundTemperature(p) - lapseOf(p) * Math.max(0, altitude));
 
-/** the speed of sound at the ground of Grünhafen, m/s: about 120 - the molecule's mass, not the size, sets it */
+/** the speed of sound at the ground of Grünhafen, m/s: about 116 - the molecule's mass, not the size, sets it */
 export const SOUND_GROUND = Math.sqrt((GAMMA * K_B * T_GROUND) / (MOLECULE * U));
 
 /** the speed of sound in the air at a height over sea level, m/s; 0 where there is no air */

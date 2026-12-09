@@ -1,0 +1,37 @@
+{
+  "version": "0.6.54.1",
+  "touch": false,
+  "commit": "0171f52+",
+  "date": "2026-12-09T17:35:17.249Z",
+  "machine": "Apple M2 · 8 Kerne · darwin",
+  "size": "kopernikus",
+  "query": "",
+  "start": {
+    "median_s": 2,
+    "all_s": [
+      1.91,
+      2,
+      2.67
+    ]
+  },
+  "abstieg": {
+    "mittel_ms": 6.1,
+    "p95_ms": 15.7,
+    "laengstes_ms": 106,
+    "haenger_ueber_50ms": 1,
+    "kacheln_fehlend_erste_s": 0,
+    "kacheln_fehlend_danach_max": 12,
+    "fertig_nach_s": 0
+  },
+  "tiefflug": {
+    "mittel_ms": 7.9,
+    "p95_ms": 14.9,
+    "laengstes_ms": 35,
+    "haenger_ueber_50ms": 0,
+    "kacheln_fehlend_erste_s": 192,
+    "kacheln_fehlend_danach_max": 16,
+    "fertig_nach_s": 0
+  },
+  "fehler": [],
+  "hinweis": "Nur eine Konstante geaendert (gamma 1,33 -> 1,23 in sound.ts, Schall 120 -> 116 m/s), am Bild nichts. Die Unterschiede zu 0.6.54 (Tiefflug 7,9 statt 7,8 ms, Abstieg 6,1 statt 6,6) sind Laufrauschen. Gemessen mit Commit 0171f52+ (Arbeitsbaum trug die neuen Dateien)."
+}
