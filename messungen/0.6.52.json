@@ -3,7 +3,7 @@
   "touch": false,
   "commit": "839e822+",
   "date": "2026-12-09T14:14:59.582Z",
-  "machine": "Apple M2 · 8 Kerne · darwin",
+  "machine": "Apple M2 \u00b7 8 Kerne \u00b7 darwin",
   "size": "kopernikus",
   "query": "",
   "start": {
@@ -32,5 +32,6 @@
     "kacheln_fehlend_danach_max": 187,
     "fertig_nach_s": 0
   },
-  "fehler": []
+  "fehler": [],
+  "hinweis": "Nur Klang (Tonhoehe je Koerper), kein Bildpfad geaendert; +0,9 ms im Tiefflug liegen im ueblichen Rauschen (Regel: im Wechsel messen)."
 }

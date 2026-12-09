@@ -20,7 +20,7 @@ Stand: 8. Dezember 2026 (Version 0.6.51; am selben Tag um [1b](#ist), [13.9](#an
 - [11. Prüfen](#pruefen)
 - [12. Offene Fragen](#fragen)
 - [14. Weltenbau-Fahrplan](#fahrplan)
-- [13. Weltenbau: Gesetze dieses Universums](#weltenbau) · [Licht](#licht) · [Sonne](#sonne) · [Zeit](#zeit) · [Leben](#leben) · [Gesellschaft](#gesellschaft) · [Luft](#luft) · [Klima](#klima) · [Schwerluft](#schwerluft) · [Anfang](#anfang) · [Schwerluft im Universum](#schwerluftuniversum) · [Luft im Spiel](#luftspiel) · [Luftschichten](#luftschichten) · [Luftchemie](#luftchemie) · [Molekül](#luftmolekuel) · [Alter](#alter)
+- [13. Weltenbau: Gesetze dieses Universums](#weltenbau) · [Licht](#licht) · [Sonne](#sonne) · [Zeit](#zeit) · [Leben](#leben) · [Gesellschaft](#gesellschaft) · [Luft](#luft) · [Klima](#klima) · [Schwerluft](#schwerluft) · [Anfang](#anfang) · [Schwerluft im Universum](#schwerluftuniversum) · [Luft im Spiel](#luftspiel) · [Luftschichten](#luftschichten) · [Luftchemie](#luftchemie) · [Molekül](#luftmolekuel) · [Alter](#alter) · [Systemgeschichte](#systemgeschichte)
 
 <a id="universum"></a>
 ## 0. Zuerst das Universum (Regel ab 8. Dezember 2026)
@@ -618,6 +618,8 @@ Jede Stufe bekommt vor dem Bauen einen eigenen, kurzen Plan.
 | 42 | Wie alt ist das System? | **Empfehlung 8. Dezember 2026: Milliarden Jahre** (4,6 Mrd, wie die Erde) – Wälder, gereiftes Ökosystem, Krater und die Luft im Gleichgewicht verlangen es. Die Gezeiten-Uhr datiert etwas anderes: **Kiesel wurde vor weniger als ~1 Mio Jahren eingefangen**, ist 2,6 km *innerhalb* des Attraktors, wandert 2 cm/a nach innen und **stürzt in 1–10 Mio Jahren** (oder wird ein Ring) ([13.14](#alter)). Alternative A (System 0,1–1 Mio Jahre) würde 13.4 zerstören |
 | 43 | Welches Molekül ist die Luft, und was heißt das für die Häufigkeit? | **entschieden 8. Dezember 2026:** ein **Perfluorkohlenstoff-Gemisch** (C₃F₈ 188 u / C₄F₁₀ 238 u, im Mittel 222 u), aus Vulkanen, chemisch inert, IR-aktiv; Wolkendecke als Band bei 1,1–1,6 km. **Damit ist das Sonnensystem fluorreich** (nicht das Universum): die Wolke, aus der es entstand, war von einem AGB-/Wolf-Rayet-Stern angereichert. Folgen: Flussspat-Kruste, Fluorid-Ozean, halogenfeste Lebewesen ([13.13](#luftmolekuel)) |
 | 44 | Bleibt Kiesel bei 29,3 km (und fällt) oder zieht er auf 34,5 km (und bleibt)? | **entschieden 8. Dezember 2026 (Spieler): er bleibt, wie er ist (29,3 km).** Die Empfehlung war: bleiben. 29,3 km liegt eindeutig *innen* (Attraktor 31,9 km), also fällt der Mond nach innen und ist in 1–10 Mio Jahren ein Ring oder ein Einschlag – das passt zur stillen, endlichen Stimmung, kostet keine Datenänderung und macht ihn zum Besucher mit Verfallsdatum. Alternative: a = 34,5 km (2,6 km *außerhalb*) – dann treibt er langsam nach außen (wie Deimos), überlebt, und die Gezeiten-Uhr sagt nur noch „er war vor kurzem noch näher am Attraktor“. Kostet Sichtgröße, Flut, `spin.test.ts` und einen neuen Schnappschuss |
+| 45 | Woher kommt Kiesel: Gürtel-Fragment oder Sternenvorbeiflug? | **Empfehlung 8. Dezember 2026: Gürtel-Fragment** (19 m/s relativ, Flucht 164 m/s – der Einfang ist leicht, nur die Kreisbahn ist das Glück; ein Vorbeiflug würde die Planetenbahnen umrühren, [13.16](#systemgeschichte)). **Offen:** welche Spuren das entscheiden (Isotope, Einschlagalter auf Kiesel) |
+| 46 | Wie alt ist die Ejekta-Schicht des Anomalie-Einschlags, und war es der einzige? | **offen.** Die Rechnung gibt ~34 m Ejekta und ~4 m Schmelze ([13.16](#systemgeschichte)); messbar wäre die Schicht in der Geologie (13.15) und über Isotope. Ob es weitere große Einschläge gab (Krater, Ringe), gehört zur Geologie |
 
 <a id="weltenbau"></a>
 ## 13. Weltenbau: Gesetze dieses Universums
@@ -1162,3 +1164,24 @@ Nach der Atmosphäre ist der Weltenbau noch nicht zu Ende – er fängt jetzt er
 **Reihenfolge-Vorschlag:** 1 → 3 → 4 → 2 → 5 → 6. Grund: Geologie und Geschichte legen fest, *was* es gibt; die Stabilität sagt, was bleibt; Biologie hängt an Geologie und Klima; Gesellschaft und Technik zuletzt, weil sie auf allem anderen aufbauen. Der Spieler kann die Reihenfolge ändern – das ist sein Plan.
 
 **Regel bleibt:** Jede Antwort mit Zahlen kommt ins Weltblatt (`src/world/sheet.test.ts`); jede Anomalie braucht eine Erklärung, sonst wird sie eine offene Frage (Abschnitt 12).
+
+<a id="systemgeschichte"></a>
+### 13.16 Geschichte des Kopernikus-Systems
+
+Wunsch des Spielers (8. Dezember 2026): erst die Geschichte, und darin zuerst **warum Grünhafen rückwärts dreht** und **woher der Mond kommt**. Seine Vorschläge: ein früher Theia-artiger Einschlag, ein eingefangener Mond, dazu vielleicht ein chaotischer Vorbeiflug eines Sterns. Die Zahlen sagen: **es waren zwei Ereignisse, nicht eins** – und das ist beweisbar.
+
+**1. Die Wolke (vor 4,7 Mrd Jahren).** AGB/Wolf-Rayet-angereichert und fluorreich ([13.13](#luftmolekuel)), klein und dicht. Die Sonne ohne Fusion ([13.2](#sonne)) bleibt das eigene Rätsel dieser Welt.
+
+**2. Die Anomalie (vor ~4,6 Mrd Jahren): ein schiefer Einschlag.** Der Spin-Drehimpuls ist 2,75·10²⁰ kg·m²/s (Trägheit 7,9·10²²); eine Umkehr braucht das Doppelte. Ein Körper von **~1,9 km Radius** (2,9 % der Masse, etwas größer als Kiesel) bei ~500 m/s (1,4× Fluchtgeschwindigkeit) liefert genau das.
+- **Energie: 2,2·10¹⁹ J, knapp 10 % der Bindungsenergie.** Das klingt gewaltig, schmilzt aber nur **~4 m** der Oberfläche – der Körper ist klein, die Wärme verteilt sich. **Kein Magmaozean**, eine Biosphäre hätte überlebt. 10 % der Impaktormasse als Ejekta wären eine **~34 m dicke Schicht** über den ganzen Planeten: eine Markerschicht, die man im Gestein findet.
+- **Derselbe Einschlag kippt die Achse** um 22,5° – Neigung und Rückwärtsdrehung sind bei einem schiefen Einschlag **ein einziges Ereignis** (wie Uranus, wie die Venus-Erklärung).
+- **Der Mond entstand dabei nicht.** Ein Mond aus der Trümmerwolke wäre alt, liefe **im Äquator** – Kiesel steht 22,5° schief, das kann keine Scheibe – und wäre in ~1 Mio Jahren in den Attraktor gefallen ([13.14](#alter)). **Der Himmel war die meiste Zeit leer.**
+
+**3. Kiesel (vor 0,1–1 Mio Jahren): ein Einfang, kein Kind des Planeten.** Drei Belege: die **Bahnneigung von 22,5°** gegen den Äquator; die **Gezeitenuhr**, die ihn erst seit 0,1–1 Mio Jahren so nah sieht; und seine **fremde Zusammensetzung** (er passt nicht zur Kruste Grünhafens).
+- Wie es geht: Aus dem **Gürtel** (188 km) kommt ein Brocken mit 55 m/s, Grünhafen läuft 74 m/s – **nur 19 m/s relativ**. Die Fluchtgeschwindigkeit in 29 km Höhe ist 164 m/s: Ein so langsames Treffen ist fast von selbst gebunden, der Einfang ist leicht. Schwer ist die **Fast-Kreisbahn** – ein Körper, der in 29 km hereinkommt, stürzt meist ab. In 4,6 Mrd Jahren passiert das Glück einmal. Kiesel ist also ein **Besucher** – und er fällt weiter (2 cm/a, [13.14](#alter)).
+
+**4. Der Sternenvorbeiflug: als *Frühgeschichte*, nicht als Mond-Ursprung.** In diesem Mini-System (Bahnen 18–193 km, Geschwindigkeiten 55–75 m/s) richtet ein naher Vorbeiflug **verheerend** viel an: die Planeten hätten ihre niedrigen Neigungen (1,5–3,5°) nicht behalten. Ein Vorbeiflug, der einen Mond einfängt, rührt das ganze System um. Als **frühe** Geschichte ist er aber wertvoll: Er könnte die Kleinheit und die Trümmer erklären (die Wolke wurde von außen gestört, der äußere Teil ging verloren, der Gürtel ist, was übrig blieb). Das bleibt **offen** (Frage 45) und braucht Spuren statt Behauptung.
+
+**5. Was der Spieler davon findet** (Lockrufe, keine Erzählung): die **Ejekta-Schicht** (~34 m) im Gestein mit fremder Isotopensignatur; **Kiesels fremde Zusammensetzung** im Spektrometer; die **2 cm/a**, mit Laser gemessen; und die **leere Vergangenheit** – keine alten Gezeitenaufzeichnungen im Gestein, keine Mondlegenden in der tiefsten Schicht. Der Mond ist neuer als die Fossilien.
+
+**Offen:** Frage 45 (Gürtel-Fragment oder Vorbeiflug?), Frage 46 (wie alt ist die Ejekta-Schicht, und war es der einzige Einschlag?).
