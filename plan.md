@@ -1,6 +1,6 @@
 # Oliversum – Plan
 
-Stand: 8. Dezember 2026 (Version 0.6.51; am selben Tag um [1b](#ist), [13.9](#anfang), [13.10](#schwerluftuniversum), [13.11](#luftspiel) und die Fragen 28–44 erweitert – gebaut davon sind **Wind und die Geräusche anderer Flugkörper** (0.6.48), der Rest ist Entwurf –, dazu die Beschlüsse-Tabelle in [2](#entscheidungen)). Dieses Dokument hält fest, was entschieden ist, wie das Spiel aufgebaut wird und in welcher Reihenfolge es entsteht. Es wird mit jeder Ausbaustufe fortgeschrieben. Einzelheiten zu den Stufen stehen in `stufen/`, hier nur die Linie.
+Stand: 8. Dezember 2026 (Version 0.6.52; am selben Tag um [1b](#ist), [13.9](#anfang) und 13.10–13.16 sowie die Fragen 28–46 erweitert – gebaut davon sind **Wind und Fremdgeräusche** (0.6.48), die **richtiggestellten Atmosphären** (0.6.49), **Windbänder und Wolkendecke** (0.6.50), **Temperatur je Körper** (0.6.51) und **Klang je Körper** (0.6.52), der Rest ist Entwurf –, dazu die Beschlüsse-Tabelle in [2](#entscheidungen) und der Weltenbau-Fahrplan in [14](#fahrplan)). Dieses Dokument hält fest, was entschieden ist, wie das Spiel aufgebaut wird und in welcher Reihenfolge es entsteht. Es wird mit jeder Ausbaustufe fortgeschrieben. Einzelheiten zu den Stufen stehen in `stufen/`, hier nur die Linie.
 
 ## Inhalt
 
