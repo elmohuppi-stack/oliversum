@@ -27,6 +27,8 @@ Die Entscheidungen des Spielers vom 8. Dezember 2026 ändern das Papier. Zwei ko
 
 **Nachtrag vom selben Tag:** Der Spieler **baut seine Schiffe selbst**, wie in KSP ([plan.md Frage 31](../plan.md#fragen)). Damit ist das Bauen der härteste Test des Verstehens, siehe unten „Wie das Spiel merkt, dass man verstanden hat“.
 
+**Lockrufe ohne Instrument** (8. Dezember 2026): Ein Ort zählt auch, wenn man ihn nur *sieht* – ein Riff, das vom Ballon als türkisfarbene Untiefe erscheint ([plan.md 13.4](../plan.md#leben)), eine Nachbarinsel über dem Wasser, die nur mit dem Boot erreichbar ist ([Frage 34](../plan.md#fragen)). Der erste Ort der ganzen Kette ist aber ein **Berg**, den man zu Fuß oder mit dem Auto erreicht.
+
 ## Die Kette
 
 1. **Hinweis aus der Ferne:** Ein Instrument im Orbit oder im Vorbeiflug misst etwas Auffälliges, zum Beispiel Röntgenlicht an den Polen. Jetzt weiß man, **wohin**.
