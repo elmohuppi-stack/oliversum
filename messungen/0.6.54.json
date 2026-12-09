@@ -1,0 +1,37 @@
+{
+  "version": "0.6.54",
+  "touch": false,
+  "commit": "19832d9",
+  "date": "2026-12-09T16:09:32.269Z",
+  "machine": "Apple M2 · 8 Kerne · darwin",
+  "size": "kopernikus",
+  "query": "",
+  "start": {
+    "median_s": 1.99,
+    "all_s": [
+      1.92,
+      1.99,
+      2.2
+    ]
+  },
+  "abstieg": {
+    "mittel_ms": 6.6,
+    "p95_ms": 15.9,
+    "laengstes_ms": 140,
+    "haenger_ueber_50ms": 1,
+    "kacheln_fehlend_erste_s": 0,
+    "kacheln_fehlend_danach_max": 12,
+    "fertig_nach_s": 0
+  },
+  "tiefflug": {
+    "mittel_ms": 7.8,
+    "p95_ms": 14.9,
+    "laengstes_ms": 28,
+    "haenger_ueber_50ms": 0,
+    "kacheln_fehlend_erste_s": 184,
+    "kacheln_fehlend_danach_max": 16,
+    "fertig_nach_s": 0
+  },
+  "fehler": [],
+  "hinweis": "Reiner Datenwechsel (Glutstein 500 K / Duenenkamm 200 K), am Bild nichts geaendert: die Unterschiede zu 0.6.53 (Tiefflug 7,8 statt 9,8 ms, p95 14,9 statt 20,6) sind Laufrauschen, nicht Fortschritt - bei einem Datenwechsel erwartet man unveraenderte Zahlen. Gemessen mit sauberem Worktree (Commit 19832d9, ohne +). Der 0.6.53-Lauf trug ein +, weil die Datei selbst noch unversioniert war; sein A/B-Hinweis (Wolken kosten ~1,3 ms) bleibt gueltig."
+}
