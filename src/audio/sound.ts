@@ -26,7 +26,11 @@ export class Sound {
   private wind!: { gain: GainNode; filter: BiquadFilterNode };
   private scrapeGain!: GainNode;
   /** a few voices for the noise of other craft (13.11) */
-  private remotes: { gain: GainNode; filter: BiquadFilterNode; pan: StereoPannerNode }[] = [];
+  private remotes: { gain: GainNode; filter: BiquadFilterNode; pan: StereoPannerNode; src: AudioBufferSourceNode; base: number }[] = [];
+  /** how high everything in the air sounds here: the body speed of sound over the one of Gruenhafen (1 = 120 m/s) */
+  private pitch = 1;
+  /** the noise loops and their base playback rates, so the pitch can be applied at once */
+  private loops: { src: AudioBufferSourceNode; base: number }[] = [];
   private music: Music | null = null;
   mode: SoundMode = 'fun';
   private sfxVolume = 0.7;
@@ -68,6 +72,7 @@ export class Sound {
       gain.gain.value = 0;
       src.connect(filter).connect(gain).connect(this.sfx);
       src.start();
+      this.loops.push({ src, base: src.playbackRate.value });
       return { gain, filter };
     };
     const eng = loop('lowpass', 300, 1.2);
@@ -99,7 +104,7 @@ export class Sound {
       const pan = ctx.createStereoPanner();
       src.connect(filter).connect(gain).connect(pan).connect(this.sfx);
       src.start();
-      return { gain, filter, pan };
+      return { gain, filter, pan, src, base: src.playbackRate.value };
     });
 
     const musicBus = ctx.createGain();
@@ -131,6 +136,21 @@ export class Sound {
     void (paused ? this.ctx.suspend() : this.ctx.resume());
   }
 
+  /**
+   * How high everything in the air sounds (8.12.2026, 13.12): in a gas every frequency scales with the speed of
+   * sound, so hot Glutstein sounds about 1.7 times higher than Gruenhafen and icy Daemmer about 0.56 - like
+   * helium and sulfur hexafluoride do on Earth. Cockpit beeps are electronics and keep their pitch.
+   */
+  setAir(pitch: number) {
+    const p = Math.max(0.4, Math.min(2.5, pitch));
+    if (Math.abs(p - this.pitch) < 0.005) return;
+    this.pitch = p;
+    if (!this.ctx) return;
+    const t = this.ctx.currentTime;
+    for (const l of this.loops) l.src.playbackRate.setTargetAtTime(l.base * p, t, 0.2);
+    for (const r of this.remotes) r.src.playbackRate.setTargetAtTime(r.base * p, t, 0.2);
+  }
+
   update(f: SoundFrame) {
     if (!this.ctx) return;
     const t = this.ctx.currentTime, k = 0.08;
@@ -138,14 +158,14 @@ export class Sound {
     const carry = this.mode === 'realistic' ? Math.min(1, Math.sqrt(f.air) * 1.4) : 1;
     const e = f.engine;
     this.engine.gain.gain.setTargetAtTime(e * 0.45 * carry, t, k);
-    this.engine.filter.frequency.setTargetAtTime(250 + e * 1700, t, k);
-    this.engine.hum.frequency.setTargetAtTime(40 + e * 55, t, k);
+    this.engine.filter.frequency.setTargetAtTime((250 + e * 1700) * this.pitch, t, k);
+    this.engine.hum.frequency.setTargetAtTime((40 + e * 55) * this.pitch, t, k);
     this.engine.humGain.gain.setTargetAtTime(e * 0.1 * carry, t, k);
     this.rcs.gain.setTargetAtTime(Math.min(1, f.rcs) * 0.1 * carry, t, 0.03);
     // wind needs air in every mode
     const w = Math.min(1, f.airSpeed / 45);
     this.wind.gain.gain.setTargetAtTime(w * w * 0.4 * Math.min(1, f.air * 1.5), t, 0.2);
-    this.wind.filter.frequency.setTargetAtTime(250 + f.airSpeed * 18, t, 0.2);
+    this.wind.filter.frequency.setTargetAtTime((250 + f.airSpeed * 18) * this.pitch, t, 0.2);
     // scraping travels through the hull
     this.scrapeGain.gain.setTargetAtTime(Math.min(1, f.scrape / 8) * 0.5, t, 0.05);
   }
@@ -178,10 +198,10 @@ export class Sound {
     // crunch
     const src = ctx.createBufferSource();
     src.buffer = this.noise;
-    src.playbackRate.value = 0.5 + Math.random() * 0.3;
+    src.playbackRate.value = (0.5 + Math.random() * 0.3) * this.pitch;
     const f = ctx.createBiquadFilter();
     f.type = 'lowpass';
-    f.frequency.value = 600 + strength * 2400;
+    f.frequency.value = (600 + strength * 2400) * this.pitch;
     const g = ctx.createGain();
     g.gain.setValueAtTime(0.0001, t);
     g.gain.exponentialRampToValueAtTime((0.25 + strength * 0.75) * v, t + 0.01);
@@ -191,8 +211,8 @@ export class Sound {
     src.stop(t + 1.2);
     // thump
     const o = ctx.createOscillator();
-    o.frequency.setValueAtTime(110, t);
-    o.frequency.exponentialRampToValueAtTime(35, t + 0.35);
+    o.frequency.setValueAtTime(110 * this.pitch, t);
+    o.frequency.exponentialRampToValueAtTime(35 * this.pitch, t + 0.35);
     const og = ctx.createGain();
     og.gain.setValueAtTime(0.0001, t);
     og.gain.exponentialRampToValueAtTime((0.3 + strength * 0.6) * v, t + 0.01);
@@ -209,10 +229,10 @@ export class Sound {
     // a sharp crack: a burst of noise through a high-pass …
     const src = ctx.createBufferSource();
     src.buffer = this.noise;
-    src.playbackRate.value = 0.9 + Math.random() * 0.2;
+    src.playbackRate.value = (0.9 + Math.random() * 0.2) * this.pitch;
     const hp = ctx.createBiquadFilter();
     hp.type = 'highpass';
-    hp.frequency.value = 900;
+    hp.frequency.value = 900 * this.pitch;
     const g = ctx.createGain();
     g.gain.setValueAtTime(0.0001, t);
     g.gain.exponentialRampToValueAtTime(0.2 + 0.6 * Math.min(1, strength), t + 0.006);
@@ -223,8 +243,8 @@ export class Sound {
     // … and a low thump behind it
     const o = ctx.createOscillator();
     o.type = 'triangle';
-    o.frequency.setValueAtTime(90, t);
-    o.frequency.exponentialRampToValueAtTime(40, t + 0.25);
+    o.frequency.setValueAtTime(90 * this.pitch, t);
+    o.frequency.exponentialRampToValueAtTime(40 * this.pitch, t + 0.25);
     const og = ctx.createGain();
     og.gain.setValueAtTime(0.0001, t);
     og.gain.exponentialRampToValueAtTime(0.25 * Math.min(1, strength), t + 0.01);
@@ -243,11 +263,11 @@ export class Sound {
     const src = ctx.createBufferSource();
     src.buffer = this.noise;
     src.loop = true;
-    src.playbackRate.value = 0.35;
+    src.playbackRate.value = 0.35 * this.pitch;
     const f = ctx.createBiquadFilter();
     f.type = 'lowpass';
-    f.frequency.setValueAtTime(1800, t);
-    f.frequency.exponentialRampToValueAtTime(120, t + 2.2);
+    f.frequency.setValueAtTime(1800 * this.pitch, t);
+    f.frequency.exponentialRampToValueAtTime(120 * this.pitch, t + 2.2);
     const g = ctx.createGain();
     g.gain.setValueAtTime(0.0001, t);
     g.gain.exponentialRampToValueAtTime(v, t + 0.03);
@@ -256,8 +276,8 @@ export class Sound {
     src.start(t, Math.random());
     src.stop(t + 2.5);
     const o = ctx.createOscillator();
-    o.frequency.setValueAtTime(70, t);
-    o.frequency.exponentialRampToValueAtTime(22, t + 1.2);
+    o.frequency.setValueAtTime(70 * this.pitch, t);
+    o.frequency.exponentialRampToValueAtTime(22 * this.pitch, t + 1.2);
     const og = ctx.createGain();
     og.gain.setValueAtTime(0.0001, t);
     og.gain.exponentialRampToValueAtTime(0.9 * v, t + 0.02);

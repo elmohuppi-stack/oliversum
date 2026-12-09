@@ -21,7 +21,7 @@ import { coast } from './orbit/warp';
 import { burnLeft, plan, type ManeuverNode, type Plan } from './orbit/maneuver';
 import { bodyTarget, craftTarget, stationTarget, type Target } from './orbit/target';
 import { airDensity } from './physics/gravity';
-import { machOf, soundSpeed } from './physics/sound';
+import { machOf, SOUND_GROUND, soundSpeed } from './physics/sound';
 import { groundRadius, seaRadius, surfaceRadius } from './physics/ground';
 import { carry, northOf, surfaceVel, toBody, toFixed, turning } from './physics/spin';
 import { FIRST_CREW, FIRST_PILOT, loadStore, makeSave, parseSave, restoreShip, restoreWalker, writeStore, type SaveGame, type SavedCrew } from './save';
@@ -2216,6 +2216,9 @@ async function start() {
     theSun.update(time);
 
     const c = ship.rcsTurn;
+    // the air sounds different on every body (13.12): pitch = its speed of sound over Gruenhafen (120 m/s)
+    const airPitch = planet.atmosphere ? soundSpeed(planet, Math.max(0, seaAlt)) / SOUND_GROUND : 1;
+    sound.setAir(airPitch > 0.01 ? airPitch : 1);
     sound.update(
       running && astro
         ? { engine: 0, rcs: astro.thrust.length() / ASTRONAUT.jetAccel, airSpeed: surfaceVel(planet, astro.pos, astro.vel, overGround).length(), air: airDensity(planet, seaAlt), scrape: 0 }
