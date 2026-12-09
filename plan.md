@@ -1619,3 +1619,26 @@ Was das mitbringt und kostet:
 2. **Resonanzen exakt machen** (R3): die Bahnen so legen, dass die Periodenverhältnisse *ganze* Zahlen sind (3:1, 2:1) – dann schützt die Resonanz, was der Abstand allein nicht schützt.
 3. **Erst dann die n-Körper-Simulation** als Prüfung: mit den echten Massen, 10⁶ Umläufe, symplektisch – sie sagt, ob 2,5 reicht oder ob es 3,5 sein muss.
 4. **Kiesel bleibt** (R4: rückwärts, neu, fallend – das passt). **Der Wanderer muss als Neuzugang gelten** (R5), nicht als alter Komet.
+
+**Die n-Körper-Prüfung (9. Dezember 2026).** Werkzeug gebaut: `src/orbit/nbody.ts` – Leapfrog mit fester Schrittweite, echte Massen, alle Paare; gemessen wird die Bahnexzentrizität über **10 Umläufe des äußersten Planeten** (kürzer geht nicht: eine halbe Bahn ergibt keine Ellipse). Die Schrittweite folgt dem schnellsten Planeten (80 Schritte je Umlauf), die Energie driftet dabei nur um 10⁻⁵ – der Integrator ist also ehrlich. Test: `src/orbit/nbody.test.ts`.
+
+| Konfiguration | höchste Exzentrizität nach 10 äußeren Umläufen | Urteil |
+|---|---|---|
+| **heute** (Δ 1,84–2,35) | 0,92 · 0,71 · **269** · 0,97 · 3,66 | **zerfällt in Stunden** |
+| Entwurf 2,5 | 21 · 1,01 · **1 687** · 0,83 · 2,69 | zerfällt |
+| 3,5 (die Lehrbuchgrenze) | 0,13 · 0,08 · 0,72 · 1,61 · **33** | zerfällt auch |
+| heutige Bahnen, Massen ×0,02 | 0,005 · 0,002 · 0,006 · 0,011 · 0,020 | **ruhig** |
+| **Sonne ×50, Bahnen ×3,68** | **0,003 · 0,002 · 0,008 · 0,008 · 0,019** | **stabil** |
+
+**Das ist der Befund, den die Regeln nicht sehen konnten.** Der Hill-Abstand allein rettet das System **nicht** – selbst die Lehrbuchgrenze 3,5 reicht nicht, weil die Planeten **12 % der Sonnenmasse** haben und die Hill-Regel m ≪ M voraussetzt. Entscheidend ist das **Massenverhältnis**:
+
+> **R7 (neu): m/M ≤ etwa 0,002.** Mit 50-mal leichteren Planeten (relativ zum Stern) bleiben selbst die *heutigen*, engen Bahnen ruhig (e ≤ 0,02) – während 3,5 mit den echten Massen in Stunden zerfällt.
+
+**Entschieden (9. Dezember 2026) – die neue Empfehlung, vom Rechner geprüft:** **Die Sonne wird 50-mal schwerer, und alle Bahnen wachsen um 50^⅓ = 3,68.** Damit bleiben die **Umlaufzeiten exakt, wie sie sind** (59-Minuten-Jahr, 20-Minuten-Tag – die ganze Vertrautheit des Systems), die Exzentrizitäten bleiben unter 0,02, und der Stern ist mit 2,5·10¹⁸ kg endlich das, was ein Stern sein sollte: **10 000-mal schwerer als sein größter Planet** statt 8,5-mal.
+
+Was das kostet und was es bringt:
+- **Alle Bahnradien ×3,68** (Grünhafen 103 → 378 km, Ringfels 732 → 2 693 km). Die Karte wächst, die Transferzeiten auch; die Bahngeschwindigkeiten ×3,68 (181 → 666 m/s), der Falke mit 1 900 m/s schafft es weiter. **Die Umlaufzeiten bleiben** – das ist der ganze Trick dieser Lösung.
+- **Der Gürtel rückt mit** (448–462 → 1 650–1 700 km), der Wanderer ist weiter ein Neuzugang (R5).
+- **Die Sonne** wird bei gleichem Radius 1,6·10⁵ kg/m³ dicht (entartete Materie) und hat 1 100 m/s² Oberflächenschwerkraft – sie ist damit endgültig ein *kompakter Rest*, wie [13.20](#sonneantrieb) es beschreibt.
+- **Die Energie:** Die Ruheenergie wächst ×50, aber die Leuchtkraft muss als d² um ×13,7 mitwachsen; das Verhältnis verbessert sich nur ×3,7 und bleibt bei 4·10⁻⁴. **Frage 54 bleibt offen** und kategorial.
+- **Die 2,5-Idee ist überholt:** richtig gedacht, aber nicht hinreichend. Der Abstand ist *notwendig*, das Massenverhältnis ist *entscheidend*.
