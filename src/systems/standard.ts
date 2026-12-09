@@ -54,13 +54,13 @@ export const STANDARD: SystemData = {
       // tilted 3.5° against Grünhafen's orbit (since 0.6.20), like the other planets a little: a transfer needs a small plane change
       orbit: { a: 18000, i: (3.5 * Math.PI) / 180, node: 1.0, phase: HOME_PHASE + 0.35 }, seaLevel: 0, liquid: 'lava', base: false, params: {},
       day: atKopernikus(2 * 3600), tilt: 2 * DEG,
-      atmosphere: { color: 0xd9894a, sunset: 0xff5a2a, scale: 1.12, scaleHeight: 1750, top: 2200, drag: 0.008, wind: 6, ground: 800, zenith: 0x2a1a14, horizon: 0x7a5040, fog: 0x5a4034 },
+      atmosphere: { color: 0xd9894a, sunset: 0xff5a2a, scale: 1.12, scaleHeight: 1096, top: 2200, drag: 0.008, wind: 6, ground: 500, zenith: 0x2a1a14, horizon: 0x7a5040, fog: 0x5a4034 },
     },
     {
       id: 'duene', name: 'Dünenkamm', kind: 'Wüstenplanet', type: 'wueste', seed: 30, radius: 2000, g: 6,
       orbit: { a: 88000, i: (1.5 * Math.PI) / 180, node: 4.8, phase: HOME_PHASE + 0.65 }, seaLevel: null, base: false, station: true, params: {},
       day: atKopernikus(1.5 * 3600), tilt: 12 * DEG, tiltDir: 1,
-      atmosphere: { color: 0xe8b07a, sunset: 0xff8a5a, scale: 1.08, scaleHeight: 765, top: 3500, drag: 0.012, wind: 10, ground: 300, zenith: 0x6a4a3a, horizon: 0xe0b890, fog: 0xd8b090 },
+      atmosphere: { color: 0xe8b07a, sunset: 0xff8a5a, scale: 1.08, scaleHeight: 511, top: 2500, drag: 0.012, wind: 10, ground: 200, zenith: 0x6a4a3a, horizon: 0xe0b890, fog: 0xd8b090 },
     },
     {
       id: 'frost', name: 'Frostkern', kind: 'Eisplanet', type: 'eis', seed: 40, radius: 1700, g: 4,

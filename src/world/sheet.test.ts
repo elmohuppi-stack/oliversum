@@ -127,9 +127,11 @@ describe('world sheet', () => {
     // only Grünhafen holds air for long; the others are thin or gone (13.10, Frage 40)
     expect(story.home.lambda).toBeGreaterThan(5);
     expect(story.duene.lambda).toBeGreaterThan(2.2);
-    expect(story.duene.lambda).toBeLessThan(3.0);
+    expect(story.duene.lambda).toBeLessThan(5.0); // 200 K: cold air is bound more tightly (H 1,25 km, lambda 3.9) - it keeps its thin air, but barely
     expect(story.glut.lambda).toBeGreaterThan(0.5);
-    expect(story.glut.lambda).toBeLessThan(0.8);
+    // 500 K: H 2,68 km, lambda 1.0 -> the air is thin but bound; the volcanoes renew it (13.18)
+    expect(story.glut.lambda).toBeGreaterThan(0.9);
+    expect(story.glut.lambda).toBeLessThan(1.1);
     // Dämmer's shell is dust, not gas, so its λ means nothing: it is thick in the air model
     expect(story.daemmer.air).toBeGreaterThan(2);
     // and only Grünhafen has air worth flying in: the others are dust and ash
@@ -141,7 +143,7 @@ describe('world sheet', () => {
       expect(Math.abs(story[id].H / story[id].Hphysics - 1)).toBeLessThan(0.06);
     }
     // and the sound follows the temperature: hot Glutstein is fast, icy Dämmer slow
-    expect(story.glut.T).toBe(800);
+    expect(story.glut.T).toBe(500);
     expect(story.daemmer.T).toBe(90);
   });
 });

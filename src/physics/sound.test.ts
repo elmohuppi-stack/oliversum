@@ -50,14 +50,14 @@ describe('sound in the air', () => {
     const glut = buildBody(STANDARD.bodies.find((b) => b.id === 'glut')!, SIZE_SCALE.kopernikus);
     const duene = buildBody(STANDARD.bodies.find((b) => b.id === 'duene')!, SIZE_SCALE.kopernikus);
     const daemmer = buildBody(STANDARD.bodies.find((b) => b.id === 'daemmer')!, SIZE_SCALE.kopernikus);
-    // c ~ sqrt(T): 800 K is 1.67x the speed of 288 K, 90 K is 0.56x
-    expect(soundSpeed(glut, 0) / soundSpeed(home, 0)).toBeCloseTo(Math.sqrt(800 / 288), 2);
+    // c ~ sqrt(T): 500 K is 1.32x the speed of 288 K (sulphur seas), 90 K is 0.56x
+    expect(soundSpeed(glut, 0) / soundSpeed(home, 0)).toBeCloseTo(Math.sqrt(500 / 288), 2);
     expect(soundSpeed(daemmer, 0) / soundSpeed(home, 0)).toBeCloseTo(Math.sqrt(90 / 288), 2);
-    expect(soundSpeed(glut, 0)).toBeGreaterThan(190);
+    expect(soundSpeed(glut, 0)).toBeGreaterThan(150);
     expect(soundSpeed(daemmer, 0)).toBeLessThan(75);
     // the lapse is the body's own adiabat g/c_p: Glutstein (g = 7) cools slower than Grünhafen (g = 9.81)
     expect(lapseOf(glut)).toBeLessThan(lapseOf(home));
-    expect(groundTemperature(duene)).toBe(300);
-    expect(airTemperature(glut, 0)).toBe(800);
+    expect(groundTemperature(duene)).toBe(200);
+    expect(airTemperature(glut, 0)).toBe(500);
   });
 });
