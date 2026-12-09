@@ -20,7 +20,7 @@ Stand: 8. Dezember 2026 (Version 0.6.52; am selben Tag um [1b](#ist), [13.9](#an
 - [11. Prüfen](#pruefen)
 - [12. Offene Fragen](#fragen)
 - [14. Weltenbau-Fahrplan](#fahrplan)
-- [13. Weltenbau: Gesetze dieses Universums](#weltenbau) · [Licht](#licht) · [Sonne](#sonne) · [Zeit](#zeit) · [Leben](#leben) · [Gesellschaft](#gesellschaft) · [Luft](#luft) · [Klima](#klima) · [Schwerluft](#schwerluft) · [Anfang](#anfang) · [Schwerluft im Universum](#schwerluftuniversum) · [Luft im Spiel](#luftspiel) · [Luftschichten](#luftschichten) · [Luftchemie](#luftchemie) · [Molekül](#luftmolekuel) · [Alter](#alter) · [Systemgeschichte](#systemgeschichte) · [Geologie](#geologie) · [Planetengeologie](#planetengeologie) · [Frostgrenze](#frostgrenze) · [Langzeit](#langzeit) · [Lebensbedingungen](#lebenbedingungen) · [Sonnenantrieb](#sonneantrieb) · [Universum](#weltall)
+- [13. Weltenbau: Gesetze dieses Universums](#weltenbau) · [Licht](#licht) · [Sonne](#sonne) · [Zeit](#zeit) · [Leben](#leben) · [Gesellschaft](#gesellschaft) · [Luft](#luft) · [Klima](#klima) · [Schwerluft](#schwerluft) · [Anfang](#anfang) · [Schwerluft im Universum](#schwerluftuniversum) · [Luft im Spiel](#luftspiel) · [Luftschichten](#luftschichten) · [Luftchemie](#luftchemie) · [Molekül](#luftmolekuel) · [Alter](#alter) · [Systemgeschichte](#systemgeschichte) · [Geologie](#geologie) · [Planetengeologie](#planetengeologie) · [Frostgrenze](#frostgrenze) · [Langzeit](#langzeit) · [Lebensbedingungen](#lebenbedingungen) · [Ökologie](#lebenoekologie) · [Sonnenantrieb](#sonneantrieb) · [Universum](#weltall)
 
 <a id="universum"></a>
 ## 0. Zuerst das Universum (Regel ab 8. Dezember 2026)
@@ -690,6 +690,27 @@ Entschieden am 8. Dezember 2026.
 <a id="leben"></a>
 ### 13.4 Leben: Biologie von Grünhafen und Exobiologie
 
+**Die Entscheidungen vom 8. Dezember 2026** (bleiben gültig, wo Teil 1 und 2 sie nicht verschieben):
+
+- **Grünhafen ist eine Insel, und das Meer ist sein größter Lebensraum.** Entschieden am 8. Dezember 2026 (Frage 34): **42 % Wasser**, 294 km² Land, 212 km² Meer, größte Insel 181 km² (etwa Usedom-Größe), dazu eine Nachbarinsel. Wie viele Arten ein Gebiet trägt, wächst grob mit der vierten Wurzel der Fläche – **aber Fläche allein zählt nicht**: Auf der Erde liegen in Riffen weniger als 1 % der Meeresfläche und darin rund ein Viertel aller Meeresarten. Und das Meer ist **geschichtet** (Lichtzone, Dämmerzone, Tiefe, Meeresboden, Quellen), jede Schicht ein eigener Lebensraum. Erwartung: an Land etwas weniger Arten als vorher, **im Meer deutlich mehr**. Grünhafen ist damit kein ärmerer, sondern ein reicherer Planet geworden. Auf Inseln gilt die **Inselregel**: Große Tiere werden kleiner (Zwergelefanten auf Sizilien und Malta), kleine größer (der Komodowaran ist auf 390 km² das größte Raubtier). Erwartung für das Land: Pflanzenfresser bis zu einigen hundert Kilogramm, Räuber bis zu einigen zehn Kilogramm, keine Riesen.
+- **Riffe und Schelfe** (8. Dezember 2026, Wunsch des Spielers): In den warmen Flachmeeren wachsen riffbauende Lebewesen wie die Korallen der Erde – sie brauchen Licht, Wärme und Kalk. Bei 20-Minuten-Tagen und 62 K je km ist das Flachwasser fast überall warm, Riffe dürfen also breit sein. Sie sind **vom Ballon und aus der Luft zu sehen** (türkisfarbene Untiefen, weiße Brandung) und damit ein Lockruf ohne Instrument. Ein Unterschied zur Erde: Die Flut ist nur 0,21 m ([13.8](#schwerluft)), die Gezeitenzone ist schmal, Watt und Salzwiesen gibt es kaum – das Leben am Wasser spielt sich **unter** Wasser ab.
+- **Der Rhythmus wird zu schnell, um ihm zu folgen.** Tag 20 min, Jahr 59 min. Meere und Böden gleichen so schnelle Wechsel fast aus: kaum Unterschied zwischen Tag und Nacht, kaum Jahreszeiten, das Klima hängt fast nur von Breite und Höhe ab. Das ähnelt den Tropen, und die sind auf der Erde die artenreichsten und stabilsten Gebiete. Kleine, schnelle Wesen (Einzeller, Insekten, Blüten, die sich jeden Tag öffnen) folgen dem Takt; große mitteln ihn weg. Sie blühen und vermehren sich das ganze Jahr, schlafen in vielen kurzen Stücken und kennen keinen Winterschlaf und keine Wanderung der Jahreszeiten. Augen müssen alle zehn Minuten zwischen hell und dunkel wechseln.
+- **Lebensdauer:** Sie hängt an Körpergröße und Gefahren, nicht an der Länge des Tages. Auf Inseln mit wenig Räubern leben Tiere eher länger und bekommen weniger Junge (Inselsyndrom). Kürzer wird das Leben also nicht. Die Wesen sind nur im Schnitt kleiner, und kleinere leben kürzer.
+- **Klimazonen sind zusammengedrückt.** Vom Äquator zum Pol sind es 10 km, Schnee liegt auf wenigen hundert Metern Höhe. Übergänge zwischen Lebensräumen liegen überall, und an solchen Übergängen ist die Vielfalt am größten. Das passt zum Ziel: **mehr Interessantes pro Quadratkilometer**.
+- **Einschläge sind sanft.** Im System bewegt sich alles mit einigen hundert m/s statt mit 20 km/s wie auf der Erde. Ein Einschlag bringt pro Kilogramm etwa ein Tausendstel der Energie, ein Massenaussterben durch Einschläge ist kaum möglich. Das stützt ein altes, stabiles, dichtes Ökosystem, anders als bei Kerbin.
+- **Leben reist zwischen den Körpern.** Grünhafens Fluchtgeschwindigkeit ist 353 m/s, eine Umlaufbahn 250 m/s. Jeder größere Einschlag wirft Gestein in den Raum, das bei Nachbarn landet. Lithopanspermie ist hier fast sicher, viel leichter als zwischen Erde und Mars. Folgen: Das Leben im System hat einen gemeinsamen Ursprung (gleiche Bausteine, gleiche Händigkeit, ähnlicher Code), es kann älter sein als Grünhafen selbst und muss sich dort nicht schnell entwickeln. Das System ist ein **Archipel**: Jeder Körper ist eine Insel, die immer wieder neue Siedler bekommt, und das hält die Vielfalt hoch. Zwischen Sternen ist es viel schwerer, aber über lange Zeit denkbar.
+- **Verträglichkeit hat zwei Seiten:** Was ähnlich gebaut ist, kann man vielleicht essen, es kann aber auch krank machen. Das ist ein Grund für Quarantäne nach der Rückkehr und ein Lockruf für die Wissenschaft.
+- **Leben zwischen den Körpern** (Weltraumwale): Es bräuchte Licht (die Sonne), Stoff (Gürtel, Ringe) und einen Weg, sich zu vermehren. Am ehesten in den Ringen von Ringfels: Brocken mit Belag wie Flechten, die Brocken kaum bremsen. Große Wesen im freien Raum bleiben Fantasie, als seltener Fund aber reizvoll.
+
+- **Wer steckt im Anzug?** Der Spieler kann sich noch nicht entscheiden. Wichtig ist das, weil ein besserer Anzug ohnehin einen abnehmbaren Helm nahelegt, und dann sieht man das Wesen. Richtungen, die zur Welt passen:
+  - **Amphibisch:** Grünhafen hat Meere und Wälder, eine Lebensform zwischen Wasser und Land; große Augen, glatte Haut. Erklärt den Namen „Hafen“.
+  - **Gefiedert, leicht gebaut:** bei 9,81 m/s² eher nicht fliegend, aber mit Resten davon; passt zum Fliegen als Kern des Spiels.
+  - **Weichtierartig (wie Kraken):** viele Greifarme, klug, ungewöhnlich; schwer in einen Anzug mit zwei Beinen zu bringen.
+  - **Pflanzenhaft oder pilzartig:** lebt vom Licht der rätselhaften Sonne; passt zu ihrem Rätsel ([13.2](#sonne)), wirkt aber fremd.
+  - **Entschieden:** Es passt in den heutigen Körperbau (zwei Beine, zwei Arme, aufrecht, Größe des Anzugs); der Anzug wird nicht umgebaut. Der kurze Tag passt zu Wesen mit kurzem Schlaf in vielen Stücken.
+- **Exobiologie:** Leben auf anderen Körpern und im All als Lockruf zum Erkunden ([1a](#seele), [stufen/erkundung.md](stufen/erkundung.md)). Plätze, die sich anbieten: Dämmers Methanseen (Leben in flüssigem Methan, wie es für Titan diskutiert wird), die warmen Ränder der Lavaseen auf Glutstein, unter dem Eis von Frostkern bei den Geysiren, im Staub der Ringe. Funde könnten Module freischalten (Frage 1).
+- **Die Luft dürfte nicht halten** (gefunden am 8. Dezember 2026, Frage 20): nachgerechnet in [13.6](#luft), entschieden für Weg 2, schwerere Moleküle. Die frühere Zahl hier („dreißigmal langsamere Moleküle, Schall gut 10 m/s“) war falsch.
+
 <a id="lebenbedingungen"></a>
 **Teil 1: Die Bedingungen (9. Dezember 2026).** Bevor von Arten und Nahrungsnetzen die Rede sein kann, muss klar sein, was hier überhaupt *möglich* ist. Die Zahlen stehen schon im Plan (13.6, 13.8, 13.11, 13.12, 13.14, 13.20); hier werden sie zum Lebensraum.
 
@@ -705,7 +726,7 @@ Entschieden am 8. Dezember 2026.
 
 **Die drei großen Folgerungen.**
 
-1. **An Land gibt es Atmer, und sie dürfen mittelgroß werden.** Mit 4,5 kPa O₂ (irdische Luft auf 5 500 m) geht Atmung bis in den Bereich von einigen zehn bis hundert Kilogramm – große Pflanzenfresser, aber keine Elefanten. Und weil O₂ ein *Fluss* ist (τ nur 10³–10⁴ a), ist sein Niveau ein *Gleichgewicht der Biosphäre*: Diese Welt liefert ihren Sauerstoff ständig nach und verliert ihn an den Weltraum.
+1. **An Land gibt es Atmer – aber keine großen.** 4,5 kPa O₂ ist ein **Fünftel** des irdischen Sauerstoffs (wie in 11–13 km Höhe): Das trägt Wirbellose und kleine Wechselwarme bis in den Bereich von Gramm bis wenige Kilogramm, **keine Wirbeltiere von der Größe eines Hundes**. Und mehr Sauerstoff geht nicht: Ein höherer O₂-Anteil verlangt ein schwereres Trägergas, und das würde bei 288 K ausregnen (C₅F₁₂ siedet bei 302 K). **Der Sauerstoff ist der Deckel, und der Deckel ist physikalisch geschlossen.** Und weil O₂ ein *Fluss* ist (τ nur 10³–10⁴ a), ist sein Niveau ein *Gleichgewicht der Biosphäre*: Diese Welt liefert ihren Sauerstoff ständig nach und verliert ihn an den Weltraum.
 2. **Die Riffe sind der Höhepunkt.** In flachen, warmen, hellen Meeren gibt es Licht *und* Sauerstoff *und* Kalk – das ist der Ort, an dem diese Welt große, schnelle, vielfältige Lebewesen hervorbringen kann (bisherige Entscheidungen zu Riffen und Inseln gelten weiter).
 3. **Die Biosphäre leckt.** Ihr Sauerstoff entweicht in den Weltraum; ihre Stickstoffquellen sind Steine. Beides hinterlässt Spuren im Gestein (Oxidationshorizonte aus Milliarden Jahren) und im Verhalten der Luft ([13.14](#alter)) – *messbar*, und damit ein Forschungsauftrag, kein Hintergrundwissen.
 
@@ -718,8 +739,65 @@ Entschieden am 8. Dezember 2026.
 - **Und die Schattenseite:** Weil der Sauerstoff so jung ist, ist er *empfindlich*. Ein paar Prozent weniger Produktion, und die Luft verliert ihren Sauerstoff in Jahrtausenden – die Biosphäre dieser Welt ist **kein Zustand, sondern eine Leistung**.
 **Die kalte Oberschicht bremst das Entweichen – beim schweren Gas viel stärker als beim leichten.** λ = GM·m/(R·k·T) steckt exponentiell im Jeans-Fluss. Kühlt die Exosphäre von 288 K auf 137 K ab, steigt λ für das schwere 222-u-Gas von 5,8 auf 12,1, für O₂ von 0,83 auf 1,75. Der Verlust fällt dann beim schweren Gas auf **etwa 1/200 bis 1/600**, beim Sauerstoff nur auf **etwa 1/5** – der schwere Anteil profitiert überproportional, weil sein λ schon groß ist. Dazu kommt die **Kältefalle**: Was ausfriert (Wasser am Schneehorizont bei ~400 m, [13.12](#luftschichten)), erreicht die Exosphäre nie. Antwort auf die Frage des Spielers (9. Dezember 2026): **Ja, eine kühle Oberschicht verlangsamt die Verluste stark – und sie verschiebt das Gleichgewicht zuungunsten der leichten Gase**, weshalb die Luft mit der Zeit schwerer wird, nicht leichter.
 
-**Was noch offen ist** (wird besprochen, nicht als Fragen geführt – Regel seit 9. Dezember 2026: nur *große* Fragen kommen in die Tabelle): die **Größenobergrenze** für Meeres- und Landleben (O₂ ist der Deckel), die **Stickstoffquelle** (kein N₂ in der Luft), und welche **Farben** eine Photosynthese auf einem Linienspektrum hervorbringt.
+**Die drei offenen Punkte aus Teil 1 sind in Teil 2 beantwortet** (9. Dezember 2026): die Größenobergrenze folgt aus dem Sauerstoff, die Stickstoffquelle ist Gestein, und die Farben folgen aus den Linien der Sonne.
 
+
+<a id="lebenoekologie"></a>
+**Teil 2: Der Kreislauf, die Zonen und die Netze (9. Dezember 2026).** Teil 1 hat gesagt, was möglich ist; hier wird daraus ein Ökosystem. Der rote Faden: **Diese Biosphäre ist kein Bestand, sondern ein Fluss** – und weil alle ihre Flüsse schnell sind, kann man ihnen beim Fließen zusehen.
+
+**1. Die drei Flüsse.**
+
+| Stoff | Was in der Luft steht | Umsatzzeit | Wer liefert, wer nimmt |
+|---|---|---|---|
+| **Sauerstoff** | 4,5 kPa (459 kg/m² Luftsäule) | **10³–10⁴ a** (entweicht) | Photosynthese liefert; Senken sind der Weltraum und das **frische Vulkangestein** ([13.15](#geologie), eine dünne Haut über dem Magmaozean) |
+| **Kohlendioxid** | Spuren (~0,1 kPa) | 10⁴–10⁵ a | Vulkane (3,4·10⁻⁵ kg/m²/a, [13.14](#alter)); Photosynthese und Verwitterung verbrauchen es – der Thermostat aus [13.7](#klima) |
+| **Stickstoff** | **nichts** | – | nur Gestein (Nitrat, Ammonium); das Leben recycelt ihn fast vollständig |
+
+Daraus folgt die Arbeitsteilung der drei Stoffe: **Sauerstoff ist die Anzeige** (er zeigt, dass Leben läuft), **Kohlendioxid ist der Thermostat** (er regelt die Temperatur über Jahrmillionen), **Stickstoff ist die Währung** (er ist knapp, und wer ihn hat, wächst).
+
+**2. Die Zonen liegen übereinander, nicht nebeneinander.** [13.12](#luftschichten) hat es ausgerechnet: Zwischen Pol und Äquator liegen 10–20 K, zwischen Meer und 100 m Höhe **6,2 K**. Das Klima dieser Welt ist eine **Höhenlage**, kein Breitengrad – und damit ist auch die Biosphäre geschichtet wie ein Schnitt durch einen Berg:
+
+| Höhe | Zone | Was dort lebt |
+|---|---|---|
+| **0–30 m** | **Riff und Brandung** – türkis, vom Ballon als Untiefe zu sehen | Riffbauer mit Kalkskelett, Schwämme, Weichtiere, Krebse, filtrierende Würmer. **Der Höhepunkt der Welt:** nur hier treffen Licht, Wärme, Sauerstoff und Kalk zusammen – ein Riff ohne Fische, wie die Riffe der Frühzeit |
+| 30–250 m | offenes Meer und Seegraswiesen | Plankton, Quallenartige, Krebse, kleine Jäger – die Fläche ist groß, das Leben dünner verteilt |
+| 0–300 m an Land | **Wald** (Regen fällt reichlich, Schnee erst bei 450 m) | Bäume, Gliederfüßer in allen Größen, Würmer, Pilzartiges – **keine großen Wirbeltiere**. Gründe für die *grüne* Farbe: siehe Punkt 7 |
+| 300–450 m | Alm und Kräuter, oft über den Wolken | zähe Polsterpflanzen, Wanderer zwischen den Zonen |
+| **über 450 m** | Schnee und Fels (Gipfel 567 m) | fast nichts – eine *weiße* Zone mitten auf einer warmen Insel |
+
+**3. Die Uhr im Holz tickt zu schnell, um Spuren zu lassen.** Ein Tag dauert 20 Minuten, ein Jahr 59 Minuten (also **drei Tage**), die Jahreszeiten wechseln alle Viertelstunde. Jahresringe gibt es deshalb **nicht**: Was ein Baum an einem „Jahr" zulegt, ist ein Tag. Und die Tagesringe wären bei 20 Minuten Abstand nur wenige Tausendstel Millimeter dick – unsichtbar. Das Holz dieser Welt ist **gleichmäßig**, und wer sein Alter daran ablesen will, findet nichts. Das ist selbst ein Fund: **Das Holz ist keine Uhr – die Uhr ist der Tag.**
+- **Wachstum ist schnell:** Bei 1,64-facher Sonnenkonstante und einem Tag, der zur Hälfte hell ist, bekommt der Boden je Fläche und Zeit etwa **3-mal so viel Licht wie die Erde** – bei einem Tag von 20 Minuten heißt das: dreimal so viel Photosynthese in derselben Zeit. Was bei uns fünf Jahrzehnte braucht, ist hier in eineinhalb ausgewachsen; gealtert ist es dann um 80 000 Jahre dieser Welt (deren Jahr eine Stunde dauert).
+- **Keine Jahreszeiten-Wanderung, sondern eine Tageswanderung:** Weil die Jahreszeiten 15 Minuten dauern, gibt es keine großen Wanderungen. Stattdessen wandert das Leben *senkrecht*: nachts (10 Minuten, 5–8 K kälter) tiefer, tagsüber höher. Das ist billiger als jede Reise.
+
+**4. Sauerstoff deckelt die Größe – und zwar tief.** 4,5 kPa O₂ ist ein Fünftel des irdischen: Es reicht für einen Stoffwechsel, aber nicht für ein Wirbeltier von Hundegröße. Diese Welt hat darum **kein Zeitalter der Wirbeltiere, sondern der Wirbellosen** – und mehr Sauerstoff ist physikalisch versperrt, weil das Trägergas dann ausregnen würde. Daraus folgen **drei** Nahrungsnetze:
+
+| Netz | Wo | Wer | Was es trägt |
+|---|---|---|---|
+| **Lichtnetz** (das Hauptnetz) | Riff, Flachwasser, Wald | Photosynthese → Weidegänger → Jäger | **Gramm bis wenige Kilogramm** – eine Welt der Wirbellosen. Das Meer trägt mehr als das Land, weil das Plankton den Sauerstoff *im Wasser* hält |
+| **Quellnetz** (unabhängig von der Sonne) | Hydrothermalquellen in 250 m Tiefe | Chemosynthese (Schwefelwasserstoff) → Würmer, Muscheln, Krebse | dichte, kleine Lebensgemeinschaften – **hier gibt es Leben ohne Licht** |
+| **Stickstoffnetz** (die Notlösung) | überall an Land | **fleischfressende Pflanzen**, Pilzartige, enge Recyclingketten | weil Stickstoff nur im Gestein steckt ([13.7](#klima)), ist er der Engpass: Wer ihn fängt, gewinnt |
+
+**5. Das Meer ist die größere Hälfte.** 212 km² Meer gegen 294 km² Land, und das Meer trägt mehr: Riffe auf weniger als 1 % der Fläche, aber ein Viertel der Arten (13.4). Drei Zonen, drei Rhythmen: das **Riff** (0–30 m, warm, hell, laut), das **offene Meer** (30–250 m, tief genug für Dämmerlicht) und die **Quellen** (auf 250 m, 25 bar, 200 °C). Die Flut ist nur **0,21 m** hoch, also gibt es **keine Wattflächen und keine Gezeitenzone** – das Leben am Wasser spielt sich unter Wasser ab, und die Küste ist eine *Wellen*-Küste, keine *Tiden*-Küste. Für die Gesellschaft ([13.5](#gesellschaft)) heißt das: Der **Fischgrund ist das Riff**, und das Lotsenwissen, von dem sie lebt, ist Riffwissen.
+
+**6. Es gibt zwei Biosphären, nicht eine.** Das ist die größte Folge dieser Runde. Leben reist zwischen den Körpern (13.4, Lithopanspermie ist hier fast sicher), und **Frostkern hat einen Ozean unter 376 m Eis** ([13.17](#planetengeologie)). Also:
+
+- **Grünhafen:** Licht, Photosynthese, Sauerstoff – die Biosphäre, die man messen kann ([Atem der Lebenden](#lebenbedingungen)).
+- **Frostkern:** dunkel, aber **Quellen** – Chemosynthese ohne Sonne. Ein zweites Leben, älter oder gleich alt, mit **demselben Ursprung** (gleiche Händigkeit, ähnlicher Code), weil Steine zwischen den Körpern fliegen.
+- **Glutstein: steril.** Bei 500 K (227 °C) ist jede bekannte Biochemie längst zerfallen – die Schwefelseen sind tot.
+- **Kiesel und Ringfels: steril** (keine Luft, kein Wasser).
+- **Dämmer:** Methanseen bei 90 K, darunter Wasser – ein Titan. Ob dort etwas lebt, bleibt offen (nicht als Frage geführt, weil es die Welt nicht trägt, sondern schmückt).
+
+**Was das für den Spieler bedeutet – der Fund, der alles umdreht:** Wenn die Geysire von Frostkern organische Stoffe auswerfen (Spektrometer im Vorbeiflug!), dann steht dort: **Leben braucht die Sonne nicht.** Das ist der Satz, den diese Welt hergibt, und er ist mit einem einzigen Instrument zu haben. Der Geysir ist damit nicht nur ein Ort zum Ansehen, sondern der zweite große Lockruf nach dem Riff ([stufen/erkundung.md](stufen/erkundung.md)).
+
+**7. Was das für den Plan ändert.**
+
+- **Die Wälder im Spiel sind gerechtfertigt** – und sie sind zu Recht grün: Die Sonne hat ein Linienspektrum, und ihre stärksten sichtbaren Linien von Eisen (527 nm) und Magnesium (518 nm) liegen **im Grünen**. Chlorophyll wäre hier fast blind, ein eisenhaltiges Pigment nicht. **Die Farbe der Pflanzen ist die Farbe der Sonne** – und ein Spektrometer beweist es.
+- **Die Größe ist hart gedeckelt:** 4,5 kPa O₂ tragen **Gramm bis wenige Kilogramm** – und mehr Sauerstoff geht nicht, ohne dass das Trägergas ausregnet. Aus „Pflanzenfresser bis einige hundert Kilogramm" (13.4, 8. Dezember 2026) wird eine **Welt der Wirbellosen**.
+- **Kein Feuer, also andere Küche und andere Technik:** Gekocht wird mit **Sonnenlicht** (2 229 W/m², gebündelt – ein Sonnenkocher ist hier billiger als ein Herd), Metall geschmolzen im **Sonnenofen**. Holzkohle gibt es nicht, also ist Eisen *teuer* und bleibt eine Sache weniger Handwerker ([13.9](#anfang), Stufe 8).
+- **Die Riffe sind der Lockruf ohne Instrument** (13.4, [stufen/erkundung.md](stufen/erkundung.md)): vom Ballon als türkisfarbene Untiefe zu sehen, mit dem Boot erreichbar, beim Landen lebensgefährlich.
+- **Sechs Gesetze, die man messen kann** (das ist der Ertrag dieser Biologie für das Spiel, nicht ein Artenkatalog – [1b](#ist)): *Die Luft atmet* (O₂ = Leben), *das Holz ist keine Uhr* (Tag 20 min), *grün ist eine Eisenlinie* (das Spektrum schreibt die Farbe), *Stickstoff ist Gestein* (N-limitiert), *das Meer ist die größere Hälfte*, *Leben braucht die Sonne nicht* (Frostkern). Jedes dieser Gesetze hat eine Messung, einen Ort und einen nächsten Ort – die Form, die [stufen/erkundung.md](stufen/erkundung.md) verlangt.
+
+**8. Was offen bleibt** (nicht als Fragen geführt): Dämmers Methansee-Leben, die Artenzahlen (Inselregel, vierte Wurzel der Fläche – 181 km² tragen weniger als ein Kontinent, das Meer gleicht es aus), und wie groß die Riffe werden dürfen, ohne die Messungen im Riff zu teuer zu machen.
 
 <a id="gesellschaft"></a>
 ### 13.5 Die Gesellschaft der Raumfahrer
@@ -728,10 +806,10 @@ Entschieden am 8. Dezember 2026.
 
 - **Ziel:** Das Volk, das die Raketen baut, hat das dichte Ökosystem nicht verdrängt. Es lebt stabil und mit viel Achtung vor der Natur, nicht ganz ohne Streit.
 - **Was die Physik dazu beiträgt:** Eine Umlaufbahn kostet nur 250 m/s, eine Rakete braucht kaum mehr Treibstoff als ihr eigenes Gewicht. Raumfahrt braucht hier keine riesige Industrie, keine langen Lieferketten und keine Massenfertigung; eine kleine, geschickte Gesellschaft schafft sie. Rohstoffe liegen auf den Monden, im Gürtel und in den Ringen und sind billig zu erreichen. Abbau und schmutzige Arbeit können den Planeten verlassen.
-- **Was die Fläche verlangt:** 294 km² Land (und 212 km² Meer, Frage 34) tragen ohne Zufuhr eher Zehntausende als Millionen – das Meer ernährt dabei mit, mehr als das Land (Fisch, Muscheln, Algen, [13.4](#leben)). Eine kleine Bevölkerung ist Voraussetzung, keine Wahl.
+- **Was die Fläche verlangt:** 294 km² Land (und 212 km² Meer, Frage 34) tragen ohne Zufuhr eher Zehntausende als Millionen – das Meer ernährt dabei mit, mehr als das Land (Muscheln, Krebse, Algen, [13.4](#lebenbedingungen)). Eine kleine Bevölkerung ist Voraussetzung, keine Wahl.
 - Welche Ordnung so eine Gesellschaft hat (der Spieler denkt an Syndikalismus, also Betriebe in der Hand der Arbeitenden), legt die Physik nicht fest. Klein, verteilt, ohne lange Lieferketten: Damit kommen mehrere Ordnungen gut aus. Das ist eine Frage der Geschichte, nicht der Gesetze dieser Welt.
 - **Die Raumfahrt ist jung und die Wissenschaft jünger** (8. Dezember 2026, [13.9](#anfang)): Weil eine Bahn nur 250 m/s kostet und ein Bündel Feuerwerksraketen sie fast schafft, fliegen sie, **bevor** sie verstehen. Raketenbau ist Handwerk wie Segeln: Kessel, Treibladung, Erfahrung, Tabellen. Von Zehntausenden fliegen ein paar Dutzend, und von denen hält einer ein Notizbuch. Die Physik ist unfertig, und das ist keine Schwäche der Welt, sondern die Stelle, an der der Spieler anfängt.
-- **Das Meer ist älter als die Raumfahrt** (8. Dezember 2026, Frage 34): Mit 42 % Wasser, 294 km² Land und 212 km² Meer ist Grünhafen ein Planet der **Seefahrer**. Fisch, Muscheln und Algen sind die verlässliche Nahrung; Boote sind nicht neu, sondern nach dem Feuer die älteste Technik – Rümpfe, Segel, Ruder, Lotsenwissen, Riffe als Gefahr und als Fanggrund. Auch das erklärt die kleine, bewegliche Gesellschaft: Wer über das Wasser kommt, braucht keine Straßen und keine Schwerindustrie, und wer die Küsten kennt, kennt die halbe Welt. Darum steht der **Hafen** am Weltraumcenter, lange bevor es Raketen gibt, und die Astronauten dieser Welt können schwimmen und segeln, bevor sie fliegen.
+- **Das Meer ist älter als die Raumfahrt** (8. Dezember 2026, Frage 34): Mit 42 % Wasser, 294 km² Land und 212 km² Meer ist Grünhafen ein Planet der **Seefahrer**. Muscheln, Krebse und Algen sind die verlässliche Nahrung (Fische gibt es nicht, 4,5 kPa O₂ tragen sie nicht – [13.4](#lebenbedingungen)); Boote sind nicht neu, sondern nach dem Feuer die älteste Technik – Rümpfe, Segel, Ruder, Lotsenwissen, Riffe als Gefahr und als Fanggrund. Auch das erklärt die kleine, bewegliche Gesellschaft: Wer über das Wasser kommt, braucht keine Straßen und keine Schwerindustrie, und wer die Küsten kennt, kennt die halbe Welt. Darum steht der **Hafen** am Weltraumcenter, lange bevor es Raketen gibt, und die Astronauten dieser Welt können schwimmen und segeln, bevor sie fliegen.
 
 <a id="luft"></a>
 ### 13.6 Luft und Schnee
@@ -1174,7 +1252,7 @@ Nach der Atmosphäre ist der Weltenbau noch nicht zu Ende – er fängt jetzt er
 | # | Thema | Leitfragen | Wohin |
 |---|---|---|---|
 | 1 | ✅ **Geologie** (erledigt: [13.15](#geologie) und planetar [13.17](#planetengeologie)) | Plattentektonik gibt es bei 6 km Radius nicht – wie entstehen Ketten, Vulkane, Becken? (Ein-Platten-Modell wie Mars und Io?) Wie alt ist die Kruste, wie schnell erodiert sie (Regen, Wind, steile Abkühlung)? Wo liegen Erze, Fluorit, Lava, Geysire? Was treibt den Kern (171 MPa, ganz flüssig)? Warum dreht Grünhafen rückwärts? | 13.15 |
-| 2 | **Biologie und Ökologie** (in Arbeit: Teil 1 „Die Bedingungen“ 9. Dezember 2026, [13.4](#lebenbedingungen)) | Wer lebt im Meer (Riffe), an Land (Wälder), in der Luft? Nahrungsketten bei 20-Minuten-Tagen; Photosynthese mit dem Spektrum dieser Sonne; Wachstum (Jahresringe in 59-Minuten-Jahren, Holz in Tagen?); wie viele Arten trägt die Insel; wo steht der Mensch? | 13.4 erweitern |
+| 2 | ✅ **Biologie und Ökologie** (Teil 1 „Die Bedingungen“ und Teil 2 „Kreislauf, Zonen, Netze“ 9. Dezember 2026, [13.4](#lebenbedingungen) / [Ökologie](#lebenoekologie)) | Wer lebt im Meer (Riffe), an Land (Wälder), in der Luft? Nahrungsketten bei 20-Minuten-Tagen; Photosynthese mit dem Spektrum dieser Sonne; Wachstum (Jahresringe in 59-Minuten-Jahren, Holz in Tagen?); wie viele Arten trägt die Insel; wo steht der Mensch? | 13.4 erweitern |
 | 3 | **Geschichte des Systems** | Aus welcher Wolke kam es (AGB-angereichert, fluorreich, [13.13](#luftmolekuel))? Wanderung der Planeten, Resonanzen, Gürtel, Ringfels' Ringe, der Wanderer (woher?), Kiesels Einfang vor < 1 Mio Jahren, die Anomalie Grünhafens (Einschlag? Gezeiten?); planetare Geschichten je Körper (Glutstein: junge Lava? Frostkern: Ozean unter Eis?) | 13.16 |
 | 4 | ✅ **Langzeitstabilität** (gebaut 9. Dezember 2026, [13.19](#langzeit)) | Von der Entstehung **bis heute** gedacht (Korrektur des Spielers): Hill-Radien zeigen 1,8–2,3 mutual Hill-Radien – eng, aber ruhig (e ≈ 0); Kiesel bei 0,84 r_H nur rückwärts stabil, schon innerhalb der Roche-Grenze; Ringe jung; Glutsteins Metallseen als erstarrte Vergangenheit; **Befund: die Sonne kann 4,6 Mrd Jahre nicht brennen** (Frage 50) | 13.19 |
 | 5 | **Gesellschaft und Technik** | Zehntausende auf 294 km²: Ordnung, Bildung, Schrift, Werkzeug, Wissenschaftsstand; wer fliegt, wer zahlt, wer entscheidet; die Raumfahrt als Handwerk ([13.9](#anfang)); das Notizbuch als Kulturtechnik | 13.5 erweitern |
