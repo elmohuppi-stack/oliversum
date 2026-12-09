@@ -48,6 +48,10 @@ describe('world sheet', () => {
     const pO2 = 0.3e5 * 0.15;
     // CO2 follows from the volcanic flux (13.14) times its residence time (13.7): 3.4e-5 kg/m2/a over ~1e5 a
     const co2ppm = ((3.4e-5 * 1e5 * g) / 0.3e5) * 1e6;
+    // why the wind is weak: the geostrophic thermal wind on a tiny, fast-spinning planet (9.12.2026)
+    const fCor = (2 * 2 * Math.PI) / (30 * 60);
+    const thermalWind = (8.314 / 0.222 / fCor) * (15 / (Math.PI * R)) * Math.log(3);
+    const feltWind = Math.sqrt(rho0 / 1.225) * 8; // the same dynamic pressure as 8 m/s on the Earth
     // condensation ladder up the adiabat (plan 13.12 point 9)
     const zOf = (T: number) => (T_GROUND - T) / lapse;
     const absorbed = (2229 * 0.7) / 4; // mean absorbed flux: the short day changes nothing, it only spreads
@@ -96,6 +100,7 @@ describe('world sheet', () => {
       ['Luft: Sauerstoff', `${(pO2 / 1000).toFixed(1)} kPa (15 % von 0,3 bar)`, 'Atmung ja, Feuer nein (16 kPa)'],
       ['Luft: Kohlendioxid', `${co2ppm.toFixed(0)} ppm (${((co2ppm * 0.3e5) / 1e6).toFixed(0)} Pa)`, 'Fluss × Verweilzeit; Pflanzen ab 150 ppm'],
       ['Wolkenhöhen', `Wasser ${zOf(268).toFixed(0)} m, C₄F₁₀ ${zOf(219).toFixed(0)} m, C₃F₈ ${zOf(191).toFixed(0)} m`, 'drei Decken; Schnee ab 430 m'],
+      ['Wind: thermisch, gefühlt', `${thermalWind.toFixed(1)} m/s (f 48x Erde); 8 m/s ≙ ${feltWind.toFixed(0)} m/s Erde`, 'klein und schnell drehend, aber dichte Luft'],
       ['Licht, mittlere Einstrahlung', `390 W/m² = ${lightVsEarth.toFixed(2)}× Erde → 288 K`, 'aus der Temperatur bestimmt (13.20)'],
       ['λ bei 137 K (kalt)', `O₂ ${lamO2.toFixed(2)}, Luft ${lamAir.toFixed(2)}`, 'kalt bremst den Verlust (13.4)'],
       ['Sonne: Konstante, Leuchten', `${solar.toFixed(0)} W/m², ${(lum / 1e14).toFixed(1)}·10¹⁴ W`, 'aus 288 K und A = 0,3 (13.20)'],
@@ -148,6 +153,9 @@ describe('world sheet', () => {
     expect(zOf(219)).toBeLessThan(1090);
     expect(zOf(191)).toBeGreaterThan(1450); // ... and the veil, where the adiabat ends
     expect(zOf(191)).toBeLessThan(1520);
+    expect(thermalWind).toBeGreaterThan(3); // the tiny, fast-spinning planet keeps the wind slow ...
+    expect(thermalWind).toBeLessThan(6.5);
+    expect(feltWind).toBeGreaterThan(10); // ... but the dense air makes it feel like more
     expect(co2ppm).toBeGreaterThan(150); // photosynthesis needs at least ~150 ppm
     expect(co2ppm).toBeLessThan(5000); // ... and the weathering thermostat keeps it bounded
     expect(lightVsEarth).toBeGreaterThan(1.5); // 390 W/m² absorbed against the Earth's 238: it is 288 K, not an oven
