@@ -1,0 +1,37 @@
+{
+  "version": "0.6.53",
+  "touch": false,
+  "commit": "22ece7a+",
+  "date": "2026-12-09T15:11:19.561Z",
+  "machine": "Apple M2 \u00b7 8 Kerne \u00b7 darwin",
+  "size": "kopernikus",
+  "query": "",
+  "start": {
+    "median_s": 2.18,
+    "all_s": [
+      2.07,
+      2.18,
+      2.56
+    ]
+  },
+  "abstieg": {
+    "mittel_ms": 6.8,
+    "p95_ms": 15.3,
+    "laengstes_ms": 124,
+    "haenger_ueber_50ms": 1,
+    "kacheln_fehlend_erste_s": 0,
+    "kacheln_fehlend_danach_max": 8,
+    "fertig_nach_s": 0
+  },
+  "tiefflug": {
+    "mittel_ms": 9.8,
+    "p95_ms": 20.6,
+    "laengstes_ms": 35,
+    "haenger_ueber_50ms": 0,
+    "kacheln_fehlend_erste_s": 192,
+    "kacheln_fehlend_danach_max": 22,
+    "fertig_nach_s": 0
+  },
+  "fehler": [],
+  "hinweis": "Wolken jetzt zwei Huellen mit Cutout und Schattenwurf. A/B unter gleichen Bedingungen: 0.6.53 9,8 / 20,6 ms, 0.6.52 im Worktree direkt danach 8,5 / 17,1 ms -> die neue Wolkendecke kostet ~1,3 ms (zweite Huelle + Schattenpass). Die frueheren 19-20 ms bei 0.6.51/0.6.52 waren unter Last gemessen; die 0.6.52-Datei ist durch den sauberen Lauf ersetzt."
+}

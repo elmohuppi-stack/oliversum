@@ -32,7 +32,8 @@ function fieldsOf(p: PlanetDef): Fields {
 /** the strength of the wind at the ground as a share of the body's wind: 55 %, growing to 130 % near the top */
 const heightFactor = (alt: number, top: number) => 0.55 + 0.75 * Math.min(1, Math.max(0, alt) / Math.max(1, 0.7 * top));
 /** how many bands from pole to pole (about two per hemisphere, as on the gas giants) */
-const BANDS = 2.1;
+/** how many bands from pole to pole; the cloud deck uses the same number so clouds sit on the jets */
+export const BANDS = 2.1;
 
 const up = new Vector3(), axis = new Vector3(), zonal = new Vector3(), mer = new Vector3();
 

@@ -1,37 +1,36 @@
 {
   "version": "0.6.52",
   "touch": false,
-  "commit": "839e822+",
-  "date": "2026-12-09T14:14:59.582Z",
-  "machine": "Apple M2 \u00b7 8 Kerne \u00b7 darwin",
+  "commit": "218bd7b+",
+  "date": "2026-12-09T15:13:53.494Z",
+  "machine": "Apple M2 · 8 Kerne · darwin",
   "size": "kopernikus",
   "query": "",
   "start": {
-    "median_s": 3.4,
+    "median_s": 2.07,
     "all_s": [
-      3.37,
-      3.4,
-      5.06
+      1.97,
+      2.07,
+      2.19
     ]
   },
   "abstieg": {
-    "mittel_ms": 13,
-    "p95_ms": 32.2,
-    "laengstes_ms": 332,
-    "haenger_ueber_50ms": 3,
+    "mittel_ms": 6,
+    "p95_ms": 15.5,
+    "laengstes_ms": 108,
+    "haenger_ueber_50ms": 1,
     "kacheln_fehlend_erste_s": 0,
-    "kacheln_fehlend_danach_max": 12,
+    "kacheln_fehlend_danach_max": 8,
     "fertig_nach_s": 0
   },
   "tiefflug": {
-    "mittel_ms": 20.4,
-    "p95_ms": 45.1,
-    "laengstes_ms": 145,
-    "haenger_ueber_50ms": 26,
-    "kacheln_fehlend_erste_s": 201,
-    "kacheln_fehlend_danach_max": 187,
+    "mittel_ms": 8.5,
+    "p95_ms": 17.1,
+    "laengstes_ms": 35,
+    "haenger_ueber_50ms": 0,
+    "kacheln_fehlend_erste_s": 192,
+    "kacheln_fehlend_danach_max": 16,
     "fertig_nach_s": 0
   },
-  "fehler": [],
-  "hinweis": "Nur Klang (Tonhoehe je Koerper), kein Bildpfad geaendert; +0,9 ms im Tiefflug liegen im ueblichen Rauschen (Regel: im Wechsel messen)."
+  "fehler": []
 }

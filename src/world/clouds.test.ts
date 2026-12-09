@@ -5,7 +5,7 @@ import { cloudField } from './clouds';
 const W = 128, H = 64;
 
 describe('cloud deck', () => {
-  it('covers about half the sky, with values in 0..1', () => {
+  it('covers about half the sky, the veil much less, and stays in 0..1', () => {
     const f = cloudField(7, W, H);
     let cover = 0;
     for (const v of f) {
@@ -14,12 +14,19 @@ describe('cloud deck', () => {
       if (v > 0.5) cover++;
     }
     const share = cover / f.length;
-    expect(share).toBeGreaterThan(0.25);
-    expect(share).toBeLessThan(0.75);
+    expect(share).toBeGreaterThan(0.3);
+    expect(share).toBeLessThan(0.8);
+    // the thin veil above covers far less
+    const veil = cloudField(7, W, H, 'veil');
+    let vc = 0;
+    for (const v of veil) if (v > 0.5) vc++;
+    const vshare = vc / veil.length;
+    expect(vshare).toBeGreaterThan(0.02);
+    expect(vshare).toBeLessThan(share * 0.7);
   });
 
   it('has bands: the row averages rise and fall with latitude', () => {
-    const f = cloudField(7, W, H);
+    const f = cloudField(7, W, H, 'deck');
     const rows: number[] = [];
     for (let j = 0; j < H; j++) {
       let s = 0;
