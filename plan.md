@@ -20,7 +20,7 @@ Stand: 8. Dezember 2026 (Version 0.6.52; am selben Tag um [1b](#ist), [13.9](#an
 - [11. Prüfen](#pruefen)
 - [12. Offene Fragen](#fragen)
 - [14. Weltenbau-Fahrplan](#fahrplan)
-- [13. Weltenbau: Gesetze dieses Universums](#weltenbau) · [Licht](#licht) · [Sonne](#sonne) · [Zeit](#zeit) · [Leben](#leben) · [Gesellschaft](#gesellschaft) · [Luft](#luft) · [Klima](#klima) · [Schwerluft](#schwerluft) · [Anfang](#anfang) · [Schwerluft im Universum](#schwerluftuniversum) · [Luft im Spiel](#luftspiel) · [Luftschichten](#luftschichten) · [Luftchemie](#luftchemie) · [Molekül](#luftmolekuel) · [Alter](#alter) · [Systemgeschichte](#systemgeschichte) · [Geologie](#geologie) · [Planetengeologie](#planetengeologie) · [Frostgrenze](#frostgrenze) · [Langzeit](#langzeit) · [Lebensbedingungen](#lebenbedingungen) · [Ökologie](#lebenoekologie) · [Sonnenantrieb](#sonneantrieb) · [Universum](#weltall) · [Stabilität](#stabilitaet)
+- [13. Weltenbau: Gesetze dieses Universums](#weltenbau) · [Licht](#licht) · [Sonne](#sonne) · [Zeit](#zeit) · [Leben](#leben) · [Gesellschaft](#gesellschaft) · [Luft](#luft) · [Klima](#klima) · [Schwerluft](#schwerluft) · [Anfang](#anfang) · [Schwerluft im Universum](#schwerluftuniversum) · [Luft im Spiel](#luftspiel) · [Luftschichten](#luftschichten) · [Luftchemie](#luftchemie) · [Molekül](#luftmolekuel) · [Alter](#alter) · [Systemgeschichte](#systemgeschichte) · [Geologie](#geologie) · [Planetengeologie](#planetengeologie) · [Frostgrenze](#frostgrenze) · [Langzeit](#langzeit) · [Lebensbedingungen](#lebenbedingungen) · [Ökologie](#lebenoekologie) · [Sonnenantrieb](#sonneantrieb) · [Universum](#weltall) · [Stabilität](#stabilitaet) · [Stand](#stand)
 
 <a id="universum"></a>
 ## 0. Zuerst das Universum (Regel ab 8. Dezember 2026)
@@ -1680,3 +1680,32 @@ Was das kostet und was es bringt:
 | **Stabilität** | unabhängig ([13.22](#stabilitaet)) | unabhängig |
 
 **Der Kern der Sache:** Die *Stabilität* hängt am **Massenverhältnis** (R7, [13.22](#stabilitaet)), die *Energie* am **c**. Beide Fragen sind **unabhängig** – aber die *Sonnennatur* (Spektrum, Wind, Wanderung) hängt an *beidem*, weil die Masse ×50 und das c gemeinsam bestimmen, was die Sonne ist und was sie verliert. Und ein Nebenbefund: **Das Linienspektrum ist keine Stilfrage.** Ein 5 000 K heißer Schwarzkörper kann 12 km groß sein *oder* 2 229 W/m² liefern, aber nicht beides – die Biologie aus [13.4](#lebenbedingungen) („grün ist eine Eisenlinie") hängt also an der Geometrie der Sonne, nicht an ihrem Geschmack.
+
+<a id="stand"></a>
+### 13.23 Was feststeht, was offen ist – und der Stand von 0.6.59 (9. Dezember 2026)
+
+**Was in dieser Runde sicher ist.**
+
+| Sicher | Zahl | Wo |
+|---|---|---|
+| **Das System ist zu eng** – und der Abstand allein rettet es nicht | 1,84–2,35 R_H; auch 3,5 zerfällt in Stunden. Ursache: m/M = 0,118 | [13.22](#stabilitaet) |
+| **Der Hebel ist das Massenverhältnis** | R7: m/M ≤ ~0,002. Mit Massen ×0,02 bleiben sogar die heutigen Bahnen ruhig (e ≤ 0,02) | [13.22](#stabilitaet) |
+| **Die Empfehlung, vom Rechner geprüft** | Sonne ×50 (2,52·10¹⁸ kg) und alle Planetenbahnen ×3,684 – **die Umlaufzeiten bleiben exakt**; e bleibt unter 0,02 | [13.22](#stabilitaet) |
+| **Kiesel bleibt, wo er ist** | **29,3 km, 26,4 min, 0,841 Hill-Radien** – *exakt wie vorher*. a wächst ×3,684, (m/M)^⅓ fällt ×0,271, das Produkt ist 1,000. Sein Schicksal (Ring in 1–10 Mio Jahren) hängt allein an Grünhafens Masse und Drehung | [13.14](#alter) |
+| **Monde sind unberührt** | Kiesel, Dämmer und Ringfels' Monde hängen an ihren Planeten, nicht an der Sonne | – |
+| **Ein schwererer Stern hilft der Energie nicht** | Der Bedarf ist spezifisch (8,5·10¹⁴ J/kg); bei festen Umlaufzeiten wächst das Verhältnis nur mit M^⅓ | [13.20](#sonneantrieb) |
+| **Der Schuldige ist c** | Mit c = 300 km/s: 944 000 % der Sonnenmasse nötig. Mit c = 3·10⁸: 0,26 % (mit Sonne ×50), thermischer Wind, α normal | [13.20](#sonneantrieb) |
+
+**Was offen ist (Entscheidungen des Spielers).**
+
+| # | Frage | Stand |
+|---|---|---|
+| **55** | **c = 300 km/s oder c = 3·10⁸ m/s?** | **offen.** Empfehlung: echtes c – dann wird die Sonne von „unmöglich" zu einem 0,26-%-Problem, der Wind thermisch statt radioaktiv, die Bahnen wachsen um 0,26 % (+969 m) |
+| **56** | **Was setzt in der Sonne 0,26 % der Masse um?** | **offen.** Akkretion schafft 5,7 %; ein kleiner Herd im Innern, ein „Tor", etwas Unbekanntes. Der *Wert* ist das Ziel, nicht mehr das Rätsel |
+| **57** | Bleibt Kiesel bei 29,3 km? | **beantwortet: ja**, unverändert (siehe oben) |
+| 50 / 54 | Was treibt die Sonne? | **eingegrenzt** wie 55/56; mit c = 300 km/s bleibt es kategorisch unmöglich |
+
+**Stand von 0.6.59 (nicht ausgeliefert).** Die Datenskalierung (Sonne ×50, Bahnen ×3,684, Gürtel ×3,684) ist **gebaut und wieder zurückgenommen** – 266 Tests sind grün, aber die Kaskade war größer als gedacht:
+- **Die Einflussbereiche schrumpfen um 23 %.** Glutsteins Luft reicht danach über seinen Einflussbereich hinaus (die Prüfung meldet einen Fehler bei der Größe „kleiner"), Dämmers Bahn passt nicht mehr in Ringfels' Bereich, und im Gürtel stoßen zwei Brocken zusammen.
+- **Die Zahlen ändern sich**: Hohmann-Δv 556 → 653 m/s (Glutstein), 541 → 608 (Frostkern); die *Zeiten* bleiben (periodenerhaltende Skalierung); die Sonnen-Leuchtkraft im Weltblatt 2,95 → 40·10¹⁴ W, der Bedarf 4,3·10¹⁹ → 5,8·10³² J.
+- **Was für 0.6.59 noch fehlt:** Glutsteins `top` unter den neuen Einflussbereich (1 400 statt 2 200), Dämmers Bahn 60 000 → 42 000, den Gürtel weiter (620 000–820 000), die Hohmann-Zahlen in `check.test`, die Sonnenzahlen im Weltblatt, die Plan-Tabellen (13.3) und ein neuer Schnappschuss. Etwa eine Sitzung Arbeit – **dann** ist es ein sauberer Schritt.
