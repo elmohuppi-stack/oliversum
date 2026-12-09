@@ -909,6 +909,18 @@ Daraus folgt:
 - **Was es bedeutet:** Ist so eine Luft ohne Schwergas da, ist sie **nicht atembar**, solange kein Leben Sauerstoff nachliefert (Sauerstoff ist ein Spurengas, [13.8](#schwerluft)). Eine **bewohnte** Welt mit gewöhnlicher Luft wäre der größte Fund dieses Universums.
 - **Wo es so etwas gibt:** nicht im Standard-System (kein Körper erreicht λ 10). Draußen bei den Inseln ([Fragen 3 und 4](#fragen)) oder als äußerer Planet ([Frage 7](#fragen)) – und der Spieler erkennt es sofort: **im Spektrum fehlt die 222-u-Linie.** Die erste Luft, die nicht unsere ist.
 
+**Vorsicht bei der Temperatur** (8. Dezember 2026, beim Nachrechnen aufgefallen): Die Oberschicht muss kalt sein, damit λ groß wird – aber das Gas muss am Boden auch **gasförmig bleiben**. Bei 1 bar gilt:
+
+| Gas | Masse | bleibt Gas ab | λ bei 90 K, 10 km Eisenkern |
+|---|---|---|---|
+| Stickstoff | 28 u | **77 K** (siedet) | **15,7** – hält |
+| Methan | 16 u | 111 K | 9,0 – hält einige 100 Mio a |
+| Kohlenmonoxid | 28 u | 82 K | 15,7 – hält |
+| Kohlendioxid | 44 u | 195 K | 24,7 – wäre am Boden **gefroren** |
+| Wasser | 18 u | 373 K | 10,1 – entkommt trotzdem (und friert aus) |
+
+Also: Eine sehr kalte Welt mit gewöhnlicher Luft wäre kein Erden-, sondern ein **Titan**: dicke Stickstoffluft mit Methan, darunter Methanseen, CO₂ als Eis am Boden, kein Wasser in der Luft. Eine **Kohlendioxid**-Welt müsste dagegen wärmer sein (über 195 K), und dann braucht sie mehr Größe oder Dichte: 16 km mit 10 500 kg/m³ halten CO₂ bei 250 K gerade (λ 16). Beides sind echte Orte, beide sind trocken, und **keiner** ist ohne Leben atembar.
+
 
 
 
