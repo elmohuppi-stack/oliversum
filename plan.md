@@ -1168,7 +1168,43 @@ Durchgerechnet am 8. Dezember 2026 (Frage des Spielers). Zahlen für Kopernikus:
 | Dämmer | Staub und Geysire, keine Schichtung ([13.11](#luftspiel)) |
 | Frostkern, Kiesel | nichts |
 
-**Offen:** Kondensationstemperatur des Gases (= Höhe der Wolkendecke), wie dick der Luftsaum gezeichnet wird, ob der Wind Bänder bekommt (Fragen 37–39).
+**Alle drei Punkte sind inzwischen entschieden:** Kondensation bei 200 K (Frage 37, gebaut als `deck` 1,2 km), Luftsaum `scale` 1,30 (Frage 38, ~1,9 km sichtbar), Wind als Bänder (Frage 39, gebaut in 0.6.50). Die Höhenleiter dazu steht in Punkt 9.
+
+**9. Was in welcher Höhe ausfällt – die Höhenleiter** (9. Dezember 2026, Fragen des Spielers). Die Adiabate ist 65,5 K/km, und sie gilt nur bis zum ersten Ausfall:
+
+| Höhe | Temperatur | Was dort passiert |
+|---|---|---|
+| 0 m | 288 K | Meer und Regen; die Luft über dem Meer ist fast gesättigt |
+| **~305 m** | 268 K | **Wasser** kondensiert → Wasserwolken und Regen (bei 1 kPa Feuchte schon bei 120 m) |
+| **~430 m** | 260 K | Wasser **gefriert** → **Schneegrenze**, die Kältefalle; darüber ist die Luft trocken |
+| **~1 055 m** | 219 K | **C₄F₁₀** fällt aus → die **Hauptwolkendecke** (`deck`, 1,2 km) |
+| **~1 480 m** | 190 K | **C₃F₈** fällt aus → der **Schleier** (1,6 km); **hier endet die Adiabate** |
+| 1,5–6,3 km | 190 → 137 K (strahlend) | dünn, Dunst, Ozonschicht bei ~3,5 km |
+| über 6,3 km | – | Exosphäre, unsichtbar, bis 24 km (3,8 R) |
+
+- **Was nie ausfällt:** Sauerstoff (siedet bei 90 K) und CO₂ (Eis bei 128 K – die Luft ist dort oben schon ~180 K warm, weil die Kondensation die Adiabate vorher gestoppt hat). Darum bleibt atembare Luft bis oben.
+- **Drei Wolkendecken übereinander:** Wasser bei 0,3 km, C₄F₁₀ bei 1,2 km, C₃F₈ bei 1,6 km. Von unten sieht man zuerst die tiefen Wasserwolken, dann die schwere Decke.
+- **Tau gibt es nicht:** Der Taupunkt liegt bei 268 K, der Boden kühlt nachts nur 6 K. Statt Tau: Nebel über dem Wasser und Reif an kalten Hängen.
+
+**10. Wie der Wind mit der Höhe geht** (zweite Frage). Im Code: **Breitenbänder** (zwei Jets je Halbkugel, 14 % Meridiandrift, Böen) und **stärker mit der Höhe** (55 → 130 %), aber keine Auf- und Abwinde. Physikalisch:
+
+- **Die Bänder sind die Hauptsache** (Coriolis 48×, Rossby 0,29, neutrale Troposphäre → keine Fronten).
+- **Zellen gibt es, aber schwach:** Der Unterschied Pol–Äquator ist nur 10–20 K (Erde: 40 K), die Meridionalzirkulation ist also schwach. Wegen der schnellen Drehung gibt es dafür **mehr Bänder**, nicht weniger: zwei Jets je Halbkugel sind dieselbe Struktur wie die drei Zellen der Erde.
+- **Senkrecht ist es kein Zellenmuster, sondern ein Jet:** schwach am Boden (55 %), am stärksten bei **2–4 km** (über der Wolkendecke, 130 %), darüber wieder weniger. Der Code steigert heute monoton – das ist die eine Stelle, die noch nicht ganz stimmt.
+- **Keine Gewitter:** Eine neutrale Troposphäre hat keine CAPE. Thermik gibt es (der Ballon lebt davon), aber keine Fronten und keine Böenwalzen.
+
+**11. Die Schichten darüber** (dritte Frage).
+
+| Schicht | Höhe (Kopernikus) | Was darin gilt |
+|---|---|---|
+| **Troposphäre** | 0 – 1,2 km | Adiabate, Wind, Konvektion, Wolken, Wetter |
+| **Kondensationsdeckel** (Tropopause) | 1,2 – 1,6 km | die Adiabate endet bei ~190 K |
+| **Strahlungsschicht** | 1,6 – 6,3 km (1 R) | optisch dünn, Dunst, kaum Bewegung; **Ozonschicht bei ~3,5 km** |
+| **Thermosphäre / Exosphäre** | 6,3 – 24 km (1–3,8 R) | Spuren, vom Stern aufgeheizt, **hier entweicht die Luft**; unsichtbar |
+| All | über 24 km | Vakuum |
+
+- Das Spiel schneidet die Luft bei **6,3 km = 1,0 R** ab (`top` 2 600 bei Groß) – genau die Grenze zur Thermosphäre. Sichtbar ist nur der Dunst bis ~1,9 km (`scale` 1,30); die **Exobase bei 24 km (3,8 R)** ist echt, aber ein Vakuum.
+- **Korrektur zu Punkt 3 oben:** „kein Ozonschild“ galt, als Sauerstoff ein Spurengas war. Mit 15 % O₂ (4,5 kPa) gibt es eine **dünne Ozonschicht bei ~3,5 km** (wo der Druck auf 1/25 gefallen ist) und damit eine *schwache* Stratosphäre – nicht +50 K wie auf der Erde, aber ein paar Kelvin.
 
 <a id="luftchemie"></a>
 ### 13.13 Woraus die Luft besteht: Moleküle statt neuer Kerne
