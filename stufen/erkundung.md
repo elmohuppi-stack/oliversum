@@ -14,7 +14,7 @@ Stand: 7. Dezember 2026, überarbeitet am 8. Dezember 2026. Noch nichts davon is
 
 ## Überarbeitet am 8. Dezember 2026
 
-Vier Entscheidungen des Spielers ändern das Papier. Zwei kommen aus dem Vergleich mit den eigenen Spielen ([plan.md 1b](../plan.md#ist)), zwei aus dem frühen Anfang ([plan.md 13.9](../plan.md#anfang)):
+Die Entscheidungen des Spielers vom 8. Dezember 2026 ändern das Papier. Zwei kommen aus dem Vergleich mit den eigenen Spielen ([plan.md 1b](../plan.md#ist)), zwei aus dem frühen Anfang ([plan.md 13.9](../plan.md#anfang)):
 
 | Frage | Entscheidung | Warum |
 |---|---|---|
@@ -24,6 +24,8 @@ Vier Entscheidungen des Spielers ändern das Papier. Zwei kommen aus dem Verglei
 | Was ist ein Ort? | Eine **Frage an die Gesetze**: die Geysire (Gezeitenwärme), das Methanmeer (Kältefalle), die Ringlücke (Schäferhunde), das Nicken des Monds (die Anomalie), das Radontal (Radioaktivität), das Spektrum der Sonne (keine Fusion). | Sichtbare Orte ohne Messung bleiben (siehe Haken 5), aber der Lohn ist ein Gesetz, kein Katalogstück |
 
 **Für die Kette heißt das:** Schritt 5 unten („Punkte in einem Fachgebiet schalten passende Module frei“) lautet jetzt **„… schalten passende Instrumente frei“**. Schritt 6 bleibt: Jeder Fund zeigt auf den nächsten Ort.
+
+**Nachtrag vom selben Tag:** Der Spieler **baut seine Schiffe selbst**, wie in KSP ([plan.md Frage 31](../plan.md#fragen)). Damit ist das Bauen der härteste Test des Verstehens, siehe unten „Wie das Spiel merkt, dass man verstanden hat“.
 
 ## Die Kette
 
@@ -46,6 +48,46 @@ Die Ionen am Pol kommen tatsächlich so vor: Jupiter strahlt Röntgenlicht von d
 4. Erkenntnis: Das Magnetfeld lenkt geladene Teilchen zu den Polen. Die Teilchen stammen von woanders, wahrscheinlich aus Vulkanen.
 5. Das ist ein Fund in **Strahlung und Felder**.
 6. Der nächste Ort ist ein Mond mit Vulkanen.
+
+## Wie das Spiel merkt, dass man verstanden hat
+
+Die Frage des Spielers (8. Dezember 2026): Wenn jemand „die Berge kühlen die Luft“ widerlegt – wie läuft das im Spiel ab, und wie merkt das Spiel, dass er es verstanden hat? Das Spiel kann nicht in den Kopf sehen, es prüft **Spuren** des Verstehens. Drei, alle billig, alle ohne Sprachmodell und ohne Server:
+
+1. **Die widersprechende Vergleichsmessung.** Zwei Messungen an *verschiedenen* Orten, aber *gleicher* Höhe: 900 m über dem Meer (weit und breit keine Berge) und 900 m über dem Gebirge. Ist es an beiden Stellen gleich kalt, können die Berge nicht die Ursache sein. Das Spiel braucht dafür nur Temperatur, Höhe und Ort – alles gibt es schon (`airTemperature`, Höhe über Grund).
+2. **Die Vorhersage.** Das Spiel fragt: „Wie kalt ist es in 900 m, wenn unten 15 °C sind?“ Der Spieler tippt eine Zahl. Liegt sie in der Toleranz (etwa ±3 K), ist das Gesetz verstanden; sonst bleibt die Seite offen. Eine Zahl lässt sich raten – deshalb (3).
+3. **Die Anwendung.** Das Gesetz muss *anderswo* stimmen: Aus demselben Temperaturverlauf folgen die Schneegrenze (450 m), ein Landeplatz ohne Frost und der Auftrieb in dünner Luft (wer hoch landen will, braucht mehr Schub). Erst wenn der Spieler das Gesetz *benutzt*, ist es seines – und **Bauen ist der härteste Test** (Frage 31 im Plan).
+
+**Drei Zustände einer Notizbuch-Seite:**
+
+| Zustand | Was auf der Seite steht |
+|---|---|
+| **Offene Frage** | die Volksweisheit, ohne Urteil („die Berge kühlen die Luft“) |
+| **Widerlegt** | die Messung, die sie widerlegt, mit Höhe, Ort, Wert und Datum: „900 m über dem Meer ist es genauso kalt“ |
+| **Verstanden** | das Gesetz, die Vorhersage, die aufging, und der Ort, an dem man es braucht |
+
+**Was das Spiel ausdrücklich nicht macht:**
+
+- keine Freitext-Antworten, keine Bewertung von Sätzen (kein Sprachmodell; das Spiel bleibt offline)
+- keine Multiple-Choice-Rätsel als Hauptweg – raten ist kein Verstehen. Eine Auswahl gibt es nur, wo zwei Gesetze beide zu den Messungen passen und man entscheiden muss, welches man prüft
+- keine Punkte, kein „richtig/falsch“: Das Notizbuch kennt nur **offen**, **widerlegt** und **verstanden**
+
+**Gegen das Raten:**
+
+- enge Toleranz, und ein zweiter Versuch wird auf der Seite vermerkt („2. Versuch“)
+- eine Vorhersage allein macht noch kein Gesetz: Es braucht die Vergleichsmessung, und später eine Anwendung
+- Funde variieren (siehe oben): Wer die Antwort auswendig lernt, findet in einem anderen System andere Ursachen
+- Gesetze dürfen **wieder aufbrechen**: Widerspricht eine neue Messung, wird die Seite wieder offen. Das ist kein Fehler, sondern die Geschichte dieser Welt (die Sonne, der fallende Mond)
+
+**Warum „die Berge kühlen die Luft“ die erste Frage ist:** Sie braucht keine neue Physik (Temperatur mit der Höhe gibt es seit 0.6.47), kein neues Gerät (Barometer, Thermometer, das Heft) und keine neue Taste – nur zwei Flüge. Damit ist sie der billigste mögliche Test für die Frage „Macht Messen Spaß?“ (Haken 3). Und es ist genau das, was diese Leute glauben würden: Berge sind kalt, also kühlen sie die Luft.
+
+**Im Code (Vorschlag, reine Logik ohne DOM und WebGL, damit testbar wie `kepler` und `sound`):** `src/systems/notebook.ts`
+
+- `Fact`: was gemessen wurde – `{ id, kind: 'temp' | 'press' | 'sound' | 'image', value, tolerance, where, altitude, time }`
+- `Question`: die Volksweisheit mit ihrer Widerlegung – `{ id, text, refutedBy: { kind, altitude, spread }, law? }`
+- `Law`: das Gesetz mit Prüfung – `{ id, text, predict: (inputs) => number, tolerance }`
+- `check(question, facts, prediction?)` liefert `offen` / `widerlegt` / `verstanden`. Tests: gleiche Höhe, zwei Orte, gleiche Kälte → widerlegt; falsche Vorhersage → offen; richtige Vorhersage plus Anwendung → verstanden; neue widersprechende Messung → wieder offen.
+
+Die Seiten sind Daten, das Notizbuch ist eine Liste davon. Gespeichert wird es im Spielstand (Version 7) und für das Standard-System im Browser wie die Namen (`oliversum.names.v1`). **Das Notizbuch hängt an der Person, nicht am Schiff** (Frage 30 im Plan).
 
 ## Variation: gleiche Signale, verschiedene Ursachen
 
@@ -111,6 +153,6 @@ So bleibt **Können** der Weg und **Wissen** der Lohn.
 
 1. **Stufe 6 ohne „Orte und Logbuch“ weiter:** Wanderer, Asteroidengürtel, Gelände im Worker mit den Außenplaneten und Ringfels, Tag und Nacht. Die Funde brauchen diese Körper und die Drehung.
 2. **Früher, kleiner Test:** Das **Notizbuch des Astronauten** als einziges Instrument – kein Modul, keine Punkte, kein Freischalten. Dazu **eine einzige Kette** über Grünhafen und Kiesel, in der Sprache der Welt ([plan.md 13.9](../plan.md#anfang)). Prüfen: Macht das Spaß? **Zeitpunkt (entschieden 8. Dezember 2026, Frage 27 im Plan):** nach den kleinen Wünschen (D) und vor der gekürzten Welt (E), zusammen mit dem Namensgeber-Modus.
-3. **Der Anfang** (neu am 8. Dezember 2026): Hüpfer, luftdichtes Cockpit, Notizbuch als Startfahrzeug und Fahrzeugliste im Weltraumcenter ([plan.md 13.9](../plan.md#anfang), Weiterarbeiten 4). Geht Stufe 7 **vor**, weil Fahrzeugliste, Sitze und Modulplätze ein Datenmodell sind.
-4. **Stufe 7, Module,** zusammen mit Instrumenten als Modulen.
+3. **Stufe 7, Module – und damit der Weg zum Schiffbau:** erst Teile am Falken (Tanks, Triebwerke, Sitze, Instrumente), dann der Hangar, in dem der Spieler seine Schiffe selbst baut ([plan.md Frage 31](../plan.md#fragen), [Abschnitt 5](../plan.md#schiff)). Kein Kolonisieren.
+4. **Der Anfang** (gedacht am 8. Dezember 2026, **zurückgestellt**): Hüpfer, luftdichtes Cockpit, Notizbuch als Startfahrzeug ([plan.md 13.9](../plan.md#anfang)). Der Falke bleibt vorerst das Startfahrzeug, weil man mit ihm die anderen Körper gut erprobt; die Kapsel kommt, wenn der Outer-Wilds-Teil gut ausgebaut ist.
 5. **Danach Wissenschaft voll:** Fachgebiete, Freischalten von Instrumenten, Logbuch, Funde im Generator.
