@@ -50,8 +50,14 @@ describe('world sheet', () => {
     const lum = solar * 4 * Math.PI * dSun ** 2;
     const need = lum * 4.6e9 * 3.156e7;
     const formation = (0.6 * G * Msun ** 2) / Rsun;
-    const core = Math.sqrt(lum / (4 * Math.PI * SIG * 5000 ** 4));
-    const wholeBall = (lum / (4 * Math.PI * Rsun ** 2 * SIG)) ** 0.25;
+    const rest = Msun * 3e8 ** 2; // E = mc²: the fuel is NOT the problem
+    const eta = 1 - Math.sqrt(8 / 9); // Schwarzschild accretion efficiency
+    const fed = need / (eta * 3e8 ** 2); // how much matter a black hole would have to eat
+    const rate = fed / (4.6e9 * 3.156e7);
+    const bondi = (4 * Math.PI * G ** 2 * 6590) / 3000 ** 3; // Ṁ = bondi · M² in the sun's rock
+    const hole = Math.sqrt(rate / bondi);
+    const doubling = 1 / (bondi * hole) / 3.156e7;
+    const shell = 814 ** 2 / Rsun ** 2; // the glowing shell's emissivity next to a blackbody of its temperature
     const rMetal = Math.sqrt(4e11 / ((2 / 3) * Math.PI * G * 1000 ** 2));
     const rFusion = ((3 * 1.6e26) / (4 * Math.PI * 1000)) ** (1 / 3);
 
@@ -78,7 +84,9 @@ describe('world sheet', () => {
       ['Sonne: Konstante, Leuchten', `${solar.toFixed(0)} W/m², ${(lum / 1e14).toFixed(1)}·10¹⁴ W`, 'aus 288 K und A = 0,3 (13.20)'],
       ['Sonne: Bedarf in 4,6 Mrd a', `${(need / 1e31).toFixed(1)}·10³¹ J`, 'die Anomalie'],
       ['Sonne: Bildungswärme', `${(formation / need).toExponential(0)} davon = ${(formation / lum / 86400).toFixed(0)} Tage`, '0,6·GM²/R – ihr einziger Vorrat'],
-      ['Glutkörper: Kern / 12 km', `${core.toFixed(0)} m bei 5 000 K, ${wholeBall.toFixed(0)} K als Ganzes`, 'hell oder dunkelrot (Frage 51)'],
+      ['Ruheenergie E = mc²', `${(rest / 1e33).toFixed(1)}·10³³ J, Bedarf ${((need / rest) * 100).toFixed(2)} %`, 'der Vorrat reicht (13.20)'],
+      ['Schwarzes Loch als Motor', `${hole.toExponential(1)} kg, ${(fed / Msun).toFixed(2)} Sonnenmassen, ${(rate * 1000).toFixed(0)} g/s`, `verdoppelt in ${doubling.toFixed(0)} a ✗`],
+      ['Glutkörper: Schale', `10 km Körper, 12 km Schale, ${(shell * 100).toFixed(2)} % Emissionsgrad`, 'Linienspektrum (Frage 51)'],
       ['Metall-H, Fusion', `${(rMetal / 1000).toFixed(0)} km / ${(rFusion / 1000).toFixed(0)} km`, 'Brauner Zwerg, Stern (13.21)'],
     ];
     console.log('\nWELTBLATT GRÜNHAFEN (Kopernikus)\n' + rows.map(([a, b, c]) => `  ${a.padEnd(24)} ${b.padEnd(38)} ${c}`).join('\n') + '\n');
@@ -120,10 +128,18 @@ describe('world sheet', () => {
     expect(lum / 1e14).toBeCloseTo(2.95, 1);
     expect(need / formation).toBeGreaterThan(1e9); // formation heat lasts days, not billions of years
     expect(formation / lum / 86400).toBeLessThan(400);
-    expect(core).toBeGreaterThan(800); // a bright sun needs a small, hot core ...
-    expect(core).toBeLessThan(830);
-    expect(wholeBall).toBeGreaterThan(1270); // ... because the whole 12-km ball would be a dark red ember
-    expect(wholeBall).toBeLessThan(1310);
+    // E = mc²: the fuel is not the problem - 1 % of the sun would do (13.20)
+    expect((need / rest) * 100).toBeGreaterThan(0.9);
+    expect((need / rest) * 100).toBeLessThan(1.0);
+    // ... and a black hole could deliver it, but would double in a thousand years: the anomaly is the regulation
+    expect(fed / Msun).toBeGreaterThan(0.15);
+    expect(fed / Msun).toBeLessThan(0.2);
+    expect(rate * 1000).toBeGreaterThan(40); // grams per second
+    expect(rate * 1000).toBeLessThan(70);
+    expect(doubling).toBeGreaterThan(900);
+    expect(doubling).toBeLessThan(1400);
+    // the glowing shell is a thin plasma: 0.44 % of a blackbody at 5 000 K (Frage 51)
+    expect(shell * 100).toBeCloseTo(0.44, 1);
     expect(rMetal / 1000).toBeCloseTo(1692, 0); // this world's brown dwarf starts at 1 690 km (13.21)
     expect(rFusion / 1000).toBeCloseTo(33678, -1); // and a real star at ~33 700 km
   });
