@@ -20,7 +20,7 @@ Stand: 8. Dezember 2026 (Version 0.6.52; am selben Tag um [1b](#ist), [13.9](#an
 - [11. Prüfen](#pruefen)
 - [12. Offene Fragen](#fragen)
 - [14. Weltenbau-Fahrplan](#fahrplan)
-- [13. Weltenbau: Gesetze dieses Universums](#weltenbau) · [Licht](#licht) · [Sonne](#sonne) · [Zeit](#zeit) · [Leben](#leben) · [Gesellschaft](#gesellschaft) · [Luft](#luft) · [Klima](#klima) · [Schwerluft](#schwerluft) · [Anfang](#anfang) · [Schwerluft im Universum](#schwerluftuniversum) · [Luft im Spiel](#luftspiel) · [Luftschichten](#luftschichten) · [Luftchemie](#luftchemie) · [Molekül](#luftmolekuel) · [Alter](#alter) · [Systemgeschichte](#systemgeschichte) · [Geologie](#geologie) · [Planetengeologie](#planetengeologie) · [Frostgrenze](#frostgrenze) · [Langzeit](#langzeit) · [Lebensbedingungen](#lebenbedingungen) · [Ökologie](#lebenoekologie) · [Sonnenantrieb](#sonneantrieb) · [Universum](#weltall)
+- [13. Weltenbau: Gesetze dieses Universums](#weltenbau) · [Licht](#licht) · [Sonne](#sonne) · [Zeit](#zeit) · [Leben](#leben) · [Gesellschaft](#gesellschaft) · [Luft](#luft) · [Klima](#klima) · [Schwerluft](#schwerluft) · [Anfang](#anfang) · [Schwerluft im Universum](#schwerluftuniversum) · [Luft im Spiel](#luftspiel) · [Luftschichten](#luftschichten) · [Luftchemie](#luftchemie) · [Molekül](#luftmolekuel) · [Alter](#alter) · [Systemgeschichte](#systemgeschichte) · [Geologie](#geologie) · [Planetengeologie](#planetengeologie) · [Frostgrenze](#frostgrenze) · [Langzeit](#langzeit) · [Lebensbedingungen](#lebenbedingungen) · [Ökologie](#lebenoekologie) · [Sonnenantrieb](#sonneantrieb) · [Universum](#weltall) · [Stabilität](#stabilitaet)
 
 <a id="universum"></a>
 ## 0. Zuerst das Universum (Regel ab 8. Dezember 2026)
@@ -1543,3 +1543,56 @@ Wunsch des Spielers im selben Zug: nicht nur *dieses* System bauen, sondern sage
 5. **Der Wanderer** ist ein Komet von außen – und **die Sonne ist der Ausreißer**: kein Stern, sondern ein Glutkörper. Die eigentliche Geschichte des Systems ist die eines **gescheiterten Sterns**, um den sich Planeten gebildet haben.
 
 **Was draußen ist (entschieden, Frage 53 – vorläufig).** Der nächste Stern liegt bei **10⁴–10⁵ × der Strecke Sonne–Grünhafen** (102 577 m), also bei **1,0·10⁹ bis 1,0·10¹⁰ m** – das sind **57 Minuten bis 9,5 Stunden** (Licht braucht bei 300 km/s so lange). Mit 250 m/s wäre er in **47 bis 475 Tagen** zu erreichen; das Spiel könnte also interstellar werden, ohne die Physik zu verlassen. Weil Sterne hier nur 33 700 km groß sind und so dicht stehen, ist dieses Universum rund **10⁶-fach dichter besetzt** als unseres – und trotzdem sieht man am Himmel nur wenige helle Punkte (ein sonnenähnlicher Stern in 10⁴ Bahnradien liefert am Boden 2·10⁻⁵ W/m², also einen Punkt wie Venus). Das ist ausdrücklich **vorläufig und leicht änderbar**: Die Zahl sagt sonst fast nichts aus, aber sie hält das System an einem Ort im Universum fest.
+
+<a id="stabilitaet"></a>
+### 13.22 Stabilität des Kopernikus-Systems: die Prüfung mit Regeln
+
+Wunsch des Spielers (9. Dezember 2026): das System als Ganzes noch einmal prüfen, **quantitativ und qualitativ, mit Regeln statt n-Körper-Simulation** (die kommt als zweiter Schritt, wenn die Regeln gesprochen haben). Anlass: die Sorge, es könne instabil sein, weil die Planeten schnell umlaufen, eng stehen, gegen ihren Stern schwer sind – und Kiesel nahe an der Hill-Sphäre kreist.
+
+**Die Zahlen (Kopernikus).**
+
+| Körper | Bahn | Masse | Umlauf |
+|---|---|---|---|
+| Glutstein | 44,0 km | 7,57·10¹⁴ kg | 16,7 min |
+| Grünhafen | 102,6 km | **5,93·10¹⁵ kg** | 59,4 min |
+| Dünenkamm | 214,9 km | 2,15·10¹⁵ kg | 180 min |
+| Frostkern | 361,5 km | 1,03·10¹⁵ kg | 393 min |
+| Ringfels | 732 km | 2,57·10¹⁵ kg | 1 131 min |
+
+Die Sonne hat 5,03·10¹⁶ kg – **Grünhafen ist 11,8 % davon**, die Sonne nur das 8,5-Fache ihres größten Planeten. Das ist kein Planetensystem, sondern ein **binäres System mit Anhang** (real: der schwerste Planet der Sonne ist 0,1 % der Sonne).
+
+**Der Befund: das System ist zu eng – deutlich.**
+
+| Paar | Abstand | Hill-Radien (mutual) | Verhältnis | Periode |
+|---|---|---|---|---|
+| Glutstein–Grünhafen | 58,6 km | 25,9 km | **2,26** | 3,56 : 1 |
+| Grünhafen–Dünenkamm | 112,3 km | 59,8 km | **1,88** | 3,03 : 1 |
+| Dünenkamm–Frostkern | 146,6 km | 79,6 km | **1,84** | 2,18 : 1 |
+| Frostkern–Ringfels | 370,5 km | 157,5 km | **2,35** | 2,88 : 1 |
+
+**Die Regeln, an denen man das misst** (alle aus der Literatur, keine Simulation):
+
+- **R1 Hill-Abstand:** Zwei Planeten überleben Milliarden Jahre, wenn ihr Abstand **mindestens 3,5 mutual Hill-Radien** beträgt (Gladman 1993; Chambers 1999). Die dichtesten *bekannten* Systeme (Kepler-11, TRAPPIST-1) liegen bei **5–10**, nicht bei 2. Unser System liegt bei **1,84–2,35** – unter der theoretischen Grenze und weit unter dem, was die Natur zeigt.
+- **R2 Zahl der Umläufe:** Grünhafen umläuft die Sonne in 4,6 Mrd Jahren **4,1·10¹³-mal** – 8 900-mal öfter als die Erde. Jede chaotische Diffusion wird damit um diesen Faktor verstärkt: Was bei der Erde in 10¹⁰ Umläufen passiert, passiert hier in 10⁶.
+- **R3 Resonanzen:** Zwei Planeten in einem *exakten* kleinen Zahlenverhältnis (2:1, 3:2) sind *geschützt*; zwei in der *Nähe* eines solchen Verhältnisses sind am *gefährlichsten* (die Exzentrizität wird gepumpt, wie in den Kirkwood-Lücken). Unser System ist durchweg **knapp daneben**: 3,56 statt 3,5, 3,03 statt 3,0, 2,18 statt 2,0, 2,88 statt 3,0.
+- **R4 Monde:** Vorwärts laufende Monde sind bis **0,5 r_H** stabil, rückwärts laufende bis **~0,85**. Kiesel sitzt bei **0,84 r_H** (29,3 von 34,9 km) – also genau am Rand, und **nur rückwärts** geht das.
+- **R5 Bahnkreuzer:** Ein Körper, der die Planetenbahnen kreuzt, kann in einem so engen System nicht Milliarden Jahre überleben. Der **Wanderer** läuft von 56 bis 276 km – er kreuzt Grünhafen (103) und Dünenkamm (215).
+- **R6 Exzentrizität als Zeuge:** e ≈ 0 und i ≤ 3,5° sind das *Ergebnis* einer ruhigen Geschichte – ein gestörtes System stünde heute exzentrisch.
+
+**Das Urteil.** Nach R1 und R2 ist das System **nicht 4,6 Mrd Jahre alt zu bekommen**: Bei Δ ≈ 2 mutual Hill-Radien wächst die Exzentrizität in **10²–10⁴ Umläufen** bis zur Bahnkreuzung – das sind bei 59 Minuten Umlauf **Jahre, nicht Milliarden Jahre**. R6 sagt gleichzeitig, dass es *ruhig* war. **Beide Aussagen zusammen sind nur dann wahr, wenn das System etwas hat, das es schützt** – eine Resonanzkette (dann müssten die Verhältnisse *exakt* sein, R3) oder eine andere Massenverteilung. Der Verdacht des Spielers ist also **berechtigt**: So, wie die Zahlen stehen, ist das System eine Momentaufnahme, kein Dauerzustand.
+
+**Was man ändern kann – mit Preisen.**
+
+| Hebel | Was er bringt | Was er kostet |
+|---|---|---|
+| **Abstände auf 2,5** | Glutstein 44 → **39,7 km** (−10 %), Dünenkamm 215 → **285 km** (+33 %), Frostkern/Ringfels entsprechend | Karte, Transferzeiten, Gürtel rückt mit; das System wird *breiter* |
+| **Abstände auf 3,5** (die sichere Grenze) | Dünenkamm 215 → **499 km** (+132 %), draußen entsprechend mehr | das äußere System **verdoppelt** sich; „innen klein, außen groß" wird extrem |
+| **Sonne schwerer** | Masse ×6,4 hebt alle Verhältnisse auf 3,5 | die Jahre werden **2,6-mal kürzer** (59 → 23 min) – der Tag (20 min) wäre dann länger als das Jahr |
+| **Planeten leichter** | Masse ÷8 hebt die Verhältnisse auf 3,5 | Schwerkraft 9,81 → **1,2 m/s²** – der Falke fliegt nicht mehr |
+| **System jünger** | alles bleibt, wie es ist | keine Wälder, keine gereifte Biosphäre (13.14) |
+
+**Empfehlung (zur Entscheidung des Spielers):**
+1. **Abstände auf ~2,5** – der billigste echte Schritt (Glutstein −10 %, Dünenkamm +33 %, Frostkern +45 %, Ringfels +35 %; der Gürtel rückt mit). Damit steht das System an der Grenze, an der die dichtesten bekannten Systeme stehen.
+2. **Resonanzen exakt machen** (R3): die Bahnen so legen, dass die Periodenverhältnisse *ganze* Zahlen sind (3:1, 2:1) – dann schützt die Resonanz, was der Abstand allein nicht schützt.
+3. **Erst dann die n-Körper-Simulation** als Prüfung: mit den echten Massen, 10⁶ Umläufe, symplektisch – sie sagt, ob 2,5 reicht oder ob es 3,5 sein muss.
+4. **Kiesel bleibt** (R4: rückwärts, neu, fallend – das passt). **Der Wanderer muss als Neuzugang gelten** (R5), nicht als alter Komet.
