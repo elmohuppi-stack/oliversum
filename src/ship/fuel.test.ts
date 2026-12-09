@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { allPlanets, gruenhafen } from '../systems/standard';
 import { noControls, spawnOnPad, step, type ShipState } from './flight';
-import { deltaV, lightness } from './fuel';
+import { airThrust, deltaV, lightness } from './fuel';
 import { FALKE } from './spec';
 import type { PlanetDef } from '../world/types';
 
@@ -96,5 +96,12 @@ describe('fuel', () => {
     c.throttle = 1;
     for (let i = 0; i < 120 * 5; i++) step(s, c, p, FALKE, DT, [], { infiniteFuel: true });
     expect(s.fuel).toBe(FALKE.fuelMass);
+  });
+
+  it('an air-breathing engine never gets a better impulse from thicker air', () => {
+    expect(airThrust(3)).toBe(1);
+    expect(airThrust(1)).toBe(1);
+    expect(airThrust(0.13)).toBeCloseTo(0.13, 6);
+    expect(airThrust(-1)).toBe(0);
   });
 });

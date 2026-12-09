@@ -100,7 +100,7 @@ describe('world sheet', () => {
 
   it('every body of the system has its own air story', () => {
     // λ = R/H decides how long a body keeps its air (13.6); the drag value is what the ship feels (13.11)
-    const story: Record<string, { lambda: number; air: number }> = {};
+    const story: Record<string, { lambda: number; air: number; T: number; H: number; Hphysics: number }> = {};
     for (const b of STANDARD.bodies) {
       const p = buildBody(b, k);
       const a = p.atmosphere;
@@ -111,14 +111,17 @@ describe('world sheet', () => {
       }
       const lambda = p.radius / a.scaleHeight;
       const air = a.drag / 0.06;
-      story[b.id] = { lambda, air };
+      // every body has its own ground temperature (13.12): its scale height must follow from it
+      const T = a.ground ?? T_GROUND;
+      const Hphysics = (KB * T) / (MOL * U * p.g);
+      story[b.id] = { lambda, air, T, H: a.scaleHeight, Hphysics };
       // the Falke's design point is air = 1: stall 56 m/s, belly first 63 m/s (plan 13.11)
       const stall = 56 / Math.sqrt(air), sink = 63 / Math.sqrt(air);
-      const gas = (KB * T_GROUND) / (a.scaleHeight * p.g) / U;
       console.log(
-        `  ${b.name.padEnd(12)} H ${a.scaleHeight.toFixed(0).padStart(5)} m  λ ${lambda.toFixed(1)}  drag ${a.drag.toFixed(3)}` +
-          ` (Luftfaktor ${air.toFixed(2)}, Abriss ${stall.toFixed(0)} m/s, Sinken ${sink.toFixed(0)} m/s)` +
-          `  wind ${(a.wind ?? 0).toString().padStart(2)} m/s  [H verlangt ${gas.toFixed(0)} u bei ${T_GROUND} K]`,
+        `  ${b.name.padEnd(12)} T ${T.toString().padStart(3)} K  H ${a.scaleHeight.toFixed(0).padStart(5)} m (Physik ${Hphysics.toFixed(0)})` +
+          `  λ ${lambda.toFixed(1)}  drag ${a.drag.toFixed(3)}  Schall ${soundSpeed(p, 0).toFixed(0)} m/s` +
+          `  (Luftfaktor ${air.toFixed(2)}, Abriss ${stall.toFixed(0)}, Sinken ${sink.toFixed(0)} m/s)` +
+          `  wind ${(a.wind ?? 0).toString().padStart(2)} m/s`,
       );
     }
     // only Grünhafen holds air for long; the others are thin or gone (13.10, Frage 40)
@@ -133,5 +136,12 @@ describe('world sheet', () => {
     expect(story.home.air).toBeCloseTo(1, 2);
     expect(story.duene.air).toBeCloseTo(0.2, 2);
     expect(story.glut.air).toBeLessThan(0.15);
+    // the air data must follow the physics: H = kT/(mg) with the body's own temperature (within 6 %)
+    for (const id of ['home', 'glut', 'duene']) {
+      expect(Math.abs(story[id].H / story[id].Hphysics - 1)).toBeLessThan(0.06);
+    }
+    // and the sound follows the temperature: hot Glutstein is fast, icy Dämmer slow
+    expect(story.glut.T).toBe(800);
+    expect(story.daemmer.T).toBe(90);
   });
 });

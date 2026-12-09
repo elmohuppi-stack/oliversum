@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import { buildBody } from '../systems/system';
 import { STANDARD, SIZE_SCALE } from '../systems/standard';
-import { airTemperature, machOf, soundSpeed, T_LID, T_GROUND } from './sound';
+import { airTemperature, groundTemperature, lapseOf, machOf, soundSpeed, T_LID, T_GROUND } from './sound';
 
 const kop = STANDARD.bodies[0];
 const home = (size: keyof typeof SIZE_SCALE) => buildBody(kop, SIZE_SCALE[size]);
@@ -18,8 +18,8 @@ describe('sound in the air', () => {
     expect(soundSpeed(p, 1000)).toBeLessThan(ground * 0.95);
     expect(soundSpeed(p, 3000)).toBeLessThan(soundSpeed(p, 1000));
     // the temperature never falls below the lid, so the speed does not either
-    expect(airTemperature(0)).toBe(T_GROUND);
-    expect(airTemperature(100000)).toBe(T_LID);
+    expect(airTemperature(p, 0)).toBe(T_GROUND);
+    expect(airTemperature(p, 100000)).toBe(T_LID);
     expect(soundSpeed(p, 4000)).toBeGreaterThan(0);
   });
 
@@ -43,5 +43,21 @@ describe('sound in the air', () => {
     expect(m).toBeGreaterThan(1.8);
     expect(m).toBeLessThan(2.2);
     expect(machOf(p, 0, 60)).toBeLessThan(0.6);
+  });
+
+  it('every body sounds different: hot air is fast, cold air slow', () => {
+    const home = buildBody(STANDARD.bodies.find((b) => b.id === 'home')!, SIZE_SCALE.kopernikus);
+    const glut = buildBody(STANDARD.bodies.find((b) => b.id === 'glut')!, SIZE_SCALE.kopernikus);
+    const duene = buildBody(STANDARD.bodies.find((b) => b.id === 'duene')!, SIZE_SCALE.kopernikus);
+    const daemmer = buildBody(STANDARD.bodies.find((b) => b.id === 'daemmer')!, SIZE_SCALE.kopernikus);
+    // c ~ sqrt(T): 800 K is 1.67x the speed of 288 K, 90 K is 0.56x
+    expect(soundSpeed(glut, 0) / soundSpeed(home, 0)).toBeCloseTo(Math.sqrt(800 / 288), 2);
+    expect(soundSpeed(daemmer, 0) / soundSpeed(home, 0)).toBeCloseTo(Math.sqrt(90 / 288), 2);
+    expect(soundSpeed(glut, 0)).toBeGreaterThan(190);
+    expect(soundSpeed(daemmer, 0)).toBeLessThan(75);
+    // the lapse is the body's own adiabat g/c_p: Glutstein (g = 7) cools slower than Grünhafen (g = 9.81)
+    expect(lapseOf(glut)).toBeLessThan(lapseOf(home));
+    expect(groundTemperature(duene)).toBe(300);
+    expect(airTemperature(glut, 0)).toBe(800);
   });
 });

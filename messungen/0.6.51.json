@@ -1,0 +1,36 @@
+{
+  "version": "0.6.51",
+  "touch": false,
+  "commit": "58cc581+",
+  "date": "2026-12-09T14:02:04.635Z",
+  "machine": "Apple M2 · 8 Kerne · darwin",
+  "size": "kopernikus",
+  "query": "",
+  "start": {
+    "median_s": 3.42,
+    "all_s": [
+      3.05,
+      3.42,
+      4.14
+    ]
+  },
+  "abstieg": {
+    "mittel_ms": 13.1,
+    "p95_ms": 33,
+    "laengstes_ms": 313,
+    "haenger_ueber_50ms": 5,
+    "kacheln_fehlend_erste_s": 0,
+    "kacheln_fehlend_danach_max": 12,
+    "fertig_nach_s": 0
+  },
+  "tiefflug": {
+    "mittel_ms": 19.5,
+    "p95_ms": 41.2,
+    "laengstes_ms": 205,
+    "haenger_ueber_50ms": 20,
+    "kacheln_fehlend_erste_s": 192,
+    "kacheln_fehlend_danach_max": 141,
+    "fertig_nach_s": 0
+  },
+  "fehler": []
+}

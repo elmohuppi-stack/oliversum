@@ -17,6 +17,10 @@ export const deltaV = (spec: ShipSpec, fuel: number) => spec.isp * G0 * Math.log
 /**
  * share of the hover engines' full force the air can carry, 0..1: in air as thick as on Grünhafen at sea
  * level all of it, thinner air less, no air nothing
+ *
+ * Why the cap at 1 (13.11, Punkt 3): a denser atmosphere gives an air-breathing engine more MASS FLOW and
+ * therefore more thrust - but not a better specific impulse. Isp is a property of the engine (5 070 s here),
+ * never of the air; so a body with thicker air than Grünhafen gains no fuel from it, only lift and drag.
  */
 export const airThrust = (air: number) => Math.max(0, Math.min(1, air));
 
