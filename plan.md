@@ -20,7 +20,7 @@ Stand: 8. Dezember 2026 (Version 0.6.52; am selben Tag um [1b](#ist), [13.9](#an
 - [11. Prüfen](#pruefen)
 - [12. Offene Fragen](#fragen)
 - [14. Weltenbau-Fahrplan](#fahrplan)
-- [13. Weltenbau: Gesetze dieses Universums](#weltenbau) · [Licht](#licht) · [Sonne](#sonne) · [Zeit](#zeit) · [Leben](#leben) · [Gesellschaft](#gesellschaft) · [Luft](#luft) · [Klima](#klima) · [Schwerluft](#schwerluft) · [Anfang](#anfang) · [Schwerluft im Universum](#schwerluftuniversum) · [Luft im Spiel](#luftspiel) · [Luftschichten](#luftschichten) · [Luftchemie](#luftchemie) · [Molekül](#luftmolekuel) · [Alter](#alter) · [Systemgeschichte](#systemgeschichte) · [Geologie](#geologie)
+- [13. Weltenbau: Gesetze dieses Universums](#weltenbau) · [Licht](#licht) · [Sonne](#sonne) · [Zeit](#zeit) · [Leben](#leben) · [Gesellschaft](#gesellschaft) · [Luft](#luft) · [Klima](#klima) · [Schwerluft](#schwerluft) · [Anfang](#anfang) · [Schwerluft im Universum](#schwerluftuniversum) · [Luft im Spiel](#luftspiel) · [Luftschichten](#luftschichten) · [Luftchemie](#luftchemie) · [Molekül](#luftmolekuel) · [Alter](#alter) · [Systemgeschichte](#systemgeschichte) · [Geologie](#geologie) · [Planetengeologie](#planetengeologie)
 
 <a id="universum"></a>
 ## 0. Zuerst das Universum (Regel ab 8. Dezember 2026)
@@ -622,6 +622,7 @@ Jede Stufe bekommt vor dem Bauen einen eigenen, kurzen Plan.
 | 45 | Woher kommt Kiesel: Gürtel-Fragment oder Sternenvorbeiflug? | **Empfehlung 8. Dezember 2026: Gürtel-Fragment** (19 m/s relativ, Flucht 164 m/s – der Einfang ist leicht, nur die Kreisbahn ist das Glück; ein Vorbeiflug würde die Planetenbahnen umrühren, [13.16](#systemgeschichte)). **Offen:** welche Spuren das entscheiden (Isotope, Einschlagalter auf Kiesel) |
 | 46 | Wie alt ist die Ejekta-Schicht des Anomalie-Einschlags, und war es der einzige? | **offen.** Die Rechnung gibt ~34 m Ejekta und ~4 m Schmelze ([13.16](#systemgeschichte)); messbar wäre die Schicht in der Geologie (13.15) und über Isotope. Ob es weitere große Einschläge gab (Krater, Ringe), gehört zur Geologie |
 | 47 | Wie schnell erodiert Grünhafen, und wie alt ist die Oberfläche? | **offen** ([13.15](#geologie)). Die Haut über dem Magmaozean ist dünn und jung, die Inseln tragen aber Wälder; die 34-m-Ejekta-Schicht ist auf den Hochländern weg und in den Becken als Markerschicht erhalten. Zu klären: Erosionsrate (Regen, Wind, steile Hänge), Alter der Oberfläche, und ob die schwere Luft (0,3 bar ≈ 3 m Gestein) die Strahlung ausreichend abschirmt |
+| 48 | Glutstein: 800 K (wie die Daten) oder 1 300 K (echte Lavaseen)? | **offen, Empfehlung A** ([13.17](#planetengeologie)). Bei 800 K ist Basalt an der Oberfläche fest – die „Lavaseen“ im Code (`liquid: lava`) wären erstarrte Schlacke. **A:** Oberfläche 1 300 K → echte Lava, dunkelrot glühend, Schall **255 m/s**, Skalenhöhe **6 955 m**, `top` muss mitwachsen; dafür wird die Landung dort **tödlich** (Hitzeschild/heat-Regel nötig). **B:** 800 K behalten, Meere als Schlacke zeichnen. A kostet eine Datenänderung (ground 800 → 1300, H, top, Schall, Weltblatt) und eine Spielregel, B nur eine Farbänderung |
 
 <a id="weltenbau"></a>
 ## 13. Weltenbau: Gesetze dieses Universums
@@ -1156,12 +1157,12 @@ Nach der Atmosphäre ist der Weltenbau noch nicht zu Ende – er fängt jetzt er
 
 | # | Thema | Leitfragen | Wohin |
 |---|---|---|---|
-| 1 | ✅ **Geologie** (erledigt: [13.15](#geologie)) | Plattentektonik gibt es bei 6 km Radius nicht – wie entstehen Ketten, Vulkane, Becken? (Ein-Platten-Modell wie Mars und Io?) Wie alt ist die Kruste, wie schnell erodiert sie (Regen, Wind, steile Abkühlung)? Wo liegen Erze, Fluorit, Lava, Geysire? Was treibt den Kern (171 MPa, ganz flüssig)? Warum dreht Grünhafen rückwärts? | 13.15 |
+| 1 | ✅ **Geologie** (erledigt: [13.15](#geologie) und planetar [13.17](#planetengeologie)) | Plattentektonik gibt es bei 6 km Radius nicht – wie entstehen Ketten, Vulkane, Becken? (Ein-Platten-Modell wie Mars und Io?) Wie alt ist die Kruste, wie schnell erodiert sie (Regen, Wind, steile Abkühlung)? Wo liegen Erze, Fluorit, Lava, Geysire? Was treibt den Kern (171 MPa, ganz flüssig)? Warum dreht Grünhafen rückwärts? | 13.15 |
 | 2 | **Biologie und Ökologie** | Wer lebt im Meer (Riffe), an Land (Wälder), in der Luft? Nahrungsketten bei 20-Minuten-Tagen; Photosynthese mit dem Spektrum dieser Sonne; Wachstum (Jahresringe in 59-Minuten-Jahren, Holz in Tagen?); wie viele Arten trägt die Insel; wo steht der Mensch? | 13.4 erweitern |
 | 3 | **Geschichte des Systems** | Aus welcher Wolke kam es (AGB-angereichert, fluorreich, [13.13](#luftmolekuel))? Wanderung der Planeten, Resonanzen, Gürtel, Ringfels' Ringe, der Wanderer (woher?), Kiesels Einfang vor < 1 Mio Jahren, die Anomalie Grünhafens (Einschlag? Gezeiten?); planetare Geschichten je Körper (Glutstein: junge Lava? Frostkern: Ozean unter Eis?) | 13.16 |
-| 4 | **Langzeitstabilität** | Bahnen über Milliarden Jahre: Resonanzen, Hill-Radien, Kollisionen; Kiesel fällt in 1–10 Mio Jahren ([13.14](#alter)); wie alt sind die Ringe, zerfallen sie?; die Sonne ohne Fusion – was macht sie langfristig?; der Wanderer | 13.17 |
+| 4 | **Langzeitstabilität** (13.18) | Bahnen über Milliarden Jahre: Resonanzen, Hill-Radien, Kollisionen; Kiesel fällt in 1–10 Mio Jahren ([13.14](#alter)); wie alt sind die Ringe, zerfallen sie?; die Sonne ohne Fusion – was macht sie langfristig?; der Wanderer | 13.17 |
 | 5 | **Gesellschaft und Technik** | Zehntausende auf 294 km²: Ordnung, Bildung, Schrift, Werkzeug, Wissenschaftsstand; wer fliegt, wer zahlt, wer entscheidet; die Raumfahrt als Handwerk ([13.9](#anfang)); das Notizbuch als Kulturtechnik | 13.5 erweitern |
-| 6 | **Raumfahrt-Technik** | Vom Feuerwerk zur Bahn (Isp 507 s, Fluorid-Chemie): Was ist der Treibstoff, was der Oxidator? Werkstoffe (Fluorid-Korrosion!), Kühlung, Lebenserhaltung, Funk (c = 300 km/s, also Laufzeit), Navigation mit Tabellen, Stationen, später der Sternenantrieb | 13.18 |
+| 6 | **Raumfahrt-Technik** (13.19) | Vom Feuerwerk zur Bahn (Isp 507 s, Fluorid-Chemie): Was ist der Treibstoff, was der Oxidator? Werkstoffe (Fluorid-Korrosion!), Kühlung, Lebenserhaltung, Funk (c = 300 km/s, also Laufzeit), Navigation mit Tabellen, Stationen, später der Sternenantrieb | 13.18 |
 
 **Reihenfolge-Vorschlag:** 1 → 3 → 4 → 2 → 5 → 6. Grund: Geologie und Geschichte legen fest, *was* es gibt; die Stabilität sagt, was bleibt; Biologie hängt an Geologie und Klima; Gesellschaft und Technik zuletzt, weil sie auf allem anderen aufbauen. Der Spieler kann die Reihenfolge ändern – das ist sein Plan.
 
@@ -1226,3 +1227,34 @@ Die Dosis dabei: **14–40 mSv/a** (Erde 2,4; Guarapari 175, Ramsar 260 – dort
 - **Die Ejekta-Schicht von 13.16** (~34 m) ist auf den Hochländern längst erodiert; in den Becken liegt sie als **Markerschicht** – dort findet man sie.
 
 **Offen:** Wie schnell erodiert es (Regen, Wind, steile Hänge)? Wie alt ist die Oberfläche (die Haut ist dünn, also jung – aber die Inseln tragen Wälder)? Ist die Haut eine Platte oder viele Schollen? Und: reicht 60× Kruste für die Dosis, oder braucht es eine Abschirmung durch die Atmosphäre (die schwere Luft hilft: 0,3 bar sind ~3 m Gestein)?
+
+<a id="planetengeologie"></a>
+### 13.17 Geologie der anderen Körper
+
+Wunsch des Spielers (8. Dezember 2026), nach [13.15](#geologie). Dieselbe Rechnung für jeden Körper: Dichte aus g und R (mit der 1000-fachen Konstante), Abkühlzeit R²/κ, Wärmestrom 0,72 W/m² (60× Kruste wie auf Grünhafen), Zentrumstemperatur und was daraus folgt. **Gezeiten tragen nirgends** – es gab fast immer keinen Mond.
+
+| Körper | R | g | Dichte | Oberfläche | Zentrum | was daraus folgt |
+|---|---|---|---|---|---|---|
+| Grünhafen | 6 350 m | 9,81 | 5 526 | 288 K | 1 812 K | Haut 1,5–3 km über Magmaozean, Vulkanismus ([13.15](#geologie)) |
+| **Glutstein** | 2 687 m | 7,0 | **9 320** | **800 K** | 1 445 K | silicatisch *knapp* fest: Lava nur lokal; **eisenreich** (Kern eines größeren Körpers) |
+| **Dünenkamm** | 4 885 m | 6,0 | 4 394 | 300 K | 1 472 K | knapp geschmolzen: wenig Vulkanismus; trocken |
+| **Frostkern** | 4 152 m | 4,0 | 3 446 | 150 K | 1 146 K | **Eisschale ~376 m über einem Ozean** (k·ΔT/q), Geysire = die Schornsteine |
+| **Ringfels** | 5 862 m | 5,0 | 3 051 | 200 K | 1 607 K | erstarrt, verkratert; Ringe = Trümmer eines zerbrochenen Mondes |
+| **Dämmer** | 1 710 m | 1,4 | 2 929 | 90 K | 500 K | Methanseen oben, **Wasser-Ozean darunter** (wie Titan) |
+| **Kiesel** | 1 343 m | 0,7 | 1 864 | 120 K | 129 K | porös, eisig, alt und verkratert: ein Gürtelstück ([13.16](#systemgeschichte)) |
+| **Wanderer** | 733 m | 0,1 | **488** | 100 K | 100 K | ein fluffiger Komet (echte Kometen: 300–600) |
+
+**Glutstein: der eisenreiche Ofen.** 9,3 t/m³ – dichter als jeder normale Stein, also ein **Kern**: der Überrest eines größeren, differenzierten Körpers, dessen Mantel verloren ging. Sein Zentrum liegt bei 1 445 K, knapp unter der Silikatschmelze: Lava tritt nur dort aus, wo Risse sie holen (Vulkanreihen wie auf Grünhafen, aber seltener), und die Luft (**Exosphäre**, 13.12) ist sein Ausgasen, das sofort wieder leckt.
+- **Aber die „Lavaseen“ passen nicht zu 800 K** (Basalt schmilzt bei ~1 500 K, an der Oberfläche wäre bei 800 K alles fest). Zwei Wege: **(A)** Oberfläche auf **1 300 K** heben – dann sind die Meere wirklich Lava, das Gestein glüht dunkelrot, der Schall steigt auf **255 m/s** und die Skalenhöhe auf **6 955 m**; dafür muss die Landung dort **tödlich** werden (Hitzeschild-Regel), sonst wäre es die bequemste Tankstelle. **(B)** bei 800 K bleiben und die Meere als **erstarrte Schlacke** zeichnen (kein `liquid: 'lava'`). Empfehlung: **A** – der Name soll stimmen, und ein Planet, den man nur aus dem Orbit betrachten kann, ist ein guter Kontrast. **Offen: Frage 48.**
+
+**Dünenkamm: eine ausgetrocknete Welt.** Dichte 4,4 t/m³ (Stein), Zentrum 1 472 K (knapp geschmolzen) – also *wenig* Vulkanismus, keine Luft, kein Wasser. Damit ist der Sand ein Rätsel: **Ohne Wasser und bei dünner Luft (Faktor 0,20) kann Verwitterung heute kaum Sand machen.** Die Erklärung: Dünenkamm war **einmal nass**. Die Dünen sind die Betten **toter Flüsse**, die Rinnen und Schotterfächer sind erhalten, der Sand ist alt. Ein Ort, an dem man die Vergangenheit liest – ein Lockruf ohne ein einziges Instrument.
+
+**Frostkern: 376 Meter Eis über einem Ozean.** Die Radioaktivität (0,72 W/m²) treibt durch die Eisschale (k = 2,2 W/mK) einen Wärmestrom, der bei 150 K Oberfläche und 273 K Wasser genau **376 m** Eis trägt. Der Ozean ist global und flüssig, die **Geysire** aus 13.4 sind seine Schornsteine. Ohne Luft gibt es keine Winderosion – die Oberfläche ist uralt und voller Krater, und unter dem Eis ist es wärmer als an manchen Orten auf Grünhafen.
+
+**Ringfels: ein Planet mit Trümmergürtel.** Dichte 3,1 t/m³, keine Luft, verkraterte Hochländer. Seine Ringe sind die **Trümmer eines zerbrochenen Mondes** – derselbe Schicksalstyp, der Kiesel bevorsteht ([13.14](#alter)): Was hier schon passiert ist, passiert auf Grünhafen in einigen Millionen Jahren. Die Schäfermonde halten die Ränder, der Lückenmond die Teilung.
+
+**Dämmer: Titan mit zwei Meeren.** 90 K an der Oberfläche, Methanseen oben (flüssig bei 90 K ✓), darunter bei 500 K im Kern **flüssiges Wasser** – die Geysir-Hülle ([13.10](#schwerluftuniversum)) kommt aus dem Wasser-Ozean, nicht aus dem Methan. Zwei Flüssigkeiten, zwei Kreisläufe, ein kleiner Mond.
+
+**Kiesel und Wanderer: die Kleinen erzählen die Geschichte.** Kiesel mit 1 864 kg/m³ ist porös und eisig – kein Kind Grünhafens, sondern ein **eingefangenes Gürtelstück** ([13.16](#systemgeschichte)), alt und verkratert, weil er nie eine Luft hatte, die ihn glättet. Der Wanderer mit **488 kg/m³** ist ein echter Komet: fluffiger als Kork, ein Haufen Eis und Staub, der beim Sonnenvorbeiflug einen Schweif bekommt.
+
+**Was das System als Ganzes sagt:** Überall ist die Wärme dieselbe Quelle (Radioaktivität), und alles skaliert mit der Größe. Grünhafen ist aktiv, Glutstein knapp, Dünenkamm fast tot, Ringfels tot; die Eiskörper haben Ozeane statt Vulkane, und die Kleinen sind unverändert seit Milliarden Jahren. **Kein Körper verdankt seine Wärme einem Mond** – das ist die stille Konsequenz aus Kiesels später Ankunft.
