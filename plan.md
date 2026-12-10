@@ -1801,7 +1801,7 @@ Maßstab: Kiesel wiegt 1,9·10¹³ kg, Glutstein 7,6·10¹⁴, Grünhafen 5,9·1
 <a id="modellgrenze"></a>
 ### 13.25 Was wir modellieren – und wo wir aufhören (10. Dezember 2026)
 
-Die Modelle dieses Plans sind eine winzige Teilmenge dessen, was die Wissenschaft rechnt, diese wieder eine Teilmenge dessen, was mit beliebig viel Rechenzeit auszurechnen wäre, und selbst das nur ein Teil dessen, was eine „Theorie von Allem“ wüsste. Also wird **ausgewählt** – nach der [Regel der Enge](#universum): *eng × weit* wird gerechnet, *locker und schmal* wird notiert und dann aufgehört.
+Die Modelle dieses Plans sind eine winzige Teilmenge dessen, was die Wissenschaft rechnet, diese wieder eine Teilmenge dessen, was mit beliebig viel Rechenzeit auszurechnen wäre, und selbst das nur ein Teil dessen, was eine „Theorie von Allem“ wüsste. Also wird **ausgewählt** – nach der [Regel der Enge](#universum): *eng × weit* wird gerechnet, *locker und schmal* wird notiert und dann aufgehört.
 
 | Thema | Enge | Reichweite | Entscheidung |
 |---|---|---|---|
