@@ -1715,3 +1715,27 @@ Was das kostet und was es bringt:
 - **Die Einflussbereiche schrumpfen um 23 %.** Glutsteins Luft reicht danach über seinen Einflussbereich hinaus (die Prüfung meldet einen Fehler bei der Größe „kleiner"), Dämmers Bahn passt nicht mehr in Ringfels' Bereich, und im Gürtel stoßen zwei Brocken zusammen.
 - **Die Zahlen ändern sich**: Hohmann-Δv 556 → 653 m/s (Glutstein), 541 → 608 (Frostkern); die *Zeiten* bleiben (periodenerhaltende Skalierung); die Sonnen-Leuchtkraft im Weltblatt 2,95 → 40·10¹⁴ W, der Bedarf 4,3·10¹⁹ → 5,8·10³² J.
 - **Was für 0.6.59 noch fehlt:** Glutsteins `top` unter den neuen Einflussbereich (1 400 statt 2 200), Dämmers Bahn 60 000 → 42 000, den Gürtel weiter (620 000–820 000), die Hohmann-Zahlen in `check.test`, die Sonnenzahlen im Weltblatt, die Plan-Tabellen (13.3) und ein neuer Schnappschuss. Etwa eine Sitzung Arbeit – **dann** ist es ein sauberer Schritt.
+
+**Nachtrag 2: SOI gegen Hill-Radius, und warum ein Auswurf nicht geht (Fragen des Spielers, 9. Dezember 2026).**
+
+**Die beiden Sphären, alle Körper (Kopernikus, heutige Daten):**
+
+| Körper | Mutter | Bahn | Masse | Hill-Radius | **SOI** (Spiel) | SOI/r_H |
+|---|---|---|---|---|---|---|
+| Grünhafen | Sonne | 103 km | 5,93·10¹⁵ | 34,9 km | **43,6 km** | 1,25 |
+| Glutstein | Sonne | 44 km | 7,57·10¹⁴ | 7,5 km | **8,2 km** | 1,09 |
+| Dünenkamm | Sonne | 215 km | 2,15·10¹⁵ | 52,0 km | **60,8 km** | 1,17 |
+| Frostkern | Sonne | 362 km | 1,03·10¹⁵ | 68,6 km | **76,4 km** | 1,11 |
+| Ringfels | Sonne | 732 km | 2,57·10¹⁵ | 188 km | **223 km** | 1,18 |
+| **Kiesel** | Grünhafen | 29 km | 1,88·10¹³ | **3,0 km** | **2,9 km** | 0,98 |
+| Dämmer | Ringfels | 147 km | 6,14·10¹³ | 29 km | **33 km** | 1,12 |
+| Hüter | Ringfels | 20 km | 5,1·10¹² | 1,8 km | **1,7 km** | 0,95 |
+| Nuss | Ringfels | 27 km | 1,8·10¹² | 1,7 km | **1,5 km** | 0,89 |
+| Treiber | Ringfels | 34 km | 4,0·10¹² | 2,8 km | **2,6 km** | 0,94 |
+| Wanderer | Sonne | 166 km | 7,95·10¹¹ | 2,9 km | **2,0 km** | 0,69 |
+
+Merksatz: **SOI und Hill-Radius sind fast dasselbe** (Verhältnis 0,7–1,25). Die SOI ist die *Laplace*-Sphäre des Spiels (∝ m^0,4), der Hill-Radius die Stabilitätsgrenze (∝ m^⅓). Mit Sonne ×50 bleiben **alle Hill-Radien gleich** und alle **SOIs werden 23 % kleiner** – dann liegt die SOI *innerhalb* des Hill-Radius (Grünhafen 33,6 gegen 34,9 km), was fürs Spiel die *konservativere* Wahl ist.
+
+**Und der Auswurf geht nicht – der Spieler hat recht.** Ein Auswurf, der gebunden bleibt, bildet eine Scheibe in der **Äquatorebene** des Planeten (der Drehimpuls der Trümmer ist der des Planeten). Grünhafens Äquator steht **22,5° gegen die Ekliptik**; ein Auswurfmond müsste also 22,5° *schief* laufen. Kiesel läuft aber **in der Ekliptik** (1,5–3,5°, wie die Planeten) – also 22,5° *neben* der Erwartung. Dazu kommt: ein Auswurf wäre **vorwärts** (die Scheibe dreht mit dem Planeten), Kiesel ist **rückwärts**. **Zwei unabhängige Argumente, also: kein Auswurf.** [13.16](#systemgeschichte) hatte recht, meine Auswurf-Idee von vorhin war falsch und ist hiermit zurückgezogen. (Beim echten Mond ist es anders: *der* läuft heute 5° zur Ekliptik, weil er über Milliarden Jahre durch die Gezeiten dorthin gewandert ist – Kiesel ist dafür zu jung, unter 1 Mio Jahre.)
+
+**Was übrig bleibt:** ein **co-orbitaler Körper** (Hufeisen- oder Trojaner-Bahn um Grünhafen, also fast dieselbe Geschwindigkeit), eisig aus dem Gürtel, der bei einer *langsamen, engen* Begegnung eingefangen wurde – rückwärts, wie es für 0,841 r_H nötig ist (eine enge Begegnung kann die Richtung umkehren). Damit stimmt alles: Ekliptik, Eis, Rückwärtsbahn, jung, und die Sonnenmasse spielt keine Rolle mehr, weil die Relativgeschwindigkeit fast null ist.
