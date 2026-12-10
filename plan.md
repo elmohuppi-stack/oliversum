@@ -20,7 +20,7 @@ Stand: 10. Dezember 2026 (**Version 0.6.59**; gebaut sind Wind, Atmosphären, Wo
 - [11. Prüfen](#pruefen)
 - [12. Offene Fragen](#fragen)
 - [14. Weltenbau-Fahrplan](#fahrplan)
-- [13. Weltenbau: Gesetze dieses Universums](#weltenbau) · [Licht](#licht) · [Sonne](#sonne) · [Zeit](#zeit) · [Leben](#leben) · [Gesellschaft](#gesellschaft) · [Luft](#luft) · [Klima](#klima) · [Schwerluft](#schwerluft) · [Anfang](#anfang) · [Schwerluft im Universum](#schwerluftuniversum) · [Luft im Spiel](#luftspiel) · [Luftschichten](#luftschichten) · [Luftchemie](#luftchemie) · [Molekül](#luftmolekuel) · [Alter](#alter) · [Systemgeschichte](#systemgeschichte) · [Geologie](#geologie) · [Planetengeologie](#planetengeologie) · [Frostgrenze](#frostgrenze) · [Langzeit](#langzeit) · [Lebensbedingungen](#lebenbedingungen) · [Ökologie](#lebenoekologie) · [Sonnenantrieb](#sonneantrieb) · [Universum](#weltall) · [Stabilität](#stabilitaet) · [Stand](#stand) · [Außengürtel](#aussenguertel) · [Modellgrenze](#modellgrenze) · [Himmel](#himmel) · [Zeit](#zeit2) · [Zyklen](#zyklen) · [Nachbarschaft](#nachbarschaft) · [Prüfung](#pruefung)
+- [13. Weltenbau: Gesetze dieses Universums](#weltenbau) · [Licht](#licht) · [Sonne](#sonne) · [Zeit](#zeit) · [Leben](#leben) · [Gesellschaft](#gesellschaft) · [Luft](#luft) · [Klima](#klima) · [Schwerluft](#schwerluft) · [Anfang](#anfang) · [Schwerluft im Universum](#schwerluftuniversum) · [Luft im Spiel](#luftspiel) · [Luftschichten](#luftschichten) · [Luftchemie](#luftchemie) · [Molekül](#luftmolekuel) · [Alter](#alter) · [Systemgeschichte](#systemgeschichte) · [Geologie](#geologie) · [Planetengeologie](#planetengeologie) · [Frostgrenze](#frostgrenze) · [Langzeit](#langzeit) · [Lebensbedingungen](#lebenbedingungen) · [Ökologie](#lebenoekologie) · [Sonnenantrieb](#sonneantrieb) · [Universum](#weltall) · [Stabilität](#stabilitaet) · [Stand](#stand) · [Außengürtel](#aussenguertel) · [Modellgrenze](#modellgrenze) · [Himmel](#himmel) · [Zeit](#zeit2) · [Zyklen](#zyklen) · [Nachbarschaft](#nachbarschaft) · [Prüfung](#pruefung) · [See](#see)
 
 <a id="universum"></a>
 ## 0. Zuerst das Universum (Regel ab 8. Dezember 2026)
@@ -2012,3 +2012,40 @@ Auftrag des Spielers, nachdem ein Faktor-100-Fehler aufgefallen war (die Flut): 
 
 **Die Lehre, die im Plan bleibt.** Drei der sieben Fehler hatten dieselbe Ursache: **eine Größe wurde geändert, ihre Folgen aber nicht nachgezogen** (0.6.59 → Sonne ×100: 13.20 und der Anteil; Ringfels ×1,26: Masse und Dichte; die neue Kiesel-Bahn: die Drift). Der vierte war ein **vergessener Term** (die Flut – nur den Mond gerechnet). Deshalb steht in [11](#pruefen) jetzt die Regel: *nach jeder Änderung einer Größe alle abhängigen Zahlen neu rechnen, nicht nur die, die man gerade im Kopf hat.*
 
+<a id="see"></a>
+### 13.31 Die See: ein einziger Riffgürtel (10. Dezember 2026)
+
+Frage des Spielers: *Gibt es überhaupt Stellen tiefer als 200 m – oder ist das ganze Meer im Licht?* Gemessen am Gelände (30 000 Richtungen, Kopernikus):
+
+| | Meer | Höhe | tiefste Stelle | 1 % tiefer als |
+|---|---|---|---|---|
+| **wie gebaut** (`landBias` 0,12) | **22 %** | −201 … 626 m | **201 m** | 179 m |
+| **wie entschieden** (`landBias` −0,08, Frage 34) | **42 %** | −260 … 568 m | **260 m** | 227 m |
+
+> **Es gibt praktisch kein dunkles Wasser.** Die tiefste Stelle ist 201 m (gebaut) bzw. 260 m (entschieden), und nur **1 % der Meeresfläche** liegt tiefer als 180–230 m. Die euphotische Zone – dort, wo noch 1 % des Lichts ankommt – reicht bei klarem Wasser 100–150 m, mit 1,64-facher Einstrahlung eher 150–200 m. **Das ganze Meer ist Riff, und das Riff ist das Meer.**
+
+**Zwei Folgen, die sofort gelten:**
+
+1. **Es gibt keine Tiefsee.** Kein dunkles Wasser, keine Tiefseeorganismen, keine vertikale Wanderung, keine „schwarze Zone“. Die Hydrothermalquellen aus [13.4](#lebenoekologie) sind keine dunklen Oasen, sondern **chemische** Oasen im hellen Wasser – ihre Chemosynthese ist eine *zweite* Nahrungsquelle neben dem Licht, nicht die einzige. Und das Riff ist nicht ein Saum um ein offenes Meer, sondern **die ganze See**.
+2. **Die Flut ist ein Drittel bis die Hälfte des Wassers.** Bei einer mittleren Meerestiefe von ~45 m und 26 m Hub (±13 m) wird bei Ebbe alles flacher als 13 m trocken – ein **breiter Wattgürtel, zweimal alle 10 Minuten**. Für ihn gilt: nichts, was dort lebt, kann sich eingraben und warten; der Wattgürtel ist **nackter Fels und Algenfilz**, und das Leben beginnt unter der Niedrigwasserlinie.
+
+**Und das Leben findet trotzdem statt – gerade weil das Meer flach ist.** Der Spieler hat recht: bewegtess Wasser schließt Quallen nicht aus, es wählt nur aus, *welche*.
+
+- **Quallen bleiben, aber klein und robust.** Große, zarte Schirme würden von 4 m/s Strömung zerrissen; was bleibt, sind **zentimeterkleine, derbe Medusen** und Polypenstöcke, die im Flachwasser am Grund sitzen – Nesseltiere sind ja ohnehin die Gruppe, die mit Sauerstoffarmut und Trübung am besten fertig wird.
+- **Das Benthos dominiert.** Licht bis zum Grund heißt: Algen, Korallen-artige Riffbauer und Seegraswiesen **überall**, nicht nur am Schelf. Die produktivste Zone ist nicht die Wasseroberfläche, sondern der **Grund** – eine Umkehrung der irdischen Verhältnisse, wo 90 % des Meeres dunkel ist.
+- **Was fehlt, ist die Weite.** Kein Blauwasser, keine Hochseejäger, keine Wanderfische zwischen Kontinenten. Das Meer ist überall Küste.
+
+**Die Hafenkultur – was bleibt und was nicht.** Der offene Hafen mit Kai und Liegeplätzen ist unmöglich (26 m Hub, zweimal alle 10 Minuten). Aber der Spieler hat recht: **das Meer verliert damit nicht seinen Nutzen, nur seine Form.** Was bleibt, ist genau das, was eine Welt mit Riesenflut erfindet:
+
+| Was | Warum es geht |
+|---|---|
+| **Slipanlage statt Hafen** | Boote liegen an Land, werden auf Rollen zu Wasser gelassen – die *klassische* Form vor dem Kai |
+| **Trockenfall-Becken** | Wer hinter einer Mauer bei Hochwasser einfährt, liegt bei Ebbe trocken – ein natürliches Dock, das man nur mauern muss |
+| **Reusen und Wehre** | Die Flut trägt Nahrung herein; Zäune und Reusen fangen sie beim Zurücklaufen – eine Ernte, die zweimal alle 10 Minuten anfällt |
+| **Gezeitenmühle** | 26 m Fallhöhe alle 10 Minuten ist die stärkste mechanische Energiequelle dieser Welt |
+| **Salz** | Die Flut flutet Becken, die Sonne trocknet sie – das Meer liefert Salz in Minuten, nicht in Wochen |
+| **Lotsenwissen** | Wer weiß, wann welches Riff trockenfällt, besitzt eine Karte, die sich alle 10 Minuten ändert |
+
+> Die Kultur am Meer wird also **nicht kleiner, sondern handwerklicher**: keine Fernhändler mit großen Schiffen, sondern Müller, Fischer, Salzleute und Slip-Meister. Und der alte Satz aus [13.5](#gesellschaft) bleibt wahr, nur anders begründet: **der Ort am Wasser ist der älteste**, weil die Flut zweimal alle zehn Minuten etwas zu tun gibt.
+
+**Zwei Dinge für den nächsten Bau** (in 0.6.59 noch nicht drin): Der entschiedene Wasseranteil **`landBias` −0,08 fehlt in den Daten** – gebaut sind 22 % Meer, entschieden waren 42 %. Und die Tiefen messe ich mit, sobald das drin ist (dann 260 m statt 201 m; die Aussage „kein dunkles Wasser“ bleibt).
