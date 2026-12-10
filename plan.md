@@ -20,7 +20,8 @@ Stand: 10. Dezember 2026 (**Version 0.6.65**; seit 0.6.60 mit dem alten Schild a
 - [11. Prüfen](#pruefen)
 - [12. Offene Fragen](#fragen)
 - [14. Weltenbau-Fahrplan](#fahrplan)
-- [13. Weltenbau: Gesetze dieses Universums](#weltenbau) · [Licht](#licht) · [Sonne](#sonne) · [Zeit](#zeit) · [Leben](#leben) · [Gesellschaft](#gesellschaft) · [Luft](#luft) · [Klima](#klima) · [Schwerluft](#schwerluft) · [Anfang](#anfang) · [Schwerluft im Universum](#schwerluftuniversum) · [Luft im Spiel](#luftspiel) · [Luftschichten](#luftschichten) · [Luftchemie](#luftchemie) · [Molekül](#luftmolekuel) · [Alter](#alter) · [Systemgeschichte](#systemgeschichte) · [Geologie](#geologie) · [Planetengeologie](#planetengeologie) · [Frostgrenze](#frostgrenze) · [Langzeit](#langzeit) · [Lebensbedingungen](#lebenbedingungen) · [Ökologie](#lebenoekologie) · [Sonnenantrieb](#sonneantrieb) · [Universum](#weltall) · [Stabilität](#stabilitaet) · [Stand](#stand) · [Außengürtel](#aussenguertel) · [Modellgrenze](#modellgrenze) · [Himmel](#himmel) · [Zeit](#zeit2) · [Zyklen](#zyklen) · [Nachbarschaft](#nachbarschaft) · [Prüfung](#pruefung) · [See](#see) · [Relief](#relief) · [Vulkane](#vulkane) · [Ringe aus Frost](#ringefrost) · [Klima und Wetter](#klima)
+- [13. Weltenbau: Gesetze dieses Universums](#weltenbau) · [Licht](#licht) · [Sonne](#sonne) · [Zeit](#zeit) · [Leben](#leben) · [Gesellschaft](#gesellschaft) · [Luft](#luft) · [Klima](#klima) · [Schwerluft](#schwerluft) · [Anfang](#anfang) · [Schwerluft im Universum](#schwerluftuniversum) · [Luft im Spiel](#luftspiel) · [Luftschichten](#luftschichten) · [Luftchemie](#luftchemie) · [Molekül](#luftmolekuel) · [Alter](#alter) · [Systemgeschichte](#systemgeschichte) · [Geologie](#geologie) · [Planetengeologie](#planetengeologie) · [Frostgrenze](#frostgrenze) · [Langzeit](#langzeit) · [Lebensbedingungen](#lebenbedingungen) · [Ökologie](#lebenoekologie) · [Sonnenantrieb](#sonneantrieb) · [Universum](#weltall) · [Stabilität](#stabilitaet) · [Stand](#stand) · [Außengürtel](#aussenguertel) · [Modellgrenze](#modellgrenze) · [Himmel](#himmel) · [Zeit](#zeit2) · [Zyklen](#zyklen) · [Nachbarschaft](#nachbarschaft) · [Prüfung](#pruefung) · [See](#see) · [Relief](#relief) · [Vulkane](#vulkane) · [Ringe aus Frost](#ringefrost) · [Klima und Wetter](#klima) · [Technik und Zeit](#technikzeit)
+- [Anhang (vorläufig): Widersprüche und Wiederholungen](#anhang-widersprueche)
 
 <a id="universum"></a>
 ## 0. Zuerst das Universum (Regel ab 8. Dezember 2026)
@@ -2196,3 +2197,213 @@ Damit ist der Wunsch erfüllt, **ohne** die globale Mitteltemperatur anzufassen.
 **Brauchen wir einen Klimasimulator? Nein – und die Regel der Enge sagt genau das.** Von allem, was in diesem Plan steckt, sind die Wolken das **lose** Ende: ihre Bedeckung ist eine Zahl (0,3 Albedo), die aus dem gewünschten Ergebnis zurückgerechnet wurde. Ein GCM würde dieses lose Ende mit enormem Aufwand *präziser schätzen* – und dabei weiterhin um Größenordnungen danebenliegen (das ist der Stand der echten Wissenschaft). **Ein Klimasimulator wäre der aufwendigste Weg, das Unsicherste zu raten.**
 
 Was dagegen *eng* ist, ist längst gerechnet: die **Energiebilanz** (eine Zeile), das **Breitenprofil** (jetzt im Code), die **Kondensationshöhen** (Adiabate + Siedepunkte, [13.12](#luftschichten)) und der **Regen** (Latentwärme, oben). Mehr braucht das Spiel nicht: Der Spieler soll das Wetter *erleben* (15–23 °C, Landregen, kein Donner), nicht eine Wetterkarte lesen.
+
+---
+
+<a id="anhang-widersprueche"></a>
+## Anhang (vorläufig): Wiederholungen, Widersprüche, Code ↔ Weltenbau (Stand 10.12.2026, nach 0.6.65)
+
+> **Vorläufig.** Das ist eine Bestandsaufnahme über alle Prosatexte (README.md, plan.md, stufen/*.md) und einen kurzen Abgleich mit `src/`. **Rechnungen, Modelle und Simulationen wurden nicht nachgeprüft** – hier steht nur, wo Texte einander oder dem Code widersprechen, wo Altes stehen geblieben ist und wo dasselbe mehrfach steht. Jeder Punkt nennt die Stellen; die Auflösung (welcher Wert gilt) ist eigene Arbeit. Wenn alles eingearbeitet ist, kommt dieser Anhang wieder weg.
+
+### A. Aufbau und Form
+
+1. **Reihenfolge der Abschnitte:** „## 14 Fahrplan“ steht mitten in 13 (nach 13.14, vor 13.16); 13.16 steht vor 13.15; das Inhaltsverzeichnis nennt 14 vor 13.
+2. **Doppelter Anker `#klima`:** 13.7 und 13.35 tragen beide `<a id="klima">`. Der Link in 13.4 meint 13.7, landet aber je nach Browser woanders.
+3. **Kaputte Tabellen:** Frage 43 hat in einer Zeile eine vierte Spalte; in der Tabelle in 13.18 steht vor der Zeile „Gürtel“ eine kursive Anmerkung, die die Tabelle zerreißt.
+4. **Falsche Querverweise:** 14 Fahrplan, Zeile 6, „Raumfahrt-Technik (13.19) → 13.18“ (die Nummern passen nicht zum Inhalt); 13.23 verlinkt „(13.13)“ auf `#luft` = 13.6; „Weiterarbeiten 4“ in C Teil 3 meint einen anderen Punkt.
+5. **Fahrplan-Status veraltet:** Zeile 3 „Geschichte“ ohne ✅, obwohl 13.16 da ist.
+6. **Wunschliste D:** Einträge nicht in Reihenfolge (0.6.58, 0.6.56, 0.6.55, 0.6.51 …), es fehlen 0.6.52, 0.6.54, 0.6.57, 0.6.59 ff.; der Kopf des Plans nennt 0.6.65, der Text reicht nur bis 0.6.60.
+7. **stufen/6-inhalt.md** endet bei 0.6.47; alles danach steht nur im README und im Plan.
+8. **README:** „Stand: Stufe 2 ist gebaut“ passt nicht zu 0.6.x; die Chronik ist durcheinander; „Aufbau von src siehe stufen/2-flugprototyp.md“ ist veraltet (heute u. a. `systems/`, `physics/`, `world/`).
+9. **Plan 9 „Mögliche Ordnerstruktur“** (Generator in `world/`, `ui/Logbuch`) ≠ wirkliche Struktur (`src/systems`, kein Logbuch-Modul). „Letzte Version 7.x“ passt nicht zur Zählung 0.x.
+10. **Weltblatt:** Die Einleitung zu 13 sagt „Weltblatt (geplant)“, Frage 10 „kommt mit dem Weltblatt“, Weiterarbeiten „Vor dem Weltblatt …“ – `src/world/sheet.test.ts` gibt es längst.
+11. **13.23 „Für 0.6.59 fehlen …“** – die Liste ist gebaut, steht aber noch als offen da.
+12. **Tippfehler:** „Winstdruck“, „Wasserplan“ (statt Wasserplanet), „Schrittweise“ (Satzmitte), „bewegtess“.
+
+### B. Einheitenfehler „Mio km“ statt „tausend km“
+
+Die Sonnenabstände stehen an mehreren Stellen in **Mio km**, gemeint sind **tausend km** (die Zahlentabelle hat 5 990 km, 13.21 rechnet mit „1,6·10⁵ Wasserplaneten-Bahnen“, der Code mit `5990e3 m`):
+- „5,99 Mio km“ – Frage 7, Frage 58, 13.23
+- „7,0–7,5 Mio km“, „8,5–12,5 Mio“, „9,5 Mio km“ – 13.23/13.24
+- „2,1 Mio km“ – 13.26; „4,60 Mio km“ – Tabelle in 13.23
+
+### C. Zahlen, die an verschiedenen Stellen verschieden sind (Luft, Schall, Temperatur)
+
+| Größe | Werte und Stellen |
+|---|---|
+| Schall am Boden Grünhafen | **120 m/s** (1b, erkundung.md, 6-inhalt 0.6.47, 13.6, 13.7, D „Mach 1 bei 120“) · **116** (README zweimal, 13.9, 13.11) · **~115, Spiel rechnet weiter 120** (Frage 43) · **116 statt 115,2** (13.30) · **115 am Äquator bis 109 am Pol** (13.35 – Äquator ist wärmer, müsste also *über* dem Mittel liegen) |
+| Schall andere Körper | Dünenkamm 96 (README) / 97 (Plan); Dämmer 64 (README) / 65 (Plan) |
+| Molekülmasse der Luft | 220 u (Code `MOLECULE = 220`, 13.30 „Spielkonstante“) · 222 u (Zahlentabelle, Teile von 13.13) |
+| Tonhöhe Glutstein | „1,7-mal höher“ (README) · Faktor 1,32 (13.12) |
+| Schall-Verzögerung 1 km | „9 s“ (13.6, 13.12, Wunsch in erkundung.md) · „gut 8 s“ (README, 0.6.47/48) |
+| Temperaturgradient | 62 K/km (erkundung.md, 13.4, 0.6.47) · 65 / 65,5 K/km (README, 13.12, Code-Kommentar sound.ts „decided 65 K/km“) |
+| Druck halbiert sich alle | 760 m und 750 m (beide in 13.9) |
+| Druck Landeplatz | „0.30 bar“ (README) · 0,27 bar (Plan, Landeplatz) – Code `p0: 30000` ist der Meeresspiegel |
+| Mitteltemperatur | 12 °C (HUD 0.6.55) · 20 °C (0.6.65); Code `ground: 288` (15 °C) – prüfen, welcher Wert gemeint ist |
+| Nachtabkühlung | 5–8 K · 6 K (13.4 / 13.12) |
+| Wind am Boden Grünhafen | 8 m/s (README 0.6.48, Code `wind: 8` als Körperwert) · 4,4 m/s (13.30: 55 % des Jets) |
+| Wind Glutstein | 12 m/s (0.6.48, 13.11, Frage 36) · 6 (0.6.49, Code) ; Dünenkamm 6 · 10 (Code 10) |
+| Luft hält | ~1 Mio a (13.6, Frage 20) · ~10 Mio a (13.10, 13.12) · 6,6 Mio a (13.8) |
+| CO₂ | 3 000–10 000 ppm (13.4, 13.30) · 1 112 ppm (13.32) |
+| Wolkenhöhe | 1,3 km (Frage 37) · Decke 1 221 m / Band 1,1–1,6 km / Schleier 1,65 km (13.12, Code `deck: 500` Groß) |
+| Hydrothermalquellen | 250 m, 25 bar, 200 °C · 100 m, 10 bar, 180 °C (beide 13.4) |
+
+### D. Berge, Meer, Schnee, Landeplatz
+
+1. **Gipfelhöhe Grünhafen** wandert: 630 (stufe 2) → 1000/350 (10.3.3 Geschichte) → 254 (0.6.6) → 620 („vorher 620“ in Plan 3, 13.6, 13.15, 13.32) → 550 (README „von 550“, Tabelle 13.33) → 567/568/560 (Frage 34, Zonentabelle 13.4, 13.31) → 626 → **724** (Code-Kommentar, heute). Viele Texte nennen noch einen alten Wert als „heute“.
+2. **Steile Fläche:** Plan 3 und README „3,3 % des Landes steiler als 50°“, 13.33 „1,7 %“ für peaks 150. Die Prüfung warnt ab **3 %** (`systems/check.ts:168`), Stufe 3.5 Punkt 6 nennt „> 1 %“ – mit 3,3 % würde die Warnung anschlagen.
+3. **Schneegrenze:** 185 m (0.6.6, alt) · 450 / 430 / 452 m.
+4. **Wasser:** Abschnitt 6 „Wasserfläche … noch nicht gebaut“, Frage 34 „noch nicht gebaut“ – gebaut seit 0.6.59.1 (42 %, `landBias -0.08`). Weiterarbeiten 5 „zuerst mehr Wasser“ und „vor dem Ballon muss Wind gebaut werden (heute steht die Luft still)“ – Wind gibt es seit 0.6.48. Tabelle 13.31 „wie gebaut 22 %“.
+5. **Höhe Landeplatz:** 130 m (13.8, 0.6.18) · 135 m (13.31) · 126 m.
+6. **Breite der Basis:** 14° N (6-inhalt 0.6.21) · 7,6° S (0.6.26, Wunschliste A) · **15° S** (README, Plan 3). Der **Code-Kommentar** in `systems/standard.ts:69` sagt noch „leaning so that the base lies at 14° north“.
+
+### E. Kiesel
+
+1. **Bahn/Größe:** 15 km, 12 km, 11,5 km (Groß; Code 11 500) bzw. 29,3 → 28,1 km (Kop) – ältere Zahlen stehen unmarkiert.
+2. **Lauf über die Längen:** „10 h“ (6-inhalt 0.6.40) · 2,4 h / 143 min (README, Plan 3 mit Hinweis auf den Fehler).
+3. **Gezeitenregel widersprüchlich:** 6-inhalt 0.6.40 „von beiden Seiten zum synchronen Radius gezogen, Bindung 10⁴–10⁵ a“ · 13.8 und Code-Kommentar (`standard.ts:117`) „der synchrone Radius ist kein Attraktor, wer innen gegenläufig ist, fällt“.
+4. **Wann fällt er:** „in 1–10 Mio Jahren“ (D 0.6.51, 13.30 alt „1 Mio“) · ~6·10⁴ a (Frage 42/44, 13.14) · „passiert auf Grünhafen in einigen Millionen Jahren“ (13.17).
+5. **Herkunft:** 13.16/13.23 „Einfang aus dem Gürtel unmöglich, co-orbital, eisig“ · 13.17 „steinig, eingefangenes Gürtelstück (13.16)“ · 13.18 „kam als Eiskörper aus dem eisigen Gürtel“. Frage 45 heißt „entschieden“, das Ende von 13.16 „Offen: Frage 45“.
+6. **Gezeiten:** 0,21 m (6-inhalt 0.6.40, Kieselflut) neben 25,6 m Sonnenflut (13.8/13.30) – beides kann stimmen, steht aber unverbunden. Hill-Radius 13,7 · 13,6.
+
+### F. Ringfels und seine Monde, Salzlaufs Monde
+
+1. **Mondbahnen:** Plan 3 Standardtabelle (Groß) Hüter/Nuss/Treiber 4,3/5,7/7,3 km · 0.6.61 10,4/16,0/25,5 km Kop (Code Groß 4 259/6 550/10 440 → passt zu 0.6.61). 6-inhalt-Tabelle (Kop): Radius 5 860 m, Bahn 732 km, Monde 8,25/11,1/14,05, Ringe 8,5–13,7 km, Dämmer 146 km, „vier Monde“ – alles alt.
+2. **Zahl und Art der Schäfermonde:** README „zwei Schäferhundmonde + Lückenmond“ · README 0.6.61 „drei Schäfermonde“ · 13.34/README 0.6.64 „sechs Schäfermonde“. Im Code sind es drei Monde bei Ringfels (Hüter, Treiber = Schäferhund; Nuss = Lückenmond) und drei bei Salzlauf (Muschel = Schäferhund, Perle = Lückenmond, **Schaum = „Eismond“**, nach 13.23 ein eingefangener unregelmäßiger). „Sechs Schäfermonde“ stimmt also weder in der Zahl noch in der Art.
+3. **Masse:** „doppelte Masse“ (README 0.6.59, Plankopf „Ringfels ×2“) · ×1,59 (13.23, 13.30, Code-Kommentar „not twice“).
+4. **Bahn:** 3 401 · 3 398 km. „drei Stufen“ · „wenigen Stufen“ (Gelände).
+5. **Dämmer-Bahn:** 60 km Groß / 146 km (alt) · 120 km (Code 49 134 Groß ×2,44).
+6. **Was Dämmer ist** – sechs Fassungen: „dichte orange Dunstluft“ (Plan 3, README „wie Titan mit Dunst“, Code-Kommentar `standard.ts:162` „thick orange haze and dark methane lakes, like Titan … a glider's world“) · „zweieinhalbmal so zäh“ (6-inhalt) · „Staub“ (README, 0.6.48, Zahlentabelle „0 Pa“) · „keine Luft, nur Geysir-Hülle“ (Plan 2, 13.10, 13.17) · „Staub und Asche“ (13.11) · „Staubmond“ (13.19).
+7. **13.21 „Planeten 3–12 km“** passt nicht zu den anderen Radiusangaben (Größe nicht genannt).
+
+### G. Glutstein, Salzlauf, Frostkern
+
+1. **Glutstein-Oberfläche:** „Lavaseen, rauchige Atmosphäre“ (stufe 2, Plan 3, 13.4 Exobiologie „warme Ränder der Lavaseen“, 13.12 „heiße Lava unten“) · Schwefelseen 500 K, Exosphäre 1 Pa (spätere Abschnitte). 13.24 „Glutstein ist geschmolzen“ · 13.17 „silikatisch fest“.
+2. **Haltezeit der Glutsteinluft:** λ = 1,0 „10⁸–10⁹ a“ (13.19) · 13.10 „unter λ ≈ 2 in Jahrtausenden fort“.
+3. **Gipfel Glutstein/Dünenkamm:** 0.6.49 2 200/3 500 (Groß) · Tabelle 13.11 2,93/6,10 km Kop (= 1 200/2 500 Groß).
+4. **Salzlauf/Wasserplanet:** Name wechselt; „halb Gestein, halb Wasser“ · ganz Ozean (0.6.63); „Mini-Neptun“ · „kein Mini-Neptun“; Bodendruck ~380 bar (13.23) · 155 bar (13.31); Neigung 2° · ≤ 3°; Frage 58 entschieden (drei Monde) · 13.23 „offen, ob Mond“. Überschrift 13.17 noch „Der äußere Gasriese (geplant)“.
+5. **Frostkern:** „sechs Geysire“ (Weltenbau) – im Code gibt es keine Geysire (weder Frostkern noch Dämmer).
+6. **Kleinplaneten Scherbe, Flocke, Krümel, Scholle** und Scherbes Mond (13.2x) – im Code nicht vorhanden, README erwähnt sie nicht; im Plan nicht als „geplant“ markiert.
+
+### H. Luft und Chemie
+
+1. **Woher die Schwerluft kommt:** Plan 2 und Frage 35 „aus dem Zerfall schwerer Kerne, wie Radon“ · 13.10/13.13 „nicht aus Zerfall, Moleküle“. 13.23 „actinidenreiches Reservoir, aus dem das Fluor stammt“ · AGB-Herkunft des Fluors (13.13).
+2. **Zusammensetzung:** 13.13 „Schwefel- und Kohlenstofffluoride, S–F-Signatur“ · später reine C/F-Luft.
+3. **Wie verbreitet Fluor ist:** 13.13 „Fluor häufig im ganzen Universum“ · Frage 43 „das Sonnensystem ist fluorreich, nicht das Universum“ · 13.13 selbst „andere Systeme ohne schwere Luft“.
+4. **Sauerstoff:** 13.4 Teil 1 „Luft enthält keinen Sauerstoff und keinen Stickstoff“ neben „15 % O₂“; 13.6/13.7 „O₂ in Tagen fort“, „ohne schwere Atome kein O₂“ · Frage 23 (nicht nötig) und 15 % O₂ mit τ 10³–10⁴ a; 13.12 Punkt 3 „kaum Sauerstoff, kein Ozon“, in Punkt 11 korrigiert, Punkt 3 steht aber noch.
+5. **Kalk:** Kalk/Karst/Riffe mit Kalkskelett (13.4, 13.5) · 13.13 „Flussspat statt Kalk“.
+6. **Veraltete Code-Aussagen im Weltenbau:** 13.11 „Druck nicht im Code“ (p0 seit 0.6.55); Frage 36 „offen: keine Temperatur je Körper, Luftatmung“ (gebaut 0.6.51); 13.11 Punkt 1 Wind „55 → 130 % gleichmäßig nach oben“ (Jet seit 0.6.55, Code `wind.ts:36` 55/130/85 %); Frage 39 Restsatz „Bänder wären physikalisch richtiger“ (Bänder gebaut).
+
+### I. Wärme, Geologie, Alter, Zeit
+
+1. **Was Grünhafen heizt:** Frage 25 / 13.7 / 13.8 „Sonnengezeiten sind der Motor, Radioaktivität nicht mehr nötig, 10–30×, 7–17 mSv/a, Kruste 0,007 W/m²“ · 13.15 „Radioaktivität ist der Motor, 40–65×, 0,012 W/m², 10–30 mSv/a“ · 13.8 zitiert „60–85× aus 13.15“ · 13.17 „0,72 W/m² Weltkonstante, Wärme überall Radioaktivität“ · 13.21 „40–65×“.
+2. **Konvektion:** 13.15 „leitend, nichts konvektiert“ · 13.28/13.32/13.33 „aktive Konvektion, dynamischer Auftrieb“.
+3. **Alter:** 13.7 „Grünhafen ist jung“ · 4,6 Mrd a (Frage 42, 13.14, 13.15, Energie 13.19/13.20) · Vorschlag 2–3 Mrd (13.28) · „2,5 Mrd“ (13.29). 13.28 „Oberfläche jung, keine Kraterlandschaft“ (13.33 löst das für Schildkrater teilweise).
+4. **Auswurf:** 13 m (13.15/13.16) · 34 m (Frage 46/47).
+5. **Der eine lange Zyklus:** Kiesel-Woche (README) · Präzession (13.27/13.28) · Sonnenatmung (13.29). 13.27 verbietet „Tag, Jahr, Woche“, 13.29 und README benutzen sie.
+6. **Finsternis:** 13.30 sagt, Totalität 3,1 s / 143 m/s und +4,2 mag „nicht gehalten“ – 13.26 und Frage 53 nennen sie weiter, die Korrekturtabelle in 13.30 führt sie nicht.
+7. **Sonne:** 13.30 „2,3 Sonnenmassen Fusion“ · 13.20/Frage 50 „0,29“; 13.25 „Sonne 10 000-fach zu wenig“ · 2·10⁷ / 2 000× an anderer Stelle.
+8. **13.9 „Mach 2,0 = dreifacher Schall“** – Wortlaut widerspricht sich selbst.
+9. **Zahl der Anomalien:** 13.19 zählt G als Anomalie, 13.13 hat G als Hintergrund entschieden; die rückläufige Drehung ist durch Einschlag erklärt, wird aber teils noch als Anomalie geführt.
+
+### J. Lichtgeschwindigkeit
+
+13.1 und die Zusammenfassung von 13 „c = 300 km/s entschieden“ · Frage 55 offen, Empfehlung echtes c · 13.20 (Ende), 13.22, 13.25 (0,20 %) rechnen mit echtem c · 13.26 nennt beides.
+
+### K. Spiel/Dokumente ↔ Code
+
+| Text sagt | Code/Stand |
+|---|---|
+| Notruf auf Taste N (stufe 2) | `input/bindings.ts:26` N = Schub auf null (`throttleCut`), Notruf ist ein Knopf |
+| Schaden: 3 Hüllenpunkte, Neustart am Landeplatz, kein Game Over (Plan 5, stufe 2) | Besatzung, Vermisste, Weltraumcenter gebaut; Hülle `x/3` gibt es weiter (main.ts) |
+| Fahrwerk-Grenzen 5/3/25 m/s (stufe 2) | 11/9/30 (Plan 10.3.3); Code `safeGearSpeed 11`, `safeHullSpeed 9` |
+| Isp 320/3 200 (stufe 4 „Gebaut“) | `ship/spec.ts:104` 507/5 070 (seit 0.6.16) |
+| Landehilfe „noch nicht gebaut“ (Plan 5) | gebaut (stufe 2) |
+| Notreserve (Plan 5) | nicht gebaut (stufe 4) |
+| README „unter Hoch bauen nur zwei Helfer“ | stimmt mit `terrainPool.ts` (Hoch bis vier, Mittel/Niedrig zwei) – aber 0.6.39-Text klingt anders, prüfen |
+| Gamepad (Plan 2, optional) | nicht gebaut, nirgends als offen geführt |
+| Spielstände nur für das geflogene Schiff, zu Fuß nicht (stufe 5) | Spielstand v5/v6 hält Besatzung und Fußgänger; `SAVE_VERSION = 6` |
+| Spielstand v7 | doppelt vergeben: Notizbuch (erkundung.md) und Fahrzeugart (Plan 5/13.9) |
+| „Flamme zeigt immer nach unten“ (stufe 5) | Gondeln drehen sich |
+| „fünf Größen“ (stufe 3.5) | sechs Größen |
+| Plan 7 Laden-Liste ohne Kopernikus; „Exzentrizität (heute Kreisbahnen)“ | Kopernikus ist Standard; Komet hat e = 0,66 |
+| Grünhafen-Einfluss „etwa 17 km“ (Plan 4, 6-inhalt) | 32,1 Kop / 13,2 Groß; Knolle 7,2–7,6 · 10,2 km |
+| Plan 3 „Planeten 1 000–3 000 m Radius“, „5–12 m/s²“ | Ringfels 3 024, Salzlauf 4 860 m; Frostkern 4 m/s² |
+| „Alle Bahnen außer Kiesels prograd“ | Dämmer auch rückläufig (`i: π − plane.i`) |
+| Delta-v-Tabelle „Stand 0.6.20“, „Transfer kostet fast nichts“ | vor 0.6.59 (Sonne ×100) |
+| 1b „äußerste Bahn ~290 km“, Frage 9 „Ringfels ~290 km“ | 3 401 km |
+| 1b „Fortbewegung: Auto, Boot …“ in der Spalte „gebaut“; „fliegt ein Schiff, das man nicht gebaut hat“ | Fahrzeuge nicht gebaut; Spieler baut Schiffe |
+| Plan 6 „Wolken – nächste Schritte“, E-Liste ohne ✅ | Wolken gebaut 0.6.50 |
+| D „Ziel durch Klick“ als offen | „gebaut in 0.6.38“ im selben Eintrag |
+| erkundung.md Haken 6 „Drehung kommt erst mit Stufe 6“; Reihenfolge-Punkte | Drehung gebaut; Punkte erledigt |
+| erkundung.md „Teilchenzähler“ / „Zählrohr“, „Logbuch“ / „Notizbuch“ | Namen uneinheitlich |
+| Hüpfer: „der Anfang geht Stufe 7 vor / erstes Fahrzeug im Weltraumcenter“ (10.6, 13.9), „mit ihm beginnt der Spieler“ (erkundung) · „kommt nach 5 und 6“ (Weiterarbeiten 7) · „Auto ist erstes Fahrzeug“ (Plan 5) | Reihenfolge ungeklärt |
+| Plan 3 Standardtabelle „in den Mockups so umgesetzt“ | Mockups überholt |
+| Zahlentabelle Spalte „Bahn heute“ | enthält 0.6.58-Werte; 13.23 „heute 1,8–2,3“ ebenso |
+| 13.26 Brocken „40–380 m“ in einem Kopernikus-Abschnitt | Groß-Werte |
+| 13.26 Sonne kleiner zeichnen, Planeten mit Phasen („heute Marken“) | nicht gebaut, nicht als Wunsch geführt |
+
+### L. Weltenbau ↔ Code (Physik, die der Code anders hat)
+
+1. **Dämmer ist im Code ein Titan:** `systems/standard.ts:186–193` – `liquid: 'methane'`, Seen (`seaLevel -10`), Atmosphäre mit `drag 0.15`, `wind 14`, Schall (64/65 m/s im README), aber `p0: 0`. Der Weltenbau (13.10, 13.17) sagt: keine Luft, nur Geysir-Hülle. Ein luftloser Körper mit Wind, Widerstand und Schall widerspricht beidem.
+2. **Glutstein hat im Code Lava** (`liquid: 'lava'`, Hülle verbrennt, main.ts:1111–1122), der neuere Weltenbau Schwefelseen bei 500 K.
+3. **Reif auf Ringfels:** 13.34 begründet den Reif mit Salzlaufs entweichender Luft. Im Code tragen auch Hüter/Nuss/Treiber `frost: 1`, und die Ringe von Ringfels sind seit 0.6.64 reifweiß (`world/belt.ts:99`) – 3 401 km von Salzlauf entfernt.
+4. **Gezeiten:** 25,6 m Sonnenflut alle ~10 min (13.8/13.30), Häfen ausgeschlossen (13.31 „offener Hafen unmöglich → Slipanlage“) – das Meer im Spiel steht still. Gleichzeitig planen 1b, 5, 13.5 und Frage 33 weiter einen Hafen.
+5. **Wasser als Boden:** Regel „Wasser ist kein Boden“ (stufe 2, Plan 4) gegen Salzlauf (nur Ozean, `liquid: 'water'`) – wo landet man dort? Im Text nicht geklärt.
+6. **Schall nach Breite:** 13.35 115 → 109 m/s, `wind.ts` kennt die Breite – ob `sound.ts` sie nutzt, prüfen.
+7. **Leben/Kultur:** 13.4 „Funde könnten Module freischalten (Frage 1)“ · nur Instrumente; „Riff ohne Fische“ · kleine Fische; „keine Warmblüter, keine Vögel“ · Bewohneroption „Gefiedert“, intelligente Bewohner; „Kein Feuer“ (13.4, 13.9) · „Boote nach dem Feuer die älteste Technik“ und Feuerwerk (13.5).
+
+### M. Wiederholungen (dasselbe an mehreren Stellen – Kandidaten zum Zusammenlegen)
+
+- **README ↔ Plan:** Das README wiederholt große Teile des Plans und die Versionschronik (116 m/s steht zweimal im README selbst).
+- **Wunschliste D ↔ stufen/6-inhalt.md ↔ 13.11/13.12:** Wind, Schall und Wolken sind je dreimal beschrieben, mit abweichenden Zahlen (siehe C).
+- **Kiesel (Lauf, Fall, Gezeiten):** Plan 3, 13.8, 13.14, 13.16, 13.19, Fragen 42/44/57.
+- **Sonnenenergie / Alter der Sonne:** 13.19, 13.20, 13.22, Fragen 50/54/55.
+- **Hüpfer:** Plan 5, 10.6, 13.9, Frage 28, Weiterarbeiten 7, erkundung.md.
+- **Langsame Zeit / Zeitalter vor dem Flug:** 1b, 5, 10, Fragen 32/33, erkundung.md.
+- **Kopernikus-Zahlen:** drei Tabellen (Plan 3, 6-inhalt, Zahlentabelle in 13) mit verschiedenen Ständen.
+- **Luft-Herkunft und Fluor:** 13.6, 13.10, 13.13, 13.23, Fragen 35/43.
+
+### N. Vorschlag zur Reihenfolge der Bereinigung
+
+1. Einheitenfehler B (rein mechanisch).
+2. Eine Zahlentabelle als einzige Quelle für „heute“-Werte (Schall, Gipfel, Bahnen, Breite der Basis); alle anderen Stellen verweisen dorthin oder sind als „Stand x.y“ markiert.
+3. Dämmer entscheiden (Titan wie im Code oder luftlos wie im Weltenbau) – das ist der größte Widerspruch Code ↔ Welt.
+4. Kiesel-Herkunft und -Schicksal, Heizmotor Grünhafens, Alter: je eine Fassung festlegen, die anderen als überholt kennzeichnen.
+5. Aufbau (Reihenfolge 13/14, Anker, Wunschliste D sortieren) und veraltete „noch nicht gebaut“-Stellen.
+
+<a id="technikzeit"></a>
+### 13.36 Technik und Zeit: warum der Bogen kurz ist (10. Dezember 2026)
+
+Frage des Spielers: *Wenn man eine Person spielt, am Anfang der Raumfahrt und der Wissenschaft – dann müsste die Technik in einer Lebenszeit von Ballon und Feuerwerksessel bis zu modernen Fliegern und interstellaren Schiffen kommen. Das ist technisch unrealistisch, und es sind zehntausende auf einem kleinen Planeten, nicht Millionen in einem Wettrennen.*
+
+Nach der [Regel der Enge](#universum) zerfällt das in zwei Teile, und der **enge** Teil löst den lockeren.
+
+**Eng: die Energie.** Raumfahrt ist hier *billig*, und zwar um Größenordnungen:
+
+| | Grünhafen | Erde | Verhältnis |
+|---|---|---|---|
+| Kreisbahn | 250 m/s = **31 kJ/kg** | 7 800 m/s = 30 MJ/kg | **1 : 970** |
+| Flucht | 353 m/s = 62 kJ/kg | 11 200 m/s = 62 MJ/kg | 1 : 1 000 |
+| Ferntransfer im System | 859 m/s = 369 kJ/kg | – | – |
+| Falke, volle 1 900 m/s | 1,8 MJ/kg | – | 2,9 % der Erd-Orbit-Energie |
+| **Nächster Stern** | 9,5·10¹¹ m: **16 Jahre** bei 1 900 m/s, 120 bei 250 | 4·10¹⁶ m bei 17 km/s: **74 000 Jahre** | 1 : 4 600 |
+
+> **Der ganze technische Bogen dieses Spiels liegt in einer 1944er-Rakete.** Die V-2 schaffte 1,6 km/s – hier reicht das für *jede* Bahn im System und in 16 Jahren zu einem anderen Stern. Es braucht **nirgends** eine neue Physik: kein Fusionsantrieb, kein Antimaterie, kein Warp. Das ist der Grund, warum eine kleine Zivilisation das kann: **die Aufgabe ist 1 000-mal kleiner als auf der Erde.**
+
+**Locker: das Tempo.** Wie schnell eine Kultur erfindet, ist kein physikalisches Gesetz – es hängt an der Zahl der Köpfe. Und die stand bisher **gar nicht im Plan**. Also wird sie entschieden:
+
+| | Entscheidung | Warum |
+|---|---|---|
+| **Bevölkerung** | **~10⁵** auf 294 km² Land (340/km²) | ein kleines Land, ~100 Erfinder – genug für eine Werkstatt-Kultur, zu wenig für ein Apollo-Programm (und das braucht es nicht) |
+| **Geschichte** | **10⁸ Sonnenläufe ≈ 11 000 Erdjahre** | so alt wie unsere Zivilisation, aber mit zehnmal weniger Köpfen: die Erfindungen kommen langsamer, die Kultur ist trotzdem alt |
+| **Wer erfindet** | **die Werkstätten, über Generationen** | nicht der Spieler |
+| **Was der Spieler tut** | **bedienen, verstehen, meistern** | der Falke ist *gegeben* ([Abschnitt 1b](#ist)); gebaut wird zusammengebaut, nicht erfunden |
+
+**Damit löst sich der Widerspruch auf.** In einer Lebenszeit passiert nicht „Ballon → Sternenschiff", sondern:
+
+1. **Der Stand ist geerbt:** Die Welt steht bei den ersten Raketen (Feuerwerkssessel, [13.9](#anfang)), und der Falke existiert – er ist 1944er-Technik, nicht Zukunft.
+2. **Der Spieler wächst im Können**, nicht in der Erfindung – das ist die Seele des Spiels ([1a](#seele)).
+3. **Der letzte Schritt ist eine Reise, keine Erfindung:** 16 Jahre zu einem anderen Stern sind eine *Lebenszeit Frage der Ausdauer* (mit Zeitraffer), keine Frage neuer Physik.
+
+**Was daraus für die Städte folgt:** 10⁵ Menschen sind **eine** Kultur, keine Nationen. Es gibt keine Wettrennen, keine Geheimdienste, keine Armeen – sondern **Werkstätten, Familien, ein Weltraumzentrum**. Wer ein Schiff baut, kennt den, der die Triebwerke macht. Das ist die Stille aus [1a](#seele), und es ist der Grund, warum „Wissen als Lohn" hier funktioniert: Es gibt niemanden, der es dir vorenthält.
