@@ -2510,11 +2510,11 @@ Die Arithmetik von 13.37 stimmt fast überall (507 / 294 km², 340/km², 115 GW,
 9. **Dreifache Ernte schwach gestützt:** 1,64× Licht wirkt wegen Lichtsättigung unterlinear; die 2,7 m Regen sind unbegründet (O.6) und laugen aus; 190/3 = 63 km² (21,5 %), nicht 59 km² (20 %).
 10. Kleineres: „ohne Sauerstoff (4,5 kPa)“ widerspricht sich; Niederlande 430–530/km², nicht 340; 1 % Photosynthese-Wirkungsgrad ist ~3× der irdische Landwert.
 
-Die vollständigen Prüftabellen je Abschnitt folgen (O.1–O.7). Literaturwerte aus dem Gedächtnis sind dort mit „(G)“ bzw. „aus dem Gedächtnis“ markiert.
+Die vollständigen Prüftabellen je Abschnitt folgen (O.1–O.7). Die Rechenskripte liegen in `pruefung/o1` … `pruefung/o7` (Python mit `python3 <datei>`; die TS-Messungen am echten Code in `pruefung/o6` mit `npx vitest run --root pruefung/o6 --config vitest.config.mjs [datei]` – sie gehören nicht zur Testsuite; `pruefung/o1/chk.ts` ist ein Skript für `tsx`, das im Projekt nicht installiert ist); der Auftrag an die Prüfung steht in `pruefung/auftrag.md`. Literaturwerte aus dem Gedächtnis sind dort mit „(G)“ bzw. „aus dem Gedächtnis“ markiert.
 
 #### O.1 Prüfung plan.md, Zeilen 1–689 (Abschnitte 0–12)
 
-Grundlage: `src/systems/standard.ts` (k = SIZE_SCALE.kopernikus = 6350/2600 = 2,4423; Sonne ×100 mit SUN_F = 100^⅓), `check.ts` (GM = g·(R·k)², SOI = a·(m/M)^0,4), `sound.ts`, `sheet.test.ts`. Masse/Dichte mit G = 1000·6,674·10⁻¹¹. Skripte: `/private/tmp/claude-501/s/389726109617/scratchpad/v1/` (sys.py, more.py, air.py, chk.ts; chk.ts ruft `checkSystem(standardData('kopernikus'))` und tastet Grünhafen mit 200 000 Punkten ab).
+Grundlage: `src/systems/standard.ts` (k = SIZE_SCALE.kopernikus = 6350/2600 = 2,4423; Sonne ×100 mit SUN_F = 100^⅓), `check.ts` (GM = g·(R·k)², SOI = a·(m/M)^0,4), `sound.ts`, `sheet.test.ts`. Masse/Dichte mit G = 1000·6,674·10⁻¹¹. Skripte: `pruefung/o1/` (sys.py, more.py, air.py, chk.ts; chk.ts ruft `checkSystem(standardData('kopernikus'))` und tastet Grünhafen mit 200 000 Punkten ab).
 
 ---
 
@@ -2692,7 +2692,7 @@ Grundlage: `src/systems/standard.ts` (k = SIZE_SCALE.kopernikus = 6350/2600 = 2,
 
 #### O.2 Nachprüfung plan.md, Zeilen 690–1010 (13 Einleitung bis 13.8)
 
-Gerechnet mit `python3` (Skripte: `/private/tmp/claude-501/s/389726109617/scratchpad/v2/calc.py`, `.../v2/air.py`) und mit `npx vitest run src/world/sheet.test.ts` (Weltblatt-Ausgabe, grün). Eingangswerte aus dem Code: k = 6350/2600 = 2,4423; Grünhafen R = 6 350 m, g = 9,81; Sonne R = 24 423 m, g = 564 → GM☉ = 3,364·10¹¹ m³/s²; a(Grünhafen) = 42 000·100^(1/3)·k = 476 120 m; Kiesel a = 28 086 m, R = 1 343 m, g = 0,7; G = 1000 × 6,674·10⁻¹¹; Luft 220 u (Code) bzw. 222 u (Weltblatt), γ = 1,23, c_p = 4k/m, p₀ = 0,3 bar.
+Gerechnet mit `python3` (Skripte: `pruefung/o2/calc.py`, `pruefung/o2/air.py`) und mit `npx vitest run src/world/sheet.test.ts` (Weltblatt-Ausgabe, grün). Eingangswerte aus dem Code: k = 6350/2600 = 2,4423; Grünhafen R = 6 350 m, g = 9,81; Sonne R = 24 423 m, g = 564 → GM☉ = 3,364·10¹¹ m³/s²; a(Grünhafen) = 42 000·100^(1/3)·k = 476 120 m; Kiesel a = 28 086 m, R = 1 343 m, g = 0,7; G = 1000 × 6,674·10⁻¹¹; Luft 220 u (Code) bzw. 222 u (Weltblatt), γ = 1,23, c_p = 4k/m, p₀ = 0,3 bar.
 
 ---
 
@@ -2871,7 +2871,7 @@ Gerechnet mit `python3` (Skripte: `/private/tmp/claude-501/s/389726109617/scratc
 
 #### O.3 Prüfung plan.md Zeilen 1011–1362 (13.9 bis 13.14)
 
-Gerechnet mit k = 1,380649·10⁻²³, u = 1,6605·10⁻²⁷, R = 8,314, G_Welt = 6,674·10⁻⁸ (nbody.ts), Kopernikus k = 6350/2600 = 2,442; Grünhafen R 6 350 m, g 9,81 (g wird beim Skalieren nicht verändert, GM ∝ k², `system.ts`). Skripte: /private/tmp/claude-501/s/389726109617/scratchpad/v3/a.py … e.py.
+Gerechnet mit k = 1,380649·10⁻²³, u = 1,6605·10⁻²⁷, R = 8,314, G_Welt = 6,674·10⁻⁸ (nbody.ts), Kopernikus k = 6350/2600 = 2,442; Grünhafen R 6 350 m, g 9,81 (g wird beim Skalieren nicht verändert, GM ∝ k², `system.ts`). Skripte: pruefung/o3/a.py … e.py.
 
 Eine Annahme geht durch den ganzen Bereich und ist der Hauptbefund: **c_p = 4k/m (sechs Freiheitsgrade)**. Sie ist (a) in sich widersprüchlich zu γ = 1,23 (`sound.ts`) und (b) für die gewählten Moleküle (C₄F₁₀/C₃F₈) etwa fünfmal zu klein. Siehe 13.12.
 
@@ -3092,7 +3092,7 @@ Eine Annahme geht durch den ganzen Bereich und ist der Hauptbefund: **c_p = 4k/m
 
 #### O.4 Prüfung plan.md Zeilen 1363–1644 (14 Fahrplan, 13.16, 13.15, 13.17, 13.18, 13.19, 13.20, 13.21, 13.22)
 
-Gerechnet mit python3 (Skripte: `/private/tmp/claude-501/s/389726109617/scratchpad/v4/calc.py` und Einzelläufe). Eingänge aus `src/systems/standard.ts` bei Kopernikus (k = 6350/2600 = 2,4423; Radien ×k, g unverändert, Sonnenbahnen ×4,6416×k, Zeiten ×√k), G_Welt = 6,674·10⁻⁸. Abgeleitet: M_Sonne = 5,041·10¹⁸ kg (R 24,42 km, ρ 82 600), M_Grünhafen = 5,927·10¹⁵ kg, GM_G = 3,956·10⁸, a_G = 476,1 km, Jahr 59,31 min, Hill-Radius Grünhafen 34,84 km. Kurzer n-Körper-Lauf `npx vitest run src/orbit/nbody.test.ts -t "spacing alone"` ausgeführt (siehe 13.22).
+Gerechnet mit python3 (Skripte: `pruefung/o4/calc.py` und Einzelläufe). Eingänge aus `src/systems/standard.ts` bei Kopernikus (k = 6350/2600 = 2,4423; Radien ×k, g unverändert, Sonnenbahnen ×4,6416×k, Zeiten ×√k), G_Welt = 6,674·10⁻⁸. Abgeleitet: M_Sonne = 5,041·10¹⁸ kg (R 24,42 km, ρ 82 600), M_Grünhafen = 5,927·10¹⁵ kg, GM_G = 3,956·10⁸, a_G = 476,1 km, Jahr 59,31 min, Hill-Radius Grünhafen 34,84 km. Kurzer n-Körper-Lauf `npx vitest run src/orbit/nbody.test.ts -t "spacing alone"` ausgeführt (siehe 13.22).
 
 Wo ich eine „Steifigkeit“ brauche: μ = 5·10¹⁰ Pa, Q = 100 → k₂(Grünhafen, starr) = 1,09·10⁻³, k₂/Q ≈ 1,1·10⁻⁵ – das ist offenbar die Annahme des Plans (k₂/Q = 10⁻⁵), damit reproduzieren sich seine Zahlen.
 
@@ -3346,7 +3346,7 @@ Wo ich eine „Steifigkeit“ brauche: μ = 5·10¹⁰ Pa, Q = 100 → k₂(Grü
 
 #### O.5 Prüfung plan.md Zeilen 1645–1988 (13.23–13.29)
 
-Rechenbasis: G = 1000·6,674·10⁻¹¹ = 6,674·10⁻⁸; Kopernikus k = 6350/2600 = 2,4423; Massen aus `g·(R·k)²/G` (`src/systems/standard.ts`, `system.ts: gmOf`); Bahnen `a·100^⅓·k`. Skripte: `/private/tmp/claude-501/s/389726109617/scratchpad/v5/a.py … d.py`.
+Rechenbasis: G = 1000·6,674·10⁻¹¹ = 6,674·10⁻⁸; Kopernikus k = 6350/2600 = 2,4423; Massen aus `g·(R·k)²/G` (`src/systems/standard.ts`, `system.ts: gmOf`); Bahnen `a·100^⅓·k`. Skripte: `pruefung/o5/a.py … d.py`.
 Code-Werte (Kopernikus): Sonne R 24 423 m, M 5,04·10¹⁸ kg; Grünhafen a 476 120 m, M 5,93·10¹⁵; Glutstein a 204 051, M 7,57·10¹⁴; Dünenkamm a 997 585, M 2,15·10¹⁵; Frostkern a 1 677 756, M 1,03·10¹⁵; Ringfels a 3 400 856, M 4,09·10¹⁵; Salzlauf a 5,99·10⁶, M 1,186·10¹⁶; Kiesel a 28 087 m, M 1,89·10¹³.
 
 ##### 13.23 Das neue Kopernikus-System (Zeilen 1645–1762)
@@ -3556,7 +3556,7 @@ Keine schweren Fehler in 13.25.
 
 #### O.6 Prüfung plan.md Zeilen 1989–2203 und 2376–Ende (13.30–13.36)
 
-Gerechnet mit python3 (Skripte: `/private/tmp/claude-501/s/389726109617/scratchpad/v6/*.py`) und Geländemessungen über den echten Code (`buildBody`, Kopernikus, 30 000 Richtungen; `/private/tmp/claude-501/s/389726109617/scratchpad/v6/relief.test.ts`, `extra.test.ts`, `check.test.ts`). Eingangswerte: k = 6350/2600 = 2,4423; G' = 1000·G; Grünhafen R = 6 350 m, g = 9,81; Sonne R = 24 423 m, g = 564; Bahnradien aus `standard.ts` (×100^(1/3)×k). Projektdateien wurden nicht verändert.
+Gerechnet mit python3 (Skripte: `pruefung/o6/*.py`) und Geländemessungen über den echten Code (`buildBody`, Kopernikus, 30 000 Richtungen; `pruefung/o6/relief.test.ts`, `extra.test.ts`, `check.test.ts`). Eingangswerte: k = 6350/2600 = 2,4423; G' = 1000·G; Grünhafen R = 6 350 m, g = 9,81; Sonne R = 24 423 m, g = 564; Bahnradien aus `standard.ts` (×100^(1/3)×k). Projektdateien wurden nicht verändert.
 
 ---
 
@@ -3784,7 +3784,7 @@ Gemessen (Kopernikus, landBias −0,08, ohne Schild; Steilheit über finite Diff
 
 #### O.7 Prüfung plan.md 13.37 (Zeilen 2238–2265)
 
-Geprüft am 10.12.2026 auf Stand `91f0284`. Rechenskript: `/private/tmp/claude-501/s/389726109617/scratchpad/v7_calc.py` (python3, alle Zahlen unten daraus). Eingangswerte aus plan.md (Abschnitt und Zeile angegeben), aus `src/systems/standard.ts` und aus Literatur. **Literaturwerte, die ich aus dem Gedächtnis nehme, sind mit „(G)“ markiert** und sollten gegengeprüft werden. Die Folgerungen hängen aber nirgends an der zweiten Stelle dieser Werte.
+Geprüft am 10.12.2026 auf Stand `91f0284`. Rechenskript: `pruefung/o7/calc.py` (python3, alle Zahlen unten daraus). Eingangswerte aus plan.md (Abschnitt und Zeile angegeben), aus `src/systems/standard.ts` und aus Literatur. **Literaturwerte, die ich aus dem Gedächtnis nehme, sind mit „(G)“ markiert** und sollten gegengeprüft werden. Die Folgerungen hängen aber nirgends an der zweiten Stelle dieser Werte.
 
 Urteile: **✓** stimmt · **≈** im Rahmen der Rundung/Größenordnung · **✗** falsch · **⚠** Konzept fragwürdig · **?** nicht prüfbar.
 
