@@ -20,7 +20,7 @@ Stand: 10. Dezember 2026 (**Version 0.6.59**; gebaut sind Wind, Atmosphären, Wo
 - [11. Prüfen](#pruefen)
 - [12. Offene Fragen](#fragen)
 - [14. Weltenbau-Fahrplan](#fahrplan)
-- [13. Weltenbau: Gesetze dieses Universums](#weltenbau) · [Licht](#licht) · [Sonne](#sonne) · [Zeit](#zeit) · [Leben](#leben) · [Gesellschaft](#gesellschaft) · [Luft](#luft) · [Klima](#klima) · [Schwerluft](#schwerluft) · [Anfang](#anfang) · [Schwerluft im Universum](#schwerluftuniversum) · [Luft im Spiel](#luftspiel) · [Luftschichten](#luftschichten) · [Luftchemie](#luftchemie) · [Molekül](#luftmolekuel) · [Alter](#alter) · [Systemgeschichte](#systemgeschichte) · [Geologie](#geologie) · [Planetengeologie](#planetengeologie) · [Frostgrenze](#frostgrenze) · [Langzeit](#langzeit) · [Lebensbedingungen](#lebenbedingungen) · [Ökologie](#lebenoekologie) · [Sonnenantrieb](#sonneantrieb) · [Universum](#weltall) · [Stabilität](#stabilitaet) · [Stand](#stand) · [Außengürtel](#aussenguertel) · [Modellgrenze](#modellgrenze) · [Himmel](#himmel) · [Zeit](#zeit2) · [Zyklen](#zyklen) · [Nachbarschaft](#nachbarschaft) · [Prüfung](#pruefung) · [See](#see) · [Nachtrag Prüfung (vorläufig)](#nachtrag-pruefung)
+- [13. Weltenbau: Gesetze dieses Universums](#weltenbau) · [Licht](#licht) · [Sonne](#sonne) · [Zeit](#zeit) · [Leben](#leben) · [Gesellschaft](#gesellschaft) · [Luft](#luft) · [Klima](#klima) · [Schwerluft](#schwerluft) · [Anfang](#anfang) · [Schwerluft im Universum](#schwerluftuniversum) · [Luft im Spiel](#luftspiel) · [Luftschichten](#luftschichten) · [Luftchemie](#luftchemie) · [Molekül](#luftmolekuel) · [Alter](#alter) · [Systemgeschichte](#systemgeschichte) · [Geologie](#geologie) · [Planetengeologie](#planetengeologie) · [Frostgrenze](#frostgrenze) · [Langzeit](#langzeit) · [Lebensbedingungen](#lebenbedingungen) · [Ökologie](#lebenoekologie) · [Sonnenantrieb](#sonneantrieb) · [Universum](#weltall) · [Stabilität](#stabilitaet) · [Stand](#stand) · [Außengürtel](#aussenguertel) · [Modellgrenze](#modellgrenze) · [Himmel](#himmel) · [Zeit](#zeit2) · [Zyklen](#zyklen) · [Nachbarschaft](#nachbarschaft) · [Prüfung](#pruefung) · [See](#see) · [Relief](#relief) · [Nachtrag Prüfung (vorläufig)](#nachtrag-pruefung)
 
 <a id="universum"></a>
 ## 0. Zuerst das Universum (Regel ab 8. Dezember 2026)
@@ -2123,3 +2123,33 @@ Auftrag des Spielers: alle Zahlen und Rechnungen des Weltbaus nachrechnen (ohne 
    - Die Feuchte-Höhen in 13.12 (305 m verlangt ~31 % Feuchte, nicht „fast gesättigt“).
    - Kalenderzahlen mit Rundungsabweichungen unter 0,5 %.
 5. **Der entschiedene Wasseranteil** (`landBias` −0,08) fehlt weiter in den Daten (13.31).
+
+<a id="relief"></a>
+### 13.32 Was die Berge und die Tiefen begrenzt – und was darunter liegt (10. Dezember 2026)
+
+Frage des Spielers: *Was limitiert geologisch die höchsten Berge und die tiefsten Stellen?* Die Antwort ist nicht die Festigkeit des Gesteins – sie ist viel zu groß.
+
+| Grenze | Zahl | bindend? |
+|---|---|---|
+| **Gesteinsfestigkeit** (h ≈ σ/ρg, σ = 1–3·10⁸ Pa) | 3,6–10,9 km = **0,6–1,7 Planetenradien** | **nein** – erlaubt Berge, die größer als der halbe Planet sind |
+| **Größe des Körpers** | heutiger Relief 820 m = **12,9 % von R** (Erde: 0,31 %) | **ja** – relativ ist dieser Planet **42-mal dramatischer** als die Erde |
+| **Dicke der festen Kruste** | Wärmefluss 0,72 W/m², Gradient **288 K/km** → duktil ab **1,43 km** | **ja** – die Kruste ist nur ~1,4 km dick (22 % von R) |
+| **Isostasie** (Airy) | ein 620-m-Berg bräuchte eine **3,5 km tiefe Wurzel** | **nein, sie paßt nicht** – der Berg steht nicht auf einer Wurzel, sondern auf dynamischem Auftrieb |
+
+> **Die Berge sind nicht durch das Gestein begrenzt, sondern durch den Planeten selbst: er ist klein, und seine Kruste ist heiß und dünn.** Der Relief von 820 m ist relativ schon Everest-Maßstab (12,9 % von R statt 0,31 %), und die Wurzeln, die er bräuchte, passen nicht in die 1,4 km feste Haut. Deshalb steht die Landschaft nicht still: sie wird von unten gehalten, nicht von unten getragen – **das ist der Grund für die Vulkane, die Risse und die jungen Oberfläche** aus [13.15](#geologie).
+
+**Daraus folgt der eine echte Handel:** höhere Berge brauchen eine **dickere, kältere Kruste** – also *weniger* Wärmefluss, also weniger Radioaktivität, also **keine Vulkane und eine alte Oberfläche**. Hohe Berge und lebendige Geologie sind in dieser Welt Feinde. Der Spieler will lieber hohe Berge als tiefe Meere; das geht, aber nur mit einem der drei Preise:
+
+1. **Breitere statt steilere Ketten** (Preis: keine) – `chains` 0,9 → 0,5 und `chainWidth` 380 → 700, dazu `peaks` 75 → 130. Weniger Gebirge, dafür höhere (rund 1 000 m), und die Steilheit bleibt, weil die Kette breiter wird. **Das ist der richtige Weg.**
+2. **Mehr Relief bei gleicher Breite** (Preis: Steilheit) – die 50°-Grenze im Prüfcheck und der Test „keine Flanken über 55°" würden brechen.
+3. **Kältere Kruste** (Preis: Vulkane) – der Wärmefluss müsste von 0,72 auf ~0,3 W/m² fallen; dann wäre die Haut 3 km dick und Berge von 1,5 km möglich, aber Glutstein wäre der einzige aktive Körper.
+
+**Und die Tiefen sind dasselbe in der anderen Richtung.** Es gibt keinen eigenen „Ozeanboden": die Becken sind das untere Ende desselben Reliefs. Deshalb ist die See 260 m tief, wenn das Land 560 m hoch ist – beide sind Hälften von 820 m. Wer die Berge erhöht, vertieft automatisch auch die See (oder verschiebt die Wasserlinie, `landBias`).
+
+**U-Boote: die beste Nachricht des ganzen Kapitels.** Eine 260 m tiefe, überall helle See ist genau das Revier, für das U-Boote gebaut sind – 200 m sind die klassische Tauchtiefe, und das Ziel ist immer in Sicht (Riff, Seegras, Riffkante). Die Gefahr ist nicht der Druck, sondern die **Strömung**: 4 m/s über den Schelf, zweimal alle 10 Minuten die Richtung wechselnd. Ein U-Boot muss sich also *festhalten* können – Greifer, Ankerplatz, ein Riff zum Festkrallen.
+
+**Risse und Höhlen: ja, und sie sind ein Kapitel für sich.**
+
+- **Karst ist hier zwingend:** 1 112 ppm CO₂ in der Luft und flüssiges Wasser lösen Kalk – dieselbe Chemie wie auf der Erde, nur mit dreimal so viel CO₂. Dazu **Lavatunnel** aus der aktiven Vulkangeschichte. Beides zusammen ergibt ein verzweigtes, zugiges Untergrundsystem.
+- **Die Tiefe ist begrenzt – aber nicht durch Wasser, sondern durch die Hitze:** unter 1,43 km wird das Gestein duktil, unter 2,5 km ist es magma-nah. **Die tiefste Höhle kann also ~1,2–1,4 km tief sein – tiefer, als der höchste Berg hoch ist.** Die Unterwelt reicht weiter hinab als der Himmel hinauf.
+- **Sie sind ein technisches Tor:** In [Abschnitt 9](#godot) steht „Höhlen oder Voxel" als Auslöser für einen Umzug. Das bleibt richtig – Höhlen sind der Punkt, an dem das Kachel-Gelände nicht mehr reicht. Bis dahin gilt: **Höhlenmund und Klamm ja** (beides ist Gelände), **echte verzweigte Höhlen später** (eigenes System).
