@@ -1824,3 +1824,26 @@ Beides zusammen ergäbe einen Radius von **10 Metern**. Bei 6 km Radius ist λ n
 **2. Darum ist der „Mini-Neptun" dieses Universums ein Wasserplanet mit schwerer Luft – aber nur mit Felskern.** Ein *dicker* Wasserstoff-artiger Mantel bräuchte λ ≥ 20 für das schwere Gas, also m/R ≥ 1,7·10¹² kg/m – bei 5·10¹⁵ kg wäre der Körper dann **höchstens 3 km groß**. Das Gas ist zu schwer für einen dicken Mantel; mehr als eine *maßvolle* Lufthülle gibt es hier nicht. Und eine *reine* Wasserwelt hat **keinen Vulkanismus**, also **keine Gasquelle** – sie wäre luftleer. Erst ein **Felskern unter dem Ozean** liefert die Luft. Damit steht ein stimmiges Bild: **ein Wasserplanet mit Felskern, 11 km Radius, 3 m/s² Schwere und einer schweren Luft wie auf Grünhafen** – der echteste „Mini-Neptun", den dieses Universum hergibt. Dynamisch ist er bei 5·10¹⁵ kg und a ≥ 4,4·10⁶ m stabil (die Masse zählt, nicht der Radius – Nachtrag 5).
 
 **3. Grünhafens Luft ist nicht am Limit.** Der Verlust ist ein *Fluss*: τ = Säule/Fluss, und der Fluss wächst mit der Dichte – **die Haltezeit ist vom Druck unabhängig** (91 Mio Jahre bei 150 K). Jeder Druck ist also stabil, *wenn der Nachschub mitkommt* (heute 3,4·10⁻⁵ kg/m²/a für 0,3 bar). Die Grenze ist der **Treibhaus-Effekt**: Er wächst mit der Luftsäule, und eine dickere Perfluorkohlenstoff-Luft heizt den Boden. Grob verdoppelt sich die Erwärmung je Vervierfachung des Drucks – 1 bar gäbe rund +45 statt +15 K, also **333 K statt 288**. **0,3 bar ist damit eine niedrige Wahl, nicht die Grenze**; für eine gemäßigte Welt liegt das Maximum bei etwa **0,5–0,6 bar**. Und es erklärt, warum es hier kein Feuer gibt: Bei 0,3 bar sind 15 % O₂ nur 4,5 kPa, bei 1 bar wären es 15 kPa – nah an der Flammengrenze von 16.
+
+**Nachtrag 7: Der Kühlungsfehler der ×3,684-Bahnen – und was eine Wasserwelt wirklich kann (9. Dezember 2026, gerechnet).**
+
+**Zuerst der Fehler.** Die Bahnen ×3,684 wurden eingeführt, damit die *Umlaufzeiten* bleiben. Die *Temperaturen* wurden dabei nicht mitgedacht – und die hängen an der *Einstrahlung*, die mit d² fällt:
+
+| Körper | Bahn | T_eq **mit der alten Leuchtkraft** | Daten heute |
+|---|---|---|---|
+| Glutstein | 162 km | 229 K | 500 K |
+| **Grünhafen** | 378 km | **150 K** | **288 K** |
+| Dünenkamm | 792 km | 104 K | 200 K |
+| Frostkern | 1 332 km | 80 K | 150 K |
+| Ringfels | 2 697 km | 56 K | 110 K |
+
+**Grünhafens Ozeane würden gefrieren.** Die ×50-Sonne muss also nicht nur 50-mal schwerer, sondern auch **3,684-mal leuchtkräftiger** sein – dann bleibt die Sonnenkonstante 2 229 W/m² und alle Temperaturen bleiben. Und der Wunsch des Spielers (Sonnenradius ×2) löst das fast von selbst: R ×2 gibt **×4** Leuchtkraft, also muss die Sonnentemperatur von 5 000 auf **~4 600 K** *sinken* – eine etwas rötere Sonne. (Oder R ×1,92 bei 5 000 K.) **Das muss vor 0.6.59 eingebaut werden.**
+
+**Und jetzt die Wasserwelt.** Ihr Problem ist nicht das Wasser, sondern die *Kälte*. Am stabilen Ort (a ≥ 3,5 Mio km) ist die Einstrahlung **1,0–1,9 W/m²** (Erde: 1 361), T_eq **42–49 K**:
+- **Kein Gas bleibt gasförmig.** C₄F₁₀ erstarrt bei 219–271 K, CO₂ bei 195, Methan bei 111, Stickstoff bei 77. Bei 44 K ist **alles fest** außer Wasserstoff und Helium – und die entweichen (λ winzig). **Die äußere Wasserwelt ist luftleer.**
+- **Auch ein dickes Treibhaus hilft nicht.** Selbst ein *Runaway* wie auf der Venus (3,2-fache der Gleichgewichtstemperatur) käme nur auf **135–156 K** – Eis, kein Wasser.
+- **Die Sorge um das Austrocknen ist erledigt**, aber aus einem anderen Grund als gedacht: Die **Kältefalle** ([13.6](#luft)) friert den Wasserdampf schon in der oberen Luft aus, er erreicht den Weltraum nie. Nur: bei 44 K ist ohnehin alles gefroren.
+
+**Was daraus folgt:** Eine Wasserwelt mit **flüssigem Ozean** gibt es nur in der **habitablen Zone** – und die ist mit der korrigierten Sonne ein **schmaler Ring von 378 bis 421 km**, also genau um Grünhafens Bahn (288 K bei 378, 273 K bei 421). Dort ist kein Platz für einen weiteren Planeten (der Abstand müsste ≥ 5 R_H sein), **aber für einen Mond**: Ein **Wassermond von Grünhafen** mit 11 km Radius und 3 m/s² Schwere hätte eine **flüssige Oberfläche**, die schwere Luft (λ 6,3) und läge bei 20–25 km bequem in seinem Hill-Radius (34,9 km). Das ist die einzige Wasserwelt mit Ozean, die dieses System hergibt.
+
+**Und die äußeren Wasserwelten gibt es schon:** **Frostkern** (150 K, Eisschale, Ozean darunter, keine Luft) und **Dämmer** (90 K, Methansee über Wasser) sind genau das – Wasserwelten, aber *gefroren* und *luftleer*. Der „Mini-Neptun" des äußeren Systems ist also kein Neptun, sondern ein **Eisplanet**.
