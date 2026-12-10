@@ -125,7 +125,8 @@ export function buildBody(b: BodyData, k: number, sunDir: Dir = toStarFrom(b.orb
   const r = arch.surface(b, paramsOf(b));
   const radius = b.radius * k;
   const { pad } = findPad(r, sunDir);
-  const padHeight = r.raw(pad).h * k;
+  // on a sea world the sea is the surface (0.6.63): the pad sits on the water, not on the sea floor
+  const padHeight = Math.max(r.raw(pad).h, b.seaLevel ?? -Infinity) * k;
   // flat around the landing spot (the base keeps its real size), blending into the land
   let inner = Math.max(70 * k, 40), outer = Math.max(600 * k, 120);
   // an asteroid only gets a small level spot, else a small one would be flat all over

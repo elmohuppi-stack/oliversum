@@ -53,6 +53,7 @@ export function symbolOf(o: { sun?: boolean; archetype?: string; home?: boolean;
     case 'brocken': return 'rock';
     case 'krater': return 'moon';
     case 'erde': return o.home ? 'home' : 'erde';
+    case 'ozean': return 'erde';
     default: return 'unknown';
   }
 }

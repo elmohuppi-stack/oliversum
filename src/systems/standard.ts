@@ -99,9 +99,11 @@ export const STANDARD: SystemData = {
       // air is heavy (lambda 13 for 210 u), not because it is big. The ocean stays liquid because of that air: the
       // equilibrium temperature is 81 K, the greenhouse lifts it to 275 K. The sea is hidden under the clouds at
       // 0.5 bar (3.5 km), and the rings stand far out (3.6-6.2 radii) because the dense air would eat them closer.
-      id: 'wasser', name: 'Salzlauf', kind: 'Ozeanplanet', type: 'erde', seed: 80, radius: 4860, g: 5.62,
+      id: 'wasser', name: 'Salzlauf', kind: 'Ozeanplanet', type: 'ozean', seed: 80, radius: 4860, g: 5.62,
       orbit: { a: 5990e3 / SIZE_SCALE.kopernikus, i: (2 * Math.PI) / 180, node: 2.6, phase: HOME_PHASE + 1.9 },
-      seaLevel: 0, liquid: 'water', base: false, params: { landBias: -0.2, continent: 60, chains: 0.5, chainShare: 0.2, chainWidth: 200, chainBase: 40, peaks: 30, crags: 10, hills: 3, snow: 400 },
+      // 0.6.63: no land at all - a sea 5,5 km deep over a 6,35 km core (plan 13.34). The archetype gives
+      // the bowl; depth 2250 Groß = 5 495 m at Kopernikus, so the floor is 155 bar down.
+      seaLevel: 0, liquid: 'water', base: false, params: { depth: 2250, floor: 200 },
       day: atKopernikus(28 * 60), tilt: 15 * DEG, tiltDir: 0.4,
       rings: { inner: 17496, outer: 30132, gaps: [[25272, 26487]], thick: 12 },
       atmosphere: { color: 0x9fd8e8, sunset: 0xffd0a0, scale: 1.7, scaleHeight: 793, top: 4860, deck: 1433, drag: 0.5, p0: 300000, wind: 10, ground: 275, zenith: 0x16405a, horizon: 0x9fd0e0, fog: 0xb0d8e4 },

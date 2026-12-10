@@ -2053,6 +2053,8 @@ Frage des Spielers: *Gibt es überhaupt Stellen tiefer als 200 m – oder ist da
 
 > Die Kultur am Meer wird also **nicht kleiner, sondern handwerklicher**: keine Fernhändler mit großen Schiffen, sondern Müller, Fischer, Salzleute und Slip-Meister. Und der alte Satz aus [13.5](#gesellschaft) bleibt wahr, nur anders begründet: **der Ort am Wasser ist der älteste**, weil die Flut alle zehn Minuten etwas zu tun gibt.
 
+**Und Salzlauf hat kein Land (0.6.63).** Hier stand bis dahin „Ozeanplanet" mit dem *Erde*-Archetyp und Landmassen – ein Baufehler: Bei halb Gestein, halb Wasser liegt der Kern 5,5 km unter der Oberfläche, jeder „Kontinent" wäre also ein Berg von Kilometern Höhe, nur um die Luft zu berühren. Es gibt jetzt einen eigenen Archetyp **ozean**: ein Meeresboden als Schüssel (5 495 m tief, 155 bar am Grund) und `ok` überall – und weil das Spiel die See schon als Oberfläche behandelt (`surfaceRadius`, `water()`), **landet das Schiff auf dem Wasser**, nicht auf dem Grund. Salzlauf ist damit, was es sein soll: ein Mini-Neptun mit Kern, Wassermantel und dicker Luft, ohne einen Meter Land.
+
 **Gebaut in 0.6.59.1:** der entschiedene Wasseranteil **`landBias` −0,08 ist jetzt in den Daten** (42 % Meer statt 22 %) – und mit ihm `peaks` 150 aus [13.33](#vulkane).
 
 **Und was mehr Wasser wirklich kostet – nachgemessen** (Korrektur eines Satzes, der hier zuerst falsch stand: „es kostet Tiefe“ war das Gegenteil der Wahrheit):

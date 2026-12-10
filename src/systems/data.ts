@@ -3,7 +3,7 @@
 // (radii, heights, orbits, atmospheres), surface gravity stays.
 import type { Atmosphere } from '../world/types';
 
-export type ArchetypeId = 'erde' | 'vulkan' | 'wueste' | 'eis' | 'hochland' | 'krater' | 'komet' | 'brocken';
+export type ArchetypeId = 'erde' | 'vulkan' | 'wueste' | 'eis' | 'hochland' | 'krater' | 'komet' | 'brocken' | 'ozean';
 
 export interface BodyData {
   /** unique in the system; saves refer to bodies by it */

@@ -604,7 +604,43 @@ const brocken: Archetype = {
   },
 };
 
-export const ARCHETYPES: Record<ArchetypeId, Archetype> = { erde, vulkan, wueste, eis, hochland, krater, komet, brocken };
+// ---------- Ozeanwelt (Salzlauf, 0.6.63): a global sea over a rock core, no land at all ----------
+/**
+ * The design from plan 13.23/13.31/13.34: half rock, half water — a core 6.35 km across under a 5.5 km
+ * deep ocean, with a thick 3 bar air above it. There is NO land: anything that broke the surface would
+ * have to be a mountain kilometres high. So the sea IS the surface, and the game already treats it that
+ * way (surfaceRadius, water()), so the ship sets down on the water and the "pad" is a spot of open sea.
+ */
+const ozean: Archetype = {
+  id: 'ozean', label: 'Ozeanwelt',
+  params: [
+    { key: 'depth', label: 'Tiefe des Meeres', def: 900, min: 200, max: 2500, step: 50, gen: [400, 1400], len: true },
+    { key: 'floor', label: 'Hügel am Grund', def: 150, min: 0, max: 800, step: 10, gen: [60, 300], len: true },
+  ],
+  atmosphere: { color: 0x9fd8e8, sunset: 0xffd0a0, scale: 1.7, scaleHeight: 793, top: 4860, deck: 1433, drag: 0.5, p0: 300000, wind: 10, ground: 275, zenith: 0x16405a, horizon: 0x9fd0e0, fog: 0xb0d8e4 },
+  defaultAir: true, sea: 0, defaultSea: true, liquid: 'water',
+  props: { trees: false, rocks: [0, 0x2a3a44, 1], iceNeedles: false, beacon: 0xffd070 },
+  radius: [1000, 3200], g: [3, 8], refRadius: 2600,
+  surface(b, P) {
+    const s = b.seed;
+    const n1 = simplex3(s + 1), n2 = simplex3(s + 2), n3 = simplex3(s + 3);
+    // the sea floor: a broad bowl with gentle swells, always well below the water line
+    const shape = (d: Dir): number => {
+      const swell = fbm(n1, d.x, d.y, d.z, 3, 1.3, 0.5);
+      const trough = n3(d.x * 0.7, d.y * 0.7, d.z * 0.7);
+      return -(P.depth + P.floor * 0.5) + swell * P.floor * 0.5 + trough * P.floor * 0.25;
+    };
+    return {
+      // the whole world is sea: every direction is a place to set down
+      raw: (d) => ({ h: shape(d), ok: true }),
+      // calm, sunny open water
+      padScore: (d, _h, sun) => dot(d, sun) - 0.2 * Math.abs(fbm(n2, d.x, d.y, d.z, 2, 3)),
+      color: (d) => lerp3(hex(0x14202a), hex(0x2b3f4a), smooth(-0.3, 0.3, fbm(n2, d.x + 7, d.y, d.z, 3, 6))),
+    };
+  },
+};
+
+export const ARCHETYPES: Record<ArchetypeId, Archetype> = { erde, vulkan, wueste, eis, hochland, krater, komet, brocken, ozean };
 
 /** the body's parameters with the archetype's defaults filled in */
 export function paramsOf(b: BodyData): Record<string, number> {

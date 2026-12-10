@@ -21,6 +21,8 @@ describe('planets', () => {
 
   it('have no unrealistically steep slopes', () => {
     for (const p of planets) {
+      // a sea world has no dry slopes at all (0.6.63)
+      if (p.archetype === 'ozean') continue;
       const r = rng(3), slopes: number[] = [];
       for (let i = 0; i < 4000; i++) {
         const d = randDir(r);
@@ -34,9 +36,14 @@ describe('planets', () => {
     }
   });
 
-  it('each has a flat landing spot on solid ground', () => {
+  it('each has a flat landing spot on solid ground - or on the sea of a sea world', () => {
     for (const p of planets) {
       const d = new Vector3(p.pad.x, p.pad.y, p.pad.z);
+      if (p.archetype === 'ozean') {
+        // nothing but water: the ship sets down on the sea, not on the floor (0.6.63)
+        expect(p.padHeight, p.name).toBeCloseTo(p.seaLevel ?? 0, 0);
+        continue;
+      }
       expect(groundNormal(p, d).dot(d), p.name).toBeGreaterThan(0.999);
       if (p.seaLevel !== null) expect(p.padHeight, p.name).toBeGreaterThan(p.seaLevel + 5);
     }
