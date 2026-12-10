@@ -635,7 +635,7 @@ Jede Stufe bekommt vor dem Bauen einen eigenen, kurzen Plan.
 | 55 | **c = 300 km/s oder 3·10⁸ m/s?** | **offen, Empfehlung echtes c** ([13.23](#stand)): Mit 300 km/s ist die Sonnenenergie kategorisch unmöglich (944 000 % der Masse), der Wind nur radioaktiv denkbar, α müsste skaliert werden; mit 3·10⁸ wird daraus ein Wirkungsgrad von 0,26 %, ein thermischer Wind und ein normales α |
 | 56 | Was setzt die 0,26 % der Sonnenmasse um? | **offen** ([13.23](#stand)): Akkretion schafft 5,7 %, gebraucht werden 0,26 % – ein kleiner Herd im Innern, ein Tor, etwas Unbekanntes |
 | 57 | Bleibt Kiesel bei 29,3 km? | **beantwortet: ja, unverändert** – 0,841 r_H vor und nach der ×50, weil a ×3,684 und (m/M)^⅓ ×0,271 sich aufheben ([13.23](#stand)) |
-| 58 | Wo steht der äußere Gesteinsplanet, und bekommt er einen Mond? | **beantwortet: 5,99 Mio km**, Δ 5,3 R_H, Periodenverhältnis 2,34 (die 2:1-Resonanz bei 5,32 Mio km bricht ein, geprüft) – **offen bleibt nur der Mond** |
+| 58 | Wo steht der äußere Gesteinsplanet, und bekommt er einen Mond? | **beantwortet: 5,99 Mio km**, Δ 5,3 R_H, Periodenverhältnis 2,34 (die 2:1-Resonanz bei 5,32 Mio km bricht ein, geprüft). **Ringe** 3,6–6,2 R, **drei Monde** Perle / Muschel / Schaum ([13.23](#stand)) |
 
 <a id="weltenbau"></a>
 ## 13. Weltenbau: Gesetze dieses Universums
@@ -1794,4 +1794,4 @@ Der lange Lauf bei 5,99 Mio km (10⁴ Umläufe, 1,27·10⁸ Schritte) bestätigt
 - **Frage 55 (c):** Mit c = 300 km/s ist die Energie der Sonne kategorisch unmöglich (944 000 % der Masse); mit c = 3·10⁸ wird daraus ein Wirkungsgrad von 0,26 %, der Wind thermisch, α normal. **Empfehlung: echtes c.**
 - **Frage 56:** Was setzt die 0,26 % um? (Akkretion schafft 5,7 %.)
 - **Frage 58:** Der Wasserplanet steht bei **5,99 Mio km** (Δ 5,3 R_H, 44-Stunden-Jahr); offen ist, ob er einen **Mond** bekommt.
-- **Für 0.6.59 fehlen:** Sonne ×100 (Masse, Radius 24,4 km, L 6,35·10¹⁵ W), Bahnen ×4,642, Ringfels ×2, Wasserplanet (1,185·10¹⁶ kg, `a` 5,99·10⁶ m) – dazu die Randkorrekturen (Glutsteins `top`, Dämmers Bahn, der Gürtel), `check.test`, die Plan-Tabellen und ein neuer Schnappschuss.
+- **Für 0.6.59 fehlen:** Sonne ×100 (Masse, Radius 24,4 km, L 6,35·10¹⁵ W), Bahnen ×4,642, Ringfels ×2, Wasserplanet (1,185·10¹⁶ kg, `a` 5,99·10⁶ m, 3 bar, Ringe 3,6–6,2 R, Monde Perle / Muschel / Schaum) – dazu die Randkorrekturen (Glutsteins `top`, Dämmers Bahn, der Gürtel), `check.test`, die Plan-Tabellen und ein neuer Schnappschuss.
