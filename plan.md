@@ -2188,3 +2188,5 @@ Zwei Fragen des Spielers, beide gerechnet.
 - **Was man dort liest:** Sedimentlagen (die Uhr dieser Welt, weil es keine Jahresringe gibt), Einschlagkrater aus der Frühzeit und Fossilien. **Die Schilde sind das Gedächtnis, die Vulkane sind die Gegenwart.**
 
 **Für den Bau:** ein Schild ist im Gelände eine **glatte, dunkle, kraterübersäte Hochebene** inmitten junger Vulkane – ein eigener Geländetyp, kein Zufall. Das ist ein Kandidat für den Generator (eine „Provinz" je Körper), nicht für eine Handvoll Sonderfälle.
+
+**Gebaut in 0.6.60:** ein neuer Parameter `shield` (0–1) im `erde`-Archetyp. Wo er wirkt, wird das Gelände zu einer glatten, niedrigen, kraterübersäten Hochebene (5 Einschlagbecken, dunkler Farbton, keine Ketten) – **5 % der Oberfläche** bei einer Kappe von 0,24–0,34 rad. Platz und Größe kommen aus dem Seed, nur die Stärke ist ein Parameter: so bekommt auch ein generierter Planet seinen Schild. Grünhafen: `shield` 0,9.
