@@ -1,0 +1,42 @@
+{
+  "version": "0.6.59",
+  "touch": false,
+  "commit": "f81f128+",
+  "date": "2026-12-10T10:16:44.415Z",
+  "machine": "Apple M2 · 8 Kerne · darwin",
+  "size": "kopernikus",
+  "query": "",
+  "start": {
+    "median_s": 3.13,
+    "all_s": [
+      2.51,
+      3.13,
+      4.5
+    ]
+  },
+  "abstieg": {
+    "mittel_ms": 7.5,
+    "p95_ms": 20.1,
+    "laengstes_ms": 179,
+    "haenger_ueber_50ms": 3,
+    "kacheln_fehlend_erste_s": 0,
+    "kacheln_fehlend_danach_max": 12,
+    "fertig_nach_s": 0
+  },
+  "tiefflug": {
+    "mittel_ms": 13.4,
+    "p95_ms": 31.9,
+    "laengstes_ms": 137,
+    "haenger_ueber_50ms": 30,
+    "kacheln_fehlend_erste_s": 200,
+    "kacheln_fehlend_danach_max": 776,
+    "fertig_nach_s": 4
+  },
+  "fehler": [],
+  "hinweis": "Unter hoher Last gelaufen (load average 26-47 auf 8 Kernen, VS Code und ein zweiter Vite-Server): Start 3,13 s statt 1,9-2,0 s, und 776 fehlende Kacheln nach der ersten Sekunde (vorher 18). Die Bildzeiten selbst sind unauffaellig (Abstieg 7,5 ms, Tiefflug 13,4 ms gegen 7,9 / 15,4 bei 0.6.54.1).",
+  "ausgelassen_beim_vergleich": [
+    "start",
+    "abstieg.kacheln_fehlend_danach_max",
+    "tiefflug.kacheln_fehlend_danach_max"
+  ]
+}
