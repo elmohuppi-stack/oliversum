@@ -1440,7 +1440,7 @@ Die Dosis dabei: **10–30 mSv/a** (Erde 2,4; Guarapari 175, Ramsar 260 – dort
 <a id="planetengeologie"></a>
 ### 13.17 Geologie der anderen Körper
 
-Wunsch des Spielers (8. Dezember 2026), nach [13.15](#geologie). Dieselbe Rechnung für jeden Körper: Dichte aus g und R (mit der 1000-fachen Konstante), Abkühlzeit R²/κ, Wärmestrom 0,72 W/m² (wie auf Grünhafen), Zentrumstemperatur und was daraus folgt. **Monde tragen nirgends** – es gab fast immer keinen; die **Sonnengezeit** heizt aber Grünhafen (~0,23 W/m², [13.15](#geologie)) und vor allem Glutstein.
+Wunsch des Spielers (8. Dezember 2026), nach [13.15](#geologie). **Klarstellung 10. Dezember 2026:** 0,72 W/m² bleibt die **Weltkonstante** für alle Körper – sie ist der Wert, bei dem Eisen im Kern schmilzt, und das braucht die ganze Welt (ein Magnetfeld überall). Die Gezeitenwärme der Sonne (~0,23 W/m²) kommt bei Grünhafen *dazu*, sie ersetzt nichts. Damit sind die Kerntemperaturen der anderen Körper nicht zu senken – die frühere Sorge war unbegründet. Dieselbe Rechnung für jeden Körper: Dichte aus g und R (mit der 1000-fachen Konstante), Abkühlzeit R²/κ, Wärmestrom 0,72 W/m² (wie auf Grünhafen), Zentrumstemperatur und was daraus folgt. **Monde tragen nirgends** – es gab fast immer keinen; die **Sonnengezeit** heizt aber Grünhafen (~0,23 W/m², [13.15](#geologie)) und vor allem Glutstein.
 
 | Körper | R | g | Dichte | Oberfläche | Zentrum | was daraus folgt |
 |---|---|---|---|---|---|---|
@@ -1800,7 +1800,7 @@ Maßstab: Kiesel wiegt 1,9·10¹³ kg, Glutstein 7,6·10¹⁴, Grünhafen 5,9·1
 
 | Prüfung | Ergebnis |
 |---|---|
-| **System um Ringfels** | Hüter, Nuss, Treiber halten (e ≤ 0,003). Dämmer steht bei 146,5 km = **0,666 r_H** (Hill-Radius 220 km). Gerechnet wurde mit 5,15·10¹⁵ kg (0,62 r_H): vorwärts ausgeworfen (a → −1,3 km, e 7 450), rückwärts gehalten (nach 30 Umläufen a 138,5 km, e 0,13). Sie muss also rückwärts laufen – wie Kiesel; bei 0,666 r_H liegt sie aber genau an der Grenze rückläufiger Monde (~0,67–0,7 r_H). **Ob sie hält, ist offen: der Lauf muss mit 4,09·10¹⁵ kg wiederholt werden.** |
+| **System um Ringfels** | Hüter, Nuss, Treiber halten (e ≤ 0,003). Dämmer steht bei 146,5 km = **0,666 r_H** (Hill-Radius 220 km). Gerechnet wurde mit 5,15·10¹⁵ kg (0,62 r_H): vorwärts ausgeworfen (a → −1,3 km, e 7 450), rückwärts gehalten (nach 30 Umläufen a 138,5 km, e 0,13). Sie muss also rückwärts laufen – wie Kiesel; bei 0,666 r_H liegt sie aber genau an der Grenze rückläufiger Monde (~0,67–0,7 r_H). **Nachtrag 10. Dezember 2026 – mit der echten Masse (4,09·10¹⁵ kg) nachgerechnet:** Dämmer **hält rückwärts** (nach 60 eigenen Umläufen 146 km, e 0,02) und wird vorwärts ausgeworfen – die Grenze liegt also nicht bei 0,67 r_H, sie hält hier. **Neu und offen:** die drei inneren Monde stehen bei 5,4 und 6,4 mutual Hill-Radien (Hüter nur 1,4 Planetradien über der Oberfläche); aus einer *ausgerichteten* Startaufstellung wirft der n-Körper sie in ~15 Erdtagen in den Planeten. Mit verteilten Startphasen wäre es ruhiger – das ist zu prüfen, und im Spiel sind sie durch die Einflusssphären ohnehin unberührt. |
 | **Monde des Wasserplaneten** | Perle, Muschel, Schaum halten (e ≤ 0,03 über 200 Umläufe des äußersten). |
 | **Ringe** | 16 Testteilchen über 2 000 Umläufe (103 Erdtage) halten (e ≤ 0,028); die stärkste Anregung sitzt bei **5,3 R** – nahe der 2:1-Resonanz mit Perle (62,2 km = 5,24 R), also **die Stelle der Lücke**. Ein echter Ring braucht Stöße, Eigengravitation und Gasreibung – ein anderes Werkzeug. |
 | **Ganzes System** | Der 10⁴-Lauf (13.23) und der Gürtellauf oben; mehr gibt diese Methode nicht her. |
@@ -2063,67 +2063,6 @@ Frage des Spielers: *Gibt es überhaupt Stellen tiefer als 200 m – oder ist da
 | **42 % Meer** (`landBias` −0,08, entschieden) | **135 m** | **260 m** | **560 m** | 820 m |
 
 `landBias` verschiebt das *ganze* Gelände nach unten, es staucht es nicht: die **Spanne bleibt 820 m**, die See wird **tiefer** (201 → 260 m), die Gipfel **niedriger** (619 → 560 m), und der Landeplatz **steigt** leicht (126 → 135 m) – die Basis bekommt also *mehr* Abstand zur 26-m-Flut, nicht weniger. **Es kostet Landfläche (78 % → 58 %), nicht Tiefe.** Und es paßt besser zum Plan: die „135 m“ der Basis und die 42 % stammen aus derselben Variante.
-
-<a id="nachtrag-pruefung"></a>
-## Nachtrag (vorläufig): zweite Prüfung der Weltbau-Zahlen (10. Dezember 2026)
-
-*Vorläufig – dieser Nachtrag erklärt, was bei der zweiten Prüfung korrigiert und entschieden wurde, und wird entfernt, sobald der Spieler die Entscheidungen bestätigt oder geändert hat. Die Zahlen selbst sind im ganzen Dokument an Ort und Stelle berichtigt (keine Abschnitt 13.32).*
-
-Auftrag des Spielers: alle Zahlen und Rechnungen des Weltbaus nachrechnen (ohne die langen n-Körper-Rechnungen). Grundlage war der gebaute Stand (`src/systems/standard.ts`, 0.6.59, G = 1000 × irdisch). Gefunden wurden rund 90 Fehler, alle an ihrer Stelle behoben.
-
-**Die vorige Prüfung (13.30) hatte selbst einen Fehler:**
-- **Kiesels Drift:** Die „Korrektur“ 0,02 → 0,39 m/a war falsch. Die Formel aus 13.14 gibt 0,020 m/a bei 29,3 km und **0,037 m/a bei den gebauten 28,1 km**. Falsch war damals die *Fallzeit*: Die Drift wird nach innen schneller (∝ a^−5,5). Kiesel erreicht deshalb die Roche-Grenze (22,3 km) in **~6·10⁴ Jahren**, nicht in 1 Mio und nicht in 10 000.
-- **Präzession** (in 13.30 als „gehalten“ geführt): Grünhafen ist 28-mal flacher als angenommen (f ≈ 9,9·10⁻³). Kiesel zieht 55-mal schwächer am Wulst als die Sonne, nicht stärker. Die Achse läuft in **~6 Erdtagen ≈ 145 lokalen Jahren** einmal um, nicht in 365.
-
-**Entscheidungen, die die Korrektur verlangte** (vom Rechnenden getroffen, damit alle Abschnitte übereinstimmen – der Spieler kann jede ändern):
-
-| | Entscheidung | Warum |
-|---|---|---|
-| E1 | **Der Code ist die Wahrheit:** Kiesel steht bei 28,1 km (24,8 min, 0,806 r_H, 3,8 km innerhalb des synchronen Radius) | Gebaut ist 11,5 km bei Groß; der Plan sagte noch 29,3 km, Frage 57 sogar „unverändert“ |
-| E2 | **Grünhafens Rückwärtsdrehung ist ein Gleichgewicht wie bei der Venus:** Die Sonnenflut im Gestein bremst, die Wärmeflut der schweren Luft treibt zurück | Die Sonnenflut allein hielte die 30-min-Drehung in **~390 Jahren** an (k₂/Q 10⁻⁵) – das hätte die Anomalie aufgehoben. Weltannahme, nicht gerechnet (Regel der Enge, 13.25) |
-| E3 | **Daraus folgt eine Wärmequelle:** ~0,23 W/m² (2,7× Erde) aus der Sonnenflut, dauerhaft. Radioaktivität trägt mit, ist aber nicht mehr nötig (Frage 25, 13.8, 13.15) | „Gezeiten tragen kaum“ zählte nur Kiesel (~5 kW) |
-| E4 | **Der synchrone Radius ist kein Attraktor:** innen fällt ein Mond, außen wandert er weg; die frühere Alternative „Kiesel auf 34,5 km“ gibt es nicht (0,99 Hill-Radien, nicht gebunden) | Die Gezeitenrichtung außen war vertauscht |
-| E5 | **Kiesel kam von einer Nachbarbahn (ko-orbital)**, vor weniger als ~10⁵ Jahren; er wird an der Roche-Grenze ein Ring | Drei verschiedene Herkunftsgeschichten standen im Text (Gürtel, ko-orbital, Sternbegegnung); aus dem Gürtel käme er mit ~440 m/s, eine Sternbegegnung in 10⁵ Jahren hat 1 : 40 000 |
-| E6 | **Glutstein wird von der Sonne geknetet:** ~41 m Sonnenflut, echte Gezeitenheizung | Dort stand „1,6·10⁷-mal schwächer, 9 mm“ – derselbe Fehler wie bei der Flut |
-| E7 | **Der nächste Stern steht bei 9,5·10¹¹ m** (Wert aus 13.29): 37 Lichttage, 120 Jahre mit 250 m/s, +4,2 mag, nur ~12 Sterne heller als +6 – **ein leerer, stiller Himmel ohne Milchstraße** | Drei Abschnitte rechneten mit drei verschiedenen Strecken; Frage 53 mit irdischem c („3,4 Lichtsekunden“) |
-| E8 | **Fusion braucht 6,4·10¹⁴ J/kg**, nicht 8·10¹³ (das ist Kernspaltung). Mit echtem c reichten 0,29 Sonnenmassen – die Anomalie hängt dann an der Zündung (Coulomb-Barriere), nicht an der Menge; mit c = 300 km/s braucht es ~3·10⁵ | Zahl und Begründung in 13.20 |
-| E9 | **Der Glutkörper:** ~20 km Körper unter einer leuchtenden Schale bis 24,4 km, 2,4 % Emissionsgrad; die Schale bleibt wegen des Linienspektrums, nicht weil ein heißer Körper sich auflöste (die Bindung ist jetzt größer als die Wärme) | 13.20 stand noch auf der alten 12-km-Sonne |
-| E10 | **Regel R7: m/M ≲ 2,4·10⁻³** (Salzlauf 2,35·10⁻³ ist der schwerste erlaubte) | Salzlauf brach die eigene Regel 0,002 |
-| E11 | **Die Kleinplaneten (0,6–2 km) sind nicht rund** | Sie liegen unter der eigenen Kartoffelgrenze für Eis (3 km) |
-| E12 | **Die Flut kommt alle 10 Minuten** (Hochwasser alle 9,96 min, zweimal je Sonnenlauf), nicht „zweimal alle 10 Minuten“ | Halbtägige Gezeit eines 19,9-min-Tages |
-| E13 | **Schall nach dem Code:** 116·√(T/288) → Glutstein 153, Dünenkamm 97, Dämmer 65 m/s | `sound.ts`; der Plan hatte 159/100 und ältere 200/122 |
-
-**Was sonst korrigiert wurde (Auswahl):**
-- **Nachzüge der ×100-Sonne und der Ringfels-Masse:**
-  - Ringfels: Hill 220 km, Einfluss 197 km, Flucht 272 m/s.
-  - Dämmer: 0,666 r_H, 5,9 h.
-  - Ringfels-Monde: 6,7 / 10,5 / 15,0 min (nicht Stunden).
-  - Frostlinie 1 366 km; Licht zu Grünhafen 1,59 s; Schwarzschild-Radius der Sonne 7,5 m.
-  - Energie: überall 0,20 % statt 0,26 %, Hawking 0,24 g mit ~10⁻⁹ s.
-  - Die Tabellen in Abschnitt 3 (Groß- und Kopernikus-Werte, Flugkosten).
-- **Flugkosten (spielrelevant):**
-  - Von Boden zu Boden: Glutstein 705, Dünenkamm 646, Frostkern 646, Ringfels 761, Salzlauf 859 m/s (vorher 556–602).
-  - Grünhafen–Dünenkamm hin und zurück kostet ~1 290 m/s. Die Flugzeiten bleiben.
-- **Rechenfehler:**
-  - Zeiten: 26 400 Sonnenläufe je Erdjahr (nicht „Millionen“); 10 Mio lokale Jahre = 1 130 Erdjahre (nicht 3,1).
-  - Polartag 30 min (nicht 15); Mittagshöhe springt bis 39°.
-  - Salzlaufs Meeresgrund ~380 bar (nicht 155); 100 m Tiefe auf Grünhafen 10 bar und ~180 °C.
-  - 0,3 bar Luft ≈ 1,1 m Gestein (nicht 3 m); Ejekta ~13 m (nicht 34 m).
-  - Kiesels Schatten 143 m/s, Totalität 3,1 s, nur bis ±22,5° Breite.
-  - TeF₆ sublimiert bei 234 K.
-  - Bildungswärme nach 10⁵ Jahren 1,4 W/m² (∝ t^−½, nicht ∝ 1/t).
-- **Alte Bodentemperaturen** (Glutstein 800 K, Dünenkamm 300 K) in 13.11–13.13 und 13.17 auf 500/200 K gezogen. Damit gilt eine einzige Luft (222 u) für alle Körper; der Befund „Fraktionierung“ bleibt nur Welt.
-- **Code:** Der Kommentar in `standard.ts` zu Ringfels sagte noch „doppelte Masse, Hill 237 km“; berichtigt. Die Spieldaten selbst sind unverändert.
-
-**Offen** (nicht entschieden oder nicht gerechnet):
-1. **Dämmer bei 0,666 r_H** liegt an der Stabilitätsgrenze rückläufiger Monde. Die n-Körper-Prüfung lief noch mit der falschen Ringfels-Masse und muss neu laufen.
-2. **E2 ist eine Weltannahme.** Ob die Wärmeflut von 0,3 bar Schwerluft die Sonnenflut ausgleichen kann, ist nicht gerechnet. Wenn nicht, muss die Kruste extrem steif sein (k₂/Q ≲ 10⁻¹²), oder die Rückwärtsdrehung ist jung.
-3. **13.17 setzt 0,72 W/m² Wärmestrom für alle Körper an.** Mit E3 ist das bei Grünhafen Radioaktivität *plus* Flut; die anderen Körper (außer Glutstein) bekämen dann eher ~0,5 W/m², ihre Kerntemperaturen sänken um ~30 %. Noch nicht nachgezogen.
-4. **Unsicher und darum stehen gelassen:**
-   - C₅F₁₂ bei 0,08 bar (262 K, eher ~245 K).
-   - Die Feuchte-Höhen in 13.12 (305 m verlangt ~31 % Feuchte, nicht „fast gesättigt“).
-   - Kalenderzahlen mit Rundungsabweichungen unter 0,5 %.
-5. **Der entschiedene Wasseranteil** (`landBias` −0,08) fehlt weiter in den Daten (13.31).
 
 <a id="relief"></a>
 ### 13.32 Was die Berge und die Tiefen begrenzt – und was darunter liegt (10. Dezember 2026)
