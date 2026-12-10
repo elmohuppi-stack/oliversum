@@ -685,7 +685,7 @@ Jede Stufe bekommt vor dem Bauen einen eigenen, kurzen Plan.
 | 56 | Was setzt die 0,20 % der Sonnenmasse um? | **bewusst offen** ([13.25](#modellgrenze)): Enge 1 (viele gleich gute Mechanismen), Reichweite 3 – nach der Regel der Enge wird hier *nicht* weiter gerechnet. Die **Zahl** (0,20 %) ist eng und steht. Zwei Kandidaten, die man *nennen* darf, ohne sie zu wählen: ein kleiner Akkretionsherd im Innern (Akkretion schafft 5,7 %) oder ein Tor. |
 | 57 | Bleibt Kiesel bei 29,3 km? | **beantwortet:** der Hill-Radius bleibt bei der Skalierung gleich (34,8 km, weil a ×4,642 und (m/M)^⅓ ×0,215 sich aufheben); gebaut ist Kiesel seit 0.6.59 bei **28,1 km** (11,5 km bei Groß), also 0,806 r_H, Umlauf 24,8 min ([13.23](#stand)) |
 | 58 | Wo steht der äußere Gesteinsplanet, und bekommt er einen Mond? | **beantwortet: 5,99 Mio km**, Δ 5,4 R_H, Periodenverhältnis 2,34 (die 2:1-Resonanz bei 5,40 Mio km bricht ein, geprüft). **Ringe** 3,6–6,2 R, **drei Monde** Perle / Muschel / Schaum ([13.23](#stand)) |
-| 59 | Woraus besteht die schwere Luft, nachdem die Fluorkohlenstoffe nicht halten ([O.8–O.11](#anhang-widersprueche))? | **entschieden (10. Dezember 2026, Spieler): anomalös stabiles Radon (ASR) und ein UV-schwacher Stern.** Begründung: Eine PFC-Luft speichert in ihren Molekülschwingungen mehr Wärme (c_p/R 22), als sie zum Entweichen braucht – sie strömt am Bondi-Radius ab (O.10). Außerdem macht sie den Planeten temperaturgleich: 12 K/km, keine Hebungswolken, kein Schnee (O.8, O.9). ASR ist einatomig (c_p/R 2,5): gebunden, steile trockene Abkühlung (60–105 K/km je nach O₂/N₂-Anteil), feuchte Abkühlung ~20–30 K/km, Wasser kondensiert beim Heben, Schall 134–159 m/s. **Die Anomalie ist ein einziges stabiles Nuklid (Rn-222)**; das Gas selbst entsteht gewöhnlich aus dem Zerfall von U-238 (260–580 ppm U, das zugleich 0,13–0,28 W/m² Wärme liefert). **Der Stern gibt kaum EUV**, damit die Oberschicht kalt bleibt (≤ ~85–110 K für Jahrmilliarden, O.11) – eine Entscheidung über sein ohnehin freies Spektrum (13.20). **Offen:** Mischung (O₂/N₂-Anteil → Abkühlung und Skalenhöhe), Luftdruck (0,3 bar oder mehr – steuert, ob feuchte Gipfel Schnee tragen), ob auch Rn-220/219 stabil sind, wie die Oberschicht sich kühlt, Salzlauf (Radon gefriert bei 202 K). **Ersetzt** Frage 43 (Perfluorkohlenstoffe) und die Fluor-Begründung aus 13.13/13.21; der Haupttext ist noch nicht umgeschrieben |
+| 59 | Woraus besteht die schwere Luft, nachdem die Fluorkohlenstoffe nicht halten ([O.8–O.11](#anhang-widersprueche))? | **entschieden (10. Dezember 2026, Spieler): anomalös stabiles Radon (ASR) und ein UV-schwacher Stern.** Begründung: Eine PFC-Luft speichert in ihren Molekülschwingungen mehr Wärme (c_p/R 22), als sie zum Entweichen braucht – sie strömt am Bondi-Radius ab (O.10). Außerdem macht sie den Planeten temperaturgleich: 12 K/km, keine Hebungswolken, kein Schnee (O.8, O.9). ASR ist einatomig (c_p/R 2,5): gebunden, steile trockene Abkühlung (60–105 K/km je nach O₂/N₂-Anteil), feuchte Abkühlung ~20–30 K/km, Wasser kondensiert beim Heben, Schall 134–159 m/s. **Die Anomalie ist ein einziges stabiles Nuklid (Rn-222)**; das Gas selbst entsteht gewöhnlich aus dem Zerfall von U-238 (260–580 ppm U, das zugleich 0,13–0,28 W/m² Wärme liefert). **Der Stern gibt kaum EUV**, damit die Oberschicht kalt bleibt (≤ ~85–110 K für Jahrmilliarden, O.11) – eine Entscheidung über sein ohnehin freies Spektrum (13.20). **Mischung entschieden (10. Dezember 2026, Spieler): 1 bar, 20 % O₂, ~80 % ASR, nur Spuren N₂ u. a.** (Folgen in O.12: Schall 144 m/s, 80 K/km trocken, Schneegrenze 350–660 m bei 20–23 °C am Meer, Radon-Wolkendecke bei 2,3–3,1 km, Feuer brennt, O₂ ist ein Strom mit ~5 000 Jahren Verweilzeit, bei ~3 Mrd Jahren Systemalter liefert das Uran genau 0,72 W/m²). **Bewusst offen:** ob auch Rn-220/219 stabil sind (erst wenn es Folgen hat). **Offen:** Thorium-Anteil (Wärme), Systemalter (~3 Mrd a passt), wie die Oberschicht sich kühlt, Salzlauf (Radon gefriert bei 202 K). **Ersetzt** Frage 43 (Perfluorkohlenstoffe) und die Fluor-Begründung aus 13.13/13.21; der Haupttext ist noch nicht umgeschrieben |
 
 <a id="weltenbau"></a>
 ## 13. Weltenbau: Gesetze dieses Universums
@@ -4224,3 +4224,43 @@ Die Nachlieferung (225–495 kg/a) hält die Luft nur, wenn sie Milliarden Jahre
 **Entschieden (10. Dezember 2026, Frage 59): ASR und ein UV-schwacher Stern.**
 
 **Kurz:** ASR löst den Abfluss, bringt Höhenstufen, Schnee, Quellwolken, Regenschatten und polare Eiskappen zurück und erklärt Herkunft und Nachlieferung der Luft über das Uran, das der Plan für die Wärme ohnehin braucht. Offen bleibt der **Jeans-Verlust über Jahrmilliarden**: entweder eine sehr kalte Oberschicht (≤ 85–110 K, Sonne ohne EUV) als Entscheidung, oder ein mäßig größerer Grünhafen (R 11–15 km). Größere Planeten ohne ASR bringen die Temperaturgegensätze nicht zurück.
+
+#### O.12 Die gewählte Mischung: 1 bar, 20 % O₂, Rest ASR (10.12.2026)
+
+Vorschlag des Spielers (Frage 59): **1 bar, 20 % O₂, ~80 % ASR, nur Spuren von N₂ und anderen Gasen.** Ob auch Rn-220/219 stabil sind, bleibt bewusst offen, bis es eine wichtige Folge hat. Skript und Ausgabe: `pruefung/o12/mischung.py`, `pruefung/o12/ergebnis.txt`. Die Diffusion von O₂ in Rn ist **geschätzt** (Chapman–Enskog, σ₁₂ = 0,36 nm), ebenso die Oberschicht (150 K) und die Flammentemperatur.
+
+**1. Die Luft.** M = 184 u, c_p/R = 2,71, γ = 1,59. **Schall 144 m/s** (288 K) bzw. 146 m/s (296 K). Trockene Abkühlung **80 K/km**. Skalenhöhe 1 327 m (Code heute 1 099). λ = 4,8, gebunden mit Faktor 1,8. **Dichte am Boden 7,7 kg/m³** (6,4× Erde; der Plan hatte 2,78). O₂-Partialdruck **20 kPa**, wie auf Meereshöhe der Erde.
+
+**2. Die Höhenleiter bei 1 bar** – der Wunsch „warmes Meer und Schnee auf den Gipfeln“ geht auf:
+
+| Meer | Feuchte | Wolkenbasis | 0 °C | 550 m | 724 m | ASR fällt aus ab |
+|---|---|---|---|---|---|---|
+| 15 °C | 80 % | 50 m | 344 m | −8 °C | −15 °C | 2,3 km |
+| **20 °C** | 80 % | 54 m | **524 m** | −1 °C | **−7 °C** | 2,8 km |
+| 20 °C | 50 % | 160 m | 356 m | −7 °C | −14 °C | 2,4 km |
+| **23 °C** | 80 % | 54 m | **658 m** | +3 °C | **−2 °C** | 3,1 km |
+| 23 °C | 50 % | 164 m | 450 m | −3 °C | −10 °C | 2,6 km |
+
+- **Bei 20–23 °C am Meer liegt die Schneegrenze bei 350–660 m**, die Gipfel (724 m) sind verschneit, trockene Ketten tiefer hinab.
+- **Neu: Das Hauptgas selbst kondensiert.** Radon siedet bei 211 K. Bei 0,8 bar Partialdruck erreicht die Adiabate seinen Taupunkt schon in **2,3–3,1 km Höhe**. Darüber liegt eine **Radon-Wolkendecke**, aus der Radon-Schnee fällt und auf dem Weg nach unten wieder verdampft. Oberhalb folgt die Temperatur der Sättigungslinie (dT/dz ≈ −M g T/L ≈ −24 K/km). Radon gefriert bei 202 K, dort wird aus Tropfen Reif. **Das ist die Wolkendecke aus dem Hauptgas, die der Plan mit C₄F₁₀ wollte – jetzt physikalisch begründet**, und zugleich eine Kältefalle: Sie hält die Oberschicht kalt (gut für Frage 59).
+
+**3. Uran und Wärme: 1 bar passt genau zur Wärme, die der Plan braucht.** Für 1 bar ASR (5·10¹² kg Rn) braucht es heute:
+
+| Systemalter | Uran heute | Wärme daraus (Kette bis Rn) |
+|---|---|---|
+| 2,0 Mrd a | 2 480 ppm | 1,21 W/m² |
+| 2,5 Mrd a | 1 900 ppm | 0,93 W/m² |
+| **3,0 Mrd a** | **1 520 ppm** | **0,74 W/m²** |
+| 4,6 Mrd a | 870 ppm | 0,42 W/m² |
+
+Bei einem Systemalter von ~3 Mrd Jahren (13.28 schlägt 2–3 Mrd vor) liefert **dasselbe Uran, das die Luft gemacht hat, genau die 0,72 W/m²** aus 13.15. Luftmenge, Wärmefluss und Alter hängen damit an einer Zahl. **Neue Stellschraube:** Thorium. Bei irdischem Th/U (~4) käme ~2,5-mal so viel Wärme dazu. Die Wolke muss also **thoriumarm** sein, oder der Wärmefluss wird 2–3 W/m². Das ist zu entscheiden.
+
+**4. Pol und Äquator bei 1 bar.** Die Luft fasst 1,25 MJ/(m²·K) und koppelt fühlbar mit 7 W/(m²·K) an den Boden. Landböden am Pol sind bis ~12 K (feucht) bzw. ~30 K (Fels) kälter als am Äquator (obere Schätzung). Die freie Luft bleibt ≤ 1–2 K. Zusammen mit der steilen Abkühlung reicht das für **polare Eiskappen auf Land und Hochlagen**.
+
+**5. Sauerstoff ist ein Strom, kein Vorrat.** O₂ ist leicht (λ_O₂ ≈ 0,7) und entweicht diffusionsbegrenzt: ~2·10⁻⁹ kg/(m²·s). Die O₂-Säule (355 kg/m²) reicht **~5 000 Jahre**. Die Photosynthese muss netto **~70 g O₂/(m²·a)** nachliefern. Das passt zu 13.4 (O₂ als Fluss, 10³–10⁴ Jahre Verweilzeit). **Folge:** Jedes entweichende O₂ lässt seinen Kohlenstoff reduziert zurück, ~27 g C/(m²·a) – rund hundertmal die Kohlenstoffablagerung der Erde. **Es entstehen Kohle- und Öllager.** 13.37 („kein fossiler Vorrat“) dreht sich damit um.
+
+**6. Feuer brennt wieder – und heißer.** 20 kPa O₂ sind irdisch. Der Verdünner Radon trägt aber je Molekül weniger Wärme als N₂ (2,5 statt 3,5 k), die Flammen werden also **heißer** und brennen leichter als auf der Erde (geschätzt einige hundert K mehr). **13.37 („Es gibt kein Feuer“) und die Folgerungen daraus fallen:** kein Ruß, keine Industrie ohne Verbrennung, Ökologie ohne Absicht. Dafür ist der Widerspruch „Warmblüter bei 4,5 kPa O₂“ (O.7 Punkt 5) gelöst.
+
+**7. Für irdische Besucher:** 0,8 bar Radon betäuben. Xenon wirkt schon ab ~0,7 bar, Radon ist fettlöslicher (Schätzung). Die Bewohner sind angepasst. Wer landet, braucht eine Maske – nicht wegen Gift oder Strahlung, sondern wegen Narkose.
+
+**8. Was im Code folgt** (noch nicht gebaut): `sound.ts` (M 184, γ 1,59 → 144 m/s), die Abkühlung (80 K/km trocken, feucht flacher – im einfachsten Fall ein Mittelwert ~40–50 K/km), `scaleHeight` (1 327 m bei Kopernikus statt 1 099, also 543 statt 450 bei Groß), `p0` 100 000, die Wolkenhöhen (Wasser ab ~50–150 m, **Radon-Decke bei ~2,5–3 km**), der Breitenterm `latFactor` (für die Luft ≤ 1–2 K; die Unterschiede liegen am Boden), und die Dichte: Sie ist 2,8× so groß wie bisher angenommen. Weil das Flugmodell mit dem handgesetzten `drag` rechnet, ist das eine Entscheidung (ändern oder als „gefühlt richtig“ lassen).

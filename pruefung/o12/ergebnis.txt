@@ -1,0 +1,34 @@
+=== 0.3 bar, ASR 80 % + O2 20 % ===
+  M 184.0 u, c_p/R 2.71, γ 1.586, Schall 144 m/s (288 K), 146 m/s (296 K)
+  Γ trocken 80 K/km, Skalenhöhe 1327 m (Code heute 1 099), λ 4.79, gebunden 1.77×
+  Dichte am Boden 2.31 kg/m³ (Plan bisher 2,78; Erde 1,2), O2-Partialdruck 6 kPa (Erde 21)
+    Meer 15 °C, Feuchte 80 %: Wolkenbasis 50 m, 0 °C bei 586 m, 550 m +1 °C, 724 m -2 °C, ASR fällt aus ab 5486 m
+    Meer 15 °C, Feuchte 50 %: Wolkenbasis 154 m, 0 °C bei 272 m, 550 m -6 °C, 724 m -9 °C, ASR fällt aus ab 3962 m
+    Meer 20 °C, Feuchte 80 %: Wolkenbasis 54 m, 0 °C bei 940 m, 550 m +7 °C, 724 m +4 °C
+    Meer 20 °C, Feuchte 50 %: Wolkenbasis 160 m, 0 °C bei 512 m, 550 m -1 °C, 724 m -4 °C, ASR fällt aus ab 5082 m
+    Meer 23 °C, Feuchte 80 %: Wolkenbasis 54 m, 0 °C bei 1212 m, 550 m +10 °C, 724 m +7 °C
+    Meer 23 °C, Feuchte 50 %: Wolkenbasis 164 m, 0 °C bei 684 m, 550 m +3 °C, 724 m -1 °C
+    Alter 2.0 Mrd a: U heute   743 ppm, Wärme 0.36 W/m² (Plan: 0,72)
+    Alter 2.5 Mrd a: U heute   571 ppm, Wärme 0.28 W/m² (Plan: 0,72)
+    Alter 3.0 Mrd a: U heute   456 ppm, Wärme 0.22 W/m² (Plan: 0,72)
+    Alter 4.6 Mrd a: U heute   260 ppm, Wärme 0.13 W/m² (Plan: 0,72)
+  Säule 0.37 MJ/(m²K); Boden-Luft fühlbar 2.1 W/(m²K); Boden Äquator–Pol: Fels ≈ 60 K, feucht ≈ 15 K (obere Schätzung)
+  O2-Verlust (diffusionsbegrenzt, b ≈ 2.2e+20 /m/s): 2.3e-09 kg/(m² s) -> O2-Säule 106 kg/m² reicht 1450 Jahre; Nachschub 73 g O2/(m² a)
+
+=== 1.0 bar, ASR 80 % + O2 20 % ===
+  M 184.0 u, c_p/R 2.71, γ 1.586, Schall 144 m/s (288 K), 146 m/s (296 K)
+  Γ trocken 80 K/km, Skalenhöhe 1327 m (Code heute 1 099), λ 4.79, gebunden 1.77×
+  Dichte am Boden 7.68 kg/m³ (Plan bisher 2,78; Erde 1,2), O2-Partialdruck 20 kPa (Erde 21)
+    Meer 15 °C, Feuchte 80 %: Wolkenbasis 50 m, 0 °C bei 344 m, 550 m -8 °C, 724 m -15 °C, ASR fällt aus ab 2340 m
+    Meer 15 °C, Feuchte 50 %: Wolkenbasis 154 m, 0 °C bei 222 m, 550 m -14 °C, 724 m -22 °C, ASR fällt aus ab 2062 m
+    Meer 20 °C, Feuchte 80 %: Wolkenbasis 54 m, 0 °C bei 524 m, 550 m -1 °C, 724 m -7 °C, ASR fällt aus ab 2772 m
+    Meer 20 °C, Feuchte 50 %: Wolkenbasis 160 m, 0 °C bei 356 m, 550 m -7 °C, 724 m -14 °C, ASR fällt aus ab 2370 m
+    Meer 23 °C, Feuchte 80 %: Wolkenbasis 54 m, 0 °C bei 658 m, 550 m +3 °C, 724 m -2 °C, ASR fällt aus ab 3112 m
+    Meer 23 °C, Feuchte 50 %: Wolkenbasis 164 m, 0 °C bei 450 m, 550 m -3 °C, 724 m -10 °C, ASR fällt aus ab 2592 m
+    Alter 2.0 Mrd a: U heute  2478 ppm, Wärme 1.21 W/m² (Plan: 0,72)
+    Alter 2.5 Mrd a: U heute  1902 ppm, Wärme 0.93 W/m² (Plan: 0,72)
+    Alter 3.0 Mrd a: U heute  1521 ppm, Wärme 0.74 W/m² (Plan: 0,72)
+    Alter 4.6 Mrd a: U heute   866 ppm, Wärme 0.42 W/m² (Plan: 0,72)
+  Säule 1.25 MJ/(m²K); Boden-Luft fühlbar 7.0 W/(m²K); Boden Äquator–Pol: Fels ≈ 30 K, feucht ≈ 12 K (obere Schätzung)
+  O2-Verlust (diffusionsbegrenzt, b ≈ 2.2e+20 /m/s): 2.3e-09 kg/(m² s) -> O2-Säule 355 kg/m² reicht 4834 Jahre; Nachschub 73 g O2/(m² a)
+
