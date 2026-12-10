@@ -129,8 +129,8 @@ E = Enge, R = Reichweite, P = E × R. Stufe nach 1.2. „Quelle“ nennt, wo der
 
 | ID | Wert | E | R | P | Stufe | hängt an | wirkt auf | Quelle, Bemerkung |
 |---|---|---|---|---|---|---|---|---|
-| P1 | Wärmefluss 0,74 W/m² (Uran) + ? 0,23 (Sonnenflut) | 4 | 4 | 16 | B | F10, P2 | P3, P5, Vulkane | 13.15: ob die 0,23 dazukommen, ist offen |
-| P2 | Rückwärtsdrehung als Gleichgewicht: Sonnenflut im Fels gegen thermische Flut der Luft | 5 | 5 | 25 | **X** | F4, L2 | Tag 20 min, Gezeitenwärme, Klima, alles Zeitliche | ohne Gegenkraft hält die Sonnenflut die Drehung in **~390 Jahren** an. Die Gegenkraft war eine „Weltannahme“, nie gerechnet, und sie setzte eine IR-aktive Luft voraus. Radon ist IR-durchsichtig |
+| P1 | Wärmefluss 0,74 W/m² (Uran) + ? 0,23 (Sonnenflut; gerechnet: ≤ 0,03 im Gleichgewicht, 5.2) | 4 | 4 | 16 | B | F10, P2 | P3, P5, Vulkane | 13.15: ob die 0,23 dazukommen, ist offen |
+| P2 | Rückwärtsdrehung als Gleichgewicht: Sonnenflut im Fels gegen thermische Flut der Luft | 5 | 5 | 25 | **X** | F4, L2, Meer | Tag 20 min, Gezeitenwärme, Klima, alles Zeitliche | **gerechnet und blind geprüft am 10. Dezember 2026 (5.2): scheitert.** Die thermische Flut allein hielte die Drehung (Q ≈ 750), aber Meeresflut und Schwereflut der Luft bremsen 10–1 000× stärker: Drehung weg in 4–500 a. Frage 61, Entscheidung offen |
 | P3 | Kern flüssig, thermischer Dynamo, Magmaozean ab 1,5–3 km | 3 | 3 | 9 | B | P1 | Magnetfeld, Vulkane, Berge | 13.8, 13.15; Leitungsrechnung nach O.0 Punkt 4 zu prüfen |
 | P4 | Gezeiten 25,6 m alle 10 min (Sonne) | 5 | 3 | 15 | B | F1, F2, F4-Bahn | Küsten, Watt, Riffe | 13.8, `spin.test.ts` |
 | P5 | Strahlendosis | 3 | 3 | 9 | X | F10 | Leben, Menschen | mit dem stabilen Radon neu zu rechnen (keine Gammastrahler hinter Rn) |
@@ -167,7 +167,7 @@ Sortiert nach Priorität, bei Gleichstand nach Reichweite. „Nächster Schritt�
 | Rang | ID | Thema | P | Stufe heute | Nächster Schritt |
 |---|---|---|---|---|---|
 | – | F3 + F5 | ~~c und die Energie der Sonne~~ | 25 → 10 | X → B | **erledigt am 10. Dezember 2026:** Frage 55 entschieden (echtes c); die Sonne braucht 0,13 % ihrer Masse, die Zahl steht im Weltblatt |
-| 1 | P2 | **Rückwärtsdrehung** | 25 | X | die thermische Flut einer IR-durchsichtigen 1-bar-Luft rechnen (Absorption in Wolken, Wasserdampf, Boden). Hält sie nicht, dreht Grünhafen in Jahrhunderten nicht mehr rückwärts – das ist enger als alles in der Luftchemie |
+| 1 | P2 | **Rückwärtsdrehung** | 25 | X | gerechnet (5.2): das Gleichgewicht scheitert an der Meeresflut. **Frage 61 entscheiden** (gebundene Drehung, Bahnen weiter außen, Weltsetzung oder junge Drehung); danach P1, P4 (Neigung) und die Tageslängen der anderen Körper nachziehen |
 | 2 | L1 | **Haltezeit der Luft** | 25 | X | Strahlungsbilanz der Oberschicht: welches Spurengas kühlt bis ≤ 86 K bei welchem EUV-Fluss; Ergebnis in den Weltblatt-Test |
 | 3 | F7 | **Bahnstabilität** | 25 | B | lange N-Körper-Integration (mindestens 10⁶ Umläufe, mit einem symplektischen Integrator) und blinde Zweitprüfung der Hill-Abstände |
 | – | L2 | ~~Gaseigenschaften~~ | 25 | B → **A** | **erledigt am 10. Dezember 2026:** Radondaten belegt, blinde Zweitrechnung bestanden (Abschnitt 5). Zwei Befunde des Prüfers sind neu offen (Abschnitt 5): die Höhe der Tropopause aus der Strahlungsbilanz und die Radon-Reifkappen (L6) |
@@ -215,3 +215,50 @@ Sortiert nach Priorität, bei Gleichstand nach Reichweite. „Nächster Schritt�
 2. **Die Troposphäre ist eine Annahme.** Radon und O₂ sind im Infraroten durchsichtig, nur Wasser ist Treibhausgas. Die echte Tropopause folgt aus der Strahlungsbilanz und liegt vermutlich tiefer als die Radon-Decke; 2,87 km ist eher eine Obergrenze. Hängt an L1 und P2.
 3. **Radon-Reifkappen:** Jede Fläche unter ~207 K auf Meereshöhe (bei 0,8 bar Radon) friert Radon aus. Die Pole liegen bei ~292 K, also kein Problem heute; wichtig für Dämmer-artige Welten und Polnacht-Szenarien (L6).
 4. **Über der Decke** fällt die Temperatur nur noch ~8 K/km (Radon-Pseudoadiabate), 162 K bei 4,5 km – das Spiel folgt der Reifkurve, also passend.
+
+### 5.2 Rückwärtsdrehung (P2) – 10. Dezember 2026
+
+**Eigene Rechnung** (Skript im Arbeitsordner, Zahlen aus dem Kopernikus-System: GM★ 3,364·10¹¹, a 476 km, n 1,765·10⁻³/s, Drehung −30 min, Sonnentag 19,9 min):
+
+- Gesteinsflut: Drehmoment 2,25·10¹⁵ · k₂/Q N·m; elastisches k₂ = 1,1·10⁻³. Bei k₂/Q 10⁻⁵ hält sie die Drehung in ~390 a an (blind: ~710 a mit C = 0,4 MR²).
+- Thermische Flut: δp₂ = g·Q₂/(c_p·T·σ) mit Q₂ 10–65 W/m² → 0,3–1,7 Pa, Drehmoment 0,6–3,8·10⁹ N·m. Gleichgewicht am 20-min-Tag bei k₂/Q ≈ 3·10⁻⁷ bis 2·10⁻⁶, also Q ≈ 600–4 000.
+
+**Blinde Zweitrechnung** (eigener Agent, nur Eingaben, eigener Wellenlöser): δp₂ 0,7–1,9 Pa, Drehmoment 1,7–4,6·10⁹ N·m, Gleichgewicht bei Q ≈ 750 (300–3 000), stabil bei konstantem Q, Wärme 0,033 W/m². **Stimmt mit der eigenen Rechnung im Faktor 1–2 überein.** Abweichung im Modell: Die Antwort ist hier eine innere Schwerewelle (σ weit über der Strahlungsdämpfung, unter Lamb- und Brunt-Frequenz), das Drehmoment hängt kaum von σ ab – die Leconte-Skalierung ∝ 1/σ gilt nicht.
+
+**Was die Zweitrechnung zusätzlich fand und was die Annahme kippt:**
+
+| Bremse | Drehmoment | Drehung weg in |
+|---|---|---|
+| Gesteinsflut, Q 100 | 2,3·10¹⁰ N·m | ~400–700 a |
+| **Meeresflut** (Gleichgewicht 9,6 m alle 10 min; Resonanztiefe 76–114 m, das Spielmeer ist im Mittel 86 m tief) | 3·10¹⁰ (2 km Tiefe) bis 3·10¹² N·m (86 m) – eigene Bodenreibungsrechnung ρC_dU³, blind 2·10⁸–2·10¹¹ | **4 a (86 m) bis 500 a (2 km)** |
+| **Schwereflut der Luft** (730 Pa, davon ~100 Pa phasenverschoben durch nach oben laufende Wellen) | ~2,5·10¹¹ N·m (nur blind gerechnet) | ~60 a |
+| thermische Flut (treibt zurück) | 2–4·10⁹ N·m | – |
+
+**Urteil:** Das Venus-Gleichgewicht ist für Grünhafen nicht haltbar. Die Ursache ist eng und nicht verhandelbar: Die Flut wächst mit n², und das Jahr ist 59 min lang (Fluthöhe ~80× die irdische Sonnenflut). **Mitbetroffen:** die Neigung (die Gezeiten treiben sie in 10³–10⁴ a weg; 157,5° ist kein Gleichgewicht), die Tageslängen der anderen Körper (Anhang: Glutstein in ~15 a gebunden), die Gezeitenwärme (P1). Entscheidung: Plan Frage 61.
+
+**Offene Fragen vor der Entscheidung (Frage 61).** Sortiert nach der Regel der Enge; die ersten fünf gelten für jeden Weg.
+
+*Für jeden Weg:*
+1. **Wie tief ist das Meer wirklich?** Im Code sind es im Mittel 86 m, nahe der Resonanz (76–114 m). Ein Meer von mehreren Kilometern bremst ~1 000-mal schwächer. Passt ein tiefes Meer zu 42 % Meeresfläche, zum Gelände und zur Wassermenge (13.31)? Das ist der größte einzelne Hebel.
+2. **Stimmt die Schwereflut der Luft?** 2,5·10¹¹ N·m sind nur blind gerechnet, die eigene Rechnung fehlt. Entscheidend ist, ob die Wellen oben entweichen oder ob eine Schicht (Radon-Decke, kalte Oberschicht) sie zurückwirft.
+3. **Magmaozean gegen ruhiges Gestein.** Das Uran gibt 0,74 W/m²; damit liegt die Schmelze bei 1,5–3 km (P3). Eine flüssige Schicht macht das Gestein weich (k₂/Q ≳ 10⁻⁴) und bremst 100-mal stärker als das Q ≈ 750, das das Gleichgewicht braucht. Beides zugleich geht nicht.
+4. **Wie verhält sich Gestein bei 10-min-Perioden?** Konstantes Q: Gleichgewicht stabil. Andrade: gerade so. Maxwell: instabil. Welches Modell gilt, ist offen.
+5. **Was muss die Drehung im Spiel leisten?** Tag und Nacht in 20 min, Coriolis-Bänder, Wetter, Sonnenuntergang – was davon ist Seele, was ist verzichtbar? Diese Antwort entscheidet zwischen den Wegen mehr als jede Rechnung.
+
+*Folgen, die mit jedem Weg nachzurechnen sind:*
+6. **Neigung:** 22,5° (157,5°) ist kein Gleichgewicht; die Gezeiten drehen sie in 10³–10⁴ a weg. Wohin, und was heißt das für die Jahreszeiten?
+7. **Kiesel:** Die starke Flut im Meer verschiebt auch seine Bahn. Wie schnell wandert er, und wohin (Absturz oder Flucht)?
+8. **Die anderen Körper:** Glutstein ist in ~15 a gebunden, Dünenkamm in ~3·10⁴ a. Die Tageslängen im Code passen nicht zum Alter; welche Körper drehen gebunden?
+
+*Weg (a), gebundene Drehung:*
+9. **Friert die Luft aus?** Radon reift unter ~207 K aus. Bleibt die Nachtseite einer gebundenen Welt mit 1 bar wärmer als das, oder sammelt sich die Luft als Eis auf der Nachtseite (Kollaps)?
+10. Klima am Terminator, Wind von der Tag- zur Nachtseite, wo Leben und Basis liegen; was bleibt vom Tageslauf im Spiel?
+
+*Weg (b), Bahnen weiter außen:*
+11. **Um wie viel?** Das hängt an den Fragen 1–4: von ×5,6 (Meer 2 km tief) bis ×10 (86 m). Daraus folgen das Jahr (15–30 h), die Leuchtkraft (∝ a²) und der Sonnenanteil (F5: 0,13 % → 4–12 %).
+12. Bahnstabilität (F7), Hill-Radien, Monde, Ringfels und Gürtel neu; Δv und Flugzeiten; die Größe der Sonne am Himmel.
+
+*Weg (c), Weltsetzung, und Weg (d), junge Drehung:*
+13. Welche Setzung hielte die Drehung, und was kostet sie an anderer Stelle (Regel 3 im Plan: Anomalien nur mit Erklärung)?
+14. Wie jung müsste die Drehung sein (Jahre bis Jahrhunderte), und wie verträgt sich das mit 3 Mrd Jahren Leben, Klima und Geologie?
+
