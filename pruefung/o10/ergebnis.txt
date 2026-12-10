@@ -1,0 +1,52 @@
+M = 222.4 u, GM = 3.956e+08 m³/s², Bindung an der Oberfläche GM/R = 6.229e+04 J/kg
+
+=== 1. Statische Adiabate nach außen (Enthalpie + Lage = const) ===
+    r/R     Höhe       T          p      p/p0      g        H  λ lokal   Weglänge
+   1.00    0.0 km  288.0K  30000.00Pa  1.00e+00   9.81   1.10km     5.79   7.0e-08m
+   1.25    1.6 km  272.7K   9132.06Pa  3.04e-01   6.28   1.62km     4.89   2.2e-07m
+   1.50    3.2 km  262.3K   3980.18Pa  1.33e-01   4.36   2.25km     4.24   4.8e-07m
+   2.00    6.3 km  248.9K   1342.47Pa  4.47e-02   2.45   3.79km     3.35   1.4e-06m
+   2.50    9.5 km  240.7K    679.62Pa  2.27e-02   1.57   5.73km     2.77   2.6e-06m
+   3.00   12.7 km  235.2K    426.07Pa  1.42e-02   1.09   8.07km     2.36   4.1e-06m
+   3.60   16.5 km  230.5K    286.24Pa  9.54e-03   0.76  11.38km     2.01   5.9e-06m
+   5.00   25.4 km  223.9K    161.75Pa  5.39e-03   0.39  21.33km     1.49   1.0e-05m
+  10.00   57.1 km  215.2K     75.69Pa  2.52e-03   0.10  81.99km     0.77   2.1e-05m
+  20.00  120.7 km  210.7K     51.18Pa  1.71e-03   0.02 321.20km     0.40   3.0e-05m
+  50.00  311.1 km  208.1K     40.31Pa  1.34e-03   0.00 1981.99km     0.16   3.8e-05m
+  Wärmeinhalt am Boden c_p·T = 2.38e+05 J/kg, davon bis T∞ nutzbar 6.23e+04; Bindung GM/R = 6.23e+04 J/kg
+  -> eine ruhende Adiabate kühlt bis ins Unendliche nur auf T∞ ≈ 206 K ab; Druck dort ≈ 39.2 Pa (> 0)
+     Eine Hülle mit Restdruck im Unendlichen kann nicht ruhen: sie strömt ab (Parker 1958).
+
+=== 2. Gebunden oder nicht: λ_Boden gegen c_p/k ===
+  Grünhafen-Luft (PFC)   288 K: λ =     5.8, c_p/k =  22.1 -> adiabatisch NICHT gebunden
+  Xenon                  288 K: λ =     3.4, c_p/k =   2.5 -> adiabatisch gebunden
+  Xenon                  170 K: λ =     5.8, c_p/k =   2.5 -> adiabatisch gebunden
+  Radon                  288 K: λ =     5.8, c_p/k =   2.5 -> adiabatisch gebunden
+  N2 auf der Erde        288 K: λ =   730.8, c_p/k =   3.5 -> adiabatisch gebunden
+  Für die PFC-Luft müsste GM/R ≥ ~c_p·T = 2.38e+05 J/kg sein: 3.8× heute
+    gleiche Dichte (g ∝ R): R ×1.95 = 12.4 km, g = 19.2 m/s²
+    gleiches g (Dichte ∝ 1/R): R ×3.82 = 24.3 km, Dichte 1447 kg/m³
+
+=== 3. Bondi-Radius, Parker-Wind, Lebensdauer ===
+  T = 288 K: isotherme Schallgeschw. 103.8 m/s, Bondi-/Schallradius GM/(2c²) =  18.4 km = 2.89 R
+  T = 250 K: isotherme Schallgeschw.  96.7 m/s, Bondi-/Schallradius GM/(2c²) =  21.2 km = 3.33 R
+  T = 235 K: isotherme Schallgeschw.  93.7 m/s, Bondi-/Schallradius GM/(2c²) =  22.5 km = 3.55 R
+  T = 200 K: isotherme Schallgeschw.  86.5 m/s, Bondi-/Schallradius GM/(2c²) =  26.5 km = 4.17 R
+  T = 150 K: isotherme Schallgeschw.  74.9 m/s, Bondi-/Schallradius GM/(2c²) =  35.3 km = 5.55 R
+  Tropopause nach O.9: 10,5–16 km über dem Boden = 2,7–3,5 R  -> sie liegt am Bondi-Radius, nicht weit darunter.
+  Masse der Luft: 1.55e+12 kg
+  Parker isotherm ab 10.5 km (240 K, 579 Pa, λ_Basis 2.62): 1.2e+10 kg/s -> Luft weg in 127 s
+  Parker isotherm ab 16.0 km (235 K, 300 Pa, λ_Basis 2.01): 1.2e+10 kg/s -> Luft weg in 127 s
+  Energiegrenze: absorbierte Sonne gesamt 1.98e+11 W; Heben kostet GM/R = 6.23e+04 J/kg
+    Anteil   1e+00 der Sonne treibt den Wind: 3.2e+06 kg/s -> Luft weg in        5.7 Erdtagen =      0.02 Erdjahren
+    Anteil   1e-01 der Sonne treibt den Wind: 3.2e+05 kg/s -> Luft weg in       56.5 Erdtagen =      0.15 Erdjahren
+    Anteil   1e-02 der Sonne treibt den Wind: 3.2e+04 kg/s -> Luft weg in      565.3 Erdtagen =      1.55 Erdjahren
+    Anteil   1e-03 der Sonne treibt den Wind: 3.2e+03 kg/s -> Luft weg in     5653.5 Erdtagen =     15.48 Erdjahren
+    Anteil   1e-04 der Sonne treibt den Wind: 3.2e+02 kg/s -> Luft weg in    56534.9 Erdtagen =    154.77 Erdjahren
+  Vergleich Vulkane der Erde: ~10⁴ kg/s Gas (CO2+H2O, Größenordnung)
+  Ṁ = 4e+06 kg/s: Gas wird stoßfrei erst bei r ≈ 8.65e+06 km  (Hill-Radius Grünhafens 34,8 km)
+  Ṁ = 4e+04 kg/s: Gas wird stoßfrei erst bei r ≈ 8.65e+04 km  (Hill-Radius Grünhafens 34,8 km)
+  Ṁ = 4e+02 kg/s: Gas wird stoßfrei erst bei r ≈ 865 km  (Hill-Radius Grünhafens 34,8 km)
+
+=== 4. Plan 13.12 Punkt 7: „Exobase bei 24 km = 3,8 R“ ===
+  bei r = 24.0 km (statische Adiabate): 229 K, 260.1 Pa, freie Weglänge 6.5e-06 m gegen Skalenhöhe 12 km -> dicht, keine Exobase

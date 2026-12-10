@@ -1,0 +1,54 @@
+=== 1. Die Luft mit ASR (288 K, 0,3 bar) ===
+Mischung                              M  c_p/R      γ  Schall  Γ trocken       H     λ   gebunden?
+reines ASR                        222.0   2.50  1.667    134      105 K/km   1100m   5.8      ja (2.3×)
+ASR 85 % + O2 15 %                193.5   2.65  1.605    141       86 K/km   1261m   5.0      ja (1.9×)
+ASR 70 % + O2 15 % + N2 15 %      164.4   2.80  1.554    150       69 K/km   1485m   4.3      ja (1.5×)
+ASR 60 % + O2 15 % + N2 25 %      145.0   2.90  1.525    159       59 K/km   1683m   3.8      ja (1.3×)
+  zum Vergleich PFC (O.8): 222 u, c_p/R 22,1, γ 1,047, 106 m/s, 12 K/km, λ 5,8 – nicht gebunden (0,26×)
+
+=== 2. Höhenleiter mit ASR (Boden 288 K und 296 K, 80 % Feuchte; g ∝ 1/r²) ===
+  ASR 85 % + O2 15 %, 288 K: Wasserwolken ab 48 m, Frostgrenze (0 °C) 546 m, ASR kondensiert ab 4836 m; Deckel bei 151 K, 2.0 kPa
+     Gipfel 550 m: 273 K, 724 m: 270 K, 955 m: 266 K
+  ASR 85 % + O2 15 %, 296 K: Wasserwolken ab 50 m, Frostgrenze (0 °C) 1140 m; Deckel bei 193 K, 1.9 kPa
+     Gipfel 550 m: 283 K, 724 m: 280 K, 955 m: 276 K
+  ASR 70 % + O2 15 % + N2 15 %, 288 K: Wasserwolken ab 60 m, Frostgrenze (0 °C) 664 m; Deckel bei 169 K, 2.4 kPa
+     Gipfel 550 m: 275 K, 724 m: 272 K, 955 m: 269 K
+  ASR 70 % + O2 15 % + N2 15 %, 296 K: Wasserwolken ab 64 m, Frostgrenze (0 °C) 1392 m; Deckel bei 230 K, 3.1 kPa
+     Gipfel 550 m: 284 K, 724 m: 282 K, 955 m: 279 K
+  ASR 60 % + O2 15 % + N2 25 %, 288 K: Wasserwolken ab 70 m, Frostgrenze (0 °C) 772 m; Deckel bei 197 K, 3.6 kPa
+     Gipfel 550 m: 276 K, 724 m: 274 K, 955 m: 271 K
+  ASR 60 % + O2 15 % + N2 25 %, 296 K: Wasserwolken ab 76 m, Frostgrenze (0 °C) 1636 m; Deckel bei 243 K, 4.2 kPa
+     Gipfel 550 m: 285 K, 724 m: 283 K, 955 m: 280 K
+  ASR-Gefrierpunkt 202 K: am Deckel fällt Radon als Schnee/Reif, wenn es dort unter 202 K ist.
+  Wasser kondensiert beim Heben (L/RT ≈ 19 ≫ c_p/R ≈ 2,6–2,9): Quellwolken, Regen, Regenschatten, Gewitter möglich.
+
+=== 3. Pol–Äquator mit ASR ===
+  ASR 85 % + O2 15 %: Säule 0.35 MJ/(m²K), Strahlungszeit 18 h, L_D ≈ 7946 m, ΔT Luft ≈ 0.5–1.6 K; Boden–Luft fühlbar nur 2.1 W/(m²K)
+     nackter Fels: Boden Äquator–Pol ≈ 60 K (obere Schätzung, gleichförmige Luft)
+     feuchter Boden: Boden Äquator–Pol ≈ 15 K (obere Schätzung, gleichförmige Luft)
+  ASR 60 % + O2 15 % + N2 25 %: Säule 0.51 MJ/(m²K), Strahlungszeit 26 h, L_D ≈ 8774 m, ΔT Luft ≈ 0.4–1.2 K; Boden–Luft fühlbar nur 2.3 W/(m²K)
+     nackter Fels: Boden Äquator–Pol ≈ 58 K (obere Schätzung, gleichförmige Luft)
+     feuchter Boden: Boden Äquator–Pol ≈ 14 K (obere Schätzung, gleichförmige Luft)
+
+=== 4. Hält ASR? Jeans-Verlust an der Exobase ===
+  Haltezeit    1 Mio a: Exobase (bei ~1,15 R) muss kälter als 192 K sein (λ_exo ≥ 7.5)
+  Haltezeit  100 Mio a: Exobase (bei ~1,15 R) muss kälter als 112 K sein (λ_exo ≥ 12.8)
+  Haltezeit  2,5 Mrd a: Exobase (bei ~1,15 R) muss kälter als 87 K sein (λ_exo ≥ 16.4)
+  Haltezeit  4,6 Mrd a: Exobase (bei ~1,15 R) muss kälter als 84 K sein (λ_exo ≥ 17.0)
+  Radon ist einatomig und strahlt im Infraroten nicht: die Oberschicht kühlen nur Spuren (CO2, H2O, O3).
+  Mit Erd-EUV (~1e-3 W/m²) und schlechter Wärmeleitung würde sie heiß (O.0 Punkt 2) -> das Sonnenspektrum ist die Stellschraube.
+
+=== 5. Woher das ASR kommt: Uran-238 zerfällt über Rn-222 – und hört dort auf ===
+  Alter 2.5 Mrd a: zerfallen 32 % des Urans; für die ganze Luft braucht es heute 3.42e+12 kg U = 576 ppm des Planeten
+     Wärme daraus (Kette bis Rn): 0.28 W/m²  (Plan braucht 0,72; O.0 Punkt 4 fand bei Erdgehalt 4e-5)
+     Nachlieferung heute: 495 kg/a = 1.6e-05 kg/s; erlaubter Verlust für Gleichgewicht: dieselbe Zahl
+  Alter 4.6 Mrd a: zerfallen 51 % des Urans; für die ganze Luft braucht es heute 1.56e+12 kg U = 262 ppm des Planeten
+     Wärme daraus (Kette bis Rn): 0.13 W/m²  (Plan braucht 0,72; O.0 Punkt 4 fand bei Erdgehalt 4e-5)
+     Nachlieferung heute: 225 kg/a = 7.1e-06 kg/s; erlaubter Verlust für Gleichgewicht: dieselbe Zahl
+  Erde zum Vergleich: ~0,02 ppm U im ganzen Körper, ~2,7 ppm in der Kruste.
+
+=== 6. Vergleich: Größe „Ein kleines bisschen größer“ (26 km, g 9,81, PFC-Luft) ===
+  R = 26.0 km, Dichte 1350 kg/m³ (Eis/Schnee-Dichte), GM/R ×4.09, λ_Boden = 23.7
+  PFC adiabatisch gebunden? λ 23.7 gegen c_p/k 22,1 -> ja, knapp
+  Abkühlung bleibt 12 K/km (sie hängt an c_p, nicht an der Größe): kein Schnee, keine Höhenstufen;
+  Weg Äquator–Pol ×4.1 (2,3 h bei 5 m/s), Drehung ×2.02 langsamer: Pol–Äquator weiter klein bis mäßig.

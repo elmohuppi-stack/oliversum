@@ -4082,3 +4082,127 @@ Daraus folgt eine andere Wolkenwelt als auf der Erde:
 **6. Nebenbefund: Salzlauf kann seinen Ozean nicht halten.** Dieselbe Rechnung mit 3 bar und T_eff = 81 K gibt einen Boden von 99 K (τ₀ = 10), 117 K (τ₀ = 127), 133 K (τ₀ = 10³) und 177 K (τ₀ = 10⁵). Der „Venus-Faktor 3,18“ aus 13.23 gilt für CO₂ (κ ≈ 0,2), nicht für eine Luft mit κ = 0,045. Der Treibhauseffekt einer PFC-Luft ist mit jeder Trübung zu schwach für einen flüssigen Ozean bei 81 K. Schlimmer noch: Bei 100–150 K hat C₄F₁₀ einen Dampfdruck von wenigen Pa (3,2 Pa bei 150 K). **Eine 3-bar-PFC-Luft würde auf Salzlauf ausfrieren.** Das betrifft 13.23 (Klima, Luft, Ozean), 13.34 (Frost aus der Luft) und 13.35 (Salzlauf). Ein eigener Abschnitt ist nötig, enge × weite Stelle.
 
 **7. Kurz.** Grünhafen ist ein Planet **ohne Temperaturgegensätze**: überall ~gleich warm, Gipfel 7–9 K kälter, Pole ≤ 1 K (Luft) bis einige K (Landböden). Sein Wetter ist ein **Feuchtewetter**: Feuchte Luft steigt, Wolken entstehen durch Abstrahlung als Schichtwolken und Nebel, und es fällt **Niesel, 1,3–1,9 m im Erdjahr**. Es gibt weder Schnee noch Gewitter noch Regenschatten. Die Temperatur stellt man über die globale Bilanz ein, und schwache IR-Trübung (τ₀ ≈ 0,5–1) gibt die gewünschten 20–25 °C.
+
+#### O.10 Der Aufbau der Luft vom Meer bis nach außen – und warum sie nicht hält (10.12.2026)
+
+Frage des Spielers: *Wie baut sich die Atmosphäre von Meereshöhe bis zur äußeren Exosphäre auf?* Gerechnet mit der echten Wärmekapazität (O.8), g ∝ 1/r² und dem Strahlungs-Konvektions-Gleichgewicht aus O.9. Skript und Ausgabe: `pruefung/o10/aufbau.py`, `pruefung/o10/ergebnis.txt`. **Geschätzt** sind der Stoßquerschnitt (1,3·10⁻¹⁸ m²) und, im energiebegrenzten Fall, der Anteil der Sonne, der den Wind treibt.
+
+**1. So sähe die Luft aus, wenn sie ruhen könnte** (Adiabate von 288 K / 0,3 bar nach außen; nach O.9 reicht die Konvektion bis 10–16 km, also gilt die Adiabate im ganzen Bereich):
+
+| r | Höhe | T | p | g | Skalenhöhe | λ (lokal) |
+|---|---|---|---|---|---|---|
+| 1,00 R | 0 | 288 K | 30 000 Pa | 9,81 | 1,10 km | 5,8 |
+| 1,25 R | 1,6 km | 273 K | 9 130 Pa (30 %) | 6,28 | 1,62 km | 4,9 |
+| 1,50 R | 3,2 km | 262 K | 3 980 Pa (13 %) | 4,36 | 2,25 km | 4,2 |
+| 2,0 R | 6,3 km (`top`) | 249 K | 1 340 Pa (4,5 %) | 2,45 | 3,8 km | 3,4 |
+| 3,0 R | 12,7 km | 235 K | 426 Pa (1,4 %) | 1,09 | 8,1 km | 2,4 |
+| 3,6 R | 16,5 km | 231 K | 286 Pa (1,0 %) | 0,76 | 11,4 km | 2,0 |
+| 10 R | 57 km | 215 K | 76 Pa | 0,10 | 82 km | 0,8 |
+| ∞ | – | **206 K** | **39 Pa** | 0 | – | 0 |
+
+- Die Luft wird nach außen **nicht dünn**: Die Skalenhöhe wächst mit r², weil g fällt, und die Adiabate kühlt kaum (O.8). Bei 2 R – dort schneidet der Code ab – stehen noch 4,5 % des Bodendrucks.
+- **Es gibt keine Exobase.** Bei 24 km (13.12 Punkt 7: „Exobase bei 3,8 R“) ist die freie Weglänge 6,5 µm gegen eine Skalenhöhe von 12 km – das Gas ist dicht und stößt.
+- **Die Adiabate endet bei T∞ ≈ 206 K mit 39 Pa Restdruck im Unendlichen.** Eine Hülle mit Restdruck im Unendlichen kann nicht ruhen (Parker 1958): Sie strömt ab.
+
+**2. Der Kern: Die Luft enthält mehr Wärme, als sie zum Entweichen braucht.**
+
+- Wärmeinhalt am Boden c_p·T = **2,4·10⁵ J/kg**. Bindung an den Planeten GM/R = **6,2·10⁴ J/kg** – ein Viertel davon.
+- Je Molekül: Die Bindung ist λ·kT = 5,8 kT, der Wärmeinhalt c_p·T = 22 kT. Eine konvektive (adiabatische) Luft ist nur gebunden, wenn **λ > c_p/k**. Die PFC-Luft hat 5,8 < 22: **nicht gebunden**. Zum Vergleich: N₂ auf der Erde 731 > 3,5; Xenon 3,4 > 2,5 und Radon 5,8 > 2,5 wären adiabatisch gebunden.
+- **Die Schwingungen sind ein Wärmespeicher, und der bezahlt die Flucht.** Steigende Luft wandelt ihre innere Wärme in Lageenergie um, ohne dass sie Energie von außen braucht.
+- **Der Bondi-Radius** (wo die Fluchtgeschwindigkeit gleich der Schallgeschwindigkeit ist) liegt bei 18–23 km = **2,9–3,6 R**. Die Konvektion reicht nach O.9 bis 2,7–3,5 R, also **bis an den Bondi-Radius**. Dort liegt noch ~1 % der Luft.
+
+**3. Wie schnell sie geht.**
+
+| Ansatz | Verlust | Luft (1,55·10¹² kg) weg nach |
+|---|---|---|
+| Parker-Wind, isotherm ab der Tropopause (240/235 K) – obere Schranke, braucht Wärmezufuhr | 1,2·10¹⁰ kg/s | ~2 Minuten |
+| energiebegrenzt, die ganze absorbierte Sonne (2·10¹¹ W) hebt Gas | 3,2·10⁶ kg/s | 6 Erdtage |
+| … 1 % der Sonne | 3,2·10⁴ kg/s | 1,5 Erdjahre |
+| … 0,01 % der Sonne | 3,2·10² kg/s | 150 Erdjahre |
+
+Die Wahrheit liegt irgendwo zwischen der oberen Schranke und dem energiebegrenzten Fall. Der Speicher der Luft selbst reicht für ihre ganze Masse (Punkt 2), also ist der erste Abfluss **nicht** energiebegrenzt. **In jedem Fall ist es geologisch ein Augenblick.** Zum Nachliefern bräuchte es 10²–10⁶ kg/s Ausgasung. Alle Vulkane der Erde geben ~10⁴ kg/s, auf einer 10⁶-mal größeren Fläche.
+
+**4. Wohin sie geht.** Das abströmende Gas bleibt dicht bis weit hinaus: Bei 400 kg/s wird es erst bei ~900 km stoßfrei, bei 4·10⁴ kg/s bei ~10⁵ km. Grünhafens Hill-Radius ist 34,8 km. Die Luft verlässt den Planeten also **als Strömung** und würde sich als **Gasring entlang der Bahn um die Sonne** verteilen – wie Ios Torus, nur neutral und aus Fluorkohlenstoff. Eine Exosphäre im üblichen Sinn gibt es nicht.
+
+**5. Was das heißt (Regel der Enge).** Das ist die engste Stelle des ganzen Weltenbaus, und sie reicht in alles: Flug, Schall, Wetter, Leben, Atmung, Schwere Luft „im ganzen Universum“ (13.10).
+
+- O.0 Punkt 2 hatte das Entweichen schon als ungelöst markiert, damals mit der Annahme einer **kalten** Oberschicht (150–200 K). Mit der echten Wärmekapazität gibt es diese kalte Oberschicht nicht: Die Konvektion trägt die Wärme bis an den Bondi-Radius.
+- Die Haltezeiten des Plans (0,6 / 6,6 / 91 Mio Jahre, 13.8, 13.12, 13.14, 13.19), „Luft als Fluss“ mit 50 Luftmassen in 4,6 Mrd Jahren (13.14) und die Exobase bei 3,8 R (13.12 Punkt 7) fallen.
+- **Der Grund liegt nicht in einer einzelnen Zahl, sondern in der Kombination:** G ×1000 auf einem 6-km-Körper gibt GM/R = 6,2·10⁴ J/kg. Das ist **1 000-mal weniger als auf der Erde**, aber die Wärme je kg Luft ist dieselbe wie auf der Erde. Jedes Gas mit vielen Atomen trägt dann mehr Wärme als Bindung.
+- **Die Hebel**, nur aufgezählt:
+  1. **Größerer Planet:** GM/R ×3,8 bindet die Luft adiabatisch – R 12,4 km bei gleicher Dichte (g 19 m/s²) oder R 24 km bei gleichem g (Dichte 1 450 kg/m³). Für Jahrmilliarden bräuchte es mehr, weil λ an der Oberschicht ≳ 20–30 sein muss.
+  2. **Einatomiges Gas** (Xe, Rn): adiabatisch gebunden, aber mit λ 3,4–5,8 für Jahrmilliarden zu leicht, außer die Oberschicht ist sehr kalt. Dazu die Probleme aus O.8 (Häufigkeit, Radioaktivität).
+  3. **Eine Weltsetzung,** die Gas bindet oder ersetzt (eine Anomalie mit Preis, wie die Sonne), oder die Luft ausdrücklich als **dauernder Zustrom** aus einer Quelle, deren Mechanismus offen bleibt (Enge 5, Mechanismus Kulisse, wie Frage 56).
+  4. **Keine Luft:** Grünhafen als luftlose Welt. Das wirft Flug, Schall, Wetter und Leben über den Haufen.
+
+#### O.11 Anomalös stabiles Radon (ASR) gegen größere Planeten (10.12.2026)
+
+Vorschlag des Spielers: Weil die PFC-Luft ein Planet ohne Temperaturgegensätze ist (O.8, O.9) **und** nicht gebunden ist (O.10), wird **anomalös stabiles Radon (ASR)** zum Schwergas. Die Alternative sind viel größere Planeten („Ein kleines bisschen größer“, 26 km). Skript und Ausgabe: `pruefung/o11/asr.py`, `pruefung/o11/ergebnis.txt`. **Radondaten aus dem Gedächtnis** (Siedepunkt 211 K, Schmelzpunkt 202 K, 18,1 kJ/mol, Atomdurchmesser 0,44 nm), nicht nachgeschlagen. Der Anteil der Uran-Kette bis Rn an der Wärme (44 %) ist eine Schätzung.
+
+**1. Die Luft mit ASR** (288 K, 0,3 bar):
+
+| Mischung | M | c_p/R | γ | Schall | Γ trocken | Skalenhöhe | λ | gebunden (λ > c_p/k)? |
+|---|---|---|---|---|---|---|---|---|
+| reines ASR | 222 | 2,50 | 1,67 | 134 m/s | 105 K/km | 1 100 m | 5,8 | ja (2,3×) |
+| ASR 85 % + O₂ 15 % | 194 | 2,65 | 1,61 | 141 m/s | 86 K/km | 1 261 m | 5,0 | ja (1,9×) |
+| ASR 70 % + O₂ 15 % + N₂ 15 % | 164 | 2,80 | 1,55 | 150 m/s | 69 K/km | 1 485 m | 4,3 | ja (1,5×) |
+| ASR 60 % + O₂ 15 % + N₂ 25 % | 145 | 2,90 | 1,53 | 159 m/s | 59 K/km | 1 683 m | 3,8 | ja (1,3×) |
+| *PFC (O.8)* | *222* | *22,1* | *1,05* | *106 m/s* | *12 K/km* | *1 100 m* | *5,8* | *nein (0,26×)* |
+
+Ein einatomiges Gas speichert kaum Wärme. **Der Abfluss aus O.10 verschwindet**, und die trockene Abkühlung ist steil. Mit dem Anteil leichter Gase lässt sie sich zwischen ~60 und 105 K/km einstellen.
+
+**2. Die Höhenleiter: Wasser macht sie mild, Trockenheit steil.** Wasser kondensiert beim Heben wieder (L/RT ≈ 19 ≫ c_p/R ≈ 2,7): Quellwolken, Regen, Regenschatten und Gewitter sind wieder möglich. Weil die Luft so wenig Wärme fasst, bestimmt die Verdunstungswärme des Wassers die feuchte Adiabate.
+
+| Mischung, Boden | Wolkenbasis (80 % Feuchte) | 0 °C | Gipfel 724 m | ASR kondensiert |
+|---|---|---|---|---|
+| 85/15, 288 K | ~50 m | **550 m** | 270 K | ab 4,8 km (151 K) |
+| 85/15, 296 K | ~50 m | 1 140 m | 280 K | nicht unter 6 km |
+| 60/15/25, 288 K | ~70 m | 770 m | 274 K | – |
+| 60/15/25, 296 K | ~75 m | 1 640 m | 283 K | – |
+
+- **Feuchte Luft kühlt mit ~25–30 K/km ab, trockene mit 60–105.** Trockene Gebirge sind kalt, feuchte mild. Daraus entstehen Biome nach Feuchte *und* Höhe.
+- **Die Wolkenbasis liegt sehr tief** (50–75 m bei 80 % Feuchte, über trockenem Land höher). Die Berge stecken oft in Wolken.
+- **20–25 °C am Meer und Schnee auf 724-m-Gipfeln schließen sich aus.** Bei 296 K liegt 0 °C über den Gipfeln. Bei 288 K tragen Gipfel über ~550–770 m Schnee, bei trockener Luft schon tiefer.
+- **Oben fällt Radon selbst aus** (Gefrierpunkt 202 K): Wo die Luft kälter wird, gibt es eine Radon-Reifschicht oder Radon-Schnee. Dünenkamm (200 K) hätte Radon-Polkappen wie der Mars CO₂-Kappen.
+
+**3. Pol und Äquator mit ASR.** In der freien Luft bleibt es bei **~0,5–1,6 K**: Der Planet ist klein, der Wind braucht 33 Minuten zum Pol. Aber die Luft fasst nur 0,35–0,5 MJ/(m²·K) (PFC: 2,5) und koppelt kaum an den Boden: fühlbar nur ~2 W/(m²·K), weil ρc_p klein ist. **Landböden folgen deshalb fast nur der eigenen Sonne**: Äquator gegen Pol bis **~15 K** (feuchter Boden) bzw. **~60 K** (nackter Fels) – das sind obere Schätzungen. **Eiskappen auf polarem Land sind damit plausibel**, das Meer bleibt durch die Gezeiten überall gleich warm. Auch Tag und Nacht schwanken am Boden stärker.
+
+**4. Woher ASR kommt: Uran-238 zerfällt über Rn-222 und bleibt dort stehen.** Das ist der stärkste Punkt. Jeder Zerfall von U-238 endet als ein ASR-Atom. Die Anomalie ist nur **ein stabiles Nuklid**, ihre Herkunft ist gewöhnliche Radioaktivität.
+
+| Systemalter | zerfallenes Uran | nötiges U heute (für 0,3 bar) | Wärme daraus (Kette bis Rn) | Nachlieferung heute |
+|---|---|---|---|---|
+| 2,5 Mrd a | 32 % | 576 ppm des Planeten | 0,28 W/m² | 495 kg/a |
+| 4,6 Mrd a | 51 % | 262 ppm | 0,13 W/m² | 225 kg/a |
+
+Dasselbe Uran liefert ein Fünftel bis zwei Fünftel der 0,72 W/m², die der Plan braucht (O.0 Punkt 4 fand bei Erdgehalt nur 4·10⁻⁵). Thorium (Th-232 → Rn-220) gäbe mehr Gas und mehr Wärme, wenn auch Rn-220 stabil ist – das ist zu entscheiden. Der Preis: 10⁴-mal das Uran der Erde, also eine **uranreiche Wolke** (r-Prozess, Kilonova). Das ersetzt die Fluor-/AGB-Geschichte (13.13, 13.21): U und Th entstehen im r-Prozess, nicht in AGB-Sternen. Und es **erklärt 13.10 besser als Fluor**: Jeder uranhaltige Fels gibt ASR ab, schwere Luft ist überall dort, wo Gestein altert.
+
+**5. Was ASR nicht löst: den langsamen Verlust über Jahrmilliarden.** λ am Boden bleibt 5,8. Gegen den Jeans-Verlust an der Exobase (bei ~1,15 R) muss die Oberschicht kalt sein:
+
+| Haltezeit | Exobase kälter als | λ_exo |
+|---|---|---|
+| 1 Mio a | 192 K | 7,5 |
+| 100 Mio a | 112 K | 12,8 |
+| 2,5 Mrd a | 87 K | 16,4 |
+| 4,6 Mrd a | 84 K | 17,0 |
+
+Die Nachlieferung (225–495 kg/a) hält die Luft nur, wenn sie Milliarden Jahre bleibt. **Bei Kopernikus braucht ASR eine Oberschicht von ≤ 85–110 K** – so kalt wie bei Pluto, wo HCN kühlt. Radon selbst strahlt nicht. Das geht nur mit einer Sonne, die **kaum EUV** gibt (ihr Spektrum ist ohnehin frei, 13.20), und mit Spurenkühlern (CO₂, H₂O, O₃). Das ist eine Entscheidung mit Preis, keine sichere Folge.
+
+**Der Hebel dagegen ist die Größe** (gleiches g, Dichte ∝ 1/R). Für 4,6 Mrd a mit ASR braucht es, je nach Temperatur der Oberschicht:
+
+| Oberschicht | nötiges GM/R | Radius | Dichte |
+|---|---|---|---|
+| 150 K | ×1,75 | 11,1 km | 3 160 kg/m³ |
+| 200 K | ×2,35 | 14,9 km | 2 360 kg/m³ |
+| 250 K | ×2,9 | 18,6 km | 1 890 kg/m³ |
+
+**6. Größere Planeten ohne ASR** („Ein kleines bisschen größer“: R 26 km, g 9,81, Dichte **1 350 kg/m³** – Eis, kein Fels): λ = 23,7. Die PFC-Luft ist adiabatisch knapp gebunden und hält gegen Jeans-Verlust sicher. **Aber die Abkühlung bleibt 12 K/km**, weil sie an c_p hängt, nicht an der Größe. Es gibt also weiter keinen Schnee, keine Höhenstufen, kaum Pol-Äquator-Gefälle und keine Regenwolken (O.9). **Größe allein löst nur die Hälfte**, und sie macht Grünhafen zu einem Eiskörper.
+
+**7. Was ASR kostet** (Regel 0: jede Anomalie braucht eine Erklärung und einen Preis):
+
+- **Kernphysik:** ein stabiles Nuklid (Rn-222; Rn-220/219 offen). Folgen: Die U-238-Kette endet bei Rn, es gibt kein radiogenes Pb-206 und kein Polonium aus U-238 (U-Pb-Datierung anders, eine Wissenschaftskette). Radon ist **nicht** radioaktiv, also nicht krebserregend. 13.13 hatte neue Kernphysik als Fundament abgelehnt; ASR ist die schmalste Form davon.
+- **Narkose (Schätzung):** Xenon betäubt ab ~0,7 bar, Radon ist fettlöslicher. 0,25 bar ASR wären für irdische Menschen wahrscheinlich narkotisch, die Bewohner sind angepasst. Für Besucher ein Fund.
+- **Umschreiben:** 13.13 (Fluor-Welt, Flussspat, PFC-Wolken, S–F-Signatur), Frage 43, 13.12, 13.35, 13.21 (Wolke), Schall und `GAMMA` im Code (134–159 m/s), Skalenhöhe je nach O₂/N₂-Anteil (1 100–1 700 m, `scaleHeight`), Wolkenhöhen.
+- **Salzlauf** (81 K) bleibt ungelöst: Radon gefriert bei 202 K.
+- **Glutstein** (500 K, λ ~3): Seine Luft geht weiterhin.
+
+**Kurz:** ASR löst den Abfluss, bringt Höhenstufen, Schnee, Quellwolken, Regenschatten und polare Eiskappen zurück und erklärt Herkunft und Nachlieferung der Luft über das Uran, das der Plan für die Wärme ohnehin braucht. Offen bleibt der **Jeans-Verlust über Jahrmilliarden**: entweder eine sehr kalte Oberschicht (≤ 85–110 K, Sonne ohne EUV) als Entscheidung, oder ein mäßig größerer Grünhafen (R 11–15 km). Größere Planeten ohne ASR bringen die Temperaturgegensätze nicht zurück.
