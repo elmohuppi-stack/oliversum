@@ -114,8 +114,12 @@ const FOG_NEAR = 1500;
 const FOG_FAR = 9000;
 const params = new URLSearchParams(location.search);
 
-/** the cloud deck can be switched off for measurements: ?clouds=0 */
-const cloudsOn = !(params.get('clouds') ?? '').includes('0');
+/** the cloud deck can be switched off for measurements: ?clouds=0; on or off per setting since 0.6.60 */
+const cloudsForcedOff = (params.get('clouds') ?? '').includes('0');
+let cloudsSetting = false; // mirrors settings.clouds for the builders; the menu keeps it in step
+const cloudsOn = () => cloudsSetting && !cloudsForcedOff;
+/** every cloud deck built so far, so the setting can hide them without rebuilding the world */
+const cloudDecks: { visible: boolean }[] = [];
 const autostart = params.has('autostart');
 
 const $ = (id: string) => document.getElementById(id)!;
@@ -154,7 +158,12 @@ function buildPlace(body: Body, k: number, needles = true, source: ChunkSource |
     updates.push(x.update);
   };
   // the cloud deck (13.12, Frage 37): only where the heavy gas condenses
-  if (p.atmosphere?.deck && cloudsOn) add(cloudDeck(p));
+  if (p.atmosphere?.deck) {
+    const deck = cloudDeck(p);
+    deck.group.visible = cloudsOn();
+    cloudDecks.push(deck.group);
+    add(deck);
+  }
   if (p.archetype) {
     const props = ARCHETYPES[p.archetype].props;
     if (props.trees) {
@@ -175,6 +184,7 @@ function buildPlace(body: Body, k: number, needles = true, source: ChunkSource |
 
 async function start() {
   const settings = loadSettings();
+  cloudsSetting = settings.clouds;
   // before anything is built: metals and water are matte from the start while the gloss is off
   setGloss(settings.gloss);
   // the standard system, or one's own from the developer panel; if that cannot be built, back to the standard
@@ -743,9 +753,16 @@ async function start() {
   /** the graphics level: sharpness (pixels per screen point), glow, shadows, the fine detail of the ground */
   let graphicsNow: Graphics | null = null;
   let glossNow: boolean | null = null;
+  let cloudsNow: boolean | null = null;
   const applyGraphics = () => {
     const g = settings.graphics;
-    if (g === graphicsNow && settings.gloss === glossNow) return;
+    if (g === graphicsNow && settings.gloss === glossNow && settings.clouds === cloudsNow) return;
+    // the cloud decks follow their setting without rebuilding the world (0.6.60)
+    if (settings.clouds !== cloudsNow) {
+      cloudsNow = settings.clouds;
+      cloudsSetting = settings.clouds;
+      for (const d of cloudDecks) d.visible = cloudsOn();
+    }
     graphicsNow = g;
     glossNow = settings.gloss;
     const ratio = Math.min(devicePixelRatio, g === 'high' ? 2 : g === 'medium' ? 1.5 : 1);
@@ -1965,6 +1982,7 @@ async function start() {
       if (input.took(b.nextCraft)) switchCraft(1);
       if (input.took(b.toggleNavball)) toggleNavball();
       if (input.took(b.toggleHints)) toggleHints();
+      if (input.took(b.altRef)) hud.toggleAltRef();
       if (input.took(b.autopilot)) {
         if (astro) hud.toast('Zu Fuß kein Autopilot', true);
         else toggleAutopilot();

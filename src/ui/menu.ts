@@ -293,6 +293,12 @@ export class Menu {
           + 'Niedrig: einfache Pixeldichte, ohne Glühen, Schatten und Korn, für schwächere Geräte. Ruckelt es, eine Stufe niedriger.',
       }),
       check('Glanz', s.gloss, (v) => (s.gloss = v)),
+      check('Wolken', s.clouds, (v) => (s.clouds = v)),
+      el('p', {
+        className: 'note',
+        textContent: 'Die Wolkendecke über den Planeten. Seit 0.6.60 standardmäßig aus: sie sind hübsch, aber noch ein wenig fehlerhaft, '
+          + 'und ohne sie ist der Himmel ruhiger und die Sicht klarer. Einschalten lohnt für einen Blick von oben.',
+      }),
       el('p', {
         className: 'note',
         textContent: 'Glanzlichter auf Metall und Wasser, das Strahlen der Sonne und das Leuchten des Kometenschweifs. '

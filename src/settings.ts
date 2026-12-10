@@ -15,6 +15,8 @@ export interface Settings {
   graphics: Graphics;
   /** gloss on metal and water, the sun's glare and the comet's tail; off: everything matte (cheaper) */
   gloss: boolean;
+  /** the cloud deck; off by default since 0.6.60 (they are nice, but still a little buggy) */
+  clouds: boolean;
   /** mouse stick: pixels of mouse travel for full deflection */
   stickRange: number;
   /** mouse forward = nose up instead of the pilot's nose down */
@@ -58,6 +60,7 @@ export const defaultSettings = (): Settings => ({
   inputMode: coarse() ? 'touch' : 'keyboard',
   graphics: coarse() ? 'medium' : 'high',
   gloss: true,
+  clouds: false,
   stickRange: 260,
   invertStick: false,
   invertStickX: false,

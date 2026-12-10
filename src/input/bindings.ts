@@ -2,7 +2,7 @@
 
 export type Action =
   // general
-  | 'toggleFlight' | 'toggleFull' | 'brake' | 'rescue' | 'centerStick' | 'latch' | 'toggleNavball' | 'toggleHints' | 'quickSave' | 'quickLoad' | 'cameraMode' | 'devPanel' | 'prevCraft' | 'nextCraft'
+  | 'toggleFlight' | 'toggleFull' | 'brake' | 'rescue' | 'centerStick' | 'latch' | 'toggleNavball' | 'toggleHints' | 'quickSave' | 'quickLoad' | 'cameraMode' | 'devPanel' | 'prevCraft' | 'nextCraft' | 'altRef'
   // map and navigation
   // on foot
   | 'board' | 'aFwd' | 'aBack' | 'aLeft' | 'aRight' | 'aJump' | 'aUp' | 'aDown' | 'aTurnLeft' | 'aTurnRight'
@@ -18,7 +18,7 @@ export type Action =
 export type Bindings = Record<Action, string>;
 
 export const DEFAULT_BINDINGS: Bindings = {
-  toggleFlight: 'Space', toggleFull: 'KeyV', brake: 'KeyF', rescue: '', centerStick: 'KeyP', latch: 'CapsLock', toggleNavball: '', toggleHints: 'KeyH', quickSave: 'F5', quickLoad: 'F9', cameraMode: 'KeyX', devPanel: 'F2', board: 'KeyZ',
+  toggleFlight: 'Space', toggleFull: 'KeyV', brake: 'KeyF', rescue: '', centerStick: 'KeyP', latch: 'CapsLock', toggleNavball: '', toggleHints: 'KeyH', quickSave: 'F5', quickLoad: 'F9', cameraMode: 'KeyX', devPanel: 'F2', board: 'KeyZ', altRef: 'KeyC',
   // the two keys right of P: Ü and + on a German keyboard, [ and ] on an English one (the same codes)
   prevCraft: 'BracketLeft', nextCraft: 'BracketRight',
   map: 'KeyM', mapNext: 'Tab', target: 'KeyT', autopilot: 'KeyR', matchTarget: 'KeyG', navRef: 'KeyB', warpUp: 'Period', warpDown: 'Comma', alignNode: 'Enter',

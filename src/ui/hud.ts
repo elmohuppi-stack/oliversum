@@ -60,6 +60,8 @@ export class Hud {
   private hs = $('hHs');
   private apPe = $('hApPe');
   private altK = $('hAltK');
+  /** the altitude box shows the height over the ground; clicking it (or C) switches to the height over the sea */
+  private altRef = false;
   private press = $('hPress');
   private apPeK = $('hApPeK');
   private tgtPanel = $('nTgt');
@@ -98,6 +100,20 @@ export class Hud {
   private frames = 0;
   private fpsTime = 0;
   private v = new Vector3();
+
+  constructor() {
+    // the altitude box is clickable (0.6.60): ground <-> sea; also on C, because in flight the pointer is locked
+    const b = $('hAltK').parentElement as HTMLElement;
+    b.style.pointerEvents = 'auto';
+    b.style.cursor = 'pointer';
+    b.title = 'Höhe über Grund ⇄ über Meer';
+    b.addEventListener('click', () => { this.altRef = !this.altRef; });
+  }
+
+  /** C (and the click) switch the altitude box between ground and sea */
+  toggleAltRef(): void {
+    this.altRef = !this.altRef;
+  }
 
   toast(text: string, warn = false) {
     this.toastEl.textContent = text;
@@ -222,9 +238,11 @@ export class Hud {
     this.mode.textContent = foot ? foot.mode : MODE_NAME[s.mode];
     // one hint per line in the fold-out box
     this.keys.textContent = hint.split(' · ').join('\n');
-    this.altK.textContent = p.star ? 'Abstand zur Sonne' : 'Höhe über Grund';
     const airAlt = Math.max(0, foot ? foot.altitude : s.altitude - spec.groundOffset);
-    this.alt.textContent = fmtDist(airAlt);
+    // 0.6.60: the box switches between the height over the ground and over the sea (click or C)
+    const seaAltNow = Math.max(0, pos.length() - p.radius - (p.seaLevel ?? 0));
+    this.altK.textContent = p.star ? 'Abstand zur Sonne' : this.altRef ? 'Höhe über Meer' : 'Höhe über Grund';
+    this.alt.textContent = fmtDist(p.star || !this.altRef ? airAlt : seaAltNow);
     // the world's pressure next to the altitude (9.12.2026): only where the body's data knows one
     // the pressure belongs to the altitude over SEA level, not over the local ground (9.12.2026)
     // over SEA level, taken from the position like the Mach number does - s.altitude is over the local ground

@@ -1,7 +1,7 @@
 // Archetypes of planets: the surface (heights, colours, landing spot) as a function of a body's data.
 // The first four started as the hand-written Grünhafen, Glutstein, Dünenkamm and Frostkern; their numbers
 // became parameters whose defaults give exactly those planets again. Heights are in Groß metres.
-import { angDist, clamp, dot, fbm, normalize, randDir, ridges, rng, simplex3, smooth, type Dir } from '../world/noise';
+import { angDist, clamp, dot, fbm, normalize, randDir, ridges, rng, simplex3, smooth, type Dir , mix } from '../world/noise';
 import type { Atmosphere, RGB } from '../world/types';
 import type { ArchetypeId, BodyData } from './data';
 
@@ -69,6 +69,9 @@ const erde: Archetype = {
     { key: 'crags', label: 'Zacken und Rinnen', def: 22, min: 0, max: 120, step: 1, gen: [14, 30], len: true },
     { key: 'hills', label: 'Hügel', def: 6, min: 0, max: 60, step: 1, gen: [2, 14], len: true },
     { key: 'snow', label: 'Schneegrenze', def: 185, min: 0, max: 1500, step: 5, gen: [160, 230], len: true },
+    // plan 13.33: an old, cold shield that survives the young volcanism; 0 = none. Its place and size come
+    // from the seed, only its strength is a parameter.
+    { key: 'shield', label: 'Alter Schild', def: 0, min: 0, max: 1, step: 0.05, gen: [0, 0.5] },
   ],
   atmosphere: { color: 0x7cc0ff, sunset: 0xffa36b, scale: 1.3, scaleHeight: 450, top: 2600, deck: 500, deckLow: 125, drag: 0.06, p0: 30000, wind: 8, ground: 288, zenith: 0x1d3f7a, horizon: 0x9cc6f0, fog: 0xa9c8e8 },
   defaultAir: true, sea: 0, defaultSea: true, liquid: 'water',
@@ -119,6 +122,27 @@ const erde: Archetype = {
       const keepB = smooth(-0.45, 0.45, fbm(nk, d.y + 9, d.z, d.x, 2, 1.2) + share - 0.15);
       return Math.max(keepA > 0 ? band(na, fa, w, ga) * keepA : 0, keepB > 0 ? band(nb, fb, w, gb) * keepB : 0);
     };
+    // the old shield (plan 13.33): a smooth, low, cratered plateau where the crust is cold and thick enough
+    // to survive while the young volcanoes resurface everything else. Place and size come from the seed.
+    const shRng = rng(s + 31);
+    const shDir = randDir(shRng);
+    const shCos = Math.cos(0.24 + 0.1 * shRng());
+    const shLevel = 0.5 * P.continent;
+    const shCraters: { d: Dir; r: number }[] = [];
+    for (let i = 0; i < 5; i++) shCraters.push({ d: randDir(shRng), r: 0.05 + 0.07 * shRng() });
+    const shieldAt = (d: Dir): { w: number; crater: number } => {
+      if (P.shield <= 0) return { w: 0, crater: 0 };
+      const w = smooth(shCos - 0.06, shCos + 0.06, dot(d, shDir));
+      if (w <= 0) return { w: 0, crater: 0 };
+      let crater = 0;
+      for (const c of shCraters) {
+        const t = angDist(d, c.d, 1) / c.r;
+        if (t > 1.4) continue;
+        const depth = 0.1 * R * c.r;
+        crater += t < 1 ? depth * (t * t - 1) + depth * 0.3 : depth * 0.3 * (1 - smooth(1, 1.4, t));
+      }
+      return { w, crater };
+    };
     const terrain = (d: Dir) => {
       const c = fbm(n1, d.x, d.y, d.z, 5, 0.9, 0.35) + P.landBias;
       const land = smooth(0.0, 0.22, c);
@@ -135,7 +159,10 @@ const erde: Archetype = {
       const crags = ridges(n4, w.x + 3, w.y, w.z, 2, 14, 0.4, 0.12) - 0.55;
       const mtn = prof * P.chainBase + smooth(0.3, 0.9, prof) * peaks ** 1.5 * P.peaks + smooth(0.1, 0.6, prof) * crags * P.crags;
       const hills = fbm(n3, d.x, d.y, d.z, 3, 9, 0.35) * P.hills * land;
-      return { h: c * P.continent + mtn + hills, c, mtn };
+      const base = c * P.continent + mtn + hills;
+      const sh = shieldAt(d);
+      const h = sh.w > 0 ? mix(base, shLevel + sh.crater, sh.w * P.shield) : base;
+      return { h, c, mtn };
     };
     const forest = (d: Dir) => fbm(nf, d.x, d.y, d.z, 3, 4);
     return {
@@ -172,6 +199,9 @@ const erde: Archetype = {
           const snowAmt = smooth(snowLine, snowLine + 12, h) * (1 - smooth(42, 52, deg));
           col = lerp3(col, hex(0xf2f6fa), Math.max(snowAmt, smooth(0.9, 0.93, Math.abs(d.y) + fine * 0.02)));
         }
+        // the old shield is darker: weathered, lichened rock without fresh volcanic surfaces (plan 13.33)
+        const sh = shieldAt(d);
+        if (sh.w > 0) col = lerp3(col, hex(0x4e5248), sh.w * 0.65);
         if (padDist < 60) col = lerp3(col, hex(0x9a9a86), 0.35 * (1 - padDist / 60));
         return col;
       },
