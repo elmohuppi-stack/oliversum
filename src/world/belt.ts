@@ -96,7 +96,8 @@ export function ringSpec(sys: StarSystem, body: Body, rings: NonNullable<BodyDat
       { cell: 60, perCell: 3, rMin: 0.6, rMax: 5, range: 700 },
       { cell: 300, perCell: 1.6, rMin: 5, rMax: 22, range: 3300 },
     ],
-    kinds: [0xd6dbe0, 0xbdb4a6, 0x9aa3ad], shade: 0.25, seed,
+    // frost-white since 0.6.64: the ring particles are coated with frozen air (plan 13.34)
+    kinds: [0xf2f6fa, 0xe2ebf2, 0xcdd9e2], shade: 0.2, seed,
     avoid: sys.bodies.filter((b) => b.parent === body && b.orbit && b.orbit.a < rings.outer * sys.scale * 1.5),
   };
 }

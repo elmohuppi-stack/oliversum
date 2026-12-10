@@ -134,9 +134,9 @@ export const STANDARD: SystemData = {
     // the three moons of the water planet, in its equator plane (plan 13.24): Perle sits in the ring gap and
     // keeps it clear, Muschel is the outer shepherd, Schaum a captured ice body. Their spheres reach past their
     // own radius (the check asks for that).
-    waterMoon('perle', 'Perle', 'Lückenmond', 61, 1, 16050, 0.9, 81, { stretch: 0.05, lumps: 0.08, craters: 5, kind: 0, rough: 3 }),
-    waterMoon('muschel', 'Muschel', 'Schäferhundmond', 82, 2, 33985, 2.4, 82, { stretch: 0.2, lumps: 0.14, craters: 9, kind: 2, rough: 3 }),
-    waterMoon('schaum', 'Schaum', 'Eismond', 106, 1.5, 58140, 4.2, 83, { stretch: 0.35, lumps: 0.22, craters: 14, kind: 1, rough: 3 }),
+    waterMoon('perle', 'Perle', 'Lückenmond', 61, 1, 16050, 0.9, 81, { stretch: 0.05, lumps: 0.08, craters: 5, kind: 0, rough: 3, frost: 1 }),
+    waterMoon('muschel', 'Muschel', 'Schäferhundmond', 82, 2, 33985, 2.4, 82, { stretch: 0.2, lumps: 0.14, craters: 9, kind: 2, rough: 3, frost: 1 }),
+    waterMoon('schaum', 'Schaum', 'Eismond', 106, 1.5, 58140, 4.2, 83, { stretch: 0.35, lumps: 0.22, craters: 14, kind: 1, rough: 3, frost: 1 }),
   ],
 };
 
@@ -179,9 +179,9 @@ function ringfels(): BodyData[] {
       // orbits (plan 13.24). The rings grew with them, but stay inside the fluid Roche limit (3,37 R = 24,9 km).
       rings: { inner: 4410, outer: 9800, gaps: [[6270, 6600]], thick: 25 },
     },
-    moon('hueter', 'Hüter', 'Schäferhundmond', 120, 4, 4259, 0.4, 71, { stretch: 0.35, lumps: 0.12, craters: 12, kind: 0, rough: 3 }),
-    moon('nuss', 'Nuss', 'Lückenmond', 90, 2.5, 6550, 2.5, 72, { stretch: 0.05, lumps: 0.08, craters: 6, kind: 0, rough: 3 }),
-    moon('treiber', 'Treiber', 'Schäferhundmond', 150, 2, 10440, 4.3, 73, { stretch: 0.3, lumps: 0.18, craters: 15, kind: 2, rough: 3 }),
+    moon('hueter', 'Hüter', 'Schäferhundmond', 120, 4, 4259, 0.4, 71, { stretch: 0.35, lumps: 0.12, craters: 12, kind: 0, rough: 3, frost: 1 }),
+    moon('nuss', 'Nuss', 'Lückenmond', 90, 2.5, 6550, 2.5, 72, { stretch: 0.05, lumps: 0.08, craters: 6, kind: 0, rough: 3, frost: 1 }),
+    moon('treiber', 'Treiber', 'Schäferhundmond', 150, 2, 10440, 4.3, 73, { stretch: 0.3, lumps: 0.18, craters: 15, kind: 2, rough: 3, frost: 1 }),
     {
       id: 'daemmer', name: 'Dämmer', kind: 'Dunstmond', type: 'eis', seed: 74, radius: 700, g: 1.4,
       // 10.12.2026 (0.6.59): RETROGRADE (plan 13.24). A moon at 0.62 Hill radii that runs WITH its planet is

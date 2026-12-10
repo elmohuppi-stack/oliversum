@@ -552,6 +552,8 @@ const brocken: Archetype = {
     { key: 'craterSize', label: 'Größter Krater (Anteil am Radius)', def: 0.35, min: 0.05, max: 0.6, step: 0.01, gen: [0.2, 0.45] },
     { key: 'rough', label: 'Unebenheit', def: 6, min: 0, max: 40, step: 1, gen: [2, 12], len: true },
     { key: 'kind', label: 'Art (0 Stein, 1 Kohle, 2 Metall)', def: 0, min: 0, max: 2, step: 1, gen: [0, 2], int: true },
+    // 0.6.64: frozen air on the surface (plan 13.34) - the shepherd moons of a cold ring are white
+    { key: 'frost', label: 'Reif (Anteil)', def: 0, min: 0, max: 1, step: 0.05, gen: [0, 0] },
   ],
   atmosphere: { color: 0xc8c8d0, sunset: 0xc8c8d0, scale: 1.05, scaleHeight: 50, top: 100, drag: 0.01, p0: 5000, zenith: 0x20242c, horizon: 0x8890a0, fog: 0x9098a8 },
   defaultAir: false, sea: 0, defaultSea: false, liquid: 'water',
@@ -598,6 +600,8 @@ const brocken: Archetype = {
         col = lerp3(col, dark, v.inside * 0.35);
         col = lerp3(col, light, smooth(0.35, 0.7, slope) * 0.4); // fresh rock on steep walls
         if (padDist < 15) col = lerp3(col, light, 0.3 * (1 - padDist / 15));
+        // frozen air covers the rock (plan 13.34): white, with a little variation where it is thin
+        if (P.frost > 0) col = lerp3(col, hex(0xeef4fa), P.frost * (0.75 + 0.25 * smooth(-0.4, 0.5, fbm(n1, d.x, d.y, d.z, 3, 11))));
         return col;
       },
     };

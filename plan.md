@@ -1,6 +1,6 @@
 # Oliversum – Plan
 
-Stand: 10. Dezember 2026 (**Version 0.6.62**; seit 0.6.60 mit dem alten Schild als Geländeprovinz, dem Höhen-Klick und den Wolken standardmäßig aus; Grünhafen hat jetzt 42 % Meer und 724-m-Gipfel ([13.31](#see), [13.33](#vulkane)); gebaut sind Wind, Atmosphären, Wolken, Temperatur je Körper, Klang, Jet-Windprofil, HUD – und seit 0.6.59 das **neue Kopernikus-System**: Sonne ×100, Bahnen ×4,642, Ringfels ×2, der Ozeanplanet Salzlauf mit Ringen und drei Monden, Dämmer rückwärts ([13.23](#stand), [13.24](#aussenguertel)). Alle Zahlen an einer Stelle: [das System in Zahlen](#zahlen).)
+Stand: 10. Dezember 2026 (**Version 0.6.64**; seit 0.6.60 mit dem alten Schild als Geländeprovinz, dem Höhen-Klick und den Wolken standardmäßig aus; Grünhafen hat jetzt 42 % Meer und 724-m-Gipfel ([13.31](#see), [13.33](#vulkane)); gebaut sind Wind, Atmosphären, Wolken, Temperatur je Körper, Klang, Jet-Windprofil, HUD – und seit 0.6.59 das **neue Kopernikus-System**: Sonne ×100, Bahnen ×4,642, Ringfels ×2, der Ozeanplanet Salzlauf mit Ringen und drei Monden, Dämmer rückwärts ([13.23](#stand), [13.24](#aussenguertel)). Alle Zahlen an einer Stelle: [das System in Zahlen](#zahlen).)
 
 ## Inhalt
 
@@ -2157,3 +2157,5 @@ Bei 92–118 K verdampft nichts: Wassereis hat dort einen Dampfdruck von ~10⁻�
 **Der Ring selbst** ist Gestein und Wassereis aus einem zerbrochenen Mond (bei 100 K bleibt Wassereis stabil – nur an der Oberfläche des Planeten hätte es keine Chance). Weil der Reif weiß ist, sind Salzlaufs Ringe **hell** wie die des Saturn, nicht dunkelstaubig.
 
 **Drei Sätze fürs Spiel:** (1) Ringe und Monde **weiß und glänzend** zeichnen, nicht in Gesteinsfarben – der Reif ist das Sichtbare. (2) Die Deckschicht **wächst noch**: 10⁷ Jahre Ringalter sind ~6 cm. (3) Der Frost ist der einzige Ort, an dem man die Luft des Planeten *anfassen* kann, ohne zu landen – eine Probe von einem Ringteilchen verrät ihre Zusammensetzung.
+
+**Gebaut in 0.6.64:** Die Ringe haben eine **weiße Palette** (0xf2f6fa / 0xe2ebf2 / 0xcdd9e2, Schattierung 0,2 statt 0,25), und die **sechs Schäfermonde** – Hüter, Nuss, Treiber um Ringfels, Perle, Muschel, Schaum um Salzlauf – tragen einen neuen Parameter `frost` (0…1), der ihre Oberfläche zu 75–100 % mit Reif überzieht (0xeef4fa, mit leichter Variation, wo er dünn ist). Die Ringe sind damit weiß statt eisgrau, und die kleinen Monde glänzen wie die Brocken neben ihnen.
