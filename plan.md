@@ -20,7 +20,7 @@ Stand: 10. Dezember 2026 (**Version 0.6.59**; gebaut sind Wind, Atmosphären, Wo
 - [11. Prüfen](#pruefen)
 - [12. Offene Fragen](#fragen)
 - [14. Weltenbau-Fahrplan](#fahrplan)
-- [13. Weltenbau: Gesetze dieses Universums](#weltenbau) · [Licht](#licht) · [Sonne](#sonne) · [Zeit](#zeit) · [Leben](#leben) · [Gesellschaft](#gesellschaft) · [Luft](#luft) · [Klima](#klima) · [Schwerluft](#schwerluft) · [Anfang](#anfang) · [Schwerluft im Universum](#schwerluftuniversum) · [Luft im Spiel](#luftspiel) · [Luftschichten](#luftschichten) · [Luftchemie](#luftchemie) · [Molekül](#luftmolekuel) · [Alter](#alter) · [Systemgeschichte](#systemgeschichte) · [Geologie](#geologie) · [Planetengeologie](#planetengeologie) · [Frostgrenze](#frostgrenze) · [Langzeit](#langzeit) · [Lebensbedingungen](#lebenbedingungen) · [Ökologie](#lebenoekologie) · [Sonnenantrieb](#sonneantrieb) · [Universum](#weltall) · [Stabilität](#stabilitaet) · [Stand](#stand) · [Außengürtel](#aussenguertel) · [Modellgrenze](#modellgrenze) · [Himmel](#himmel) · [Zeit](#zeit2) · [Zyklen](#zyklen) · [Nachbarschaft](#nachbarschaft)
+- [13. Weltenbau: Gesetze dieses Universums](#weltenbau) · [Licht](#licht) · [Sonne](#sonne) · [Zeit](#zeit) · [Leben](#leben) · [Gesellschaft](#gesellschaft) · [Luft](#luft) · [Klima](#klima) · [Schwerluft](#schwerluft) · [Anfang](#anfang) · [Schwerluft im Universum](#schwerluftuniversum) · [Luft im Spiel](#luftspiel) · [Luftschichten](#luftschichten) · [Luftchemie](#luftchemie) · [Molekül](#luftmolekuel) · [Alter](#alter) · [Systemgeschichte](#systemgeschichte) · [Geologie](#geologie) · [Planetengeologie](#planetengeologie) · [Frostgrenze](#frostgrenze) · [Langzeit](#langzeit) · [Lebensbedingungen](#lebenbedingungen) · [Ökologie](#lebenoekologie) · [Sonnenantrieb](#sonneantrieb) · [Universum](#weltall) · [Stabilität](#stabilitaet) · [Stand](#stand) · [Außengürtel](#aussenguertel) · [Modellgrenze](#modellgrenze) · [Himmel](#himmel) · [Zeit](#zeit2) · [Zyklen](#zyklen) · [Nachbarschaft](#nachbarschaft) · [Prüfung](#pruefung)
 
 <a id="universum"></a>
 ## 0. Zuerst das Universum (Regel ab 8. Dezember 2026)
@@ -248,7 +248,7 @@ Stand 0.6.20 (Grünhafen 9,81 m/s²; die Flüge gerechnet ohne den Ebenenwechsel
 | Kiesel | Mond von Grünhafen | 1,34 km | 1 864 | 1,89·10¹³ | 0,7 | 43 | 31 | – | gebunden | – | keine |
 | Dünenkamm | Wüstenplanet | 4,88 km | 4 394 | 2,14·10¹⁵ | 6,0 | 242 | 171 | **200 K** | 60 min | 12° | 3 mbar (222 u) |
 | Frostkern | Eisplanet | 4,15 km | 3 446 | 1,03·10¹⁵ | 4,0 | 182 | 129 | **150 K** | 40 min | 30° | keine |
-| Ringfels | Ringplanet | 5,86 km (0.6.59: 7,39) | 3 051 | 2,57·10¹⁵ (**5,15·10¹⁵**) | 5,0 | 242 (306) | 171 | **110 K** | 38,6 min | 20° | keine |
+| Ringfels | Ringplanet | 5,86 km (0.6.59: 7,39) | 3 051 (**2 422**) | 2,57·10¹⁵ (**4,09·10¹⁵**) | 5,0 | 242 (306) | 171 | **110 K** | 38,6 min | 20° | keine |
 | Hüter / Nuss / Treiber | Schäfermonde | 293 / 220 / 366 m | dicht | 5,2·10¹² / 1,8·10¹² / 4,0·10¹² | 4 / 2,5 / 2 | 48 / 33 / 38 | – | – | gebunden | – | keine |
 | Dämmer | Dunstmond | 1,71 km | 2 927 | 6,1·10¹³ | 1,4 | 69 | 49 | **90 K** | gebunden | – | Staub, 0 Pa |
 | Wanderer | Komet | 730 m | 490 | 8,0·10¹¹ | 0,1 | 12 | 9 | – | 17 min | 60° | keine |
@@ -615,7 +615,7 @@ Jede Stufe bekommt vor dem Bauen einen eigenen, kurzen Plan.
 - Screenshots der Ansichten entstehen automatisch mit Chrome ohne Fenster (Playwright; bei den Mockups noch Puppeteer). Für Planeten macht `scripts/werkstatt.mjs` Bildblätter samt Messwerten.
 - Leistung wird mit Chrome **mit echter Grafikkarte** und ohne 60-Hz-Bremse gemessen (`--disable-gpu-vsync --disable-frame-rate-limit`), sonst zeigen alle Szenen nur 60 fps. Maßstab ist die Zeit pro Bild, auch die der langsamsten 5 %. Der MacBook Air wird warm und drosselt, und andere Programme laufen mit: Werte von verschiedenen Tageszeiten sind nicht vergleichbar. Vergleiche deshalb immer **im Wechsel** mit dem alten Stand (alter Commit in einem Worktree, abwechselnd gemessen).
 - **Bei jeder Version `npm run messung`** (etwa 2 min, Chrome mit Fenster): Start, Abstieg und Tiefflug, Ergebnis in `messungen/`, Vergleich mit der vorigen Version. Ein Rückschritt wird vor dem Deploy erklärt oder behoben. Zahlen nur vom selben Rechner vergleichen. Die Zahlen hängen stark davon ab, was der Rechner sonst tut (0.6.28 unter Last: alles doppelt so langsam, die alte Version im selben Moment ebenso). Bei einem Rückschritt deshalb die vorige Version gleich danach messen (`git worktree` auf den letzten Commit); eine Messung unter Last bekommt einen `hinweis` und `ausgelassen_beim_vergleich`.
-- **Nach jedem Update dieses Dokuments gegenlesen** (Wunsch des Spielers, 8. Dezember 2026, gilt ab 0.6.47): Passen Entscheidungen, Tabellen, Fragen und Wunschlisten noch zum gebauten Stand? Widersprüche werden aufgehoben, veraltete Zusätze gestrichen, erledigte Punkte abgehakt, und der Stand oben wird fortgeschrieben. Was dabei auffiel, wird an der Stelle vermerkt (in 0.6.47: „Ziel per Klick" trug noch die längst entschiedene „offene Frage 14", und der Name „Kopernikus" galt noch als „nicht ganz fest", obwohl er seit 0.6.18 der Standard ist; am 8. Dezember 2026 beim Erweitern um [1b](#ist) und [13.9](#anfang): „Vor dem Weltblatt entscheidet der Spieler die Fragen 23 bis 25“ war überholt, sie sind seit [13.8](#schwerluft) beantwortet, und in Abschnitt 10, C stand noch „zuerst nur der Falke“; in der zweiten Runde desselben Tages: die „900 m“ der Berge-These lagen über dem höchsten Gipfel (620 m), jetzt 450 m, und „gebaut wird zuerst nur der Falke“ widersprach dem neuen Schiffbau).
+- **Nach jedem Update dieses Dokuments gegenlesen** (Wunsch des Spielers, 8. Dezember 2026, gilt ab 0.6.47): Passen Entscheidungen, Tabellen, Fragen und Wunschlisten noch zum gebauten Stand? Widersprüche werden aufgehoben, veraltete Zusätze gestrichen, erledigte Punkte abgehakt, und der Stand oben wird fortgeschrieben. Und **nach jeder Änderung einer Größe werden alle abhängigen Zahlen neu gerechnet**, nicht nur die, die man gerade im Kopf hat (Regel seit der Prüfung [13.30](#pruefung): Sonne ×100 ließ 13.20 stehen, Ringfels ×1,26 ließ die Masse stehen, die neue Kiesel-Bahn ließ die Drift stehen). Was dabei auffiel, wird an der Stelle vermerkt (in 0.6.47: „Ziel per Klick" trug noch die längst entschiedene „offene Frage 14", und der Name „Kopernikus" galt noch als „nicht ganz fest", obwohl er seit 0.6.18 der Standard ist; am 8. Dezember 2026 beim Erweitern um [1b](#ist) und [13.9](#anfang): „Vor dem Weltblatt entscheidet der Spieler die Fragen 23 bis 25“ war überholt, sie sind seit [13.8](#schwerluft) beantwortet, und in Abschnitt 10, C stand noch „zuerst nur der Falke“; in der zweiten Runde desselben Tages: die „900 m“ der Berge-These lagen über dem höchsten Gipfel (620 m), jetzt 450 m, und „gebaut wird zuerst nur der Falke“ widersprach dem neuen Schiffbau).
 - **„Deployed und live"** wird nur gesagt, wenn es am Server geprüft ist: Live-Datei, Version, Commit und HTTP-Status (Wunsch des Spielers, 8. Dezember 2026).
 
 <a id="fragen"></a>
@@ -677,8 +677,8 @@ Jede Stufe bekommt vor dem Bauen einen eigenen, kurzen Plan.
 | 52 | Ist metallischer Wasserstoff metastabil (ein Weltgesetz)? | **entschieden (9. Dezember 2026): ja.** Er bleibt metallisch, wenn der Druck fällt – ein **Weltgesetz** (real unbewiesen, Silvera 2016). Folgen: Ein Brauner Zwerg **speichert** 4,8·10⁷ J/kg, ein zerrissener gibt sie als **Blitz** frei; und metallischer Wasserstoff wird damit zu einem *Vorrat*, nicht nur zu einem Zustand (Raumfahrt?) ([13.21](#weltall)) |
 | 53 | Wie weit ist das weitere Universum – und ist unser System typisch? | **entschieden (9. Dezember 2026, vorläufig und leicht änderbar)**: Der nächste Stern liegt bei **10⁴–10⁵ × der Sonne–Grünhafen-Strecke**, also **1,0·10⁹–1,0·10¹⁰ m** = **3,4–34 Lichtsekunden**; mit 250 m/s wäre er in **47–475 Tagen** zu erreichen. Das Universum ist damit rund 10⁶-fach dichter besetzt als unseres (Sterne sind hier nur 33 700 km groß), der Himmel zeigt wenige helle Punkte – „Weite und Stille" bleibt ([13.21](#weltall)) |
 | 54 | **Woher** kommt die Energie der Sonne – wenn nicht aus ihr selbst? | **offen, das ist die eigentliche Anomalie** ([13.20](#sonneantrieb)): Mit c = 300 km/s ([13.1](#licht)) ist die Ruheenergie der Sonne 4,5·10²⁷ J – der Bedarf ist **9 454-fach größer**. Vernichtung bräuchte rund 9 400 Sonnenmassen, Akkretion 165 000, Hawking 1,1 g (lebt 10⁻⁷ s). **Kein lokaler Vorrat reicht, nicht einmal die ganze Sonne.** Damit ist die Sonne kein Brenner, sondern eine Öffnung – die Frage ist nicht „welcher Brennstoff", sondern „woher" |
-| 55 | **c = 300 km/s oder 3·10⁸ m/s?** | **offen, Empfehlung echtes c** ([13.23](#stand)): Mit 300 km/s ist die Sonnenenergie kategorisch unmöglich (944 000 % der Masse), der Wind nur radioaktiv denkbar, α müsste skaliert werden; mit 3·10⁸ wird daraus ein Wirkungsgrad von 0,26 %, ein thermischer Wind und ein normales α |
-| 56 | Was setzt die 0,26 % der Sonnenmasse um? | **bewusst offen** ([13.25](#modellgrenze)): Enge 1 (viele gleich gute Mechanismen), Reichweite 3 – nach der Regel der Enge wird hier *nicht* weiter gerechnet. Die **Zahl** (0,26 %) ist eng und steht. Zwei Kandidaten, die man *nennen* darf, ohne sie zu wählen: ein kleiner Akkretionsherd im Innern (Akkretion schafft 5,7 %) oder ein Tor. |
+| 55 | **c = 300 km/s oder 3·10⁸ m/s?** | **offen, Empfehlung echtes c** ([13.23](#stand)): Mit 300 km/s ist die Sonnenenergie kategorisch unmöglich (203 200 % der Masse), der Wind nur radioaktiv denkbar, α müsste skaliert werden; mit 3·10⁸ wird daraus ein Wirkungsgrad von 0,26 %, ein thermischer Wind und ein normales α |
+| 56 | Was setzt die 0,20 % der Sonnenmasse um? | **bewusst offen** ([13.25](#modellgrenze)): Enge 1 (viele gleich gute Mechanismen), Reichweite 3 – nach der Regel der Enge wird hier *nicht* weiter gerechnet. Die **Zahl** (0,26 %) ist eng und steht. Zwei Kandidaten, die man *nennen* darf, ohne sie zu wählen: ein kleiner Akkretionsherd im Innern (Akkretion schafft 5,7 %) oder ein Tor. |
 | 57 | Bleibt Kiesel bei 29,3 km? | **beantwortet: ja, unverändert** – 0,841 r_H vor und nach der Skalierung, weil a ×4,642 und (m/M)^⅓ ×0,215 sich aufheben ([13.23](#stand)) |
 | 58 | Wo steht der äußere Gesteinsplanet, und bekommt er einen Mond? | **beantwortet: 5,99 Mio km**, Δ 5,3 R_H, Periodenverhältnis 2,34 (die 2:1-Resonanz bei 5,32 Mio km bricht ein, geprüft). **Ringe** 3,6–6,2 R, **drei Monde** Perle / Muschel / Schaum ([13.23](#stand)) |
 
@@ -997,7 +997,7 @@ Durchgerechnet am 8. Dezember 2026 (Version 0.6.40) auf den Zahlen von Koperniku
 - **Gegen die Drehung** laufend (n entgegengesetzt zu Ω, wie Triton): Der Mond verliert immer Bahnenergie und **fällt herein**.
 - **Mit der Drehung** laufend (wie Kiesel seit 0.6.40: beide rückwärts, also im gleichen Sinn): Es gilt die normale Gezeitenregel – **innerhalb** des synchronen Radius (n > Ω) verliert der Mond Bahndrehmoment und **fällt nach innen** (wie Phobos), **außerhalb** (n < Ω) gewinnt er und **wandert nach außen bis zum Attraktor** (wie Deimos). **Der Attraktor ist also nur von außen stabil** – die frühere Fassung („von beiden Seiten zum synchronen Radius gezogen") war falsch.
 - **Folge für Kiesel:** Bei 29,3 km (innen, n = 3,967·10⁻³/s > Ω = 3,491·10⁻³/s) würde er in ~1 Mio Jahren **auf Grünhafen stürzen**. Damit er bleibt, gehört er **2,6 km außerhalb** des Attraktors: **a = 34,5 km** (n = 3,105·10⁻³/s, Umlauf 33,7 min). Dann wandert er langsam nach innen **bis 31,9 km** und bleibt dort stehen – der einzige stabile Platz. Die Bindung dauert mit schwacher Kopplung (kalt-starre Kruste, k₂/Q ~ 10⁻⁵) **10⁴–10⁵ Jahre** (13.14), die Tageslänge ändert sich dabei um 42 s. Der Spieler will das System noch nicht eingenistet: Die Störung durch Sonne und Planeten (Sonne 4·10⁻¹⁰, Planeten bis 5·10⁻⁴ der Anziehung Grünhafens) ist zu klein, um die Annäherung zu verlangsamen – sie sorgt nur dafür, dass die Bahn nicht exakt am Attraktor sitzt. Die Geschichte dazu ist ein **später Einfänger** (wie Triton), während die früheren vorwärts laufenden Monde längst Ringe sind.
-- **Sichtbar:** Die Flut ist 0,21 m (Erde 0,36), kein Problem für die Basis auf 130 m. Weil Kiesels Bahn 22,5° gegen den Äquator steht, wandert er langsam in der Länge (**eine Runde über alle Längen in **2,4 h** (die Kiesel-Woche, [13.27](#zeit2))**) und **nickt dabei ±22,5°** mit seiner 26,4-min-Umlaufzeit – er steht also nicht fest, und alle Seiten sehen ihn. Ein Test in `spin.test.ts` hält das fest.
+- **Sichtbar:** Die Flut ist **25,6 m** – die Sonne, nicht Kiesel (0,47 m); sie dominiert 55 : 1, weil Grünhafen nur 13,6 Hill-Radien von ihr steht. (Hier stand bis zur Prüfung am 10. Dezember 0,21 m – das war nur Kiesel.) Die Basis auf 130 m ist trotzdem sicher. Weil Kiesels Bahn 22,5° gegen den Äquator steht, wandert er langsam in der Länge (**eine Runde über alle Längen in **2,4 h** (die Kiesel-Woche, [13.27](#zeit2))**) und **nickt dabei ±22,5°** mit seiner 26,4-min-Umlaufzeit – er steht also nicht fest, und alle Seiten sehen ihn. Ein Test in `spin.test.ts` hält das fest.
 
 **Was das für die Fragen 23–25 heißt:** Frage 23 (alle Atome 8-mal schwerer) wird **nicht gebraucht**; Frage 24 (Größe der Lebewesen) bleibt, wie sie ist; Frage 25 (Wärme) ist beantwortet: Bildungswärme bei junger Oberfläche **oder** Radioaktivität 10–30× Kruste bei alter – beides zusammen trägt, die Gezeiten tragen kaum.
 
@@ -1334,7 +1334,7 @@ Frage des Spielers (8. Dezember 2026): Kiesel läuft 2,6 km **innerhalb** des sy
 
 | k₂/Q (Steifheit der Kruste) | Wanderung nach innen | bis zur Oberfläche (23 km) |
 |---|---|---|
-| 10⁻⁵ (kalte, starre Kruste – Standard) | **0,02 m/a** | **~1 Mio Jahre** (schneller, je näher er kommt) |
+| 10⁻⁵ (kalte, starre Kruste – Standard) | **0,39 m/a** | **~10 000 Jahre** (schneller, je näher er kommt; bis zur Prüfung standen hier 0,02 m/a und 1 Mio Jahre – der Faktor 20 fehlte) |
 | 10⁻⁶ (sehr starr) | 0,002 m/a | ~10 Mio Jahre |
 | 10⁻⁷ (extrem) | 0,0002 m/a | ~100 Mio Jahre |
 
@@ -1487,6 +1487,8 @@ Fragen des Spielers (8. Dezember 2026): Wo liegt die Frostgrenze des Systems –
 | Frostkern | 361 km | 153 K | 150 K | ✓ |
 | Ringfels | 733 km | **108 K** | 200 K (Prosa) | ✗ 90 K zu warm |
 | Dämmer | (Ringfels) | 108 K | 90 K | ✓ |
+
+*Die Spalte „Prosa“ ist der Stand vom 9. Dezember 2026 – die Daten sind inzwischen nachgezogen: Glutstein 500 K (0.6.54), Ringfels 110 K (0.6.59, Weltblatt [3](#zahlen)).*
 | Gürtel | 448–462 km | 136–138 K | – | eisig ✓ |
 
 **Was das heißt:** Glutstein kann **nicht 800 K** haben – für 800 K müsste er auf 13 km Bahn (die Sonne hat 12 km Radius) oder eine Venus-artige Treibhauslufthaben, die er als leckende Exosphäre nicht halten kann. Das trifft die Metallschmelzen aus [13.17](#planetengeologie): Bei **440–500 K** sind Zinn (505 K) und Wismut (545 K) fest. Aber es gibt eine bessere Lösung, und sie ist *einfacher*: **Schwefel schmilzt bei 388 K und siedet bei 718 K** – bei 450–500 K ist er **flüssig**. Glutsteins Meere sind also **flüssiger Schwefel** (wie die Schwefelseen in irdischen Vulkankratern), die Kruste ist Silikat, und der Name kommt von Farbe und Hitze (227 °C am Boden), nicht von sichtbarem Glühen (das beginnt erst bei 798 K).
@@ -1528,17 +1530,19 @@ Die Faustregel für Milliarden Jahre ist Δ ≳ 3,5 mutual Hill-Radien (TRAPPIST
 Frage des Spielers (9. Dezember 2026), nachdem [13.19](#langzeit) den Energiebedarf ausgerechnet hatte. Er hatte recht: **die Sonne als Anomalie ist keine Verlegenheit, sondern die einzige Antwort, die die Zahlen zulassen.** Erst die Zahlen sauber (in 13.19 standen falsche):
 
 - **Sonnenkonstante bei Grünhafen: 2 229 W/m²** (aus 288 K bei Albedo 0,3: S = 4σT⁴/(1−A)) – 1,64× die Erde.
-- **Leuchtkraft: 2,9·10¹⁴ W** (S · 4πd², d = 102 577 m).
-- **In 4,6 Mrd Jahren: 4,3·10³¹ J.**
+- **Leuchtkraft: 6,35·10¹⁵ W** (S · 4πd², d = 476 100 m) – mit der ×100-Sonne seit 0.6.59.
+- **In 4,6 Mrd Jahren: 9,2·10³² J.**
 
-Vier Antriebe, vier Zahlen:
+Vier Antriebe, vier Zahlen (mit der ×100-Sonne). **Nachtrag 10. Dezember 2026:** Hier standen bis zur Prüfung die Zahlen von 0.6.58, um Faktor 21,5 zu klein; sie sind neu gerechnet.
 
 | Antrieb | Vorrat im Körper | reicht für | Urteil |
 |---|---|---|---|
-| **Bildungswärme** (0,6·GM²/R) | 8,3·10²¹ J | **326 Tage** | ✗ Faktor 5·10⁹ zu wenig |
-| **Metallischer Wasserstoff** (4,8·10⁷ J/kg) | 2,4·10²⁴ J | **260 Jahre** | ✗ Faktor 10⁷ |
-| **Radioaktivität** (U/Th-Kette, 2,1·10¹³ J/kg) | bräuchte 2,0·10¹⁸ kg | – | ✗ **41 Sonnenmassen Uran** |
-| **Kernfusion** (8·10¹³ J/kg) | bräuchte 5,3·10¹⁷ kg | – | ✗ 10,6 Sonnenmassen – aber *erneuerbar*: ein echter Stern hätte genug |
+| **Bildungswärme** (0,6·GM²/R) | 4,2·10²⁵ J | **208 Jahre** | ✗ Faktor 2·10⁷ zu wenig |
+| **Metallischer Wasserstoff** (4,8·10⁷ J/kg) | 2,4·10²⁶ J | **1 207 Jahre** | ✗ Faktor 4·10⁶ |
+| **Radioaktivität** (U/Th-Kette, 2,1·10¹³ J/kg) | bräuchte 4,4·10¹⁹ kg | – | ✗ **9 Sonnenmassen Uran** |
+| **Kernfusion** (8·10¹³ J/kg) | bräuchte 1,2·10¹⁹ kg | – | ✗ **2,3 Sonnenmassen** – erneuerbar, aber der Körper ist 3·10⁷-mal zu leicht dafür |
+
+Die ×100-Sonne hat die Lücke **stark verkleinert** (vorher fehlten 41 Sonnenmassen Uran, jetzt 9) – geschlossen hat sie sie nicht: von jedem Antrieb bräuchte es mehr, als der Körper selbst wiegt.
 
 **Warum „die schwache Kraft stärker" nicht hilft.** Die Fusion scheitert nicht an der schwachen Kraft, sondern an der **Coulomb-Barriere**: im Innern herrschen bei 2 000 K kT = 0,17 eV, die Barriere liegt bei ~0,4 MeV – der Faktor 10⁶. Die schwache Kraft ist nur der *zweite* Schritt (p+p → Deuterium); der erste ist die elektrische Abstoßung. Wer die aufhebt, hebt die Chemie und damit alles andere auf.
 
@@ -1550,20 +1554,20 @@ Vier Antriebe, vier Zahlen:
 
 **E = mc² – und was ein schwarzes Loch leisten könnte (Idee des Spielers).** *Nachtrag 9. Dezember 2026: Die Rechnung war mit der irdischen Lichtgeschwindigkeit gemacht. Hier ist c = 300 km/s ([13.1](#licht)) – und das ändert alles.*
 
-Die Ruheenergie der Sonnenmasse ist damit nur **4,5·10²⁷ J**. Gebraucht werden 4,3·10³¹ J – **rund das 9 400-fache der ganzen Sonne**. Mit der echten Lichtgeschwindigkeit wären es 0,95 % gewesen, ein beruhigender Vorrat; mit c = 300 km/s ist der Vorrat **10 000-fach zu klein**, und zwar nicht durch eine Unannehmlichkeit, sondern durch E = mc² selbst. Damit fällt jede lokale Quelle weg – auch die beste:
+Die Ruheenergie der Sonnenmasse ist mit c = 300 km/s nur **4,5·10²⁹ J**. Gebraucht werden 9,2·10³² J – **rund das 2 000-fache der ganzen Sonne**. Mit der echten Lichtgeschwindigkeit wären es 4,5·10³⁵ J, und der Bedarf ist dann **0,20 %** davon.
 
 | Weg | mit c = 300 km/s | Urteil |
 |---|---|---|
-| **Vernichtung** (100 %) | 4,8·10²⁰ kg = **rund 9 400 Sonnenmassen** | ✗ |
-| **Schwarzes Loch, Akkretion** (5,7 %) | 8,3·10²¹ kg = **165 000 Sonnenmassen**, 57 t/s | ✗ |
-| **Hawking-Strahlung** | für 2,9·10¹⁴ W bräuchte es 1,1 g (!) – die leben 10⁻⁷ s | ✗ (c⁶ im Zähler: 10¹⁸-fach schwächer) |
+| **Vernichtung** (100 %) | 1,0·10²² kg = **2 030 Sonnenmassen** | ✗ (die Sonne hat 1) |
+| **Schwarzes Loch, Akkretion** (5,7 %) | 1,8·10²³ kg = **36 000 Sonnenmassen**, 1 234 t/s | ✗ |
+| **Hawking-Strahlung** | für 6,4·10¹⁵ W bräuchte es **0,24 g** – die leben 10⁻⁷ s | ✗ (c⁶ im Zähler) |
 | **viele kleine Löcher** | sie verschmelzen, gleiche Rechnung | ✗ |
 
-**Das ist ein starkes Ergebnis, kein Rückschlag.** Bei irdischem c war die Sonne „nur" ein Regelungsproblem (1 % der Masse reicht, aber ein Loch würde sich in 1 100 Jahren verdoppeln). Bei c = 300 km/s ist die Sonne **energetisch unmöglich aus sich selbst**: Ihre ganze Masse-Energie deckt kaum ein Zehntausendstel dessen, was sie seit 4,6 Mrd Jahren ausgibt. Ein schwarzes Loch, das die fehlende Energie liefern sollte, müsste 165 000 Sonnenmassen verschlingen – es wäre größer als das System.
+**Das ist ein starkes Ergebnis, kein Rückschlag.** Bei irdischem c war die Sonne „nur" ein Regelungsproblem (0,2 % der Masse reicht, aber ein Loch würde sich in 1 100 Jahren verdoppeln). Bei c = 300 km/s ist die Sonne **energetisch unmöglich aus sich selbst**: Ihre ganze Masse-Energie deckt kaum ein Zehntausendstel dessen, was sie seit 4,6 Mrd Jahren ausgibt. Ein schwarzes Loch, das die fehlende Energie liefern sollte, müsste 165 000 Sonnenmassen verschlingen – es wäre größer als das System.
 
-**Die Energie kommt also nicht aus der Sonne.** Sie muss von außen kommen – aus etwas, das 10⁴-mal mehr liefert, als in der Sonne steckt.
+**Die Energie kommt also nicht aus der Sonne.** Sie muss von außen kommen – aus etwas, das 2 000-mal mehr liefert, als in der Sonne steckt.
 
-**Was das heißt (Frage 54):** Die Energie ist erklärt – 1 % der Masse-Energie, und ein schwarzes Loch könnte sie tatsächlich liefern. Offen ist nicht der *Brennstoff*, sondern die **Regelung**: Etwas hält die Sonne 4,6 Mrd Jahre *gleichmäßig* am Brennen. *Das* ist die Anomalie – nicht ihr Vorrat.
+**Was das heißt (Frage 54):** Die Energie ist erklärt – 0,2 % der Masse-Energie, und ein schwarzes Loch könnte sie tatsächlich liefern. Offen ist nicht der *Brennstoff*, sondern die **Regelung**: Etwas hält die Sonne 4,6 Mrd Jahre *gleichmäßig* am Brennen. *Das* ist die Anomalie – nicht ihr Vorrat.
 
 <a id="weltall"></a>
 ### 13.21 Die kosmische Geschichte und das weitere Universum (neu, 9. Dezember 2026)
@@ -1652,7 +1656,7 @@ Wunsch des Spielers im selben Zug: nicht nur *dieses* System bauen, sondern sage
 **Was daraus folgt.**
 
 - **Die Temperaturen bleiben** (der Sinn der Skalierung): 288 / 440 / 199 / 153 / 108 K, Wasserplanet 81 K.
-- **Die Abstände wachsen auf 7,4–10,5 mutual Hill-Radien** (×50: 5,9–8,3; heute 1,8–2,3). Die ×100 hilft doppelt: die Bahnen wachsen ×1,26, die gegenseitigen Hill-Radien aber nicht.
+- **Die Abstände wachsen auf 8,5–10,5 mutual Hill-Radien** (×50: 6,6–8,3; heute 1,8–2,3). Die ×100 hilft doppelt: die Bahnen wachsen ×1,26, die gegenseitigen Hill-Radien aber nicht.
 - **Die Einflussbereiche (SOI) schrumpfen um 26 %** und liegen dann *innerhalb* des Hill-Radius – fürs Spiel die konservativere Wahl. SOI und Hill-Radius sind ohnehin fast dasselbe (Verhältnis 0,7–1,25): Grünhafen 32,1/34,9 km, Ringfels 216/237, Kiesel 2,9/3,0. Folge für den Bau: **Glutsteins Luft endet jetzt bei 2,9 km** statt 5,4 (der Check verbietet Luft über den Einflussbereich, und der ist nur noch 6,0 km groß) – bei 1 Pa spürt das niemand.
 - **Kiesel bleibt fast:** Der Hill-Radius ist unverändert (0,841 r_H), aber die **Einflussbereiche** schrumpfen um 26 % – und der Prüfcheck will den Mond innerhalb des Planetenbereichs. Er kreist deshalb bei **28,1 km** (11 500 statt 12 000 Groß), ein Jahr von 24,8 min statt 26,4; a ×4,642 und (m/M)^⅓ ×0,215 heben sich für den Hill-Radius auf. Auch an seiner *Stabilität* ändert keine Schraube etwas: Drehung unter 26,4 min ließe ihn steigen, und weil er schon am Rand (0,85 r_H = 29,7 km) sitzt, wäre er in ~17 500 Jahren gestrippt; näher heran fällt er nur schneller. Eine dauerhaft stabile Bahn bräuchte Drehung < 12 min (Tag 10 min) und 17 km Abstand – eine andere Welt.
 - **Die Bahngeschwindigkeiten** ×4,642 (181 → 840 m/s).
@@ -1733,7 +1737,7 @@ Zwei Regeln für den Neuen: **Δ ≥ 3,5 mutual Hill-Radien** und **Periodenverh
 Der lange Lauf bei 5,99 Mio km (10⁴ Umläufe, 1,27·10⁸ Schritte) bestätigt es: max e **0,031**, keine Kreuzung, engste Annäherung 274 km, Bahnwanderung ≤ 2,1 %, Energie 4·10⁻⁷ – die Exzentrizitäten **schwingen**, ohne Trend.
 
 **Offen.**
-- **Frage 55 (c):** Mit c = 300 km/s ist die Energie der Sonne kategorisch unmöglich (944 000 % der Masse); mit c = 3·10⁸ wird daraus ein Wirkungsgrad von 0,26 %, der Wind thermisch, α normal. **Empfehlung: echtes c.**
+- **Frage 55 (c):** Mit c = 300 km/s ist die Energie der Sonne kategorisch unmöglich (203 200 % der Masse); mit c = 3·10⁸ wird daraus ein Wirkungsgrad von 0,26 %, der Wind thermisch, α normal. **Empfehlung: echtes c.**
 - **Frage 56:** Was setzt die 0,26 % um? **Bewusst nicht ausmodelliert** ([13.25](#modellgrenze): Enge 1, Reichweite 3 – die Zahl steht, der Mechanismus ist Kulisse).
 - **Frage 58:** Der Wasserplanet steht bei **5,99 Mio km** (Δ 5,3 R_H, 44-Stunden-Jahr); offen ist, ob er einen **Mond** bekommt.
 - **Für 0.6.59 fehlen:** Sonne ×100 (Masse, Radius 24,4 km, L 6,35·10¹⁵ W), Bahnen ×4,642, Ringfels ×2, Wasserplanet (1,185·10¹⁶ kg, `a` 5,99·10⁶ m, 3 bar, Ringe 3,6–6,2 R mit Lücke bei 5,2–5,45 R, Monde Perle / Muschel / Schaum), der äußere Gürtel – und **Dämmer auf i = π** (vorwärts wird sie ausgeworfen) – dazu die Randkorrekturen (Glutsteins `top`, Dämmers Bahn, der Gürtel), `check.test`, die Plan-Tabellen und ein neuer Schnappschuss.
@@ -1810,7 +1814,7 @@ Die Modelle dieses Plans sind eine winzige Teilmenge dessen, was die Wissenschaf
 | **Schwere Luft** (λ erzwingt ≥ ~90 km Körper) | 5 | 5 | ausmodelliert ([13.10](#schwerluftuniversum)) |
 | **Stabilität** (zerfällt in 10 Umläufen) | 5 | 5 | ausmodelliert ([13.22](#stabilitaet)) |
 | **Tag 20 min / Jahr 59 min** | 5 | 4 | ausmodelliert – *neu: keine Jahreszeiten, siehe unten* |
-| **Sonnenmenge** (0,26 % der Masse in 4,6 Mrd a) | 4 | 5 | ausmodelliert als **Zahl** ([13.23](#stand)) |
+| **Sonnenmenge** (0,20 % der Masse in 4,6 Mrd a) | 4 | 5 | ausmodelliert als **Zahl** ([13.23](#stand)) |
 | **Sonnenmechanismus** (welcher Prozess) | 1 | 3 | **bleibt offen** – bewusst (Frage 56) |
 | **Temperaturen, Frostgrenze** | 4 | 4 | ausmodelliert ([13.18](#frostgrenze)) |
 | **Roche-Grenze, synchroner Radius** | 5 | 3 | ausmodelliert (Ringe, Kiesel, Perle) |
@@ -1974,3 +1978,37 @@ Mit Grünhafens Daten (Jahr 59,3 min, Drehung 30 min, θ = 22,5°, Abplattung f 
 > **Zwei Sorten Zeit, und sie gehören verschiedenen Leuten:** Was **allen gemeinsam** ist, ist *kurz* (Tag, Woche, Planetenkonjunktion) – das kann man teilen, vereinbaren, aufschreiben. Was **lang** ist, ist *privat* (Baum, Leben, Brutzeit) – es gilt nur für eine Art. Wer zwischen zwei Arten etwas Langfristiges vereinbart, muß deshalb in **Tagen** rechnen, und die Zahl wird riesig: „in zehntausend Tagen“ ist eine Woche.
 
 **4. Die Sonne darf einen Zyklus haben** (Enge 2, Reichweite 3 – Entscheidung, kein Modell). Ihre Schale ist ein optisch dünnes Plasma mit 2,4 % Emissionsgrad; ein ruhiger Zustand ist bei ihr nicht selbstverständlich. Ein Zyklus von **einigen Prozent Helligkeit** über **4 Erdjahre** (entschieden) – eine **Sonnenatmung**, 35 453 Umläufe lang, 20 je Menschenleben – wäre: 288 K → 285–291 K, mehr oder weniger Aurora in der schweren Luft, ein Sonnendisk, der sichtbar atmet. **Das wäre der einzige lange Zyklus, den die Bewohner *benutzen* könnten** – und er wäre ihnen erst nach Jahrzehnten aufgefallen, also spät in ihrer Wissenschaft.
+
+<a id="pruefung"></a>
+### 13.30 Prüfung: alle Weltbau-Zahlen nachgerechnet (10. Dezember 2026)
+
+Auftrag des Spielers, nachdem ein Faktor-100-Fehler aufgefallen war (die Flut): **alle Dokumente und Zahlen des Weltenbaus neu rechnen, inklusive der kurzen n-Körper-Läufe.** Jede Zahl wurde aus ihren Rohdaten (R, g, Bahn, G, c, p₀) unabhängig neu hergeleitet und mit dem verglichen, was im Plan steht.
+
+**Was gehalten hat** (unverändert richtig):
+
+| Block | Ergebnis |
+|---|---|
+| Körperdaten | R, g → m, ρ, v_esc, v_circ für alle Körper stimmen (Grünhafen 5,93·10¹⁵ kg, 5 526 kg/m³, 250/353 m/s …) |
+| Umlaufzeiten | 16,6 / 59,3 / 179,9 / 392,4 / 1 132,3 min – alle auf 0,1 min |
+| Atmosphäre | H = 1 099 m, λ = 5,8 (288 K) und 12,1 (137 K), Adiabate 65,5 K/km, Luftsäule 3 058 kg/m², CO₂ 1 112 ppm, Wind 4,4 m/s, Schall 116 m/s – die **Spielkonstante** ist 220 u, nicht 222, daher 116 statt 115,2 |
+| Sonne | L = 6,35·10¹⁵ W, Bedarf 9,2·10³² J, Schale 2,39 % Emissionsgrad, v_esc 5 249 m/s, Dichte 82 605 kg/m³ |
+| Stabilität | Δ/R_H = 5,4–10,5, Periodenverhältnisse 2,18–3,56, m/M ≤ 2,4·10⁻³ – wie in [13.22](#stabilitaet) |
+| Zeit | Sonnenlauf 19,93 min, Umlauf 2,98 Sonnenläufe, Kiesellauf 7,18, Synoden 1,15–4,4, Präzession ≈ 365 Umläufe |
+| Himmel | Sonnenscheiben 13,7° / 5,9° / 0,47°, Planetenscheiben 0,21–1,13°, Kiesels Kernschatten 455 m und 3,8 s, nächster Stern −7,2 mag |
+| Ringe | Wasserplanet: Roche 3,0 R (35,8 km), synchron 38,4 km – beides wie im Plan |
+| n-Körper (kurz) | nbody.test.ts und sheet.test.ts laufen durch (6 von 6) |
+
+**Was falsch war – und jetzt richtig ist:**
+
+| Nr. | Was | War | Ist |
+|---|---|---|---|
+| 1 | **Die Flut** ([13.8](#schwerluft)) | 0,21 m | **25,6 m** – die Sonne dominiert 55 : 1, nicht Kiesel; Grünhafen steht nur 13,6 Hill-Radien von ihr |
+| 2 | **13.20 komplett** | Zahlen der 0.6.58-Sonne | neu gerechnet: Bildungswärme 4,2·10²⁵ J (208 a), Metall-H 2,4·10²⁶ J (1 207 a), **9 Sonnenmassen Uran**, **2,3 Sonnenmassen Fusion**, Vernichtung 2 030 Sonnenmassen |
+| 3 | **Ringfels' Masse** ([3](#zahlen)) | 5,15·10¹⁵ kg, 3 051 kg/m³ | **4,09·10¹⁵ kg, 2 422 kg/m³** – Radius ×1,26 bei gleichem g ergibt ×1,59 Masse, nicht ×2 |
+| 4 | **Kiesels Drift** ([13.14](#alter)) | 0,02 m/a, Fall in ~1 Mio a | **0,39 m/a, Fall in ~10 000 a** (Faktor 20) |
+| 5 | **Sonnenanteil** ([13.23](#stand)) | 0,26 % und „944 000 %“ | **0,20 % und 203 200 %** |
+| 6 | **Hill-Abstände** ([13.23](#stand)) | 7,4–10,5 | **8,5–10,5** – die frühere Rechnung benutzte für Dünenkamm und Frostkern zu große Massen (3,35 / 1,5 statt 2,15 / 1,03 · 10¹⁵ kg) |
+| 7 | **13.18, Spalte „Prosa“** | Glutstein 800 K, Ringfels 200 K | überholt: die Daten folgen seit 0.6.54 / 0.6.59 den **gerechneten** Werten (500 / 110 K) |
+
+**Die Lehre, die im Plan bleibt.** Drei der sieben Fehler hatten dieselbe Ursache: **eine Größe wurde geändert, ihre Folgen aber nicht nachgezogen** (0.6.59 → Sonne ×100: 13.20 und der Anteil; Ringfels ×1,26: Masse und Dichte; die neue Kiesel-Bahn: die Drift). Der vierte war ein **vergessener Term** (die Flut – nur den Mond gerechnet). Deshalb steht in [11](#pruefen) jetzt die Regel: *nach jeder Änderung einer Größe alle abhängigen Zahlen neu rechnen, nicht nur die, die man gerade im Kopf hat.*
+
