@@ -1,0 +1,40 @@
+{
+  "version": "0.6.59.1",
+  "touch": false,
+  "commit": "a68bc0c",
+  "date": "2026-12-10T13:38:33.978Z",
+  "machine": "Apple M2 · 8 Kerne · darwin",
+  "size": "kopernikus",
+  "query": "",
+  "start": {
+    "median_s": 10.59,
+    "all_s": [
+      5.02,
+      10.59,
+      23.32
+    ]
+  },
+  "abstieg": {
+    "mittel_ms": 8.1,
+    "p95_ms": 17.1,
+    "laengstes_ms": 1483,
+    "haenger_ueber_50ms": 12,
+    "kacheln_fehlend_erste_s": 0,
+    "kacheln_fehlend_danach_max": 60,
+    "fertig_nach_s": 0
+  },
+  "tiefflug": {
+    "mittel_ms": 10.1,
+    "p95_ms": 18.6,
+    "laengstes_ms": 245,
+    "haenger_ueber_50ms": 19,
+    "kacheln_fehlend_erste_s": 184,
+    "kacheln_fehlend_danach_max": 50,
+    "fertig_nach_s": 0
+  },
+  "fehler": [],
+  "hinweis": "Unter Last gelaufen (load average 13-21 auf 8 Kernen): der Start brauchte 10,6 s statt 2-3 s. Die Bildzeiten sind dagegen besser als bei 0.6.59 (Tiefflug 10,1 gegen 13,4 ms, p95 18,6 gegen 31,9) - das Gelaende mit 42 % Meer und 724-m-Gipfeln kostet also nichts, es kostet sogar weniger, weil mehr Wasser weniger Dreiecke bedeutet.",
+  "ausgelassen_beim_vergleich": [
+    "start"
+  ]
+}
