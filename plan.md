@@ -20,7 +20,7 @@ Stand: 10. Dezember 2026 (**Version 0.6.59**; gebaut sind Wind, Atmosphären, Wo
 - [11. Prüfen](#pruefen)
 - [12. Offene Fragen](#fragen)
 - [14. Weltenbau-Fahrplan](#fahrplan)
-- [13. Weltenbau: Gesetze dieses Universums](#weltenbau) · [Licht](#licht) · [Sonne](#sonne) · [Zeit](#zeit) · [Leben](#leben) · [Gesellschaft](#gesellschaft) · [Luft](#luft) · [Klima](#klima) · [Schwerluft](#schwerluft) · [Anfang](#anfang) · [Schwerluft im Universum](#schwerluftuniversum) · [Luft im Spiel](#luftspiel) · [Luftschichten](#luftschichten) · [Luftchemie](#luftchemie) · [Molekül](#luftmolekuel) · [Alter](#alter) · [Systemgeschichte](#systemgeschichte) · [Geologie](#geologie) · [Planetengeologie](#planetengeologie) · [Frostgrenze](#frostgrenze) · [Langzeit](#langzeit) · [Lebensbedingungen](#lebenbedingungen) · [Ökologie](#lebenoekologie) · [Sonnenantrieb](#sonneantrieb) · [Universum](#weltall) · [Stabilität](#stabilitaet) · [Stand](#stand) · [Außengürtel](#aussenguertel) · [Modellgrenze](#modellgrenze) · [Himmel](#himmel) · [Zeit](#zeit2) · [Zyklen](#zyklen) · [Nachbarschaft](#nachbarschaft) · [Prüfung](#pruefung) · [See](#see) · [Relief](#relief) · [Nachtrag Prüfung (vorläufig)](#nachtrag-pruefung)
+- [13. Weltenbau: Gesetze dieses Universums](#weltenbau) · [Licht](#licht) · [Sonne](#sonne) · [Zeit](#zeit) · [Leben](#leben) · [Gesellschaft](#gesellschaft) · [Luft](#luft) · [Klima](#klima) · [Schwerluft](#schwerluft) · [Anfang](#anfang) · [Schwerluft im Universum](#schwerluftuniversum) · [Luft im Spiel](#luftspiel) · [Luftschichten](#luftschichten) · [Luftchemie](#luftchemie) · [Molekül](#luftmolekuel) · [Alter](#alter) · [Systemgeschichte](#systemgeschichte) · [Geologie](#geologie) · [Planetengeologie](#planetengeologie) · [Frostgrenze](#frostgrenze) · [Langzeit](#langzeit) · [Lebensbedingungen](#lebenbedingungen) · [Ökologie](#lebenoekologie) · [Sonnenantrieb](#sonneantrieb) · [Universum](#weltall) · [Stabilität](#stabilitaet) · [Stand](#stand) · [Außengürtel](#aussenguertel) · [Modellgrenze](#modellgrenze) · [Himmel](#himmel) · [Zeit](#zeit2) · [Zyklen](#zyklen) · [Nachbarschaft](#nachbarschaft) · [Prüfung](#pruefung) · [See](#see) · [Relief](#relief) · [Vulkane](#vulkane) · [Nachtrag Prüfung (vorläufig)](#nachtrag-pruefung)
 
 <a id="universum"></a>
 ## 0. Zuerst das Universum (Regel ab 8. Dezember 2026)
@@ -2153,3 +2153,38 @@ Frage des Spielers: *Was limitiert geologisch die höchsten Berge und die tiefst
 - **Karst ist hier zwingend:** 1 112 ppm CO₂ in der Luft und flüssiges Wasser lösen Kalk – dieselbe Chemie wie auf der Erde, nur mit dreimal so viel CO₂. Dazu **Lavatunnel** aus der aktiven Vulkangeschichte. Beides zusammen ergibt ein verzweigtes, zugiges Untergrundsystem.
 - **Die Tiefe ist begrenzt – aber nicht durch Wasser, sondern durch die Hitze:** unter 1,43 km wird das Gestein duktil, unter 2,5 km ist es magma-nah. **Die tiefste Höhle kann also ~1,2–1,4 km tief sein – tiefer, als der höchste Berg hoch ist.** Die Unterwelt reicht weiter hinab als der Himmel hinauf.
 - **Sie sind ein technisches Tor:** In [Abschnitt 9](#godot) steht „Höhlen oder Voxel" als Auslöser für einen Umzug. Das bleibt richtig – Höhlen sind der Punkt, an dem das Kachel-Gelände nicht mehr reicht. Bis dahin gilt: **Höhlenmund und Klamm ja** (beides ist Gelände), **echte verzweigte Höhlen später** (eigenes System).
+
+<a id="vulkane"></a>
+### 13.33 Höhere Berge, mehr Vulkane, alte Schilde (10. Dezember 2026)
+
+Zwei Fragen des Spielers, beide gerechnet.
+
+**1. „1 000-m-Gipfel bei 820 m Relief – wie paßt das?" Gar nicht, und das war mein Fehler.** Der Relief *ist* die Spanne zwischen tiefster und höchster Stelle; höhere Gipfel heißt zwangsläufig größerer Relief. Nachgemessen (Kopernikus, `landBias` −0,08):
+
+| `peaks` | Gipfel | tiefste Stelle | **Spanne** | Meer | steiler als 50° |
+|---|---|---|---|---|---|
+| 75 (heute) | 550 m | 260 m | 810 m | 42 % | **0,1 %** |
+| **150** | **724 m** | 260 m | **984 m** | 42 % | **1,7 %** |
+| 250 | 955 m | 260 m | 1 215 m | 42 % | **5,0 %** ⚠ |
+
+**Die See bleibt dabei 260 m tief** – die Becken hängen an `continent`, nicht an `peaks`. Der Relief wächst *nach oben*. Der Preis ist die **Steilheit**: 0,1 → 1,7 → 5,0 % der Landfläche über 50°. Der Prüfcheck warnt ab 3 %, der Test will 99 % unter 55°.
+
+> **Mein Vorschlag „breitere statt steilere Ketten" war falsch** – gemessen ändert `chains` 0,9 → 0,5 mit `chainWidth` 700 die Gipfel *nicht* (612 → 610 m). Der Hebel ist `peaks` (die Gipfelhöhe) oder `chainBase` (die Sockelhöhe der Ketten: 80 → 150 gibt 725 m Gipfel, aber die See schrumpft von 42 auf 37 %, weil mehr Land über Wasser kommt). **Empfehlung: `peaks` 150** – 724 m Gipfel, 984 m Relief, 1,7 % steil, See unverändert. Wer 955 m will, zahlt mit 5 % Steilheit.
+
+**2. Mehr Aktivität – und trotzdem alte Stellen zum Lesen.** Der Wärmefluss ist mit **0,72 W/m² schon achtmal der Erde** (Io hat 2). Grünhafen ist also *bereits* am aktiven Ende: 1,4 km feste Haut, Vulkane, Risse. „Mehr" geht auf zwei Wegen, und nur einer davon ist gratis:
+
+| Weg | Wirkung | Preis |
+|---|---|---|
+| **Mehr *sichtbare* Aktivität** (mehr kleine Vulkane, Geysire, heiße Quellen, Beben) | der Planet *fühlt* sich lebendig an | **keiner** – der Fluss bleibt, er kommt nur anders heraus |
+| **Mehr Wärmefluss** (0,72 → 1,5 W/m²) | dünnere Haut, mehr Magma | **niedrigere Berge** – und die Berge will der Spieler ja hoch |
+
+**Das Magnetfeld gibt es schon, und es ist beobachtbar.** Ein Kern, der bei 1,4 km Tiefe schon duktil ist, ist im Innern flüssig; Konvektion darin ist ein Dynamo. Folgen fürs Spiel: **ein Kompass funktioniert** (und zeigt Norden auf −y, [Abschnitt 3](#massstab)), **Aurora** an den Polen in der schweren Luft, und die Luft ist besser geschützt, als es ohne Feld wäre – ein kleiner Beitrag gegen den Verlust aus [13.6](#luft).
+
+**Und die alten Stellen: ja, aber sie sind flach, nicht hoch.** Hier ist die Physik unbeugsam: hoher Grund braucht eine Wurzel (Airy: ein 600-m-Berg will 3,5 km), und in eine 1,4-km-Haut paßt keine. **Auf diesem Planeten ist nichts isostatisch – alles ist dynamisch.** Also:
+
+- **Die Berge sind jung** (10⁶–10⁷ Jahre): von der Konvektion hochgedrückt, von der Erosion wieder abgetragen. Sie sind keine alten Zeugen.
+- **Die alten Stellen sind Schilde:** kalte, dicke, leichte Kiele, die der Strömung widerstehen. Sie stehen **nicht hoch**, sie sind **glatt und niedrig** – und genau deshalb bleiben sie: was hoch ist, wird abgetragen; was kalt und tief verwurzelt ist, bleibt liegen.
+- **Ihr Alter:** 10⁶–10⁷ **Sonnenatmungen** (4–40 Mio irdische Jahre). Das ist genau die Größenordnung, die der Spieler genannt hat – und sie ist erreichbar, weil ein Schild kein Wurzelproblem hat, sondern ein Kühlproblem.
+- **Was man dort liest:** Sedimentlagen (die Uhr dieser Welt, weil es keine Jahresringe gibt), Einschlagkrater aus der Frühzeit und Fossilien. **Die Schilde sind das Gedächtnis, die Vulkane sind die Gegenwart.**
+
+**Für den Bau:** ein Schild ist im Gelände eine **glatte, dunkle, kraterübersäte Hochebene** inmitten junger Vulkane – ein eigener Geländetyp, kein Zufall. Das ist ein Kandidat für den Generator (eine „Provinz" je Körper), nicht für eine Handvoll Sonderfälle.
