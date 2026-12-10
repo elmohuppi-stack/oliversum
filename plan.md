@@ -584,7 +584,7 @@ Jede Stufe bekommt vor dem Bauen einen eigenen, kurzen Plan.
 | 4 | Wie reist man zu anderen Sternen, langsamer als das Licht? | offen; erst wenn das Standard-System spielbar ist |
 | 5 | Wie klein dürfen Monde und Asteroiden werden, und darf ihre Schwerkraft unter 5 m/s² fallen? | **ja** (7. Dezember 2026): Kiesel hat 0,7 m/s² (seit 0.6.17, vorher 0,4), der Jetpack bringt in die Umlaufbahn |
 | 6 | Astronaut in der Ich-Perspektive oder von außen? | **beides**, X wechselt (7. Dezember 2026) |
-| 7 | Wie groß werden die äußeren Planeten? | **beantwortet (9. Dezember 2026, [13.23](#stand)):** Ein Wasserstoffriese war ohnehin unmöglich, und der frühere Mini-Neptun (100 km, g 28) hätte 4,2·10¹⁸ kg – 83-mal die alte Sonne. Mit der ×50-Sonne gilt für jeden äußeren Körper **m ≤ 5·10¹⁵ kg** und **a ≥ 4,4·10⁶ m**: ein Gesteinsplanet von 6 km Radius und 44-Stunden-Jahr. Wasserwelten dort sind Eisplaneten wie Frostkern und Dämmer |
+| 7 | Wie groß werden die äußeren Planeten? | **beantwortet (9. Dezember 2026, [13.23](#stand)):** Ein Wasserstoffriese war ohnehin unmöglich, und der frühere Mini-Neptun (100 km, g 28) hätte 4,2·10¹⁸ kg – 83-mal die alte Sonne. Mit der ×100-Sonne erlaubt R7 **m ≤ 1,0·10¹⁶ kg**; der äußere Körper ist ein **Wasserplanet** (2× Grünhafen, 11,9 km, 50 % Wasser, 5,3 Hill-Radien bei 5,99 Mio km) mit flüssigem Ozean, wenn die Luft dick genug ist |
 | 8 | Soll der Jetpack auf Grünhafen abheben (wie Outer Wilds) oder nur auf leichteren Körpern (wie KSP)? | vorerst KSP: 8 m/s² gegen 9,81 m/s² auf Grünhafen, der Heimatplanet gehört dem Schiff |
 | 9 | Wo liegen Asteroidengürtel und Ringfels? | **entschieden (8. Dezember 2026):** Ringfels liegt außerhalb des Gürtels. Mit den Planeten wanderte der Gürtel später am selben Tag auf 183–193 km, Ringfels damit auf etwa 290 km. |
 | 10 | Welche Gravitationskonstante und welche Dichten gelten in dieser Welt? | offen; kommt mit dem Weltblatt ([13.2](#sonne)). **Anker seit 0.6.20:** Grünhafen hat 9,81 m/s²; bei der Standardgröße Kopernikus (12,7 km breit) ist das mit Erddichte genau die 1000-fache Konstante. Bei „Groß“ (2 600 m) wäre Grünhafen mit 1000-facher Konstante etwa 13 500 kg/m³ dicht, mit Erddichte bräuchte es etwa die 2 450-fache. |
@@ -635,7 +635,7 @@ Jede Stufe bekommt vor dem Bauen einen eigenen, kurzen Plan.
 | 55 | **c = 300 km/s oder 3·10⁸ m/s?** | **offen, Empfehlung echtes c** ([13.23](#stand)): Mit 300 km/s ist die Sonnenenergie kategorisch unmöglich (944 000 % der Masse), der Wind nur radioaktiv denkbar, α müsste skaliert werden; mit 3·10⁸ wird daraus ein Wirkungsgrad von 0,26 %, ein thermischer Wind und ein normales α |
 | 56 | Was setzt die 0,26 % der Sonnenmasse um? | **offen** ([13.23](#stand)): Akkretion schafft 5,7 %, gebraucht werden 0,26 % – ein kleiner Herd im Innern, ein Tor, etwas Unbekanntes |
 | 57 | Bleibt Kiesel bei 29,3 km? | **beantwortet: ja, unverändert** – 0,841 r_H vor und nach der ×50, weil a ×3,684 und (m/M)^⅓ ×0,271 sich aufheben ([13.23](#stand)) |
-| 58 | Wo steht der äußere Gesteinsplanet, und bekommt er einen Mond? | **offen** ([13.23](#stand)): ≤ 5·10¹⁵ kg und a ≥ 4,4·10⁶ m (bei 2,5 R_H zerfällt das System, geprüft); Wasserwelten dort sind Eisplaneten – ein Wassermond von Grünhafen wäre die einzige flüssige Wasserwelt |
+| 58 | Wo steht der äußere Gesteinsplanet, und bekommt er einen Mond? | **beantwortet: 5,99 Mio km**, Δ 5,3 R_H, Periodenverhältnis 2,34 (die 2:1-Resonanz bei 5,32 Mio km bricht ein, geprüft) – **offen bleibt nur der Mond** |
 
 <a id="weltenbau"></a>
 ## 13. Weltenbau: Gesetze dieses Universums
@@ -1416,9 +1416,9 @@ Wunsch des Spielers (8. Dezember 2026), nach [13.15](#geologie). Dieselbe Rechnu
 
 **Kiesel und Wanderer: die Kleinen erzählen die Geschichte.** Kiesel mit 1 864 kg/m³ ist porös und **steinig** (ein Trümmerhaufen) – kein Kind Grünhafens, sondern ein **eingefangenes Gürtelstück** ([13.16](#systemgeschichte)), alt und verkratert, weil er nie eine Luft hatte, die ihn glättet. **Und darum hat er keinen Schweif** (Frage des Spielers): Wäre er eisig, wäre das Eis bei Grünhafens Sonnenabstand nicht zu halten – bei 200 K sublimieren rund **4 kg/m²/a**, ein Kilometer Eis wäre in **~0,2 Mio Jahren** weg (und hätte vorher einen Kometenschweif gemacht). Kiesel ist **heute Stein** (das Eis ist weg – wie und wann, steht in [13.18](#frostgrenze)), der Wanderer ist **Eis**: das ist der ganze Unterschied zwischen einem Gürtelstück und einem Kometen. Der Wanderer mit **488 kg/m³** ist ein echter Komet: fluffiger als Kork, ein Haufen Eis und Staub, der beim Sonnenvorbeiflug einen Schweif bekommt.
 
-**Der äußere Gasriese (geplant, Frage 7).** Er kommt hinter Ringfels – und die Physik grenzt ein, *was* für einer es sein kann. Ein **Wasserstoff**riese ist hier unmöglich: λ = R·g·m/(kT) mit m = 2 u, g = 10 m/s², R = 30 km und 120 K ergibt **0,6** – die Hülle wäre in Tagen fort. Es braucht also ein **schwereres Gas** und einen **großen Körper**: Bei R = 100 km, g = 28 m/s² und 150 K hält ein Gas von **~9 u** (Methan, Deuterium) mit H = 5 km und **λ = 20** sicher. Das ist ein **Mini-Neptun**: 200 km Durchmesser, eine sichtbar dicke Hülle (H/R = 5 %, also ein weicher Rand wie bei Jupiter), **zonale Bänder** ([13.12](#luftschichten)) – aber aus Methan, nicht aus Wasserstoff. Er wäre der große Bruder des Systems: 16-mal größer als Grünhafen, 2,9-mal so schwer am Boden, und der einzige Körper, dessen Hülle man schon von weitem *fliegen sieht*. **Nachtrag 9. Dezember 2026: so geht es nicht.** m = g·R²/G = **4,2·10¹⁸ kg** – 83-mal die alte und 1,7-mal die neue Sonne. Der Plan hatte λ geprüft, aber nie die Masse. Mit der ×50 ist der äußere Planet ein **Gesteinsplanet** ≤ 5·10¹⁵ kg bei a ≥ 4,4·10⁶ m; Wasserwelten dort sind **Eisplaneten ohne Luft** ([13.23](#stand)).
+**Der äußere Gasriese (geplant, Frage 7).** Er kommt hinter Ringfels – und die Physik grenzt ein, *was* für einer es sein kann. Ein **Wasserstoff**riese ist hier unmöglich: λ = R·g·m/(kT) mit m = 2 u, g = 10 m/s², R = 30 km und 120 K ergibt **0,6** – die Hülle wäre in Tagen fort. Es braucht also ein **schwereres Gas** und einen **großen Körper**: Bei R = 100 km, g = 28 m/s² und 150 K hält ein Gas von **~9 u** (Methan, Deuterium) mit H = 5 km und **λ = 20** sicher. Das ist ein **Mini-Neptun**: 200 km Durchmesser, eine sichtbar dicke Hülle (H/R = 5 %, also ein weicher Rand wie bei Jupiter), **zonale Bänder** ([13.12](#luftschichten)) – aber aus Methan, nicht aus Wasserstoff. Er wäre der große Bruder des Systems: 16-mal größer als Grünhafen, 2,9-mal so schwer am Boden, und der einzige Körper, dessen Hülle man schon von weitem *fliegen sieht*. **Nachtrag 9. Dezember 2026: so geht es nicht.** m = g·R²/G = **4,2·10¹⁸ kg** – 83-mal die alte und 1,7-mal die neue Sonne. Der Plan hatte λ geprüft, aber nie die Masse. Mit der ×100 ist der äußere Planet ein **Wasserplanet** (2× Grünhafen, 11,9 km, 50 % Wasser) – kein Mini-Neptun, sondern ein Ozean unter schwerer Luft; die Zahlen stehen in [13.23](#stand).
 
-**Was das System als Ganzes sagt:** Überall ist die Wärme dieselbe Quelle (Radioaktivität), und alles skaliert mit der Größe. Grünhafen ist aktiv, Glutstein knapp, Dünenkamm fast tot, Ringfels tot; die Eiskörper haben Ozeane statt Vulkane, und die Kleinen sind unverändert seit Milliarden Jahren. Draußen, hinter Ringfels, hängt der einzige **Mini-Neptun** – kein Wasserstoffriese (den gibt es hier nicht), sondern eine Methanhülle um einen Steinplaneten. **Kein Körper verdankt seine Wärme einem Mond** – das ist die stille Konsequenz aus Kiesels später Ankunft.
+**Was das System als Ganzes sagt:** Überall ist die Wärme dieselbe Quelle (Radioaktivität), und alles skaliert mit der Größe. Grünhafen ist aktiv, Glutstein knapp, Dünenkamm fast tot, Ringfels tot; die Eiskörper haben Ozeane statt Vulkane, und die Kleinen sind unverändert seit Milliarden Jahren. Draußen, hinter Ringfels, steht der einzige **Wasserplanet** – keine Gashülle (die gibt es hier nicht), sondern ein Ozean unter einer dichten Luft, der seine Wärme der Atmosphäre verdankt, nicht der Sonne. **Kein Körper verdankt seine Wärme einem Mond** – das ist die stille Konsequenz aus Kiesels später Ankunft.
 
 <a id="frostgrenze"></a>
 ### 13.18 Frostgrenze, Oberflächentemperaturen und Kiesel als Eiskörper
@@ -1649,6 +1649,8 @@ Was das kostet und was es bringt:
 - **Die Energie:** Die Ruheenergie wächst ×50, aber die Leuchtkraft muss als d² um ×13,7 mitwachsen; das Verhältnis verbessert sich nur ×3,7 und bleibt bei 4·10⁻⁴. **Frage 54 bleibt offen** und kategorial.
 - **Die 2,5-Idee ist überholt:** richtig gedacht, aber nicht hinreichend. Der Abstand ist *notwendig*, das Massenverhältnis ist *entscheidend*.
 
+**Nachtrag 10. Dezember 2026: die Sonne wird ein zweites Mal verdoppelt (×100).** Grund: ein äußerer **Wasserplanet mit doppelter Grünhafen-Masse** braucht m/M = 0,0024 – mit der ×50 wäre das über R7. Die Verdopplung des Sterns bezahlt die Verdopplung des Planeten exakt, und weil die Bahnen nur um 2^⅓ wachsen, während die gegenseitigen Hill-Radien gleich bleiben, **steigen die Abstände auf 7,4–10,5 R_H**. Der Preis: bei R ×2 ist die Sonne 82 500 kg/m³ dicht (0,6 TPa), Grünhafen liegt bei 476 km und die Leuchtkraft muss ×21,5 betragen. Alle Zahlen: [13.23](#stand).
+
 **Was c entscheidet (9. Dezember 2026, nach einer Frage des Spielers).** Der Spieler hat den Kern getroffen: **Die Energie-Frage ist keine Frage der Masse, sondern eine Frage der Gesetze.** Nachgerechnet, mit drei Arten, das System „einzustellen“:
 
 | Was man festhält | Was passiert | Ergebnis |
@@ -1688,33 +1690,81 @@ Was das kostet und was es bringt:
 **Der Kern der Sache:** Die *Stabilität* hängt am **Massenverhältnis** (R7, [13.22](#stabilitaet)), die *Energie* am **c**. Beide Fragen sind **unabhängig** – aber die *Sonnennatur* (Spektrum, Wind, Wanderung) hängt an *beidem*, weil die Masse ×50 und das c gemeinsam bestimmen, was die Sonne ist und was sie verliert. Und ein Nebenbefund: **Das Linienspektrum ist keine Stilfrage.** Ein 5 000 K heißer Schwarzkörper kann 12 km groß sein *oder* 2 229 W/m² liefern, aber nicht beides – die Biologie aus [13.4](#lebenbedingungen) („grün ist eine Eisenlinie") hängt also an der Geometrie der Sonne, nicht an ihrem Geschmack.
 
 <a id="stand"></a>
-### 13.23 Das neue Kopernikus-System (Stand 9. Dezember 2026)
+### 13.23 Das neue Kopernikus-System (Stand 10. Dezember 2026)
 
-**Das System.** Vier Änderungen, die zusammengehören – jede folgt aus der vorigen:
+**Die Skalierung.** Eine Ursache, fünf Folgen:
 
 | Was | Wert | Warum |
 |---|---|---|
-| **Sonne ×50** | 2,52·10¹⁸ kg | Massenverhältnis: mit 12 % Sonnenmasse war Grünhafen kein Planet, sondern ein „binäres System mit Anhang" ([13.22](#stabilitaet)) |
-| **Bahnen ×3,684** | Grünhafen 378 km … Ringfels 2 697 km | 50^⅓: damit die **Umlaufzeiten exakt bleiben** (59-Minuten-Jahr, 20-Minuten-Tag) |
-| **Sonne ×3,684 leuchtkräftiger**, Radius ×2, **T ≈ 4 600 K** | L = 1,09·10¹⁵ W | Die weiteren Bahnen kühlen sonst um 1,92 – Grünhafen läge bei **150 K** statt 288. R ×2 gibt ×4 Leuchtkraft, also *sinkt* die Temperatur von 5 000 auf 4 600 K: eine etwas rötere Sonne. Die Sonnenkonstante bleibt 2 229 W/m² |
-| **Ringfels ×2** | 5,15·10¹⁵ kg | R7 erlaubt m/M ≤ 0,002; mehr Masse gibt Dämmer und den Ringen Platz |
+| **Sonne ×100** | 5,03·10¹⁸ kg | R7: mit 12 % Sonnenmasse war Grünhafen kein Planet, sondern ein „binäres System mit Anhang" ([13.22](#stabilitaet)). Die Verdopplung von ×50 auf ×100 **bezahlt genau den doppelt so schweren Wasserplaneten** – sein m/M bleibt 0,0024 |
+| **Bahnen ×4,642** | Grünhafen 476 km … Ringfels 3 398 km | 100^⅓: die **Umlaufzeiten bleiben exakt** (59-Minuten-Jahr, 20-Minuten-Tag) |
+| **Leuchtkraft ×21,5** | L = 6,35·10¹⁵ W | Die Bahnen kühlen sonst um 6,3 – Grünhafen läge bei 229 K. Die Sonnenkonstante bleibt 2 229 W/m² |
+| **Sonnenradius ×2** | 24,4 km | „mehr Luft nach oben": Planet/Sonne fällt von 0,52 auf 0,26, die Scheibe misst 5,9° |
+| **Ringfels ×2** | 5,15·10¹⁵ kg | R7 erlaubt mit der ×100 **1,0·10¹⁶ kg**, doppelt so viel wie mit der ×50 |
+
+**Zwei Korrekturen**, beide aus dem Durchrechnen der Zusatzwünsche entstanden und beide auch für die ×50 gültig:
+
+- **Die Leuchtkraft skaliert mit dem Quadrat des Bahnfaktors, nicht mit ihm selbst.** Hier stand „×3,684 leuchtkräftiger, T sinkt auf 4 600 K"; damit läge Grünhafen bei **207 K** – schon die eigene Zeile „sonst 150 K" verlangt ×13,57. Richtig: **L ∝ Bahnfaktor²** (×50: 4,0·10¹⁵ W, ×100: 6,35·10¹⁵ W).
+- **Der Stern bleibt 5 000 K.** Die leuchtende Schale ist optisch dünn, ihre Temperatur ist frei; die Leuchtkraft kommt aus dem **Emissionsgrad** (2,4 % bei 24 km), nicht aus der Temperatur. Das Linienspektrum (Fe, Si, O – die grüne Pflanzenfarbe aus [13.4](#lebenoekologie)) bleibt damit unangetastet.
 
 **Was daraus folgt.**
 
-- **Die Temperaturen bleiben** (der Sinn der Skalierung): 288 / 500 / 200 / 150 / 110 K.
-- **Die Abstände wachsen von 1,8–2,3 auf 5–9 Hill-Radien** – die Enge aus [13.19](#langzeit) verschwindet.
-- **Die Einflussbereiche (SOI) schrumpfen um 23 %** (Glutstein 8,2 → 6,3 km). Sie liegen dann *innerhalb* des Hill-Radius, was fürs Spiel die konservativere Wahl ist. SOI und Hill-Radius sind ohnehin fast dasselbe (Verhältnis 0,7–1,25): Grünhafen 43,6/34,9 km, Ringfels 223/188, Kiesel 2,9/3,0, Wanderer 2,0/2,9.
-- **Kiesel bleibt exakt:** 29,3 km, 26,4 min, 0,841 r_H – a ×3,684 und (m/M)^⅓ ×0,271 heben sich auf. Auch an seiner *Stabilität* ändert keine leichte Schraube etwas: Eine Drehung unter 26,4 min ließe ihn steigen, und weil er schon am Rand (0,85 r_H = 29,7 km) sitzt, würde er dann in ~17 500 Jahren gestrippt; näher heran fällt er nur schneller. Eine dauerhaft stabile Bahn bräuchte Drehung < 12 min (Tag 10 min) und 17 km Abstand – eine andere Welt.
-- **Die Bahngeschwindigkeiten** ×3,684 (181 → 667 m/s); die Flüge dauern länger, der Falke schafft sie.
+- **Die Temperaturen bleiben** (der Sinn der Skalierung): 288 / 440 / 199 / 153 / 108 K, Wasserplanet 81 K.
+- **Die Abstände wachsen auf 7,4–10,5 mutual Hill-Radien** (×50: 5,9–8,3; heute 1,8–2,3). Die ×100 hilft doppelt: die Bahnen wachsen ×1,26, die gegenseitigen Hill-Radien aber nicht.
+- **Die Einflussbereiche (SOI) schrumpfen um 23 %** und liegen dann *innerhalb* des Hill-Radius – fürs Spiel die konservativere Wahl. SOI und Hill-Radius sind ohnehin fast dasselbe (Verhältnis 0,7–1,25): Grünhafen 43,6/34,9 km, Ringfels 223/188, Kiesel 2,9/3,0.
+- **Kiesel bleibt exakt:** 29,3 km, 26,4 min, 0,841 r_H – a ×4,642 und (m/M)^⅓ ×0,215 heben sich auf. Auch an seiner *Stabilität* ändert keine Schraube etwas: Drehung unter 26,4 min ließe ihn steigen, und weil er schon am Rand (0,85 r_H = 29,7 km) sitzt, wäre er in ~17 500 Jahren gestrippt; näher heran fällt er nur schneller. Eine dauerhaft stabile Bahn bräuchte Drehung < 12 min (Tag 10 min) und 17 km Abstand – eine andere Welt.
+- **Die Bahngeschwindigkeiten** ×4,642 (181 → 840 m/s).
+- **Der Preis:** bei 24,4 km Radius ist die Sonne **82 500 kg/m³** dicht (Innendruck ~0,6 TPa) – ein entarteter Rest, kein Gestein. Wer 6 600 kg/m³ will, nimmt **R = 56 km**; das ist die einzige offene Stellschraube.
 
-**Die Stabilität** ([13.22](#stabilitaet)). Der Hebel ist nicht der Abstand, sondern das **Massenverhältnis** (R7: m/M ≤ 0,002). Die n-Körper-Prüfung zeigt es hart: das alte System zerfällt in **zehn Umläufen** (e bis 269), das neue bleibt über **10⁶ Umläufe** ruhig (e schwingt 0,0004–0,025, keine Bahnkreuzung, Energie 10⁻⁶). Das sind 2 160 Jahre Simulationszeit – kein Beweis, aber der **Trend fehlt**, und mehr gibt diese Methode nicht her.
+**Die Stabilität** ([13.22](#stabilitaet)). Der Hebel ist das **Massenverhältnis** (R7), nicht der Abstand. Die n-Körper-Prüfung zeigt es hart: das alte System zerfällt in **zehn Umläufen** (e bis 269), das ×50-System bleibt über **10⁶ Umläufe** ruhig (e schwingt 0,0004–0,025, keine Bahnkreuzung, Energie 10⁻⁶). Das sind 2 160 Jahre Simulationszeit – kein Beweis, aber der **Trend fehlt**, und mehr gibt diese Methode nicht her. Die ×100 wurde mit sechs Planeten über 10⁴ Umläufe geprüft (max e 0,031, unten).
 
-**Kiesel** ([13.14](#alter), [13.16](#systemgeschichte)). Er bleibt, wo er ist; nur seine Herkunft muss neu erzählt werden. Mit der ×50 laufen Gürtel und Grünhafen 319 und 667 m/s – die Relativgeschwindigkeit ist **348 m/s**, doppelt über der Fluchtgeschwindigkeit von 164. **Ein Gürtelstück ist nicht mehr einzufangen.** Ein Auswurf scheidet auch aus: er käme aus der Äquatorebene (22,5° gegen die Ekliptik) und liefe vorwärts. Es bleibt ein **co-orbitaler Körper** (Hufeisenbahn, fast gleiche Geschwindigkeit), eisig, bei einer langsamen engen Begegnung rückwärts eingefangen.
+**Kiesel** ([13.14](#alter), [13.16](#systemgeschichte)). Er bleibt, wo er ist; nur seine Herkunft muss neu erzählt werden. Mit der ×50 laufen Gürtel und Grünhafen 319 und 667 m/s – die Relativgeschwindigkeit ist **348 m/s**, doppelt über der Fluchtgeschwindigkeit von 164: **ein Gürtelstück ist nicht mehr einzufangen.** Ein Auswurf scheidet ebenfalls aus – er käme aus der Äquatorebene (22,5° gegen die Ekliptik, Kiesel läuft *in* der Ekliptik) und liefe vorwärts. Es bleibt ein **co-orbitaler Körper** (Hufeisenbahn, fast gleiche Geschwindigkeit), eisig, bei einer langsamen engen Begegnung rückwärts eingefangen.
 
-**Der äußere Planet** ([13.17](#planetengeologie)). Die ×50 setzt jeder Masse eine Grenze: m/M ≤ 0,002, also **5·10¹⁵ kg**. Ein **Mini-Neptun ist damit unmöglich** – ein dichter Gas-Mantel bräuchte λ ≥ 20, also m/R ≥ 1,7·10¹², und bei 5·10¹⁵ kg wäre der Körper 3 km groß. Was geht: ein **Gesteinsplanet** ≤ 5·10¹⁵ kg (6 km, 9,3 m/s²) bei **a ≥ 4,4·10⁶ m**; bei 2,5 R_H (3 560 km) zerfällt das System (e bis 312, geprüft), bei 5 R_H (4,75 Mio km, 44-Stunden-Jahr) bleibt es stabil. **Wasserwelten dort sind Eisplaneten ohne Luft:** bei 42–49 K erstarrt jedes Gas (C₄F₁₀ 219–271 K, CO₂ 195, Methan 111), Wasserstoff und Helium entweichen, und selbst ein Venus-Treibhaus käme nur auf 135–156 K. Die äußeren Wasserwelten gibt es längst – **Frostkern und Dämmer**. Eine Wasserwelt mit *flüssigem* Ozean gäbe es nur in der habitablen Zone (378–421 km) und dort nur als **Mond**: ein Wassermond von Grünhafen (11 km, 3 m/s², λ 6,3) bei 20–25 km hätte eine flüssige Oberfläche.
+**Der äußere Wasserplanet** ([13.17](#planetengeologie), [13.18](#frostgrenze)). Der „Mini-Neptun" dieses Universums ist keine Gashülle, sondern **Wasser**:
+
+| | 2 × Grünhafen, 50 % Gestein / 50 % Wasser |
+|---|---|
+| Masse / Radius | 1,185·10¹⁶ kg / **11,87 km** (Kern 6,35 km) |
+| Dichte / Schwere | 1 694 kg/m³ / **5,62 m/s²** |
+| Ozean | **5,5 km tief**, ~155 bar am Grund |
+| λ (137 K) | Luft **13,0** (Grünhafen 5,8), CO₂ 2,6, N₂ 1,6, H₂O 1,1, NH₃ 1,0 |
+
+Ein Gas-*Mantel* bleibt unmöglich (λ ≥ 20 verlangt m/R ≥ 1,7·10¹², also 3 km Radius), und eine *reine* Wasserwelt wäre luftleer – ohne Gestein kein Vulkanismus, also keine Gasquelle. Der Felskern unter dem Ozean ist deshalb keine Konzession, sondern die Bedingung.
+
+**Das Klima macht die Luft, nicht die Wärme.** Bei 5,99 Mio km ist T_eff **81 K** – ein Eisplanet, wenn nichts dazukommt. Mit einer dicken Luft gilt T_s = T_eff·(1+τ)^¼:
+
+| Oberfläche | 173 K | 200 K | 273 K |
+|---|---|---|---|
+| nötiges τ | 20 | 36 | 127 |
+
+Venus erreicht mit 92 bar CO₂ τ ≈ 85; Perfluorkohlenstoffe absorbieren im Infraroten um Größenordnungen stärker, **τ = 127 ist bei 0,3–1 bar erreichbar**. Ein echter Wasserplanet mit **flüssigem Ozean bei 250–273 K** ist also möglich – *die Atmosphäre leistet, was die Sonne nicht liefert.* (Hier stand „42–49 K, selbst ein Venus-Treibhaus käme nur auf 135–156 K"; das war mit der alten Leuchtkraft gerechnet und ist mit der korrigierten überholt.)
+
+**Radioaktivität: als Antrieb unmöglich, als Charakter richtig.** Für einen Ozean bei 173 K bräuchte der Kern 51 W/m², bei 273 K 315 W/m² – das wären **7,6 % bzw. 47 % der Planetenmasse in Uran** (U/Th liefert 10⁻⁴ W/kg). Was geht: **0,1 % Uran = 0,67 W/m² = 7,7× Erdwärmefluss** (10⁵-fach irdische Konzentration) – ein geologisch wilder Körper, dessen Vulkanismus die Luft nachliefert. Und weil ²³⁵U vor 4,6 Mrd Jahren zu 28 % angereichert war, war der Kern in seiner Jugend ein **natürlicher Reaktor** (Oklo) – passend zum actinidenreichen Reservoir, aus dem auch das Fluor der Luft stammt ([13.13](#luft)).
+
+**Ammoniak entweicht – und wird zu Stickstoff.** Mit 17 u ist es so leicht wie Wasser (18 u): λ = 1,0 bei 137 K, 1,5 bei 90 K. Geschützt wird es allein von der Kältefalle, und die muss **kälter als ~90 K** sein:
+
+| Kältefalle | 130 K | 110 K | 90 K |
+|---|---|---|---|
+| Verlust | 21 t/m²/a | 0,12 t/m²/a | 7·10⁻⁵ t/m²/a |
+
+Auf einem 273-K-Ozean liegt die Falle bei ~130 K – **Ammoniak ist dort in 10⁵–10⁶ Jahren fort**, photolysiert zu N₂ + H₂. Auf einem *kalten* Körper (≤ 120 K, wie Dämmer) bleibt es. Zwei Folgen: als Frostschutz auf dem Wasserplan ist Ammoniak nur **Spurengas mit Nachschub** – oder man akzeptiert eine **N₂-Luft** (wie Titan und Erde sie haben); und **Ammoniak ist die Transportform des Stickstoffs**, der in diesem Universum Gestein ist ([13.4](#lebenoekologie)). Die Rechnung ist hart: ein Ozean mit 20 % NH₃ (gefriert bei 200 K) bräuchte **8 % der Planetenmasse in Stickstoff**, 10⁵-mal die irdische Häufigkeit. **Der Frostschutz ist billiger als der Stickstoff.**
+
+**Die Stabilität mit sechs Planeten** (n-Körper, je 3 000 Umläufe, Wasserplanet 2× Grünhafen):
+
+| Abstand | Δ/R_H | Periodenverhältnis | max e | |
+|---|---|---|---|---|
+| 4,60 Mio km | 2,9 | 1,58 | 0,098 | grenzwertig |
+| 4,90 | 3,5 | 1,73 | 0,053 | ok |
+| 5,10 | 3,9 | 1,84 | 0,069 | ok |
+| 5,32 | 4,2 | **1,96** | 0,200 | **Bahnkreuzung – die 2:1-Resonanz** |
+| 5,60 | 4,7 | 2,12 | 0,092 | ok |
+| **5,99** | **5,3** | 2,34 | **0,037** | **Empfehlung** |
+| 6,40 | 5,9 | 2,59 | 0,028 | ok |
+
+Zwei Regeln für den Neuen: **Δ ≥ 3,5 mutual Hill-Radien** und **Periodenverhältnis ≥ 5 % weg von jeder kleinen Zahl** (R3 aus [13.22](#stabilitaet)) – bei 1,96 bricht es ein, bei 1,84 und 2,12 nicht. Das doppelte Gewicht kostet nur ~30 % mehr Anregung (0,037 statt 0,028 bei halber Masse). Der lange Lauf bei 5,99 Mio km (10⁴ Umläufe, 1,27·10⁸ Schritte) bestätigt es: max e **0,031**, keine Kreuzung, engste Annäherung 274 km, Bahnwanderung ≤ 2,1 %, Energie 4·10⁻⁷ – die Exzentrizitäten **schwingen**, ohne Trend.
 
 **Offen.**
 - **Frage 55 (c):** Mit c = 300 km/s ist die Energie der Sonne kategorisch unmöglich (944 000 % der Masse); mit c = 3·10⁸ wird daraus ein Wirkungsgrad von 0,26 %, der Wind thermisch, α normal. **Empfehlung: echtes c.**
 - **Frage 56:** Was setzt die 0,26 % um? (Akkretion schafft 5,7 %.)
-- **Frage 58:** Wo steht der äußere Gesteinsplanet, und bekommt er einen Mond?
-- **Für 0.6.59 fehlen:** die Leuchtkraft ×3,684 und die drei Datenwerte, dazu die Randkorrekturen (Glutsteins `top`, Dämmers Bahn, der Gürtel), `check.test`, die Plan-Tabellen und ein neuer Schnappschuss.
+- **Frage 58:** Der Wasserplanet steht bei **5,99 Mio km** (Δ 5,3 R_H, 44-Stunden-Jahr); offen ist, ob er einen **Mond** bekommt.
+- **Für 0.6.59 fehlen:** Sonne ×100 (Masse, Radius 24,4 km, L 6,35·10¹⁵ W), Bahnen ×4,642, Ringfels ×2, Wasserplanet (1,185·10¹⁶ kg, `a` 5,99·10⁶ m) – dazu die Randkorrekturen (Glutsteins `top`, Dämmers Bahn, der Gürtel), `check.test`, die Plan-Tabellen und ein neuer Schnappschuss.

@@ -1,5 +1,6 @@
 // The N-body stability lab (9.12.2026, plan 13.22). The short tests check the integrator itself; the experiment
-// runs with `STAB=1 npx vitest run src/orbit/nbody.test.ts` and compares the configurations.
+// runs with `STAB=1 npx vitest run src/orbit/nbody.test.ts` and compares the configurations; the six-planet
+// scan of the water planet (13.23) with `WASSER=1`.
 //
 // The finding of the first runs (printed below): the SPACING alone does not save the system. Even 3.5 mutual
 // Hill radii breaks up within ten outer orbits, because the planets weigh 12 % of their star - the Hill
@@ -56,5 +57,28 @@ describe('n-body lab', () => {
     for (const t of r.trace) console.log(`  ${String(t.orbit).padStart(8)}: ${t.e.map((x) => x.toFixed(4)).join(' ')}`);
     console.log('maxE', r.maxE.map((x) => x.toFixed(4)).join(' '), '| cross', JSON.stringify(r.crossAt), '| Energie', r.energyDrift.toExponential(1));
     expect(Math.max(...r.maxE)).toBeLessThan(0.1);
+  }, 3_600_000);
+
+  // The water planet of 13.23: six planets, sun x100, the outer body twice Grünhafen mass. Run with
+  // `WASSER=1 npx vitest run src/orbit/nbody.test.ts`. It is the scan that gave the two rules: Delta >= 3.5
+  // mutual Hill radii, and the period ratio at least 5 % away from a small number - at 1.96 (the 2:1
+  // resonance) the system breaks up, at 1.84 and 2.12 it does not.
+  it('water planet scan (WASSER=1)', () => {
+    if (!process.env.WASSER) return;
+    const sun = 5.034e16 * 100;
+    const planetMass = [7.573e14, 5.927e15, 3.35e15, 1.5e15, 5.15e15];
+    const a = [44000, 102577, 214900, 361500, 732000].map((x) => x * 100 ** (1 / 3));
+    const base: Planet[] = a.map((x, i) => ({ name: name[i], mass: planetMass[i], a: x, phase: i * 1.3, inc: i > 1 && i < 4 ? 0.03 : 0 }));
+    const mw = 2 * 5.927e15; // twice Grünhafen, the point of the doubling
+    for (const d of [4.6e6, 4.9e6, 5.1e6, 5.32e6, 5.6e6, 5.99e6, 6.4e6]) {
+      const rh = ((d + a[4]) / 2) * ((mw + planetMass[4]) / (3 * sun)) ** (1 / 3);
+      const ratio = (d / a[4]) ** 1.5;
+      const r = run(sun, [...base, { name: 'Wasserplanet', mass: mw, a: d, phase: 0.4 }], { orbits: 3000, sampleEvery: 5 });
+      const bad = r.crossAt.some((c) => c !== null);
+      console.log(`  ${(d / 1e6).toFixed(2)} Mio km: D/R_H ${((d - a[4]) / rh).toFixed(1)}, P-Verh ${ratio.toFixed(2)}, max e ${Math.max(...r.maxE).toFixed(3)} ${bad ? 'KREUZUNG' : 'ok'}`);
+      expect(r.energyDrift).toBeLessThan(1e-4); // the integrator, not the world
+      if (Math.abs(ratio - 2) < 0.1) expect(bad).toBe(true); // the 2:1 resonance is the one trap
+      else expect(Math.max(...r.maxE)).toBeLessThan(0.15);
+    }
   }, 3_600_000);
 });
