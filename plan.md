@@ -20,7 +20,7 @@ Stand: 10. Dezember 2026 (**Version 0.6.59**; gebaut sind Wind, Atmosphären, Wo
 - [11. Prüfen](#pruefen)
 - [12. Offene Fragen](#fragen)
 - [14. Weltenbau-Fahrplan](#fahrplan)
-- [13. Weltenbau: Gesetze dieses Universums](#weltenbau) · [Licht](#licht) · [Sonne](#sonne) · [Zeit](#zeit) · [Leben](#leben) · [Gesellschaft](#gesellschaft) · [Luft](#luft) · [Klima](#klima) · [Schwerluft](#schwerluft) · [Anfang](#anfang) · [Schwerluft im Universum](#schwerluftuniversum) · [Luft im Spiel](#luftspiel) · [Luftschichten](#luftschichten) · [Luftchemie](#luftchemie) · [Molekül](#luftmolekuel) · [Alter](#alter) · [Systemgeschichte](#systemgeschichte) · [Geologie](#geologie) · [Planetengeologie](#planetengeologie) · [Frostgrenze](#frostgrenze) · [Langzeit](#langzeit) · [Lebensbedingungen](#lebenbedingungen) · [Ökologie](#lebenoekologie) · [Sonnenantrieb](#sonneantrieb) · [Universum](#weltall) · [Stabilität](#stabilitaet) · [Stand](#stand) · [Außengürtel](#aussenguertel) · [Modellgrenze](#modellgrenze) · [Himmel](#himmel) · [Zeit](#zeit2) · [Zyklen](#zyklen)
+- [13. Weltenbau: Gesetze dieses Universums](#weltenbau) · [Licht](#licht) · [Sonne](#sonne) · [Zeit](#zeit) · [Leben](#leben) · [Gesellschaft](#gesellschaft) · [Luft](#luft) · [Klima](#klima) · [Schwerluft](#schwerluft) · [Anfang](#anfang) · [Schwerluft im Universum](#schwerluftuniversum) · [Luft im Spiel](#luftspiel) · [Luftschichten](#luftschichten) · [Luftchemie](#luftchemie) · [Molekül](#luftmolekuel) · [Alter](#alter) · [Systemgeschichte](#systemgeschichte) · [Geologie](#geologie) · [Planetengeologie](#planetengeologie) · [Frostgrenze](#frostgrenze) · [Langzeit](#langzeit) · [Lebensbedingungen](#lebenbedingungen) · [Ökologie](#lebenoekologie) · [Sonnenantrieb](#sonneantrieb) · [Universum](#weltall) · [Stabilität](#stabilitaet) · [Stand](#stand) · [Außengürtel](#aussenguertel) · [Modellgrenze](#modellgrenze) · [Himmel](#himmel) · [Zeit](#zeit2) · [Zyklen](#zyklen) · [Nachbarschaft](#nachbarschaft)
 
 <a id="universum"></a>
 ## 0. Zuerst das Universum (Regel ab 8. Dezember 2026)
@@ -1934,3 +1934,34 @@ Mit Grünhafens Daten (Jahr 59,3 min, Drehung 30 min, θ = 22,5°, Abplattung f 
 **6. Grünhafen ist nicht „gaaanz stabil“**, und das ist eine Stärke. 0,72 W/m² Wärmefluss ([13.15](#geologie)) bei 6 350 m Radius heißt: dünne Kruste, aktive Konvektion, Risse, **neue Vulkane**. Die Oberfläche ist damit *jung* – das erklärt, warum es keine 4-Mrd-Jahre-Kraterlandschaft gibt, und es gibt dem Spiel etwas, das sich ändert: ein neuer Riss, ein neuer Kegel, ein Gipfel, der nicht mehr der höchste ist.
 
 **7. Die Sonne darf flackern.** Ihre Schale ist ein optisch dünnes Plasma mit 2,4 % Emissionsgrad – ein *stabiler* Zustand ist bei ihr nicht selbstverständlich. Ausbrüche sind also plausibel (Enge 3, Reichweite 3): ein heller werdender Disk, ein Schwall im Linienspektrum, eine Aurora in der schweren Luft. Als **Ereignis** brauchbar, nicht als Katastrophe.
+
+<a id="nachbarschaft"></a>
+### 13.29 Die Sternennachbarschaft, der Kalender der Lebewesen, ein Sonnenzyklus (10. Dezember 2026)
+
+**1. Wo das System liegt – und warum die alte Zahl zu nah war.** Der Spieler hat gefragt, ob die Sterndichte katastrophale Begegnungen erzwingt. Sie tut es, und die Rechnung ist hart (n aus dem Abstand des nächsten Sterns, Rate = n·π·r²·v mit v = 30 km/s, r = 2·10⁷ m = dreifache Salzlaufbahn = „System wird umgerührt“):
+
+| Nächster Stern | Dichte | Begegnungen in 2,5 Mrd Jahren | Flug dorthin (250 / 1 900 m/s) |
+|---|---|---|---|
+| 10⁴ Bahnen (4,8·10¹⁰ m) | 4,6·10¹⁶ /pc³ | **4 686** | 6 a / 0,8 a |
+| 10⁵ Bahnen | 4,6·10¹³ /pc³ | **4,7** | 61 a / 8 a |
+| **2·10⁵ Bahnen (9,5·10¹¹ m)** | 5,8·10¹² /pc³ | **0,6** | 121 a / 16 a |
+| 10⁶ Bahnen | 4,6·10¹⁰ /pc³ | 0,0 | 610 a / 80 a |
+
+> **Mit 10⁴ Bahnen wäre das System 4 700-mal umgerührt worden** – es könnte die ruhigen, kreisrunden Bahnen (R6 in [13.22](#stabilitaet)) nicht haben. **Empfehlung: der nächste Stern steht bei 2·10⁵ Grünhafen-Bahnen (≈10¹² m).** Dann gibt es **0,6 Begegnungen je Systemalter** – und genau das paßt zu dem, was das System *hat*: **einen** eingefangenen Mond (Kiesel, < 1 Mio Jahre, [13.14](#alter)) und **einen** Neuzugang-Kometen (Wanderer). Eine Begegnung pro Alter ist die, die Kiesel geholt hat.
+
+**2. Und der Himmel bleibt trotzdem ein Film.** Bei 10¹² m und 30 km/s wandert ein Stern **9,6 Bogenminuten je Tag** (ein Drittel des irdischen Monddurchmessers) – 1 rad in 367 Tagen. Die Sternbilder sind damit **innerhalb eines Jahres neu**, und über ein Leben (80 irdische Jahre) um 80 rad. Folge: **jede Generation hat ihren eigenen Himmel.** Sternnavigation und alte Himmelsmythen gibt es nicht – was bleibt, ist der *Takt* (Tag, Woche, Planeten), nicht die Karte.
+
+**3. Der Kalender kommt von den Lebewesen – genau wie der Spieler sagt.** Weil die Astronomie keinen *langen* Zyklus hergibt (Jahr 3 Tage, Woche 7 Tage, Präzession 15 irdische Tage), nehmen die Bewohner das, was für sie zählt:
+
+| Einheit | Dauer | Was sie ist |
+|---|---|---|
+| Tag | 19,93 min | astronomisch, **allen gemeinsam** |
+| Woche | 2,38 h | astronomisch (Kiesel), **allen gemeinsam** |
+| Präzession | 15 irdische Tage | astronomisch, aber zu langsam zum Zählen |
+| **„Baum“** | **28 irdische Jahre** (250 000 lokale Jahre) | **biologisch**: die Zeit, in der eine Baumart erwachsen wird ([13.4](#lebenoekologie)) |
+| **Leben** | **80 irdische Jahre** (709 000 lokale Jahre) | biologisch: die eigene Spanne |
+| Trächtigkeit / bis zum Schlüpfen | je Art | biologisch, **artspezifisch** |
+
+> **Zwei Sorten Zeit, und sie gehören verschiedenen Leuten:** Was **allen gemeinsam** ist, ist *kurz* (Tag, Woche, Planetenkonjunktion) – das kann man teilen, vereinbaren, aufschreiben. Was **lang** ist, ist *privat* (Baum, Leben, Brutzeit) – es gilt nur für eine Art. Wer zwischen zwei Arten etwas Langfristiges vereinbart, muß deshalb in **Tagen** rechnen, und die Zahl wird riesig: „in zehntausend Tagen“ ist eine Woche.
+
+**4. Die Sonne darf einen Zyklus haben** (Enge 2, Reichweite 3 – Entscheidung, kein Modell). Ihre Schale ist ein optisch dünnes Plasma mit 2,4 % Emissionsgrad; ein ruhiger Zustand ist bei ihr nicht selbstverständlich. Ein Zyklus von **einigen Prozent Helligkeit** über **~1 „Baum“ (≈28 irdische Jahre)** wäre: 288 K → 285–291 K, mehr oder weniger Aurora in der schweren Luft, ein Sonnendisk, der sichtbar atmet. **Das wäre der einzige lange Zyklus, den die Bewohner *benutzen* könnten** – und er wäre ihnen erst nach Jahrzehnten aufgefallen, also spät in ihrer Wissenschaft.
