@@ -1781,4 +1781,13 @@ Die Hill-Radien, die SOIs und die Gezeitenkräfte hängen an **M, nicht an R** �
 
 **×2 ist der sichere Rahmen**: m = 5,15·10¹⁵ kg, Dichte 3 050 → **6 100 kg/m³** (eisenreich, plausibel) oder Radius +8 %; Hill-Radius und SOI wachsen um ein Viertel, Dämmer (147 km) und die Ringe haben deutlich mehr Platz. Die Roche-Grenze rückt ×1,26 nach außen – **die Ringe dürfen breiter werden**.
 
-**Fazit:** Beide Änderungen sind **miteinander und mit der ×50 verträglich**, kosten zusammen nur drei Datenwerte (Sonnenradius 5 000 → 10 000, Ringfels-Masse ×2, Sonnenscheibe/13.20 nachziehen) und machen das System *weniger* absurd: eine Sonne mit 41 t/m³ und 282 m/s² statt 330 t/m³ und 1 127 m/s², und ein Ringfels, der seine Monde und Ringe wirklich halten kann. Offen bleibt nur, die n-Körper-Prüfung mit dem schwereren Ringfels zu wiederholen (R7-Grenze).
+**Fazit:** Beide Änderungen sind **miteinander und mit der ×50 verträglich**, kosten zusammen nur drei Datenwerte (Sonnenradius 5 000 → 10 000, Ringfels-Masse ×2, Sonnenscheibe/13.20 nachziehen) und machen das System *weniger* absurd: eine Sonne mit 41 t/m³ und 282 m/s² statt 330 t/m³ und 1 127 m/s², und ein Ringfels, der seine Monde und Ringe wirklich halten kann. **Die n-Körper-Prüfung mit dem schwereren Ringfels ist gelaufen (9. Dezember 2026, Sonne ×50, Bahnen ×3,684, 10 äußere Umläufe):**
+
+| Ringfels | m/M | höchste e (Glut · Grün · Düne · Frost · Ring) | Energie |
+|---|---|---|---|
+| ×1 | 0,0010 | 0,003 · 0,002 · 0,008 · 0,008 · 0,019 | 2,1·10⁻⁶ |
+| **×2** | 0,0020 | 0,003 · 0,002 · 0,008 · **0,010** · 0,019 | 2,0·10⁻⁶ |
+| ×3 | 0,0031 | 0,003 · 0,002 · 0,008 · 0,012 · 0,019 | 1,9·10⁻⁶ |
+| ×4 | 0,0041 | 0,003 · 0,002 · 0,008 · 0,014 · 0,019 | 1,9·10⁻⁶ |
+
+**Alle vier bleiben ruhig** – die einzige Bewegung ist Frostkerns Exzentrizität (0,008 → 0,014), und der Integrator ist in allen Läufen sauber (Energie 2·10⁻⁶). Der schwerere Ringfels **stört die Dynamik also nicht**; der Deckel bei ×2 ist allein **R7** (m/M ≤ 0,002), also eine *Ordnungs*-Regel, keine Stabilitätsgrenze. Ehrlich dazu: zehn äußere Umläufe sind ein kurzer Test – die *Tendenz* ist klar ruhig, die Langzeitprobe (10⁶ Umläufe) steht noch aus.
