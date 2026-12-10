@@ -20,7 +20,7 @@ Stand: 10. Dezember 2026 (**Version 0.6.65**; seit 0.6.60 mit dem alten Schild a
 - [11. Prüfen](#pruefen)
 - [12. Offene Fragen](#fragen)
 - [14. Weltenbau-Fahrplan](#fahrplan)
-- [13. Weltenbau: Gesetze dieses Universums](#weltenbau) · [Licht](#licht) · [Sonne](#sonne) · [Zeit](#zeit) · [Leben](#leben) · [Gesellschaft](#gesellschaft) · [Luft](#luft) · [Klima](#klima) · [Schwerluft](#schwerluft) · [Anfang](#anfang) · [Schwerluft im Universum](#schwerluftuniversum) · [Luft im Spiel](#luftspiel) · [Luftschichten](#luftschichten) · [Luftchemie](#luftchemie) · [Molekül](#luftmolekuel) · [Alter](#alter) · [Systemgeschichte](#systemgeschichte) · [Geologie](#geologie) · [Planetengeologie](#planetengeologie) · [Frostgrenze](#frostgrenze) · [Langzeit](#langzeit) · [Lebensbedingungen](#lebenbedingungen) · [Ökologie](#lebenoekologie) · [Sonnenantrieb](#sonneantrieb) · [Universum](#weltall) · [Stabilität](#stabilitaet) · [Stand](#stand) · [Außengürtel](#aussenguertel) · [Modellgrenze](#modellgrenze) · [Himmel](#himmel) · [Zeit](#zeit2) · [Zyklen](#zyklen) · [Nachbarschaft](#nachbarschaft) · [Prüfung](#pruefung) · [See](#see) · [Relief](#relief) · [Vulkane](#vulkane) · [Ringe aus Frost](#ringefrost) · [Klima und Wetter](#klima) · [Technik und Zeit](#technikzeit)
+- [13. Weltenbau: Gesetze dieses Universums](#weltenbau) · [Licht](#licht) · [Sonne](#sonne) · [Zeit](#zeit) · [Leben](#leben) · [Gesellschaft](#gesellschaft) · [Luft](#luft) · [Klima](#klima) · [Schwerluft](#schwerluft) · [Anfang](#anfang) · [Schwerluft im Universum](#schwerluftuniversum) · [Luft im Spiel](#luftspiel) · [Luftschichten](#luftschichten) · [Luftchemie](#luftchemie) · [Molekül](#luftmolekuel) · [Alter](#alter) · [Systemgeschichte](#systemgeschichte) · [Geologie](#geologie) · [Planetengeologie](#planetengeologie) · [Frostgrenze](#frostgrenze) · [Langzeit](#langzeit) · [Lebensbedingungen](#lebenbedingungen) · [Ökologie](#lebenoekologie) · [Sonnenantrieb](#sonneantrieb) · [Universum](#weltall) · [Stabilität](#stabilitaet) · [Stand](#stand) · [Außengürtel](#aussenguertel) · [Modellgrenze](#modellgrenze) · [Himmel](#himmel) · [Zeit](#zeit2) · [Zyklen](#zyklen) · [Nachbarschaft](#nachbarschaft) · [Prüfung](#pruefung) · [See](#see) · [Relief](#relief) · [Vulkane](#vulkane) · [Ringe aus Frost](#ringefrost) · [Klima und Wetter](#klima) · [Technik und Zeit](#technikzeit) · [Bevölkerung](#bevoelkerung)
 - [Anhang (vorläufig): Widersprüche und Wiederholungen](#anhang-widersprueche)
 
 <a id="universum"></a>
@@ -2407,3 +2407,30 @@ Nach der [Regel der Enge](#universum) zerfällt das in zwei Teile, und der **eng
 3. **Der letzte Schritt ist eine Reise, keine Erfindung:** 16 Jahre zu einem anderen Stern sind eine *Lebenszeit Frage der Ausdauer* (mit Zeitraffer), keine Frage neuer Physik.
 
 **Was daraus für die Städte folgt:** 10⁵ Menschen sind **eine** Kultur, keine Nationen. Es gibt keine Wettrennen, keine Geheimdienste, keine Armeen – sondern **Werkstätten, Familien, ein Weltraumzentrum**. Wer ein Schiff baut, kennt den, der die Triebwerke macht. Das ist die Stille aus [1a](#seele), und es ist der Grund, warum „Wissen als Lohn" hier funktioniert: Es gibt niemanden, der es dir vorenthält.
+
+<a id="bevoelkerung"></a>
+### 13.37 Kann eine Zivilisation von 10⁵ auf diesem Planeten leben? (10. Dezember 2026)
+
+Frage des Spielers: *Können 100 000 Leute auf einem Planeten dieser Größe leben? Und die Zivilisation ist doch respektvoller gegenüber der Ökologie – setzt das nicht eine tiefere Grenze?* Ja, sie können – und die Rechnung zeigt, dass die Ökologie hier **nicht** durch Verzicht entsteht, sondern durch die Physik.
+
+**Der Platz.** 507 km² Oberfläche, davon **294 km² Land** und 213 km² Meer. Bei 10⁵ Menschen sind das **340/km²** und 0,29 ha je Kopf – die Dichte der Niederlande.
+
+**Das Essen ist nicht der Engpass.** Auf dem Land kommen 390 W/m² an, zusammen **115 GW**; bei 1 % Photosynthese sind das **1,15 GW Biomasse**. 10⁵ Menschen brauchen 12 MW Nahrung – **1 % davon** (auf der Erde nutzen die Menschen ~20 %):
+
+| | Erde-Ernte | **3× Ernte** (kein Winter, 1,64× Licht, 2,7× Regen) |
+|---|---|---|
+| Ackerland für 10⁵ | 190 km² = **65 %** des Landes | **59 km² = 20 %** |
+| Ackerland für 4·10⁴ | 76 km² = 26 % | **24 km² = 8 %** |
+
+Die hohe Produktivität dieser Welt (kein Winter, viel Licht, viel Regen, Wachstum in 28 Erdjahren) ist der Grund, warum 10⁵ **ohne Landhunger** möglich sind: **20 % Acker, 3 % Siedlung, 77 % Wildnis** (226 km²).
+
+**Warum diese Zivilisation ökologisch ist – ohne es zu wollen:**
+
+1. **Es gibt kein Feuer.** Ohne Sauerstoff in der Luft (4,5 kPa, [13.4](#lebenoekologie)) verbrennt nichts. Holz, Kohle, Öl sind **keine Brennstoffe**, sondern Baustoffe. Eine Industrie, die nicht verbrennen kann, hat keinen Ruß, kein CO₂ aus Schornsteinen, keine Versauerung.
+2. **Es gibt keinen fossilen Vorrat.** Was nie verbrannt wurde, liegt auch nicht als Kohle oder Öl herum – es gibt schlicht keine Kohlenwasserstoff-Lagerstätten, die man ausbeuten könnte.
+3. **Energie kommt von oben und aus der Flut:** 390 W/m² Sonne auf 294 km² sind **115 GW**, dazu 26 m Gezeitenhub alle 10 Minuten ([13.31](#see)). Beides ist *sauber*, weil es keine andere Wahl gibt.
+4. **Die Biosphäre ist die Lebenserhaltung.** Der Luftsauerstoff ist ein Fluss mit 10³–10⁴ Jahren Verweilzeit ([13.4](#lebenoekologie)): Wer die Photosynthese drosselt, verliert seine Luft. Ökologie ist hier **Eigeninteresse, kein Moralismus**.
+
+**Und daraus folgt die Siedlungsform:** Weil Acker und Wildnis den Platz brauchen, lohnt es sich, **dicht** zu wohnen – drei bis vier Städte von je 10 000 Menschen (zusammen ~10 km² = 3 % des Landes) statt Zersiedelung. Die dichte Stadt ist hier die *ökologische* Wahl, nicht die unökologische.
+
+**Der Preis der Ökologie ist nicht die Zahl der Menschen, sondern ihr Fußabdruck:** 1 % der Biomasse als Nahrung, 20 % des Landes als Acker, kein Feuer, kein fossiler Brennstoff. **Die 10⁵ bleiben** ([13.36](#technikzeit)) – und es ist genug Wildnis übrig, dass die Bioforschung ein Labor von der Größe eines Landes hat: **226 km² unveränderter Ökosysteme**, die man *nicht* zerstören muss, um sie zu verstehen.
