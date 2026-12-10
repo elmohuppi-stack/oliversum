@@ -2448,9 +2448,9 @@ Die Sonnenabstände stehen an mehreren Stellen in **Mio km**, gemeint sind **tau
 
 #### O.0 Die quer liegenden Befunde (nach Wirkung sortiert)
 
-1. **Wärmekapazität der Schwerluft (betrifft 13.6, 13.7, 13.12, 13.30, 13.35, Fragen 20/37, `src/physics/sound.ts`).** Der Plan setzt c_p = 4k je Molekül („sechs Freiheitsgrade“). Ein Perfluorkarbon mit 200–250 u hat real etwa 12–23 k (≈ 0,8 kJ/(kg·K), *aus dem Gedächtnis, gegenprüfen*), γ ≈ 1,05. Folgen:
-   - trockene Abkühlung **≈ 12–15 K/km statt 62–65**, Schall ≈ **106 m/s** statt 116;
-   - die Schneegrenze läge über allen Gipfeln (~2 km), nicht bei ~450 m; die Wolkendecke bei 1,3 km / 200 K fällt;
+1. **Wärmekapazität der Schwerluft (betrifft 13.6, 13.7, 13.12, 13.30, 13.35, Fragen 20/37, `src/physics/sound.ts`).** Der Plan setzt c_p = 4k je Molekül („sechs Freiheitsgrade“). Ein Perfluorkarbon mit 200–250 u hat real etwa 17–27 k; die Luft hat **c_p/R = 22,1 (826 J/(kg·K)), γ = 1,047** (mit echten Stoffdaten nachgerechnet in **O.8**). Folgen:
+   - trockene Abkühlung **≈ 12 K/km statt 62–65** (oben mit g ∝ 1/r² weniger), Schall **106 m/s** statt 116;
+   - 0 °C liegt im Mittel bei ~1,5 km (Pole ~0,6 km), also über allen Gipfeln außer an den Polen, nicht bei ~450 m; die Wolkendecke bei 1,3 km / 200 K fällt;
    - ab c_p ≳ 0,7 kJ/(kg·K) kondensiert gehobene Luft gar nicht (der Partialdruck fällt schneller als der Sättigungsdruck) – die ganze Höhenleiter (`deck`, `deckLow`) hängt daran;
    - **der Code widerspricht sich selbst:** `CP = 4k/m` gehört zu γ = 4/3, das eingestellte `GAMMA = 1.23` ergäbe 49 K/km; der Kommentar „both fit“ stimmt nicht. Die Begründung „O₂ senkt γ“ ist umgekehrt (O₂ hebt γ).
    - Mit dem *Spiel*-c_p wiederum ist die feuchte Adiabate 22,6 K/km bei 65 K/km trocken – gesättigte Luft wäre stark labil, Gewitter zwingend. „Neutral, Landregen, kein Donner“ (13.35) hält **in keinem** der beiden Fälle. Auch „neutrale Troposphäre ⇒ keine barokline Instabilität“ ist umgekehrt (Eady-Wachstum ∝ 1/N).
@@ -3926,3 +3926,85 @@ Folge: 10⁵ warmblütige Esser gehen nur mit einer Kreislaufwirtschaft, die **>
 8. **„Drei bis vier Städte zu 10 000“ sind 3–4·10⁴, nicht 10⁵ (Z. 2260).**
 9. **Die 3-fache Ernte steht auf schwachen Stützen (Z. 2246).** Die Lichtsättigung macht 1,64× Licht unterlinear. Der Regen von 2,7 m/a ist unbegründet (O.6/13.35) und laugt den Boden aus. Die N-Grenze deckelt ohnehin. Außerdem ist 190/3 = 63 km² (21,5 %), nicht 59 km² (20 %).
 10. **Kleinere Punkte.** „Ohne Sauerstoff in der Luft (4,5 kPa)“ widerspricht sich selbst. „Holz, Kohle, Öl sind Baustoffe“ widerspricht dem nächsten Satz. 13.5 hat Feuer. 1 % Photosynthese-Wirkungsgrad ist ~3× der irdische Landwert. 390 W/m² sind planetar absorbiert, nicht am Boden angekommen. Die Niederlande haben 430–530/km², nicht 340. Die 77 % Wildnis lassen Holzeinschlag, Wege und Unbebaubares weg.
+
+#### O.8 Wärmekapazität der Luft gegen echte Stoffdaten (10.12.2026)
+
+Auftrag des Spielers: *die Wärmekapazität der Atmosphäre gegen die echten Stoffdaten prüfen.* O.0 Punkt 1 hatte das aus dem Gedächtnis geschätzt; hier steht es mit echten Daten. Skript und Ausgabe: `pruefung/o8/waermekapazitaet.py`, `pruefung/o8/ergebnis.txt`.
+
+**Quelle der Stoffdaten.** CoolProp (Referenz-Zustandsgleichungen; c_p des idealen Gases, Dampfdruck und Verdampfungswärme aus der Sättigungslinie) für C₃F₈ (R218), C₄F₁₀ (Gao, Köster, Thol, Wu, Lemmon 2021), C₅F₁₂, O₂, SF₆, C₂F₆. Gegenprobe mit NIST-JANAF bei 298 K: SF₆ 97,07 gegen 96,88, C₂F₆ 106,4 gegen 106,3 J/(mol·K) – die Quelle stimmt dort auf 0,2 %. Die Folge C₂F₆ → C₅F₁₂ wächst je CF₂ um 41,6 / 57,0 / 26,7 J/(mol·K) statt gleichmäßig ~43; C₄F₁₀ liegt also vermutlich ~7 % hoch, C₅F₁₂ ~3 % tief. **Unsicherheit der Gemischwerte: etwa ±5 %.** An keinem Schluss unten ändert das etwas.
+
+**Wo der Plan das schon behandelt – und welche Annahme dort steckt.** 13.12 Punkt 1: „Γ = g/c_p. Mit c_p = 4k/m (sechs Freiheitsgrade, also ein vielatomiges Gas) kommen 65 K/km heraus.“ Sechs Freiheitsgrade sind **nur Translation und Rotation** (c_v = 3k, c_p = 4k) – das Modell eines starren Moleküls, dessen Schwingungen eingefroren sind. Ein Perfluorkarbon mit 11–17 Atomen hat 27–45 Schwingungen, und viele davon (C–F-Biegungen, Gerüsttorsionen, 50–600 cm⁻¹) sind bei 288 K **voll angeregt** (kT entspricht 200 cm⁻¹). Dieselbe Annahme steckt in 13.6 Weg 2 („36 K je Skalenhöhe bei schweren vielatomigen Molekülen“), 13.7 (75 K/km), 13.8 (γ 1,33), Frage 43 (γ 1,23), 13.30 („Adiabate 65,5 K/km“ als *gehalten*), 0.6.47 / 0.6.51 / 0.6.54.1, README, erkundung.md und `src/physics/sound.ts`.
+
+**1. c_p der Einzelstoffe (ideales Gas, J/(mol·K))**
+
+| Stoff | M | 150 K | 200 K | 250 K | 288 K | 320 K | c_p/R bei 288 K | c_p (J/(kg·K)) | γ |
+|---|---|---|---|---|---|---|---|---|---|
+| O₂ | 32 | 29,1 | 29,1 | 29,2 | 29,3 | 29,5 | 3,53 | 917 | 1,396 |
+| SF₆ | 146 | – | – | 84,4 | 94,6 | 102,0 | 11,4 | 648 | 1,096 |
+| C₂F₆ | 138 | – | 82,5 | 95,3 | 104,2 | 111,0 | 12,5 | 755 | 1,087 |
+| C₃F₈ | 188 | 93,5 | 115,0 | 132,8 | 144,9 | 154,3 | 17,4 | 771 | 1,061 |
+| C₄F₁₀ | 238 | 144,8 | 168,6 | 189,4 | 202,1 | 210,8 | 24,3 | 849 | 1,043 |
+| C₅F₁₂ | 288 | 154,2 | 180,3 | 207,6 | 226,8 | 241,6 | 27,3 | 788 | 1,038 |
+| **Plan (4k)** | 220 | 33,3 | 33,3 | 33,3 | 33,3 | 33,3 | **4,0** | **151** | **1,333** |
+
+**Der Plan setzt die Wärmekapazität je Kilogramm um den Faktor 5,5 zu klein an** (151 statt ~830 J/(kg·K)).
+
+**2. Die Luft Grünhafens** (Mischung A = Stand Frage 43: 15 % O₂, Träger 64 % C₄F₁₀ / 36 % C₅F₁₂ = 256 u, Mittel 222,4 u; Mischung B = 13.13: 68 % C₄F₁₀ / 32 % C₃F₈, 222 u – beide geben auf 0,1 % dasselbe):
+
+| Größe | Plan / Code | **echt (288 K)** | echt (220 K) |
+|---|---|---|---|
+| c_p | 4R = 33 J/(mol·K), 151 J/(kg·K) | **184 J/(mol·K) = 826 J/(kg·K)**, c_p/R = 22,1 | 160 J/(mol·K) = 717 J/(kg·K) |
+| γ | 1,333 (Plan) / 1,23 (Code) | **1,047** | 1,055 |
+| Schall | 120 → 116 m/s | **106 m/s** (293 K: 107) | 93 m/s |
+| trockene Adiabate | 65 K/km | **11,9 K/km** am Boden; mit g ∝ 1/r² oben weniger (1 km: 9, 3 km: 5,7, 6,35 km: 3,2 K/km) | 13,7 K/km |
+| Wärmekapazität der Säule | 458 kJ/(m²·K) | **2 526 kJ/(m²·K)** | – |
+| Abkühlung in einer Nacht (234 kJ/m²) | 0,5 K | **0,09 K** | – |
+
+Der Code ist dabei **in sich widersprüchlich**: `CP = 4k/m` gehört zu γ = 4/3, `GAMMA = 1.23` zu c_p = 5,35k. Der Kommentar „both fit“ stimmt nicht. Die Begründung „γ sinkt wegen 15 % O₂“ ist umgekehrt: O₂ (γ 1,40) **hebt** γ, hier um 0,004.
+
+**3. Das Temperaturprofil** (Trockenadiabate mit c_p(T) und g(z) = g₀·(R/(R+z))², hydrostatischer Druck, 288 K und 0,3 bar am Boden, Wasser mit 80 % relativer Feuchte als Spur; S = Partialdruck/Sättigungsdampfdruck):
+
+| Höhe | T | p | S(C₄F₁₀) | S(C₅F₁₂) | S(H₂O) |
+|---|---|---|---|---|---|
+| 0 m | 288,0 K | 30,0 kPa | 0,086 | 0,159 | 0,80 |
+| 305 m | 284,5 K | 23,0 kPa | 0,074 | 0,141 | 0,77 |
+| 430 m | 283,2 K | 20,7 kPa | 0,070 | 0,134 | 0,76 |
+| 620 m | 281,2 K | 17,8 kPa | 0,065 | 0,126 | 0,74 |
+| 1 000 m | 277,6 K | 13,4 kPa | 0,056 | 0,111 | 0,72 |
+| 1 500 m | 273,4 K | 9,6 kPa | 0,047 | 0,097 | 0,70 |
+| 3 000 m | 263,3 K | 4,3 kPa | 0,032 | 0,071 | 0,74 |
+| 6 350 m | 248,9 K | 1,3 kPa | 0,019 | 0,049 | 0,88 |
+
+- **0 °C liegt bei ~1,5 km** im globalen Mittel (Plan: Schneegrenze 430 m, „29 K unter dem Meer“). Mit dem Breitenterm aus 0.6.65: am Äquator (296 K) bei ~2,3 km, an den Polen (280 K) bei ~0,6 km. Die höchsten Gipfel (550–724 m) sind nur **7–9 K** kälter als das Meer, nicht 38–47 K. **Schnee gibt es nur auf polnahen Gipfeln.**
+- 219 K (die C₄F₁₀-Wolkendecke) und 190 K (C₃F₈-Schleier) werden in der ganzen Luft bis 6,35 km **nicht** erreicht (tiefster Wert 249 K).
+
+**4. Der eigentliche Befund: gehobene Luft kondensiert nicht.** Beim Aufsteigen fallen Druck und Sättigungsdampfdruck beide mit der Temperatur. Der Druck fällt mit d ln p/d ln T = c_p/R, der Sättigungsdruck mit L/(RT) (Clausius-Clapeyron). Gehobene Luft nähert sich der Sättigung nur, wenn **L/(RT) > c_p/R**. Auf der Erde ist c_p/R = 3,5 und L/(RT) für Wasser ≈ 19 – deshalb gibt es Wolken. Hier ist c_p/R = **22,1**:
+
+| Stoff | T | L (kJ/mol) | L/(RT) | gegen c_p/R = 22,1 |
+|---|---|---|---|---|
+| C₃F₈ | 236 K | 19,8 | 10,1 | kondensiert **nicht** beim Heben |
+| C₄F₁₀ | 250 / 271 K | 24,8 / 23,2 | 11,9 / 10,3 | **nicht** |
+| C₅F₁₂ | 288 K | 27,3 | 11,4 | **nicht** |
+| H₂O (Wasser) | 288 / 273 K | 44,4 / 45,0 | 18,6 / 19,8 | **nicht** |
+| H₂O (Eis) | 260 K | 51,1 | 23,6 | knapp ja |
+
+Die Tabelle in Punkt 3 zeigt es direkt: S fällt für das Trägergas mit der Höhe immer weiter (0,16 → 0,05), und für Wasser fällt sie bis ~1,5 km (0,80 → 0,70). Erst oben, wo g und Γ klein werden und Eis die höhere Sublimationswärme hat, steigt sie wieder; gesättigte Bodenluft (S 1,0) erreicht Sättigung erst bei ~5,5 km. **Konvektion und Hebung an Bergen machen in dieser Luft keine Wolken und keinen Regen.** Kondensieren kann es nur bei Abkühlung *ohne* Druckabfall: Strahlungskühlung der Luft, kalter Boden, Mischung zweier Luftmassen – also Nebel, Hochnebel, Nieselregen, Reif, nicht Quellwolken.
+
+**5. Was das trifft (Reichweite):**
+
+- **13.12 Punkte 1, 2, 5, 9, 11:** Die Höhenleiter (Wasserwolken 305 m, Schneegrenze 430 m, C₄F₁₀-Decke 1,06 km, C₃F₈-Schleier 1,48 km, „hier endet die Adiabate“) und „die Tropopause ist der Wolkenrand“ fallen alle. Die Strahlungsgrenze (τ = 1 bei 3,7–4,5 km) bleibt die einzige Obergrenze der Konvektion.
+- **13.35 (Regen):** „Landregen aus Schichtwolken, ausgelöst durch die Bänder und die Berge“ fällt. Orografische Hebung *trocknet* die Luft relativ. 2,7 m/a Regen, „Wälder überall“ und die dreifache Ernte aus 13.37 hängen daran. Die Verdunstung von 195 W/m² braucht eine Senke, und die gibt es nur über Strahlungskühlung. Das ist eng und reicht weit.
+- **13.6 Weg 2, 13.7, Frage 20, Frage 37 (`deck` 200 K), 13.8 (Schall 120), Frage 43 (γ 1,23), 13.30 („Adiabate 65,5 K/km gehalten“), 13.35 (Schall 115 → 109 m/s)**, README (65 / 47 K/km), erkundung.md (Schnee bei 450 m, 620-m-Berg 38 K kälter).
+- **Code:** `sound.ts` (`GAMMA`, `CP`, Schall 116 → 106 m/s, die Mach-Zahlen ~9 % höher), die Temperaturanzeige (Adiabate 65 → ~12 K/km), `clouds.ts`/`deck`/`deckLow` (physikalisch nicht begründet), die Klangskala `Sound.setAir` (Verhältnisse bleiben ähnlich, weil γ überall ~1,05 ist). Glutstein (500 K) und Dünenkamm (200 K): dieselbe Luft, also Γ ≈ g/c_p mit c_p(T) – Glutstein ~8 K/km statt 47, Dünenkamm ~9 K/km statt 40.
+- **13.12 Punkt 5 und 13.35 (Nacht, Breite):** Die Luft ist thermisch noch träger als gedacht (0,09 K je Nacht). Das stützt „das Wetter ist senkrecht“ nicht mehr, weil die senkrechte Spanne jetzt klein ist: **das Klima ist eher ein Breitengrad als eine Höhenlage** – das Gegenteil des Merksatzes.
+
+**6. Was eng ist und was nicht** (nach der Regel der Enge):
+
+- **Eng × weit:** c_p folgt zwingend aus der Wahl „schwere Luft aus großen Molekülen“. Mittlere Masse ~220 u mit gewöhnlichen leichten Atomen (C, F) heißt viele Atome, und viele Atome heißen viele Schwingungen, also c_p/R ≈ 20. **Das ist keine Stellschraube, sondern eine Kopplung.** Wer die Luft aus C₄F₁₀/C₅F₁₂ behält, behält γ ≈ 1,05, Γ ≈ 12 K/km und „keine Hebungswolken“.
+- **Die Hebel, falls die steile Abkühlung und die Wolken bleiben sollen** (nur aufgezählt, nicht entschieden):
+  1. **Wenige schwere Atome statt vieler leichter.** Die Wärmekapazität hängt an der Zahl der Atome, nicht an der Masse. Xe (131 u, c_p/R = 2,5, 72 K/km bei der Skalenhöhe von Xe) war in Frage 23 verworfen; Metallhexafluoride (WF₆ 298 u, MoF₆ 210 u, 7 Atome, c_p/R ≈ 13–15 – *Wert nicht nachgeschlagen*) brauchen seltene Metalle. 13.13 hat sie deshalb verworfen.
+  2. **Die Luft leichter machen** (C₃F₈/C₂F₆, c_p/R 12–17): dann kondensiert Wasser beim Heben knapp, aber die Skalenhöhe und λ ändern sich – Folgen für das Entweichen (O.0 Punkt 2).
+  3. **Die neue Physik annehmen:** flache Adiabate, kaum Höhenkälte, Nebel- und Strahlungsklima statt Quellwolken, Schall ~106 m/s. Das ist ein *anderes* Wetter, kein schlechteres – und ein echter Fund für den Spieler („die Berge sind nicht kalt“, „Wolken entstehen hier nicht beim Aufsteigen“).
+- **Locker:** die genaue Mischung (A oder B ändert nichts), ±5 % in c_p, die genaue Oberschicht-Temperatur.
+
+**Kurz:** Ja, die Wärmekapazität stand schon im Plan (13.12 Punkt 1). Sie ist dort aber mit eingefrorenen Schwingungen gerechnet: c_p = 4k statt ~22k je Molekül. Mit den echten Stoffdaten wird aus 65 K/km etwa 12, aus 116 m/s 106 m/s, aus γ 1,23 1,047 – und die Luft kann beim Aufsteigen weder Wasser- noch Fluorkohlenstoff-Wolken bilden.

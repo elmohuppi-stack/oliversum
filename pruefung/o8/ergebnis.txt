@@ -1,0 +1,62 @@
+=== 1. c_p (ideales Gas) der Einzelstoffe, J/(mol K) ===
+Stoff    M[u]        150      200      250      288   298.15      320   c_p/R@288  c_p[J/kgK]@288  gamma@288
+O2       32.0       29.1     29.1     29.2     29.3     29.4     29.5       3.53          917      1.3956
+SF6     146.1          -        -     84.4     94.6     97.1    102.0      11.38          648      1.0964
+C2F6    138.0          -     82.5     95.3    104.2    106.4    111.0      12.53          755      1.0867
+C3F8    188.0       93.5    115.0    132.8    144.9    148.0    154.3      17.43          771      1.0609
+C4F10   238.0      144.8    168.6    189.4    202.1    205.0    210.8      24.30          849      1.0429
+C5F12   288.0      154.2    180.3    207.6    226.8    231.7    241.6      27.28          788      1.0380
+Plan (13.12): c_p = 4k  ->  c_p/R = 4, also 33,3 J/(mol K), bei 220 u 151 J/(kg K), gamma 1,333
+Code (sound.ts): GAMMA 1,23 und CP = 4k/m (passt nicht zusammen: 4k gibt gamma 4/3)
+
+Gruppenbeitrag zur Plausibilität (Zuwachs je CF2 bei 298 K):
+  C2F6    106.4
+  C3F8    148.0   + 41.6
+  C4F10   205.0   + 57.0
+  C5F12   231.7   + 26.7
+  (erwartet etwa gleichmäßig ~+43; C4F10 liegt ~7 % hoch, C5F12 ~3 % tief -> Unsicherheit ±7 %)
+
+=== 2. Gemische am Boden (288 K) ===
+A: Frage 43 (15 % O2, C4F10/C5F12)     T=  288  M= 222.4 u  c_p= 183.7 J/molK =   826 J/kgK  c_p/R=22.10  gamma=1.0474  Schall=106.2 m/s  Gamma_trocken= 11.9 K/km
+A: Frage 43 (15 % O2, C4F10/C5F12)     T=  293  M= 222.4 u  c_p= 185.3 J/molK =   833 J/kgK  c_p/R=22.28  gamma=1.0470  Schall=107.1 m/s  Gamma_trocken= 11.8 K/km
+A: Frage 43 (15 % O2, C4F10/C5F12)     T=  220  M= 222.4 u  c_p= 159.5 J/molK =   717 J/kgK  c_p/R=19.18  gamma=1.0550  Schall= 93.1 m/s  Gamma_trocken= 13.7 K/km
+B: 13.13 (C4F10/C3F8, ohne O2)         T=  288  M= 222.0 u  c_p= 183.8 J/molK =   828 J/kgK  c_p/R=22.10  gamma=1.0474  Schall=106.3 m/s  Gamma_trocken= 11.9 K/km
+B: 13.13 (C4F10/C3F8, ohne O2)         T=  293  M= 222.0 u  c_p= 185.3 J/molK =   834 J/kgK  c_p/R=22.28  gamma=1.0470  Schall=107.2 m/s  Gamma_trocken= 11.8 K/km
+B: 13.13 (C4F10/C3F8, ohne O2)         T=  220  M= 222.0 u  c_p= 159.8 J/molK =   720 J/kgK  c_p/R=19.22  gamma=1.0549  Schall= 93.2 m/s  Gamma_trocken= 13.6 K/km
+Spiel: 220 u, gamma 1,23 -> Schall 115.7 m/s; Plan-Adiabate 4k/m: 64.9 K/km
+
+=== 3. Säule: Wärmekapazität und Nachtkühlung ===
+Luftsäule 3058 kg/m2 · c_p 826 = 2526 kJ/(m2 K)  (Plan 13.12: 458)
+Nacht: 234 kJ/m2 Verlust -> Luft kühlt 0.09 K (Plan: 0,5 K)
+
+=== 4. Profil (Mischung A, Wasser 80 % rel. Feuchte am Boden), Sättigung S = Partialdruck / Dampfdruck ===
+  z[m]    T[K]  p[kPa] Gamma[K/km]   S(C4F10)  S(C5F12)  S(H2O)
+     0   288.0   30.00        11.9      0.086     0.159    0.800
+   305   284.5   22.96        10.9      0.074     0.141    0.768
+   430   283.2   20.70        10.5      0.070     0.134    0.757
+   620   281.2   17.79        10.0      0.065     0.126    0.742
+  1000   277.6   13.43         9.0      0.056     0.111    0.718
+  1220   275.7   11.54         8.5      0.052     0.104    0.708
+  1500   273.4    9.62         8.0      0.047     0.097    0.696
+  2000   269.6    7.14         7.1      0.041     0.086    0.706
+  3000   263.3    4.29         5.7      0.032     0.071    0.737
+  4000   258.0    2.82         4.7      0.026     0.062    0.775
+  5000   253.7    1.98         4.0      0.023     0.055    0.819
+  6350   248.9    1.33         3.2      0.019     0.049    0.881
+  T = 273.15 K erreicht bei: 1535.0 m
+  T = 268.0 K erreicht bei: 2240.0 m
+  T = 260.0 K erreicht bei: 3605.0 m
+  T = 219.0 K erreicht bei: nicht bis 6,35 km m
+
+=== 5. Kondensieren beim Heben? Kriterium L/(RT) > c_p/R (sonst entfernt sich das Gas beim Aufsteigen von der Sättigung) ===
+Luft A: c_p/R = 22.1   (Erde: 3,5)
+  C3F8   T=236: L =  19.8 kJ/mol, L/RT =  10.1  -> kondensiert NICHT beim Heben
+  C4F10  T=250: L =  24.8 kJ/mol, L/RT =  11.9  -> kondensiert NICHT beim Heben
+  C4F10  T=271: L =  23.2 kJ/mol, L/RT =  10.3  -> kondensiert NICHT beim Heben
+  C5F12  T=288: L =  27.3 kJ/mol, L/RT =  11.4  -> kondensiert NICHT beim Heben
+  H2O    T=288: L =  44.4 kJ/mol, L/RT =  18.6  -> kondensiert NICHT beim Heben
+  H2O    T=273: L =  45.0 kJ/mol, L/RT =  19.8  -> kondensiert NICHT beim Heben
+  H2O    T=260: L =  51.1 kJ/mol, L/RT =  23.6  -> kondensiert beim Heben
+
+=== 6. Mit welchem c_p/R käme die Plan-Adiabate (65 K/km) heraus, und was wäre ein Gas mit c_p/R = 4? ===
+  65,5 K/km bei 220 u verlangt c_p = 150 J/kgK = 3.96 R/mol  -- ein starres Molekül ohne Schwingungen; 220-u-Moleküle haben bei 288 K Dutzende angeregte Schwingungen
