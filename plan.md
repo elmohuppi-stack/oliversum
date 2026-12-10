@@ -1894,7 +1894,7 @@ Eng (alles folgt aus drei Daten: Drehung 30 min, Jahr 59,3 min, Kiesel 24,8 min 
 
 **Die Planeten taugen nicht als Monate.** Ihre synodischen Zyklen liegen alle bei 3–4,4 Tagen, weil für äußere Planeten S gegen das Jahr läuft (1/S = 1/P_Grünhafen − 1/P_Planet → P_Grünhafen = 2,98 Tage); sie **bestätigen** also das Jahr, statt eine eigene Einheit zu stiften. Nur **Glutstein** fällt heraus: er überholt uns alle **23 Minuten (1,15 Tage)** – ein schneller Takt, gut sichtbar, weil er als Scheibe mit Phasen am Himmel steht. Er ist kein Monat, sondern so etwas wie der Sekundenzeiger: der innere Planet, an dem man die *Stunde* (das Jahr) abliest.
 
-**Was das für Alter und Geschichte heißt.** Ein irdisches Jahr sind **8 863 Jahre dieser Welt**; ein irdisches Menschenleben (80 Jahre) ist **709 000 Jahre** oder **294 000 Wochen**; tausend Jahre sind **41 Tage**. Daraus folgt zwingend:
+**Was das für Alter und Geschichte heißt.** Ein irdisches Jahr sind **8 863 Jahre dieser Welt**; ein irdisches Menschenleben (80 Jahre) ist **709 000 Jahre** oder **294 000 Wochen**; tausend Jahre sind **41 irdische Tage**. Daraus folgt zwingend:
 
 - **Niemand zählt Jahre.** Sie taugen so wenig wie bei uns die Sekunde für ein Lebensalter. Man zählt **Tage und Wochen** – „er ist elfhundert Wochen alt“, „die Stadt steht seit vierzigtausend Wochen“.
 - **„Jahrtausend“ ist ein Wort für einen Monat.** Wer in dieser Welt von „zehn Millionen Jahren“ spricht, meint 3,1 irdische Jahre – die Geologie ([13.15](#geologie)) redet also in Zahlen, die kein Mensch mehr fassen kann, und die Biologie ([13.4](#lebenoekologie)) auch: ein Baum, der bei uns 50 Jahre braucht, ist hier nach **250 000 Jahren** ausgewachsen.
