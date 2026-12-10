@@ -172,11 +172,14 @@ function ringfels(): BodyData[] {
       id: 'ring', name: 'Ringfels', kind: 'Ringplanet', type: 'hochland', seed: 70, radius: 3024, g: 5,
       orbit: { a: 300000 * SUN_F, phase: HOME_PHASE + 2.2 }, seaLevel: null, base: false, station: true, params: {}, atmosphere: null,
       day: atKopernikus(40 * 60), tilt: RING_TILT, tiltDir: RING_TILT_DIR,
-      rings: { inner: 4410, outer: 7056, gaps: [[5519, 5947]], thick: 25 },
+      // 10.12.2026 (0.6.61): the three shepherds were packed at 3,0 and 3,6 mutual Hill radii and the n-body
+      // threw them out within 60 orbits. Spread to 5,5 (Nuss 16 km, Treiber 25,5 km) they hold over 10 000
+      // orbits (plan 13.24). The rings grew with them, but stay inside the fluid Roche limit (3,37 R = 24,9 km).
+      rings: { inner: 4410, outer: 9800, gaps: [[6270, 6600]], thick: 25 },
     },
     moon('hueter', 'Hüter', 'Schäferhundmond', 120, 4, 4259, 0.4, 71, { stretch: 0.35, lumps: 0.12, craters: 12, kind: 0, rough: 3 }),
-    moon('nuss', 'Nuss', 'Lückenmond', 90, 2.5, 5733, 2.5, 72, { stretch: 0.05, lumps: 0.08, craters: 6, kind: 0, rough: 3 }),
-    moon('treiber', 'Treiber', 'Schäferhundmond', 150, 2, 7258, 4.3, 73, { stretch: 0.3, lumps: 0.18, craters: 15, kind: 2, rough: 3 }),
+    moon('nuss', 'Nuss', 'Lückenmond', 90, 2.5, 6550, 2.5, 72, { stretch: 0.05, lumps: 0.08, craters: 6, kind: 0, rough: 3 }),
+    moon('treiber', 'Treiber', 'Schäferhundmond', 150, 2, 10440, 4.3, 73, { stretch: 0.3, lumps: 0.18, craters: 15, kind: 2, rough: 3 }),
     {
       id: 'daemmer', name: 'Dämmer', kind: 'Dunstmond', type: 'eis', seed: 74, radius: 700, g: 1.4,
       // 10.12.2026 (0.6.59): RETROGRADE (plan 13.24). A moon at 0.62 Hill radii that runs WITH its planet is
