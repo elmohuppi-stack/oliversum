@@ -1,6 +1,6 @@
 # Oliversum – Plan
 
-Stand: 9. Dezember 2026 (Version 0.6.58; gebaut sind Wind, Atmosphären, Wolken, Temperatur je Körper, Klang, Jet-Windprofil, HUD mit Temperatur und Druck, Wasserwolken bei 305 m und die Windanzeige. Das neue Kopernikus-System (Sonne ×50, Bahnen ×3,684, Ringfels ×2) ist gerechnet, aber **nicht gebaut** – es steht in [13.23](#stand).)
+Stand: 10. Dezember 2026 (Version 0.6.58; gebaut sind Wind, Atmosphären, Wolken, Temperatur je Körper, Klang, Jet-Windprofil, HUD mit Temperatur und Druck, Wasserwolken bei 305 m und die Windanzeige. Das neue Kopernikus-System – Sonne ×100, Bahnen ×4,642, Ringfels ×2, der Wasserplanet mit Ringen und drei Monden – ist **gerechnet und geprüft, aber nicht gebaut** ([13.23](#stand), [13.24](#aussenguertel)). Alle Zahlen an einer Stelle: [das System in Zahlen](#zahlen).)
 
 ## Inhalt
 
@@ -9,7 +9,7 @@ Stand: 9. Dezember 2026 (Version 0.6.58; gebaut sind Wind, Atmosphären, Wolken,
 - [1a. Seele des Spiels](#seele) · [Kerne](#kerne)
 - [1b. Was dieses Spiel ist – und was es nicht ist](#ist) · [Vergleich](#ist) · [Grenze zu Frontier](#frontier)
 - [2. Entscheidungen](#entscheidungen)
-- [3. Maßstab und System](#massstab) · [Standard-System](#standard-system) · [Kopernikus](#kopernikus) · [Innen klein, außen groß](#innen-aussen) · [Ringe und Gürtel](#guertel)
+- [3. Maßstab und System](#massstab) · [Standard-System](#standard-system) · [Kopernikus](#kopernikus) · [System in Zahlen](#zahlen) · [Innen klein, außen groß](#innen-aussen) · [Ringe und Gürtel](#guertel)
 - [4. Schwerkraft und Bahnen](#bahnen) · [Karte](#karte) · [Flughilfen](#flughilfen)
 - [5. Schiff und Flugmodell](#schiff) · [Delta-v](#delta-v) · [Steuerung](#steuerung)
 - [6. Oberflächen](#oberflaechen)
@@ -30,7 +30,7 @@ Wunsch des Spielers, nach einem Gespräch über Atmosphären: **Erst wissen, in 
 Daraus folgt:
 
 1. **Weltenbau und innere Logik haben Vorrang**, bis sie stehen. Anderes (Erkundungs-Test, Module, kleine Wünsche) **pausiert** so lange.
-2. **Die Werte müssen beim Entwickeln abrufbar sein, nicht erst im Spiel.** Dafür gibt es das **Weltblatt**: alle Konstanten, Dichten, Skalenhöhen, Zeiten und Temperaturen an einer Stelle, und ein **Test** (`src/world/sheet.test.ts`), der sie ausrechnet, ausgibt und prüft. Jede Änderung, die die Welt verschiebt, fällt dort sofort auf – ohne dass man erst ein Instrument im Spiel bauen muss.
+2. **Die Werte müssen beim Entwickeln abrufbar sein, nicht erst im Spiel.** Dafür gibt es das **Weltblatt**: alle Konstanten, Dichten, Skalenhöhen, Zeiten und Temperaturen an einer Stelle, und ein **Test** (`src/world/sheet.test.ts`), der sie ausrechnet, ausgibt und prüft. Jede Änderung, die die Welt verschiebt, fällt dort sofort auf – ohne dass man erst ein Instrument im Spiel bauen muss. Die Zahlen selbst stehen in [Abschnitt 3](#zahlen).
 3. **Anomalien: so wenige wie möglich, jede mit Erklärung.** Eine Anomalie ist erlaubt und interessant (rückwärts drehender Planet, Sonne ohne Fusion), aber sie muss **aus der Physik folgen** und irgendwann erklärt werden können. „Die alten Aliens waren es" ist wie „Gott war es": Wenn es zu oft kommt, läuft das Universum nicht mehr auf Physik, sondern auf einen aufgepfropften Willen. Aliens dürfen höchstens **nebenbei** eine Anomalie erzeugen – und sind selbst durch die Physik begrenzt.
 4. **Prüfregel:** Wer eine neue Anomalie vorschlägt, nennt gleich ihre Erklärung und was sie kostet. Wer keine Erklärung hat, schreibt sie als offene Frage in [Abschnitt 12](#fragen), nicht als Tatsache in den Weltenbau.
 
@@ -189,7 +189,7 @@ Alle Zahlen sind Startwerte und werden beim Spielen nachgestimmt.
 | Bahnneigung | Grünhafens Bahn ist die Bezugsebene. Glutstein 3,5°, Dünenkamm 1,5°, Frostkern 2,5° (seit 0.6.20): ein kleiner Ebenenwechsel beim Flug, höchstens einige Kilometer neben der Ebene, die Einflussbereiche trifft man trotzdem. Der Wanderer ist 29° geneigt, die Brocken bis 1,4°. Umlaufsinn: alle Bahnen **außer Kiesels** (seit 0.6.40, siehe [13.8](#schwerluft)) laufen von +y aus gesehen im Uhrzeigersinn; Norden ist −y (seit 0.6.21), von dort aus laufen sie gegen den Uhrzeigersinn; Grünhafen dreht sich dagegen (Anomalie, seit 0.6.23). |
 | <a id="drehung"></a>Drehung (seit 0.6.21) | Grünhafen (seit 0.6.23) ist eine **Anomalie wie die Venus**: Er dreht sich rückwärts, gegen seine Bahn, einmal in 30 min gegenüber den Sternen (bei Kopernikus). Mit dem Jahr von 59 min geht die Sonne alle 19,9 min auf, im **Westen**. Der Äquator zieht mit 22 m/s nach Westen, die Basis liegt auf 7,6° Süd (seit 0.6.26, siehe unten). Achse genau 22,5° geneigt. Folge: Eine Umlaufbahn (alle Bahnen außer Kiesels laufen nach Osten) kostet etwa 44 m/s mehr als bei einem Planeten, der sich wie die Erde dreht. Glutstein: Tag 2 h, Drehung 14,6 min (fast gebunden, sein Jahr ist 17 min), 2° geneigt. Dünenkamm: Tag 1,5 h, Drehung 60 min, 12°. Frostkern: Tag 45 min, Drehung 40 min, 30°. **Kiesel läuft seit 0.6.40 mit der Drehung rückwärts** (i = π): Ein Mond gegen die Drehung fällt immer herein, einer mit ihr wird zum synchronen Radius gezogen (bei 30 min Tag 31,9 km). Er zeigt Grünhafen immer dieselbe Seite, ist aber noch nicht eingefangen: er überholt den Boden langsam (in etwa 10 h über alle Längen, dazu nickt er ±22,5°, Rechnung in [13.8](#schwerluft)). Ringfels: Tag 40 min (Drehung 38,6 min), 20° geneigt, seine Monde kreisen in seinem Äquator und sind gebunden. Der Wanderer dreht sich in 17 min, 60° gekippt. Die Brocken drehen sich nicht. Tage (Sonne zu Sonne, `day`) oder Drehungen gegen die Sterne (`turn`, negativ rückwärts) stehen in den Daten bei Groß und wachsen wie alle Zeiten mit der Wurzel der Größe. |
 | Bahnradien | etwa 18 bis 193 km (Gürtel); die Einflussbereiche zweier Planeten dürfen sich nie überlappen (seit 0.6.16, sonst zieht in einer hohen Umlaufbahn der Nachbar fast so stark wie der eigene Planet) |
-| Umlaufzeiten | etwa 11 Minuten (innen) bis gut 4 Stunden (Frostkern), der Gürtel etwa 6 Stunden |
+| Umlaufzeiten | 16,6 Minuten (Glutstein) bis 6,5 Stunden (Frostkern); Ringfels 18,9 Stunden, der Gürtel 9–9,7 Stunden |
 | Flug zum Nachbarplaneten | 20 km: knapp 2 Minuten bei 200 m/s; Hohmann-Transfer Grünhafen → Dünenkamm: etwa 37 Minuten, also nur mit Zeitraffer sinnvoll |
 
 **Standard ist die Größe Kopernikus** (×2,44 gegenüber Groß, Grünhafen 12,7 km breit; [Werte unten](#kopernikus)). Die Tabellen hier sind in den Maßen von „Groß“ geschrieben, weil die Daten des Systems so hinterlegt sind und alle Größen davon skalieren; „Mittel“ (×0,35) und „Klein“ (×0,1) skalieren alles mit, die Schwerkraft am Boden bleibt. Zum Experimentieren gibt es außerdem „Ein kleines bisschen kleiner“ (×0,025, Grünhafen 65 m Radius) und „Ein kleines bisschen größer“ (×10, Grünhafen 26 km Radius). Nach dem ersten Ausprobieren wurde alles zehnmal größer (6.12.2026). Schiff, Bäume und Gebäude behalten ihre echte Größe, die Schwerkraft an jeder Oberfläche bleibt gleich (GM also hundertmal größer). Damit werden Bahngeschwindigkeiten etwa dreimal, Umlaufzeiten etwa dreimal so groß. Für Stufe 3 heißt das: Zeitraffer oder schnellere Antriebe einplanen.
@@ -231,6 +231,46 @@ Stand 0.6.20 (Grünhafen 9,81 m/s²; die Flüge gerechnet ohne den Ebenenwechsel
 - **Fernbild:** 1024² je Würfelseite heißt bei Kopernikus 9,7 m je Bildpunkt statt 4 m (offen: feiner backen). Aus 50–300 m wirken Ränder (Waldrand, Schnee) weicher. Aus der Nähe ändert sich nichts, das Detail rechnet in Metern.
 - **Leistung:** eine Stufe mehr im Gelände (feinste Stufe 8 statt 7), aus der Nähe etwa 5 % mehr Dreiecke. Höhen wachsen mit (höchster Berg 620 m), die Steilheit bleibt gleich.
 - **Kleine Brocken:** Die zwei dichten (48 und 41 m bei Groß) sind bei Kopernikus zu über der Hälfte steiler als 50°. Ihre Form gehört nachgestellt (offen).
+
+<a id="zahlen"></a>
+**Das System in Zahlen** (Weltblatt, 10. Dezember 2026). Alle Werte in Kopernikus-Maßen. Radien, Massen, Schwere und Temperaturen gelten für **beide** Stände; die Bahnen stehen für **heute (0.6.58)** und **geplant (0.6.59)**.
+
+| Körper | Typ | Radius | Dichte | Masse | Schwere | Flucht | Kreisbahn | Bodentemp. | Drehung gegen Sterne | Achse | Luft am Boden |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Sonne | Glutkörper | 12,2 km (0.6.59: **24,4**) | 6 600 (82 500) | 5,04·10¹⁶ (5,04·10¹⁸) | 22,6 (564) | 742 (5 249) | – | 5 000 K Schale | – | – | – |
+| Glutstein | Vulkanplanet | 2,69 km | 9 320 | 7,57·10¹⁴ | 7,0 | 194 | 137 | **500 K** | 14,6 min | 2° | 1 Pa (SO₂) |
+| Grünhafen | Heimatplanet | 6,35 km | 5 526 | 5,93·10¹⁵ | 9,81 | 353 | 250 | **288 K** | 30 min **rückwärts** | 22,5° | **0,30 bar** (222 u) |
+| Kiesel | Mond von Grünhafen | 1,34 km | 1 864 | 1,89·10¹³ | 0,7 | 43 | 31 | – | gebunden | – | keine |
+| Dünenkamm | Wüstenplanet | 4,88 km | 4 394 | 2,14·10¹⁵ | 6,0 | 242 | 171 | **200 K** | 60 min | 12° | 3 mbar (222 u) |
+| Frostkern | Eisplanet | 4,15 km | 3 446 | 1,03·10¹⁵ | 4,0 | 182 | 129 | **150 K** | 40 min | 30° | keine |
+| Ringfels | Ringplanet | 5,86 km (0.6.59: 7,39) | 3 051 | 2,57·10¹⁵ (**5,15·10¹⁵**) | 5,0 | 242 (306) | 171 | **110 K** | 38,6 min | 20° | keine |
+| Hüter / Nuss / Treiber | Schäfermonde | 293 / 220 / 366 m | dicht | 5,2·10¹² / 1,8·10¹² / 4,0·10¹² | 4 / 2,5 / 2 | 48 / 33 / 38 | – | – | gebunden | – | keine |
+| Dämmer | Dunstmond | 1,71 km | 2 927 | 6,1·10¹³ | 1,4 | 69 | 49 | **90 K** | gebunden | – | Staub, 0 Pa |
+| Wanderer | Komet | 730 m | 490 | 8,0·10¹¹ | 0,1 | 12 | 9 | – | 17 min | 60° | keine |
+| Wasserplanet | Ozeanplanet | 11,87 km | 1 694 | 1,185·10¹⁶ | 5,62 | 365 | 258 | **275 K** | 28 min | 15° | **3 bar** (210 u) |
+| Perle / Muschel / Schaum | Monde des Wasserplaneten | 150 / 200 / 260 m | dicht | 3,4·10¹¹ / 1,2·10¹² / 1,5·10¹² | 1 / 2 / 1,5 | 17 / 28 / 28 | – | – | gebunden | – | keine |
+| Scherbe / Flocke / Krümel / Scholle | Kleinplaneten | 1,5 / 1,0 / 0,6 / 2,0 km | 1 000 / 900 / 1 000 / 1 000 | 1,4·10¹³ / 3,8·10¹² / 9·10¹¹ / 3,4·10¹³ | 0,42 / 0,25 / 0,17 / 0,56 | 35 / 22 / 14 / 47 | – | 81 K (T_eff) | – | – | keine |
+
+| Körper | Bahn heute | Jahr heute | Bahn 0.6.59 | Jahr (unverändert) | Neigung | Hill 0.6.59 | Einflussbereich 0.6.59 |
+|---|---|---|---|---|---|---|---|
+| Glutstein | 44,0 km | 16,6 min | **204 km** | 16,6 min | 3,5° | 8 km | 6,0 km |
+| Grünhafen | 102,6 km | 59,3 min | **476 km** | 59,3 min | Bezugsebene | 35 km | 32,1 km |
+| Kiesel | 29,3 km um Grünhafen | 26,4 min | **unverändert** | 26,4 min | i = π (rückwärts) | 3,0 km | 2,9 km |
+| Dünenkamm | 214,9 km | 3,0 h | **998 km** | 3,0 h | 1,5° | 52 km | 44,7 km |
+| Frostkern | 361,5 km | 6,5 h | **1 678 km** | 6,5 h | 2,5° | 69 km | 56,2 km |
+| Ringfels | 732,7 km | 18,9 h | **3 401 km** | 18,9 h | – | 237 km | 216 km |
+| Hüter / Nuss / Treiber | 8,25 / 11,11 / 14,07 km um Ringfels | 4,8 / 7,6 / 11,1 h | unverändert | – | Äquatorebene | – | 0,6 / 0,9 / 1,2 km |
+| Dämmer | 146,5 km um Ringfels | 7,5 h | unverändert, **rückwärts (i = π)** | 7,5 h | Äquatorebene | – | 3,3 km |
+| Wanderer | a = 166 km, e = 0,66 | veränderlich | **a = 771 km, e = 0,66** | – | 29° | – | 2,0 km |
+| Wasserplanet | – | – | **5 990 km** | 44,1 h | ≤ 3° | 552 km | – |
+| Perle / Muschel / Schaum | – | – | 39,2 / 83 / 142 km um den Wasserplaneten | 29 / 89 min / 3,2 h | Äquatorebene | – | 0,6 / 2,2 / 4,3 km |
+| Scherbe | – | – | 7 849 km (3:2) | 66,2 h | ≤ 3° | – | – |
+| Flocke | – | – | 11 500 km | 4,9 d | ≤ 3° | – | – |
+| Krümel | – | – | 9 509 km (2:1) | 88,3 h | ≤ 3° | – | – |
+| Scholle | – | – | 16 000 km | 8,1 d | ≤ 3° | – | – |
+| Gürtel | 447–471 km | 9,0–9,7 h | 2 075–2 187 km | 9,0–9,7 h | bis 1,4° | – | 10,2 km (Knolle) |
+
+**Was an den Bahnen mit der ×100 skaliert.** Bahnradius ×4,642, Umlaufzeit **unverändert**, Bahngeschwindigkeit ×4,642 (Grünhafen 181 → 841 m/s), Einflussbereiche −26 %. Der Wanderer skaliert mit (a ×4,642), weil er um die Sonne läuft; Kiesel und alle anderen Monde **nicht**, weil ihre Bahnen am Hill-Radius ihres Planeten hängen, und der bleibt gleich (a ×4,642, M ×100 → drittes Wurzelverhältnis 1,000).
 
 <a id="innen-aussen"></a>
 **Innen klein, außen groß** (Idee vom 7. Dezember 2026): Das Standard-System bleibt kompakt, aber die äußeren Planeten sind größer und weiter weg und fühlen sich mehr nach KSP an. Innere Planeten und Monde sind klein und erlauben ein Erlebnis wie in Outer Wilds.
@@ -508,7 +548,7 @@ Jede Stufe bekommt vor dem Bauen einen eigenen, kurzen Plan.
    6. **Stufe 7, Module – und damit der Weg zum Schiffbau und zu den Raketen** (entschieden 8. Dezember 2026, [Abschnitt 5](#schiff), [1b](#ist)): erst Module am Falken (Tanks, Triebwerke, Sitze, Instrumente), dann der Hangar, in dem der Spieler seine Schiffe selbst baut, wie in KSP, aber mit der ehrlichen Physik dieser Welt. Kein Kolonisieren. Raketen und Raketensessel erst hier (Frage 32).
    7. **Der Anfang: Hüpfer und Notizbuch** (gedacht 8. Dezember 2026, **zurückgestellt**, kommt nach 5 und 6): Der starke Falke bleibt vorerst das Startfahrzeug, weil man mit ihm die anderen Körper gut erprobt; die Kapsel mit Feuerwerk ist der letzte Schritt der langsamen Zeit, nicht ihr erster ([13.9](#anfang), [Abschnitt 5](#huepfer), Frage 28).
    - **Nebenbei, nur wenn nötig:** Ferne Fahrzeuge nur auf der Bahn rechnen (C, noch offen), erst wenn die Messung oder das Spiel es zeigt.
-   - **Vor dem Weltblatt** sind die Fragen 23 bis 25 beantwortet (8. Dezember 2026, [13.8](#schwerluft)); offen bleiben 3, 4, 7 und 10 (Sterne, äußere Planeten, Dichten) sowie 16 (Refraktion, erst mit E) und 28 (Werte und Name des Hüpfers).
+   - **Vor dem Weltblatt** sind die Fragen 23 bis 25 beantwortet (8. Dezember 2026, [13.8](#schwerluft)); offen bleiben 3, 4 und 10 (Sterne, Dichten) sowie 16 (Refraktion, erst mit E) und 28 (Werte und Name des Hüpfers); Frage 7 ist mit [13.23](#stand) beantwortet.
    - **A. Fehler**
      - ✅ **Achsneigung sah nach Taumeln aus** (seit 0.6.21, behoben in 0.6.26): Das Gelände hatte seine Pole (Eiskappen, Klima) auf ±y, die Drehachse war um 22,5° dagegen gekippt, der Drehpol lag neben der Eiskappe. Jetzt wird die Oberfläche auf die Achse gelegt (Kippung, danach Drehung um die Achse). Die Landschaft samt Basis bleibt dabei, wie sie war; nur der ganze Planet liegt anders im Raum. Die Basis liegt damit auf 7,6° Süd, beim Start geht dort die Sonne gerade auf. Spielstände Version 4, ältere stellen ein gelandetes Schiff auf denselben Fleck. Dabei fiel ein Fehler in den Scheinkräften auf (ω im falschen System), den der Autopilot-Test fand.
      - ✅ **Astronaut stand nach dem Taumeln unter dem Falken auf** statt auf ihm (behoben in 0.6.28): Das Aufstehen suchte nur unter dem Schwerpunkt, 0,9 m weit. Lag er quer über der Kante des Rückens, traf der Strahl daneben, und er landete auf dem Boden darunter. Jetzt sucht es auch unter den Kugeln, die gerade aufliegen, und nimmt die höchste tragende Stelle; findet es keine, rutscht er von der Kante. Ein Test wirft ihn 24-mal auf den Rücken des Falken (`rise.test.ts`).
@@ -634,7 +674,7 @@ Jede Stufe bekommt vor dem Bauen einen eigenen, kurzen Plan.
 | 54 | **Woher** kommt die Energie der Sonne – wenn nicht aus ihr selbst? | **offen, das ist die eigentliche Anomalie** ([13.20](#sonneantrieb)): Mit c = 300 km/s ([13.1](#licht)) ist die Ruheenergie der Sonne 4,5·10²⁷ J – der Bedarf ist **9 454-fach größer**. Vernichtung bräuchte rund 9 400 Sonnenmassen, Akkretion 165 000, Hawking 1,1 g (lebt 10⁻⁷ s). **Kein lokaler Vorrat reicht, nicht einmal die ganze Sonne.** Damit ist die Sonne kein Brenner, sondern eine Öffnung – die Frage ist nicht „welcher Brennstoff", sondern „woher" |
 | 55 | **c = 300 km/s oder 3·10⁸ m/s?** | **offen, Empfehlung echtes c** ([13.23](#stand)): Mit 300 km/s ist die Sonnenenergie kategorisch unmöglich (944 000 % der Masse), der Wind nur radioaktiv denkbar, α müsste skaliert werden; mit 3·10⁸ wird daraus ein Wirkungsgrad von 0,26 %, ein thermischer Wind und ein normales α |
 | 56 | Was setzt die 0,26 % der Sonnenmasse um? | **offen** ([13.23](#stand)): Akkretion schafft 5,7 %, gebraucht werden 0,26 % – ein kleiner Herd im Innern, ein Tor, etwas Unbekanntes |
-| 57 | Bleibt Kiesel bei 29,3 km? | **beantwortet: ja, unverändert** – 0,841 r_H vor und nach der ×50, weil a ×3,684 und (m/M)^⅓ ×0,271 sich aufheben ([13.23](#stand)) |
+| 57 | Bleibt Kiesel bei 29,3 km? | **beantwortet: ja, unverändert** – 0,841 r_H vor und nach der Skalierung, weil a ×4,642 und (m/M)^⅓ ×0,215 sich aufheben ([13.23](#stand)) |
 | 58 | Wo steht der äußere Gesteinsplanet, und bekommt er einen Mond? | **beantwortet: 5,99 Mio km**, Δ 5,3 R_H, Periodenverhältnis 2,34 (die 2:1-Resonanz bei 5,32 Mio km bricht ein, geprüft). **Ringe** 3,6–6,2 R, **drei Monde** Perle / Muschel / Schaum ([13.23](#stand)) |
 
 <a id="weltenbau"></a>
@@ -1461,7 +1501,7 @@ Korrektur des Spielers (9. Dezember 2026): Stabilität ist nicht nur die Zukunft
 | Grünhafen–Dünenkamm | 112,4 km | 59,9 km | **1,9** |
 | Dünenkamm–Frostkern | 146 km | 79,5 km | **1,8** |
 
-Die Faustregel für Milliarden Jahre ist Δ ≳ 3,5 mutual Hill-Radien (TRAPPIST-1 liegt bei 3–6); das Standardsystem liegt mit **1,8–2,3** darunter. **Nachtrag 9. Dezember 2026:** Das beschreibt das *alte* System. Mit Sonne ×50 und Bahnen ×3,684 ([13.23](#stand)) liegen die Verhältnisse bei **5–9**, der eigentliche Hebel war das Massenverhältnis (R7, [13.22](#stabilitaet)). Es überlebt nur, weil die Bahnen beinahe kreisrund sind (e ≈ 0) und die Neigungen unter 3,5° liegen. **Die Gegenwart ist der Beweis:** Wäre das System je gestört worden, stünden die Bahnen heute exzentrisch. Also waren die 4,6 Mrd Jahre **ruhig** – die Scheibe hat die Exzentrizität früh gedämpft, und danach kam nichts mehr. Dieselbe Ruhe liest man am Gürtel: 14 km breit bei 448–462 km (3 % der Bahn) – ein gestörter Gürtel wäre dick.
+Die Faustregel für Milliarden Jahre ist Δ ≳ 3,5 mutual Hill-Radien (TRAPPIST-1 liegt bei 3–6); das Standardsystem liegt mit **1,8–2,3** darunter. **Nachtrag 9. Dezember 2026:** Das beschreibt das *alte* System. Mit Sonne ×50 und Bahnen ×3,684 ([13.23](#stand)) liegen die Verhältnisse bei 5,9–8,3 (×50) bzw. 7,4–10,5 (×100), der eigentliche Hebel war das Massenverhältnis (R7, [13.22](#stabilitaet)). Es überlebt nur, weil die Bahnen beinahe kreisrund sind (e ≈ 0) und die Neigungen unter 3,5° liegen. **Die Gegenwart ist der Beweis:** Wäre das System je gestört worden, stünden die Bahnen heute exzentrisch. Also waren die 4,6 Mrd Jahre **ruhig** – die Scheibe hat die Exzentrizität früh gedämpft, und danach kam nichts mehr. Dieselbe Ruhe liest man am Gürtel: 14 km breit bei 448–462 km (3 % der Bahn) – ein gestörter Gürtel wäre dick.
 
 **2. Was die Gegenwart über die Vergangenheit sagt** (das ist der Kern dieser Frage):
 
@@ -1549,145 +1589,42 @@ Wunsch des Spielers im selben Zug: nicht nur *dieses* System bauen, sondern sage
 **Was draußen ist (entschieden, Frage 53 – vorläufig).** Der nächste Stern liegt bei **10⁴–10⁵ × der Strecke Sonne–Grünhafen** (102 577 m), also bei **1,0·10⁹ bis 1,0·10¹⁰ m** – das sind **57 Minuten bis 9,5 Stunden** (Licht braucht bei 300 km/s so lange). Mit 250 m/s wäre er in **47 bis 475 Tagen** zu erreichen; das Spiel könnte also interstellar werden, ohne die Physik zu verlassen. Weil Sterne hier nur 33 700 km groß sind und so dicht stehen, ist dieses Universum rund **10⁶-fach dichter besetzt** als unseres – und trotzdem sieht man am Himmel nur wenige helle Punkte (ein sonnenähnlicher Stern in 10⁴ Bahnradien liefert am Boden 2·10⁻⁵ W/m², also einen Punkt wie Venus). Das ist ausdrücklich **vorläufig und leicht änderbar**: Die Zahl sagt sonst fast nichts aus, aber sie hält das System an einem Ort im Universum fest.
 
 <a id="stabilitaet"></a>
-### 13.22 Stabilität des Kopernikus-Systems: die Prüfung mit Regeln
+### 13.22 Stabilität: die Regeln, die Prüfung – und das Massenverhältnis
 
-Wunsch des Spielers (9. Dezember 2026): das System als Ganzes noch einmal prüfen, **quantitativ und qualitativ, mit Regeln statt n-Körper-Simulation** (die kommt als zweiter Schritt, wenn die Regeln gesprochen haben). Anlass: die Sorge, es könne instabil sein, weil die Planeten schnell umlaufen, eng stehen, gegen ihren Stern schwer sind – und Kiesel nahe an der Hill-Sphäre kreist.
+**Der Befund am alten System.** Die Sonne hatte 5,03·10¹⁶ kg – **Grünhafen war 11,8 % davon**, die Sonne nur das 8,5-Fache ihres größten Planeten. Das ist kein Planetensystem, sondern ein **binäres System mit Anhang**; die Abstände lagen bei 1,84–2,35 mutual Hill-Radien:
 
-**Die Zahlen (Kopernikus).**
-
-| Körper | Bahn | Masse | Umlauf |
-|---|---|---|---|
-| Glutstein | 44,0 km | 7,57·10¹⁴ kg | 16,7 min |
-| Grünhafen | 102,6 km | **5,93·10¹⁵ kg** | 59,4 min |
-| Dünenkamm | 214,9 km | 2,15·10¹⁵ kg | 180 min |
-| Frostkern | 361,5 km | 1,03·10¹⁵ kg | 393 min |
-| Ringfels | 732 km | 2,57·10¹⁵ kg | 1 131 min |
-
-Die Sonne hat 5,03·10¹⁶ kg – **Grünhafen ist 11,8 % davon**, die Sonne nur das 8,5-Fache ihres größten Planeten. Das ist kein Planetensystem, sondern ein **binäres System mit Anhang** (real: der schwerste Planet der Sonne ist 0,1 % der Sonne).
-
-**Der Befund: das System ist zu eng – deutlich.**
-
-| Paar | Abstand | Hill-Radien (mutual) | Verhältnis | Periode |
+| Paar | Abstand | Hill (mutual) | Verhältnis | Periode |
 |---|---|---|---|---|
-| Glutstein–Grünhafen | 58,6 km | 25,9 km | **2,26** | 3,56 : 1 |
-| Grünhafen–Dünenkamm | 112,3 km | 59,8 km | **1,88** | 3,03 : 1 |
-| Dünenkamm–Frostkern | 146,6 km | 79,6 km | **1,84** | 2,18 : 1 |
-| Frostkern–Ringfels | 370,5 km | 157,5 km | **2,35** | 2,88 : 1 |
+| Glutstein–Grünhafen | 58,6 km | 25,9 km | 2,26 | 3,56 : 1 |
+| Grünhafen–Dünenkamm | 112,3 km | 59,8 km | 1,88 | 3,03 : 1 |
+| Dünenkamm–Frostkern | 146,6 km | 79,6 km | 1,84 | 2,18 : 1 |
+| Frostkern–Ringfels | 370,5 km | 157,5 km | 2,35 | 2,88 : 1 |
 
-**Die Regeln, an denen man das misst** (alle aus der Literatur, keine Simulation):
+**Die sieben Regeln** – sechs aus der Literatur, die siebte aus der Prüfung:
 
-- **R1 Hill-Abstand:** Zwei Planeten überleben Milliarden Jahre, wenn ihr Abstand **mindestens 3,5 mutual Hill-Radien** beträgt (Gladman 1993; Chambers 1999). Die dichtesten *bekannten* Systeme (Kepler-11, TRAPPIST-1) liegen bei **5–10**, nicht bei 2. Unser System liegt bei **1,84–2,35** – unter der theoretischen Grenze und weit unter dem, was die Natur zeigt.
-- **R2 Zahl der Umläufe:** Grünhafen umläuft die Sonne in 4,6 Mrd Jahren **4,1·10¹³-mal** – 8 900-mal öfter als die Erde. Jede chaotische Diffusion wird damit um diesen Faktor verstärkt: Was bei der Erde in 10¹⁰ Umläufen passiert, passiert hier in 10⁶.
-- **R3 Resonanzen:** Zwei Planeten in einem *exakten* kleinen Zahlenverhältnis (2:1, 3:2) sind *geschützt*; zwei in der *Nähe* eines solchen Verhältnisses sind am *gefährlichsten* (die Exzentrizität wird gepumpt, wie in den Kirkwood-Lücken). Unser System ist durchweg **knapp daneben**: 3,56 statt 3,5, 3,03 statt 3,0, 2,18 statt 2,0, 2,88 statt 3,0.
-- **R4 Monde:** Vorwärts laufende Monde sind bis **0,5 r_H** stabil, rückwärts laufende bis **~0,85**. Kiesel sitzt bei **0,84 r_H** (29,3 von 34,9 km) – also genau am Rand, und **nur rückwärts** geht das.
-- **R5 Bahnkreuzer:** Ein Körper, der die Planetenbahnen kreuzt, kann in einem so engen System nicht Milliarden Jahre überleben. Der **Wanderer** läuft von 56 bis 276 km – er kreuzt Grünhafen (103) und Dünenkamm (215).
-- **R6 Exzentrizität als Zeuge:** e ≈ 0 und i ≤ 3,5° sind das *Ergebnis* einer ruhigen Geschichte – ein gestörtes System stünde heute exzentrisch.
+- **R1 Hill-Abstand:** Milliarden Jahre brauchen **Δ ≳ 3,5 mutual Hill-Radien** (Gladman 1993); die dichtesten bekannten Systeme stehen bei 5–10.
+- **R2 Umläufe:** 4,6 Mrd Jahre sind **4,1·10¹³ Umläufe** – 8 900-mal mehr als die Erde, und chaotische Diffusion wird um genau diesen Faktor verstärkt.
+- **R3 Resonanzen:** *exakte* kleine Verhältnisse schützen, die **Nähe** dazu pumpt Exzentrizität (Kirkwood-Lücken). Regel: mindestens 5 % neben jeder kleinen Zahl.
+- **R4 Monde:** vorwärts bis **0,5 r_H**, rückwärts bis **0,85**.
+- **R5 Bahnkreuzer** können nicht alt sein – der Wanderer kreuzt Grünhafen und Dünenkamm, also ist er ein Neuzugang.
+- **R6 Exzentrizität als Zeuge:** e ≈ 0 und i ≤ 3,5° heißen, dass die Geschichte ruhig war.
+- **R7 Massenverhältnis: m/M ≲ 0,002.** Der Befund, den die ersten sechs Regeln nicht sehen konnten.
 
-**Das Urteil.** Nach R1 und R2 ist das System **nicht 4,6 Mrd Jahre alt zu bekommen**: Bei Δ ≈ 2 mutual Hill-Radien wächst die Exzentrizität in **10²–10⁴ Umläufen** bis zur Bahnkreuzung – das sind bei 59 Minuten Umlauf **Jahre, nicht Milliarden Jahre**. R6 sagt gleichzeitig, dass es *ruhig* war. **Beide Aussagen zusammen sind nur dann wahr, wenn das System etwas hat, das es schützt** – eine Resonanzkette (dann müssten die Verhältnisse *exakt* sein, R3) oder eine andere Massenverteilung. Der Verdacht des Spielers ist also **berechtigt**: So, wie die Zahlen stehen, ist das System eine Momentaufnahme, kein Dauerzustand.
+**Die Prüfung** (`src/orbit/nbody.ts`: Leapfrog mit fester Schrittweite, echte Massen, alle Paare, gemessen über 10 Umläufe des äußersten Planeten). Der Hill-Abstand rettet **nichts** – selbst die Lehrbuchgrenze zerfällt, weil die Hill-Regel m ≪ M voraussetzt:
 
-**Was man ändern kann – mit Preisen.**
-
-| Hebel | Was er bringt | Was er kostet |
+| Konfiguration | höchste Exzentrizität | |
 |---|---|---|
-| **Abstände auf 2,5** | Glutstein 44 → **39,7 km** (−10 %), Dünenkamm 215 → **285 km** (+33 %), Frostkern/Ringfels entsprechend | Karte, Transferzeiten, Gürtel rückt mit; das System wird *breiter* |
-| **Abstände auf 3,5** (die sichere Grenze) | Dünenkamm 215 → **499 km** (+132 %), draußen entsprechend mehr | das äußere System **verdoppelt** sich; „innen klein, außen groß" wird extrem |
-| **Sonne schwerer** | Masse ×6,4 hebt alle Verhältnisse auf 3,5 | die Jahre werden **2,6-mal kürzer** (59 → 23 min) – der Tag (20 min) wäre dann länger als das Jahr |
-| **Planeten leichter** | Masse ÷8 hebt die Verhältnisse auf 3,5 | Schwerkraft 9,81 → **1,2 m/s²** – der Falke fliegt nicht mehr |
-| **System jünger** | alles bleibt, wie es ist | keine Wälder, keine gereifte Biosphäre (13.14) |
+| alt (Δ 1,84–2,35) | 0,92 · 0,71 · **269** · 0,97 · 3,66 | zerfällt in Stunden |
+| Abstände 2,5 | 21 · 1,01 · **1 687** · 0,83 · 2,69 | zerfällt |
+| Abstände 3,5 | 0,13 · 0,08 · 0,72 · 1,61 · **33** | zerfällt auch |
+| alte Bahnen, Massen ×0,02 | 0,005 · 0,002 · 0,006 · 0,011 · 0,020 | **ruhig** |
+| Sonne ×50, Bahnen ×3,68 | 0,003 · 0,002 · 0,008 · 0,008 · 0,019 | **stabil** |
 
-**Überholt (9. Dezember 2026): der Entwurf unten gilt für das *alte* System.** Er zeigt, warum der Abstand allein nicht reicht; die Entscheidung fiel später auf die **×50-Sonne** ([13.23](#stand)). Die Rechnung bleibt als Beweis stehen.
+> **Nicht der Abstand ist der Hebel, sondern das Massenverhältnis** (R7). Und weil die Bahnen mit M^⅓ wachsen, kostet die Lösung **keine Sekunde Spielzeit**: Sonne ×100, Bahnen ×4,642, Umlaufzeiten unverändert. Geprüft mit sechs Planeten über 10⁴ Umläufe (max e 0,031) und als Phasen-Ensemble (0,029–0,035) – Einzelheiten in [13.23](#stand).
 
-**Der damalige Entwurf:** die Abstände auf ~2,5 und die Verhältnisse vom Resonanzbereich weg. Der Orbit-Entwurf ist jetzt *gerechnet*, nicht geraten – mit zwei Regeln, die der Rechner gleichzeitig erfüllen muss: **Δ ≥ 2,5 mutual Hill-Radien** und **Periode mindestens 5 % neben jeder kleinen Zahl** (2, 2,5, 3, 3⅓, 3,5, 4, 4,5, 5 – die Resonanzen, die pumpen). Ergebnis (Kopernikus):
+**Was daraus für die Körper folgt.** Kiesel passt (R4: 0,841 r_H, nur rückwärts, neu, fallend – [13.14](#alter)); der Wanderer bleibt ein Neuzugang (R5); **Dämmer muss rückwärts laufen** ([13.24](#aussenguertel)); und die Kleinplaneten des Außengürtels überleben *innen* nur in Resonanzen, weil die Hill-Skala so eng ist.
 
-| Körper | alt | **neu** | Δ/R_H | Periode | Verhältnis zur nächsten Bahn |
-|---|---|---|---|---|---|
-| Glutstein | 44,0 km | **39,0 km** (−11 %) | 2,54 | 14 min | 4,27 (6,6 % weg) |
-| Grünhafen | 102,6 km | **102,6 km** (bleibt) | – | 59 min | – |
-| Dünenkamm | 214,9 km | **288,9 km** (+34 %) | 2,53 | 281 min | 4,73 (5,0 % weg) |
-| Frostkern | 361,5 km | **620,9 km** (+72 %) | 2,64 | 884 min | 3,15 (5,0 % weg) |
-| Ringfels | 732 km | **1 334 km** (+82 %) | 2,53 | 2 784 min | – |
-
-Was das mitbringt und kostet:
-- **Glutstein wird heißer** (T_eq 440 → 467 K), und das ist ein *Gewinn*: Sein Treibhaus aus [13.19](#langzeit) muss nur noch +37 K statt +60 K leisten.
-- **Das äußere System wächst** (Ringfels' Jahr 19 h → 46 h). Die Flüge dorthin dauern länger – der Zeitraffer trägt es, das „innen klein, außen groß" aus [3](#massstab) wird stärker.
-- **Der Gürtel rückt mit** (448–462 → ~750–780 km, zwischen Frostkern und Ringfels).
-- **Der Wanderer** kreuzt weiter die inneren Bahnen (R5) und muss als **Neuzugang** gelten.
-- **Preis der Ehrlichkeit:** 2,5 ist die *empirische* Grenze (die dichtesten bekannten Systeme stehen bei 5–10), nicht die sichere 3,5. Ob 2,5 über 4·10¹³ Umläufe hält, sagt erst die **n-Körper-Simulation** – sie ist der nächste Schritt, sobald der Spieler ihn freigibt.
-
-**Und die Energie?** Der Spieler hat gefragt, ob ein *schwererer* Stern das alte Energieproblem (Frage 54) mittlöst. **Nein – nachgerechnet, und zwar aus einem grundsätzlichen Grund.**
-- **Der Bedarf ist spezifisch:** 4,3·10³¹ J für 5,03·10¹⁶ kg sind **8,5·10¹⁴ J je Kilogramm** – das ist **9 452·c²** (bei c = 300 km/s) und **10,6-mal Uranspaltung**. Mit c = 300 km/s ist *Materie-Energie-Umwandlung* also **schwächer als Kernspaltung**, und der Bedarf liegt 10 000-fach darüber. Kein lokaler Prozess reicht – auch nicht die vollständige Vernichtung.
-- **Ein schwererer Stern hilft nicht**, weil die Bahnen mitwachsen müssen: Bei gleicher Umlaufzeit gilt a ∝ M^⅓, und damit muss die Leuchtkraft als a² ∝ M^⅔ mitwachsen. Das Verhältnis E_ruhe/E_bedarf wächst nur mit M^⅓: Selbst **×9 400 Sonnenmasse** decken erst **0,2 %** des Bedarfs.
-- **Die gute Nachricht:** Der Orbit-Fix ist **energetisch neutral** – Grünhafen bleibt bei 102,6 km, also bleibt die Sonnenkonstante 2 229 W/m² und der Bedarf exakt derselbe.
-- **Folge:** Frage 54 bleibt offen und ist *kategorial*, nicht mengenmäßig: Es fehlt nicht Brennstoff, es fehlt die *Energieart*.
-
-**Empfehlung (zur Entscheidung des Spielers):**
-1. **Abstände auf ~2,5** – der billigste echte Schritt (Glutstein −10 %, Dünenkamm +33 %, Frostkern +45 %, Ringfels +35 %; der Gürtel rückt mit). Damit steht das System an der Grenze, an der die dichtesten bekannten Systeme stehen.
-2. **Resonanzen exakt machen** (R3): die Bahnen so legen, dass die Periodenverhältnisse *ganze* Zahlen sind (3:1, 2:1) – dann schützt die Resonanz, was der Abstand allein nicht schützt.
-3. **Erst dann die n-Körper-Simulation** als Prüfung: mit den echten Massen, 10⁶ Umläufe, symplektisch – sie sagt, ob 2,5 reicht oder ob es 3,5 sein muss.
-4. **Kiesel bleibt** (R4: rückwärts, neu, fallend – das passt). **Der Wanderer muss als Neuzugang gelten** (R5), nicht als alter Komet.
-
-**Die n-Körper-Prüfung (9. Dezember 2026).** Werkzeug gebaut: `src/orbit/nbody.ts` – Leapfrog mit fester Schrittweite, echte Massen, alle Paare; gemessen wird die Bahnexzentrizität über **10 Umläufe des äußersten Planeten** (kürzer geht nicht: eine halbe Bahn ergibt keine Ellipse). Die Schrittweite folgt dem schnellsten Planeten (80 Schritte je Umlauf), die Energie driftet dabei nur um 10⁻⁵ – der Integrator ist also ehrlich. Test: `src/orbit/nbody.test.ts`.
-
-| Konfiguration | höchste Exzentrizität nach 10 äußeren Umläufen | Urteil |
-|---|---|---|
-| **heute** (Δ 1,84–2,35) | 0,92 · 0,71 · **269** · 0,97 · 3,66 | **zerfällt in Stunden** |
-| Entwurf 2,5 | 21 · 1,01 · **1 687** · 0,83 · 2,69 | zerfällt |
-| 3,5 (die Lehrbuchgrenze) | 0,13 · 0,08 · 0,72 · 1,61 · **33** | zerfällt auch |
-| heutige Bahnen, Massen ×0,02 | 0,005 · 0,002 · 0,006 · 0,011 · 0,020 | **ruhig** |
-| **Sonne ×50, Bahnen ×3,68** | **0,003 · 0,002 · 0,008 · 0,008 · 0,019** | **stabil** |
-
-**Das ist der Befund, den die Regeln nicht sehen konnten.** Der Hill-Abstand allein rettet das System **nicht** – selbst die Lehrbuchgrenze 3,5 reicht nicht, weil die Planeten **12 % der Sonnenmasse** haben und die Hill-Regel m ≪ M voraussetzt. Entscheidend ist das **Massenverhältnis**:
-
-> **R7 (neu): m/M ≤ etwa 0,002.** Mit 50-mal leichteren Planeten (relativ zum Stern) bleiben selbst die *heutigen*, engen Bahnen ruhig (e ≤ 0,02) – während 3,5 mit den echten Massen in Stunden zerfällt.
-
-**Entschieden (9. Dezember 2026) – die neue Empfehlung, vom Rechner geprüft:** **Die Sonne wird 50-mal schwerer, und alle Bahnen wachsen um 50^⅓ = 3,68.** Damit bleiben die **Umlaufzeiten exakt, wie sie sind** (59-Minuten-Jahr, 20-Minuten-Tag – die ganze Vertrautheit des Systems), die Exzentrizitäten bleiben unter 0,02, und der Stern ist mit 2,5·10¹⁸ kg endlich das, was ein Stern sein sollte: **10 000-mal schwerer als sein größter Planet** statt 8,5-mal.
-
-Was das kostet und was es bringt:
-- **Alle Bahnradien ×3,68** (Grünhafen 103 → 378 km, Ringfels 732 → 2 693 km). Die Karte wächst, die Transferzeiten auch; die Bahngeschwindigkeiten ×3,68 (181 → 666 m/s), der Falke mit 1 900 m/s schafft es weiter. **Die Umlaufzeiten bleiben** – das ist der ganze Trick dieser Lösung.
-- **Der Gürtel rückt mit** (448–462 → 1 650–1 700 km), der Wanderer ist weiter ein Neuzugang (R5).
-- **Die Sonne** wird bei gleichem Radius 1,6·10⁵ kg/m³ dicht (entartete Materie) und hat 1 100 m/s² Oberflächenschwerkraft – sie ist damit endgültig ein *kompakter Rest*, wie [13.20](#sonneantrieb) es beschreibt.
-- **Die Energie:** Die Ruheenergie wächst ×50, aber die Leuchtkraft muss als d² um ×13,7 mitwachsen; das Verhältnis verbessert sich nur ×3,7 und bleibt bei 4·10⁻⁴. **Frage 54 bleibt offen** und kategorial.
-- **Die 2,5-Idee ist überholt:** richtig gedacht, aber nicht hinreichend. Der Abstand ist *notwendig*, das Massenverhältnis ist *entscheidend*.
-
-**Nachtrag 10. Dezember 2026: die Sonne wird ein zweites Mal verdoppelt (×100).** Grund: ein äußerer **Wasserplanet mit doppelter Grünhafen-Masse** braucht m/M = 0,0024 – mit der ×50 wäre das über R7. Die Verdopplung des Sterns bezahlt die Verdopplung des Planeten exakt, und weil die Bahnen nur um 2^⅓ wachsen, während die gegenseitigen Hill-Radien gleich bleiben, **steigen die Abstände auf 7,4–10,5 R_H**. Der Preis: bei R ×2 ist die Sonne 82 500 kg/m³ dicht (0,6 TPa), Grünhafen liegt bei 476 km und die Leuchtkraft muss ×21,5 betragen. Alle Zahlen: [13.23](#stand).
-
-**Was c entscheidet (9. Dezember 2026, nach einer Frage des Spielers).** Der Spieler hat den Kern getroffen: **Die Energie-Frage ist keine Frage der Masse, sondern eine Frage der Gesetze.** Nachgerechnet, mit drei Arten, das System „einzustellen“:
-
-| Was man festhält | Was passiert | Ergebnis |
-|---|---|---|
-| **Nur die Bahnen** (d bleibt) | Das Verhältnis E_ruhe/Bedarf wächst **linear** mit M | Parität bei **M = 4,75·10²⁰ kg (9 444×)** – aber das Jahr wäre dann **37 s** statt 59 min |
-| **Nur die Umlaufzeiten** (das Spielgefühl) | a ∝ M^⅓, der Bedarf ∝ a², also das Verhältnis ∝ M^⅓ | ×9 412 Sonnenmasse decken **0,22 %** – hoffnungslos |
-| **Alles frei** | Bahn und Masse dürfen sich frei einstellen | Die Parität verlangt v = **1,71·10⁶ m/s = 5,7·c** – **überlichtschnell**, also unphysikalisch |
-
-**Der Schuldige ist c.** Die spezifische Energie *jeder* Materie-Energie-Umwandlung ist c² – bei c = 300 km/s sind das **9·10¹⁰ J/kg**, der Bedarf liegt bei **8,5·10¹⁴ J/kg**: Faktor **9 452**. Kein Massen- und kein Bahn-Trick kann das schließen, weil er auf beiden Seiten derselben Gleichung steht.
-
-**Mit dem echten c = 3·10⁸ m/s** – und nur damit – sieht es anders aus:
-
-| | c = 300 km/s | **c = 3·10⁸ m/s** |
-|---|---|---|
-| Spezifische Energie | 9·10¹⁰ J/kg | **9·10¹⁶ J/kg** |
-| Ruheenergie der Sonne | 4,53·10²⁷ J | **4,53·10³³ J** |
-| E_ruhe / Bedarf | **0,0001** | **106** |
-| Was bleibt zu erklären? | alles – es gibt keine Quelle | **nur der Wirkungsgrad**: 0,94 % der Sonnenmasse in 4,6 Mrd Jahren |
-
-**Das ist die Entscheidung, die ansteht.** c = 300 km/s wurde am 7. Dezember gewählt ([13.1](#licht)) – für die Lichtlaufzeit (0,34 s im System) und die Zeitdehnung bei Sternreisen. Der Preis ist hoch: **E = mc² wird nutzlos** (10 000-fach zu schwach), und die Feinstrukturkonstante müsste mitgezogen werden, damit es überhaupt Atome gibt. Mit dem echten c bleibt α normal (kein zusätzliches Weltgesetz), die Lichtlaufzeit im System schrumpft auf 0,34 ms (unbedeutend), die Zeitdehnung bei Sternreisen bleibt – und die Sonne ist **kein Rätsel mehr, sondern ein 1-%-Problem**: Sie müsste knapp 1 % ihrer Masse in 4,6 Mrd Jahren umgesetzt haben. Ein Wirkungsgrad, den man diskutieren kann (Akkretion schafft 5,7 %), statt einer Unmöglichkeit.
-
-**Empfehlung:** **c = 3·10⁸ m/s.** Die 0,34 Sekunden Lichtlaufzeit waren ein hübsches Detail, aber sie kosten das ganze Energie-Kapitel. Mit dem echten c wird Frage 54 von „unmöglich“ zu „wie kommt die Sonne an 1 % ihrer Masse?“ – und das ist eine Frage, die eine Welt tragen kann.
-
-**Der Weg der 1 % – und was die Sonnennatur sonst noch entscheidet (Fragen des Spielers, 9. Dezember 2026).**
-
-**Die 1 % waren richtig – für einen Stern mit dem echten c.** 13.20 wurde zuerst versehentlich mit c = 3·10⁸ m/s gerechnet (das war der Fehler, den der Spieler entdeckte) und ergab **0,944 %**. Mit c = 300 km/s wurde daraus **944 000 %** – unmöglich, weil E ∝ c². **Mit der Empfehlung (echtes c, Sonne ×50, Bahnen ×3,68) sind es 0,256 %** – *weniger* als die ursprüngliche 1 %, weil die ×50-Masse die ×13,7-Leuchtkraft überholt.
-
-| Frage | c = 300 km/s (heute) | **c = 3·10⁸ + Sonne ×50 (Vorschlag)** |
-|---|---|---|
-| **Energie** | unmöglich (944 000 % der Masse) | **0,26 % der Masse in 4,6 Mrd Jahren** |
-| **Spektrum** | Linienspektrum (13.20) | **bleibt Linienspektrum** – und zwar *erzwungen*: 2 229 W/m² aus 12 km verlangen eine optisch dünne Schale; ein Schwarzkörper wäre 1 291 K (dunkelrot, 2 W/m² sichtbar, keine Photosynthese) oder 814 m groß (ein Kern von 1,6 km) |
-| **Sonnenwind** | nur *radioaktiv* denkbar – aber das braucht 40 Sonnenmassen Uran ([13.20](#sonneantrieb)) → **ausgeschlossen** | **normaler thermischer Wind** (0,044 kg/s) |
-| **Massenverlust → Wanderung** | – | **0,26 % der Masse** verloren → **alle Bahnen wachsen um 0,26 %**: Grünhafen +969 m in 4,6 Mrd Jahren. Klein, aber **messbar** (Radar über Jahrzehnte) – und verträglich mit [13.19](#langzeit) („die Bahnen sind nicht gewandert") |
-| **Entwicklung der Sonne** | – | **gleichmäßig**: die 0,26 % sind ein konstanter Fluss. Kein Hellwerden wie bei Fusionssternen (kein Kern), also auch keine verschobene habitabile Zone |
-| **Stabilität** | unabhängig ([13.22](#stabilitaet)) | unabhängig |
-
-**Der Kern der Sache:** Die *Stabilität* hängt am **Massenverhältnis** (R7, [13.22](#stabilitaet)), die *Energie* am **c**. Beide Fragen sind **unabhängig** – aber die *Sonnennatur* (Spektrum, Wind, Wanderung) hängt an *beidem*, weil die Masse ×50 und das c gemeinsam bestimmen, was die Sonne ist und was sie verliert. Und ein Nebenbefund: **Das Linienspektrum ist keine Stilfrage.** Ein 5 000 K heißer Schwarzkörper kann 12 km groß sein *oder* 2 229 W/m² liefern, aber nicht beides – die Biologie aus [13.4](#lebenbedingungen) („grün ist eine Eisenlinie") hängt also an der Geometrie der Sonne, nicht an ihrem Geschmack.
+**Die Energie hängt nicht an der Stabilität** (Frage 54). Der Bedarf ist *spezifisch*: 8,5·10¹⁴ J/kg = **9 452·c²** (bei c = 300 km/s) = 10,6-mal Uranspaltung. Ein schwererer Stern hilft nicht – die Leuchtkraft muss als a² mitwachsen, das Verhältnis steigt nur mit M^⅓ (×9 400 Sonnenmassen decken 0,2 %). **Der Schuldige ist c:** mit 3·10⁸ m/s sind es **0,26 %** der Sonnenmasse, mit 300 km/s **944 000 %**. Alle Zahlen in [13.20](#sonneantrieb). **Offen: Frage 55 (c) und 56 (was die 0,26 % umsetzt).**
 
 <a id="stand"></a>
 ### 13.23 Das neue Kopernikus-System (Stand 10. Dezember 2026)
@@ -1700,7 +1637,7 @@ Was das kostet und was es bringt:
 | **Bahnen ×4,642** | Grünhafen 476 km … Ringfels 3 398 km | 100^⅓: die **Umlaufzeiten bleiben exakt** (59-Minuten-Jahr, 20-Minuten-Tag) |
 | **Leuchtkraft ×21,5** | L = 6,35·10¹⁵ W | Die Bahnen kühlen sonst um 6,3 – Grünhafen läge bei 229 K. Die Sonnenkonstante bleibt 2 229 W/m² |
 | **Sonnenradius ×2** | 24,4 km | „mehr Luft nach oben": Planet/Sonne fällt von 0,52 auf 0,26, die Scheibe misst 5,9° |
-| **Ringfels ×2** | 5,15·10¹⁵ kg | R7 erlaubt mit der ×100 **1,0·10¹⁶ kg**, doppelt so viel wie mit der ×50 |
+| **Ringfels ×2** | 5,15·10¹⁵ kg, Radius ×1,26 (gleiche Dichte, Schwere bleibt 5 m/s²) | R7 erlaubt mit der ×100 **1,0·10¹⁶ kg**, doppelt so viel wie mit der ×50; der größere Hill-Radius gibt Dämmer und den Ringen Platz |
 
 **Zwei Korrekturen**, beide aus dem Durchrechnen der Zusatzwünsche entstanden und beide auch für die ×50 gültig:
 
