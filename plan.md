@@ -20,7 +20,7 @@ Stand: 10. Dezember 2026 (**Version 0.6.59**; gebaut sind Wind, Atmosphären, Wo
 - [11. Prüfen](#pruefen)
 - [12. Offene Fragen](#fragen)
 - [14. Weltenbau-Fahrplan](#fahrplan)
-- [13. Weltenbau: Gesetze dieses Universums](#weltenbau) · [Licht](#licht) · [Sonne](#sonne) · [Zeit](#zeit) · [Leben](#leben) · [Gesellschaft](#gesellschaft) · [Luft](#luft) · [Klima](#klima) · [Schwerluft](#schwerluft) · [Anfang](#anfang) · [Schwerluft im Universum](#schwerluftuniversum) · [Luft im Spiel](#luftspiel) · [Luftschichten](#luftschichten) · [Luftchemie](#luftchemie) · [Molekül](#luftmolekuel) · [Alter](#alter) · [Systemgeschichte](#systemgeschichte) · [Geologie](#geologie) · [Planetengeologie](#planetengeologie) · [Frostgrenze](#frostgrenze) · [Langzeit](#langzeit) · [Lebensbedingungen](#lebenbedingungen) · [Ökologie](#lebenoekologie) · [Sonnenantrieb](#sonneantrieb) · [Universum](#weltall) · [Stabilität](#stabilitaet) · [Stand](#stand) · [Außengürtel](#aussenguertel) · [Modellgrenze](#modellgrenze) · [Himmel](#himmel) · [Zeit](#zeit2)
+- [13. Weltenbau: Gesetze dieses Universums](#weltenbau) · [Licht](#licht) · [Sonne](#sonne) · [Zeit](#zeit) · [Leben](#leben) · [Gesellschaft](#gesellschaft) · [Luft](#luft) · [Klima](#klima) · [Schwerluft](#schwerluft) · [Anfang](#anfang) · [Schwerluft im Universum](#schwerluftuniversum) · [Luft im Spiel](#luftspiel) · [Luftschichten](#luftschichten) · [Luftchemie](#luftchemie) · [Molekül](#luftmolekuel) · [Alter](#alter) · [Systemgeschichte](#systemgeschichte) · [Geologie](#geologie) · [Planetengeologie](#planetengeologie) · [Frostgrenze](#frostgrenze) · [Langzeit](#langzeit) · [Lebensbedingungen](#lebenbedingungen) · [Ökologie](#lebenoekologie) · [Sonnenantrieb](#sonneantrieb) · [Universum](#weltall) · [Stabilität](#stabilitaet) · [Stand](#stand) · [Außengürtel](#aussenguertel) · [Modellgrenze](#modellgrenze) · [Himmel](#himmel) · [Zeit](#zeit2) · [Zyklen](#zyklen)
 
 <a id="universum"></a>
 ## 0. Zuerst das Universum (Regel ab 8. Dezember 2026)
@@ -1899,4 +1899,38 @@ Eng (alles folgt aus drei Daten: Drehung 30 min, Jahr 59,3 min, Kiesel 24,8 min 
 - **Niemand zählt Jahre.** Sie taugen so wenig wie bei uns die Sekunde für ein Lebensalter. Man zählt **Tage und Wochen** – „er ist elfhundert Wochen alt“, „die Stadt steht seit vierzigtausend Wochen“.
 - **„Jahrtausend“ ist ein Wort für einen Monat.** Wer in dieser Welt von „zehn Millionen Jahren“ spricht, meint 3,1 irdische Jahre – die Geologie ([13.15](#geologie)) redet also in Zahlen, die kein Mensch mehr fassen kann, und die Biologie ([13.4](#lebenoekologie)) auch: ein Baum, der bei uns 50 Jahre braucht, ist hier nach **250 000 Jahren** ausgewachsen.
 - **Die Eklipse ist ein Tageszeiger.** 17,5 gegen 19,9 Minuten – sie kommt fast einmal je Tag und wandert langsam durch ihn hindurch; die beiden schlagen alle **144 Minuten** gleich (praktisch die Woche). Wer die Eklipse sieht, weiß also, *welcher Teil* des Tages ist, ohne auf die Sonne zu schauen.
-- **Und es gibt keinen langen Zyklus.** Keine Jahreszeiten von Belang (15 min, [13.25](#modellgrenze)), kein Jahr als Rahmen, keine Milanković-Zyklen. Das Fenster, in dem diese Welt „schwingt“, ist **Minuten bis Tage** – alles darüber ist monoton. Das ist die tiefste Eigenschaft ihrer Zeit: **sie wiederholt sich schnell und ändert sich nie.**
+- **Es gibt genau einen langen Zyklus**, und ich hatte ihn übersehen: die **Achsenpräzession mit 365 lokalen Jahren** ([13.28](#zyklen)). Sonst nichts: keine Jahreszeiten von Belang (15 min, [13.25](#modellgrenze)), kein Jahr als Rahmen, keine Neigungs- oder Exzentrizitäts-Zyklen. Das Fenster, in dem diese Welt schwingt, ist **Minuten bis Tage**, mit einem einzigen langsamen Rad darunter – **sie wiederholt sich schnell und ändert sich fast nie.**
+
+<a id="zyklen"></a>
+### 13.28 Korrekturen: die Zyklen, die ich übersehen habe (10. Dezember 2026)
+
+Der Spieler hat [13.27](#zeit2) an vier Stellen korrigiert – zu Recht. Was nachgerechnet ist, steht hier; was nicht nachgerechnet ist, steht als **Entscheidung** da.
+
+**1. Es gibt sehr wohl einen langen Zyklus: die Achsenpräzession.** Ein abgeplatteter, schnell drehender Körper wird von Sonne und Mond am Äquatorwulst gezogen, und seine Achse kreist um die Bahnnormalе:
+
+dψ/dt ≈ 1,5 · (n²/ω) · (C−A)/C · cos θ
+
+Mit Grünhafens Daten (Jahr 59,3 min, Drehung 30 min, θ = 22,5°, Abplattung f = 1,25·Ω²R³/GM = 3,5·10⁻⁴, also (C−A)/C ≈ 5,8·10⁻⁴ bei gleichmäßiger Dichte) gibt die **Sonne allein 101 lokale Tage**, **Kiesel 18** – zusammen **≈ 15 Tage = 1 087 lokale Tage = 365 lokale Jahre**.
+
+> **Das ist der Milanković-Analog – und mehr gibt es nicht.** Keine Achsneigungs-Schwankung: die entsteht auf der Erde nur, weil der Mond *nicht* in der Äquatorebene läuft; Kiesel läuft in der Ekliptik wie die Sonne, also ziehen beide in dieselbe Richtung und die 22,5° bleiben. Keine Exzentrizitäts-Zyklen: die Bahnen sind Kreise. **Ein Zyklus, 365 Jahre lang** – und er dreht den Himmelspol: der „Polarstern“ wechselt. (Die Zahl hängt an (C−A)/C: ein differenzierter Grünhafen mit Eisenkern wäre 3-mal abgeplatteter und präzedierte 3-mal schneller.)
+
+**2. Die feineren Aufstellungen – gerechnet, und sie sind ein Uhrwerk.** Aus den echten Bahndaten (Kopernikus, je 5 s Schritt):
+
+| Ereignis | Ergebnis |
+|---|---|
+| **Dünenkamm verdeckt Frostkern** | alle **≈ 23 h**, im Rhythmus 16,5 / 16,5 / 39 h (die Konjunktionen kommen alle 5,5 h; nur nahe dem Knoten decken sie sich) |
+| kleinster Winkel der beiden | **0,09°** – die Scheiben (0,2–0,4°) liegen wirklich übereinander |
+| **Glutstein vor der Sonne** | kleinster Winkel **0,05°** – er zieht als kleine Scheibe über die Sonne |
+| Salzlauf | Elongation 0–180°, also frei sichtbar |
+
+**3. Salzlauf ist gut sichtbar** – der Spieler hat gefragt, ob er hinter dem Gürtel verschwindet. Nein: er steht 0,21–0,25° groß am Himmel (40 % des irdischen Mondes), bei Opposition **etwa 10-mal heller als die Venus** (2–3 % des Vollmonds), und der Gürtel dazwischen ist Staub mit optischer Tiefe ~10⁻⁴ – er dämpft ihn um weniger als ein Prozent.
+
+**4. Die Sternbilder stehen nicht still.** Bei 4,8·10⁹ m Abstand und 30 km/s Eigenbewegung verschiebt sich der nächste Stern um **1 rad in 44 Stunden** (132 lokale Tage, 44 lokale Jahre). Über ein Menschenleben (294 000 Wochen) ist der Himmel **völlig neu**. Zwei Lesarten, und das ist eine **Entscheidung, kein Modell** (Enge 2, Reichweite 4):
+- **Normale Geschwindigkeiten:** es gibt keine festen Sternbilder, keine Sternnavigation, keine alten Himmelsmythen – nur wandernde Lichter. Der einzige Halt am Himmel sind die *Planeten* (sie wiederholen sich exakt) und die eigene Achse.
+- **Ein gemeinsamer Haufen** (die Sterne ziehen mit dem System): dann sind die Bilder stabil, und der Himmel ist eine Karte. Das wäre eine bewusste Setzung gegen die Erwartung.
+
+**5. Das Alter ist nicht 4,6 Mrd Jahre, nur weil die Erde es ist.** Es ist **nicht eng** (Enge 2), aber es reicht weit – also wird es entschieden, und zwar durch *eine* echte Schranke: Glutsteins Metallseen brauchten **~10⁹ Jahre**, um zu erstarren ([13.19](#langzeit)) – jünger darf das System also nicht sein. Nach oben begrenzt nichts Hartes. **Vorschlag: 2–3 Mrd Jahre.** Damit brauchen die Bahnen nur ~2·10¹³ Umläufe (die Stabilitätsfrage wird *leichter*), der Sonnenverlust halbiert sich, und die Biologie hat reichlich Zeit – erst recht mit **Panspermie**, die nicht nur möglich, sondern in einem System mit Kometen aus dem Außengürtel ([13.24](#aussenguertel)) und einem Gürtel voller Kollisionen **wahrscheinlich** ist: Leben muss hier nicht neu erfunden werden, es kann angeflogen kommen.
+
+**6. Grünhafen ist nicht „gaaanz stabil“**, und das ist eine Stärke. 0,72 W/m² Wärmefluss ([13.15](#geologie)) bei 6 350 m Radius heißt: dünne Kruste, aktive Konvektion, Risse, **neue Vulkane**. Die Oberfläche ist damit *jung* – das erklärt, warum es keine 4-Mrd-Jahre-Kraterlandschaft gibt, und es gibt dem Spiel etwas, das sich ändert: ein neuer Riss, ein neuer Kegel, ein Gipfel, der nicht mehr der höchste ist.
+
+**7. Die Sonne darf flackern.** Ihre Schale ist ein optisch dünnes Plasma mit 2,4 % Emissionsgrad – ein *stabiler* Zustand ist bei ihr nicht selbstverständlich. Ausbrüche sind also plausibel (Enge 3, Reichweite 3): ein heller werdender Disk, ein Schwall im Linienspektrum, eine Aurora in der schweren Luft. Als **Ereignis** brauchbar, nicht als Katastrophe.
