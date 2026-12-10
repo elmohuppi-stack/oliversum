@@ -24,7 +24,7 @@ describe('the ASR air', () => {
     expect(airFactorSea(p)).toBeLessThan(2.8);
   });
 
-  it('the weather ladder: clouds at 50 m, 0 °C at ~530 m, the radon deck at ~2.8 km', () => {
+  it('the weather ladder: clouds at 50 m, 0 °C at ~530 m, the radon deck at ~2.9 km', () => {
     const p = home('kopernikus');
     const w = weatherHeights(p);
     expect(w.cloudBase).toBeGreaterThan(30);

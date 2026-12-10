@@ -73,7 +73,7 @@ const erde: Archetype = {
     // from the seed, only its strength is a parameter.
     { key: 'shield', label: 'Alter Schild', def: 0, min: 0, max: 1, step: 0.05, gen: [0, 0.5] },
   ],
-  atmosphere: { color: 0x7cc0ff, sunset: 0xffa36b, scale: 1.3, scaleHeight: 553, top: 2600, deck: 1142, deckLow: 61, drag: 0.06, p0: 100000, wind: 8, ground: 293, molecule: 184, cpR: 2.71, radon: 0.8, humidity: 0.8, zenith: 0x1d3f7a, horizon: 0x9cc6f0, fog: 0xa9c8e8 },
+  atmosphere: { color: 0x7cc0ff, sunset: 0xffa36b, scale: 1.3, scaleHeight: 553, top: 2600, deck: 1175, deckLow: 61, drag: 0.06, p0: 100000, wind: 8, ground: 293, molecule: 184, cpR: 2.71, radon: 0.8, humidity: 0.8, zenith: 0x1d3f7a, horizon: 0x9cc6f0, fog: 0xa9c8e8 },
   defaultAir: true, sea: 0, defaultSea: true, liquid: 'water',
   props: { trees: true, rocks: [1400, 0x8a8274, 3000], iceNeedles: false, beacon: 0x9fffb0 },
   radius: [1200, 3200], g: [6, 11], refRadius: 2600,

@@ -20,8 +20,12 @@ export const T_LID = 80;
 export const RHO_DESIGN = 2.78;
 
 const R_GAS = 8.314462618, K_B = 1.380649e-23, U = 1.66053907e-27;
-/** radon: boiling point 211.3 K at 1 atm, heat of vaporisation 18.1 kJ/mol (plan 13.12, from memory) */
-const RN_TB = 211.3, RN_L = 18100;
+/**
+ * radon's saturation pressure (checked against sources 10.12.2026, weltkarte L2): the Antoine fit of the NIST WebBook
+ * to Stull 1947, log10 p[bar] = 3.1908 - 558.293/(T - 36.803), valid 129-211.8 K over liquid AND solid radon.
+ * It gives the boiling point 211.4 K and ~18 kJ/mol; the Wagner fit of Ferreira & Lobo (2007) agrees within ~2 %.
+ */
+const RN_A = 3.1908, RN_B = 558.293, RN_C = 36.803;
 /** water: heat of condensation per mole, liquid and ice */
 const L_WATER = 45050, L_ICE = 51060;
 
@@ -55,7 +59,7 @@ export const latFactor = (latDeg: number) => 1 - (2 * Math.min(90, Math.abs(latD
 const waterSat = (T: number) =>
   T >= 273.15 ? 611.2 * Math.exp((17.67 * (T - 273.15)) / (T - 29.65)) : 611.2 * Math.exp((22.46 * (T - 273.15)) / (T - 0.53));
 /** the temperature at which radon of this partial pressure condenses, K */
-const radonDew = (pRn: number) => 1 / (1 / RN_TB - (R_GAS / RN_L) * Math.log(pRn / 101325));
+const radonDew = (pRn: number) => RN_C + RN_B / (RN_A - Math.log10(pRn / 1e5));
 
 /** the profile of a body's air: temperature every STEP metres over sea level, from its own ground temperature */
 const STEP = 5;

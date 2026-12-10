@@ -269,10 +269,10 @@ describe('Kiesel, the moon', () => {
     expect(moon.def.soi).toBeGreaterThan(1150);
     expect(moon.def.soi).toBeLessThan(1330);
   });
-  it('puts the cloud layers where plan 13.12 says: water clouds at ~150 m and the radon deck at ~2.8 km', () => {
+  it('puts the cloud layers where plan 13.12 says: water clouds at ~150 m and the radon deck at ~2.9 km', () => {
     const home = standardSystem('kopernikus').bodies[0].def;
     expect(home.atmosphere!.deckLow).toBeCloseTo(149, 0);
-    expect(home.atmosphere!.deck).toBeCloseTo(2789, 0);
+    expect(home.atmosphere!.deck).toBeCloseTo(2870, 0);
   });
   it('knows the wind it feels - also while it sleeps on the pad', () => {
     const p = standardSystem('kopernikus').bodies[0].def;

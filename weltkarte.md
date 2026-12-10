@@ -60,7 +60,7 @@ graph TD
   F1[G = 1000×]:::set --> F2[Größe und Dichte Grünhafen]:::set
   F2 --> F7[Bahnstabilität 3 Mrd a]:::hot
   F1 --> F7
-  F3[c = 300 km/s?]:::open --> F5[Energie der Sonne 6·10³² J]:::open
+  F3[c = 3·10⁸ m/s]:::set --> F5[Energie der Sonne 6·10³² J = 0,13 % Mc²]
   F4[Leuchtkraft der Sonne]:::hot --> F5
   F8[Systemalter 3 Mrd a]:::set --> F5
   F8 --> F7
@@ -103,9 +103,9 @@ E = Enge, R = Reichweite, P = E × R. Stufe nach 1.2. „Quelle“ nennt, wo der
 |---|---|---|---|---|---|---|---|---|
 | F1 | G = 1000 × wirklich | – | 5 | – | D | – | alles | Anomalie 1, Plan 13.8 |
 | F2 | Grünhafen: R 6 350 m, g 9,81, ρ 5 526 kg/m³ | – | 5 | – | D | F1 | alles | Größe Kopernikus |
-| F3 | Lichtgeschwindigkeit c = 300 km/s | 5 | 5 | 25 | **X** | – | F5, Funk, Sonnenwind, α | Frage 55: mit 300 km/s ist die Sonnenenergie **kategorisch unmöglich** (Ruheenergie 2 000-fach zu klein). Empfehlung im Plan: echtes c |
+| F3 | Lichtgeschwindigkeit c = 3·10⁸ m/s (echt) | 1 | 5 | 5 | D | – | F5, Funk, Sonnenwind, α | **entschieden am 10. Dezember 2026 (Frage 55).** Das echte c ist die Physik, die alles andere schon annimmt: α normal, Chemie irdisch, keine Sonderregel. Mit 300 km/s war die Sonnenenergie kategorisch unmöglich (Ruheenergie 2 000-fach zu klein) |
 | F4 | Leuchtkraft der Sonne 6,35·10¹⁵ W | 4 | 5 | 20 | B | Wunschtemperatur, Albedo 0,3 | F5, L5, P2, alle Körpertemperaturen | rückwärts aus 288 K bestimmt; Weltblatt |
-| F5 | Energie der Sonne über das Systemalter (6,0·10³² J) | 5 | 5 | 25 | **X** | F3, F4, F8 | Existenz des Systems | Fragen 50, 54, 56: mit echtem c sind es 0,20 % der Masse (dann nur noch der Umwandlungsweg offen, Enge 1), mit c = 300 km/s unmöglich |
+| F5 | Energie der Sonne über das Systemalter (6,0·10³² J) | 2 | 5 | 10 | B | F3, F4, F8 | Existenz des Systems | seit Frage 55: **0,13 %** der Ruheenergie in 3 Mrd a (Weltblatt `sheet.test.ts` prüft die Zahl). Spielraum Faktor ~700, darum nur noch Enge 2. Der Umwandlungsweg (Frage 56) ist Enge 1 und bleibt bewusst offen |
 | F6 | Sonnenspektrum: Linien, kaum EUV | 3 | 4 | 12 | D | – | L1, B4, Ozon | Frage 51, Frage 59 |
 | F7 | Bahnstabilität über 3 Mrd a (2,7·10¹³ Umläufe) | 5 | 5 | 25 | B | F1, F2, Bahnen | Existenz des Systems, Kiesel, Ringe | Hill-Abstände 8,5–10,5 (Regel ≳ 3,5); Simulation nur 3 000 Umläufe (Plan 13.22, 13.24) |
 | F8 | Systemalter 3 Mrd a | 3 | 4 | 12 | D | Untergrenze: Glutsteins Metallseen ~10⁹ a | F5, F7, F10 | Frage 59, 13.28 |
@@ -118,8 +118,8 @@ E = Enge, R = Reichweite, P = E × R. Stufe nach 1.2. „Quelle“ nennt, wo der
 |---|---|---|---|---|---|---|---|---|
 | L0 | 1 bar, 80 % ASR, 20 % O₂ | – | 5 | – | D | – | L1–L4, S1 | Frage 59 |
 | L1 | Haltezeit über 3 Mrd a: Exobase ≤ ~86 K | 5 | 5 | 25 | **X** | F6, L0 | ob es die Luft überhaupt gibt | O.11. Radon strahlt nicht; **welches Spurengas die Oberschicht kühlt, ist nicht gerechnet** |
-| L2 | Gas: 184 u, c_p/R 2,71, γ 1,59, Schall 144,9 m/s, trocken 80 K/km | 5 | 5 | 25 | B | L0 | L3, S1, P2, K3 | O₂-Daten aus CoolProp; **Radondaten (Siedepunkt 211,3 K, Schmelzpunkt 202 K, 18,1 kJ/mol) aus dem Gedächtnis**; Code `sound.ts`, Tests |
-| L3 | Wetterleiter: Wolkenbasis ~55 m, 0 °C bei ~530 m, Radon-Decke ~2,8 km | 4 | 4 | 16 | B | L2 | Biome, Schnee im Gelände, Wolken im Spiel | O.12 und `sound.ts` stimmen überein (zwei Rechnungen, aber ein Autor) |
+| L2 | Gas: 184 u, c_p/R 2,71, γ 1,59, Schall 144,9 m/s, trocken 80 K/km | 5 | 5 | 25 | **A** | L0 | L3, S1, P2, K3 | O₂-Daten aus CoolProp; Radondaten **belegt am 10. Dezember 2026** (Abschnitt 5): Code nutzt jetzt die gemessene Dampfdruckkurve (NIST/Stull, flüssig und fest); Code `sound.ts`, Tests |
+| L3 | Wetterleiter: Wolkenbasis ~55 m, 0 °C bei ~530 m, Radon-Decke ~2,87 km | 4 | 4 | 16 | **A** | L2 | Biome, Schnee im Gelände, Wolken im Spiel | O.12 und `sound.ts`, dazu die blinde Zweitrechnung vom 10. Dezember 2026 (Abschnitt 5): Abweichungen ≤ 3 % |
 | L4 | O₂ als Strom: ~5 000 a, Photosynthese ~70 g/(m²·a) | 3 | 4 | 12 | C | L0, L1 | B2, B3, „Atem der Lebenden“ | Diffusion O₂ in Rn geschätzt (O.12) |
 | L5 | Mitteltemperatur 293 K, Albedo, Treibhaus 5–15 K | 2 | 4 | 8 | C | F4 | L3, Biologie | die Albedo ist der freie Regler (13.35) |
 | L6 | Pol–Äquator: Luft 1–2 K, Landboden bis 12–30 K | 3 | 3 | 9 | C | L2 | Eiskappen, Biome | O.9, O.12; der Boden hat im Code keine eigene Temperatur |
@@ -166,18 +166,18 @@ Sortiert nach Priorität, bei Gleichstand nach Reichweite. „Nächster Schritt�
 
 | Rang | ID | Thema | P | Stufe heute | Nächster Schritt |
 |---|---|---|---|---|---|
-| 1 | F3 + F5 | **c und die Energie der Sonne** | 25 | X | Frage 55 entscheiden. Mit echtem c wird F5 zu „0,20 % der Masse, Weg offen“ und damit lockerer, bleibt aber eine Zahl, die bestätigt werden muss. Mit 300 km/s braucht die Sonne eine Erklärung von außen |
-| 2 | P2 | **Rückwärtsdrehung** | 25 | X | die thermische Flut einer IR-durchsichtigen 1-bar-Luft rechnen (Absorption in Wolken, Wasserdampf, Boden). Hält sie nicht, dreht Grünhafen in Jahrhunderten nicht mehr rückwärts – das ist enger als alles in der Luftchemie |
-| 3 | L1 | **Haltezeit der Luft** | 25 | X | Strahlungsbilanz der Oberschicht: welches Spurengas kühlt bis ≤ 86 K bei welchem EUV-Fluss; Ergebnis in den Weltblatt-Test |
-| 4 | F7 | **Bahnstabilität** | 25 | B | lange N-Körper-Integration (mindestens 10⁶ Umläufe, mit einem symplektischen Integrator) und blinde Zweitprüfung der Hill-Abstände |
-| 5 | L2 | **Gaseigenschaften** | 25 | B | Radondaten aus einer Quelle belegen (Siedepunkt, Schmelzpunkt, Verdampfungswärme, Dampfdruckkurve); blinde Zweitrechnung von Schall, Abkühlung und Radon-Decke |
-| 6 | F4 | **Leuchtkraft** | 20 | B | festhalten, dass sie aus der Wunschtemperatur folgt; Albedo und Treibhaus als freie Regler benennen; Weltblatt prüft die Kette |
-| 7 | F10 | **Uran und Ausgasung** | 16 (eigentlich 20) | B | Ausgasungsanteil abschätzen (Magmaozean, Diffusion aus Fels); davon hängt ab, ob 1 500 ppm reichen |
-| 8 | P1 | **Wärmefluss** | 16 | B | entscheiden, ob die Sonnenflut-Wärme bleibt (hängt an P2); Leitungsrechnung nach O.0 Punkt 4 |
-| 9 | L3 | **Wetterleiter** | 16 | B | wird mit L2 zu A |
-| 10 | S1 | **Flugmodell** | 16 | B | folgt L2; Spielgefühl vom Spieler bestätigen lassen |
+| – | F3 + F5 | ~~c und die Energie der Sonne~~ | 25 → 10 | X → B | **erledigt am 10. Dezember 2026:** Frage 55 entschieden (echtes c); die Sonne braucht 0,13 % ihrer Masse, die Zahl steht im Weltblatt |
+| 1 | P2 | **Rückwärtsdrehung** | 25 | X | die thermische Flut einer IR-durchsichtigen 1-bar-Luft rechnen (Absorption in Wolken, Wasserdampf, Boden). Hält sie nicht, dreht Grünhafen in Jahrhunderten nicht mehr rückwärts – das ist enger als alles in der Luftchemie |
+| 2 | L1 | **Haltezeit der Luft** | 25 | X | Strahlungsbilanz der Oberschicht: welches Spurengas kühlt bis ≤ 86 K bei welchem EUV-Fluss; Ergebnis in den Weltblatt-Test |
+| 3 | F7 | **Bahnstabilität** | 25 | B | lange N-Körper-Integration (mindestens 10⁶ Umläufe, mit einem symplektischen Integrator) und blinde Zweitprüfung der Hill-Abstände |
+| – | L2 | ~~Gaseigenschaften~~ | 25 | B → **A** | **erledigt am 10. Dezember 2026:** Radondaten belegt, blinde Zweitrechnung bestanden (Abschnitt 5). Zwei Befunde des Prüfers sind neu offen (Abschnitt 5): die Höhe der Tropopause aus der Strahlungsbilanz und die Radon-Reifkappen (L6) |
+| 4 | F4 | **Leuchtkraft** | 20 | B | festhalten, dass sie aus der Wunschtemperatur folgt; Albedo und Treibhaus als freie Regler benennen; Weltblatt prüft die Kette |
+| 5 | F10 | **Uran und Ausgasung** | 16 (eigentlich 20) | B | Ausgasungsanteil abschätzen (Magmaozean, Diffusion aus Fels); davon hängt ab, ob 1 500 ppm reichen |
+| 6 | P1 | **Wärmefluss** | 16 | B | entscheiden, ob die Sonnenflut-Wärme bleibt (hängt an P2); Leitungsrechnung nach O.0 Punkt 4 |
+| – | L3 | ~~Wetterleiter~~ | 16 | B → **A** | erledigt mit L2 |
+| 7 | S1 | **Flugmodell** | 16 | B | folgt L2; Spielgefühl vom Spieler bestätigen lassen |
 
-**Was die Rangliste sagt:** Die drei Stellen, an denen die Welt heute am ehesten bricht, sind **die Energie der Sonne, die Rückwärtsdrehung und die Haltezeit der Luft**. Alle drei sind offen (X), alle drei reichen in alles. Die Luftchemie (L2, L3) ist inzwischen gerechnet und muss nur noch belegt werden. Lockere Themen (Biologie, Gesellschaft, Kiesels Herkunft) brauchen bis dahin keine weitere Rechnung.
+**Was die Rangliste sagt:** Seit Frage 55 (echtes c) ist die Energie der Sonne keine Bruchstelle mehr. Die zwei Stellen, an denen die Welt heute am ehesten bricht, sind **die Rückwärtsdrehung und die Haltezeit der Luft**. Beide sind offen (X), beide reichen in alles. Die Luftchemie (L2, L3) ist seit dem 10. Dezember 2026 belegt und blind geprüft (Stufe A). Lockere Themen (Biologie, Gesellschaft, Kiesels Herkunft) brauchen bis dahin keine weitere Rechnung.
 
 ---
 
@@ -186,3 +186,32 @@ Sortiert nach Priorität, bei Gleichstand nach Reichweite. „Nächster Schritt�
 - Neue Themen bekommen eine Zeile in 2.2 mit E, R, Stufe, Abhängigkeiten und Quelle, bevor sie im Plan ausgebaut werden.
 - Ändert sich ein Knoten, werden alle Knoten in seiner Spalte „wirkt auf“ in der Spalte Stufe mit „zu prüfen“ markiert, bis sie neu bestätigt sind.
 - Die Einstufungen E und R sind ein Vorschlag (Stand 10. Dezember 2026). Der Spieler entscheidet, wo sie anders liegen.
+
+---
+
+## 5. Prüfprotokolle
+
+### 5.1 Luft (L2, L3) – 10. Dezember 2026
+
+**Radondaten, belegt.** Siedepunkt 211,3–211,5 K ([RSC](https://periodic-table.rsc.org/element/86/Radon) 211,5; [PDG/LBL](https://pdg.lbl.gov/2007/AtomicNuclearProperties/substances/086.html) 211,4). Tripelpunkt 200,0 K / 58,8 kPa nach Ferreira & Lobo, J. Chem. Thermodyn. 39 (2007) 1404 (ältere Angabe 202 K). Dampfdruck: Antoine-Fit des [NIST WebBook](https://webbook.nist.gov/cgi/cbook.cgi?ID=C10043922&Mask=4) nach Stull 1947, log₁₀ p[bar] = 3,1908 − 558,293/(T − 36,803), 129–211,8 K, über Flüssigkeit und Festkörper; der Wagner-Fit von Ferreira & Lobo und der KDB-Fit ([Cheméo](https://www.chemeo.com/cid/13-944-9/radon.pdf)) liegen im Bereich der Decke innerhalb von wenigen Prozent. Alle Messungen stammen aus 1909–1947; die Verdampfungs- und Schmelzwärmen streuen um ±10 % (Schmelzwärme 1,4–3,25 kJ/mol). **Der Code (`sound.ts`) nutzt seitdem die NIST-Kurve.**
+
+**Fehler, der dabei gefunden wurde.** Bis 0.6.66 rechnete der Code eine Clausius-Clapeyron-Gerade aus dem Gedächtnis (211,3 K, 18,1 kJ/mol) auch unterhalb des Tripelpunkts. Ein erster Korrekturversuch (Sublimation mit 18,1 + 3 kJ/mol) ging in die falsche Richtung (Decke 2,69 km); erst die blinde Zweitrechnung zeigte, dass die gemessene Kurve flacher ist. Lehre: Eine Korrektur aus Literaturwerten ist selbst wieder ungeprüft, bis eine unabhängige Rechnung sie trifft.
+
+**Blinde Zweitrechnung.** Ein eigener Agent bekam nur die Eingaben (1 bar, 80 % Rn + 20 % O₂, 293 K, 80 % Feuchte, g 9,81, R 6 350 m), las das Projekt nicht und suchte die Stoffdaten selbst.
+
+| Größe | Spiel (`sound.ts`) | blind | Abweichung |
+|---|---|---|---|
+| Molmasse | 184 u | 184,0 u | 0 |
+| γ | 1,585 | 1,586 | 0,1 % |
+| Schall am Boden | 144,9 m/s | 145,0 m/s | 0,1 % |
+| trockene Adiabate | 80,1 K/km | 80,2 K/km | 0,1 % |
+| Skalenhöhe, Dichte | 1 350 m, 7,55 kg/m³ | 1 350 m, 7,55 kg/m³ | 0 |
+| Wolkenbasis | 55 m | 54 m | 2 % |
+| 0 °C | 530 m | 544 m | 2,6 % |
+| Radon-Decke | 2 870 m, 173,8 K | 2 840 m, 174,2 K | 1 % |
+
+**Befunde des Prüfers, die offen bleiben:**
+1. **Entweichen** (λ_Rn ≈ 5,7 bei 293 K, O₂ < 1): Die Luft hält nur mit kalter Exobase – das ist L1 (Rang 2) und war bekannt.
+2. **Die Troposphäre ist eine Annahme.** Radon und O₂ sind im Infraroten durchsichtig, nur Wasser ist Treibhausgas. Die echte Tropopause folgt aus der Strahlungsbilanz und liegt vermutlich tiefer als die Radon-Decke; 2,87 km ist eher eine Obergrenze. Hängt an L1 und P2.
+3. **Radon-Reifkappen:** Jede Fläche unter ~207 K auf Meereshöhe (bei 0,8 bar Radon) friert Radon aus. Die Pole liegen bei ~292 K, also kein Problem heute; wichtig für Dämmer-artige Welten und Polnacht-Szenarien (L6).
+4. **Über der Decke** fällt die Temperatur nur noch ~8 K/km (Radon-Pseudoadiabate), 162 K bei 4,5 km – das Spiel folgt der Reifkurve, also passend.

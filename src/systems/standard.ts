@@ -70,8 +70,8 @@ export const STANDARD: SystemData = {
       turn: -atKopernikus(1800), tilt: 22.5 * DEG, tiltDir: 1.5 * Math.PI,
       // 10.12.2026 (Frage 59, plan 13.12/13.13): 1 bar, 80 % stable radon (ASR) and 20 % O2 = 184 u, c_p/R 2.71;
       // 293 K mean (20 °C at the sea), so H = kT/(mg) = 1 350 m at Kopernikus (553 at Groß). The radon deck where the
-      // radon condenses at 80 % humidity: 2.79 km (1142 at Groß), the low water clouds at ~150 m (61).
-      atmosphere: { color: 0x7cc0ff, sunset: 0xffa36b, scale: 1.3, scaleHeight: 553, top: 2600, deck: 1142, deckLow: 61, drag: 0.06, p0: 100000, wind: 8, ground: 293, molecule: 184, cpR: 2.71, radon: 0.8, humidity: 0.8, zenith: 0x1d3f7a, horizon: 0x9cc6f0, fog: 0xa9c8e8 },
+      // radon freezes out at 80 % humidity: 2.87 km (1175 at Groß; NIST vapour curve, blind-checked 10.12.2026), the low water clouds at ~150 m (61).
+      atmosphere: { color: 0x7cc0ff, sunset: 0xffa36b, scale: 1.3, scaleHeight: 553, top: 2600, deck: 1175, deckLow: 61, drag: 0.06, p0: 100000, wind: 8, ground: 293, molecule: 184, cpR: 2.71, radon: 0.8, humidity: 0.8, zenith: 0x1d3f7a, horizon: 0x9cc6f0, fog: 0xa9c8e8 },
     },
     {
       id: 'glut', name: 'Glutstein', kind: 'Vulkanplanet', type: 'vulkan', seed: 20, radius: 1100, g: 7,
