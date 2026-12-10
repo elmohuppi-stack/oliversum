@@ -1798,3 +1798,21 @@ Die Hill-Radien, die SOIs und die Gezeitenkräfte hängen an **M, nicht an R** �
 Zur Einordnung: 10⁶ äußere Umläufe sind 2 160 Jahre – für 4,6 Mrd Jahre bräuchte es rund 2·10⁹ äußere Umläufe (Jahre Rechenzeit). Die Aussagekraft liegt also im **Fehlen eines Trends**: Die alte Konfiguration erreichte e = 269 in **zehn** Umläufen, die neue zeigt über **eine Million** nichts. Das ist ein Margengewinn von fünf bis sechs Größenordnungen.
 
 **Die kurze Vier-Varianten-Prüfung:** alle bleiben ruhig – die einzige Bewegung ist Frostkerns Exzentrizität (0,008 → 0,014), und der Integrator ist in allen Läufen sauber (Energie 2·10⁻⁶). Der schwerere Ringfels **stört die Dynamik also nicht**; der Deckel bei ×2 ist allein **R7** (m/M ≤ 0,002), also eine *Ordnungs*-Regel, keine Stabilitätsgrenze. Ehrlich dazu: zehn äußere Umläufe sind ein kurzer Test – die *Tendenz* ist klar ruhig, die Langzeitprobe (10⁶ Umläufe) steht noch aus.
+
+**Nachtrag 5: ein äußerer Mini-Neptun – geht das? (Frage des Spielers, 9. Dezember 2026, geprüft, nichts gebaut).**
+
+**Der Mini-Neptun aus [13.17](#planetengeologie) ist unmöglich – und zwar schon vor der ×50.** R = 100 km und g = 28 m/s² ergeben m = g·R²/G = **4,2·10¹⁸ kg**: das ist **83-mal die alte Sonne** und **1,7-mal die neue**. 13.17 hatte das λ des Gases geprüft (λ = 20, stimmt), aber **nie die Masse**. Die n-Körper-Prüfung bestätigt es sofort: e wächst auf **2,3·10⁶**, drei Planeten werden aus dem System geworfen.
+
+**Mit der ×50-Sonne ist eine Gas-Hülle grundsätzlich nicht mehr möglich.** Zwei Bedingungen schließen sich aus:
+- R7 (m/M ≤ 0,002) erlaubt höchstens **5·10¹⁵ kg** – Grünhafens Masse.
+- λ = 20 für ein 9-u-Gas bei 150 K verlangt R·g ≥ 2,77·10⁶ m²/s².
+Beides zusammen ergäbe einen Radius von **10 Metern**. Bei 6 km Radius ist λ nur **0,4** – die Hülle wäre in Tagen fort. **Ein Gasriese, Brauner Zwerg oder Mini-Neptun passt nicht in dieses System**, egal wie man ihn dreht.
+
+**Was geht: ein äußerer Gesteinsplanet.** ≤ 5·10¹⁵ kg, also R ≈ 6,0 km und g ≈ 9,3 m/s² – ein Zwilling Grünhafens. Aber der Abstand muss stimmen:
+
+| Abstand von Ringfels | Δ/R_H | Ergebnis der n-Körper-Prüfung |
+|---|---|---|
+| 2,5 (a = 3 560 km, Jahr 29 h) | 2,5 | **zerstört** (e bis 312, alle sechs Bahnen) |
+| 5 (a = 4,75 Mio km, Jahr **44 h**) | 5 | **stabil** (e ≤ 0,04, keine Bahnkreuzung, Energie 10⁻⁶) |
+
+**Fazit:** Das System bleibt stabil, wenn der neue Planet **zwei Regeln** folgt: **m ≤ 5·10¹⁵ kg** (R7) und **a ≥ 4,4·10⁶ m** (Δ ≥ 5 R_H). Dann ist er ein *langsamer, ferner Gesteinsplanet* mit einem 44-Stunden-Jahr – und die ×50-Sonne mit ihren Bahnen ×3,684 hat dafür gesorgt, dass alle *bestehenden* Abstände schon bei 5–9 R_H liegen. Der Mini-Neptun fällt weg; ein *massereicherer* äußerer Planet wäre nur mit einer *noch* schwereren Sonne zu haben (M ∝ m: für 4,2·10¹⁸ kg bräuchte es die 8·10⁵-fache Sonnenmasse).
