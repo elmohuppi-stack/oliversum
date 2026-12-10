@@ -247,6 +247,8 @@ export class Hud {
     // the pressure belongs to the altitude over SEA level, not over the local ground (9.12.2026)
     // over SEA level, taken from the position like the Mach number does - s.altitude is over the local ground
     const seaAlt = Math.max(0, pos.length() - p.radius - (p.seaLevel ?? 0));
+    // 0.6.65: the air is warmer at the equator than at the poles (the ground data is the mean over the planet)
+    const lat = (Math.asin(Math.max(-1, Math.min(1, up.y))) * 180) / Math.PI;
     this.press.textContent = p.star || !p.atmosphere || !p.atmosphere.p0 ? '–' : fmtPress(airPressure(p, seaAlt));
     this.apPeK.textContent = `Bahn um ${p.name} · Apo · Peri`;
     if (target) {
@@ -258,7 +260,7 @@ export class Hud {
     }
     this.vs.textContent = `${vUp >= 0 ? '↑' : '↓'} ${Math.abs(vUp).toFixed(1)} m/s`;
     // the air of this world is slow (a third of Earth's, plan 13.6): say how fast one is, compared to the sound
-    const mach = p.atmosphere && !foot ? machOf(p, pos.length() - p.radius - (p.seaLevel ?? 0), s.vel.length()) : 0;
+    const mach = p.atmosphere && !foot ? machOf(p, pos.length() - p.radius - (p.seaLevel ?? 0), s.vel.length(), lat) : 0;
     this.spd.textContent = `${speed.toFixed(1)} m/s${mach >= 0.9 ? ` · Mach ${mach.toFixed(1)}` : ''}`;
     this.hs.textContent = `${vH.toFixed(1)} m/s`;
     const sea = p.radius + (p.seaLevel ?? 0);

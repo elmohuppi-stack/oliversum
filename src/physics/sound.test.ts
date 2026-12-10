@@ -60,4 +60,17 @@ describe('sound in the air', () => {
     expect(groundTemperature(duene)).toBe(200);
     expect(airTemperature(glut, 0)).toBe(500);
   });
+
+  it('is warmer at the equator than at the poles (0.6.65)', () => {
+    const p = home('kopernikus');
+    // the ground data is the mean over the planet: 45 degrees gives exactly that
+    expect(airTemperature(p, 0, 45)).toBeCloseTo(288, 0);
+    expect(airTemperature(p, 0, 0)).toBeCloseTo(296, 0);
+    expect(airTemperature(p, 0, 90)).toBeCloseTo(280, 0);
+    // the base lies at 15 degrees south: 20 C at sea level, 11 C on its hill at 135 m
+    expect(airTemperature(p, 0, -15) - 273.15).toBeCloseTo(20, 0);
+    expect(airTemperature(p, 135, -15) - 273.15).toBeCloseTo(11, 0);
+    // colder air is slower, so the Mach number rises towards the poles
+    expect(soundSpeed(p, 0, 90)).toBeLessThan(soundSpeed(p, 0, 0));
+  });
 });

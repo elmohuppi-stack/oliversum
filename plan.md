@@ -1,6 +1,6 @@
 # Oliversum – Plan
 
-Stand: 10. Dezember 2026 (**Version 0.6.64**; seit 0.6.60 mit dem alten Schild als Geländeprovinz, dem Höhen-Klick und den Wolken standardmäßig aus; Grünhafen hat jetzt 42 % Meer und 724-m-Gipfel ([13.31](#see), [13.33](#vulkane)); gebaut sind Wind, Atmosphären, Wolken, Temperatur je Körper, Klang, Jet-Windprofil, HUD – und seit 0.6.59 das **neue Kopernikus-System**: Sonne ×100, Bahnen ×4,642, Ringfels ×2, der Ozeanplanet Salzlauf mit Ringen und drei Monden, Dämmer rückwärts ([13.23](#stand), [13.24](#aussenguertel)). Alle Zahlen an einer Stelle: [das System in Zahlen](#zahlen).)
+Stand: 10. Dezember 2026 (**Version 0.6.65**; seit 0.6.60 mit dem alten Schild als Geländeprovinz, dem Höhen-Klick und den Wolken standardmäßig aus; Grünhafen hat jetzt 42 % Meer und 724-m-Gipfel ([13.31](#see), [13.33](#vulkane)); gebaut sind Wind, Atmosphären, Wolken, Temperatur je Körper, Klang, Jet-Windprofil, HUD – und seit 0.6.59 das **neue Kopernikus-System**: Sonne ×100, Bahnen ×4,642, Ringfels ×2, der Ozeanplanet Salzlauf mit Ringen und drei Monden, Dämmer rückwärts ([13.23](#stand), [13.24](#aussenguertel)). Alle Zahlen an einer Stelle: [das System in Zahlen](#zahlen).)
 
 ## Inhalt
 
@@ -20,7 +20,7 @@ Stand: 10. Dezember 2026 (**Version 0.6.64**; seit 0.6.60 mit dem alten Schild a
 - [11. Prüfen](#pruefen)
 - [12. Offene Fragen](#fragen)
 - [14. Weltenbau-Fahrplan](#fahrplan)
-- [13. Weltenbau: Gesetze dieses Universums](#weltenbau) · [Licht](#licht) · [Sonne](#sonne) · [Zeit](#zeit) · [Leben](#leben) · [Gesellschaft](#gesellschaft) · [Luft](#luft) · [Klima](#klima) · [Schwerluft](#schwerluft) · [Anfang](#anfang) · [Schwerluft im Universum](#schwerluftuniversum) · [Luft im Spiel](#luftspiel) · [Luftschichten](#luftschichten) · [Luftchemie](#luftchemie) · [Molekül](#luftmolekuel) · [Alter](#alter) · [Systemgeschichte](#systemgeschichte) · [Geologie](#geologie) · [Planetengeologie](#planetengeologie) · [Frostgrenze](#frostgrenze) · [Langzeit](#langzeit) · [Lebensbedingungen](#lebenbedingungen) · [Ökologie](#lebenoekologie) · [Sonnenantrieb](#sonneantrieb) · [Universum](#weltall) · [Stabilität](#stabilitaet) · [Stand](#stand) · [Außengürtel](#aussenguertel) · [Modellgrenze](#modellgrenze) · [Himmel](#himmel) · [Zeit](#zeit2) · [Zyklen](#zyklen) · [Nachbarschaft](#nachbarschaft) · [Prüfung](#pruefung) · [See](#see) · [Relief](#relief) · [Vulkane](#vulkane) · [Ringe aus Frost](#ringefrost)
+- [13. Weltenbau: Gesetze dieses Universums](#weltenbau) · [Licht](#licht) · [Sonne](#sonne) · [Zeit](#zeit) · [Leben](#leben) · [Gesellschaft](#gesellschaft) · [Luft](#luft) · [Klima](#klima) · [Schwerluft](#schwerluft) · [Anfang](#anfang) · [Schwerluft im Universum](#schwerluftuniversum) · [Luft im Spiel](#luftspiel) · [Luftschichten](#luftschichten) · [Luftchemie](#luftchemie) · [Molekül](#luftmolekuel) · [Alter](#alter) · [Systemgeschichte](#systemgeschichte) · [Geologie](#geologie) · [Planetengeologie](#planetengeologie) · [Frostgrenze](#frostgrenze) · [Langzeit](#langzeit) · [Lebensbedingungen](#lebenbedingungen) · [Ökologie](#lebenoekologie) · [Sonnenantrieb](#sonneantrieb) · [Universum](#weltall) · [Stabilität](#stabilitaet) · [Stand](#stand) · [Außengürtel](#aussenguertel) · [Modellgrenze](#modellgrenze) · [Himmel](#himmel) · [Zeit](#zeit2) · [Zyklen](#zyklen) · [Nachbarschaft](#nachbarschaft) · [Prüfung](#pruefung) · [See](#see) · [Relief](#relief) · [Vulkane](#vulkane) · [Ringe aus Frost](#ringefrost) · [Klima und Wetter](#klima)
 
 <a id="universum"></a>
 ## 0. Zuerst das Universum (Regel ab 8. Dezember 2026)
@@ -2159,3 +2159,38 @@ Bei 92–118 K verdampft nichts: Wassereis hat dort einen Dampfdruck von ~10⁻�
 **Drei Sätze fürs Spiel:** (1) Ringe und Monde **weiß und glänzend** zeichnen, nicht in Gesteinsfarben – der Reif ist das Sichtbare. (2) Die Deckschicht **wächst noch**: 10⁷ Jahre Ringalter sind ~6 cm. (3) Der Frost ist der einzige Ort, an dem man die Luft des Planeten *anfassen* kann, ohne zu landen – eine Probe von einem Ringteilchen verrät ihre Zusammensetzung.
 
 **Gebaut in 0.6.64:** Die Ringe haben eine **weiße Palette** (0xf2f6fa / 0xe2ebf2 / 0xcdd9e2, Schattierung 0,2 statt 0,25), und die **sechs Schäfermonde** – Hüter, Nuss, Treiber um Ringfels, Perle, Muschel, Schaum um Salzlauf – tragen einen neuen Parameter `frost` (0…1), der ihre Oberfläche zu 75–100 % mit Reif überzieht (0xeef4fa, mit leichter Variation, wo er dünn ist). Die Ringe sind damit weiß statt eisgrau, und die kleinen Monde glänzen wie die Brocken neben ihnen.
+
+<a id="klima"></a>
+### 13.35 Klima und Wetter: wie die Temperaturen entstanden – und was daraus fällt (10. Dezember 2026)
+
+Fragen des Spielers: *15 °C am Meer ist mir zu kalt, ich hätte lieber 20–25 °C. Wie hast du die Temperaturen überhaupt gerechnet? Wolken sind die größte Unsicherheit der Klimamodelle – brauchen wir einen Klimasimulator?*
+
+**Die Kette lief rückwärts – und das ist wichtig zu wissen.** 288 K waren die **Vorgabe** (erdähnlich), die Albedo 0,3 die Annahme, und daraus folgte die Sonne:
+
+> S = 4σT⁴/(1−A) → 2 229 W/m² → L = 6,35·10¹⁵ W.
+
+Es heißt also nicht „die Sonne gibt 2 229 W/m², deshalb wird es 288 K", sondern **„wir wollen 288 K, deshalb muss die Sonne 2 229 W/m² geben".** Das ist keine Schande – die Sonne ist ohnehin eine Anomalie –, aber es heißt: **die Albedo ist der freie Regler**, nicht die Temperatur.
+
+| Albedo | Gleichgewichtstemperatur |
+|---|---|
+| 0,25 | 295 K = **22 °C** (bei fast derselben Sonne: 2 290 W/m²) |
+| **0,30 (heute)** | **288 K = 15 °C** |
+| 0,35 | 281 K = 8 °C |
+
+**Der Fehler war die Breite.** Der Plan sagt seit 13.12 „Pol–Äquator 10–20 K", aber der Code hat die *Mitteltemperatur* überall angesetzt: Die Basis auf 15° Süd bekam 15 °C statt der tropischen 20 °C. **Gebaut in 0.6.65:** ein Breitenterm ±8 K (`latFactor`, 1 am Äquator, 0 bei 45°, −1 an den Polen):
+
+| Breite | 0° | **15° S (Basis)** | 45° | 90° |
+|---|---|---|---|---|
+| Temperatur | 296 K = **23 °C** | **293 K = 20 °C** | 288 K = 15 °C | 280 K = 7 °C |
+
+Damit ist der Wunsch erfüllt, **ohne** die globale Mitteltemperatur anzufassen. Und weil die Luft kälter ist, ist der Schall es auch: von 115 m/s am Äquator bis 109 m/s am Pol – das Mach steigt entsprechend.
+
+**Was vom Himmel fällt.** Die Luft liegt auf der Adiabate, ist also **neutral** – keine Labilität, keine CAPE, keine Gewitter ([13.12](#luftschichten)). Regen kommt deshalb nicht als Schauer, sondern als **Landregen** aus Schichtwolken, ausgelöst durch die Bänder und die Berge:
+
+- **Wasservorrat der Luft:** Sättigungsmischung 4,6 g/kg → **14 mm Wassersäule** (Erde: 25 mm). Weniger als auf der Erde, obwohl es wärmer ist – weil das Trägergas mit 222 u den Dampf *verdünnt*.
+- **Regen:** energiebegrenzt. Bei ~50 % latentem Anteil der 390 W/m² verdunsten 7,5 mm/Tag = **2,7 m/Jahr** (Erde: 1,0). Also **2,7-mal so viel Regen wie auf der Erde** – und das ist der Grund für die Wälder überall.
+- **Kreislauf:** 14 mm Vorrat bei 7,5 mm/Tag → das Wasser der Luft ist **nach zwei Tagen einmal herum** (Erde: neun). Die Luft ist also nicht nur ein Strom (13.4), sie ist ein *schneller* Strom.
+
+**Brauchen wir einen Klimasimulator? Nein – und die Regel der Enge sagt genau das.** Von allem, was in diesem Plan steckt, sind die Wolken das **lose** Ende: ihre Bedeckung ist eine Zahl (0,3 Albedo), die aus dem gewünschten Ergebnis zurückgerechnet wurde. Ein GCM würde dieses lose Ende mit enormem Aufwand *präziser schätzen* – und dabei weiterhin um Größenordnungen danebenliegen (das ist der Stand der echten Wissenschaft). **Ein Klimasimulator wäre der aufwendigste Weg, das Unsicherste zu raten.**
+
+Was dagegen *eng* ist, ist längst gerechnet: die **Energiebilanz** (eine Zeile), das **Breitenprofil** (jetzt im Code), die **Kondensationshöhen** (Adiabate + Siedepunkte, [13.12](#luftschichten)) und der **Regen** (Latentwärme, oben). Mehr braucht das Spiel nicht: Der Spieler soll das Wetter *erleben* (15–23 °C, Landregen, kein Donner), nicht eine Wetterkarte lesen.

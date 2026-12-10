@@ -2339,7 +2339,7 @@ async function start() {
     const windSpeed = windTmp.copy(ship.vel).sub(ship.airVel).length();
     // the temperature of the air the ship is in (9.12.2026, plan 13.12)
     const shipAlt = ship.pos.length() - planet.radius - (planet.seaLevel ?? 0);
-    const airT = planet.atmosphere && shipAlt <= planet.atmosphere.top ? airTemperature(planet, Math.max(0, shipAlt)) : null;
+    const airT = planet.atmosphere && shipAlt <= planet.atmosphere.top ? airTemperature(planet, Math.max(0, shipAlt), (Math.asin(Math.max(-1, Math.min(1, ship.pos.clone().normalize().y))) * 180) / Math.PI) : null;
     const shipDist = astro ? nearestCraft().d : 0;
     hud.setStatus([
       astro && shipDist === Infinity ? 'Kein Schiff in der Nähe' : astro ? `Schiff ${shipDist < 10000 ? `${shipDist.toFixed(0)} m` : `${(shipDist / 1000).toFixed(1)} km`}${shipDist <= ASTRONAUT.reach ? ` · ${keyName(b.board)} einsteigen` : ''}` : '',

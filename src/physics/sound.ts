@@ -22,22 +22,30 @@ export const CP = (4 * K_B) / (MOLECULE * U);
 export const groundTemperature = (p: PlanetDef) => p.atmosphere?.ground ?? T_GROUND;
 /** how fast the air of this body cools with height, K per metre (about 65 K/km on Grünhafen, 47 on Glutstein) */
 export const lapseOf = (p: PlanetDef) => p.g / CP;
-/** the temperature of the air at a height over sea level, K */
-export const airTemperature = (p: PlanetDef, altitude: number) =>
-  Math.max(T_LID, groundTemperature(p) - lapseOf(p) * Math.max(0, altitude));
+/** how much warmer the equator is than the mean, K: plan 13.12 has 10-20 K from pole to equator */
+export const LAT_BIAS = 8;
+/** +1 at the equator, 0 at 45 degrees, -1 at the poles */
+export const latFactor = (latDeg: number) => 1 - (2 * Math.min(90, Math.abs(latDeg))) / 90;
+/**
+ * the temperature of the air at a height over sea level, K, for a place at this latitude (0.6.65): the
+ * ground data is the MEAN over the planet, and the angle of the sun makes the equator warmer and the
+ * poles colder. The default latitude 45 gives the mean, so callers without a position keep their number.
+ */
+export const airTemperature = (p: PlanetDef, altitude: number, latDeg = 45) =>
+  Math.max(T_LID, groundTemperature(p) + LAT_BIAS * latFactor(latDeg) - lapseOf(p) * Math.max(0, altitude));
 
 /** the speed of sound at the ground of Grünhafen, m/s: about 116 - the molecule's mass, not the size, sets it */
 export const SOUND_GROUND = Math.sqrt((GAMMA * K_B * T_GROUND) / (MOLECULE * U));
 
 /** the speed of sound in the air at a height over sea level, m/s; 0 where there is no air */
-export function soundSpeed(p: PlanetDef, altitude: number): number {
+export function soundSpeed(p: PlanetDef, altitude: number, latDeg = 45): number {
   const a = p.atmosphere;
   if (!a || altitude > a.top) return 0;
-  return SOUND_GROUND * Math.sqrt(airTemperature(p, altitude) / T_GROUND);
+  return SOUND_GROUND * Math.sqrt(airTemperature(p, altitude, latDeg) / T_GROUND);
 }
 
 /** the Mach number of a speed in that air; 0 where there is no air */
-export const machOf = (p: PlanetDef, altitude: number, speed: number): number => {
-  const c = soundSpeed(p, altitude);
+export const machOf = (p: PlanetDef, altitude: number, speed: number, latDeg = 45): number => {
+  const c = soundSpeed(p, altitude, latDeg);
   return c > 0 ? speed / c : 0;
 };
