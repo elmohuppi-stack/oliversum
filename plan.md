@@ -2048,4 +2048,13 @@ Frage des Spielers: *Gibt es überhaupt Stellen tiefer als 200 m – oder ist da
 
 > Die Kultur am Meer wird also **nicht kleiner, sondern handwerklicher**: keine Fernhändler mit großen Schiffen, sondern Müller, Fischer, Salzleute und Slip-Meister. Und der alte Satz aus [13.5](#gesellschaft) bleibt wahr, nur anders begründet: **der Ort am Wasser ist der älteste**, weil die Flut zweimal alle zehn Minuten etwas zu tun gibt.
 
-**Zwei Dinge für den nächsten Bau** (in 0.6.59 noch nicht drin): Der entschiedene Wasseranteil **`landBias` −0,08 fehlt in den Daten** – gebaut sind 22 % Meer, entschieden waren 42 %. Und die Tiefen messe ich mit, sobald das drin ist (dann 260 m statt 201 m; die Aussage „kein dunkles Wasser“ bleibt).
+**Zwei Dinge für den nächsten Bau** (in 0.6.59 noch nicht drin): Der entschiedene Wasseranteil **`landBias` −0,08 fehlt in den Daten** – gebaut sind 22 % Meer, entschieden waren 42 %.
+
+**Und was mehr Wasser wirklich kostet – nachgemessen** (Korrektur eines Satzes, der hier zuerst falsch stand: „es kostet Tiefe“ war das Gegenteil der Wahrheit):
+
+| | Landeplatz | tiefste Stelle | höchster Gipfel | Spanne |
+|---|---|---|---|---|
+| 22 % Meer (`landBias` 0,12, gebaut) | 126 m | 201 m | 619 m | 820 m |
+| **42 % Meer** (`landBias` −0,08, entschieden) | **135 m** | **260 m** | **560 m** | 820 m |
+
+`landBias` verschiebt das *ganze* Gelände nach unten, es staucht es nicht: die **Spanne bleibt 820 m**, die See wird **tiefer** (201 → 260 m), die Gipfel **niedriger** (619 → 560 m), und der Landeplatz **steigt** leicht (126 → 135 m) – die Basis bekommt also *mehr* Abstand zur 26-m-Flut, nicht weniger. **Es kostet Landfläche (78 % → 58 %), nicht Tiefe.** Und es paßt besser zum Plan: die „135 m“ der Basis und die 42 % stammen aus derselben Variante.
