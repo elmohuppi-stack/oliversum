@@ -20,7 +20,7 @@ Stand: 9. Dezember 2026 (Version 0.6.58; gebaut sind Wind, Atmosphären, Wolken,
 - [11. Prüfen](#pruefen)
 - [12. Offene Fragen](#fragen)
 - [14. Weltenbau-Fahrplan](#fahrplan)
-- [13. Weltenbau: Gesetze dieses Universums](#weltenbau) · [Licht](#licht) · [Sonne](#sonne) · [Zeit](#zeit) · [Leben](#leben) · [Gesellschaft](#gesellschaft) · [Luft](#luft) · [Klima](#klima) · [Schwerluft](#schwerluft) · [Anfang](#anfang) · [Schwerluft im Universum](#schwerluftuniversum) · [Luft im Spiel](#luftspiel) · [Luftschichten](#luftschichten) · [Luftchemie](#luftchemie) · [Molekül](#luftmolekuel) · [Alter](#alter) · [Systemgeschichte](#systemgeschichte) · [Geologie](#geologie) · [Planetengeologie](#planetengeologie) · [Frostgrenze](#frostgrenze) · [Langzeit](#langzeit) · [Lebensbedingungen](#lebenbedingungen) · [Ökologie](#lebenoekologie) · [Sonnenantrieb](#sonneantrieb) · [Universum](#weltall) · [Stabilität](#stabilitaet) · [Stand](#stand)
+- [13. Weltenbau: Gesetze dieses Universums](#weltenbau) · [Licht](#licht) · [Sonne](#sonne) · [Zeit](#zeit) · [Leben](#leben) · [Gesellschaft](#gesellschaft) · [Luft](#luft) · [Klima](#klima) · [Schwerluft](#schwerluft) · [Anfang](#anfang) · [Schwerluft im Universum](#schwerluftuniversum) · [Luft im Spiel](#luftspiel) · [Luftschichten](#luftschichten) · [Luftchemie](#luftchemie) · [Molekül](#luftmolekuel) · [Alter](#alter) · [Systemgeschichte](#systemgeschichte) · [Geologie](#geologie) · [Planetengeologie](#planetengeologie) · [Frostgrenze](#frostgrenze) · [Langzeit](#langzeit) · [Lebensbedingungen](#lebenbedingungen) · [Ökologie](#lebenoekologie) · [Sonnenantrieb](#sonneantrieb) · [Universum](#weltall) · [Stabilität](#stabilitaet) · [Stand](#stand) · [Außengürtel](#aussenguertel)
 
 <a id="universum"></a>
 ## 0. Zuerst das Universum (Regel ab 8. Dezember 2026)
@@ -1794,4 +1794,60 @@ Der lange Lauf bei 5,99 Mio km (10⁴ Umläufe, 1,27·10⁸ Schritte) bestätigt
 - **Frage 55 (c):** Mit c = 300 km/s ist die Energie der Sonne kategorisch unmöglich (944 000 % der Masse); mit c = 3·10⁸ wird daraus ein Wirkungsgrad von 0,26 %, der Wind thermisch, α normal. **Empfehlung: echtes c.**
 - **Frage 56:** Was setzt die 0,26 % um? (Akkretion schafft 5,7 %.)
 - **Frage 58:** Der Wasserplanet steht bei **5,99 Mio km** (Δ 5,3 R_H, 44-Stunden-Jahr); offen ist, ob er einen **Mond** bekommt.
-- **Für 0.6.59 fehlen:** Sonne ×100 (Masse, Radius 24,4 km, L 6,35·10¹⁵ W), Bahnen ×4,642, Ringfels ×2, Wasserplanet (1,185·10¹⁶ kg, `a` 5,99·10⁶ m, 3 bar, Ringe 3,6–6,2 R, Monde Perle / Muschel / Schaum) – dazu die Randkorrekturen (Glutsteins `top`, Dämmers Bahn, der Gürtel), `check.test`, die Plan-Tabellen und ein neuer Schnappschuss.
+- **Für 0.6.59 fehlen:** Sonne ×100 (Masse, Radius 24,4 km, L 6,35·10¹⁵ W), Bahnen ×4,642, Ringfels ×2, Wasserplanet (1,185·10¹⁶ kg, `a` 5,99·10⁶ m, 3 bar, Ringe 3,6–6,2 R mit Lücke bei 5,2–5,45 R, Monde Perle / Muschel / Schaum), der äußere Gürtel – und **Dämmer auf i = π** (vorwärts wird sie ausgeworfen) – dazu die Randkorrekturen (Glutsteins `top`, Dämmers Bahn, der Gürtel), `check.test`, die Plan-Tabellen und ein neuer Schnappschuss.
+
+<a id="aussenguertel"></a>
+### 13.24 Der Außengürtel, die Oortsche Wolke – und der Abschluss des Systems (10. Dezember 2026)
+
+**Warum ein Gürtel folgt.** Der Wasserplanet ist der letzte große Körper; draußen können nur Kleinkörper stehen, und ihre Bahnen ordnen sich nach *seinen* Resonanzen. Die Leiter (Bahn / × Wasserplanetenbahn / Jahr):
+
+| Resonanz | Bahn | × Wasserplanetenbahn | Jahr |
+|---|---|---|---|
+| 3:2 | 7 849 km | 1,31 | 66,2 h |
+| 5:3 | 8 420 | 1,41 | 73,6 |
+| 7:4 | 8 699 | 1,45 | 77,3 |
+| 2:1 | 9 509 | 1,59 | 88,3 |
+| 5:2 | 11 034 | 1,84 | 110 |
+| 3:1 | 12 460 | 2,08 | 132 |
+
+**Die Verhältnisse sind die des Kuipergürtels** – zwangsläufig, es ist Geometrie: Pluto läuft bei 1,31 Neptunbahnen, der klassische Gürtel bei 1,30–1,60, die Twotinos bei 1,59.
+
+**Aber die Hill-Skala ist enger.** m/M = 2,35·10⁻³ (Neptun: 5,1·10⁻⁵), also liegen die Resonanzen bei nur **2,9 mutual Hill-Radien** (Pluto–Neptun: ~10). Folge: der Gürtel ist **stark gemeißelt** – n-Körper-Prüfung mit sechs Planeten und Testkörpern (900 Umläufe, zwei Schrittweiten, konvergiert auf 10⁻⁷):
+
+| Zone | Ergebnis |
+|---|---|
+| 7,0–7,5 Mio km (innerhalb der 3:2) | **ausgeworfen** (e bis 2 558) |
+| 3:2 genau / +5 % | e 0,11 / **0,92** – grenzwertig bis chaotisch |
+| 5:3 genau | **ruhig** (e 0,065) |
+| 7:4 genau | **ausgeworfen** |
+| 2:1 genau / +5 % | ruhig (e 0,09 / 0,06) |
+| 5:2, 3:1 und die Zwischenräume | **ruhig** (e ≤ 0,06) |
+| 8,5–12,5 Mio (900 Umläufe = 14,6 Jahre, beide Schrittweiten) | ruhig, e ≤ 0,18; Maximum bei der 2:1 |
+| dieselben Bahnen über 3 000 Umläufe (45,5 Jahre) | **innen chaotisch bis ausgeworfen** (7,5–10 Mio), außen e 0,10–0,16 – *welche* Körper fliegen, hängt an der Schrittweise (siehe unten) |
+
+> **Der Gürtel ist innen „heiß" und außen „kalt":** bis ~1,6 Wasserplanetenbahnen überlappen sich die Resonanzen, die Bahnen werden exzentrisch oder die Körper fliegen hinaus; jenseits der 2:1 (9,5 Mio km) ist alles ruhig.
+
+**Die Zwergplaneten.** In diesem Universum ist „rund" viel kleiner: mit G ×1000 wird ein Körper schon bei **~10 km** hydrostatisch (Erde: 400 km) – und ist dann 4·10¹⁵ kg schwer, fast ein Grünhafen. **Ein schwerer Gürtelkörper ist deshalb nur *in* einer Resonanz sicher.**
+
+| Name | Bahn | Radius | Vorbild |
+|---|---|---|---|
+| **Scherbe** | 3:2 (7 849 km), e 0,15 | 4 km | Pluto – der Plutino, mit einem eigenen kleinen Mond |
+| **Krümel** | 2:1 (9 509 km) | 1,5 km | der kleinste, ein Twotino |
+| **Flocke** | klassisch, 10 600 km | 3 km, länglich, 4-h-Rotation | Haumea |
+| **Scholle** | gestreut, 16 000 km | 5 km | Eris – der größte, eisig, weit draußen |
+
+**Die Oortsche Wolke – und wie man sie *nicht* simuliert.** Die nächsten Sterne stehen bei 10⁴–10⁵ × der Wasserplanetenbahn, also bei **4,8·10⁹ bis 4,8·10¹⁰ m**. Der Hill-Radius der Sonne gegen einen gleich schweren Nachbarn ist 0,69 × der Abstand; die Wolke reicht damit bis ~0,3–0,7 des Sternabstands, und ihre Bahnen dauern **11 bis 200 Jahre** (bei uns 10⁴–10⁵ – hier ist alles kleiner). Sie ist **nicht isoliert**: der nächste Stern ist weniger als 1,5 Hill-Radien entfernt.
+
+- **Wie man sie simulieren würde:** nicht als N-Körper. ~10¹¹ Testteilchen, eine *gemittelte* galaktische Gezeitenstörung und zufällige Sternbegegnungen (Monte-Carlo, Levison–Duncan). Hier kommt die Nachbarschaft hinzu: die Wolke wird von den *Sternen* regiert, nicht von der Sonne.
+- **Warum es nicht nötig ist:** dort ändert sich in einem Jahrhundert nichts, und für das Spiel ist sie Kulisse.
+
+**Der Abschluss des Systems.** Damit ist Kopernikus im Großen fertig: Sonne, fünf Planeten, ein Wasserplanet mit Ringen und drei Monden, Kiesel und der Wanderer, der innere Gürtel, der äußere Gürtel mit vier Zwergplaneten und die Oortsche Wolke. Was bleibt, ist Prüfarbeit:
+
+| Prüfung | Ergebnis |
+|---|---|
+| **System um Ringfels** | Hüter, Nuss, Treiber halten (e ≤ 0,003). **Dämmer vorwärts bei 0,62 r_H wird ausgeworfen** (a → −1,3 km, e 7 450); **rückwärts hält sie** (nach 30 Umläufen a 138,5 statt 146,5 km, e 0,13). Sie muss also rückwärts laufen – wie Kiesel. |
+| **Monde des Wasserplaneten** | Perle, Muschel, Schaum halten (e ≤ 0,03 über 200 Umläufe des äußersten). |
+| **Ringe** | 16 Testteilchen über 2 000 Umläufe (103 Tage) halten (e ≤ 0,028); die stärkste Anregung sitzt bei **5,33 R** – die 2:1-Resonanz mit Perle (62,2 km), also **die Stelle der Lücke**. Ein echter Ring braucht Stöße, Eigengravitation und Gasreibung – ein anderes Werkzeug. |
+| **Ganzes System** | Der 10⁴-Lauf (13.23) und der Gürtellauf oben; mehr gibt diese Methode nicht her. |
+
+**Wie weit die Simulation trägt.** 900 Umläufe sind 14,6 Jahre, 3 000 sind 45,5 – gegen 4,6 Mrd Jahre nichts. Und die *einzelnen* Schicksale sind nicht belastbar: bei dt = 25 s und dt = 11,1 s fliegen **verschiedene** Testkörper hinaus, und sobald einer einem Planeten nahe kommt, steigt der Energie-Irrtum auf 10⁻⁴–10⁻³. Belastbar ist die **Statistik**: innen heiß, außen kalt. Wer die Ejektionen selbst prüfen will, braucht einen adaptiven Schritt oder eine regulierte Integrationsmethode – und für die 4,6 Mrd Jahre ohnehin einen anderen Ansatz (secular/averaged).
