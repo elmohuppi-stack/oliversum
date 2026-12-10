@@ -20,7 +20,7 @@ Stand: 10. Dezember 2026 (**Version 0.6.62**; seit 0.6.60 mit dem alten Schild a
 - [11. Prüfen](#pruefen)
 - [12. Offene Fragen](#fragen)
 - [14. Weltenbau-Fahrplan](#fahrplan)
-- [13. Weltenbau: Gesetze dieses Universums](#weltenbau) · [Licht](#licht) · [Sonne](#sonne) · [Zeit](#zeit) · [Leben](#leben) · [Gesellschaft](#gesellschaft) · [Luft](#luft) · [Klima](#klima) · [Schwerluft](#schwerluft) · [Anfang](#anfang) · [Schwerluft im Universum](#schwerluftuniversum) · [Luft im Spiel](#luftspiel) · [Luftschichten](#luftschichten) · [Luftchemie](#luftchemie) · [Molekül](#luftmolekuel) · [Alter](#alter) · [Systemgeschichte](#systemgeschichte) · [Geologie](#geologie) · [Planetengeologie](#planetengeologie) · [Frostgrenze](#frostgrenze) · [Langzeit](#langzeit) · [Lebensbedingungen](#lebenbedingungen) · [Ökologie](#lebenoekologie) · [Sonnenantrieb](#sonneantrieb) · [Universum](#weltall) · [Stabilität](#stabilitaet) · [Stand](#stand) · [Außengürtel](#aussenguertel) · [Modellgrenze](#modellgrenze) · [Himmel](#himmel) · [Zeit](#zeit2) · [Zyklen](#zyklen) · [Nachbarschaft](#nachbarschaft) · [Prüfung](#pruefung) · [See](#see) · [Relief](#relief) · [Vulkane](#vulkane)
+- [13. Weltenbau: Gesetze dieses Universums](#weltenbau) · [Licht](#licht) · [Sonne](#sonne) · [Zeit](#zeit) · [Leben](#leben) · [Gesellschaft](#gesellschaft) · [Luft](#luft) · [Klima](#klima) · [Schwerluft](#schwerluft) · [Anfang](#anfang) · [Schwerluft im Universum](#schwerluftuniversum) · [Luft im Spiel](#luftspiel) · [Luftschichten](#luftschichten) · [Luftchemie](#luftchemie) · [Molekül](#luftmolekuel) · [Alter](#alter) · [Systemgeschichte](#systemgeschichte) · [Geologie](#geologie) · [Planetengeologie](#planetengeologie) · [Frostgrenze](#frostgrenze) · [Langzeit](#langzeit) · [Lebensbedingungen](#lebenbedingungen) · [Ökologie](#lebenoekologie) · [Sonnenantrieb](#sonneantrieb) · [Universum](#weltall) · [Stabilität](#stabilitaet) · [Stand](#stand) · [Außengürtel](#aussenguertel) · [Modellgrenze](#modellgrenze) · [Himmel](#himmel) · [Zeit](#zeit2) · [Zyklen](#zyklen) · [Nachbarschaft](#nachbarschaft) · [Prüfung](#pruefung) · [See](#see) · [Relief](#relief) · [Vulkane](#vulkane) · [Ringe aus Frost](#ringefrost)
 
 <a id="universum"></a>
 ## 0. Zuerst das Universum (Regel ab 8. Dezember 2026)
@@ -2134,3 +2134,26 @@ Zwei Fragen des Spielers, beide gerechnet.
 **Gebaut in 0.6.60:** ein neuer Parameter `shield` (0–1) im `erde`-Archetyp. Wo er wirkt, wird das Gelände zu einer glatten, niedrigen, kraterübersäten Hochebene (5 Einschlagbecken, dunkler Farbton, keine Ketten) – **5 % der Oberfläche** bei einer Kappe von 0,24–0,34 rad. Platz und Größe kommen aus dem Seed, nur die Stärke ist ein Parameter: so bekommt auch ein generierter Planet seinen Schild. Grünhafen: `shield` 0,9.
 
 **Später (notiert am 10. Dezember 2026, Wunsch des Spielers):** statt *einer* Kappe je Planet **mehrere, unterschiedlich alte Schilde** – und an ihrem Rand sichtbar, wo die junge Lava darüberläuft. Das wäre die nächste Stufe der Provinz: nicht ein Fleck, sondern eine **Geschichte in Schichten**, an der man das Alter am Rand abliest.
+
+<a id="ringefrost"></a>
+### 13.34 Salzlaufs Ringe: aus Gestein, mit Frost aus der Luft (10. Dezember 2026)
+
+Frage des Spielers: *Der Planet ist warm und strahlt IR ins All – verdampft das die Ringe? Und könnte der Ring aus Fluorkohlenstoffen bestehen, wo die Luft doch voll davon ist?* Die erste Sorge löst sich auf, die zweite ist besser als gedacht.
+
+**Die Ringe sind kalt, nicht warm.** Die 275 K gelten an der *Oberfläche*; die Strahlung fällt mit 1/d²:
+
+| Ort | Abstand | vom Planeten | + Sonne | Teilchentemperatur |
+|---|---|---|---|---|
+| Innenrand (3,6 R) | 42,7 km | 25,1 W/m² | 39,2 W/m² | **115 K** |
+| Mitte | 60,0 km | 12,7 | 26,8 | **104 K** |
+| Außenrand (6,2 R) | 73,6 km | 8,4 | 22,5 | **100 K** |
+| Perle (Mond) | 39,2 km | 29,7 | 43,8 | **118 K** |
+| Schaum (Mond) | 142 km | 2,3 | 16,4 | **92 K** |
+
+Bei 92–118 K verdampft nichts: Wassereis hat dort einen Dampfdruck von ~10⁻¹³ Pa (es schmilzt erst bei 273 K), **C₄F₁₀ erstarrt bei ~200 K und C₃F₈ bei ~150 K** – beide sind längst fest, und Gestein ohnehin. Die Ringe sind nicht in Gefahr, sie sind kälter als die Antarktis.
+
+**Aber die Luft kommt ins Spiel – als Frost.** Salzlaufs Luft ist jung (10⁶–10⁷ Jahre, [13.23](#stand)) und entweicht mit 0,4–4,5 kg/s. Was davon auf die Ringe trifft (bei 1 % Trefferquote), gefriert dort sofort: **~6 mm Frost je Million Jahre** über die 11 300 km² Ringfläche. Die Ringe sind damit **mit der Luft des Planeten überzogen** – in diesem Universum das Gegenstück zu Ios SO₂-Frost: „Eis" ist hier nicht Wasser, sondern **Perfluorkohlenstoff**.
+
+**Der Ring selbst** ist Gestein und Wassereis aus einem zerbrochenen Mond (bei 100 K bleibt Wassereis stabil – nur an der Oberfläche des Planeten hätte es keine Chance). Weil der Reif weiß ist, sind Salzlaufs Ringe **hell** wie die des Saturn, nicht dunkelstaubig.
+
+**Drei Sätze fürs Spiel:** (1) Ringe und Monde **weiß und glänzend** zeichnen, nicht in Gesteinsfarben – der Reif ist das Sichtbare. (2) Die Deckschicht **wächst noch**: 10⁷ Jahre Ringalter sind ~6 cm. (3) Der Frost ist der einzige Ort, an dem man die Luft des Planeten *anfassen* kann, ohne zu landen – eine Probe von einem Ringteilchen verrät ihre Zusammensetzung.
