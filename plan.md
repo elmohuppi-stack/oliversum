@@ -1739,3 +1739,20 @@ Merksatz: **SOI und Hill-Radius sind fast dasselbe** (Verhältnis 0,7–1,25). D
 **Und der Auswurf geht nicht – der Spieler hat recht.** Ein Auswurf, der gebunden bleibt, bildet eine Scheibe in der **Äquatorebene** des Planeten (der Drehimpuls der Trümmer ist der des Planeten). Grünhafens Äquator steht **22,5° gegen die Ekliptik**; ein Auswurfmond müsste also 22,5° *schief* laufen. Kiesel läuft aber **in der Ekliptik** (1,5–3,5°, wie die Planeten) – also 22,5° *neben* der Erwartung. Dazu kommt: ein Auswurf wäre **vorwärts** (die Scheibe dreht mit dem Planeten), Kiesel ist **rückwärts**. **Zwei unabhängige Argumente, also: kein Auswurf.** [13.16](#systemgeschichte) hatte recht, meine Auswurf-Idee von vorhin war falsch und ist hiermit zurückgezogen. (Beim echten Mond ist es anders: *der* läuft heute 5° zur Ekliptik, weil er über Milliarden Jahre durch die Gezeiten dorthin gewandert ist – Kiesel ist dafür zu jung, unter 1 Mio Jahre.)
 
 **Was übrig bleibt:** ein **co-orbitaler Körper** (Hufeisen- oder Trojaner-Bahn um Grünhafen, also fast dieselbe Geschwindigkeit), eisig aus dem Gürtel, der bei einer *langsamen, engen* Begegnung eingefangen wurde – rückwärts, wie es für 0,841 r_H nötig ist (eine enge Begegnung kann die Richtung umkehren). Damit stimmt alles: Ekliptik, Eis, Rückwärtsbahn, jung, und die Sonnenmasse spielt keine Rolle mehr, weil die Relativgeschwindigkeit fast null ist.
+
+**Nachtrag 3: Kann man Kiesels Bahn leicht stabil machen? (Frage des Spielers, 9. Dezember 2026).** Geprüft, mit dem Attraktor a_sync = (G·M·P²/4π²)^⅓ der Gezeitenregel aus [13.8](#schwerluft):
+
+| Drehung Grünhafens | Attraktor | Kiesel bei 29,3 km |
+|---|---|---|
+| **30 min (heute)** | **31,9 km** | innen → **fällt** |
+| 25 min | 28,3 km | außen → **steigt** |
+| 20 min | 24,3 km | außen → **steigt** |
+| 12 min | 17,3 km | außen → **steigt** |
+
+Die **Schwelle liegt bei 26,4 min**: dann liegt der Attraktor genau auf Kiesels Bahn. Mit 25 oder 20 Minuten Drehung hört er also auf zu fallen – **aber er wird nicht stabil**: Kiesel sitzt bei 0,84 Hill-Radien, und die Grenze für rückläufige Monde liegt bei **0,85 r_H = 29,7 km**. Er ist also *schon am Rand*; jedes Steigen strippt ihn. Bei 2 cm/a (die Rate aus [13.14](#alter)) wären die 350 m bis zum Rand in **17 500 Jahren** erreicht – **sein Leben würde kürzer, nicht länger** (heute: 1–10 Mio Jahre bis zum Sturz).
+
+**Näher heran** hilft auch nicht: dann liegt er *innerhalb* des Attraktors und fällt nur schneller. **Weiter weg** geht nicht: jenseits von 29,7 km strippt ihn die Sonne. Bei 0,84 r_H ist ein gleichsinnig laufender Mond also **grundsätzlich** entweder fallend oder fliegend.
+
+**Eine wirklich stabile Bahn** gäbe es nur mit **beidem**: innerhalb von 0,5 r_H (17,4 km, wo auch vorwärts laufende Monde von der Sonne ungestört bleiben) **und** außerhalb des Attraktors – das verlangt eine Drehung **unter 12,1 Minuten**. Dann wäre der Tag **10 statt 19,9 Minuten**, und Kiesel müsste bei 16–17 km kreisen, nicht bei 29,3. Das ist keine leichte Änderung, sondern eine andere Welt.
+
+**Fazit:** Die heutige Anlage ist nicht gewählt, sondern **erzwungen** – bei 30 Minuten Drehung und einer Bahn bei 0,84 r_H ist „vorübergehend und fallend" die *einzige* Möglichkeit. Das ist die gute Nachricht: [13.14](#alter) und [13.16](#systemgeschichte) beschreiben keine Willkür, sondern eine Folge der Drehung.
