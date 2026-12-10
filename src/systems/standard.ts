@@ -164,8 +164,8 @@ function ringfels(): BodyData[] {
   });
   return [
     {
-      // 10.12.2026 (0.6.59): twice the mass - radius x2^(1/3) = 1.26 at the same density, so the surface gravity
-      // stays 5 m/s2 and the Hill radius grows to 237 km (Dämmer moves from 0.78 to 0.51 of it, plan 13.23).
+      // 10.12.2026 (0.6.59): radius x1.26 at the same surface gravity of 5 m/s2, so the mass grows x1.59 (4.09e15 kg,
+      // 2 422 kg/m3, not "twice") and the Hill radius to 220 km; Dämmer sits at 0.666 of it (plan 13.23, 13.24).
       id: 'ring', name: 'Ringfels', kind: 'Ringplanet', type: 'hochland', seed: 70, radius: 3024, g: 5,
       orbit: { a: 300000 * SUN_F, phase: HOME_PHASE + 2.2 }, seaLevel: null, base: false, station: true, params: {}, atmosphere: null,
       day: atKopernikus(40 * 60), tilt: RING_TILT, tiltDir: RING_TILT_DIR,
