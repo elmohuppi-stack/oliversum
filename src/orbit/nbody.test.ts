@@ -43,4 +43,18 @@ describe('n-body lab', () => {
     expect(Math.max(...real.maxE)).toBeGreaterThan(1); // ... so the break-up at 3.5 is real
     expect(Math.max(...light.maxE)).toBeLessThan(0.15); // and the light system stays calm on the tight orbits
   });
+  it('long run with the recommended Ringfels x2 (STAB=1, or STAB=<orbits>)', () => {
+    const n = process.env.STAB;
+    if (!n) return;
+    const orbits = Number(n) > 1 ? Number(n) : 10000;
+    const sun = 5.034e16 * 50;
+    const a = [44000, 102577, 214900, 361500, 732000].map((x) => x * 50 ** (1 / 3));
+    const planets: Planet[] = a.map((x, i) => ({ name: name[i], mass: i === 4 ? mass[i] * 2 : mass[i], a: x, phase: i * 1.3, inc: i * 0.01 }));
+    const t0 = Date.now();
+    const r = run(sun, planets, { orbits, sampleEvery: Math.max(1, orbits / 20), threshold: 0.1 });
+    console.log(`STAB ${orbits} Umlaeufe, ${r.steps.toExponential(2)} Schritte, ${((Date.now() - t0) / 1000).toFixed(0)} s`);
+    for (const t of r.trace) console.log(`  ${String(t.orbit).padStart(8)}: ${t.e.map((x) => x.toFixed(4)).join(' ')}`);
+    console.log('maxE', r.maxE.map((x) => x.toFixed(4)).join(' '), '| cross', JSON.stringify(r.crossAt), '| Energie', r.energyDrift.toExponential(1));
+    expect(Math.max(...r.maxE)).toBeLessThan(0.1);
+  }, 3_600_000);
 });
