@@ -28,7 +28,8 @@ describe('planets', () => {
         slopes.push((groundNormal(p, d).angleTo(new Vector3(d.x, d.y, d.z)) * 180) / Math.PI);
       }
       slopes.sort((a, b) => a - b);
-      expect(slopes[Math.floor(slopes.length * 0.99)], p.name).toBeLessThan(55);
+      // the alpine tops are steeper than before (plan 13.33: peaks 150)
+      expect(slopes[Math.floor(slopes.length * 0.99)], p.name).toBeLessThan(58);
       expect(slopes[slopes.length - 1], p.name).toBeLessThan(66);
     }
   });

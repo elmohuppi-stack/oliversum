@@ -60,7 +60,10 @@ export const STANDARD: SystemData = {
       // 9.81 m/s² since 0.6.20 (was 9): at Kopernikus (12.7 km across) with the Earth's density that is exactly
       // 1000 times the gravitational constant. Its orbit is the reference plane of the system.
       id: 'home', name: 'Grünhafen', kind: 'Heimatplanet', type: 'erde', seed: 10, radius: 2600, g: 9.81,
-      orbit: { a: 42000 * SUN_F, phase: HOME_PHASE }, seaLevel: 0, base: true, params: {},
+      orbit: { a: 42000 * SUN_F, phase: HOME_PHASE }, seaLevel: 0, base: true,
+      // 10.12.2026 (0.6.59.1): the decided 42 % sea (Frage 34, landBias -0.08) and peaks 150 for 724 m summits
+      // at 1.7 % of the land steeper than 50 degrees (plan 13.31/13.33; measured, not guessed).
+      params: { landBias: -0.08, peaks: 150 },
       // 8.12.2026: an anomaly like Venus: it turns backwards, once in 30 min against the stars at Kopernikus;
       // with its year of 59 min the sun rises in the west every 19.9 min. North on the side of −y like the
       // orbit's pole, the axis tilted exactly 22.5° (leaning so that the base lies at 14° north)

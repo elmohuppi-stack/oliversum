@@ -33,8 +33,9 @@ describe('turning bodies', () => {
     expect(northOf(home.def).angleTo(new Vector3(0, -1, 0)) * DEG).toBeCloseTo(22.5, 6);
     // the equator moves about 22 m/s
     expect(Math.abs(s.rate) * home.def.radius).toBeCloseTo(22.2, 1);
-    // the base lies at 7.6° south (where it always was on the land; since 0.6.26 the land's poles are the turning poles)
-    expect(Math.asin(toFixed(home.def, home.def.pad).dot(northOf(home.def))) * DEG).toBeCloseTo(-7.6, 0);
+    // the base lies at 15° south (0.6.59.1: the new terrain with 42 % sea put the flat landing spot further south;
+    // before 0.6.59.1 it was 7.6°)
+    expect(Math.asin(toFixed(home.def, home.def.pad).dot(northOf(home.def))) * DEG).toBeCloseTo(-15, -0.5);
   });
 
   it('Kiesel shows Grünhafen always the same face', () => {

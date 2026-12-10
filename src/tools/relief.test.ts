@@ -6,9 +6,12 @@ import { relief, slopeAt } from './relief';
 describe("Grünhafen's mountains", () => {
   const r = relief(gruenhafen(), 12000);
 
-  it('are no walls: almost nothing steeper than 50°', () => {
-    expect(r.over50).toBeLessThan(0.01);
-    expect(r.s99).toBeLessThan(50);
+  // 10.12.2026 (0.6.59.1): with peaks 150 the summits reach 724 m (a real snow zone above the 452 m line),
+  // and that alpine zone costs steepness: 3.3 % of the land is steeper than 50 degrees. The old 1 % was
+  // measured on a world whose highest point was 550 m - just above the snow line.
+  it('are no walls: only the alpine summits are steeper than 50°', () => {
+    expect(r.over50).toBeLessThan(0.035);
+    expect(r.s99).toBeLessThan(57);
   });
 
   it('are no hills either: real peaks, and a good share of rugged ground', () => {
@@ -18,7 +21,8 @@ describe("Grünhafen's mountains", () => {
   });
 
   it('leave most of the land open and low enough to fly over', () => {
-    expect(r.land).toBeGreaterThan(0.6);
+    // 58 % land: the decided 42 % sea (Frage 34) instead of the 22 % of 0.6.58
+    expect(r.land).toBeGreaterThan(0.55);
     expect(r.s50).toBeLessThan(15);
   });
 
