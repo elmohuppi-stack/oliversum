@@ -1871,16 +1871,25 @@ Das ist kein Schmuck, sondern ein **Uhrwerk am Himmel**: Wer die Schatten breite
 **Was das Spiel daraus macht.** (1) Die Sonne kleiner zeichnen – beim Blick von Salzlauf ist sie ein gewöhnlicher Stern, kein glühender Riese; die *Farbe* bleibt das Linienspektrum. (2) Die Planeten als kleine Scheiben mit **Phase** zeichnen (heute sind sie Marken); das ist der billigste Lockruf, den das Spiel haben kann. (3) Der **Kiesel-Schatten** ist ein Ereignis, das man verpassen kann – ein guter erster Anlass, auf den Himmel zu schauen. (4) Das Gürtelband bleibt, aber es ist Staub: es muß nicht aus den Brocken entstehen, sondern darf als Leuchten gezeichnet werden. (5) Die Sterne dürfen hell sein – ein paar sind Leuchtfeuer, der Rest ist Kulisse.
 
 <a id="zeit2"></a>
-### 13.27 Die Zeit: Tag, Jahr, Woche (10. Dezember 2026)
+### 13.27 Die Zeit: Sonnenlauf, Umlauf, Kiesellauf, Sonnenatmung (10. Dezember 2026)
 
 Eng (alles folgt aus drei Daten: Drehung 30 min, Jahr 59,3 min, Kiesel 24,8 min – alle gegen die Sterne) und weit reichend (Kalender, Alter, Geschichte, Biologie, wie „alt“ Ruinen sind).
 
+**Die vier Namen** (Wunsch des Spielers, damit nichts verwechselt wird – die irdischen Wörter „Tag, Jahr, Woche“ sind hier verboten):
+
+| Name | Was | Dauer |
+|---|---|---|
+| **Sonnenlauf** | ein Tag: die Sonne einmal über den Himmel (auf im Westen) | 19,93 min |
+| **Umlauf** | ein Jahr: einmal um die Sonne | 59,3 min = 3 Sonnenläufe |
+| **Kiesellauf** | eine Woche: Kiesel einmal über derselben Stelle | 143 min = 7,18 Sonnenläufe |
+| **Sonnenatmung** | ein Sonnenzyklus (entschieden: 4 Erdjahre) | 35 453 Umläufe = 105 489 Sonnenläufe = 14 702 Kieselläufe |
+
 | Zyklus | Dauer | in Tagen |
 |---|---|---|
-| **Tag** (Sonne zu Sonne, im Westen auf) | **19,93 min** | 1 |
-| **Jahr** (Sonne einmal durch die Sterne) | **59,3 min** | **2,98** |
+| **Sonnenlauf** (Sonne zu Sonne, im Westen auf) | **19,93 min** | 1 |
+| **Umlauf** (Sonne einmal durch die Sterne) | **59,3 min** | **2,98** |
 | Kiesel gegen die Sterne | 24,8 min | 1,24 |
-| **Kiesel-Woche** (Kiesel über derselben Stelle) | **143 min = 2,38 h** | **7,18** |
+| **Kiesellauf** (Kiesel über derselben Stelle) | **143 min = 2,38 h** | **7,18** |
 | Eklipse (Kapitel [13.26](#himmel)) | 17,5 min | 0,88 |
 | Konjunktion Glutstein | 23,0 min | 1,15 |
 | Konjunktion Salzlauf | 60,7 min | 3,0 |
@@ -1890,13 +1899,13 @@ Eng (alles folgt aus drei Daten: Drehung 30 min, Jahr 59,3 min, Kiesel 24,8 min 
 
 **Die Woche kommt aus Kiesel – und sie ist das, was der Spieler gesagt hat.** Weil der Mond nur *ein bisschen* schneller läuft als der Boden sich dreht (24,8 gegen 30 min, beide rückwärts), verschiebt er sich nur um 2,5° je Minute: für einen Umlauf über derselben Stelle braucht er **143 Minuten = 7,18 Tage**. Das ist der einzige lange, deutliche Zyklus am Himmel (Kiesel ist 5,5° groß und 5,3°-hell), also wird er die **Woche**.
 
-> **Und nun die Merkwürdigkeit: die Woche ist länger als das Jahr.** Ein Jahr hat 2,98 Tage, eine Woche 7,18. Die Rangfolge ist hier also **Tag < Jahr < Woche** – bei uns ist es umgekehrt. Ein Jahr ist in diesem Kalender, was bei uns eine Stunde ist: eine Unterteilung der Woche, kein Rahmen.
+> **Und nun die Merkwürdigkeit: der Kiesellauf ist länger als der Umlauf.** Ein Umlauf hat 2,98 Sonnenläufe, ein Kiesellauf 7,18. Die Rangfolge ist hier also **Sonnenlauf < Umlauf < Kiesellauf** – bei uns ist es umgekehrt. Ein Umlauf ist in diesem Kalender, was bei uns eine Stunde ist: eine Unterteilung des Kiesellaufs, kein Rahmen.
 
 **Die Planeten taugen nicht als Monate.** Ihre synodischen Zyklen liegen alle bei 3–4,4 Tagen, weil für äußere Planeten S gegen das Jahr läuft (1/S = 1/P_Grünhafen − 1/P_Planet → P_Grünhafen = 2,98 Tage); sie **bestätigen** also das Jahr, statt eine eigene Einheit zu stiften. Nur **Glutstein** fällt heraus: er überholt uns alle **23 Minuten (1,15 Tage)** – ein schneller Takt, gut sichtbar, weil er als Scheibe mit Phasen am Himmel steht. Er ist kein Monat, sondern so etwas wie der Sekundenzeiger: der innere Planet, an dem man die *Stunde* (das Jahr) abliest.
 
 **Was das für Alter und Geschichte heißt.** Ein irdisches Jahr sind **8 863 Jahre dieser Welt**; ein irdisches Menschenleben (80 Jahre) ist **709 000 Jahre** oder **294 000 Wochen**; tausend Jahre sind **41 irdische Tage**. Daraus folgt zwingend:
 
-- **Niemand zählt Jahre.** Sie taugen so wenig wie bei uns die Sekunde für ein Lebensalter. Man zählt **Tage und Wochen** – „er ist elfhundert Wochen alt“, „die Stadt steht seit vierzigtausend Wochen“.
+- **Niemand zählt Umläufe.** Sie taugen so wenig wie bei uns die Sekunde für ein Lebensalter. Man zählt **Sonnenläufe und Kieselläufe** – „er ist elfhundert Kieselläufe alt“, „die Stadt steht seit vierzigtausend Kieselläufen“. (Die irdischen Wörter „Tag, Jahr, Woche“ sind hier verboten – sie meinen etwas anderes.)
 - **„Jahrtausend“ ist ein Wort für einen Monat.** Wer in dieser Welt von „zehn Millionen Jahren“ spricht, meint 3,1 irdische Jahre – die Geologie ([13.15](#geologie)) redet also in Zahlen, die kein Mensch mehr fassen kann, und die Biologie ([13.4](#lebenoekologie)) auch: ein Baum, der bei uns 50 Jahre braucht, ist hier nach **250 000 Jahren** ausgewachsen.
 - **Die Eklipse ist ein Tageszeiger.** 17,5 gegen 19,9 Minuten – sie kommt fast einmal je Tag und wandert langsam durch ihn hindurch; die beiden schlagen alle **144 Minuten** gleich (praktisch die Woche). Wer die Eklipse sieht, weiß also, *welcher Teil* des Tages ist, ohne auf die Sonne zu schauen.
 - **Es gibt genau einen langen Zyklus**, und ich hatte ihn übersehen: die **Achsenpräzession mit 365 lokalen Jahren** ([13.28](#zyklen)). Sonst nichts: keine Jahreszeiten von Belang (15 min, [13.25](#modellgrenze)), kein Jahr als Rahmen, keine Neigungs- oder Exzentrizitäts-Zyklen. Das Fenster, in dem diese Welt schwingt, ist **Minuten bis Tage**, mit einem einzigen langsamen Rad darunter – **sie wiederholt sich schnell und ändert sich fast nie.**
@@ -1964,4 +1973,4 @@ Mit Grünhafens Daten (Jahr 59,3 min, Drehung 30 min, θ = 22,5°, Abplattung f 
 
 > **Zwei Sorten Zeit, und sie gehören verschiedenen Leuten:** Was **allen gemeinsam** ist, ist *kurz* (Tag, Woche, Planetenkonjunktion) – das kann man teilen, vereinbaren, aufschreiben. Was **lang** ist, ist *privat* (Baum, Leben, Brutzeit) – es gilt nur für eine Art. Wer zwischen zwei Arten etwas Langfristiges vereinbart, muß deshalb in **Tagen** rechnen, und die Zahl wird riesig: „in zehntausend Tagen“ ist eine Woche.
 
-**4. Die Sonne darf einen Zyklus haben** (Enge 2, Reichweite 3 – Entscheidung, kein Modell). Ihre Schale ist ein optisch dünnes Plasma mit 2,4 % Emissionsgrad; ein ruhiger Zustand ist bei ihr nicht selbstverständlich. Ein Zyklus von **einigen Prozent Helligkeit** über **~1 „Baum“ (≈28 irdische Jahre)** wäre: 288 K → 285–291 K, mehr oder weniger Aurora in der schweren Luft, ein Sonnendisk, der sichtbar atmet. **Das wäre der einzige lange Zyklus, den die Bewohner *benutzen* könnten** – und er wäre ihnen erst nach Jahrzehnten aufgefallen, also spät in ihrer Wissenschaft.
+**4. Die Sonne darf einen Zyklus haben** (Enge 2, Reichweite 3 – Entscheidung, kein Modell). Ihre Schale ist ein optisch dünnes Plasma mit 2,4 % Emissionsgrad; ein ruhiger Zustand ist bei ihr nicht selbstverständlich. Ein Zyklus von **einigen Prozent Helligkeit** über **4 Erdjahre** (entschieden) – eine **Sonnenatmung**, 35 453 Umläufe lang, 20 je Menschenleben – wäre: 288 K → 285–291 K, mehr oder weniger Aurora in der schweren Luft, ein Sonnendisk, der sichtbar atmet. **Das wäre der einzige lange Zyklus, den die Bewohner *benutzen* könnten** – und er wäre ihnen erst nach Jahrzehnten aufgefallen, also spät in ihrer Wissenschaft.
