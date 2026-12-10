@@ -1756,3 +1756,29 @@ Die **Schwelle liegt bei 26,4 min**: dann liegt der Attraktor genau auf Kiesels 
 **Eine wirklich stabile Bahn** gäbe es nur mit **beidem**: innerhalb von 0,5 r_H (17,4 km, wo auch vorwärts laufende Monde von der Sonne ungestört bleiben) **und** außerhalb des Attraktors – das verlangt eine Drehung **unter 12,1 Minuten**. Dann wäre der Tag **10 statt 19,9 Minuten**, und Kiesel müsste bei 16–17 km kreisen, nicht bei 29,3. Das ist keine leichte Änderung, sondern eine andere Welt.
 
 **Fazit:** Die heutige Anlage ist nicht gewählt, sondern **erzwungen** – bei 30 Minuten Drehung und einer Bahn bei 0,84 r_H ist „vorübergehend und fallend" die *einzige* Möglichkeit. Das ist die gute Nachricht: [13.14](#alter) und [13.16](#systemgeschichte) beschreiben keine Willkür, sondern eine Folge der Drehung.
+
+**Geprüft: Sonnenradius ×2 und ein schwererer Ringfels (Wunsch des Spielers, 9. Dezember 2026 – nur gerechnet, nichts gebaut).**
+
+**Sonnenradius 12,2 → 24,4 km** (Masse bleibt ×50). Das hilft an *drei* Stellen und bricht *nichts*:
+
+| | mit R alt | **mit R ×2** |
+|---|---|---|
+| Dichte der Sonne | 330 000 kg/m³ | **41 300 kg/m³** |
+| Schwere an ihrer Oberfläche | 1 127 m/s² | **282 m/s²** |
+| Verhältnis Planet/Sonne (Grünhafen) | 0,52 | **0,26** |
+| Sonnenscheibe am Himmel | 3,7° (Grünhafen) | **7,4° (Grünhafen), 17,1° (Glutstein), 1,0° (Ringfels)** |
+
+Die Hill-Radien, die SOIs und die Gezeitenkräfte hängen an **M, nicht an R** – sie bleiben also unverändert. Die Roche-Grenze (flüssig) für Glutstein rückt auf **98 km**, seine Bahn liegt bei 162 km: **außen**, aber nur noch 1,65-fach (heute 6-fach). Die innerste Bahn ist mit **6,64 Sonnenradien** reichlich weit draußen. Und 13.20 muss mitskalieren: die leuchtende Schale sitzt dann bei 24,4 km mit **0,11 %** Emissionsgrad (statt 0,44 %), der Kern bleibt bei 814 m.
+
+**Ringfels schwerer.** Mit der ×50-Sonne sind die Hill-Radien zehnmal kleiner, also ist der Abstand *kein* Problem mehr: das Verhältnis Frostkern–Ringfels liegt heute schon bei **8,7** (nicht 2,4), und bleibt selbst bei vierfacher Masse bei **5,9**. Der Deckel ist **R7 (m/M ≤ 0,002)**:
+
+| Ringfels | m/M | Δ/R_H | Hill-Radius | SOI |
+|---|---|---|---|---|
+| heute (×1) | 0,0010 | 8,7 | 188 km | 172 km |
+| **×2 (empfohlen)** | **0,0020** | 7,2 | **237 km** | **227 km** |
+| ×3 | 0,0031 | 6,5 | 272 km | 266 km |
+| ×4 | 0,0041 | 5,9 | 299 km | 299 km |
+
+**×2 ist der sichere Rahmen**: m = 5,15·10¹⁵ kg, Dichte 3 050 → **6 100 kg/m³** (eisenreich, plausibel) oder Radius +8 %; Hill-Radius und SOI wachsen um ein Viertel, Dämmer (147 km) und die Ringe haben deutlich mehr Platz. Die Roche-Grenze rückt ×1,26 nach außen – **die Ringe dürfen breiter werden**.
+
+**Fazit:** Beide Änderungen sind **miteinander und mit der ×50 verträglich**, kosten zusammen nur drei Datenwerte (Sonnenradius 5 000 → 10 000, Ringfels-Masse ×2, Sonnenscheibe/13.20 nachziehen) und machen das System *weniger* absurd: eine Sonne mit 41 t/m³ und 282 m/s² statt 330 t/m³ und 1 127 m/s², und ein Ringfels, der seine Monde und Ringe wirklich halten kann. Offen bleibt nur, die n-Körper-Prüfung mit dem schwereren Ringfels zu wiederholen (R7-Grenze).
