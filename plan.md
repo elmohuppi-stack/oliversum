@@ -20,7 +20,7 @@ Stand: 10. Dezember 2026 (**Version 0.6.59**; gebaut sind Wind, Atmosphären, Wo
 - [11. Prüfen](#pruefen)
 - [12. Offene Fragen](#fragen)
 - [14. Weltenbau-Fahrplan](#fahrplan)
-- [13. Weltenbau: Gesetze dieses Universums](#weltenbau) · [Licht](#licht) · [Sonne](#sonne) · [Zeit](#zeit) · [Leben](#leben) · [Gesellschaft](#gesellschaft) · [Luft](#luft) · [Klima](#klima) · [Schwerluft](#schwerluft) · [Anfang](#anfang) · [Schwerluft im Universum](#schwerluftuniversum) · [Luft im Spiel](#luftspiel) · [Luftschichten](#luftschichten) · [Luftchemie](#luftchemie) · [Molekül](#luftmolekuel) · [Alter](#alter) · [Systemgeschichte](#systemgeschichte) · [Geologie](#geologie) · [Planetengeologie](#planetengeologie) · [Frostgrenze](#frostgrenze) · [Langzeit](#langzeit) · [Lebensbedingungen](#lebenbedingungen) · [Ökologie](#lebenoekologie) · [Sonnenantrieb](#sonneantrieb) · [Universum](#weltall) · [Stabilität](#stabilitaet) · [Stand](#stand) · [Außengürtel](#aussenguertel) · [Modellgrenze](#modellgrenze)
+- [13. Weltenbau: Gesetze dieses Universums](#weltenbau) · [Licht](#licht) · [Sonne](#sonne) · [Zeit](#zeit) · [Leben](#leben) · [Gesellschaft](#gesellschaft) · [Luft](#luft) · [Klima](#klima) · [Schwerluft](#schwerluft) · [Anfang](#anfang) · [Schwerluft im Universum](#schwerluftuniversum) · [Luft im Spiel](#luftspiel) · [Luftschichten](#luftschichten) · [Luftchemie](#luftchemie) · [Molekül](#luftmolekuel) · [Alter](#alter) · [Systemgeschichte](#systemgeschichte) · [Geologie](#geologie) · [Planetengeologie](#planetengeologie) · [Frostgrenze](#frostgrenze) · [Langzeit](#langzeit) · [Lebensbedingungen](#lebenbedingungen) · [Ökologie](#lebenoekologie) · [Sonnenantrieb](#sonneantrieb) · [Universum](#weltall) · [Stabilität](#stabilitaet) · [Stand](#stand) · [Außengürtel](#aussenguertel) · [Modellgrenze](#modellgrenze) · [Himmel](#himmel)
 
 <a id="universum"></a>
 ## 0. Zuerst das Universum (Regel ab 8. Dezember 2026)
@@ -1831,3 +1831,41 @@ Die Modelle dieses Plans sind eine winzige Teilmenge dessen, was die Wissenschaf
 **Ein Fund, der dabei herausfiel: es gibt keine Jahreszeiten.** Der Tag ist 20 min, das Jahr 59 min – eine **Jahreszeit dauert also 15 Minuten**. Die 22,5° Achsneigung erzeugt deshalb keinen Jahreslauf, sondern einen *Tages*wandel: die Mittagshöhe der Sonne springt von Tag zu Tag um bis zu 22,5°, und am Pol dauert „Polartag“ und „Polarnacht“ je 15 Minuten. Drei Folgen: (1) es gibt keine Klimazonen-Jahreszeiten, nur eine Höhen- und Tageszonung – das erklärt die fehlenden Jahresringe aus [13.4](#lebenoekologie) *und* macht sie zwingend; (2) Pflanzen können keine Tageslänge messen (die ist konstant 20 min bei 12 h hell), also gibt es keine Blüh-Photoperiode; (3) am Pol ist der Himmel ein 15-Minuten-Wechsel aus Tag und Nacht – ein Ort, an dem ein Beobachter die *Zeit* an der Sonne ablesen kann wie an einem Uhrwerk.
 
 **Was nach dieser Regel als Nächstes dran ist: der Himmel.** Er ist die engste offene Stelle mit der größten Reichweite, die noch nicht gerechnet ist – und 0.6.59 hat ihn verändert: Mit der ×100-Sonne und den ×4,64-Bahnen steht die Sonne von Grünhafen nur noch **5,9°** breit am Himmel (vorher 13,6°, irdisch 0,5°), die Planeten sind zu **Scheiben statt Punkten** geworden, und die Sterneninseln liegen bei 10⁴–10⁵ Bahnen. Was man von jedem Körper aus sieht – Sonnengröße, Planetenscheiben, der Gürtel als Band, die Milchstraße aus 10⁴ Sternen – ist reine Geometrie, also *eng*, und es reicht in das ganze Spiel (Orientierung, Lockrufe, Stimmung).
+
+<a id="himmel"></a>
+### 13.26 Der Himmel (10. Dezember 2026)
+
+Nach der [Regel der Enge](#universum) ist das die nächste Stelle: reine Geometrie (Enge 5), und sie reicht in alles – Orientierung, Lockrufe, Stimmung, und in das, was die Bewohner überhaupt *wissen können*.
+
+**Die Sonne ist klein und wird kleiner.** Ihr Durchmesser am Himmel (Kopernikus, 0.6.59):
+
+| Von | Glutstein | Grünhafen | Dünenkamm | Frostkern | Ringfels | Salzlauf |
+|---|---|---|---|---|---|---|
+| Scheibe | **13,7°** | **5,9°** | 2,8° | 1,7° | 0,8° | **0,47°** |
+
+Zum Maßstab: die irdische Sonne ist 0,53°. Von Glutstein aus ist sie **26-mal** so breit wie bei uns, von Grünhafen 11-mal, und von **Salzlauf aus sieht sie aus wie die irdische** – der äußerste Planet hat den vertrautesten Himmel. Ihre *Fläche* ist dabei nicht heißer als die eines 5 000-K-Blackbodys zu 2,4 % (die optisch dünne Schale), ihr Licht ist ein **Linienspektrum** – keine glatte Farbkurve, sondern helle Streifen von Fe, Si und O.
+
+**Die Planeten sind Scheiben, keine Punkte.** Von Grünhafen aus (nah / fern):
+
+| | Glutstein | Dünenkamm | Frostkern | Ringfels | Salzlauf |
+|---|---|---|---|---|---|
+| Scheibe | 1,13° / 0,45° | 1,07° / 0,38° | 0,40° / 0,22° | 0,29° / 0,22° | 0,25° / 0,21° |
+| Abstand | 272–680 km | 522–1 474 km | 1 202–2 154 km | 2 925–3 877 km | 5 514–6 466 km |
+
+Das Auge trennt etwa 1 Bogenminute; **jeder dieser Körper ist 13–68 Bogenminuten groß, also mit bloßem Auge eine Scheibe**. Und sie sind *hell*: Dünenkamm bei Opposition strahlt etwa **10-mal so hell wie der irdische Vollmond**, Ringfels und Salzlauf noch 2–3 % davon – immer noch 100-mal heller als die Venus.
+
+> **Folge, die weit reicht: dieses Volk braucht kein Teleskop, um zu wissen, dass die Planeten Welten sind.** Es sieht Scheiben, es sieht an Glutstein **Phasen** wie an der Venus (1,13° bei „neu“, 0,45° bei „voll“), und es sieht, dass die Scheiben wandern. Es gibt in dieser Kultur keine Kristallsphären – die Frage ist nicht *ob* die Planeten Körper sind, sondern **wie man hinkommt**.
+
+**Kiesel verfinstert die Sonne.** Der Fund beim Nachrechnen: Kiesel ist von Grünhafen aus **5,5°** groß, die Sonne 5,9° – fast gleich. Vom mondnächsten Punkt der Oberfläche aus ist Kiesel **7,1°**, also *größer* als die Sonne:
+
+- Von der Mitte des Planeten gesehen bleibt ein **Ring** (annular, Kiesel kleiner).
+- Auf der Mondseite gibt es einen **echten Kernschatten: 450 m breit**. Er läuft mit 119 m/s über den Boden – die Totalität an einem Ort dauert **3,8 s**.
+- Der Zyklus: Kiesel umläuft in 24,8 min, das Jahr dauert 59,3 min, und beide laufen gegeneinander → **alle 17,5 Minuten ein Durchgang**. Der Schatten wandert mit der Deklination der Sonne über den 3-Tage-Jahreslauf von Pol zu Pol.
+
+Das ist kein Schmuck, sondern ein **Uhrwerk am Himmel**: Wer die Schatten breite kennt, kennt die Größe von Sonne und Mond; wer die 3,8 s zählt, misst die Mondgeschwindigkeit. Und es ist das eine Ereignis, das ein Fußgänger *selbst* aufsuchen kann – 450 m, alle 17 Minuten.
+
+**Der Gürtel ist Staub, nicht Gestein.** Die achtzehn Brocken (40–380 m Radius auf 2,1 Mio km) sind von Grünhafen aus **1–2 Bogenminuten** groß und dabei fast schwarz – sie wären einzeln *unsichtbar*. Das helle Band am Himmel, das das Spiel zeichnet, ist also **Staub** aus ihren Kollisionen: Die Brocken sind die Reste, der Staub ist das Sichtbare. Das paßt zu den jungen Ringen aus [13.19](#langzeit) – in diesem System wird noch zusammengestoßen.
+
+**Die Sterne sind nah – und hell.** Der nächste Stern liegt bei 10⁴ Wasserplanetenbahnen (4,8·10⁹ m) und ist mit **−7,2 mag** viermal heller als die Venus; die nächsten bei 10⁵ Bahnen sind mit −2,2 mag so hell wie Sirius. Das Licht des nächsten Sterns ist mit c = 300 km/s **4,4 Stunden** alt (mit dem echten c: 16 s). Dahinter wird es schnell dunkel: Bis zur Sichtbarkeitsgrenze (+6 mag) sind es 436-mal weiter, also rund 10⁸ Sterne – ein Himmel, der voll ist, mit einem Band wie die Milchstraße.
+
+**Was das Spiel daraus macht.** (1) Die Sonne kleiner zeichnen – beim Blick von Salzlauf ist sie ein gewöhnlicher Stern, kein glühender Riese; die *Farbe* bleibt das Linienspektrum. (2) Die Planeten als kleine Scheiben mit **Phase** zeichnen (heute sind sie Marken); das ist der billigste Lockruf, den das Spiel haben kann. (3) Der **Kiesel-Schatten** ist ein Ereignis, das man verpassen kann – ein guter erster Anlass, auf den Himmel zu schauen. (4) Das Gürtelband bleibt, aber es ist Staub: es muß nicht aus den Brocken entstehen, sondern darf als Leuchten gezeichnet werden. (5) Die Sterne dürfen hell sein – ein paar sind Leuchtfeuer, der Rest ist Kulisse.
