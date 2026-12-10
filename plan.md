@@ -1906,7 +1906,7 @@ Eng (alles folgt aus drei Daten: Drehung 30 min, Jahr 59,3 min, Kiesel 24,8 min 
 
 Der Spieler hat [13.27](#zeit2) an vier Stellen korrigiert – zu Recht. Was nachgerechnet ist, steht hier; was nicht nachgerechnet ist, steht als **Entscheidung** da.
 
-**1. Es gibt sehr wohl einen langen Zyklus: die Achsenpräzession.** Ein abgeplatteter, schnell drehender Körper wird von Sonne und Mond am Äquatorwulst gezogen, und seine Achse kreist um die Bahnnormalе:
+**1. Es gibt sehr wohl einen langen Zyklus: die Achsenpräzession.** Ein abgeplatteter, schnell drehender Körper wird von Sonne und Mond am Äquatorwulst gezogen, und seine Achse kreist um die Bahnnormale:
 
 dψ/dt ≈ 1,5 · (n²/ω) · (C−A)/C · cos θ
 
