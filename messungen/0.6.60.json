@@ -32,5 +32,6 @@
     "kacheln_fehlend_danach_max": 16,
     "fertig_nach_s": 0
   },
-  "fehler": []
+  "fehler": [],
+  "hinweis": "Der Rechner war kurz zuvor neu gestartet, 0.6.59.1 lief dagegen unter hoher Last (Start 10,6 s). Der Vergleich der Bildzeiten ist trotzdem brauchbar: Tiefflug 7,9 ms gegen 10,1 ms und p95 15,1 gegen 18,6 - die Wolken kosten rund 2 ms je Bild, jetzt sind sie standardmaessig aus."
 }
