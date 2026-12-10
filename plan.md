@@ -20,7 +20,7 @@ Stand: 10. Dezember 2026 (**Version 0.6.59**; gebaut sind Wind, Atmosphären, Wo
 - [11. Prüfen](#pruefen)
 - [12. Offene Fragen](#fragen)
 - [14. Weltenbau-Fahrplan](#fahrplan)
-- [13. Weltenbau: Gesetze dieses Universums](#weltenbau) · [Licht](#licht) · [Sonne](#sonne) · [Zeit](#zeit) · [Leben](#leben) · [Gesellschaft](#gesellschaft) · [Luft](#luft) · [Klima](#klima) · [Schwerluft](#schwerluft) · [Anfang](#anfang) · [Schwerluft im Universum](#schwerluftuniversum) · [Luft im Spiel](#luftspiel) · [Luftschichten](#luftschichten) · [Luftchemie](#luftchemie) · [Molekül](#luftmolekuel) · [Alter](#alter) · [Systemgeschichte](#systemgeschichte) · [Geologie](#geologie) · [Planetengeologie](#planetengeologie) · [Frostgrenze](#frostgrenze) · [Langzeit](#langzeit) · [Lebensbedingungen](#lebenbedingungen) · [Ökologie](#lebenoekologie) · [Sonnenantrieb](#sonneantrieb) · [Universum](#weltall) · [Stabilität](#stabilitaet) · [Stand](#stand) · [Außengürtel](#aussenguertel)
+- [13. Weltenbau: Gesetze dieses Universums](#weltenbau) · [Licht](#licht) · [Sonne](#sonne) · [Zeit](#zeit) · [Leben](#leben) · [Gesellschaft](#gesellschaft) · [Luft](#luft) · [Klima](#klima) · [Schwerluft](#schwerluft) · [Anfang](#anfang) · [Schwerluft im Universum](#schwerluftuniversum) · [Luft im Spiel](#luftspiel) · [Luftschichten](#luftschichten) · [Luftchemie](#luftchemie) · [Molekül](#luftmolekuel) · [Alter](#alter) · [Systemgeschichte](#systemgeschichte) · [Geologie](#geologie) · [Planetengeologie](#planetengeologie) · [Frostgrenze](#frostgrenze) · [Langzeit](#langzeit) · [Lebensbedingungen](#lebenbedingungen) · [Ökologie](#lebenoekologie) · [Sonnenantrieb](#sonneantrieb) · [Universum](#weltall) · [Stabilität](#stabilitaet) · [Stand](#stand) · [Außengürtel](#aussenguertel) · [Modellgrenze](#modellgrenze)
 
 <a id="universum"></a>
 ## 0. Zuerst das Universum (Regel ab 8. Dezember 2026)
@@ -33,6 +33,11 @@ Daraus folgt:
 2. **Die Werte müssen beim Entwickeln abrufbar sein, nicht erst im Spiel.** Dafür gibt es das **Weltblatt**: alle Konstanten, Dichten, Skalenhöhen, Zeiten und Temperaturen an einer Stelle, und ein **Test** (`src/world/sheet.test.ts`), der sie ausrechnet, ausgibt und prüft. Jede Änderung, die die Welt verschiebt, fällt dort sofort auf – ohne dass man erst ein Instrument im Spiel bauen muss. Die Zahlen selbst stehen in [Abschnitt 3](#zahlen).
 3. **Anomalien: so wenige wie möglich, jede mit Erklärung.** Eine Anomalie ist erlaubt und interessant (rückwärts drehender Planet, Sonne ohne Fusion), aber sie muss **aus der Physik folgen** und irgendwann erklärt werden können. „Die alten Aliens waren es" ist wie „Gott war es": Wenn es zu oft kommt, läuft das Universum nicht mehr auf Physik, sondern auf einen aufgepfropften Willen. Aliens dürfen höchstens **nebenbei** eine Anomalie erzeugen – und sind selbst durch die Physik begrenzt.
 4. **Prüfregel:** Wer eine neue Anomalie vorschlägt, nennt gleich ihre Erklärung und was sie kostet. Wer keine Erklärung hat, schreibt sie als offene Frage in [Abschnitt 12](#fragen), nicht als Tatsache in den Weltenbau.
+5. **Regel der Enge (10. Dezember 2026, Wunsch des Spielers): wir können nicht alles simulieren – also denken wir dort nach, wo es *eng* ist und *weit reicht*.** Zwei Maße, je 1–5:
+   - **Enge:** Wie wenige Erklärungen lässt die Physik zu? Ein harter Zahlenbefund (das System zerfällt in zehn Umläufen; 3 bar Luft braucht schwere Moleküle; der Tag ist 20 min) hat Enge 5. Eine Frage mit vielen gleich guten Antworten (wie Kiesel eingefangen wurde) hat Enge 1.
+   - **Reichweite:** Wie viel anderes hängt daran? G, die Größe und die schwere Luft reichen in *alles* (5). Die Herkunft eines einzelnen Brockens reicht in nichts (1).
+   **Was daraus folgt:** *eng × weit* wird ausmodelliert, mit Zahlen und Prüfung. *Eng, aber schmal* wird einmal entschieden und im Weltblatt festgehalten. *Weit, aber locker* bekommt eine **Entscheidung, kein Modell** (der Generator, das Aussehen der Biologie). *Locker und schmal* wird **eine plausible Geschichte notiert und dann aufgehört** – dort zu rechnen wäre Aufwand ohne Erkenntnis.
+   Der Sinn: Die engen Stellen sind das Gerüst, an dem die Welt trägt; die lockeren sind Kulisse. Wer die lockeren ausbaut, gewinnt nichts; wer die engen übersieht, verliert die Welt. **Und: eine enge Stelle darf nicht dadurch entschärft werden, dass man sie in eine lockere verwandelt** – „die Sonne hat genug Energie, aber wie, ist unklar“ ist keine Antwort auf „die Sonne hat zu wenig Energie“, sondern ein Ausweichen.
 
 
 
@@ -673,7 +678,7 @@ Jede Stufe bekommt vor dem Bauen einen eigenen, kurzen Plan.
 | 53 | Wie weit ist das weitere Universum – und ist unser System typisch? | **entschieden (9. Dezember 2026, vorläufig und leicht änderbar)**: Der nächste Stern liegt bei **10⁴–10⁵ × der Sonne–Grünhafen-Strecke**, also **1,0·10⁹–1,0·10¹⁰ m** = **3,4–34 Lichtsekunden**; mit 250 m/s wäre er in **47–475 Tagen** zu erreichen. Das Universum ist damit rund 10⁶-fach dichter besetzt als unseres (Sterne sind hier nur 33 700 km groß), der Himmel zeigt wenige helle Punkte – „Weite und Stille" bleibt ([13.21](#weltall)) |
 | 54 | **Woher** kommt die Energie der Sonne – wenn nicht aus ihr selbst? | **offen, das ist die eigentliche Anomalie** ([13.20](#sonneantrieb)): Mit c = 300 km/s ([13.1](#licht)) ist die Ruheenergie der Sonne 4,5·10²⁷ J – der Bedarf ist **9 454-fach größer**. Vernichtung bräuchte rund 9 400 Sonnenmassen, Akkretion 165 000, Hawking 1,1 g (lebt 10⁻⁷ s). **Kein lokaler Vorrat reicht, nicht einmal die ganze Sonne.** Damit ist die Sonne kein Brenner, sondern eine Öffnung – die Frage ist nicht „welcher Brennstoff", sondern „woher" |
 | 55 | **c = 300 km/s oder 3·10⁸ m/s?** | **offen, Empfehlung echtes c** ([13.23](#stand)): Mit 300 km/s ist die Sonnenenergie kategorisch unmöglich (944 000 % der Masse), der Wind nur radioaktiv denkbar, α müsste skaliert werden; mit 3·10⁸ wird daraus ein Wirkungsgrad von 0,26 %, ein thermischer Wind und ein normales α |
-| 56 | Was setzt die 0,26 % der Sonnenmasse um? | **offen** ([13.23](#stand)): Akkretion schafft 5,7 %, gebraucht werden 0,26 % – ein kleiner Herd im Innern, ein Tor, etwas Unbekanntes |
+| 56 | Was setzt die 0,26 % der Sonnenmasse um? | **bewusst offen** ([13.25](#modellgrenze)): Enge 1 (viele gleich gute Mechanismen), Reichweite 3 – nach der Regel der Enge wird hier *nicht* weiter gerechnet. Die **Zahl** (0,26 %) ist eng und steht. Zwei Kandidaten, die man *nennen* darf, ohne sie zu wählen: ein kleiner Akkretionsherd im Innern (Akkretion schafft 5,7 %) oder ein Tor. |
 | 57 | Bleibt Kiesel bei 29,3 km? | **beantwortet: ja, unverändert** – 0,841 r_H vor und nach der Skalierung, weil a ×4,642 und (m/M)^⅓ ×0,215 sich aufheben ([13.23](#stand)) |
 | 58 | Wo steht der äußere Gesteinsplanet, und bekommt er einen Mond? | **beantwortet: 5,99 Mio km**, Δ 5,3 R_H, Periodenverhältnis 2,34 (die 2:1-Resonanz bei 5,32 Mio km bricht ein, geprüft). **Ringe** 3,6–6,2 R, **drei Monde** Perle / Muschel / Schaum ([13.23](#stand)) |
 
@@ -1729,7 +1734,7 @@ Der lange Lauf bei 5,99 Mio km (10⁴ Umläufe, 1,27·10⁸ Schritte) bestätigt
 
 **Offen.**
 - **Frage 55 (c):** Mit c = 300 km/s ist die Energie der Sonne kategorisch unmöglich (944 000 % der Masse); mit c = 3·10⁸ wird daraus ein Wirkungsgrad von 0,26 %, der Wind thermisch, α normal. **Empfehlung: echtes c.**
-- **Frage 56:** Was setzt die 0,26 % um? (Akkretion schafft 5,7 %.)
+- **Frage 56:** Was setzt die 0,26 % um? **Bewusst nicht ausmodelliert** ([13.25](#modellgrenze): Enge 1, Reichweite 3 – die Zahl steht, der Mechanismus ist Kulisse).
 - **Frage 58:** Der Wasserplanet steht bei **5,99 Mio km** (Δ 5,3 R_H, 44-Stunden-Jahr); offen ist, ob er einen **Mond** bekommt.
 - **Für 0.6.59 fehlen:** Sonne ×100 (Masse, Radius 24,4 km, L 6,35·10¹⁵ W), Bahnen ×4,642, Ringfels ×2, Wasserplanet (1,185·10¹⁶ kg, `a` 5,99·10⁶ m, 3 bar, Ringe 3,6–6,2 R mit Lücke bei 5,2–5,45 R, Monde Perle / Muschel / Schaum), der äußere Gürtel – und **Dämmer auf i = π** (vorwärts wird sie ausgeworfen) – dazu die Randkorrekturen (Glutsteins `top`, Dämmers Bahn, der Gürtel), `check.test`, die Plan-Tabellen und ein neuer Schnappschuss.
 
@@ -1792,3 +1797,37 @@ Maßstab: Kiesel wiegt 1,9·10¹³ kg, Glutstein 7,6·10¹⁴, Grünhafen 5,9·1
 | **Ganzes System** | Der 10⁴-Lauf (13.23) und der Gürtellauf oben; mehr gibt diese Methode nicht her. |
 
 **Wie weit die Simulation trägt.** 900 Umläufe sind 14,6 Jahre, 3 000 sind 45,5 – gegen 4,6 Mrd Jahre nichts. Und die *einzelnen* Schicksale sind nicht belastbar: bei dt = 25 s und dt = 11,1 s fliegen **verschiedene** Testkörper hinaus, und sobald einer einem Planeten nahe kommt, steigt der Energie-Irrtum auf 10⁻⁴–10⁻³. Belastbar ist die **Statistik**: innen heiß, außen kalt. Wer die Ejektionen selbst prüfen will, braucht einen adaptiven Schritt oder eine regulierte Integrationsmethode – und für die 4,6 Mrd Jahre ohnehin einen anderen Ansatz (secular/averaged).
+
+<a id="modellgrenze"></a>
+### 13.25 Was wir modellieren – und wo wir aufhören (10. Dezember 2026)
+
+Die Modelle dieses Plans sind eine winzige Teilmenge dessen, was die Wissenschaft rechnt, diese wieder eine Teilmenge dessen, was mit beliebig viel Rechenzeit auszurechnen wäre, und selbst das nur ein Teil dessen, was eine „Theorie von Allem“ wüsste. Also wird **ausgewählt** – nach der [Regel der Enge](#universum): *eng × weit* wird gerechnet, *locker und schmal* wird notiert und dann aufgehört.
+
+| Thema | Enge | Reichweite | Entscheidung |
+|---|---|---|---|
+| **G = 1000×** (die Wurzel) | 5 | 5 | ausmodelliert ([13.8](#schwerluft)) |
+| **Größe Kopernikus** (12,7 km) | 5 | 5 | ausmodelliert ([3](#massstab)) |
+| **Schwere Luft** (λ erzwingt ≥ ~90 km Körper) | 5 | 5 | ausmodelliert ([13.10](#schwerluftuniversum)) |
+| **Stabilität** (zerfällt in 10 Umläufen) | 5 | 5 | ausmodelliert ([13.22](#stabilitaet)) |
+| **Tag 20 min / Jahr 59 min** | 5 | 4 | ausmodelliert – *neu: keine Jahreszeiten, siehe unten* |
+| **Sonnenmenge** (0,26 % der Masse in 4,6 Mrd a) | 4 | 5 | ausmodelliert als **Zahl** ([13.23](#stand)) |
+| **Sonnenmechanismus** (welcher Prozess) | 1 | 3 | **bleibt offen** – bewusst (Frage 56) |
+| **Temperaturen, Frostgrenze** | 4 | 4 | ausmodelliert ([13.18](#frostgrenze)) |
+| **Roche-Grenze, synchroner Radius** | 5 | 3 | ausmodelliert (Ringe, Kiesel, Perle) |
+| **Luft des Wasserplaneten** (3 bar, λ ≥ 7) | 4 | 4 | ausmodelliert ([13.23](#stand)) |
+| **Alter seiner Luft** (10⁶–10⁷ a) | 4 | 3 | ausmodelliert als **Fluss** |
+| **Gürtel: Resonanzen** | 4 | 3 | Modell ja, Einzelkörper nein ([13.24](#aussenguertel)) |
+| **Kiesels Herkunft** | 1 | 2 | **aufgehört** (co-orbital notiert) |
+| **Ringe: Alter und Quelle** | 1 | 2 | **aufgehört** (jung, Nachschub) |
+| **Entstehung der Monde** | 1 | 2 | **aufgehört** (eingefangen oder Trümmer) |
+| **Oortsche Wolke** | 1 | 1 | Kulisse ([13.24](#aussenguertel)) |
+| **Biologie: welche Arten** | 1 | 3 | **aufgehört** – Regeln statt Arten ([13.4](#lebenoekologie)) |
+| **Generator: Wertebereiche** | 1 | 4 | **Entscheidung, kein Modell** |
+
+**Die Linie, gezogen:** Wo eine Frage *viele gleich gute Antworten* hat (Enge 1) **und** die Antwort *nirgends sonst hinreicht* (Reichweite ≤ 2), notieren wir eine plausible Geschichte und rechnen nicht weiter. Wo sie weit reicht, aber locker ist, treffen wir eine Entscheidung und halten sie im Weltblatt fest – ohne sie zu begründen, denn begründen ließe sie sich auf zehn Arten.
+
+**Und die Gegenprobe:** Eine *enge* Stelle darf man nicht dadurch entschärfen, dass man sie in eine *lockere* verwandelt. „Die Sonne hat genug Energie, aber wie, ist unklar“ ist keine Antwort auf „die Sonne hat 10 000-fach zu wenig“ – es ist ein Ausweichen. Was eng ist, bleibt eng, auch wenn es unbequem ist; genau dort hängt die Welt.
+
+**Ein Fund, der dabei herausfiel: es gibt keine Jahreszeiten.** Der Tag ist 20 min, das Jahr 59 min – eine **Jahreszeit dauert also 15 Minuten**. Die 22,5° Achsneigung erzeugt deshalb keinen Jahreslauf, sondern einen *Tages*wandel: die Mittagshöhe der Sonne springt von Tag zu Tag um bis zu 22,5°, und am Pol dauert „Polartag“ und „Polarnacht“ je 15 Minuten. Drei Folgen: (1) es gibt keine Klimazonen-Jahreszeiten, nur eine Höhen- und Tageszonung – das erklärt die fehlenden Jahresringe aus [13.4](#lebenoekologie) *und* macht sie zwingend; (2) Pflanzen können keine Tageslänge messen (die ist konstant 20 min bei 12 h hell), also gibt es keine Blüh-Photoperiode; (3) am Pol ist der Himmel ein 15-Minuten-Wechsel aus Tag und Nacht – ein Ort, an dem ein Beobachter die *Zeit* an der Sonne ablesen kann wie an einem Uhrwerk.
+
+**Was nach dieser Regel als Nächstes dran ist: der Himmel.** Er ist die engste offene Stelle mit der größten Reichweite, die noch nicht gerechnet ist – und 0.6.59 hat ihn verändert: Mit der ×100-Sonne und den ×4,64-Bahnen steht die Sonne von Grünhafen nur noch **5,9°** breit am Himmel (vorher 13,6°, irdisch 0,5°), die Planeten sind zu **Scheiben statt Punkten** geworden, und die Sterneninseln liegen bei 10⁴–10⁵ Bahnen. Was man von jedem Körper aus sieht – Sonnengröße, Planetenscheiben, der Gürtel als Band, die Milchstraße aus 10⁴ Sternen – ist reine Geometrie, also *eng*, und es reicht in das ganze Spiel (Orientierung, Lockrufe, Stimmung).
