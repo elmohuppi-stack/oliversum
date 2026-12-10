@@ -1,0 +1,104 @@
+=== 1. Einstrahlung im Jahresmittel (Schiefe 22,5°, S = 2 229 W/m², Albedo 0,3) ===
+      0°  oben    683 W/m²   absorbiert   478 W/m²
+     15°  oben    661 W/m²   absorbiert   463 W/m²
+     30°  oben    599 W/m²   absorbiert   419 W/m²
+     45°  oben    502 W/m²   absorbiert   352 W/m²
+     60°  oben    384 W/m²   absorbiert   269 W/m²
+     75°  oben    295 W/m²   absorbiert   206 W/m²
+     90°  oben    272 W/m²   absorbiert   190 W/m²
+  Unterschied Äquator-Pol (absorbiert): 288 W/m²
+  Wärmekapazität der Luftsäule 2.53 MJ/(m² K); Strahlungszeit der Luft C/(4σT³) = 5.4 Erdtage
+  Umlauf (Jahr) 59,3 min, Sonnenlauf 19,9 min: die Luft sieht nur das Jahresmittel.
+  Laufzeit Äquator->Pol bei 5 m/s: 1995 s = 33 min
+
+=== 2. Gefälle der freien Luft ===
+  Energiebilanzmodell, P2-Mode: ΔT = ΔQ / (B + 6·C·D/a²), B = Rückstrahlung je K
+    B=2.0 W/(m²K)  D=     30 m²/s  ->  ΔT(Äquator-Pol) =  21.68 K
+    B=2.0 W/(m²K)  D=    100 m²/s  ->  ΔT(Äquator-Pol) =   7.27 K
+    B=2.0 W/(m²K)  D=    300 m²/s  ->  ΔT(Äquator-Pol) =   2.51 K
+    B=2.0 W/(m²K)  D=   1000 m²/s  ->  ΔT(Äquator-Pol) =   0.76 K
+    B=2.0 W/(m²K)  D=   3000 m²/s  ->  ΔT(Äquator-Pol) =   0.25 K
+    B=2.0 W/(m²K)  D=  10000 m²/s  ->  ΔT(Äquator-Pol) =   0.08 K
+    B=5.4 W/(m²K)  D=     30 m²/s  ->  ΔT(Äquator-Pol) =  17.26 K
+    B=5.4 W/(m²K)  D=    100 m²/s  ->  ΔT(Äquator-Pol) =   6.70 K
+    B=5.4 W/(m²K)  D=    300 m²/s  ->  ΔT(Äquator-Pol) =   2.44 K
+    B=5.4 W/(m²K)  D=   1000 m²/s  ->  ΔT(Äquator-Pol) =   0.76 K
+    B=5.4 W/(m²K)  D=   3000 m²/s  ->  ΔT(Äquator-Pol) =   0.25 K
+    B=5.4 W/(m²K)  D=  10000 m²/s  ->  ΔT(Äquator-Pol) =   0.08 K
+  Für 16 K (Code 0.6.65: 296 -> 280 K) dürfte D nur 43 m²/s sein (≈ 1 cm/s Mischung über 3 km)
+  f(45°) = 4.94e-03/s; thermischer Wind 2.77 m/s je K Gefälle (über 4 km)
+  Deformationsradius NH/f ≈ 2601 m (N aus Γ = 2/3 der Adiabate, angenommen); Planetenradius 6350 m
+    D = 0.1·(Wind je K)·L_D·ΔT  ->  ΔT ≈ 1.03 K
+    D = 0.3·(Wind je K)·L_D·ΔT  ->  ΔT ≈ 0.59 K
+    D = 1.0·(Wind je K)·L_D·ΔT  ->  ΔT ≈ 0.33 K
+  Hadley (Held-Hou): Ωa = 22 m/s, Δθ =  1 K -> Ro_T =  0.28, Zelle bis ~39°
+  Hadley (Held-Hou): Ωa = 22 m/s, Δθ =  5 K -> Ro_T =  1.39, Zelle bis ~90°
+  Hadley (Held-Hou): Ωa = 22 m/s, Δθ = 20 K -> Ro_T =  5.55, Zelle bis ~90°
+  Erde zum Vergleich: Ωa = 465 m/s, Ro_T ~ 0,1, Zelle bis ~30°.
+
+=== 3. Gefälle am Boden (Boden-Luft-Kopplung; Austauschzahl 1,5e-3 und Wind 5 m/s angenommen) ===
+  Dichte 2.79 kg/m³, ρc_p = 2302 J/(m³K) (Erde 1 200)
+  fühlbar 17, latent (feucht) 15, Strahlung bis 5.4 W/(m²K)
+    trockener Fels  ΔT_Boden(Äquator-Pol) ≈ 14.4 K (bei gleichförmiger Luft)
+    Wald/feucht     ΔT_Boden(Äquator-Pol) ≈  8.2 K (bei gleichförmiger Luft)
+  Meer: Gezeitenströme 4 m/s, 10-min-Takt -> Hub ~400 m, Mischung ~10³ m²/s, 86 m Wasser: ΔT ≈ 0
+
+=== 4. Grau gerechnetes Strahlungs-Konvektions-Gleichgewicht (echte Adiabate) ===
+  Absorbiert bei Albedo 0,3: F = 390 W/m² (Strahlungstemperatur 288 K)
+  κ = R/c_p = 0.045 (Erde 0,286): Bodentemperatur ≈ T_e·(p_s/p_Abstrahlung)^κ wächst kaum mit τ
+   n  τ0    T_Boden(A=0,3)  A für 288 K  Fc(288 K)  Fc/F   Tropopause    Kühlung 25/50/75 % unterhalb von
+  1   0.5    295.9 K        0.373       151 W/m²  0.43   11.9 km ( 1.57 % p_s)   0.3 / 0.7 / 1.5 km
+  1   1.0    301.9 K        0.422       215 W/m²  0.67   15.2 km ( 1.07 % p_s)   0.4 / 0.9 / 1.9 km
+  1   3.0    315.4 K        0.521       247 W/m²  0.93   30.3 km ( 0.44 % p_s)   1.0 / 1.9 / 3.4 km
+  1  10.0    332.1 K        0.620       207 W/m²  0.98  181.1 km ( 0.15 % p_s)   2.8 / 4.4 / 6.8 km
+  1  31.0    348.2 K        0.696       168 W/m²  0.99  1270.0 km ( 0.05 % p_s)   5.6 / 8.5 / 13.2 km
+  1  61.0    358.1 K        0.735       147 W/m²  0.99  1270.0 km ( 0.03 % p_s)   8.4 / 12.8 / 20.9 km
+  1 127.0    369.0 K        0.772       126 W/m²  0.99  1270.0 km ( 0.02 % p_s)   13.1 / 20.9 / 40.2 km
+  2   0.5    292.2 K        0.340       183 W/m²  0.50   10.5 km ( 1.91 % p_s)   0.2 / 0.4 / 0.9 km
+  2   1.0    295.3 K        0.367       261 W/m²  0.74   12.0 km ( 1.54 % p_s)   0.3 / 0.6 / 1.0 km
+  2   3.0    302.0 K        0.423       310 W/m²  0.96   16.2 km ( 0.97 % p_s)   0.6 / 1.1 / 1.7 km
+  2  10.0    310.1 K        0.485       285 W/m²  0.99   24.4 km ( 0.56 % p_s)   1.4 / 2.0 / 2.8 km
+  2  31.0    317.8 K        0.537       257 W/m²  1.00   39.5 km ( 0.34 % p_s)   2.4 / 3.1 / 4.1 km
+  2  61.0    322.5 K        0.566       241 W/m²  1.00   58.0 km ( 0.25 % p_s)   3.1 / 3.9 / 5.0 km
+  2 127.0    327.6 K        0.596       225 W/m²  1.00  106.8 km ( 0.18 % p_s)   3.9 / 4.9 / 6.3 km
+  (Höhen mit g ∝ 1/r²; über ~6 km ist das die verdünnte Hülle, die der Code bei 6,35 km abschneidet)
+
+=== 5. Regen aus der Energiebilanz ===
+  Sättigung bei 288 K: e = 1689 Pa = 5.6 % der Luft (Molenbruch), q = 4.56 g/kg
+  Wassersäule (Mischungsverhältnis bleibt beim Heben gleich): 100 % -> 13.9 mm, 80 % -> 11.2 mm  (Plan 14 mm)
+  Latenter Anteil feuchter Flächen: Δ/(Δ+γ) = 0.47 (Erde 0,63); Priestley-Taylor ×1,26 = 0.59 (Erde 0,79)
+  Regen P = Anteil·Fc/L, in m je Erdjahr (Plan 13.35: 2,7; Erde 1,0):
+    n=1 τ0=  1  Fc= 215 W/m²  Anteil 0.47  ->  1.29 m/a,  Verweilzeit des Dampfes  3.2 Erdtage
+    n=1 τ0=  1  Fc= 215 W/m²  Anteil 0.59  ->  1.62 m/a,  Verweilzeit des Dampfes  2.5 Erdtage
+    n=1 τ0=  3  Fc= 247 W/m²  Anteil 0.47  ->  1.48 m/a,  Verweilzeit des Dampfes  2.8 Erdtage
+    n=1 τ0=  3  Fc= 247 W/m²  Anteil 0.59  ->  1.86 m/a,  Verweilzeit des Dampfes  2.2 Erdtage
+    n=1 τ0= 31  Fc= 168 W/m²  Anteil 0.47  ->  1.00 m/a,  Verweilzeit des Dampfes  4.1 Erdtage
+    n=1 τ0= 31  Fc= 168 W/m²  Anteil 0.59  ->  1.27 m/a,  Verweilzeit des Dampfes  3.2 Erdtage
+    n=2 τ0=  3  Fc= 310 W/m²  Anteil 0.47  ->  1.85 m/a,  Verweilzeit des Dampfes  2.2 Erdtage
+    n=2 τ0=  3  Fc= 310 W/m²  Anteil 0.59  ->  2.33 m/a,  Verweilzeit des Dampfes  1.7 Erdtage
+    n=2 τ0= 31  Fc= 257 W/m²  Anteil 0.47  ->  1.54 m/a,  Verweilzeit des Dampfes  2.6 Erdtage
+    n=2 τ0= 31  Fc= 257 W/m²  Anteil 0.59  ->  1.94 m/a,  Verweilzeit des Dampfes  2.1 Erdtage
+  Auftrieb: Wasserdampf (18 u) in 222-u-Luft. Gesättigte Luft ist um 5.2 % leichter -> wirkt wie 15 K Erwärmung (Erde: 1,0 % / 3 K)
+
+=== 6. Wo Wolken entstehen und ob Regen ankommt ===
+  Bodenfeuchte 80 %: 0 km 288.0 K S=0.80 | 1 km 277.6 K S=0.72 | 2 km 269.6 K S=0.71 | 3 km 263.3 K S=0.74 | 4 km 258.0 K S=0.78 | 5 km 253.7 K S=0.82 | 6 km 250.1 K S=0.86 | 7 km 246.9 K S=0.91 | 8 km 244.2 K S=0.96
+    gehobene Luft wird (über Eis) gesättigt bei: nicht bis 8 km m
+  Bodenfeuchte 100 %: 0 km 288.0 K S=1.00 | 1 km 277.6 K S=0.90 | 2 km 269.6 K S=0.88 | 3 km 263.3 K S=0.92 | 4 km 258.0 K S=0.97 | 5 km 253.7 K S=1.02 | 6 km 250.1 K S=1.08 | 7 km 246.9 K S=1.14 | 8 km 244.2 K S=1.20
+    gehobene Luft wird (über Eis) gesättigt bei: 4580.0 m
+  Nötige Abkühlung bei gleichem Druck bis zur Sättigung (Taupunktabstand), Bodenluft 80 %:
+    288 K: 3.4 K
+    283 K: 3.3 K
+    278 K: 3.2 K
+  Tropfen (Schätzwerte: k = 0.012 W/mK, D_v = 3.1e-05 m²/s): G = 6.1e-11 m²/s, Wärmeleitung bremst 79 %
+    r = 0.05 mm: fällt  0.5 m/s, verdunstet bei S = 0,7 nach     47 s =  0.02 km Fallweg
+    r = 0.20 mm: fällt  2.4 m/s, verdunstet bei S = 0,7 nach    279 s =  0.67 km Fallweg
+    r = 0.50 mm: fällt  3.8 m/s, verdunstet bei S = 0,7 nach    973 s =  3.71 km Fallweg
+    r = 1.00 mm: fällt  5.4 m/s, verdunstet bei S = 0,7 nach   2423 s = 13.06 km Fallweg
+
+=== 7. Nebenbefund Salzlauf (gleiche Luft, 3 bar, T_eff 81 K) ===
+  τ0 =       10: Boden  99.2 K
+  τ0 =      127: Boden 116.7 K
+  τ0 =     1000: Boden 133.1 K
+  τ0 =    10000: Boden 154.1 K
+  τ0 =   100000: Boden 177.3 K
+  Dampfdruck C4F10 bei 150 K: 3.2 Pa (Tripelpunkt 144 K) -> eine 3-bar-PFC-Luft fröre aus

@@ -2450,13 +2450,13 @@ Die Sonnenabstände stehen an mehreren Stellen in **Mio km**, gemeint sind **tau
 
 1. **Wärmekapazität der Schwerluft (betrifft 13.6, 13.7, 13.12, 13.30, 13.35, Fragen 20/37, `src/physics/sound.ts`).** Der Plan setzt c_p = 4k je Molekül („sechs Freiheitsgrade“). Ein Perfluorkarbon mit 200–250 u hat real etwa 17–27 k; die Luft hat **c_p/R = 22,1 (826 J/(kg·K)), γ = 1,047** (mit echten Stoffdaten nachgerechnet in **O.8**). Folgen:
    - trockene Abkühlung **≈ 12 K/km statt 62–65** (oben mit g ∝ 1/r² weniger), Schall **106 m/s** statt 116;
-   - 0 °C liegt im Mittel bei ~1,5 km (Pole ~0,6 km), also über allen Gipfeln außer an den Polen, nicht bei ~450 m; die Wolkendecke bei 1,3 km / 200 K fällt;
+   - 0 °C liegt bei ~1,5 km, also über allen Gipfeln, nicht bei ~450 m; die Pole sind kaum kälter (O.9); die Wolkendecke bei 1,3 km / 200 K fällt;
    - ab c_p ≳ 0,7 kJ/(kg·K) kondensiert gehobene Luft gar nicht (der Partialdruck fällt schneller als der Sättigungsdruck) – die ganze Höhenleiter (`deck`, `deckLow`) hängt daran;
    - **der Code widerspricht sich selbst:** `CP = 4k/m` gehört zu γ = 4/3, das eingestellte `GAMMA = 1.23` ergäbe 49 K/km; der Kommentar „both fit“ stimmt nicht. Die Begründung „O₂ senkt γ“ ist umgekehrt (O₂ hebt γ).
    - Mit dem *Spiel*-c_p wiederum ist die feuchte Adiabate 22,6 K/km bei 65 K/km trocken – gesättigte Luft wäre stark labil, Gewitter zwingend. „Neutral, Landregen, kein Donner“ (13.35) hält **in keinem** der beiden Fälle. Auch „neutrale Troposphäre ⇒ keine barokline Instabilität“ ist umgekehrt (Eady-Wachstum ∝ 1/N).
    - Eine steile Abkühlung bekäme man nur mit *schweren Atomen* statt großer Moleküle (der in Frage 23 verworfene Weg).
 2. **Entweichen der Luft (13.8, 13.10, 13.12, 13.19, Fragen 20/35, `sheet.test.ts`).** λ wird am Boden statt an der Exobase angesetzt. Bei λ_Boden ≈ 6–13, 0,3 bar und g ∝ 1/r² gibt es keine Exobase im üblichen Sinn; die Luft strömt hydrodynamisch, energiebegrenzt ab. Die Haltezeiten (1 Mio / 6,6 Mio / 10 Mio a) sind damit **nicht begründet**; mit erdähnlichem EUV wären es 10²–10⁴ a, für 1 Mio a dürfen nur ~3 kW in die Hebung gehen. **Glutstein** (λ ≈ 1, bei 800 K 0,63): freier Abfluss, 1 Pa in Sekunden bis ~10⁴ a – „thin but bound“ im Weltblatt stimmt nicht, die Haltezeit 10⁸–10⁹ a (13.19) ist falsch, 13.10 hat recht. **Dünenkamm** (λ 3,9): 300 Pa halten ~1 600 a, bei warmer Oberschicht Stunden. Das ist die größte offene Baustelle des Weltenbaus: entweder ein ausdrücklicher Nachschub-/Rückhalte-Mechanismus als Weltsetzung, oder die Luft bekommt eine kalte, dichte Oberschicht mit nachgerechneter Energiebilanz.
-3. **Energiebilanz und Treibhaus (13.7, 13.23, 13.35, Weltblatt).** Grünhafens 288 K sind genau die Gleichgewichtstemperatur ohne Treibhaus (2 229 W/m², A 0,3). Gleichzeitig: Weltblatt τ_IR = 31–61, 13.23 „τ ≈ 127 schon bei 0,3–1 bar“ (Salzlauf +194 K), 13.7 „10–20 K Treibhaus“ (entspräche τ ≈ 0,3), 13.35 rechnet 195 W/m² Verdunstung bei null Treibhaus. Das passt nicht zusammen; mit τ ≫ 1 läge Grünhafen bei 350–550 K. Einzelne Banden bei 7–12 µm erlauben außerdem keinen grauen τ von 127. Der Breitenterm (0.6.65) hebt das globale Mittel um 2,2 K auf 290,2 K statt es zu halten.
+3. **Energiebilanz und Treibhaus (13.7, 13.23, 13.35, Weltblatt).** Grünhafens 288 K sind genau die Gleichgewichtstemperatur ohne Treibhaus (2 229 W/m², A 0,3). Gleichzeitig: Weltblatt τ_IR = 31–61, 13.23 „τ ≈ 127 schon bei 0,3–1 bar“ (Salzlauf +194 K), 13.7 „10–20 K Treibhaus“ (entspräche τ ≈ 0,3), 13.35 rechnet 195 W/m² Verdunstung bei null Treibhaus. Das passt nicht zusammen; mit τ ≫ 1 läge Grünhafen bei 350–550 K *(mit der echten Adiabate: 318–358 K bei τ 31–61, und τ₀ ≈ 0,5–1 gibt 292–302 K – siehe O.9)*. Einzelne Banden bei 7–12 µm erlauben außerdem keinen grauen τ von 127. Der Breitenterm (0.6.65) hebt das globale Mittel um 2,2 K auf 290,2 K statt es zu halten.
 4. **Inneres und Wärme (13.7, 13.8, 13.15, 13.17, 13.28, 13.32, 13.33).** Bildungswärme 0,6·GM/R = 37 kJ/kg ≈ **37 K** Erwärmung; die Formel 1,4·10¹³/t ist ~30× zu groß, „1,4 W/m² Bildungswärme“ unmöglich (≤ 0,14). Radiogen liefert ein 6-km-Körper ~4·10⁻⁵ W/m². 0,72 W/m² lassen sich bei R = 6,35 km **rein leitend** abführen (Zentrum 760–1 140 K über der Oberfläche, konduktiv ~1 200 K) → kein flüssiger Eisenkern (Kernrand ~640 K), kein Dynamo aus „duktilem Kern“, „magma-nah unter 2,5 km“ falsch (870–1 010 K), aktive Konvektion folgt nicht. Bei ρ 5 526 und 172 MPa wäre Grünhafen ~69 % Eisen (Kern ~5 km, Silikat ~1,35 km). Die Isostasie-Begründung der Berghöhen trägt nicht: die 1,4-km-Platte trägt km-breite Ketten elastisch (Biegewellenlänge 43 km, Last 20 MPa ≪ Gesteinsfestigkeit) – der „Handel Berge gegen Vulkane“ folgt nicht. Gezeitenwärme wird starr gerechnet (k₂/Q 10⁻⁵), behauptet wird ein Magmaozean – beides zugleich geht nicht. **Wenn Vulkane, Dynamo und junge Oberfläche bleiben sollen, braucht es eine ausdrückliche Wärmequelle als Weltsetzung.**
 5. **Gezeiten (13.8, 13.14, 13.15, 13.16, 13.19, 13.30, 13.31).**
    - Sonnenflut: Gleichgewichtshub **19,2 m (+12,8 / −6,4)**, nicht 25,6 m (P₂ läuft von −½ bis +1). Die im Code gemessene mittlere Meerestiefe ist 86 m (nicht 45), die Resonanztiefe für 10 min liegt bei ~114 m – die echte Flut kann ein Vielfaches sein. Trocken fallen ~5 % der Meeresfläche, nicht „ein Drittel bis die Hälfte“.
@@ -3975,7 +3975,7 @@ Der Code ist dabei **in sich widersprüchlich**: `CP = 4k/m` gehört zu γ = 4/3
 | 3 000 m | 263,3 K | 4,3 kPa | 0,032 | 0,071 | 0,74 |
 | 6 350 m | 248,9 K | 1,3 kPa | 0,019 | 0,049 | 0,88 |
 
-- **0 °C liegt bei ~1,5 km** im globalen Mittel (Plan: Schneegrenze 430 m, „29 K unter dem Meer“). Mit dem Breitenterm aus 0.6.65: am Äquator (296 K) bei ~2,3 km, an den Polen (280 K) bei ~0,6 km. Die höchsten Gipfel (550–724 m) sind nur **7–9 K** kälter als das Meer, nicht 38–47 K. **Schnee gibt es nur auf polnahen Gipfeln.**
+- **0 °C liegt bei ~1,5 km** im globalen Mittel (Plan: Schneegrenze 430 m, „29 K unter dem Meer“). Die höchsten Gipfel (550–724 m) sind nur **7–9 K** kälter als das Meer, nicht 38–47 K. *(Hier stand zuerst „an den Polen bei ~0,6 km, Schnee nur auf polnahen Gipfeln“ – das setzte den Breitenterm aus 0.6.65 voraus, und den widerlegt O.9: die Pole sind höchstens ~1 K kälter.)* **Schnee gibt es bei 288 K nirgends.**
 - 219 K (die C₄F₁₀-Wolkendecke) und 190 K (C₃F₈-Schleier) werden in der ganzen Luft bis 6,35 km **nicht** erreicht (tiefster Wert 249 K).
 
 **4. Der eigentliche Befund: gehobene Luft kondensiert nicht.** Beim Aufsteigen fallen Druck und Sättigungsdampfdruck beide mit der Temperatur. Der Druck fällt mit d ln p/d ln T = c_p/R, der Sättigungsdruck mit L/(RT) (Clausius-Clapeyron). Gehobene Luft nähert sich der Sättigung nur, wenn **L/(RT) > c_p/R**. Auf der Erde ist c_p/R = 3,5 und L/(RT) für Wasser ≈ 19 – deshalb gibt es Wolken. Hier ist c_p/R = **22,1**:
@@ -3996,7 +3996,7 @@ Die Tabelle in Punkt 3 zeigt es direkt: S fällt für das Trägergas mit der Hö
 - **13.35 (Regen):** „Landregen aus Schichtwolken, ausgelöst durch die Bänder und die Berge“ fällt. Orografische Hebung *trocknet* die Luft relativ. 2,7 m/a Regen, „Wälder überall“ und die dreifache Ernte aus 13.37 hängen daran. Die Verdunstung von 195 W/m² braucht eine Senke, und die gibt es nur über Strahlungskühlung. Das ist eng und reicht weit.
 - **13.6 Weg 2, 13.7, Frage 20, Frage 37 (`deck` 200 K), 13.8 (Schall 120), Frage 43 (γ 1,23), 13.30 („Adiabate 65,5 K/km gehalten“), 13.35 (Schall 115 → 109 m/s)**, README (65 / 47 K/km), erkundung.md (Schnee bei 450 m, 620-m-Berg 38 K kälter).
 - **Code:** `sound.ts` (`GAMMA`, `CP`, Schall 116 → 106 m/s, die Mach-Zahlen ~9 % höher), die Temperaturanzeige (Adiabate 65 → ~12 K/km), `clouds.ts`/`deck`/`deckLow` (physikalisch nicht begründet), die Klangskala `Sound.setAir` (Verhältnisse bleiben ähnlich, weil γ überall ~1,05 ist). Glutstein (500 K) und Dünenkamm (200 K): dieselbe Luft, also Γ ≈ g/c_p mit c_p(T) – Glutstein ~8 K/km statt 47, Dünenkamm ~9 K/km statt 40.
-- **13.12 Punkt 5 und 13.35 (Nacht, Breite):** Die Luft ist thermisch noch träger als gedacht (0,09 K je Nacht). Das stützt „das Wetter ist senkrecht“ nicht mehr, weil die senkrechte Spanne jetzt klein ist: **das Klima ist eher ein Breitengrad als eine Höhenlage** – das Gegenteil des Merksatzes.
+- **13.12 Punkt 5 und 13.35 (Nacht, Breite):** Die Luft ist thermisch noch träger als gedacht (0,09 K je Nacht). Die senkrechte Spanne ist jetzt klein (7–9 K bis zum Gipfel), und die waagerechte auch (O.9: ~1 K in der Luft): **das Klima ist weder eine Höhenlage noch ein Breitengrad – der Planet hat überall fast dieselbe Temperatur.** *(Hier stand zuerst „eher ein Breitengrad“; das hat O.9 widerlegt.)*
 
 **6. Was eng ist und was nicht** (nach der Regel der Enge):
 
@@ -4008,3 +4008,77 @@ Die Tabelle in Punkt 3 zeigt es direkt: S fällt für das Trägergas mit der Hö
 - **Locker:** die genaue Mischung (A oder B ändert nichts), ±5 % in c_p, die genaue Oberschicht-Temperatur.
 
 **Kurz:** Ja, die Wärmekapazität stand schon im Plan (13.12 Punkt 1). Sie ist dort aber mit eingefrorenen Schwingungen gerechnet: c_p = 4k statt ~22k je Molekül. Mit den echten Stoffdaten wird aus 65 K/km etwa 12, aus 116 m/s 106 m/s, aus γ 1,23 1,047 – und die Luft kann beim Aufsteigen weder Wasser- noch Fluorkohlenstoff-Wolken bilden.
+
+#### O.9 Wasserkreislauf und Pol–Äquator-Gefälle mit der echten Wärmekapazität (10.12.2026)
+
+Auftrag des Spielers: *den Wasserkreislauf durchrechnen* – und die Frage, ob die Pole dann nicht ohnehin kaum kälter wären als der Äquator. Skript und Ausgabe: `pruefung/o9/wasserkreislauf.py`, `pruefung/o9/ergebnis.txt` (Stoffdaten wie O.8). **Geschätzt** und nicht nachgeschlagen sind: die Austauschzahl Boden–Luft (1,5·10⁻³), die Wärmeleitfähigkeit (0,012 W/(m·K)) und die Dampfdiffusion (3,1·10⁻⁵ m²/s) im PFC-Gas, die Schichtung N der Troposphäre und die graue Strahlung (ein τ für alle Wellenlängen).
+
+**1. Die Pole sind kaum kälter – die Vermutung des Spielers stimmt.**
+
+| Breite | 0° | 15° | 30° | 45° | 60° | 75° | 90° |
+|---|---|---|---|---|---|---|---|
+| absorbierte Sonne im Jahresmittel (W/m²) | 478 | 463 | 419 | 352 | 269 | 206 | 190 |
+
+Der Antrieb ist da: 288 W/m² Unterschied zwischen Äquator und Pol, wie auf der Erde. Die Luft gleicht ihn aber fast vollständig aus. Drei unabhängige Wege führen zum selben Ergebnis:
+
+- **Zeitskalen.** Die Luft braucht 5,4 Erdtage, um sich durch Strahlung umzustellen. Der Wind trägt sie in **33 Minuten** vom Äquator zum Pol. Das Verhältnis liegt bei ~250; auf der Erde (Strahlungszeit ~1 Monat, Weg 10 000 km) liegt es bei ~5. Die Luft sieht außerdem nur das Jahresmittel: Ein Umlauf dauert 59 Minuten.
+- **Energiebilanzmodell** (diffusiver Transport): ΔT = ΔQ / (B + 6·C·D/a²), mit der Säule C = 2,53 MJ/(m²·K) und a = 6 350 m.
+
+  | Mischung D (m²/s) | 30 | 100 | 300 | 1 000 | 3 000 | 10 000 |
+  |---|---|---|---|---|---|---|
+  | ΔT Äquator–Pol | 22 K | 7 K | 2,5 K | 0,8 K | 0,25 K | 0,08 K |
+
+  Die 16 K des Codes (0.6.65: 296 → 280 K) verlangen D ≈ 40 m²/s, also eine Mischung von 1 cm/s über 3 km. Das ist praktisch stehende Luft. Setzt man selbstkonsistent an (Wirbel aus dem thermischen Wind: 2,8 m/s je K Gefälle, Deformationsradius ~2,6 km), kommt **ΔT ≈ 0,3–1 K** heraus.
+- **Hadley-Zelle** (Held–Hou): Die „Planetengeschwindigkeit“ Ωa ist nur 22 m/s (Erde: 465). Schon 5 K Gefälle ergeben eine thermische Rossby-Zahl von 1,4: Die Hadley-Zelle reicht dann bis zum Pol, wie auf Venus und Titan. Für die *Temperatur* ist Grünhafen trotz 30-Minuten-Drehung ein **langsamer Dreher**. 13.12 Punkt 6 (Rossby 0,29, „die Drehung bestimmt die Strömung“, Bänder) gilt für den Wind auf kleinen Skalen, nicht für die Wärme.
+
+**Am Boden** bleibt etwas übrig. Die Sonne heizt den Boden, nicht die Luft, und der Boden gibt die Wärme mit ~17 (fühlbar) + ~15 (feucht) + ~3 W/(m²·K) (Strahlung) an die Luft ab. Bei gleichförmiger Luft ist der Boden im Jahresmittel am Pol kälter als am Äquator: **feuchtes Land ~8 K, nackter Fels ~14 K** (die bodennahe Luft liegt dazwischen). Das **Meer** zeigt **~0 K**: Die Gezeitenströme (4 m/s, 10-Minuten-Takt) mischen 86 m Wasser über ~400 m Hub.
+
+> **Ergebnis:** Die freie Luft ist überall auf **~1 K** gleich warm, das Meer ebenso. Nur Landböden an den Polen sind einige Kelvin kühler. Mit den 7–9 K zum höchsten Gipfel (O.8) heißt das: **Grünhafen hat überall fast dieselbe Temperatur.** Der Breitenterm ±8 K aus 0.6.65 (`latFactor`) und „Pol–Äquator 10–20 K“ aus 13.12 Punkt 5 halten nicht. Die Basis auf 15° S liegt nicht 5 K über dem Mittel. Wer 20–25 °C will, muss die **globale** Temperatur heben (Albedo oder Treibhaus, Punkt 2), nicht die Breite.
+
+**2. Der Strahlungshaushalt: Treibhaus und Kühlung der Luft.** Ein Wasserkreislauf braucht eine Luft, die Wärme ins All abstrahlt. Kondensieren heißt Wärme freisetzen, und die muss irgendwohin. Ohne Strahlungskühlung der Luft gibt es im Gleichgewicht keinen Regen. Gerechnet ist ein graues Strahlungs-Konvektions-Gleichgewicht: Sonne am Boden, Infrarot mit optischer Tiefe τ₀ ∝ pⁿ (n = 1: gleichmäßig gemischter Absorber, n = 2: druckverbreitert), Troposphäre auf der **echten** Adiabate.
+
+Entscheidend ist κ = R/c_p = **0,045** (Erde 0,286). Die Bodentemperatur folgt T_Boden ≈ T_Abstrahlung · (p_Boden/p_Abstrahlung)^κ, und mit κ = 0,045 wächst sie mit τ nur sehr langsam.
+
+| n | τ₀ | T_Boden bei Albedo 0,3 | Albedo für 288 K | Konvektionsfluss F_c (= Kühlung der Luft) bei 288 K | 50 % der Kühlung unterhalb von |
+|---|---|---|---|---|---|
+| 1 | 0,5 | 296 K | 0,37 | 151 W/m² | 0,7 km |
+| 1 | 1 | 302 K | 0,42 | 215 W/m² | 0,9 km |
+| 1 | 3 | 315 K | 0,52 | 247 W/m² | 1,9 km |
+| 1 | 10 | 332 K | 0,62 | 207 W/m² | 4,4 km |
+| 1 | 31 / 61 (Weltblatt) | 348 / 358 K | 0,70 / 0,74 | 168 / 147 W/m² | 8,5 / 12,8 km |
+| 2 | 0,5 | 292 K | 0,34 | 183 W/m² | 0,4 km |
+| 2 | 1 | 295 K | 0,37 | 261 W/m² | 0,6 km |
+| 2 | 3 | 302 K | 0,42 | 310 W/m² | 1,1 km |
+| 2 | 31 | 318 K | 0,54 | 257 W/m² | 3,1 km |
+
+- **Korrektur zu O.0 Punkt 3:** Mit der echten Adiabate führt das Weltblatt-τ von 31–61 zu **318–358 K**, nicht zu 350–550 K. Der Widerspruch zu 288 K bleibt, ist aber kleiner. **20–25 °C bekommt man bei Albedo 0,3 mit einer schwachen IR-Trübung (τ₀ ≈ 0,5–1).** Das ist ein sauberer Weg zum Wunsch aus 13.35, ohne Breitenterm.
+- **Eine Tropopause in 0–6 km gibt es nicht.** In allen Fällen liegt sie bei ≤ 2 % des Bodendrucks, also weit draußen in der verdünnten Hülle, die der Code bei 6,35 km abschneidet. Die „Strahlungsgrenze bei 3,7–4,5 km“ (13.12 Punkt 2) und die Schichtentabelle (13.12 Punkt 11) fallen. Für das Entweichen (O.0 Punkt 2) heißt das: Die Konvektion reicht bis in die äußerste Hülle.
+
+**3. Wie viel Regen.** Der Regen folgt aus der Energie: P = (latenter Anteil) · F_c / L.
+
+- **Latenter Anteil:** Für feuchte Flächen ist Δ/(Δ+γ) = **0,47** (Erde 0,63), nach Priestley–Taylor 0,59 (Erde 0,79, passt zur Erde). Die schwere Luft trägt fühlbare Wärme besser, weil ρc_p = 2 300 J/(m³·K) ist, doppelt so viel wie auf der Erde.
+- **Regen: 1,0–2,3 m je Erdjahr** über alle Fälle. Plausibel (n = 1, τ₀ 1–3) sind **1,3–1,9 m/a**. Die 2,7 m/a aus 13.35 liegen über allen Fällen; „2,7-mal die Erde“ wird **„1,3- bis 2-mal die Erde“**.
+- **Wasserdampf:** 5,6 % der Luftmoleküle bei Sättigung, weil die Luft nur 0,3 bar hat. Die Säule ist 11–14 mm (die 14 mm aus 13.35 stimmen). Der Dampf bleibt **2–4 Erdtage** in der Luft (13.35: zwei).
+- **Auftrieb:** Wasserdampf mit 18 u in einer 222-u-Luft. Gesättigte Luft ist **5,2 % leichter** als trockene, das wirkt wie **15 K Erwärmung** (Erde: 3 K). **Feuchte ist der stärkste Auftrieb dieser Welt:** Feuchte Luft steigt, trockene sinkt – stärker, als Temperaturunterschiede es könnten.
+
+**4. Wo Wolken entstehen.** Gehobene Luft entfernt sich von der Sättigung (O.8). Mit 80 % Feuchte am Boden ist S: 0,80 (0 km), 0,72 (1 km), 0,71 (2 km), 0,74 (3 km), 0,78 (4 km), 0,86 (6 km). Gesättigt wird gehobene Luft erst über Eis, und nur wenn sie am Boden schon gesättigt war: ab **~4,6 km**. Bis zur Sättigung muss bodennahe Luft bei gleichem Druck um **~3,4 K** abkühlen.
+
+Daraus folgt eine andere Wolkenwelt als auf der Erde:
+
+- **Wolken entstehen, wo die Luft durch Strahlung abkühlt, nicht wo sie steigt.** Bei schwacher IR-Trübung (τ₀ ≤ 3) liegt die Hälfte der Kühlung in den untersten 0,4–1,9 km. Dort bilden sich **Schichtwolken, Hochnebel und Nebel**, wie die Stratocumulus-Decken über irdischen kalten Meeren: oben gekühlt, von oben her durchmischt. Die Wolke kühlt, das Wasser fällt aus, die entfeuchtete Luft wird schwerer und sinkt. Die Abwinde kommen aus der Wolke, nicht von unten.
+- **Bei starker Trübung (τ₀ ≳ 10)** liegt die Kühlung bei 4–13 km. Dann wären die Wolken hohe Eisschleier in der verdünnten Hülle, und der Regen fiele durch Kilometer trockener Luft.
+- **Ob der Regen ankommt** (geschätzte Stoffwerte, S = 0,7 unter der Wolke): Tropfen von 0,05 mm verdunsten nach 20 m, von 0,2 mm nach 0,7 km, von 0,5 mm nach 3,7 km, von 1 mm erst nach 13 km. Die schlechte Wärmeleitung des PFC-Gases bremst das Verdunsten um ~80 %. Aus niedrigen Schichtwolken (0,5–1,5 km) kommt also **Niesel und feiner Regen** an. Aus hohen Schleiern kommen nur große Tropfen an, der Rest verdunstet unterwegs (Fallstreifen).
+- **Keine Quellwolken, keine Gewitter** – jetzt aus einem anderen Grund als in 13.35: Steigende Luft trocknet aus, statt zu kondensieren. **Kein Schnee** bei 288 K, nirgends.
+
+**5. Was das trifft.**
+
+- **13.12:** Punkte 2, 5 (Pol–Äquator 10–20 K), 9 (Höhenleiter), 10 (Jet über der Wolkendecke bei 2–4 km) und 11 (Schichten).
+- **13.35:** Die Breite ist nicht der Grund für 15 °C an der Basis. Regen fällt nicht als „Landregen, ausgelöst durch Bänder und Berge“, sondern als Niesel aus strahlungsgekühlten Schichtwolken. 2,7 m/a werden 1,3–1,9 m/a. Der Satz „auf Salzlauf … Nebel und Tau“ gilt jetzt für **Grünhafen**.
+- **13.37:** Die dreifache Ernte stützt sich unter anderem auf 2,7× Regen, also auf eine schwächere Stütze.
+- **13.4:** Wälder „überall“: Der Regen reicht für Wälder (1,3–1,9 m/a, ohne Winter), verteilt sich aber nach Nebel und Wolkenlage, nicht nach Gebirgen. Es gibt keinen Regenschatten hinter Bergen.
+- **Code:** `latFactor` (0.6.65) ist physikalisch falsch. `deck` und `deckLow` sind als Höhen nicht begründet: Die Schicht läge bei ~0,5–2 km, wo die Strahlungskühlung sitzt, und wäre **eine** Wasserdecke, nicht drei Decken. Die Temperaturanzeige fällt mit ~12 K/km (O.8).
+- **erkundung.md:** Schnee bei 450 m, kalte Berge – beides fällt.
+
+**6. Nebenbefund: Salzlauf kann seinen Ozean nicht halten.** Dieselbe Rechnung mit 3 bar und T_eff = 81 K gibt einen Boden von 99 K (τ₀ = 10), 117 K (τ₀ = 127), 133 K (τ₀ = 10³) und 177 K (τ₀ = 10⁵). Der „Venus-Faktor 3,18“ aus 13.23 gilt für CO₂ (κ ≈ 0,2), nicht für eine Luft mit κ = 0,045. Der Treibhauseffekt einer PFC-Luft ist mit jeder Trübung zu schwach für einen flüssigen Ozean bei 81 K. Schlimmer noch: Bei 100–150 K hat C₄F₁₀ einen Dampfdruck von wenigen Pa (3,2 Pa bei 150 K). **Eine 3-bar-PFC-Luft würde auf Salzlauf ausfrieren.** Das betrifft 13.23 (Klima, Luft, Ozean), 13.34 (Frost aus der Luft) und 13.35 (Salzlauf). Ein eigener Abschnitt ist nötig, enge × weite Stelle.
+
+**7. Kurz.** Grünhafen ist ein Planet **ohne Temperaturgegensätze**: überall ~gleich warm, Gipfel 7–9 K kälter, Pole ≤ 1 K (Luft) bis einige K (Landböden). Sein Wetter ist ein **Feuchtewetter**: Feuchte Luft steigt, Wolken entstehen durch Abstrahlung als Schichtwolken und Nebel, und es fällt **Niesel, 1,3–1,9 m im Erdjahr**. Es gibt weder Schnee noch Gewitter noch Regenschatten. Die Temperatur stellt man über die globale Bilanz ein, und schwache IR-Trübung (τ₀ ≈ 0,5–1) gibt die gewünschten 20–25 °C.
