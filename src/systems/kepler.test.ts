@@ -70,13 +70,13 @@ describe('Wanderer', () => {
   const w = sys.bodies.find((b) => b.def.id === 'wanderer')!;
 
   it('runs from near Glutstein out past Frostkern in about 78 minutes, tilted', () => {
-    expect(w.orbit!.pe).toBeCloseTo(23120, -1);
-    expect(w.orbit!.ap).toBeCloseTo(112880, -1);
+    expect(w.orbit!.pe).toBeCloseTo(107313, -1);
+    expect(w.orbit!.ap).toBeCloseTo(523942, -1);
     expect((2 * Math.PI) / w.orbit!.n / 60).toBeCloseTo(78, 0);
-    expect(w.orbit!.vMax).toBeGreaterThan(190);
-    expect(w.orbit!.vMax).toBeLessThan(215);
+    expect(w.orbit!.vMax).toBeGreaterThan(880);
+    expect(w.orbit!.vMax).toBeLessThan(960);
     expect(w.def.g).toBe(0.1);
-    expect(w.def.soi).toBeGreaterThan(780);
+    expect(w.def.soi).toBeGreaterThan(500);
   });
 
   it('never passes through a planet, nor through the inner part of a planet’s sphere', () => {
@@ -89,7 +89,7 @@ describe('Wanderer', () => {
   it('starts falling in towards the sun', () => {
     const r = positionAt(w, 0), v = velocityAt(w, 0);
     expect(r.dot(v)).toBeLessThan(0);
-    expect(r.length()).toBeGreaterThan(50000);
-    expect(r.length()).toBeLessThan(55000);
+    expect(r.length()).toBeGreaterThan(230000);
+    expect(r.length()).toBeLessThan(260000);
   });
 });

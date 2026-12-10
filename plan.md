@@ -1,6 +1,6 @@
 # Oliversum – Plan
 
-Stand: 10. Dezember 2026 (Version 0.6.58; gebaut sind Wind, Atmosphären, Wolken, Temperatur je Körper, Klang, Jet-Windprofil, HUD mit Temperatur und Druck, Wasserwolken bei 305 m und die Windanzeige. Das neue Kopernikus-System – Sonne ×100, Bahnen ×4,642, Ringfels ×2, der Wasserplanet mit Ringen und drei Monden – ist **gerechnet und geprüft, aber nicht gebaut** ([13.23](#stand), [13.24](#aussenguertel)). Alle Zahlen an einer Stelle: [das System in Zahlen](#zahlen).)
+Stand: 10. Dezember 2026 (**Version 0.6.59**; gebaut sind Wind, Atmosphären, Wolken, Temperatur je Körper, Klang, Jet-Windprofil, HUD – und seit 0.6.59 das **neue Kopernikus-System**: Sonne ×100, Bahnen ×4,642, Ringfels ×2, der Ozeanplanet Salzlauf mit Ringen und drei Monden, Dämmer rückwärts ([13.23](#stand), [13.24](#aussenguertel)). Alle Zahlen an einer Stelle: [das System in Zahlen](#zahlen).)
 
 ## Inhalt
 
@@ -255,7 +255,7 @@ Stand 0.6.20 (Grünhafen 9,81 m/s²; die Flüge gerechnet ohne den Ebenenwechsel
 |---|---|---|---|---|---|---|---|
 | Glutstein | 44,0 km | 16,6 min | **204 km** | 16,6 min | 3,5° | 8 km | 6,0 km |
 | Grünhafen | 102,6 km | 59,3 min | **476 km** | 59,3 min | Bezugsebene | 35 km | 32,1 km |
-| Kiesel | 29,3 km um Grünhafen | 26,4 min | **unverändert** | 26,4 min | i = π (rückwärts) | 3,0 km | 2,9 km |
+| Kiesel | 29,3 km um Grünhafen | 26,4 min | **28,1 km** | 24,8 min | i = π (rückwärts) | 3,0 km | 2,9 km |
 | Dünenkamm | 214,9 km | 3,0 h | **998 km** | 3,0 h | 1,5° | 52 km | 44,7 km |
 | Frostkern | 361,5 km | 6,5 h | **1 678 km** | 6,5 h | 2,5° | 69 km | 56,2 km |
 | Ringfels | 732,7 km | 18,9 h | **3 401 km** | 18,9 h | – | 237 km | 216 km |
@@ -1629,7 +1629,7 @@ Wunsch des Spielers im selben Zug: nicht nur *dieses* System bauen, sondern sage
 <a id="stand"></a>
 ### 13.23 Das neue Kopernikus-System (Stand 10. Dezember 2026)
 
-**Die Skalierung.** Eine Ursache, fünf Folgen:
+**Die Skalierung – gebaut in 0.6.59.** Eine Ursache, fünf Folgen:
 
 | Was | Wert | Warum |
 |---|---|---|
@@ -1648,8 +1648,8 @@ Wunsch des Spielers im selben Zug: nicht nur *dieses* System bauen, sondern sage
 
 - **Die Temperaturen bleiben** (der Sinn der Skalierung): 288 / 440 / 199 / 153 / 108 K, Wasserplanet 81 K.
 - **Die Abstände wachsen auf 7,4–10,5 mutual Hill-Radien** (×50: 5,9–8,3; heute 1,8–2,3). Die ×100 hilft doppelt: die Bahnen wachsen ×1,26, die gegenseitigen Hill-Radien aber nicht.
-- **Die Einflussbereiche (SOI) schrumpfen um 23 %** und liegen dann *innerhalb* des Hill-Radius – fürs Spiel die konservativere Wahl. SOI und Hill-Radius sind ohnehin fast dasselbe (Verhältnis 0,7–1,25): Grünhafen 43,6/34,9 km, Ringfels 223/188, Kiesel 2,9/3,0.
-- **Kiesel bleibt exakt:** 29,3 km, 26,4 min, 0,841 r_H – a ×4,642 und (m/M)^⅓ ×0,215 heben sich auf. Auch an seiner *Stabilität* ändert keine Schraube etwas: Drehung unter 26,4 min ließe ihn steigen, und weil er schon am Rand (0,85 r_H = 29,7 km) sitzt, wäre er in ~17 500 Jahren gestrippt; näher heran fällt er nur schneller. Eine dauerhaft stabile Bahn bräuchte Drehung < 12 min (Tag 10 min) und 17 km Abstand – eine andere Welt.
+- **Die Einflussbereiche (SOI) schrumpfen um 26 %** und liegen dann *innerhalb* des Hill-Radius – fürs Spiel die konservativere Wahl. SOI und Hill-Radius sind ohnehin fast dasselbe (Verhältnis 0,7–1,25): Grünhafen 32,1/34,9 km, Ringfels 216/237, Kiesel 2,9/3,0. Folge für den Bau: **Glutsteins Luft endet jetzt bei 2,9 km** statt 5,4 (der Check verbietet Luft über den Einflussbereich, und der ist nur noch 6,0 km groß) – bei 1 Pa spürt das niemand.
+- **Kiesel bleibt fast:** Der Hill-Radius ist unverändert (0,841 r_H), aber die **Einflussbereiche** schrumpfen um 26 % – und der Prüfcheck will den Mond innerhalb des Planetenbereichs. Er kreist deshalb bei **28,1 km** (11 500 statt 12 000 Groß), ein Jahr von 24,8 min statt 26,4; a ×4,642 und (m/M)^⅓ ×0,215 heben sich für den Hill-Radius auf. Auch an seiner *Stabilität* ändert keine Schraube etwas: Drehung unter 26,4 min ließe ihn steigen, und weil er schon am Rand (0,85 r_H = 29,7 km) sitzt, wäre er in ~17 500 Jahren gestrippt; näher heran fällt er nur schneller. Eine dauerhaft stabile Bahn bräuchte Drehung < 12 min (Tag 10 min) und 17 km Abstand – eine andere Welt.
 - **Die Bahngeschwindigkeiten** ×4,642 (181 → 840 m/s).
 - **Der Preis:** bei 24,4 km Radius ist die Sonne **82 500 kg/m³** dicht (Innendruck ~0,6 TPa) – ein entarteter Rest, kein Gestein. Wer 6 600 kg/m³ will, nimmt **R = 56 km**; das ist die einzige offene Stellschraube.
 

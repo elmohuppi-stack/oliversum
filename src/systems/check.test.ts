@@ -19,8 +19,8 @@ describe('checking a system', () => {
     expect(by('home').vOrbit).toBeCloseTo(159.7, 0);
     expect(by('home').vEscape).toBeCloseTo(225.9, 0);
     expect(by('home').hohmannDv).toBeNull();
-    expect(by('duene').hohmannDv!).toBeGreaterThan(376);
-    expect(by('duene').hohmannDv!).toBeLessThan(389);
+    expect(by('duene').hohmannDv!).toBeGreaterThan(405);
+    expect(by('duene').hohmannDv!).toBeLessThan(425);
     expect(by('duene').hohmannTime! / 60).toBeCloseTo(36.5, 0);
     expect(by('home').seaShare).toBeGreaterThan(0.1);
     expect(by('frost').seaShare).toBe(0);
@@ -32,10 +32,10 @@ describe('checking a system', () => {
     expect(by('home').radius).toBeCloseTo(6350, 0);
     expect(by('home').vOrbit).toBeCloseTo(249.6, 0);
     expect(by('home').vEscape).toBeCloseTo(353, 0);
-    expect(by('duene').hohmannDv!).toBeGreaterThan(592);
-    expect(by('duene').hohmannDv!).toBeLessThan(604);
-    expect(by('frost').hohmannDv!).toBeCloseTo(541, -1);
-    expect(by('glut').hohmannDv!).toBeCloseTo(556, -1);
+    expect(by('duene').hohmannDv!).toBeGreaterThan(640);
+    expect(by('duene').hohmannDv!).toBeLessThan(652);
+    expect(by('frost').hohmannDv!).toBeCloseTo(646, -1);
+    expect(by('glut').hohmannDv!).toBeCloseTo(705, -1);
     expect(by('duene').hohmannTime! / 60).toBeCloseTo(57, 0);
   });
 

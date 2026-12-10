@@ -291,5 +291,15 @@ function chooseHome(data: SystemData, locks: Locks) {
 export function addBodies(data: SystemData, seed: number, n: number): Generated {
   const locks: Locks = new Set(['star.radius', 'star.g', 'name']);
   for (const b of data.bodies) for (const l of bodyLockPaths(b)) locks.add(l);
-  return generate({ seed, base: data, locks, add: n });
+  const g = generate({ seed, base: data, locks, add: n });
+  // With a heavy sun the inner slots give a sphere smaller than twice the radius (the standard sun is 100 times
+  // the old one, plan 13.23: the sphere goes with a·(m/M)^0.4). Move such a body out instead of leaving an
+  // invalid system behind.
+  const known = new Set(data.bodies.map((b) => b.id));
+  for (let round = 0; round < 14 && !g.report.ok; round++) {
+    // the bodies that were already there must stay as they are, so only the new ones move out
+    for (const b of g.data.bodies) if (!known.has(b.id)) b.orbit = { ...b.orbit, a: b.orbit.a * 1.3 };
+    g.report = checkSystem(g.data);
+  }
+  return g;
 }

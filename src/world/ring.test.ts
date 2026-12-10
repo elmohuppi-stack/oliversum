@@ -24,15 +24,18 @@ function inRing(r: number, ang: number): Vector3 {
 }
 
 describe('Ringfels and its rings', () => {
-  it('the moons all circle in the equator, the way the planet turns', () => {
+  it('the moons circle in the equator, three with the planet and Dämmer against it', () => {
     const axis = ring.def.spin!.axis;
     expect(ring.def.spin!.rate).toBeGreaterThan(0);
-    for (const id of ['hueter', 'nuss', 'treiber', 'daemmer']) {
+    const normalOf = (id: string) => {
       const m = sys.bodies.find((b) => b.def.id === id)!;
       const r = m.position.clone().sub(ring.position), v = m.velocity.clone().sub(ring.velocity);
-      const normal = r.cross(v).normalize();
-      expect(normal.angleTo(axis), id).toBeLessThan(1e-3);
-    }
+      return r.cross(v).normalize();
+    };
+    for (const id of ['hueter', 'nuss', 'treiber']) expect(normalOf(id).angleTo(axis), id).toBeLessThan(1e-3);
+    // Dämmer runs backwards (plan 13.24): same plane, the normal the other way round. Going with the planet it
+    // would be thrown out at 0.62 Hill radii; against it, it holds.
+    expect(normalOf('daemmer').angleTo(axis)).toBeCloseTo(Math.PI, 2);
   });
 
   it('the rocks lie flat in the equator, go round at the speed of a circle, and leave the gap empty', () => {

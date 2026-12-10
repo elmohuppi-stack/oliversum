@@ -72,8 +72,9 @@ describe('world sheet', () => {
     const bondi = (4 * Math.PI * G ** 2 * 6590) / 3000 ** 3; // Ṁ = bondi · M² in the sun's rock
     const hole = Math.sqrt(rate / bondi);
     const doubling = 1 / (bondi * hole) / 3.156e7;
-    const shell = 814 ** 2 / Rsun ** 2; // the glowing shell's emissivity next to a blackbody of its temperature
-    const lightTime = dSun / C; // the sun's light is 0.34 s old
+    const rShell = Math.sqrt(lum / (4 * Math.PI * SIG * 5000 ** 4)); // the blackbody that would give the same light
+    const shell = rShell ** 2 / Rsun ** 2; // the glowing shell's emissivity next to such a blackbody
+    const lightTime = dSun / C; // the sun's light is 1.6 s old
     const rMetal = Math.sqrt(4e11 / ((2 / 3) * Math.PI * G * 1000 ** 2));
     const rFusion = ((3 * 1.6e26) / (4 * Math.PI * 1000)) ** (1 / 3);
 
@@ -103,13 +104,13 @@ describe('world sheet', () => {
       ['Wind: thermisch, gefühlt', `${thermalWind.toFixed(1)} m/s (f 48x Erde); 8 m/s ≙ ${feltWind.toFixed(0)} m/s Erde`, 'klein und schnell drehend, aber dichte Luft'],
       ['Licht, mittlere Einstrahlung', `390 W/m² = ${lightVsEarth.toFixed(2)}× Erde → 288 K`, 'aus der Temperatur bestimmt (13.20)'],
       ['λ bei 137 K (kalt)', `O₂ ${lamO2.toFixed(2)}, Luft ${lamAir.toFixed(2)}`, 'kalt bremst den Verlust (13.4)'],
-      ['Sonne: Konstante, Leuchten', `${solar.toFixed(0)} W/m², ${(lum / 1e14).toFixed(1)}·10¹⁴ W`, 'aus 288 K und A = 0,3 (13.20)'],
+      ['Sonne: Konstante, Leuchten', `${solar.toFixed(0)} W/m², ${(lum / 1e15).toFixed(2)}·10¹⁵ W`, 'aus 288 K und A = 0,3 (13.20)'],
       ['Sonne: Bedarf in 4,6 Mrd a', `${(need / 1e31).toFixed(1)}·10³¹ J`, 'die Anomalie'],
-      ['Sonne: Bildungswärme', `${(formation / need).toExponential(0)} davon = ${(formation / lum / 86400).toFixed(0)} Tage`, '0,6·GM²/R – ihr einziger Vorrat'],
+      ['Sonne: Bildungswärme', `${(formation / need).toExponential(0)} davon = ${(formation / lum / 3.156e7).toFixed(0)} Jahre`, '0,6·GM²/R – ihr einziger Vorrat'],
       ['Ruheenergie E = mc²', `${(rest / 1e27).toFixed(1)}·10²⁷ J, Bedarf ${(need / rest).toFixed(0)}-fach größer`, 'c = 300 km/s: der Vorrat reicht NICHT'],
       ['Schwarzes Loch als Motor', `${hole.toExponential(1)} kg, ${(fed / Msun).toExponential(1)} Sonnenmassen, ${(rate / 1000).toFixed(0)} t/s`, `verdoppelt in ${doubling.toFixed(1)} a ✗`],
       ['Sonnenlicht ist alt', `${lightTime.toFixed(2)} s von der Sonne`, 'c = 300 km/s (13.1)'],
-      ['Glutkörper: Schale', `10 km Körper, 12 km Schale, ${(shell * 100).toFixed(2)} % Emissionsgrad`, 'Linienspektrum (Frage 51)'],
+      ['Glutkörper: Schale', `${(Rsun / 1000).toFixed(1)} km Schale, ${(shell * 100).toFixed(1)} % Emissionsgrad`, 'Linienspektrum (Frage 51)'],
       ['Metall-H, Fusion', `${(rMetal / 1000).toFixed(0)} km / ${(rFusion / 1000).toFixed(0)} km`, 'Brauner Zwerg, Stern (13.21)'],
     ];
     console.log('\nWELTBLATT GRÜNHAFEN (Kopernikus)\n' + rows.map(([a, b, c]) => `  ${a.padEnd(24)} ${b.padEnd(38)} ${c}`).join('\n') + '\n');
@@ -169,19 +170,19 @@ describe('world sheet', () => {
     expect(zExo / R).toBeLessThan(4.2);
     // the sun (13.20): the anchor gives 2 229 W/m², and no ordinary source comes within nine orders of magnitude
     expect(solar).toBeCloseTo(2229, 0);
-    expect(lum / 1e14).toBeCloseTo(2.95, 1);
-    expect(need / formation).toBeGreaterThan(1e9); // formation heat lasts days, not billions of years
-    expect(formation / lum / 86400).toBeLessThan(400);
+    expect(lum / 1e15).toBeCloseTo(6.35, 1);
+    expect(need / formation).toBeGreaterThan(1e7); // formation heat lasts days, not billions of years
+    expect(formation / lum / 3.156e7).toBeLessThan(500); // years, not billions (the bigger sun holds more)
     // E = mc² with this world's c = 300 km/s: the sun's whole rest energy is 10 000x too small (13.20)
-    expect(need / rest).toBeGreaterThan(9000);
-    expect(need / rest).toBeLessThan(10000);
+    expect(need / rest).toBeGreaterThan(1500);
+    expect(need / rest).toBeLessThan(2600);
     // a black hole would have to eat 165 000 suns - no local source can do it
-    expect(fed / Msun).toBeGreaterThan(1e5);
+    expect(fed / Msun).toBeGreaterThan(1e4);
     expect(rate / 1000).toBeGreaterThan(50); // tonnes per second
     expect(doubling).toBeLessThan(2); // and it would double within a year
-    expect(lightTime).toBeCloseTo(0.34, 2); // the sun's light is a third of a second old
-    // the glowing shell is a thin plasma: 0.44 % of a blackbody at 5 000 K (Frage 51)
-    expect(shell * 100).toBeCloseTo(0.44, 1);
+    expect(lightTime).toBeCloseTo(1.59, 2); // the sun's light is 1.6 s old (the orbit grew 4.6-fold)
+    // the glowing shell is a thin plasma: 2.4 % of a blackbody at 5 000 K (Frage 51)
+    expect(shell * 100).toBeCloseTo(2.4, 0);
     expect(rMetal / 1000).toBeCloseTo(1692, 0); // this world's brown dwarf starts at 1 690 km (13.21)
     expect(rFusion / 1000).toBeCloseTo(33678, -1); // and a real star at ~33 700 km
   });

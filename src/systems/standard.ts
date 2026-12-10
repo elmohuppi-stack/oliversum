@@ -26,23 +26,41 @@ const HOME_PHASE = 0.55;
 /** a time at Kopernikus (s), in Groß seconds: times go with the square root of the size */
 const atKopernikus = (seconds: number) => seconds / Math.sqrt(SIZE_SCALE.kopernikus);
 const DEG = Math.PI / 180;
+/**
+ * The 100-fold sun (10.12.2026, plan 13.23): the mass is 100 times the old one and every heliocentric orbit grows
+ * by 100^(1/3) = 4.6416, so every YEAR stays exactly what it was (59 minutes for Gruenhafen) - and the planets
+ * weigh 1 % of the sun instead of 12 %, which is what keeps the system together (R7 in plan 13.22). The moons do
+ * NOT scale: their orbits hang on their planet's Hill radius, and that one stays the same.
+ */
+const SUN_F = 100 ** (1 / 3);
 /** Ringfels' axis: tilted 20° (like Saturn's 27°, a little less), so its rings are seen open from the inner planets */
 const RING_TILT = 20 * DEG, RING_TILT_DIR = 0.8;
 /** unit direction from Grünhafen towards the sun */
 export const SUN_DIR: Dir = toStar(HOME_PHASE);
+
+/** a moon of the water planet; its equator is tilted 15° like the planet's, so the rings and moons lie in it */
+const WATER_TILT = 15 * DEG;
+function waterMoon(id: string, name: string, kind: string, radius: number, g: number, a: number, phase: number, seed: number, params: Record<string, number>): BodyData {
+  return {
+    id, name, kind, type: 'brocken', seed, radius, g, orbit: { a, phase, i: WATER_TILT, node: 90 * DEG },
+    parent: 'wasser', seaLevel: null, base: false, atmosphere: null, params, day: 'locked',
+  };
+}
 
 export const STANDARD: SystemData = {
   format: 1,
   name: 'Standard-System',
   seed: 0,
   scale: 1,
-  star: { name: 'Sonne', radius: 5000, g: 22.56 },
+  // 10.12.2026 (0.6.59): mass x100 and radius x2. GM = 564 x (2 x 12211)^2 = 100 x 3.36e9; the surface gravity
+  // goes from 22.6 to 564 m/s2 and the density to 82 500 kg/m3 (a degenerate remnant, plan 13.23).
+  star: { name: 'Sonne', radius: 10000, g: 564 },
   bodies: [
     {
       // 9.81 m/s² since 0.6.20 (was 9): at Kopernikus (12.7 km across) with the Earth's density that is exactly
       // 1000 times the gravitational constant. Its orbit is the reference plane of the system.
       id: 'home', name: 'Grünhafen', kind: 'Heimatplanet', type: 'erde', seed: 10, radius: 2600, g: 9.81,
-      orbit: { a: 42000, phase: HOME_PHASE }, seaLevel: 0, base: true, params: {},
+      orbit: { a: 42000 * SUN_F, phase: HOME_PHASE }, seaLevel: 0, base: true, params: {},
       // 8.12.2026: an anomaly like Venus: it turns backwards, once in 30 min against the stars at Kopernikus;
       // with its year of 59 min the sun rises in the west every 19.9 min. North on the side of −y like the
       // orbit's pole, the axis tilted exactly 22.5° (leaning so that the base lies at 14° north)
@@ -52,24 +70,39 @@ export const STANDARD: SystemData = {
     {
       id: 'glut', name: 'Glutstein', kind: 'Vulkanplanet', type: 'vulkan', seed: 20, radius: 1100, g: 7,
       // tilted 3.5° against Grünhafen's orbit (since 0.6.20), like the other planets a little: a transfer needs a small plane change
-      orbit: { a: 18000, i: (3.5 * Math.PI) / 180, node: 1.0, phase: HOME_PHASE + 0.35 }, seaLevel: 0, liquid: 'lava', base: false, params: {},
+      orbit: { a: 18000 * SUN_F, i: (3.5 * Math.PI) / 180, node: 1.0, phase: HOME_PHASE + 0.35 }, seaLevel: 0, liquid: 'lava', base: false, params: {},
       day: atKopernikus(2 * 3600), tilt: 2 * DEG,
-      atmosphere: { color: 0xd9894a, sunset: 0xff5a2a, scale: 1.12, scaleHeight: 1096, top: 2200, drag: 0.008, p0: 1, wind: 6, ground: 500, zenith: 0x2a1a14, horizon: 0x7a5040, fog: 0x5a4034 },
+      atmosphere: { color: 0xd9894a, sunset: 0xff5a2a, scale: 1.12, scaleHeight: 1096, top: 1200, drag: 0.008, p0: 1, wind: 6, ground: 500, zenith: 0x2a1a14, horizon: 0x7a5040, fog: 0x5a4034 },
     },
     {
       id: 'duene', name: 'Dünenkamm', kind: 'Wüstenplanet', type: 'wueste', seed: 30, radius: 2000, g: 6,
-      orbit: { a: 88000, i: (1.5 * Math.PI) / 180, node: 4.8, phase: HOME_PHASE + 0.65 }, seaLevel: null, base: false, station: true, params: {},
+      orbit: { a: 88000 * SUN_F, i: (1.5 * Math.PI) / 180, node: 4.8, phase: HOME_PHASE + 0.65 }, seaLevel: null, base: false, station: true, params: {},
       day: atKopernikus(1.5 * 3600), tilt: 12 * DEG, tiltDir: 1,
       atmosphere: { color: 0xe8b07a, sunset: 0xff8a5a, scale: 1.08, scaleHeight: 511, top: 2500, drag: 0.012, p0: 300, wind: 10, ground: 200, zenith: 0x6a4a3a, horizon: 0xe0b890, fog: 0xd8b090 },
     },
     {
       id: 'frost', name: 'Frostkern', kind: 'Eisplanet', type: 'eis', seed: 40, radius: 1700, g: 4,
-      orbit: { a: 148000, i: (2.5 * Math.PI) / 180, node: 4.2, phase: HOME_PHASE - 0.25 }, seaLevel: null, base: false, station: true, params: {},
+      orbit: { a: 148000 * SUN_F, i: (2.5 * Math.PI) / 180, node: 4.2, phase: HOME_PHASE - 0.25 }, seaLevel: null, base: false, station: true, params: {},
       day: atKopernikus(45 * 60), tilt: 30 * DEG, tiltDir: 2,
       atmosphere: null,
     },
     // Ringfels, then the moons in the order of their planets (as the generator keeps them); see ringfels()
     ringfels()[0],
+
+    // ---------- the water planet (10.12.2026, plan 13.23/13.24) ----------
+    {
+      // Twice Gruenhafen's mass, half rock and half water: a 6.35 km core under a 5.5 km ocean, 11.87 km across,
+      // 5.62 m/s2. It is the only body in the system that holds a 3 bar atmosphere - and it holds it because the
+      // air is heavy (lambda 13 for 210 u), not because it is big. The ocean stays liquid because of that air: the
+      // equilibrium temperature is 81 K, the greenhouse lifts it to 275 K. The sea is hidden under the clouds at
+      // 0.5 bar (3.5 km), and the rings stand far out (3.6-6.2 radii) because the dense air would eat them closer.
+      id: 'wasser', name: 'Salzlauf', kind: 'Ozeanplanet', type: 'erde', seed: 80, radius: 4860, g: 5.62,
+      orbit: { a: 5990e3 / SIZE_SCALE.kopernikus, i: (2 * Math.PI) / 180, node: 2.6, phase: HOME_PHASE + 1.9 },
+      seaLevel: 0, liquid: 'water', base: false, params: { landBias: -0.2, continent: 60, chains: 0.5, chainShare: 0.2, chainWidth: 200, chainBase: 40, peaks: 30, crags: 10, hills: 3, snow: 400 },
+      day: atKopernikus(28 * 60), tilt: 15 * DEG, tiltDir: 0.4,
+      rings: { inner: 17496, outer: 30132, gaps: [[25272, 26487]], thick: 12 },
+      atmosphere: { color: 0x9fd8e8, sunset: 0xffd0a0, scale: 1.7, scaleHeight: 793, top: 4860, deck: 1433, drag: 0.5, p0: 300000, wind: 10, ground: 275, zenith: 0x16405a, horizon: 0x9fd0e0, fog: 0xb0d8e4 },
+    },
     {
       // a small moon for the astronaut: a jump goes 15 m high, the jetpack reaches orbit (about 20 m/s).
       // 8.12.2026: from 15 to 12 km and 0.4 to 0.7 m/s², so that its sphere stays about 1.2 km (1.24 km, 1.2 km since
@@ -80,7 +113,7 @@ export const STANDARD: SystemData = {
       // Its own lap is 26.4 min, so it still overtakes the ground and every side of Grünhafen sees it. The phase
       // is mirrored so that it starts on the same spot: only the direction of travel changes.
       id: 'kiesel', name: 'Kiesel', kind: 'Mond', type: 'krater', seed: 50, radius: 550, g: 0.7,
-      orbit: { a: 12000, phase: 2 * Math.PI - 1.2, i: Math.PI }, parent: 'home', seaLevel: null, base: false, params: {}, day: 'locked',
+      orbit: { a: 11500, phase: 2 * Math.PI - 1.2, i: Math.PI }, parent: 'home', seaLevel: null, base: false, params: {}, day: 'locked',
       atmosphere: null,
     },
     ...ringfels().slice(1),
@@ -90,9 +123,15 @@ export const STANDARD: SystemData = {
       // Dünenkamm's where it crosses them (outside the inner three quarters of their spheres), 5 km off
       // Glutstein's. It starts 53 km out, 7 minutes before the periapsis, falling in: the tail is just waking up.
       id: 'wanderer', name: 'Wanderer', kind: 'Komet', type: 'komet', seed: 60, radius: 300, g: 0.1,
-      orbit: { a: 68000, e: 0.66, i: 0.5, node: HOME_PHASE + 1.0, peri: 0, phase: HOME_PHASE + 1.0 - 0.6 },
+      orbit: { a: 68000 * SUN_F, e: 0.66, i: 0.5, node: HOME_PHASE + 1.0, peri: 0, phase: HOME_PHASE + 1.0 - 0.6 },
       seaLevel: null, base: false, params: {}, atmosphere: null, day: atKopernikus(20 * 60), tilt: 60 * DEG,
     },
+    // the three moons of the water planet, in its equator plane (plan 13.24): Perle sits in the ring gap and
+    // keeps it clear, Muschel is the outer shepherd, Schaum a captured ice body. Their spheres reach past their
+    // own radius (the check asks for that).
+    waterMoon('perle', 'Perle', 'Lückenmond', 61, 1, 16050, 0.9, 81, { stretch: 0.05, lumps: 0.08, craters: 5, kind: 0, rough: 3 }),
+    waterMoon('muschel', 'Muschel', 'Schäferhundmond', 82, 2, 33985, 2.4, 82, { stretch: 0.2, lumps: 0.14, craters: 9, kind: 2, rough: 3 }),
+    waterMoon('schaum', 'Schaum', 'Eismond', 106, 1.5, 58140, 4.2, 83, { stretch: 0.35, lumps: 0.22, craters: 14, kind: 1, rough: 3 }),
   ],
 };
 
@@ -125,17 +164,22 @@ function ringfels(): BodyData[] {
   });
   return [
     {
-      id: 'ring', name: 'Ringfels', kind: 'Ringplanet', type: 'hochland', seed: 70, radius: 2400, g: 5,
-      orbit: { a: 300000, phase: HOME_PHASE + 2.2 }, seaLevel: null, base: false, station: true, params: {}, atmosphere: null,
+      // 10.12.2026 (0.6.59): twice the mass - radius x2^(1/3) = 1.26 at the same density, so the surface gravity
+      // stays 5 m/s2 and the Hill radius grows to 237 km (Dämmer moves from 0.78 to 0.51 of it, plan 13.23).
+      id: 'ring', name: 'Ringfels', kind: 'Ringplanet', type: 'hochland', seed: 70, radius: 3024, g: 5,
+      orbit: { a: 300000 * SUN_F, phase: HOME_PHASE + 2.2 }, seaLevel: null, base: false, station: true, params: {}, atmosphere: null,
       day: atKopernikus(40 * 60), tilt: RING_TILT, tiltDir: RING_TILT_DIR,
-      rings: { inner: 3500, outer: 5600, gaps: [[4380, 4720]], thick: 20 },
+      rings: { inner: 4410, outer: 7056, gaps: [[5519, 5947]], thick: 25 },
     },
-    moon('hueter', 'Hüter', 'Schäferhundmond', 120, 4, 3380, 0.4, 71, { stretch: 0.35, lumps: 0.12, craters: 12, kind: 0, rough: 3 }),
-    moon('nuss', 'Nuss', 'Lückenmond', 90, 2.5, 4550, 2.5, 72, { stretch: 0.05, lumps: 0.08, craters: 6, kind: 0, rough: 3 }),
-    moon('treiber', 'Treiber', 'Schäferhundmond', 150, 2, 5760, 4.3, 73, { stretch: 0.3, lumps: 0.18, craters: 15, kind: 2, rough: 3 }),
+    moon('hueter', 'Hüter', 'Schäferhundmond', 120, 4, 4259, 0.4, 71, { stretch: 0.35, lumps: 0.12, craters: 12, kind: 0, rough: 3 }),
+    moon('nuss', 'Nuss', 'Lückenmond', 90, 2.5, 5733, 2.5, 72, { stretch: 0.05, lumps: 0.08, craters: 6, kind: 0, rough: 3 }),
+    moon('treiber', 'Treiber', 'Schäferhundmond', 150, 2, 7258, 4.3, 73, { stretch: 0.3, lumps: 0.18, craters: 15, kind: 2, rough: 3 }),
     {
       id: 'daemmer', name: 'Dämmer', kind: 'Dunstmond', type: 'eis', seed: 74, radius: 700, g: 1.4,
-      orbit: { a: 60000, phase: 5.1, ...plane }, parent: 'ring', seaLevel: -10, liquid: 'methane', base: false, params: { base: 70, hills: 110, crevasse: 4, tholin: 0.9 },
+      // 10.12.2026 (0.6.59): RETROGRADE (plan 13.24). A moon at 0.62 Hill radii that runs WITH its planet is
+      // thrown out within a few orbits (n-body check: a -> -1.3 km, e 7450); running against it, it holds
+      // (a 138.5 km after 30 orbits, e 0.13). Same plane, opposite direction: the pole is flipped.
+      orbit: { a: 60000, phase: 2 * Math.PI - 5.1, i: Math.PI - plane.i, node: plane.node + Math.PI }, parent: 'ring', seaLevel: -10, liquid: 'methane', base: false, params: { base: 70, hills: 110, crevasse: 4, tholin: 0.9 },
       atmosphere: { color: 0xe0a050, sunset: 0xb85a20, scale: 1.3, scaleHeight: 380, top: 1100, drag: 0.15, p0: 0, wind: 14, ground: 90, zenith: 0x5a3a18, horizon: 0xc89050, fog: 0xb27a3a },
       day: 'locked',
     },
@@ -144,7 +188,7 @@ function ringfels(): BodyData[] {
 
 // ---------- the asteroid belt (decided 7.12.2026, see stufen/6-inhalt.md, Teil 4) ----------
 /** the belt lies outside Frostkern's sphere of influence (to 179 km), from BELT_IN to BELT_OUT (Groß metres) */
-export const BELT_IN = 183000, BELT_OUT = 193000;
+export const BELT_IN = 183000 * (100 ** (1 / 3)), BELT_OUT = 193000 * (100 ** (1 / 3));
 /** Kiesel's density: the gravity grows with the radius, 0.4 m/s² at 550 m */
 export const beltG = (radius: number) => (0.4 * radius) / 550;
 
@@ -174,9 +218,14 @@ function beltBodies(): BodyData[] {
   }
   const need = list.reduce((sum, b) => sum + 2 * b.radius, 0) + (list.length - 1) * 120;
   const spare = (BELT_OUT - BELT_IN - 1000 - need) / (list.length - 1);
+  // draw the spread first and scale it so that the sum fills the belt exactly: with the 100-fold sun the belt is
+  // 4.6 times as wide, and an unnormalised spread would push the last chunks onto the outer edge (where they
+  // would sit on top of each other - plan 0.6.59)
+  const spread = list.slice(1).map(() => 0.4 + 1.2 * r());
+  const fit = (spare * (list.length - 1)) / spread.reduce((x, y) => x + y, 0);
   let a = BELT_IN + 500 + list[0].radius, n = 0;
   return list.map((b, i) => {
-    if (i > 0) a += list[i - 1].radius + b.radius + 120 + spare * (0.4 + 1.2 * r());
+    if (i > 0) a += list[i - 1].radius + b.radius + 120 + fit * spread[i - 1];
     const id = b.hidden ? `brocken${++n}` : b.name.toLowerCase();
     return {
       id, name: b.hidden ? `Brocken ${n}` : b.name, kind: b.kind, type: 'brocken', seed: 100 + i * 7, radius: b.radius, g: b.g,
