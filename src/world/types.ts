@@ -30,15 +30,23 @@ export interface Atmosphere {
   scaleHeight: number;
   /** above this altitude (over sea level) there is no air at all */
   top: number;
-  /** height of the cloud deck over sea level, m (plan 13.12: where the heavy gas condenses); missing: no deck */
+  /** height of the cloud deck over sea level, m (plan 13.12: where the radon condenses, 2.3-3.1 km on Grünhafen); missing: no deck */
   deck?: number;
-  /** height of the low water cloud base over sea level, m (plan 13.12 point 9: ~305 m on Grünhafen); missing: none */
+  /** height of the low water clouds over sea level, m (plan 13.12: base ~50-160 m on Grünhafen); missing: none */
   deckLow?: number;
-  /** air pressure at sea level, Pa (9.12.2026, plan 13.12); missing: 0.3 bar. Only for the instruments: the
-   *  flight model still works on `drag` and the air factor */
+  /** air pressure at sea level, Pa (plan 13.12; Grünhafen 1 bar since 10.12.2026); missing: 1 bar. With the gas and
+   *  the ground temperature it gives the real density the ship feels (physics/sound.ts `airFactorSea`) */
   p0?: number;
-  /** linear drag at sea level, 1/s */
+  /** linear drag at sea level, 1/s: only for shells without gas pressure (Dämmer's dust); 0.06 is the Falke's design air */
   drag: number;
+  /** mean molecule mass of the air, u; missing: pure ASR, 222 (plan 13.13) */
+  molecule?: number;
+  /** c_p/R of the air; missing: 2.5 (monatomic ASR). Grünhafen with 20 % O₂: 2.71 */
+  cpR?: number;
+  /** share of radon in the air, 0..1 (it condenses into the radon deck); missing: 1 */
+  radon?: number;
+  /** relative humidity of the air at sea level, 0..1 (water clouds, moist adiabat); missing: 0, dry */
+  humidity?: number;
   /** wind at the ground, m/s (8.12.2026, plan 13.11); missing or 0: the air stands still */
   wind?: number;
   /** temperature at the ground, K (8.12.2026, plan 13.12); missing: 288 K */

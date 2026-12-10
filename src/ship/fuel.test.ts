@@ -83,7 +83,9 @@ describe('fuel', () => {
   it('high up the air carries less, and the rocket takes over', () => {
     const p = gruenhafen('gross');
     const s = hovering(p);
-    s.pos.setLength(p.radius + 1500);
+    // 10.12.2026: the ASR air is 2.7 times denser than the Falke's design air, so the engines breathe up to
+    // about 1.5 km; near the top of the air (2.5 km at Groß) the rocket takes over
+    s.pos.setLength(p.radius + 2500);
     const c = noControls();
     for (let i = 0; i < 120 * 2; i++) step(s, c, p, FALKE, DT);
     expect(s.airShare).toBeGreaterThan(0);

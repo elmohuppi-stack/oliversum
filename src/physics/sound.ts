@@ -1,51 +1,174 @@
-// Sound in the air of this world (8.12.2026, plan 13.6 and 13.12). The air is the heavy gas (about 220 u), so
-// the sound is slow: c = √(γ·k·T/m) gives about 120 m/s at 15 °C, a third of Earth's - the Falke flies
-// supersonic over the ground almost everywhere. Every body has its own ground temperature and therefore its own
-// sound: hot Glutstein is fast, icy Dämmer slow. Colder air higher up is slower still; without air nothing travels.
+// The air of this world and the sound in it (8.12.2026, rebuilt 10.12.2026 for the ASR air, plan 13.12/13.13).
+// The heavy gas is anomalously stable radon (ASR, 222 u, one atom): Grünhafen's air is 1 bar, 80 % ASR and 20 %
+// oxygen, 184 u on average. A monatomic gas holds little heat, so dry air cools steeply (80 K/km) and sound is
+// slow (144 m/s, less than half of Earth's - the Falke flies supersonic over the ground almost everywhere).
+// Moist air cools much less (20-30 K/km): the water that condenses heats it. Where the radon itself condenses
+// (2.3-3.1 km on Grünhafen) the temperature follows its saturation line - the radon deck is the tropopause.
+// Every body has its own gas, ground temperature and humidity; colder air higher up is slower; no air, no sound.
 import type { PlanetDef } from '../world/types';
 
-/** ratio of the specific heats: the C4F10/C5F12 mix with 15 % oxygen is about 1.23 (plan 13.13); the adiabat keeps
- * the decided 65 K/km (c_p = 4k/m), which is a gas of 6.5 degrees of freedom at this gamma - both fit */
-export const GAMMA = 1.23;
-/** the mass of the air's molecules, u (the heavy gas of plan 13.6) */
-export const MOLECULE = 220;
+/** the mass of pure ASR, u: the default gas of every air in this universe (plan 13.13) */
+export const RADON = 222;
+/** c_p/R of a monatomic gas: the default */
+export const CP_R_MONO = 2.5;
 /** the ground temperature when a body's data does not say otherwise, K (15 °C) */
 export const T_GROUND = 288;
-/** the cold lid: colder than this the air never gets up there */
+/** the cold lid: colder than this the air never gets */
 export const T_LID = 80;
+/** the density the Falke's wings were designed in, kg/m³ (the old proposal for Grünhafen, plan 13.11): the air
+ *  factor 1. Since the ASR air (1 bar, 7.6 kg/m³) the Falke feels 2.7 times that at sea level on Grünhafen */
+export const RHO_DESIGN = 2.78;
 
-const K_B = 1.380649e-23, U = 1.66053907e-27;
+const R_GAS = 8.314462618, K_B = 1.380649e-23, U = 1.66053907e-27;
+/** radon: boiling point 211.3 K at 1 atm, heat of vaporisation 18.1 kJ/mol (plan 13.12, from memory) */
+const RN_TB = 211.3, RN_L = 18100;
+/** water: heat of condensation per mole, liquid and ice */
+const L_WATER = 45050, L_ICE = 51060;
 
-/** how fast air of this gas cools when it rises: the dry adiabat g/c_p, with c_p = 4k/m (six degrees of freedom) */
-export const CP = (4 * K_B) / (MOLECULE * U);
+/** the gas of a body: mean molecule mass (u), c_p/R, the share of radon (it can condense), humidity at the sea */
+export const gasOf = (p: PlanetDef) => {
+  const a = p.atmosphere;
+  return { molecule: a?.molecule ?? RADON, cpR: a?.cpR ?? CP_R_MONO, radon: a?.radon ?? 1, humidity: a?.humidity ?? 0 };
+};
+/** ratio of the specific heats: 5/3 for pure ASR, 1.59 for Grünhafen's mix with oxygen */
+export const gammaOf = (p: PlanetDef) => {
+  const { cpR } = gasOf(p);
+  return cpR / (cpR - 1);
+};
 /** the temperature at the ground of a body: its own data, or 288 K */
 export const groundTemperature = (p: PlanetDef) => p.atmosphere?.ground ?? T_GROUND;
-/** how fast the air of this body cools with height, K per metre (about 65 K/km on Grünhafen, 47 on Glutstein) */
-export const lapseOf = (p: PlanetDef) => p.g / CP;
-/** how much warmer the equator is than the mean, K: plan 13.12 has 10-20 K from pole to equator */
-export const LAT_BIAS = 8;
+/** how fast DRY air of this body cools with height, K per metre: g·M/c_p (80 K/km on Grünhafen) */
+export const lapseOf = (p: PlanetDef) => {
+  const { molecule, cpR } = gasOf(p);
+  return (p.g * molecule * 1e-3) / (cpR * R_GAS);
+};
+/**
+ * How much warmer the equator air is than the mean, K. The free air is almost the same everywhere: the planet is
+ * small and the wind reaches the pole in half an hour (plan 13.12 point 5, Anhang O.9: 1-2 K). The differences
+ * belong to the ground (polar land up to 12-30 K colder), which the air temperature does not show. 0.6.65 had 8 K.
+ */
+export const LAT_BIAS = 1;
 /** +1 at the equator, 0 at 45 degrees, -1 at the poles */
 export const latFactor = (latDeg: number) => 1 - (2 * Math.min(90, Math.abs(latDeg))) / 90;
-/**
- * the temperature of the air at a height over sea level, K, for a place at this latitude (0.6.65): the
- * ground data is the MEAN over the planet, and the angle of the sun makes the equator warmer and the
- * poles colder. The default latitude 45 gives the mean, so callers without a position keep their number.
- */
-export const airTemperature = (p: PlanetDef, altitude: number, latDeg = 45) =>
-  Math.max(T_LID, groundTemperature(p) + LAT_BIAS * latFactor(latDeg) - lapseOf(p) * Math.max(0, altitude));
 
-/** the speed of sound at the ground of Grünhafen, m/s: about 116 - the molecule's mass, not the size, sets it */
-export const SOUND_GROUND = Math.sqrt((GAMMA * K_B * T_GROUND) / (MOLECULE * U));
+/** saturation pressure of water over liquid (above 0 °C) or ice, Pa */
+const waterSat = (T: number) =>
+  T >= 273.15 ? 611.2 * Math.exp((17.67 * (T - 273.15)) / (T - 29.65)) : 611.2 * Math.exp((22.46 * (T - 273.15)) / (T - 0.53));
+/** the temperature at which radon of this partial pressure condenses, K */
+const radonDew = (pRn: number) => 1 / (1 / RN_TB - (R_GAS / RN_L) * Math.log(pRn / 101325));
+
+/** the profile of a body's air: temperature every STEP metres over sea level, from its own ground temperature */
+const STEP = 5;
+interface Profile { T: Float32Array; cloudBase: number; frost: number; deck: number }
+const cache = new WeakMap<PlanetDef, Map<number, Profile>>();
+
+/**
+ * Lift a parcel from the sea: dry adiabat until the water condenses, then the moist adiabat (the water heats the
+ * thin-in-heat gas), and where the radon reaches its dew point, its saturation line. g falls with 1/r².
+ */
+function profile(p: PlanetDef, Ts: number): Profile {
+  let byT = cache.get(p);
+  if (!byT) cache.set(p, (byT = new Map()));
+  const key = Math.round(Ts * 10);
+  const hit = byT.get(key);
+  if (hit) return hit;
+  const a = p.atmosphere!;
+  const { molecule, cpR, radon, humidity } = gasOf(p);
+  const M = molecule * 1e-3, cp = cpR * R_GAS;
+  const n = Math.ceil(a.top / STEP) + 2;
+  const T = new Float32Array(n);
+  let t = Ts, pr = a.p0 ?? 0;
+  let w = pr > 0 ? (humidity * waterSat(Ts)) / pr : 0; // mole fraction of water vapour
+  // radon only condenses if the ground itself is warmer than its dew point (on Dämmer, dust, nothing happens)
+  const radonCan = radon > 0 && pr > 0 && Ts > radonDew(radon * pr);
+  let cloudBase = Infinity, frost = Ts < 273.15 ? 0 : Infinity, deck = Infinity;
+  for (let i = 0; i < n; i++) {
+    const z = i * STEP;
+    T[i] = Math.max(T_LID, t);
+    const g = p.g * (p.radius / (p.radius + z)) ** 2;
+    let dTdz = (-g * M) / cp;
+    if (radonCan && pr > 0 && t <= radonDew(radon * pr)) {
+      // on the radon deck and above: the temperature is the dew point of the radon at this pressure
+      if (deck === Infinity) deck = z;
+      const tNext = radonDew(radon * pr * Math.exp((-M * g * STEP) / (R_GAS * Math.max(t, T_LID))));
+      pr *= Math.exp((-M * g * STEP) / (R_GAS * Math.max(t, T_LID)));
+      t = tNext;
+      if (t < 273.15 && frost === Infinity) frost = z;
+      continue;
+    }
+    if (w > 0 && pr > 0 && w * pr >= waterSat(t)) {
+      // saturated: the moist adiabat in molar terms (gas plus vapour), the condensate falls out
+      if (cloudBase === Infinity) cloudBase = z;
+      w = waterSat(t) / pr;
+      const L = t > 273.15 ? L_WATER : L_ICE;
+      dTdz = (-g * M * (1 + (L * w) / (R_GAS * t))) / (cp + (L * L * w) / (R_GAS * t * t));
+    }
+    if (t < 273.15 && frost === Infinity) frost = z;
+    pr *= Math.exp((-M * g * STEP) / (R_GAS * Math.max(t, T_LID)));
+    t = Math.max(T_LID, t + dTdz * STEP);
+  }
+  const out = { T, cloudBase, frost, deck };
+  byT.set(key, out);
+  return out;
+}
+
+/** the heights of the weather on a body, m over sea level (Infinity: none): water clouds, 0 °C, radon deck */
+export function weatherHeights(p: PlanetDef, latDeg = 45) {
+  if (!p.atmosphere) return { cloudBase: Infinity, frost: Infinity, deck: Infinity };
+  const { cloudBase, frost, deck } = profile(p, groundTemperature(p) + LAT_BIAS * latFactor(latDeg));
+  return { cloudBase, frost, deck };
+}
+
+/**
+ * the temperature of the air at a height over sea level, K, for a place at this latitude. The ground data is the
+ * MEAN over the planet; the default latitude 45 gives it, so callers without a position keep their number.
+ */
+export function airTemperature(p: PlanetDef, altitude: number, latDeg = 45): number {
+  const Ts = groundTemperature(p) + LAT_BIAS * latFactor(latDeg);
+  if (!p.atmosphere) return Ts;
+  const T = profile(p, Ts).T;
+  const x = Math.max(0, altitude) / STEP;
+  const i = Math.floor(x);
+  if (i >= T.length - 1) return T[T.length - 1];
+  return T[i] + (T[i + 1] - T[i]) * (x - i);
+}
+
+/** the speed of sound at the ground of a body (its mean temperature), m/s: 144 on Grünhafen */
+export const soundAtGround = (p: PlanetDef) => {
+  const { molecule } = gasOf(p);
+  return Math.sqrt((gammaOf(p) * K_B * groundTemperature(p)) / (molecule * U));
+};
+/** the speed of sound of Grünhafen's air at 293 K, m/s - the reference the sound effects are tuned to */
+export const SOUND_GROUND = Math.sqrt(((2.71 / 1.71) * K_B * 293) / (184 * U));
 
 /** the speed of sound in the air at a height over sea level, m/s; 0 where there is no air */
 export function soundSpeed(p: PlanetDef, altitude: number, latDeg = 45): number {
   const a = p.atmosphere;
   if (!a || altitude > a.top) return 0;
-  return SOUND_GROUND * Math.sqrt(airTemperature(p, altitude, latDeg) / T_GROUND);
+  const { molecule } = gasOf(p);
+  return Math.sqrt((gammaOf(p) * K_B * airTemperature(p, altitude, latDeg)) / (molecule * U));
 }
 
 /** the Mach number of a speed in that air; 0 where there is no air */
 export const machOf = (p: PlanetDef, altitude: number, speed: number, latDeg = 45): number => {
   const c = soundSpeed(p, altitude, latDeg);
   return c > 0 ? speed / c : 0;
+};
+
+/** the density of the air at sea level, kg/m³: p·M/(R·T) - 7.6 on Grünhafen; 0 without a gas pressure */
+export const seaDensity = (p: PlanetDef) => {
+  const a = p.atmosphere;
+  if (!a || !a.p0) return 0;
+  return (a.p0 * gasOf(p).molecule * 1e-3) / (R_GAS * groundTemperature(p));
+};
+
+/**
+ * How thick the air is for the ship at sea level, relative to the density the Falke was designed in (plan 13.11,
+ * 10.12.2026: the Falke feels the real density). A gas air counts with its real density from pressure, gas and
+ * temperature; a shell without gas pressure (Dämmer's dust) keeps its hand-set drag value (0.06 = 1).
+ */
+export const airFactorSea = (p: PlanetDef) => {
+  const a = p.atmosphere;
+  if (!a) return 0;
+  return a.p0 ? seaDensity(p) / RHO_DESIGN : a.drag / 0.06;
 };

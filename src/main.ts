@@ -2234,7 +2234,7 @@ async function start() {
     theSun.update(time);
 
     const c = ship.rcsTurn;
-    // the air sounds different on every body (13.12): pitch = its speed of sound over Gruenhafen (120 m/s)
+    // the air sounds different on every body (13.12): pitch = its speed of sound over Gruenhafen (144 m/s at 20 °C)
     const airPitch = planet.atmosphere ? soundSpeed(planet, Math.max(0, seaAlt)) / SOUND_GROUND : 1;
     sound.setAir(airPitch > 0.01 ? airPitch : 1);
     sound.update(
@@ -2376,7 +2376,7 @@ async function start() {
       }
     }
     // sound in the heavy air (8.12.2026): a boom when a ship passes Mach 1. Another ship's boom arrives only
-    // after the sound has travelled (about 120 m/s at the ground, so a kilometre takes eight seconds).
+    // after the sound has travelled (about 144 m/s at the ground, so a kilometre takes seven seconds).
     listenPos.copy(astro ? astro.pos : ship.pos).add(curBody.position);
     for (const c of fleet) {
       const alt = c.s.pos.length() - c.frame.def.radius - (c.frame.def.seaLevel ?? 0);

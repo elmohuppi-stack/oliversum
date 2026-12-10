@@ -60,10 +60,11 @@ describe('flaps and RCS', () => {
   });
 
   it('slow in the air the flaps are weak: with RCS off the ship turns slowly, with RCS on the thrusters help', () => {
-    const off = flying(false, 30);
+    // 18 m/s: in the ASR air (2.7 times the design density, 10.12.2026) that is the dynamic pressure 30 m/s had before
+    const off = flying(false, 18);
     off.s.rcsOn = false;
     const slow = pitch(off.s, off.p);
-    const on = flying(false, 30);
+    const on = flying(false, 18);
     const fast = pitch(on.s, on.p);
     expect(slow.used).toBe(0);
     expect(slow.spin).toBeGreaterThan(0.02);

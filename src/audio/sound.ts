@@ -27,7 +27,7 @@ export class Sound {
   private scrapeGain!: GainNode;
   /** a few voices for the noise of other craft (13.11) */
   private remotes: { gain: GainNode; filter: BiquadFilterNode; pan: StereoPannerNode; src: AudioBufferSourceNode; base: number }[] = [];
-  /** how high everything in the air sounds here: the body speed of sound over the one of Gruenhafen (1 = 120 m/s) */
+  /** how high everything in the air sounds here: the body speed of sound over the one of Gruenhafen (1 = 144 m/s, Grünhafen at 20 °C) */
   private pitch = 1;
   /** the noise loops and their base playback rates, so the pitch can be applied at once */
   private loops: { src: AudioBufferSourceNode; base: number }[] = [];

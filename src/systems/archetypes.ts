@@ -73,7 +73,7 @@ const erde: Archetype = {
     // from the seed, only its strength is a parameter.
     { key: 'shield', label: 'Alter Schild', def: 0, min: 0, max: 1, step: 0.05, gen: [0, 0.5] },
   ],
-  atmosphere: { color: 0x7cc0ff, sunset: 0xffa36b, scale: 1.3, scaleHeight: 450, top: 2600, deck: 500, deckLow: 125, drag: 0.06, p0: 30000, wind: 8, ground: 288, zenith: 0x1d3f7a, horizon: 0x9cc6f0, fog: 0xa9c8e8 },
+  atmosphere: { color: 0x7cc0ff, sunset: 0xffa36b, scale: 1.3, scaleHeight: 553, top: 2600, deck: 1142, deckLow: 61, drag: 0.06, p0: 100000, wind: 8, ground: 293, molecule: 184, cpR: 2.71, radon: 0.8, humidity: 0.8, zenith: 0x1d3f7a, horizon: 0x9cc6f0, fog: 0xa9c8e8 },
   defaultAir: true, sea: 0, defaultSea: true, liquid: 'water',
   props: { trees: true, rocks: [1400, 0x8a8274, 3000], iceNeedles: false, beacon: 0x9fffb0 },
   radius: [1200, 3200], g: [6, 11], refRadius: 2600,
@@ -621,7 +621,7 @@ const ozean: Archetype = {
     { key: 'depth', label: 'Tiefe des Meeres', def: 900, min: 200, max: 2500, step: 50, gen: [400, 1400], len: true },
     { key: 'floor', label: 'Hügel am Grund', def: 150, min: 0, max: 800, step: 10, gen: [60, 300], len: true },
   ],
-  atmosphere: { color: 0x9fd8e8, sunset: 0xffd0a0, scale: 1.7, scaleHeight: 793, top: 4860, deck: 1433, drag: 0.5, p0: 300000, wind: 10, ground: 275, zenith: 0x16405a, horizon: 0x9fd0e0, fog: 0xb0d8e4 },
+  atmosphere: { color: 0x9fd8e8, sunset: 0xffd0a0, scale: 1.7, scaleHeight: 793, top: 4860, deck: 1433, drag: 0.5, p0: 300000, wind: 10, ground: 275, molecule: 210, cpR: 4, radon: 0, zenith: 0x16405a, horizon: 0x9fd0e0, fog: 0xb0d8e4 },
   defaultAir: true, sea: 0, defaultSea: true, liquid: 'water',
   props: { trees: false, rocks: [0, 0x2a3a44, 1], iceNeedles: false, beacon: 0xffd070 },
   radius: [1000, 3200], g: [3, 8], refRadius: 2600,

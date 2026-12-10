@@ -4,7 +4,7 @@
 import { Matrix4, Quaternion, Vector3 } from 'three';
 import { airDensity, gravityAt } from '../physics/gravity';
 import { windAt } from '../physics/wind';
-import { soundSpeed } from '../physics/sound';
+import { airFactorSea, soundSpeed } from '../physics/sound';
 import { aero, newAeroResult } from './aero';
 import { airThrust, burn, lightness } from './fuel';
 import { groundNormal, groundRadius, seaRadius, surfaceRadius } from '../physics/ground';
@@ -237,7 +237,7 @@ const up = new Vector3(), right = new Vector3(), g = new Vector3(), cmd = new Ve
 const shipUp = new Vector3(), dHat = new Vector3(), tb = new Vector3(), ctrl = new Vector3(), wB = new Vector3(), surf = new Vector3();
 const arm = new Vector3(), wp = new Vector3(), dir = new Vector3(), n = new Vector3(), vp = new Vector3(), vt = new Vector3();
 const F = new Vector3(), tmp = new Vector3(), tmp2 = new Vector3(), corrN = new Vector3();
-const windV = new Vector3();
+const windV = new Vector3(), hold = new Vector3();
 const fwdW = new Vector3(), roll = new Vector3(), side = new Vector3();
 const aeroOut = newAeroResult();
 const qa = new Quaternion(), qb = new Quaternion(), qInv = new Quaternion(), qe = new Quaternion(), ident = new Quaternion();
@@ -384,8 +384,8 @@ function stepIn(s: ShipState, c: Controls, p: PlanetDef, spec: ShipSpec, dt: num
   gravityAt(p, s.pos, g);
   const seaAlt = s.pos.length() - p.radius - (p.seaLevel ?? 0);
   const rho = airDensity(p, seaAlt);
-  // thicker or thinner air than on Grünhafen (whose drag value is 0.06)
-  const air = p.atmosphere ? (rho * p.atmosphere.drag) / 0.06 : 0;
+  // the real density against the one the Falke was designed in (10.12.2026: 2.7 at sea level on Grünhafen)
+  const air = rho * airFactorSea(p);
   const groundAlt = s.pos.length() - groundRadius(p, up);
   s.altitude = s.pos.length() - surfaceRadius(p, up);
   const overWater = s.altitude < groundAlt - 1e-6;
@@ -455,10 +455,8 @@ function stepIn(s: ShipState, c: Controls, p: PlanetDef, spec: ShipSpec, dt: num
       attitudePD(s, spec, qa, ctrl);
     } else {
       // the pilot sets turn rates, the control holds them (and stops the spin without input)
-      ctrl
-        .set(-c.turn.x * spec.maxRate.x, -c.turn.y * spec.maxRate.y, c.turn.z * spec.maxRate.z)
-        .sub(wB)
-        .multiplyScalar(4);
+      hold.set(-c.turn.x * spec.maxRate.x, -c.turn.y * spec.maxRate.y, c.turn.z * spec.maxRate.z);
+      ctrl.copy(hold).sub(wB).multiplyScalar(4);
     }
     // wanted thrust in the ship frame: forward and back, up and down from the engines, sideways from the
     // thrusters
@@ -483,6 +481,20 @@ function stepIn(s: ShipState, c: Controls, p: PlanetDef, spec: ShipSpec, dt: num
     thrust.copy(tb).applyQuaternion(s.rot);
   }
   limitControl(ctrl, spec);
+  // Holding a turn rate in the air takes flap deflection against the air's spin damping (10.12.2026, with the
+  // denser ASR air): the flaps add that on top of the control, as far as their own authority reaches. Denser air
+  // damps the spin more, but it also makes the flaps stronger - so the turn rate keeps, as on a real aircraft.
+  if (hold.lengthSq() > 0 && air > 0.01 && s.mode !== 'hover' && s.mode !== 'landed') {
+    const damp = Math.min(0.5 * air * s.airVel.lengthSq() * spec.aero.k * spec.aero.damping, 20) * k;
+    const fl = 0.5 * air * s.airVel.lengthSq() * spec.aero.k * k;
+    const lim = (v: number, cap: number, flap: number) => clamp(v, -Math.max(cap, flap), Math.max(cap, flap));
+    ctrl.set(
+      lim(ctrl.x + hold.x * damp, spec.controlAccel.x, fl * spec.flapAccel.x),
+      lim(ctrl.y + hold.y * damp, spec.controlAccel.y, fl * spec.flapAccel.y),
+      lim(ctrl.z + hold.z * damp, spec.controlAccel.z, fl * spec.flapAccel.z),
+    );
+  }
+  hold.set(0, 0, 0);
   if (s.stun > 0) ctrl.multiplyScalar(0.12);
   s.control.copy(ctrl);
 
