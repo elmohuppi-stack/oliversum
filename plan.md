@@ -1827,14 +1827,18 @@ Der lange Lauf bei 5,99 Mio km (10⁴ Umläufe, 1,27·10⁸ Schritte) bestätigt
 
 > **Der Gürtel ist innen „heiß" und außen „kalt":** bis ~1,6 Wasserplanetenbahnen überlappen sich die Resonanzen, die Bahnen werden exzentrisch oder die Körper fliegen hinaus; jenseits der 2:1 (9,5 Mio km) ist alles ruhig.
 
-**Die Zwergplaneten.** In diesem Universum ist „rund" viel kleiner: mit G ×1000 wird ein Körper schon bei **~10 km** hydrostatisch (Erde: 400 km) – und ist dann 4·10¹⁵ kg schwer, fast ein Grünhafen. **Ein schwerer Gürtelkörper ist deshalb nur *in* einer Resonanz sicher.**
+**Die Kleinplaneten.** „Rund" ist keine harte Grenze. Für *kalten, festen* Fels liegt die Kartoffelgrenze in diesem Universum bei **8,9 km** (Erde: 282 km – G ist 1000-mal größer), für schwaches Eis bei 3,0 km; die eigenen Körper liegen darunter, weil sie warm sind (Glutstein, 2,7 km, ist geschmolzen; Grünhafen, 6,4 km, aktiv; Frostkern, 4,2 km, ist Eis). Die Gürtelkörper sind also **Kiesel-Klasse** – und damit dynamisch bedeutungslos (m/M ~ 10⁻⁶):
 
-| Name | Bahn | Radius | Vorbild |
-|---|---|---|---|
-| **Scherbe** | 3:2 (7 849 km), e 0,15 | 4 km | Pluto – der Plutino, mit einem eigenen kleinen Mond |
-| **Krümel** | 2:1 (9 509 km) | 1,5 km | der kleinste, ein Twotino |
-| **Flocke** | klassisch, 10 600 km | 3 km, länglich, 4-h-Rotation | Haumea |
-| **Scholle** | gestreut, 16 000 km | 5 km | Eris – der größte, eisig, weit draußen |
+| Name | Bahn | Radius | Masse | Vorbild |
+|---|---|---|---|---|
+| **Krümel** | 2:1 (9 509 km) | 0,6 km | 9·10¹¹ kg (0,015 % Grünhafens) | der kleinste, ein Twotino |
+| **Flocke** | klassisch, 11 500 km | 1,0 km, länglich (1,4 × 0,8), 4-h-Rotation | 3,8·10¹² kg (0,06 %) | Haumea |
+| **Scherbe** | 3:2 (7 849 km), e 0,15 | 1,5 km | 1,4·10¹³ kg (0,24 %) | Pluto – der Plutino, mit einem eigenen kleinen Mond |
+| **Scholle** | gestreut, 16 000 km | 2,0 km | 3,4·10¹³ kg (0,57 %) | Eris – der größte |
+
+Maßstab: Kiesel wiegt 1,9·10¹³ kg, Glutstein 7,6·10¹⁴, Grünhafen 5,9·10¹⁵. Die vier sind also **Kiesel-groß** (0,6–2,0 km, Schwere 0,17–0,56 m/s², Fluchtgeschwindigkeit 14–47 m/s) – „Zwergplanet" heißt in diesem Universum Kiesel-Klasse, weil die Rundheit so früh einsetzt.
+
+**Warum Scherbe trotzdem auf der 3:2 sitzt:** nicht wegen seiner Masse, sondern weil der Gürtel *innen* nur in Resonanzen überlebt (siehe oben).
 
 **Die Oortsche Wolke – und wie man sie *nicht* simuliert.** Die nächsten Sterne stehen bei 10⁴–10⁵ × der Wasserplanetenbahn, also bei **4,8·10⁹ bis 4,8·10¹⁰ m**. Der Hill-Radius der Sonne gegen einen gleich schweren Nachbarn ist 0,69 × der Abstand; die Wolke reicht damit bis ~0,3–0,7 des Sternabstands, und ihre Bahnen dauern **11 bis 200 Jahre** (bei uns 10⁴–10⁵ – hier ist alles kleiner). Sie ist **nicht isoliert**: der nächste Stern ist weniger als 1,5 Hill-Radien entfernt.
 
