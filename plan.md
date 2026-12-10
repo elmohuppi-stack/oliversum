@@ -229,7 +229,7 @@ Alle Zahlen sind Startwerte und werden beim Spielen nachgestimmt.
 | Frostkern | 4 150 m | 1 678 km | 56,2 km | 129 m/s | 182 m/s | 646 m/s | 101 min |
 | Wanderer | 730 m | a = 771 km | 1,5 km | 9 m/s | 12 m/s | – | – |
 | Ringfels | 7 390 m | 3 401 km | 197 km | 192 m/s | 272 m/s | 761 m/s | 4,1 h |
-| Dämmer | 1 710 m | 146,5 km um Ringfels | 27,3 km | 49 m/s | 69 m/s | – | – |
+| Dämmer | 1 710 m | **120 km** um Ringfels | **22,3 km** | 49 m/s | 69 m/s | – | – |
 | Salzlauf | 11 870 m | 5 990 km | 532 km | 258 m/s | 365 m/s | 859 m/s | 8,8 h |
 | Gürtel | Knolle 930 m | 2 075–2 187 km | Knolle 7,2–7,6 km | 16 m/s | 23 m/s | 580–584 m/s | 130–139 min |
 
@@ -267,7 +267,7 @@ Stand 0.6.59 (Sonne ×100, Bahnen ×4,642: die Flugzeiten bleiben, die Bahngesch
 | Frostkern | 361,5 km | 6,5 h | **1 678 km** | 6,5 h | 2,5° | 69 km | 56,2 km |
 | Ringfels | 732,7 km | 18,9 h | **3 401 km** | 18,9 h | – | 220 km | 197 km |
 | Hüter / Nuss / Treiber | 8,25 / 11,11 / 14,07 km um Ringfels | 6,0 / 9,4 / 13,4 min | **10,4 / 16,0 / 25,5 km**, 6,7 / 12,8 / 25,8 min (0.6.61: weiter auseinander, plan 13.24) | – | Äquatorebene | – | 0,6 / 0,9 / 1,2 km |
-| Dämmer | 146,5 km um Ringfels | 7,5 h | unverändert, **rückwärts (i = π)** | 5,9 h (Ringfels schwerer) | Äquatorebene | – | 27,3 km |
+| Dämmer | 146,5 km um Ringfels | 7,5 h | **120 km** (0,55 r_H), **rückwärts** | **4,4 h** | Äquatorebene | – | 22,3 km |
 | Wanderer | a = 166 km, e = 0,66 | veränderlich | **a = 771 km, e = 0,66** | 2,0 h | 29° | – | 1,5 km |
 | Wasserplanet | – | – | **5 990 km** | 44,1 h | ≤ 3° | 552 km | – |
 | Perle / Muschel / Schaum | – | – | 39,2 / 83 / 142 km um den Wasserplaneten | 29 / 89 min / 3,3 h | Äquatorebene | – | 0,6 / 2,2 / 4,3 km |
@@ -1800,7 +1800,7 @@ Maßstab: Kiesel wiegt 1,9·10¹³ kg, Glutstein 7,6·10¹⁴, Grünhafen 5,9·1
 
 | Prüfung | Ergebnis |
 |---|---|
-| **System um Ringfels** | **0.6.61:** die drei Schäfermonde standen bei nur **3,0 und 3,6 mutual Hill-Radien** (nicht 5,4/6,4, wie zuerst gerechnet) und der n-Körper warf sie in **60 Umläufen** hinaus – auch mit verteilten Startphasen. Mit Nuss auf 16,0 km und Treiber auf 25,5 km sind es **5,5** – und sie halten über **10 000 Umläufe** (e ≤ 0,05). Die Ringe wuchsen mit (1,46–3,24 R) und bleiben innerhalb der Roche-Grenze (3,37 R). Dämmer steht bei 146,5 km = **0,666 r_H** (Hill-Radius 220 km). Gerechnet wurde mit 5,15·10¹⁵ kg (0,62 r_H): vorwärts ausgeworfen (a → −1,3 km, e 7 450), rückwärts gehalten (nach 30 Umläufen a 138,5 km, e 0,13). Sie muss also rückwärts laufen – wie Kiesel; bei 0,666 r_H liegt sie aber genau an der Grenze rückläufiger Monde (~0,67–0,7 r_H). **Nachtrag 10. Dezember 2026 – mit der echten Masse (4,09·10¹⁵ kg) nachgerechnet:** Dämmer **hält rückwärts** (nach 60 eigenen Umläufen 146 km, e 0,02) und wird vorwärts ausgeworfen – die Grenze liegt also nicht bei 0,67 r_H, sie hält hier. **Neu und offen:** die drei inneren Monde stehen bei 5,4 und 6,4 mutual Hill-Radien (Hüter nur 1,4 Planetradien über der Oberfläche); aus einer *ausgerichteten* Startaufstellung wirft der n-Körper sie in ~15 Erdtagen in den Planeten. Mit verteilten Startphasen wäre es ruhiger – das ist zu prüfen, und im Spiel sind sie durch die Einflusssphären ohnehin unberührt. |
+| **System um Ringfels** | **Nachgerechnet (0.6.61/0.6.62):** Hüter 10,4 / Nuss 16,0 / Treiber 25,5 km – das sind **5,5 mutual Hill-Radien**, und sie halten über **10 000 Umläufe** (e ≤ 0,06). Vorher standen sie bei 3,0 und 3,6 (nicht 5,4/6,4 – das war ein Rechenfehler) und der n-Körper warf sie in **60 Umläufen** hinaus, auch mit verteilten Startphasen. **Dämmer** bei **120 km (0,55 r_H), rückwärts**: bei 0,67 r_H (146,5 km) trieb der n-Körper ihre Exzentrizität in 3 000 Umläufen auf **0,40** – gebunden, aber die Bahn wild; bei 0,55 bleibt sie über 10 000 Umläufe unter **0,20** (a pendelt 118–131 km). Vorwärts wird sie ausgeworfen (a → −1,3 km). Die Ringe wachsen mit (1,46–3,24 R) und bleiben innerhalb der Roche-Grenze (3,37 R). |
 | **Monde des Wasserplaneten** | Perle, Muschel, Schaum halten (e ≤ 0,03 über 200 Umläufe des äußersten). |
 | **Ringe** | 16 Testteilchen über 2 000 Umläufe (103 Erdtage) halten (e ≤ 0,028); die stärkste Anregung sitzt bei **5,3 R** – nahe der 2:1-Resonanz mit Perle (62,2 km = 5,24 R), also **die Stelle der Lücke**. Ein echter Ring braucht Stöße, Eigengravitation und Gasreibung – ein anderes Werkzeug. |
 | **Ganzes System** | Der 10⁴-Lauf (13.23) und der Gürtellauf oben; mehr gibt diese Methode nicht her. |

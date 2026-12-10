@@ -185,7 +185,9 @@ function ringfels(): BodyData[] {
       // 10.12.2026 (0.6.59): RETROGRADE (plan 13.24). A moon at 0.62 Hill radii that runs WITH its planet is
       // thrown out within a few orbits (n-body check: a -> -1.3 km, e 7450); running against it, it holds
       // (a 138.5 km after 30 orbits, e 0.13). Same plane, opposite direction: the pole is flipped.
-      orbit: { a: 60000, phase: 2 * Math.PI - 5.1, i: Math.PI - plane.i, node: plane.node + Math.PI }, parent: 'ring', seaLevel: -10, liquid: 'methane', base: false, params: { base: 70, hills: 110, crevasse: 4, tholin: 0.9 },
+      // 0.6.62: Dämmer moved in from 60 000 to 49 134 Groß (120 km, 0,55 r_H). At 0,67 r_H the n-body drove
+      // its eccentricity to 0,40 within 3 000 orbits; at 0,55 it stays under 0,20 over 10 000 (plan 13.24).
+      orbit: { a: 49134, phase: 2 * Math.PI - 5.1, i: Math.PI - plane.i, node: plane.node + Math.PI }, parent: 'ring', seaLevel: -10, liquid: 'methane', base: false, params: { base: 70, hills: 110, crevasse: 4, tholin: 0.9 },
       atmosphere: { color: 0xe0a050, sunset: 0xb85a20, scale: 1.3, scaleHeight: 380, top: 1100, drag: 0.15, p0: 0, wind: 14, ground: 90, zenith: 0x5a3a18, horizon: 0xc89050, fog: 0xb27a3a },
       day: 'locked',
     },
