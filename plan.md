@@ -1793,6 +1793,8 @@ Die Hill-Radien, die SOIs und die Gezeitenkräfte hängen an **M, nicht an R** �
 **Die lange Probe mit Ringfels ×2 ist gelaufen (9. Dezember 2026, Sonne ×50, Bahnen ×3,684):**
 
 - **10⁴ äußere Umläufe** (5,4·10⁷ Schritte, 13 s gerechnet): Die Exzentrizitäten **schwingen** zwischen 0,001 und 0,022 und **wachsen nicht** – über 6,8·10⁵ Glutstein-Umläufe. Keine Bahnkreuzung (die 0,1-Schwelle wird nie erreicht), keine Annäherung unter 217 km, die Bahnradien wandern höchstens 2,3 %, die Energie um 1,1·10⁻⁶. **Das System ist stabil.**
-- **10⁶ äußere Umläufe** (5,4·10⁹ Schritte, rund 22 Minuten Rechenzeit) laufen als Langzeitprobe; das Ergebnis wird hier nachgetragen.
+- **10⁶ äußere Umläufe** (5,4·10⁹ Schritte, 50 Minuten Rechenzeit): höchste Exzentrizitäten **0,0050 · 0,0054 · 0,0110 · 0,0203 · 0,0254** – sie **schwingen** zwischen 0,0004 und 0,025, **kein Wachstum** über **2 160 Jahre** Simulationszeit (6,8·10⁷ Glutstein-Umläufe). Keine Bahnkreuzung (0,1 nie erreicht), keine Annäherung unter 216 km, Bahnradien wandern höchstens 2,7 %, Energie 1,0·10⁻⁶. **Stabil.**
+
+Zur Einordnung: 10⁶ äußere Umläufe sind 2 160 Jahre – für 4,6 Mrd Jahre bräuchte es rund 2·10⁹ äußere Umläufe (Jahre Rechenzeit). Die Aussagekraft liegt also im **Fehlen eines Trends**: Die alte Konfiguration erreichte e = 269 in **zehn** Umläufen, die neue zeigt über **eine Million** nichts. Das ist ein Margengewinn von fünf bis sechs Größenordnungen.
 
 **Die kurze Vier-Varianten-Prüfung:** alle bleiben ruhig – die einzige Bewegung ist Frostkerns Exzentrizität (0,008 → 0,014), und der Integrator ist in allen Läufen sauber (Energie 2·10⁻⁶). Der schwerere Ringfels **stört die Dynamik also nicht**; der Deckel bei ×2 ist allein **R7** (m/M ≤ 0,002), also eine *Ordnungs*-Regel, keine Stabilitätsgrenze. Ehrlich dazu: zehn äußere Umläufe sind ein kurzer Test – die *Tendenz* ist klar ruhig, die Langzeitprobe (10⁶ Umläufe) steht noch aus.
