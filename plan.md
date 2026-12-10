@@ -1739,6 +1739,31 @@ Ein Gas-*Mantel* bleibt unmöglich (λ ≥ 20 verlangt m/R ≥ 1,7·10¹², also
 
 Venus erreicht mit 92 bar CO₂ τ ≈ 85; Perfluorkohlenstoffe absorbieren im Infraroten um Größenordnungen stärker, **τ = 127 ist bei 0,3–1 bar erreichbar**. Ein echter Wasserplanet mit **flüssigem Ozean bei 250–273 K** ist also möglich – *die Atmosphäre leistet, was die Sonne nicht liefert.* (Hier stand „42–49 K, selbst ein Venus-Treibhaus käme nur auf 135–156 K"; das war mit der alten Leuchtkraft gerechnet und ist mit der korrigierten überholt.)
 
+**Die Luft: 3 bar.** Der Vorschlag des Spielers passt – aber er erzwingt drei Dinge:
+
+| | |
+|---|---|
+| Luftsäule | 53 400 kg/m² = 9,45·10¹³ kg = **0,80 % der Planetenmasse** |
+| Skalenhöhe | **1,94 km** bei 275 K (16 % von R); oben (100 K) 0,70 km |
+| Wolkenoberkante (0,5 bar) | **3,5 km über dem Ozean = 1,29 R** – das Meer ist unsichtbar |
+| Roche-Grenze / synchron | **3,0 R** (35,5 km) / 38,4 km bei 28-min-Drehung |
+
+**Die Zusammensetzung ist erzwungen, nicht gewählt.** Bei v_esc = 365 m/s bleibt nur das Schwere: λ = **6,7** für C₃F₈ auf 15 km, aber nur **1,6 für CO₂** und 1,0 für N₂ – die leichten Gase blasen ab. Die Luft ist also **fluorkohlenstoff-dominiert wie die Grünhafens** (mittlere Masse ~210 u), mit CO₂ und N₂ als Spuren, die nachgeliefert werden müssen.
+
+**Und darum ist die ganze Luft das Treibhaus.** Bei 81 K T_eff ergibt der Venus-Faktor (737/232 = 3,18) **258 K**, ein etwas stärkeres Profil **275 K**: kein Spurengas-Knopf, die 3 bar selbst halten den Ozean flüssig. **Die Welt hat ihr Meer, weil ihre Luft dick ist – nicht weil sie nah an der Sonne steht.**
+
+**Und sie verliert sie trotzdem.** Energiebegrenzt (F_EUV 10⁻⁴–10⁻³ W/m²) sind das 0,4–4,5 kg/s, über 4,6 Mrd Jahre **690–6 900 Atmosphären** – die Luft ist nur **10⁶–10⁷ Jahre alt** und wird laufend nachgeliefert. Zum dritten Mal dasselbe Muster ([Sauerstoff](#lebenoekologie), Sonnenenergie, jetzt die Luft eines ganzen Planeten): **ein Strom, kein Vorrat.** Und weil das Schwere bleibt, wird sie mit der Zeit schwerer – die Hülle von heute ist der Rest einer dickeren.
+
+**Ringe.** Die Roche-Grenze liegt bei **3,0 R** (35,5 km), weit draußen, weil der Planet mit 1 694 kg/m³ leicht ist. Die Ringe stehen bei **3,6–6,2 R** (42,7–73,6 km), mit einer Lücke bei 4,8–5,1 R, 30 m dick, 15° gegen die Bahn geneigt; sie liegen außerhalb des synchronen Radius (38,4 km) und wandern langsam nach außen. Umläufe 32–74 min.
+
+**Drei Monde** (frei gewählt, alle drei mit Einflussbereich größer als ihr eigener Radius):
+
+| Mond | Bahn | Radius | Umlauf | Charakter |
+|---|---|---|---|---|
+| **Perle** | 3,3 R (39 km) | 150 m | 29 min | innen am Ringrand, fast über einem Punkt stehend – die „schwebende Perle" |
+| **Muschel** | 7,0 R (83 km) | 200 m | 89 min | außen am Ringrand, der Hirt, mit Rillen wie eine Schale |
+| **Schaum** | 12 R (142 km) | 260 m | 3,2 h | ein eingefangener Eiskörper, der einzige unregelmäßige |
+
 **Radioaktivität: als Antrieb unmöglich, als Charakter richtig.** Für einen Ozean bei 173 K bräuchte der Kern 51 W/m², bei 273 K 315 W/m² – das wären **7,6 % bzw. 47 % der Planetenmasse in Uran** (U/Th liefert 10⁻⁴ W/kg). Was geht: **0,1 % Uran = 0,67 W/m² = 7,7× Erdwärmefluss** (10⁵-fach irdische Konzentration) – ein geologisch wilder Körper, dessen Vulkanismus die Luft nachliefert. Und weil ²³⁵U vor 4,6 Mrd Jahren zu 28 % angereichert war, war der Kern in seiner Jugend ein **natürlicher Reaktor** (Oklo) – passend zum actinidenreichen Reservoir, aus dem auch das Fluor der Luft stammt ([13.13](#luft)).
 
 **Ammoniak entweicht – und wird zu Stickstoff.** Mit 17 u ist es so leicht wie Wasser (18 u): λ = 1,0 bei 137 K, 1,5 bei 90 K. Geschützt wird es allein von der Kältefalle, und die muss **kälter als ~90 K** sein:
@@ -1761,7 +1786,9 @@ Auf einem 273-K-Ozean liegt die Falle bei ~130 K – **Ammoniak ist dort in 10�
 | **5,99** | **5,3** | 2,34 | **0,037** | **Empfehlung** |
 | 6,40 | 5,9 | 2,59 | 0,028 | ok |
 
-Zwei Regeln für den Neuen: **Δ ≥ 3,5 mutual Hill-Radien** und **Periodenverhältnis ≥ 5 % weg von jeder kleinen Zahl** (R3 aus [13.22](#stabilitaet)) – bei 1,96 bricht es ein, bei 1,84 und 2,12 nicht. Das doppelte Gewicht kostet nur ~30 % mehr Anregung (0,037 statt 0,028 bei halber Masse). Der lange Lauf bei 5,99 Mio km (10⁴ Umläufe, 1,27·10⁸ Schritte) bestätigt es: max e **0,031**, keine Kreuzung, engste Annäherung 274 km, Bahnwanderung ≤ 2,1 %, Energie 4·10⁻⁷ – die Exzentrizitäten **schwingen**, ohne Trend.
+Zwei Regeln für den Neuen: **Δ ≥ 3,5 mutual Hill-Radien** und **Periodenverhältnis ≥ 5 % weg von jeder kleinen Zahl** (R3 aus [13.22](#stabilitaet)) – bei 1,96 bricht es ein, bei 1,84 und 2,12 nicht. Das doppelte Gewicht kostet nur ~30 % mehr Anregung (0,037 statt 0,028 bei halber Masse). **Nicht eine Glücksstelle.** Sechs verschiedene Startsätze (Phasen und Neigungen verschoben, je 3 000 Umläufe): max e **0,033 / 0,034 / 0,035 / 0,032 / 0,035 / 0,029**, keine Bahnkreuzung, engste Annäherung 271–273 km, Energie 2·10⁻⁶. Das Ergebnis hängt **nicht** an der Startkonfiguration.
+
+Der lange Lauf bei 5,99 Mio km (10⁴ Umläufe, 1,27·10⁸ Schritte) bestätigt es: max e **0,031**, keine Kreuzung, engste Annäherung 274 km, Bahnwanderung ≤ 2,1 %, Energie 4·10⁻⁷ – die Exzentrizitäten **schwingen**, ohne Trend.
 
 **Offen.**
 - **Frage 55 (c):** Mit c = 300 km/s ist die Energie der Sonne kategorisch unmöglich (944 000 % der Masse); mit c = 3·10⁸ wird daraus ein Wirkungsgrad von 0,26 %, der Wind thermisch, α normal. **Empfehlung: echtes c.**
