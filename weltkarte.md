@@ -782,3 +782,42 @@ Erdmeer ≈ 2,7 km. Die Lebensdauer des O₂ bleibt kurz (25 Tsd. bis ~1 Mio a) 
 - Entweichen: CO₂ und O₂ halten nur bei Exobase ~100–150 K (Fluchtgeschwindigkeit 1,12 km/s), passt zur Sorge aus 5.8/5.13.
 
 **Urteil der Prüfung:** Gebunden geht es in einem schmalen Fenster: 1 % CO₂ bei Albedo ~0,57–0,65 (oder 3–5 % bei 0,62–0,68), Mittel ~305–335 K, kältestes Meer ≥ 295 K, Tiefenwasser hydratfrei auch bei normalem Salz. In 3:2 landet die erwartete Albedo (0,35–0,55) im Runaway oder über 340 K; tragbar nur mit 0,01–0,3 % CO₂ bei Albedo 0,5–0,6 oder sehr wolkig. Der salzige Kreidezeit-Weg zählt nur bei ~300–310 K Mittel. **Meine Einschätzung (310–340 K, Albedo als Regler) stimmt**; neu sind die Runaway-Grenze, die Kältefalle an der kältesten Oberfläche, die Hydratgletscher und die CO₂-Spannung. **Prüfstufe B.**
+
+### 5.16 Der CO₂-Widerspruch – und ein größerer Bahnabstand (Frage 63) – 11. Dezember 2026
+
+**Frage:** 5.13 verlangte 1–5 % CO₂ als Kühler der Oberschicht, 5.15 nennt 1–5 % unten ein zu starkes Treibhaus. **Frage des Spielers:** Kann der Planet nicht einfach weiter draußen und damit kühler sein?
+
+**Eigene Rechnung, Stufe C, nicht blind geprüft.** Oben: das 1-D-Modell der Oberschicht aus der Prüfung 5.13, nachgerechnet für weniger CO₂. Unten: Interpolation der Tabelle aus 5.15 (Bezug S/4 = 550 W/m²). Mit dem Abstand a fallen Einstrahlung und XUV beide ∝ a⁻².
+
+**1. Oben: Die Oberschicht braucht viel weniger CO₂ als gedacht.** Exobase-Temperatur der Xe-Luft (hält bis ~247 K ± 30 K):
+
+| CO₂ \ XUV (W/m²) | 5·10⁻⁴ | 10⁻³ | 2·10⁻³ | 4·10⁻³ | 8·10⁻³ |
+|---|---|---|---|---|---|
+| 0,01 % | 289 K | fort | fort | fort | fort |
+| 0,03 % | 249 K | 303 K | fort | fort | fort |
+| 0,1 % | 223 K | **247 K** | 298 K | fort | fort |
+| 0,3 % | 212 K | 224 K | **249 K** | 305 K | fort |
+| 1–3 % | 208 K | 217 K | 234 K | 270 K | 360–370 K |
+
+- Weil sich CO₂ über der Mischungsgrenze gegenüber Xenon anreichert, bringen **mehr als ~0,3–1 % oben kaum noch etwas**. Die Grenze setzt das **XUV des Sterns**: ≲ 1·10⁻³ W/m² bei 0,1 % CO₂, ≲ 2–2,5·10⁻³ bei ≥ 0,3 %.
+- **Der Widerspruch löst sich größtenteils auf.** Oben genügen ~0,3–1 %; unten sind 0,1–1 % bei Albedo 0,55–0,65 tragbar (5.15). Die „1–5 %“ aus 5.13 waren eine Spanne, keine Untergrenze.
+
+**2. Weiter draußen: ja, aber nur ein Stück.** Ziel ist ein warmes Klima, nicht ein kühles: Die kälteste nasse Oberfläche muss über ~293–295 K bleiben, sonst zieht Hydrat das Xenon aus der Luft (5.15). Das Mittel liegt also bei ~305–320 K. Um wie viel darf a wachsen (gegenüber dem Bezug aus 5.15), damit dieses Ziel bleibt?
+
+| T_mittel 310 K | Albedo 0,45 | 0,50 | 0,55 | 0,60 |
+|---|---|---|---|---|
+| 1 % CO₂ | a ×1,23 | ×1,17 | ×1,11 | ×1,05 |
+| 3 % CO₂ | ×1,28 | ×1,22 | ×1,16 | ×1,09 |
+| 5 % CO₂ | ×1,30 | ×1,24 | ×1,18 | ×1,11 |
+
+- Weiter draußen erlaubt **mehr CO₂ bei dunklerem Himmel**. Damit ist auch der 3:2-Zustand (erwartete Albedo 0,45–0,55, in 5.15 zu heiß) wieder tragbar.
+- Das XUV fällt dabei nur um das **1,2- bis 1,7-fache**. Ein ruhiger K-Stern hat 2·10⁻³–2·10⁻² W/m² am Bezugsabstand (5.12). **Der Abstand hilft, ersetzt aber nicht den ruhigen Stern**: Es braucht weiterhin das untere Ende (≲ 3–4·10⁻³ W/m² vor dem Verschieben).
+- Viel weiter (×1,4 und mehr) geht nicht: Selbst 5 % CO₂ halten das Meer dann nicht über der Hydratgrenze. Mehr als ~10 % CO₂ wäre eine andere Luft.
+- Nebenfolgen bei ×1,1–1,3: Das Jahr wird 1,15- bis 1,5-mal länger, die Bindungszeit 2- bis 5-mal länger, der Hill-Radius größer (gut). 3:2 hält weiterhin leicht (Halten ∝ n², Flut ∝ a⁻⁶).
+
+**3. Was bleibt eng:**
+- **Das XUV des Sterns** ist jetzt der Engpass der Oberschicht (≲ 2·10⁻³ W/m² am Planeten), nicht das CO₂.
+- **CO₂-Nachschub:** Die Verwitterung zieht es in 10⁴–10⁵ a ab (5.15). Mit 0,3–1 % statt 1–5 % braucht es 3–10× weniger Nachschub; auf einem 63,5-km-Körper bleibt das dennoch schwer.
+- Das Modell der Oberschicht ist grob (Temperaturen ×1,3–1,5), die Tabelle für unten ±15–30 K.
+
+**Urteil (Stufe C):** Mit **~0,3–1 % CO₂** passen oben und unten zusammen. Der Abstand ist ein Regler um ±20–30 %: weiter draußen bei dunklerem Himmel und mehr CO₂, weiter innen bei hellem Himmel und wenig CO₂. **Kühler als ~305 K im Mittel darf der Planet nicht werden** (Hydrat). Der eigentliche Engpass ist ein sehr ruhiger Stern.
