@@ -408,3 +408,15 @@ Annahmen: g 9,81, Gesteinsdichte 5 500 (G folgt aus R), 1 bar, 80 % Hauptgas + 2
 
 **Urteil:** Für das Hauptgas liegen beide bei ~30 km (C₃F₈ etwas kleiner, wenn seine Oberschicht kalt bleibt). Die engeren Grenzen kommen aber vom **Sauerstoff** und von der **Sonne**: Atembare Luft verlangt ≥ 130 km – und dort ist das schwere Gas kaum noch nötig.
 
+**Nachtrag: Hilft ein jüngerer Planet (Panspermie, ~1 Mrd a)? – 11. Dezember 2026, eigene Rechnung aus dem blind geprüften O₂-Verlust (2,4–5,2·10¹⁶ Moleküle/(m²·s), unabhängig vom Radius).** Jedes entweichende O₂ nimmt zwei Sauerstoffatome mit, die aus Wasser (oder CO₂) stammen:
+
+| O₂-reiche Zeit | Wasser, das dafür verbraucht wird | Anteil an einem 30-km-Planeten |
+|---|---|---|
+| 3 Mrd a | 136–294 km Wassersäule | 250–530 % |
+| 1 Mrd a | 45–98 km | 80–180 % |
+| 300 Mio a | 14–29 km | 25–54 % |
+| 100 Mio a | 4,5–10 km | 8–18 % |
+| 10 Mio a | 0,5–1 km | 1–2 % |
+
+(Erdmeer: ~2,7 km Säule. Ein kleiner Planet hat je m² Oberfläche nur ρR/3 = 5,5·10⁷ kg Masse.) **Ein jüngerer Planet hilft dem Sauerstoff nicht genug:** Schon 1 Mrd a O₂-Luft verbrauchen etwa den ganzen Planeten. Tragbar ist eine O₂-reiche Zeit von ~10 Mio a (bei einem erdähnlichen Meer). Was zählt, ist nur die Dauer der O₂-Luft, nicht das Alter des Planeten. Das jüngere Alter hilft aber anderswo: Sonnenenergie (F5) ÷3, Uran/Radon-Bilanz, Gezeiten-Zeitskalen.
+
