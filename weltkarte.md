@@ -228,7 +228,7 @@ Sortiert nach Priorität, bei Gleichstand nach Reichweite. „Nächster Schritt�
 
 | Rang | ID | Thema | P | Stufe heute | Nächster Schritt |
 |---|---|---|---|---|---|
-| 1 | L9 (neu) | **Lebensdauer der Spurengase: CO₂ hält ~10⁵–10⁶ a, O₂ ~10⁵ a – Nachschub aus Vulkanismus** | 25 | B | 5.16 blind: Fenster 0,15–0,4 W/m² aus Thorium und Uran (30–85 ppm), Kohlenstoff 1–2,5 % (bis 4 %), kleiner Kern; offen: ob die U/Th-reiche Kruste wieder eingeschmolzen wird; Entscheidung des Spielers |
+| 1 | L9 (neu) | **Lebensdauer der Spurengase: CO₂ hält ~10⁵–10⁶ a, O₂ ~10⁵ a – Nachschub aus Vulkanismus** | 25 | B/C | 5.16: Vulkanismus aus U+Th trägt (blind); aber Grünhafen hat einen Merkur-Kern (55–75 %, Mantel 10–23 km), Schmelzen erst ab ~0,2–0,6 W/m² (Stufe C); Vorgabe: uralte Kruste (~800 Mio a) muss bleiben → gebündelter Vulkanismus? Kohlenstoff spät mit dem Xenon-Eis; rechnen und blind prüfen |
 | 1b | F9 + F10 | **Welches Hauptgas, und woher?** | 25 | X | Blindprüfung Xenon gegen Radon ausgewertet (5.13); dann Herkunft entscheiden (Setzung „von Anfang an“, Galaxis mit 10⁵× schweren Elementen, oder die Anomalie erzeugt das Gas) |
 | 2 | P2 | **Drehung: gebunden, 3:2 oder frei?** | 25 | B | 5.14: 3:2 tragbar (blind bestätigt); Entscheidung des Spielers; schnelle Drehung (0,5–4 h) an Eigenschwingung neu zu rechnen |
 | 3 | F7 | **Bahnen und Monde bei G = 100×** | 25 | X | das System neu auslegen (Abstände, Hill, Resonanzen), dann N-Körper-Rechnung |
@@ -887,3 +887,21 @@ Erdmeer ≈ 2,7 km. Die Lebensdauer des O₂ bleibt kurz (25 Tsd. bis ~1 Mio a) 
 - **Widerspruch in meinen Vorgaben:** Mit O₂-Lebensdauer 10⁴ a bräuchte der Ersatz 55 kg/s CO₂ – unmöglich. Mit dem Wert aus dem O-Fluss (0,7–3·10⁵ a) sind es 2–7 kg/s, zusammen mit dem CO₂ selbst ~4–10 kg/s. Das deckt sich mit der Prüfung (~10 kg/s mit Vulkan-Senken).
 
 **Urteil der Prüfung (Prüfstufe B, mittlere Sicherheit):** **Ein Fenster gibt es, enger als vorgeschlagen:** Wärmefluss **0,15–0,4 W/m²** zu Beginn der Zeit mit dichter Luft (am besten 0,2–0,3), also ~250–700× irdische Radioaktivität je kg, als 30–85 ppm U+Th, **thoriumreich**, Kalium wie auf der Erde, 10–35 % Vorrat für den Zerfall. **Kohlenstoff 1–2,5 %** (bis 4 %), wenig im Kern, oxidierter Mantel. 1 Mrd a ist sicher, 3 Mrd a brauchen ~2 % C und vor allem Thorium. Unter 0,10–0,13 W/m² schmilzt nichts; über 0,5 W/m² wird es Io und die Lava frisst den O₂. Offen: ob die U/Th-reiche Kruste wieder eingeschmolzen wird, wie viel Kohlenstoff in den Kern geht, wie stark Lava oxidiert.
+
+**Vorgaben des Spielers (11. Dezember 2026):** Ein großer Kern ist in Ordnung. Mehr geologische Aktivität ist grundsätzlich besser (mehr Prozesse). **Aber das Spiel soll Wissenschaft erlauben, auch an der frühen Kruste: Es muss einige uralte Überreste geben, ~800 Mio a alt** (der Planet ist ~1 Mrd a alt, wenn nichts anderes geändert wird).
+
+**Nachtrag: Der Kern ist nicht „halbwegs groß“, sondern riesig (eigene Rechnung, Stufe C, nicht blind geprüft).** Die Dichte folgt aus g, R und G: **5 526 kg/m³**. Bei 1,7 GPa im Zentrum wird kaum etwas zusammengedrückt (die Erde kommt auf 5 510 nur durch Druck; unkomprimiert ~4 400). Gestein hat 3 300–4 000 kg/m³, also muss viel Eisen hinein:
+
+| Mantel / Kern (kg/m³) | Kernmasse | Kernradius | Manteldicke | Schmelzen ab (trocken / nass) |
+|---|---|---|---|---|
+| 3 300 / 7 900 | 69 % | 0,79 R | 13,6 km | 0,45 / 0,33 W/m² |
+| 3 600 / 7 900 | 64 % | 0,77 R | 14,9 km | 0,41 / 0,30 W/m² |
+| 4 000 / 7 900 | 56 % | 0,73 R | 17,1 km | 0,36 / 0,26 W/m² |
+| 3 600 / 10 000 (Schwermetalle im Kern) | 54 % | 0,67 R | 20,9 km | 0,29 / 0,21 W/m² |
+| ohne Kern (wie in der Prüfung angenommen) | – | – | – | 0,10 W/m² |
+
+- **Grünhafen ist ein Merkur:** Kern 55–75 % der Masse, Mantel nur 10–23 km dick.
+- **Folge für den Vulkanismus:** Uran und Thorium sitzen im dünnen Mantel, der Kern heizt nicht. Der Mantel erreicht die Schmelze erst bei **~0,2–0,6 W/m²** statt 0,10–0,13. Das Fenster der Prüfung (0,15–0,4) verschiebt sich nach oben, Richtung Io-Grenze (0,5) und O₂-Senke durch Lava. **Das Fenster wird enger.** Hilfe: Schwermetalle im Kern (der r-Prozess macht Platin und Gold häufig, 5.12), dichterer Mantel, Wasser im Mantel.
+- **Kohlenstoff:** Ein großer Kern nähme den Kohlenstoff mit. **Ausweg: der Kohlenstoff kommt spät**, nach der Kernbildung, mit demselben Eis, das das Xenon bringt (5.13: Xenon kommt als Eis von außen; Kometeneis enthält CO, CO₂ und Wasser). Die späte Luft, das Xenon und der Kohlenstoff wären dann ein einziges Ereignis.
+- **Gegen die alten Überreste:** Bei 0,2–0,5 W/m² ist die Oberfläche im Mittel 1–10 Mio a alt. Brechen die Vulkane überall gleich verteilt aus, überlebt **nichts** 800 Mio a (Anteil ~e⁻⁸⁰). Alte Kruste bleibt nur, wenn der Vulkanismus **örtlich gebündelt** ist (wie Tharsis auf dem Mars: eine Hälfte vulkanisch, die andere 4 Mrd a alt) und das alte Hochland weder versinkt noch begraben wird. In einer Wärmeröhre wird alte Kruste zugeschüttet und versinkt; alte Gesteine lägen dann in der Tiefe.
+- **Zu rechnen und blind zu prüfen:** Ob ein Mantel von 10–23 km mit 0,2–0,5 W/m² gebündelten Vulkanismus macht und genug alte Fläche (≥ 800 Mio a) übrig lässt. Ob die alte Kruste ihr eigenes Uran und Thorium übersteht (angereicherte Kruste heizt sich selbst). Ob späte Kohlenstofflieferung den Bedarf deckt.
