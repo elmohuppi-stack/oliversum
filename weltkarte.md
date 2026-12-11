@@ -125,7 +125,7 @@ E = Enge, R = Reichweite, P = E × R. Stufe nach 1.2. „zu prüfen“ heißt: h
 
 | ID | Wert | E | R | P | Stufe | hängt an | wirkt auf | Quelle, Bemerkung |
 |---|---|---|---|---|---|---|---|---|
-| P2 | Drehung: bei Jahr 3–7 d in 10⁴–10⁸ a gebunden – hält die 10-bar-Luft eine eigene Drehung? | 5 | 5 | 25 | **X** | F4, L2 | Tag, Klima, alles Zeitliche | 5.12; Frage 61 neu zu rechnen |
+| P2 | Drehung: bei Jahr 3–7 d in 10⁴–10⁸ a gebunden – oder 3:2 (Sonnentag 7–12 d), oder eine eigene Drehung durch die 10-bar-Luft? | 5 | 5 | 25 | **C** | F4, L2 | Tag, Klima, Nachtseite, alles Zeitliche | 5.14: 3:2 hält leicht und kostet kaum Energie, braucht eine Setzung zum Einfangen; thermische Flut als offene Spur; blind zu prüfen |
 | P1 | Erdwärme | 5 | 4 | 20 | **X** | F11 | P3, P5, Vulkane | hängt an Thorium (F11) |
 | P3 | Kern, Dynamo, Vulkane | 3 | 3 | 9 | zu prüfen | P1 | Magnetfeld | |
 | P4 | Sonnenflut 0,1–0,3 m | 3 | 3 | 9 | B | F4 | Küsten | 5.12 (h = R/(3·Hill³)) |
@@ -229,7 +229,7 @@ Sortiert nach Priorität, bei Gleichstand nach Reichweite. „Nächster Schritt�
 | Rang | ID | Thema | P | Stufe heute | Nächster Schritt |
 |---|---|---|---|---|---|
 | 1 | F9 + F10 | **Welches Hauptgas, und woher?** | 25 | X | Blindprüfung Xenon gegen Radon auswerten; dann Herkunft entscheiden (Setzung „von Anfang an“, Galaxis mit 10⁵× schweren Elementen, oder die Anomalie erzeugt das Gas) |
-| 2 | P2 | **Drehung: gebunden oder nicht?** | 25 | X | Frage 61 neu rechnen: Sonnenflut im Fels und Meer gegen die thermische Flut der 10-bar-Luft, bei Jahr 3–7 d |
+| 2 | P2 | **Drehung: gebunden, 3:2 oder frei?** | 25 | C | 5.14: 3:2 tragbar (Stufe C); blind prüfen, dazu die thermische Flut gegen Fels, Meer und Schwereflut der Luft |
 | 3 | F7 | **Bahnen und Monde bei G = 100×** | 25 | X | das System neu auslegen (Abstände, Hill, Resonanzen), dann N-Körper-Rechnung |
 | 4 | L2 | **Gas im Code** | 25 | B | nach Rang 1 neu belegen (Stufe A) und in `sound.ts` bauen |
 | 5 | F6 | **XUV der Korona gegen „UV-arm“** | 20 | X | entscheiden: Begründung für eine schwache Korona – oder XUV annehmen und L1 mit Kühler rechnen |
@@ -706,3 +706,25 @@ Erdmeer ≈ 2,7 km. Die Lebensdauer des O₂ bleibt kurz (25 Tsd. bis ~1 Mio a) 
 **6. Herkunft:** Nötig Xe 1,0·10⁻³, Rn 1,4·10⁻³ der Planetenmasse. Xenon kommt als Eis von außen (friert bei 44–59 K, Clathrat bis ~70–90 K) – mit 10⁵× r-Prozess müsste der Planet nur ~0,6 % seines Anteils fangen, das ist plausibel. **Aber 10⁵× bringt ~18 W/m² aus Thorium und Uran.** Ausweg: ein r-Prozess, der nur den Gipfel bei A ≈ 130 (Xe, Te, I) ~100× stärker hebt als die Aktinide – physikalisch erlaubt. **Radon sitzt im Aktinidenbereich** und kommt immer mit Thorium; seine Herkunft ist viel schwerer.
 
 **Urteil der Prüfung:** Radon hält sich besser gegen Entweichen, Xenon ist in der Herkunft viel glaubhafter, macht milderes Wetter und friert auf der Nachtseite nicht aus. **Beide brauchen** 1–5 % CO₂ als Kühler, eine Luft, die nach der aktiven Phase des Sterns kommt, und **halten keine 10 bar** gegen das Hydrat (Xe ~1,4–5 bar, Rn ~0,1–3,6 bar), außer das Tiefenwasser ist sehr warm. **Prüfstufe B** (Oberschicht-Modell grob, Hydratkurven aus dem Gedächtnis verankert).
+
+### 5.14 3:2-Resonanz bei 63,5 km (P2, Frage 61) – 11. Dezember 2026
+
+**Eigene Überschlagsrechnung, Stufe C, noch nicht blind geprüft.** Sternfenster aus 5.12: 3,5·10⁻⁴ M☉ bei 0,015 AU (Jahr 3,6 d) und 4·10⁻⁴ M☉ bei 0,022 AU (Jahr 6,0 d). Fels k₂ ≈ 0,011 (μ = 50 GPa), Q 10–100.
+
+| | Jahr 3,6 d | Jahr 6,0 d |
+|---|---|---|
+| Sterntag / Sonnentag in 3:2 | 2,4 d / **7,2 d** | 4,0 d / **11,9 d** |
+| Gleichgewichtsflut | 0,13 m | 0,05 m |
+| Felsflut: Moment, Leistung (Q 10 / 100) | 4·10¹⁰ / 4·10⁹ N·m; 4·10⁵ / 4·10⁴ W | 6·10⁹ / 6·10⁸ N·m; 3·10⁴ / 3·10³ W |
+| Meeresflut (1–3 km tief, weit unter Resonanz) | ≤ 0,05 W | ≤ 10⁻³ W |
+| thermische Flut der 10-bar-Luft (grob, δp ≈ gF/(c_pTσ)) | ~10¹²–4·10¹² N·m | ~5·10¹¹–3·10¹² N·m |
+| nötiges (B−A)/C zum Halten bei e = 0,1 | ~10⁻⁶ (Luft), ~10⁻⁸ (Fels) | ebenso |
+| e-Dämpfung, Bahnzerfall | 10¹³–10¹⁵ a | 10¹⁴–10¹⁶ a |
+
+- **Halten ist leicht.** Gleiche Schwere und Festigkeit wie die Erde erlauben gleich hohe Berge, relativ zu R aber 100× höher: (B−A)/C ≈ 10⁻⁴–10⁻³ (Erde 2·10⁻⁵). Das ist 100–1 000× mehr als nötig, auch gegen die thermische Flut.
+- **Die Energie ist kein Problem mehr** (am alten Maßstab der Grund für das Scheitern, 5.3). Die Leistung liegt bei 10³–4·10⁵ W, die Radiogenwärme des Planeten bei ~10⁹ W. Eine Exzentrizität aus der Entstehung hält ~10⁴-mal länger als das System alt ist. Es braucht keine Resonanz mit Nachbarplaneten, die e nachpumpt.
+- **Offen bleibt das Einfangen.** Ob der Planet beim Abbremsen in 3:2 hängen bleibt, ist Zufall der Geschichte. Merkur: ~7 % (viskose Flut) bis ~55 % (mit chaotischem e und Kern-Mantel-Reibung). Bei e ≈ 0,2 und großem (B−A)/C kann er auch schon in 2:1 oder 5:2 hängen bleiben. **Für den Weltenbau reicht eine Setzung zur Geschichte; die Physik verbietet 3:2 nicht.**
+- **Klima in 3:2:** Jeder Ort hat 3,6–6 d Tag und ebenso lange Nacht. Bei 10 bar kühlt die Nacht kaum aus (Strahlungszeit der Luft ≫ Tage). Die Einstrahlung schwankt im Jahr 1,5× (e = 0,1) oder 2,25× (e = 0,2). Wie bei Merkur gibt es zwei „heiße Längengrade“, die im Perihel zur Sonne zeigen. **Das nimmt der Nachtseite die Kältefalle:** Radon (kondensiert unter 282 K) wird damit wieder denkbar.
+- **Neue, offene Spur:** Die thermische Flut ist 10–1 000× stärker als die Felsflut. Rechnet man nur diese beiden, läge das Gleichgewicht weit weg von jeder Bindung (Sonnentag ~0,1–9 h, Venus-artig). Dann kehren aber Meeresflut und Schwereflut der Luft zurück; beim schnellen Tag kommt die Meeresresonanz in den Bereich von 15 m bis 16 km Tiefe. Genau das ließ am alten Maßstab die Drehung scheitern (5.2, 5.4). Die Formel für δp ist bei schnellem Tag zu grob, deshalb **nicht als Ergebnis zu werten**. Eine eigene Drehung ohne Bindung ist damit **wieder offen**, nicht belegt.
+
+**Urteil (Stufe C):** 3:2 ist bei 63,5 km physikalisch tragbar, energetisch billig und auf Dauer stabil. Es hängt nur an einer Setzung zur Geschichte (Einfangen, e ≈ 0,1–0,2). Blind zu prüfen (P = 25): Halten, Leistung, e-Lebensdauer, Einfangwahrscheinlichkeit, thermische Flut gegen Fels, Meer und Schwereflut der Luft.
