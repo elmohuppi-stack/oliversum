@@ -25,7 +25,7 @@ Wunsch des Spielers, nach einem Gespräch über Atmosphären: **Erst wissen, in 
 Daraus folgt:
 
 1. **Weltenbau und innere Logik haben Vorrang**, bis sie stehen. Anderes (Erkundungs-Test, Module, kleine Wünsche) **pausiert** so lange.
-2. **Die Werte müssen beim Entwickeln abrufbar sein, nicht erst im Spiel.** Dafür gibt es das **Weltblatt**: alle Konstanten, Dichten, Skalenhöhen, Zeiten und Temperaturen an einer Stelle, und ein **Test** (`src/world/sheet.test.ts`), der sie ausrechnet, ausgibt und prüft. Jede Änderung, die die Welt verschiebt, fällt dort sofort auf – ohne dass man erst ein Instrument im Spiel bauen muss. Die Zahlen selbst stehen in [Abschnitt 3](plan.md#zahlen).
+2. **Die Werte müssen beim Entwickeln abrufbar sein, nicht erst im Spiel.** Dafür gibt es das **Weltblatt**: alle Konstanten, Dichten, Skalenhöhen, Zeiten und Temperaturen an einer Stelle, und ein **Test** (`src/world/sheet.test.ts`), der sie ausrechnet, ausgibt und prüft. Jede Änderung, die die Welt verschiebt, fällt dort sofort auf – ohne dass man erst ein Instrument im Spiel bauen muss. Die Zahlen selbst stehen in [Abschnitt 3](plan-archiv.md#zahlen).
 3. **Anomalien: so wenige wie möglich, jede mit Erklärung.** Eine Anomalie ist erlaubt und interessant (rückwärts drehender Planet, Sonne ohne Fusion), aber sie muss **aus der Physik folgen** und irgendwann erklärt werden können. „Die alten Aliens waren es" ist wie „Gott war es": Wenn es zu oft kommt, läuft das Universum nicht mehr auf Physik, sondern auf einen aufgepfropften Willen. Aliens dürfen höchstens **nebenbei** eine Anomalie erzeugen – und sind selbst durch die Physik begrenzt.
 4. **Prüfregel:** Wer eine neue Anomalie vorschlägt, nennt gleich ihre Erklärung und was sie kostet. Wer keine Erklärung hat, schreibt sie als offene Frage in [Abschnitt 12](plan.md#fragen), nicht als Tatsache in den Weltenbau.
 5. **Regel der Enge (10. Dezember 2026, Wunsch des Spielers): wir können nicht alles simulieren – also denken wir dort nach, wo es *eng* ist und *weit reicht*.** Zwei Maße, je 1–5:
@@ -921,7 +921,7 @@ Fragen des Spielers (8. Dezember 2026): Wo liegt die Frostgrenze des Systems –
 | Ringfels | 3 401 km | **108 K** | 200 K (Prosa) | ✗ 90 K zu warm |
 | Dämmer | (Ringfels) | 108 K | 90 K | ✓ |
 
-*Die Spalte „Prosa“ ist der Stand vom 9. Dezember 2026 – die Daten sind inzwischen nachgezogen: Glutstein 500 K (0.6.54), Ringfels 110 K (0.6.59, Weltblatt [3](plan.md#zahlen)).*
+*Die Spalte „Prosa“ ist der Stand vom 9. Dezember 2026 – die Daten sind inzwischen nachgezogen: Glutstein 500 K (0.6.54), Ringfels 110 K (0.6.59, Weltblatt [3](plan-archiv.md#zahlen)).*
 | Gürtel | 2 075–2 187 km | 134–138 K | – | eisig ✓ |
 
 **Was das heißt:** Glutstein kann **nicht 800 K** haben – für 800 K müsste er auf 62 km Bahn (die Sonne hat 24,4 km Radius) oder eine Venus-artige Treibhauslufthaben, die er als leckende Exosphäre nicht halten kann. Das trifft die Metallschmelzen aus [13.17](weltenbau-archiv-2.md#planetengeologie): Bei **440–500 K** sind Zinn (505 K) und Wismut (545 K) fest. Aber es gibt eine bessere Lösung, und sie ist *einfacher*: **Schwefel schmilzt bei 388 K und siedet bei 718 K** – bei 450–500 K ist er **flüssig**. Glutsteins Meere sind also **flüssiger Schwefel** (wie die Schwefelseen in irdischen Vulkankratern), die Kruste ist Silikat, und der Name kommt von Farbe und Hitze (227 °C am Boden), nicht von sichtbarem Glühen (das beginnt erst bei 798 K).
@@ -1441,7 +1441,7 @@ Auftrag des Spielers, nachdem ein Faktor-100-Fehler aufgefallen war (die Flut): 
 |---|---|---|---|
 | 1 | **Die Flut** ([13.8](weltenbau-archiv-2.md#schwerluft)) | 0,21 m | **25,6 m** – die Sonne dominiert 55 : 1, nicht Kiesel; Grünhafen steht nur 13,6 Hill-Radien von ihr |
 | 2 | **13.20 komplett** | Zahlen der 0.6.58-Sonne | neu gerechnet: Bildungswärme 4,2·10²⁵ J (208 a), Metall-H 2,4·10²⁶ J (1 207 a), **9 Sonnenmassen Uran**, **2,3 Sonnenmassen Fusion**, Vernichtung 2 030 Sonnenmassen |
-| 3 | **Ringfels' Masse** ([3](plan.md#zahlen)) | 5,15·10¹⁵ kg, 3 051 kg/m³ | **4,09·10¹⁵ kg, 2 422 kg/m³** – Radius ×1,26 bei gleichem g ergibt ×1,59 Masse, nicht ×2 |
+| 3 | **Ringfels' Masse** ([3](plan-archiv.md#zahlen)) | 5,15·10¹⁵ kg, 3 051 kg/m³ | **4,09·10¹⁵ kg, 2 422 kg/m³** – Radius ×1,26 bei gleichem g ergibt ×1,59 Masse, nicht ×2 |
 | 4 | **Kiesels Drift** ([13.14](weltenbau-archiv-2.md#alter)) | 0,02 m/a, Fall in ~1 Mio a | **0,037 m/a** bei 28,1 km (0,020 m/a galt für 29,3 km); Roche-Grenze (22,3 km) in **~6·10⁴ a** |
 | 5 | **Sonnenanteil** ([13.23](weltenbau-archiv-2.md#stand)) | 0,26 % und „944 000 %“ | **0,20 % und 203 200 %** |
 | 6 | **Hill-Abstände** ([13.23](weltenbau-archiv-2.md#stand)) | 7,4–10,5 | **8,5–10,5** – die frühere Rechnung benutzte für Dünenkamm und Frostkern zu große Massen (3,35 / 1,5 statt 2,15 / 1,03 · 10¹⁵ kg) |
