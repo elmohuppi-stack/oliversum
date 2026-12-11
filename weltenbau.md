@@ -1685,6 +1685,51 @@ Die hohe Produktivität dieser Welt (kein Winter, viel Licht, viel Regen, Wachst
 
 > **Vorläufig.** Das ist eine Bestandsaufnahme über alle Prosatexte (README.md, plan.md, stufen/*.md) und einen kurzen Abgleich mit `src/`. A–N sammeln, wo Texte einander oder dem Code widersprechen, wo Altes stehen geblieben ist und wo dasselbe mehrfach steht. **O** rechnet alle Rechnungen, Modelle und Simulationen nach (ohne lange n-Körper-Läufe) und entscheidet, wo möglich, die Widersprüche aus A–N. Jeder Punkt nennt die Stellen; die Auflösung (welcher Wert gilt) ist eigene Arbeit. Wenn alles eingearbeitet ist, kommt dieser Anhang wieder weg.
 
+### Sichtung (11. Dezember 2026)
+
+Jeder Teil des Anhangs hat eine Marke. **Spiel** = betrifft plan.md, README, stufen/ oder den Code und gilt für den heutigen Code (Maßstab Kopernikus); vieles davon wird mit der Umstellung des Codes auf 1:100 ohnehin neu geschrieben. **Welt, gilt weiter** = eine Einsicht, die nicht am alten Maßstab hängt; sie kommt beim Neuschreiben des Weltenbaus an ihre Stelle. **Überholt** = Zahlen oder Widersprüche der Welt mit G = 1000× oder der Fluorkohlenstoff-Luft; sie wandern ins Archiv, ohne Korrektur. **Arbeitsweise** = eine Lehre für die Regeln der Weltkarte (1.3). **Erledigt** = kann gestrichen werden.
+
+| Teil | Marke | Wohin | Bemerkung |
+|---|---|---|---|
+| A 1–5, 11, 12 | überholt | – | Aufbau und Anker des alten plan.md; durch das Auslagern und das Neuschreiben gegenstandslos |
+| A 6–10 | Spiel | plan.md 9/10, README, stufen/6-inhalt.md | Wunschliste D sortieren, Chronik, Ordnerstruktur, „Weltblatt geplant“ |
+| B | überholt | – | Sonnenabstände von G = 1000× |
+| C | überholt, bis auf drei Zeilen | Spiel: Wind am Boden, Mitteltemperatur (HUD 12/20 °C gegen Code 288 K), Druck Landeplatz | Schall, Gradient, Wolken, Haltezeit, CO₂: alte Luft |
+| D 1, 2, 4, 5, 6 | Spiel | plan.md 3/6, README, `standard.ts:69` | Gipfelhöhe, **Steilheit (Tests still auf 57°/58° gelockert)**, Wasser gebaut, Landeplatz, Breite der Basis |
+| D 3 | überholt | – | Schneegrenze; neu: Frost ab ~150–200 m (Weltkarte 5.11) |
+| E 1, 2, 4–6 | überholt | – | Kiesel bei G = 1000×; wird mit dem System neu ausgelegt |
+| E 3 | Spiel | `standard.ts:117` | Code-Kommentar zur Gezeitenregel |
+| F 1–5 | Spiel | plan.md 3, README, stufen/6-inhalt.md | Monde von Ringfels und Salzlauf: Zahlen im Code gegen Texte |
+| F 6 | Spiel ↔ Welt | mit L 1 | Was Dämmer ist |
+| F 7 | überholt | – | |
+| G 1–4 | überholt | – | Glutstein, Salzlauf bei G = 1000× |
+| G 5, 6 | Spiel | plan.md | Geysire und Kleinplaneten nicht im Code, nicht als „geplant“ markiert |
+| H 1–5 | überholt | – | Fluorkohlenstoff-Luft |
+| H 6 | Spiel | weltenbau.md 13.11, Frage 36 | „nicht im Code“-Aussagen sind veraltet |
+| I 1–9 | überholt | – | Wärme, Alter, Sonne, Zyklen bei G = 1000× |
+| J | erledigt | streichen | c entschieden (Frage 55) |
+| K | Spiel | plan.md, stufen/, README | ganze Tabelle; jede Zeile gegen den Code prüfen |
+| L 1, 2 | Spiel ↔ Welt | beim Neuaufbau des Systems entscheiden | Dämmer (Titan oder luftlos), Glutstein (Lava oder Schwefel) |
+| L 3, 5, 6 | Spiel | Code | Reif auf Ringfels, Wasser als Boden, Schall nach Breite |
+| L 4 | überholt | – | 25-m-Flut gilt bei G = 100× nicht mehr (0,1–0,3 m); der Hafen ist wieder möglich |
+| L 7 | Welt, gilt weiter | 13.4/13.5 beim Neuschreiben | Leben und Kultur widersprechen sich (Feuer, Warmblüter, Fische) – mit den neuen Entscheidungen (Weltkarte 5.9) neu fassen |
+| M | geteilt | Spiel: README ↔ Plan, Wunschliste ↔ 6-inhalt, Hüpfer, langsame Zeit, Kopernikus-Tabellen · überholt: Kiesel, Sonnenenergie, Luft-Herkunft | |
+| N | erledigt | streichen | ersetzt durch diese Sichtung |
+| O.0 Punkt 1, 2, 6 | erledigt | – | c_p (ASR, 0.6.66), Entweichen (Weltkarte 5.5), c (Frage 55) |
+| O.0 Punkt 3 | Arbeitsweise | Weltkarte 1.3 | Energiebilanz und Treibhaus an *einer* Stelle rechnen; 288 K ohne Treibhaus bei Albedo 0,3 |
+| O.0 Punkt 4, 5, 7, 9 | überholt | – | Inneres, Gezeiten, Dichten, Himmel bei G = 1000× |
+| O.0 Punkt 8 | Welt, gilt weiter | Kapitel Eis beim Neuschreiben | **offenes Wassereis hält über Mrd a nur unter ~110 K** |
+| O.0 Punkt 10 | Spiel | plan.md 5 (Delta-v), Frage 2 | Δv-Tabellen und Ebenenwechsel stimmen für den heutigen Code nicht |
+| O.0a | geteilt | Spiel: D-Steilheit · Rest überholt | |
+| O.0b, O.0c | überholt | – | |
+| O.0d und O.7 Punkt 2, 3, 4, 6, 8, 9 | Welt, gilt weiter | 13.5/13.37 beim Neuschreiben | Stickstoff als Engpass, Lagerstätten aus *nicht* Verbranntem, Nahrung ≠ HANPP, Rodung statt Photosynthese, Städtezahl, Ernte |
+| O.0d und O.7 Punkt 1, 5, 7, 10 | überholt | – | Gezeitenkraft (Planet wohl gebunden), Warmblüter (5.9), Groß |
+| O.1 (Abschnitte 1–12) | Spiel | plan.md | gilt für den heutigen Code; nur übernehmen, was nach der Umstellung auf 1:100 noch stimmt |
+| O.2 – O.6 | überholt | Archiv | Kapitelprüfungen bei G = 1000×; ausgenommen die hier genannten Punkte (Eis, Steilheit, Gesellschaft) |
+| O.8 – O.12 | überholt | Archiv | Luft bei 1 bar und Fluorkohlenstoff; die Lehre (Stoffdaten nachschlagen) steht in Weltkarte 1.3 |
+
+**Ergebnis:** Von ~2 000 Zeilen bleiben für das Spiel die Teile A 6–10, C (drei Zeilen), D, E 3, F 1–6, G 5–6, H 6, K, L 1–3/5/6, M (Spielteil), O.0 Punkt 10 und O.1 – grob 250 Zeilen. Für die Welt bleiben drei Einsichten (Eis, Gesellschaft, Leben/Kultur) und eine Lehre (Energiebilanz). Alles andere ist überholt.
+
 ### A. Aufbau und Form
 
 1. **Reihenfolge der Abschnitte:** „## 14 Fahrplan“ steht mitten in 13 (nach 13.14, vor 13.16); 13.16 steht vor 13.15; das Inhaltsverzeichnis nennt 14 vor 13.
