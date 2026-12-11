@@ -1,0 +1,10 @@
+CO2=0.01 O=0.01 eta=0.1 kO=6e-18 K=30: hydro at F>=0.004
+   F=0.001: Texo=254 Tmax=254 rexo=387 lam=6.4 QXe=4.16e-03 (7.6e-02xB) esc CO2=4.2 O2=1.9 O=3.5 H2O=3.9e-05 [ok]
+CO2=0.01 O=0.01 eta=0.35: hydro at F>=0.001
+CO2=0.01 O=0.01 K=1000: hydro at F>=0.0017902779962459577
+   F=0.001: Texo=356 Tmax=356 rexo=382 lam=4.6 QXe=1.22e+00 (2.2e+01xB) esc CO2=3.9 O2=1.8 O=3.3 H2O=3.7e-05 [ok]
+CO2=0.01 O=0.01 with esc-energy sink: hydro at F>=0.0028690057991701844
+   F=0.001: Texo=198 Tmax=267 rexo=386 lam=8.2 QXe=3.38e-04 (6.2e-03xB) esc CO2=4 O2=1.9 O=3.4 H2O=3.9e-05 [ok]
+CO2=0.001 O=0.01: hydro at F>=0.0011171449373749828
+   F=0.001: Texo=631 Tmax=631 rexo=387 lam=2.6 QXe=4.53e+02 (8.2e+03xB) esc CO2=0.4 O2=1.8 O=3.4 H2O=3.8e-05 [ok]
+CO2=0 O=0 O2=0 (pure Xe+1e-7 H2O): hydro at F>=0.0004349983577807764

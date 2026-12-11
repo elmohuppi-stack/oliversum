@@ -1,0 +1,14 @@
+CO2=0.01 O=0.01 kO=3e-18: hydro at F>=0.0017902779962459577
+   F=0.001: Texo=351 Tmax=351 rexo=387 lam=4.6 QXe=9.76e-01 (1.8e+01xB) esc CO2=4.1 O2=1.9 O=3.4 H2O=3.9e-05 [ok]
+CO2=0.01 O=0.05 kO=3e-18: hydro at F>=0.004
+   F=0.001: Texo=275 Tmax=275 rexo=387 lam=5.9 QXe=2.08e-02 (3.8e-01xB) esc CO2=4.1 O2=1.9 O=17 H2O=3.8e-05 [ok]
+CO2=0.03 O=0.01 kO=3e-18: hydro at F>=0.0028690057991701844
+   F=0.001: Texo=311 Tmax=311 rexo=387 lam=5.2 QXe=1.47e-01 (2.7e+00xB) esc CO2=12 O2=1.9 O=3.4 H2O=3.9e-05 [ok]
+CO2=0.03 O=0.05 kO=3e-18: hydro at F>=0.0045977185068085446
+   F=0.001: Texo=256 Tmax=256 rexo=387 lam=6.3 QXe=4.77e-03 (8.7e-02xB) esc CO2=12 O2=1.9 O=17 H2O=3.8e-05 [ok]
+   F=0.004: Texo=625 Tmax=625 rexo=387 lam=2.6 QXe=1.52e+02 (2.8e+03xB) esc CO2=12 O2=1.8 O=17 H2O=3.8e-05 [ok]
+CO2=0.1 O=0.01 kO=3e-18: hydro at F>=0.004
+   F=0.001: Texo=289 Tmax=289 rexo=387 lam=5.6 QXe=3.54e-02 (6.4e-01xB) esc CO2=40 O2=1.8 O=3.3 H2O=3.8e-05 [ok]
+CO2=0.1 O=0.05 kO=3e-18: hydro at F>=0.0073680629972807735
+   F=0.001: Texo=246 Tmax=246 rexo=387 lam=6.6 QXe=1.63e-03 (3.0e-02xB) esc CO2=37 O2=1.8 O=16 H2O=3.7e-05 [ok]
+   F=0.004: Texo=413 Tmax=413 rexo=387 lam=3.9 QXe=3.83e+00 (7.0e+01xB) esc CO2=40 O2=1.8 O=16 H2O=3.7e-05 [ok]
