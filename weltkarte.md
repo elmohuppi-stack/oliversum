@@ -228,7 +228,7 @@ Sortiert nach Priorität, bei Gleichstand nach Reichweite. „Nächster Schritt�
 
 | Rang | ID | Thema | P | Stufe heute | Nächster Schritt |
 |---|---|---|---|---|---|
-| 1 | L9 (neu) | **Lebensdauer der Spurengase: CO₂ hält ~10⁵–10⁶ a, O₂ 10⁴–10⁵ a, der Planet ist geologisch tot** | 25 | B | 5.16: Ausweg wählen (junge Luft, Setzung für eine Quelle, Kreislauf durch Leben, andere Kühlung, größerer Planet) |
+| 1 | L9 (neu) | **Lebensdauer der Spurengase: CO₂ hält ~10⁵–10⁶ a, O₂ 10⁴–10⁵ a – Nachschub aus Vulkanismus?** | 25 | B | 5.16: „geologisch tot“ folgt nur aus erdähnlicher Radioaktivität je kg; mit 120–600× (0,1–0,5 W/m², passt zur Xenon-Herkunft) Vulkanismus möglich – blind prüfen; dazu Kohlenstoffvorrat ~1–4 % |
 | 1b | F9 + F10 | **Welches Hauptgas, und woher?** | 25 | X | Blindprüfung Xenon gegen Radon ausgewertet (5.13); dann Herkunft entscheiden (Setzung „von Anfang an“, Galaxis mit 10⁵× schweren Elementen, oder die Anomalie erzeugt das Gas) |
 | 2 | P2 | **Drehung: gebunden, 3:2 oder frei?** | 25 | B | 5.14: 3:2 tragbar (blind bestätigt); Entscheidung des Spielers; schnelle Drehung (0,5–4 h) an Eigenschwingung neu zu rechnen |
 | 3 | F7 | **Bahnen und Monde bei G = 100×** | 25 | X | das System neu auslegen (Abstände, Hill, Resonanzen), dann N-Körper-Rechnung |
@@ -851,3 +851,18 @@ Erdmeer ≈ 2,7 km. Die Lebensdauer des O₂ bleibt kurz (25 Tsd. bis ~1 Mio a) 
 - Nur Xenon (vielleicht Radon) überlebt Mrd a; N₂, Ar, Ne, CO, CH₄ nicht.
 
 **Urteil der Prüfung (Prüfstufe B, mittlere Sicherheit, Zahlen ±2–3×):** Der eigentliche Engpass ist nicht mehr der CO₂-Anteil, sondern **die Zeit**. CO₂ und O₂ halten auf diesem Körper nur 10⁴–10⁶ a und brauchen eine Quelle, die ein geologisch toter Planet nicht hat. Dazu braucht es einen außergewöhnlich ruhigen Stern. Auswege, alle offen: (a) eine junge Luft (≤ 10⁵–10⁶ a, z. B. ein spätes Ereignis); (b) eine Weltsetzung für eine CO₂-Quelle; (c) Leben, das CO₂ und O₂ im Kreislauf hält, ohne Kohlenstoff zu vergraben (verlustfrei geht es nicht, denn das Entweichen bleibt); (d) eine andere Kühlung der Oberschicht; (e) ein größerer Planet (der Wärmefluss je Fläche wächst ∝ R, das Entweichen fällt).
+
+**Nachtrag: Warum „geologisch tot“? (Frage des Spielers, eigene Überschlagsrechnung, Stufe C)** Der Befund folgt aus meiner Vorgabe an den Prüfer: erdähnliche Radioaktivität **je kg**. Bei gleicher Wärme je kg wächst der Wärmefluss je Fläche ∝ R, also bei 63,5 km nur ~8·10⁻⁴ W/m². Das ist keine Physik-Grenze. **Ausweg (f): mehr Radioaktivität im Gestein** – so hatten wir am alten Maßstab gerechnet (P1: 0,74 W/m² aus Uran).
+
+| Wärmefluss | × Erde je kg | Zentrum (nur Wärmeleitung) |
+|---|---|---|
+| 0,05 W/m² | ~60× | +530 K |
+| 0,1 W/m² | ~120× | +1 060 K |
+| 0,15–0,2 W/m² | ~180–240× | +1 600–2 100 K, schmilzt teilweise |
+| 0,3–0,5 W/m² | ~370–610× | ganz geschmolzen ohne Konvektion |
+
+- Der Druck im Zentrum ist nur 1,7 GPa (wie 50 km tief in der Erde). Ab **~0,1–0,2 W/m²** schmilzt das Innere teilweise: Vulkanismus wie auf Mars oder Io (ohne Plattentektonik). **Zu viel ist schädlich:** Ab einigen W/m² frisst Lava den O₂ (5.11). Fenster etwa **0,1–0,5 W/m²**, also 120–600× irdische Radioaktivität je kg.
+- **Passt zur Herkunft des Xenons (5.13):** Ein r-Prozess mit 10⁵× schweren Elementen gab ~18 W/m² aus Thorium und Uran; hebt er den Xenon-Gipfel ~100× stärker als die Aktinide, bleiben ~0,2–0,6 W/m² – genau das Fenster, ohne zusätzliche Annahme (Faktor 30–300 statt 100 gäbe 0,06–2 W/m²).
+- **Nachschub:** 1 % CO₂ halten braucht 2,4 kg/s, je Fläche 2–3× irdischer Vulkanismus; der O₂-Ersatz kostet etwa gleich viel nochmal. Bei erdähnlichem Wärmefluss je Fläche ist das plausibel in der Größenordnung (Faktor ~3–5 offen).
+- **Vorrat:** Über 1 Mrd a entweichen ~1,3 % der Planetenmasse als CO₂ (über 3 Mrd a ~4 %). Das verlangt kohlenstoffreiches Baumaterial wie kohlige Chondrite (CI: ~3,5 % C) – möglich, aber eine Festlegung. Kürzere Zeit mit dichter Luft (die Luft kommt ohnehin spät, 5.13) senkt den Bedarf.
+- **Offen:** Konvektion statt Leitung (das Zentrum bleibt kühler, der Vulkanismus braucht dann mehr Wärme), Ausgasung je Wärme, reduzierende Vulkangase gegen O₂. **Blind zu prüfen.**
