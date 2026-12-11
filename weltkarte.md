@@ -359,7 +359,7 @@ Der Bahnabstand kommt in dieser Rechnung nicht vor (bei gleichem Klima, L ∝ a�
 
 **Bei Gesteinsdichte (5 500 kg/m³) heißt größer: kleineres G.** g = 4/3·π·G·ρ·R – ein 25-km-Grünhafen braucht G ≈ 250× statt 1 000× (50 km: 130×, 200 km: ~35×, 380 km: ~17×). Bleibt G bei 1 000×, fällt die Dichte mit 1/R (25 km: 1 400 kg/m³, Eis statt Gestein). Mit kleinerem G wird auch die Luft relativ zum Planeten leichter (1 bar = 4πpG/g² der Planetenmasse: 8,7·10⁻⁴ bei 1 000×, 1,7·10⁻⁴ bei 200×), das Uran reicht dann für das Radon.
 
-**Sauerstoff:** In einer Radon-Luft von 25–50 km entweicht das O₂ trotzdem (diffusionsbegrenzt, Lebensdauer ~10³–10⁴ a). Es kann ein **Strom** bleiben (L4): 20 kPa O₂ in 10⁴ a nachzuliefern braucht ~0,2 kg O₂/(m²·a) – etwa die Produktivität irdischer Pflanzen. Gehalten wird O₂ erst ab ~170–335 km.
+**Sauerstoff:** In einer Radon-Luft von 25–50 km entweicht das O₂ trotzdem (diffusionsbegrenzt, Lebensdauer ~10³–10⁴ a). ~~Es kann ein Strom bleiben (Produktivität irdischer Pflanzen).~~ **Korrigiert in 5.7:** Entweichendes O₂ ist für immer verloren; es nachzuliefern verbraucht in 3 Mrd a das Wasser einer 150–290 km tiefen Schicht oder das 100-Fache der irdischen Kohlenstoff-Einlagerung – nicht tragbar. Gehalten wird O₂ erst ab ~130–310 km.
 
 **Was die Obertemperatur bestimmt** (Energiebilanz der Oberschicht):
 - *Heizung:* UV/EUV des Sterns (O₂ schluckt unter 242 nm, O₃ bei 200–310 nm, alles unter ~100 nm); dazu **Wellen, die von unten kommen und oben brechen** – die Schwereflut der Luft trägt beim schnellen Tag ~1 W/m² hinauf (Erde: EUV-Heizung ~0,001–0,003 W/m²); Teilchen und Sternwind.
@@ -373,4 +373,38 @@ Der Bahnabstand kommt in dieser Rechnung nicht vor (bei gleichem Klima, L ∝ a�
 - *Erdluft (N₂/O₂) ohne jede Anomalie* geht ab ~200–400 km (G ~17–35×) – dann braucht die Welt das schwere Gas gar nicht mehr, verliert aber den langsamen Schall und die steile Abkühlung.
 
 **Noch nicht gerechnet:** Was ein größerer Planet für Fluten, Hill-Radius, Bahnen, Monde und das Spiel heißt (bei gleichem Jahr wächst die Fluthöhe ∝ R² – die Bahnen müssten mitwachsen). Blinde Prüfung der PFC-, Xenon- und N₂-Zeilen.
+
+### 5.7 Radon-Planet gegen Fluorkohlenstoff-Planet (C₃F₈) – das ganze System – 11. Dezember 2026
+
+Annahmen: g 9,81, Gesteinsdichte 5 500 (G folgt aus R), 1 bar, 80 % Hauptgas + 20 % O₂, 293 K am Meer, 80 % Feuchte, 42 % Meer, rückläufige Drehung mit 30 min / 1 h / 2 h Sterntag, Sonnenkonstante 2 229 W/m². Als Fluorkohlenstoff C₃F₈ (Siedepunkt 236 K), nicht C₄F₁₀ (271 K: friert an Polen und im Winter aus). **Eigene Rechnung und blinde Zweitrechnung** (eigener Agent, eigene Skripte, CoolProp/NIST für die Stoffe, klassische Gezeitentheorie mit Hough-Eigenwert):
+
+| Größe | Radon eigen | Radon blind | C₃F₈ eigen | C₃F₈ blind |
+|---|---|---|---|---|
+| Molmasse, c_p | 184 u, 122 J/kgK | 184 u, 122 | 156,8 u, 785 | 156,8 u, 785 |
+| γ, trockene Abkühlung | 1,586, 80,3 K/km | 1,586, 80,2 | 1,072, 12,5 | 1,073, 12,5 |
+| Schall, Dichte, Skalenhöhe | 145 m/s, 7,55, 1 350 m | 145, 7,55, 1 350 | 129 m/s, 6,44, 1 584 m | 129, 6,44, 1 580 |
+| Wolkenbasis, 0 °C | 55 m, 490 m | 52 m, 490 m | 1 245 m, 1 680 m | 1 190 m, 1 590 m |
+| Hauptgas kondensiert in der Höhe | bei 2,1 km, 174 K | bei 2,0 km, 174 K | nie | nie |
+| Hauptgas fällt am Boden aus unter | – | 207 K (−67 °C) | – | 231 K (−42 °C) |
+| Mindestradius bei Oberschicht 120/150/200/300 K | 20/25/33/49 km | 20/24/31/45 km | 25/29/39/59 km | 23/28/36/53 km |
+| wahrscheinliche Oberschicht (Urteil des Prüfers) | – | 220–260 K (kein IR-Kühler, Wellen heizen) | – | 140–170 K (C₃F₈ strahlt stark) |
+| → nötiger Radius | – | **~31–45 km** | – | **~27–33 km** |
+| G-Faktor bei 25 / 33 / 49 km | 255 / 193 / 130 | 255 / 193 / 130 | gleich | gleich |
+| Jahr, ab dem die Drehung 3 Mrd a ohne Hilfe hält | 7,5–11 Tage | 6,8–11 Tage | 3–8 Tage | 4,2–10 Tage |
+| Jahr, ab dem die thermische Flut die Drehung trägt | 0,8–6 Tage | 0,5–5,6 Tage | 1,2–4 Tage | 0,8–6 Tage |
+| Flut, Hill-Radius | cm, 60–115 R | 0,9–2 cm, 97–134 R | cm, 60–100 R | gleich |
+| Sonne 5·10¹⁸ kg: Abstand, Leuchtkraft, Masseanteil in 3 Mrd a | 5 500–10 000 km, 10¹⁸ W, **18–60 %** | 8 400–11 600 km, 2–4·10¹⁸ W, **42–79 %** | gleich | gleich |
+
+**Übereinstimmung:** Luftwerte auf ≤ 5 %, Mindestradien auf ≤ 10 %, Jahreslängen im Faktor ~1,5. Unterschied im Gezeitenbild: In C₃F₈ (R/c_p = 0,068, schwache Schichtung) laufen die Flutwellen beim 30-min-Tag nicht nach oben ab (evaneszent) – die Luft bremst dort kaum. Beide Rechnungen sehen das.
+
+**Befunde, die beide Kandidaten treffen (eng):**
+1. **Sauerstoff hält bei 25–50 km nicht** – er entweicht diffusionsbegrenzt in 4–10 Tsd. a. Ihn nachzuliefern ist nicht tragbar (5.6 korrigiert). Atembare Luft für 3 Mrd a braucht **R ≥ ~130–310 km** – fast so groß wie für Erdluft (N₂: ~190–380 km).
+2. **Die Sonne:** Mit 5·10¹⁸ kg müsste sie in 3 Mrd a 20–80 % ihrer Ruhemasse abstrahlen, und der Planet hätte 7–54 % ihrer Masse (ein Doppelsystem). Sie muss ~10⁵–10⁶-mal schwerer werden (Anteil ∝ M★^−⅓); F5 wird wieder eng.
+3. **Die thermische Flut wird zum Taktgeber:** Bremsen ∝ n⁴, thermische Flut ∝ n² – bei Jahren von einigen Tagen gewinnt sie und treibt die Drehung in ein Venus-artiges Gleichgewicht. Der Tag wäre dann von der Physik bestimmt, nicht frei gewählt – ein mögliches Merkmal.
+
+**Radon-spezifisch:** Wetter wie bisher (Wolken ab 50 m, 0 °C bei 0,5 km, Radon-Decke bei 2 km), Oberschicht vermutlich warm → größerer Planet; die Luft ist ~2·10⁻⁴ der Planetenmasse (Uran-Herkunft neu zu rechnen); Radon regnet unter 207 K aus.
+
+**C₃F₈-spezifisch:** erdähnliches Wetter (12,5 K/km, Wolken ab 1,2 km, 0 °C bei 1,6 km, kein Hauptgas-Niederschlag), kühlt die eigene Oberschicht → kleinster Planet. Aber: **riesiges Treibhaus** (0,8 bar schließen das 8–12-µm-Fenster; für 293 K braucht es Albedo ≫ 0,5 oder weniger Licht – Strahlungsrechnung nötig); **Herkunft**: 90–170 ppm Fluor im Planeten, alles als Fluorkohlenstoff ausgegast – kein abiotischer Weg bekannt; am Boden fällt es unter −42 °C aus (Polgefahr); bei 25 km nur knapp adiabatisch gebunden (15,8 gegen 14,8), ab 30 km sicher.
+
+**Urteil:** Für das Hauptgas liegen beide bei ~30 km (C₃F₈ etwas kleiner, wenn seine Oberschicht kalt bleibt). Die engeren Grenzen kommen aber vom **Sauerstoff** und von der **Sonne**: Atembare Luft verlangt ≥ 130 km – und dort ist das schwere Gas kaum noch nötig.
 
