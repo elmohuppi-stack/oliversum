@@ -518,3 +518,48 @@ Erdmeer ≈ 2,7 km. Die Lebensdauer des O₂ bleibt kurz (25 Tsd. bis ~1 Mio a) 
 ### 5.10 Entscheidung zu Frage 62 – 11. Dezember 2026
 
 **Spieler:** Maßstab 1:100 (Grünhafen R ≈ 63,5 km, g 9,81, Erddichte, G = 100× real), Luft ~10 bar Radon mit 1 % O₂, Radonschicht am Meeresgrund, System 1 Mrd a alt; Stern UV-arm; keine Menschen. L1 ist damit gelöst (Radon hält bei 63,5 km sicher), L4 trägt (10 kPa O₂ ≥ Bedarf 7–8 kPa, ≤ ~3,6 km Wasser je 1 Mrd a). **Neu und eng:** Herkunft des Radons – aus Uran in 1 Mrd a bräuchte es ~6 500 ppm U und gäbe ~23 W/m² Erdwärme (eigene Rechnung, Stufe C; Plan Frage 63). Alle Karteneinträge, die auf G = 1000× rechnen (Sonne, Bahnen, Fluten, Drehung), sind bis zur Neurechnung überholt; Reihenfolge in Plan 13.0.
+
+### 5.11 Frage 63: Woher kommen 10 bar Radon? – 11. Dezember 2026
+
+**Eigene Rechnung, dann blind geprüft.** Meine Uranrechnung (nur Luft, alles ausgegast, nur U-238) trifft die blinde im gleichen Fall auf ~2 % (Wärme 25,6 gegen 25 W/m² bei 1 Mrd a). Die blinde Rechnung zählt aber mehr mit – und das ändert das Bild:
+
+**Wie viel Radon es braucht:**
+
+| Speicher | Anteil an der Planetenmasse |
+|---|---|
+| Luft, 10 bar | 8,7·10⁻⁴ |
+| **Im Meer gelöst** (3–4 km Meer, 25–38 kg Radon je m³ Wasser) | 4,5–9·10⁻⁴ – so viel wie die Luft (neu; ich hatte das unterschätzt) |
+| Radonschicht am Meeresgrund, je 10 m | 2,6·10⁻⁴ |
+| An der Oberfläche zusammen | ~1,9·10⁻³ |
+| Mit realistischem Ausgasen (50 %) | **~3,9·10⁻³** |
+
+**Weg A – Radon aus Uran:**
+
+| Alter | Uran zu Beginn | Wärme heute: nur U-238 / mit U-235 / mit Thorium |
+|---|---|---|
+| 1 Mrd a | 2,9 % | 114 / 332 / 534 W/m² |
+| 3 Mrd a | 1,1 % | 32 / 44 / 115 W/m² |
+| 4,5 Mrd a | 0,8 % | 19 / 21 / 70 W/m² |
+| 10 Mrd a | 0,5 % | 5 / 5 / 29 W/m² |
+
+- Erde 0,09 W/m², Io ~2,5. **Der Planet ist innen geschmolzen**, die feste Kruste ≤ 1–2 km, Wärme geht wie auf Io über Vulkane hinaus (Oberfläche erneuert sich mit ~0,3 m/a).
+- **Frische Lava frisst den Sauerstoff:** ~3 000× schneller als das Entweichen, O₂ hielte ~100 a. Mit Weg A gibt es keine O₂-Zeit.
+- Anreicherung des Urans: **10⁵–10⁶** gegenüber normalem Gestein. Kein bekannter Vorgang schafft das für einen ganzen Planeten.
+- Strahlung: Da die Kette bei Radon endet, fehlen die starken Gammastrahler – ohne Thorium bei 4,5 Mrd a nur ~10× Erd-Hintergrund; mit Thorium oder bei 1 Mrd a ~600× (Erzkörper-Niveau).
+- Helium (4 je Radon) entweicht problemlos (Anteil < 0,05 %).
+
+**Weg B – Radon schon in der Urwolke:**
+- Ist Rn-222 überall stabil, hat die Galaxis vor der Geburt des Systems etwa so viel Radon wie Uran angesammelt (Rn/U ≈ 0,8, Bereich 0,3–2): ~8·10⁻¹¹ der Masse der Urwolke.
+- Nötig ist eine **Anreicherung um ~2·10⁵** gegenüber dem Gestein – das Radon aus ~47 Erdmassen Nebelgas für einen Planeten von 10⁻⁶ Erdmassen.
+- **Einfangen geht nicht:** Der Bondi-Radius (27 km) ist kleiner als der Planet; Radon friert zwar unter ~47 K auf Staub aus, folgt dann aber nur dem Eis im normalen Verhältnis. Kometen bräuchten 10⁵ Planetenmassen.
+
+**Urteil der Prüfung:** Beide Wege sind **dieselbe Anomalie** (Anreicherung ~10⁵–10⁶). Weg A verschiebt sie nur vom Radon ins Uran – und bringt Schmelze, Strahlung und einen O₂-Fresser mit. Ehrliche Auswege für die Welt: (1) eine Anomalie „Radon in großer Menge von Anfang an“, oder (2) die Sterne dieses Universums erzeugen ~10⁵× mehr schwere Elemente. Bei (2) bleibt aber neben dem Radon Uran übrig (Rn/U ~1): Für Erdwärme ≤ ~0,25 W/m² dürfte der Planet höchstens ~55 ppm U-238 haben, also Rn/U ≳ 70 – das verlangte ~6 Halbwertszeiten (~27 Mrd a) Zerfall im All oder eine Trennung von Radon und Uran (eigene Rechnung, Stufe C).
+
+**Sauerstoff (blind bestätigt):** Der Wasserverbrauch hängt nur an der Dauer der O₂-Zeit, nicht am Systemalter. Bei 63,5 km: 2,7 km (mit Kohlenstoff-Begraben) bis 5,4 km (Wasserstoff entweicht) je 1 Mrd a O₂-Zeit. **Neu:** Ist die Exobase kälter als ~180–200 K, drosselt die Obergrenze schon bei 63,5 km – dann nur 0,1–1 km je 1 Mrd a.
+
+**Nebenbefunde (eng, für Spiel und Karte):**
+- **Der Druck hängt am Tiefenwasser:** ±1 K → ±2,5 % Druck. Das Festlegen braucht ein durchmischtes Meer (ein ruhendes gäbe nur ~0,55 bar). Aufquellendes Tiefenwasser gast an der warmen Oberfläche Radon aus – ein **Radon-Kreislauf** wie der Wasserkreislauf.
+- **Höhe ist hart:** Radonwolken ab ~100–300 m, **Wasser friert schon ab ~150–200 m Höhe**, Gelände in 1 km Höhe hat ~240 K, Radonschnee über ~2 km. Skalenhöhe 1,1 km – das beißt sich mit km-hohen Bergen auf der Karte.
+- 288 K braucht kein Treibhaus (Albedo 0,3) – aber es gibt auch keinen Wärmepuffer.
+
+**Prüfstufe B** (Anreicherung, Wärme, Einfang blind gerechnet; Literatur aus dem Gedächtnis).
