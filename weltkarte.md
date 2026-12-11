@@ -1,6 +1,6 @@
 # Weltkarte: was trägt, was daran hängt, wie sicher es ist
 
-Stand: 10. Dezember 2026, nach Version 0.6.66. Wunsch des Spielers: Nach dem Fehler mit der Perfluorkohlenstoff-Luft (c_p = 4k angenommen statt nachgeschlagen; die Luft war nicht einmal gebunden, Anhang O.8–O.10) soll so etwas nicht wieder passieren. Dieses Dokument hat drei Teile:
+Stand: 11. Dezember 2026 (Karte und Rangliste neu geordnet nach Frage 62, Maßstab 1:100); erstellt am 10. Dezember 2026, nach Version 0.6.66. Wunsch des Spielers: Nach dem Fehler mit der Perfluorkohlenstoff-Luft (c_p = 4k angenommen statt nachgeschlagen; die Luft war nicht einmal gebunden, Anhang O.8–O.10) soll so etwas nicht wieder passieren. Dieses Dokument hat drei Teile:
 
 1. **Die Arbeitsweise und der Prüfstandard** – wie ein Wert bestätigt wird und wer prüft.
 2. **Die Karte** – die Hauptthemen des Weltenbaus, ihre Abhängigkeiten, ihre Enge und Reichweite, ihr Prüfstand.
@@ -53,47 +53,107 @@ Die Texte des Plans haben KI-Agenten geschrieben, und auch die Korrekturen stamm
 
 ### 2.1 Übersicht als Diagramm
 
-Pfeile zeigen „hängt an → wirkt auf“. Rot: offen (X). Orange: E × R ≥ 20, aber noch nicht Stufe A. Grau: gesetzt (D).
+Pfeile zeigen „hängt an → wirkt auf“. Rot: offen (X). Orange: E × R ≥ 20, aber noch nicht Stufe A. Grau: gesetzt (D). **Stand 11. Dezember 2026: Maßstab 1:100** (Frage 62). Die alte Karte für G = 1000× steht unten in 2.3, zum Nachlesen.
 
 ```mermaid
 graph TD
-  F1[G = 1000×]:::set --> F2[Größe und Dichte Grünhafen]:::set
-  F2 --> F7[Bahnstabilität 3 Mrd a]:::hot
-  F1 --> F7
-  F3[c = 3·10⁸ m/s]:::set --> F5[Energie der Sonne 6·10³² J = 0,13 % Mc²]
-  F4[Leuchtkraft der Sonne]:::hot --> F5
-  F8[Systemalter 3 Mrd a]:::set --> F5
-  F8 --> F7
-  F4 --> L5[Mitteltemperatur und Albedo]
-  F6[Spektrum: kaum EUV]:::set --> L1[Haltezeit der Luft: Exobase ≤ 86 K]:::open
-  F9[ASR: Rn-222 stabil]:::set --> F10[Uran 1 500 ppm, thoriumarm]:::hot
-  F8 --> F10
-  F10 --> L0[Luftmenge 1 bar]
-  F10 --> P1[Wärmefluss 0,74 W/m²]:::hot
-  L0 --> L1
-  L0 --> L2[Gas: 184 u, c_p, γ, Schall, Abkühlung]:::hot
-  L2 --> L3[Wetterleiter: Wolken, Schnee, Radon-Decke]
-  L2 --> S1[Flugmodell und Klang]
-  L2 --> P2[Rückwärtsdrehung: Gleichgewicht der Fluten]:::open
-  F4 --> P2
-  P2 --> T1[Tag 20 min]
-  P2 --> P1
-  P1 --> P3[Kern, Dynamo, Magmaozean, Vulkane]
-  P1 --> P5[Strahlendosis]
-  L1 --> L4[O₂ als Strom]
-  L4 --> B3[Feuer und Kohle]
-  L4 --> B2[Warmblüter]:::set
-  L3 --> B1[Biome und Höhenstufen]
-  T1 --> B1
-  F6 --> B4[Pigmente aus dem Linienspektrum]
-  L2 --> K3[Salzlauf: Luft und Meer]:::open
-  F7 --> K1[Kiesel, Ringe, Monde]
+  F1[G = 100×]:::set --> F2[Grünhafen R 63,5 km, g 9,81]:::set
+  F1 --> F4[Sonne: K-artiger Fusionsstern 3,5–4,5·10⁻⁴ M☉]:::hot
+  F2 --> F4
+  F4 --> F6[XUV der Korona wie die Sonne – Widerspruch zu ‚UV-arm‘]:::open
+  F4 --> F7[Bahnen und Monde bei G = 100×]:::open
+  F4 --> P2[Drehung: gebunden in 10⁴–10⁸ a?]:::open
+  F9[Hauptgas: Radon stabil – oder Xenon?]:::open --> F10[Herkunft der schweren Luft]:::open
+  U3[Galaxis: ~10⁵× schwere Elemente?]:::open --> F10
+  F10 --> F11[Thorium und Uran im Planeten]:::open
+  F11 --> P1[Erdwärme]:::open
+  F9 --> L0[10 bar, 1 % O₂]:::set
+  L0 --> L1[Halten des Hauptgases: Oberschicht und Kühler]:::hot
+  F6 --> L1
+  F6 --> L4[O₂: Verlust und Wasser]
+  L0 --> L8[Druck: Radonsee, Hydrat, 2,5 %/K]:::open
+  L0 --> L2[Gas: Schall, Abkühlung, Dichte]:::hot
+  L2 --> L3[Wetter und Höhe: Wolken ab 120 m, Frost ab 150–200 m]:::hot
+  L2 --> S1[Flugmodell, Raketenstart]:::hot
+  L2 --> P2
+  L3 --> B1[Biome und Gelände]
+  L4 --> B7[Atmen: Vogellungen]
+  P1 --> P3[Inneres, Vulkane]
+  P1 --> P5[Strahlung]
+  U3 --> U4[Xenon, Platin, Gold häufig]
   classDef open fill:#f4c7c3,stroke:#b03a2e
   classDef hot fill:#fde3c3,stroke:#c0702a
   classDef set fill:#e6e6e6,stroke:#888
 ```
 
-### 2.2 Die Knoten
+### 2.2 Die Knoten (Stand 11. Dezember 2026, Maßstab 1:100)
+
+E = Enge, R = Reichweite, P = E × R. Stufe nach 1.2. „zu prüfen“ heißt: hing an G = 1000× und ist noch nicht neu gerechnet.
+
+**Fundament**
+
+| ID | Wert | E | R | P | Stufe | hängt an | wirkt auf | Quelle, Bemerkung |
+|---|---|---|---|---|---|---|---|---|
+| F1 | G = 100 × wirklich | – | 5 | – | D | – | alles | Frage 62 (vorher 1000×) |
+| F2 | Grünhafen: R 63,5 km, g 9,81, ρ 5 530 kg/m³, v_esc 1,12 km/s | – | 5 | – | D | F1 | alles | Frage 62, Plan 13.0 |
+| F3 | c = 3·10⁸ m/s (echt) | 1 | 5 | 5 | D | – | Funk, Sonnenwind | Frage 55 |
+| F4 | Sonne: gewöhnlicher Fusionsstern, ~3,5–4,5·10⁻⁴ M☉, 4 000–5 500 K, Jahr 3–7 d, Hill 43–78 R | 4 | 5 | 20 | B | F1, F2, Insolation | F6, F7, P2, alle Temperaturen | 5.12, blind mit eigenem Sternmodell; Hülle unter 5 000 K ±2× in L |
+| F5 | Energie der Sonne | 1 | 5 | 5 | B | F4 | – | **gelöst:** Fusion, keine Anomalie mehr (5.12) |
+| F6 | Spektrum: nahes UV arm, **XUV der Korona wie die Sonne** | 4 | 5 | 20 | **X** | F4 | L1, L4, B4 | Widerspruch zur Setzung „Stern UV-arm“ (5.12); braucht eine Begründung (schwache Korona) oder einen Kühler (L1) |
+| F7 | Bahnen, Monde, Ringe bei G = 100× | 5 | 5 | 25 | **X** | F1, F4 | Existenz des Systems, Kiesel, Ringe | alles noch für G = 1000× gerechnet |
+| F8 | Systemalter: locker (Panspermie), Galaxis alt | 2 | 3 | 6 | D | – | F10, F11, L4 | Spieler, 11. Dezember 2026: Radon sammelt sich vor der O₂-Zeit |
+| F9 | Hauptgas: stabiles Radon (Anomalie) – oder Xenon (echt stabil)? | 5 | 5 | 25 | **X** | – | alles an der Luft | Blindprüfung Xenon gegen Radon läuft |
+| F10 | Herkunft der schweren Luft (~0,4 % der Planetenmasse) | 5 | 5 | 25 | **X** | F9, U3, F8 | F11, L0 | 5.11, 5.12: Uran scheidet aus; Urwolke braucht ~2·10⁵ bzw. bei 10⁵× r-Prozess eine Trennung ~100× (Frage 63) |
+| F11 | Thorium und Uran im Planeten | 5 | 4 | 20 | **X** | F10, U3 | P1, P5 | Rn/Th ≤ 5 im All, nötig 40–120; Erdwärme sonst 1–10 W/m² (5.12) |
+
+**Luft und Klima (Grünhafen)**
+
+| ID | Wert | E | R | P | Stufe | hängt an | wirkt auf | Quelle, Bemerkung |
+|---|---|---|---|---|---|---|---|---|
+| L0 | ~10 bar, 99 % Hauptgas, 1 % O₂ (10 kPa) | – | 5 | – | D | F9 | L1–L8, S1 | Frage 62 |
+| L1 | Halten des Hauptgases über Mrd a | 4 | 5 | 20 | B | F2, F6, L0 | ob es die Luft gibt | Radon hält bei 63,5 km bis ~390 K Oberschicht, Xenon nur bis ~230 K; mit XUV wie die Sonne und ohne Kühler zu prüfen (5.9, 5.12); CO₂ als Kühler? |
+| L2 | Gas: Radon 99 %: trocken 105 K/km, Schall 134 m/s, 100 kg/m³, Skalenhöhe 1,1 km | 5 | 5 | 25 | B | L0 | L3, S1, P2 | 5.9, 5.11 blind; der Code hat noch 1 bar / 184 u (A für den alten Stand) |
+| L3 | Wetter und Höhe: Radonwolken ab ~120 m, Wasser friert ab ~150–200 m, 1 km ≈ 240 K, Radonschnee ab ~2 km | 4 | 5 | 20 | B | L2 | Gelände, Biome, Karte | 5.11; beißt sich mit km-hohen Bergen |
+| L8 | Druck: Radonsee am Meeresgrund legt 10 bar fest (2,5 %/K); Hydrat könnte ihn auf 1–5 bar ziehen | 4 | 5 | 20 | **X** | L0, Tiefenwasser | L0, Klima | 5.9, 5.11; Radon-Kreislauf mit dem Meer |
+| L4 | O₂: 10 kPa, Verlust 2,7–5,4 km Wasser je Mrd a O₂-Zeit (kalte Oberschicht: 0,1–1 km) | 4 | 4 | 16 | B | L0, F6 | B7, B3 | 5.8, 5.9, 5.11 blind |
+| L5 | Mitteltemperatur 288 K braucht kein Treibhaus (Albedo 0,3) | 2 | 4 | 8 | B | F4 | L3 | 5.11 |
+| L6 | Pol–Äquator, Tag–Nacht (gebunden?) | 4 | 3 | 12 | zu prüfen | P2, L2 | Eiskappen, Biome | bei gebundener Drehung neu |
+| L7 | Regen, Wasser in der Luft | 3 | 3 | 9 | zu prüfen | L2, L5 | Wälder, Erosion | |
+
+**Das Innere und die Drehung**
+
+| ID | Wert | E | R | P | Stufe | hängt an | wirkt auf | Quelle, Bemerkung |
+|---|---|---|---|---|---|---|---|---|
+| P2 | Drehung: bei Jahr 3–7 d in 10⁴–10⁸ a gebunden – hält die 10-bar-Luft eine eigene Drehung? | 5 | 5 | 25 | **X** | F4, L2 | Tag, Klima, alles Zeitliche | 5.12; Frage 61 neu zu rechnen |
+| P1 | Erdwärme | 5 | 4 | 20 | **X** | F11 | P3, P5, Vulkane | hängt an Thorium (F11) |
+| P3 | Kern, Dynamo, Vulkane | 3 | 3 | 9 | zu prüfen | P1 | Magnetfeld | |
+| P4 | Sonnenflut 0,1–0,3 m | 3 | 3 | 9 | B | F4 | Küsten | 5.12 (h = R/(3·Hill³)) |
+| P5 | Strahlendosis | 3 | 3 | 9 | X | F11 | Leben | ohne Thorium ~10× Erde, mit Thorium ~600× (5.11) |
+
+**Andere Körper**
+
+| ID | Wert | E | R | P | Stufe | hängt an | wirkt auf | Quelle, Bemerkung |
+|---|---|---|---|---|---|---|---|---|
+| K1–K4 | Kiesel, Ringe, Salzlauf, Temperaturen der anderen Körper | 3–4 | 2 | 6–8 | zu prüfen | F7, F4 | Himmel, Aussehen | alles für G = 1000× |
+
+**Leben, Technik, Universum**
+
+| ID | Wert | E | R | P | Stufe | hängt an | wirkt auf | Quelle, Bemerkung |
+|---|---|---|---|---|---|---|---|---|
+| S1 | Flugmodell und Raketenstart: 100 t/m² Luftsäule, 100 kg/m³ am Boden, Bahn 789 m/s | 4 | 4 | 16 | **X** | L2 | Spielgefühl | 13.0; Code noch alt |
+| B5 | Raumfahrt (Δv, Start durch dichte Luft) | 4 | 3 | 12 | zu prüfen | F2, L2 | Technik | |
+| B7 | Atmen: Vogellungen, ≥ 7–8 kPa O₂ bei 10 bar | 3 | 3 | 9 | B | L0 | Tierwelt | 5.9 blind |
+| B3 | Feuer brennt praktisch nicht (< 5 % O₂) | 3 | 3 | 9 | B | L0 | Technik, Gesellschaft | 5.9 |
+| U3 | Galaxis mit ~10⁵× schweren Elementen | 3 | 4 | 12 | C | – | F10, F11, U4 | Vorschlag (5.12), nicht entschieden |
+| U4 | Folgen: Xenon 30× Radon, Platin, Gold, seltene Erden so häufig wie Eisen | 3 | 3 | 9 | C | U3 | Rohstoffe, Generator | 5.12 |
+| U1 | Leiter der Körper bei G = 100× | 4 | 3 | 12 | zu prüfen | F1 | Universum, Generator | Mindestmasse Stern ~25–35 Erdmassen, Chandrasekhar ~1 Jupitermasse (5.12) |
+| B1, B2, B4, B6 | Biome, Warmblüter, Pigmente, Bevölkerung | 2 | 2–3 | 4–6 | zu prüfen | L3, F6 | Aussehen | |
+
+### 2.3 Die alte Karte (G = 1000×, Stand 10. Dezember 2026) – überholt
+
+Zum Nachlesen; die Werte gelten nicht mehr. Die wichtigsten alten Befunde: Die Luft hielt bei R = 6,35 km nicht (L1 widerlegt, 5.5), die Rückwärtsdrehung scheiterte an der Meeresflut (P2, 5.2), die Luftchemie für 1 bar Radon war Stufe A (L2, L3, 5.1).
+
+#### Alte Knoten (G = 1000×)
 
 E = Enge, R = Reichweite, P = E × R. Stufe nach 1.2. „Quelle“ nennt, wo der Wert heute gerechnet steht.
 
@@ -158,26 +218,30 @@ E = Enge, R = Reichweite, P = E × R. Stufe nach 1.2. „Quelle“ nennt, wo der
 | U2 | Schwere Luft im Universum: Uran × Zeit | 3 | 3 | 9 | C | F9, F10 | Generator | 13.10 |
 | S1 | Flugmodell: Luftfaktor 2,72, Schall, Klang | 4 | 4 | 16 | B | L2 | Spielgefühl | 0.6.66, folgt L2 |
 
+
 ---
 
 ## 3. Die Rangliste: was bombenfest stehen muss
 
-Sortiert nach Priorität, bei Gleichstand nach Reichweite. „Nächster Schritt“ ist ein Vorschlag, keine Entscheidung.
+Sortiert nach Priorität, bei Gleichstand nach Reichweite. „Nächster Schritt“ ist ein Vorschlag, keine Entscheidung. **Neu geordnet am 11. Dezember 2026** nach dem Maßstab 1:100.
 
 | Rang | ID | Thema | P | Stufe heute | Nächster Schritt |
 |---|---|---|---|---|---|
-| – | F3 + F5 | ~~c und die Energie der Sonne~~ | 25 → 10 | X → B | **erledigt am 10. Dezember 2026:** Frage 55 entschieden (echtes c); die Sonne braucht 0,13 % ihrer Masse, die Zahl steht im Weltblatt |
-| 1 | P2 | **Rückwärtsdrehung** | 25 | X | gerechnet (5.2): das Gleichgewicht scheitert an der Meeresflut. **Frage 61 entscheiden** (gebundene Drehung, Bahnen weiter außen, Weltsetzung oder junge Drehung); danach P1, P4 (Neigung) und die Tageslängen der anderen Körper nachziehen |
-| 0 | L1 | **Haltezeit der Luft – die Welt ist zu klein für ihre Luft** | 25 | widerlegt | **Grundentscheidung des Spielers (Frage 62):** Planetengröße bzw. Fluchtgeschwindigkeit (5.5). Alles andere – Drehung (P2), Bahnen, Kiesel – erst danach neu rechnen, weil es an R und a hängt |
-| 3 | F7 | **Bahnstabilität** | 25 | B | lange N-Körper-Integration (mindestens 10⁶ Umläufe, mit einem symplektischen Integrator) und blinde Zweitprüfung der Hill-Abstände |
-| – | L2 | ~~Gaseigenschaften~~ | 25 | B → **A** | **erledigt am 10. Dezember 2026:** Radondaten belegt, blinde Zweitrechnung bestanden (Abschnitt 5). Zwei Befunde des Prüfers sind neu offen (Abschnitt 5): die Höhe der Tropopause aus der Strahlungsbilanz und die Radon-Reifkappen (L6) |
-| 4 | F4 | **Leuchtkraft** | 20 | B | festhalten, dass sie aus der Wunschtemperatur folgt; Albedo und Treibhaus als freie Regler benennen; Weltblatt prüft die Kette |
-| 5 | F10 | **Uran und Ausgasung** | 16 (eigentlich 20) | B | Ausgasungsanteil abschätzen (Magmaozean, Diffusion aus Fels); davon hängt ab, ob 1 500 ppm reichen |
-| 6 | P1 | **Wärmefluss** | 16 | B | entscheiden, ob die Sonnenflut-Wärme bleibt (hängt an P2); Leitungsrechnung nach O.0 Punkt 4 |
-| – | L3 | ~~Wetterleiter~~ | 16 | B → **A** | erledigt mit L2 |
-| 7 | S1 | **Flugmodell** | 16 | B | folgt L2; Spielgefühl vom Spieler bestätigen lassen |
+| 1 | F9 + F10 | **Welches Hauptgas, und woher?** | 25 | X | Blindprüfung Xenon gegen Radon auswerten; dann Herkunft entscheiden (Setzung „von Anfang an“, Galaxis mit 10⁵× schweren Elementen, oder die Anomalie erzeugt das Gas) |
+| 2 | P2 | **Drehung: gebunden oder nicht?** | 25 | X | Frage 61 neu rechnen: Sonnenflut im Fels und Meer gegen die thermische Flut der 10-bar-Luft, bei Jahr 3–7 d |
+| 3 | F7 | **Bahnen und Monde bei G = 100×** | 25 | X | das System neu auslegen (Abstände, Hill, Resonanzen), dann N-Körper-Rechnung |
+| 4 | L2 | **Gas im Code** | 25 | B | nach Rang 1 neu belegen (Stufe A) und in `sound.ts` bauen |
+| 5 | F6 | **XUV der Korona gegen „UV-arm“** | 20 | X | entscheiden: Begründung für eine schwache Korona – oder XUV annehmen und L1 mit Kühler rechnen |
+| 6 | L1 | **Halten des Hauptgases** | 20 | B | Oberschicht mit XUV und CO₂ als Kühler rechnen (für Xenon eng, für Radon locker) |
+| 7 | L8 | **Druck und Hydrat** | 20 | X | Hydrat-Gleichgewicht von Radon/Xenon im Tiefenwasser klären |
+| 8 | L3 | **Wetter und Höhe** | 20 | B | mit dem Gelände abgleichen: Frost ab ~150–200 m, Wolken ab ~120 m |
+| 9 | F4 | **Sonne** | 20 | B | Masse im Fenster festlegen; Hülle genauer rechnen |
+| 10 | F11 + P1 | **Thorium und Erdwärme** | 20 | X | hängt an Rang 1 (Herkunft) |
+| 11 | L4 | **Sauerstoff** | 16 | B | trägt; mit F6 nachziehen |
+| 12 | S1 | **Flugmodell und Raketenstart** | 16 | X | nach Rang 4: dichte Luft im Flugmodell, Startphase |
+| – | L1 alt, P2 alt, F3, F5 | ~~Luft bei 6,35 km, Rückwärtsdrehung, c, Sonnenenergie~~ | – | erledigt oder überholt | 1:100 löst die Luft; die Sonne ist ein Fusionsstern |
 
-**Was die Rangliste sagt:** Seit Frage 55 (echtes c) ist die Energie der Sonne keine Bruchstelle mehr. Die zwei Stellen, an denen die Welt heute am ehesten bricht, sind **die Rückwärtsdrehung und die Haltezeit der Luft**. Beide sind offen (X), beide reichen in alles. Die Luftchemie (L2, L3) ist seit dem 10. Dezember 2026 belegt und blind geprüft (Stufe A). Lockere Themen (Biologie, Gesellschaft, Kiesels Herkunft) brauchen bis dahin keine weitere Rechnung.
+**Was die Rangliste sagt:** Der Maßstab 1:100 hat die zwei alten Bruchstellen (Luft hält nicht, Sonne ohne Energie) gelöst. Die neuen engen Stellen sitzen **am Hauptgas und seiner Herkunft**, an der **Drehung** und am **Neuaufbau des Systems**. Alles am Gas (Code, Wetter, Flug) wartet auf Rang 1.
 
 ---
 
