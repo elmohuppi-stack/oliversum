@@ -54,18 +54,18 @@ Die Texte des Plans haben KI-Agenten geschrieben, und auch die Korrekturen stamm
 
 ### 2.1 Übersicht als Diagramm
 
-Pfeile zeigen „hängt an → wirkt auf“. Rot: offen oder widerlegt (X). Orange: E × R ≥ 20, aber noch nicht Stufe A. Grau: gesetzt oder entschieden (D). Blau: **Entscheidung des Spielers ausstehend**. Gelb: **benannte Dehnung** (eine bewusste Abweichung von der echten Physik, an genau einer Stelle). **Stand 11. Dezember 2026, nach den Spielentscheidungen und 5.19** (Maßstab 1:100). Die alte Karte für G = 1000× steht unten in 2.3, zum Nachlesen.
+Pfeile zeigen „hängt an → wirkt auf“. Rot: offen oder widerlegt (X). Orange: E × R ≥ 20, aber noch nicht Stufe A. Grau: gesetzt oder entschieden (D). Blau: **Entscheidung des Spielers ausstehend**. Gelb: **Anomalie oder Dehnung** (eine bewusste Abweichung von der echten Physik, an genau einer Stelle). **Stand 11. Dezember 2026, nach den Spielentscheidungen und 5.19** (Maßstab 1:100). Die alte Karte für G = 1000× steht unten in 2.3, zum Nachlesen.
 
 ```mermaid
 graph TD
   G0[Spielrahmen: kleine eigene Raketen, 2–3 km/s]:::set --> F2
   G0 --> F7
   F1[G = 100×]:::set --> F2[Grünhafen R 63,5 km vorerst, g 9,81]:::set
-  F1 --> F4[Sonne: sonnenartiger Fusionsstern G/K]:::hot
+  F1 --> F4[Anomalie: Leuchtkörper 1,5–5 Erdmassen, Lauf 6–8 km/s, Jahr 20–30 d]:::stretch
   F2 --> F4
-  F4 --> F6[Dehnung: schwache Korona, XUV alt ≲ 5·10⁻⁴ W/m²]:::stretch
-  F4 --> F7[Bahnen: Nachbarn 5–10 % auseinander, Monde um Grünhafen]:::open
-  F4 --> P2[Drehung 3:2, Sonnentag 7–12 d]:::set
+  F4 --> F6[keine Korona: XUV ≲ 5·10⁻⁴ W/m²]:::set
+  F4 --> F7[Bahnen: normal verteilt, Monde um Grünhafen]:::open
+  F4 --> P2[eigene Drehung, Tag 4–6 h]:::set
   P2 --> Z1[Echtzeit mit Zeitraffer]:::set
   F7 --> Z1
   U3[Galaxis: ~10⁵× r-Prozess]:::open --> F9[Hauptgas: Xenon]:::set
@@ -81,12 +81,12 @@ graph TD
   P3 --> L9[Spurengase: CO₂ und O₂ halten ~10⁵ a, Nachschub ~10 kg/s]:::hot
   A1 --> L9
   L9 --> L4[O₂ und Wasser]:::hot
-  L0 --> L5[Klima in 3:2: 305–320 K]:::hot
+  L0 --> L5[Klima: 305–320 K]:::hot
   P2 --> L5
   L5 --> L8[Hydrat: 291,5 K bei 10 bar, gemessen]
   L0 --> L2[Gas Xenon: 58 kg/m³, Schall 170 m/s]:::hot
   L2 --> L3[Wetter und Höhe]:::hot
-  L2 --> S1[Code: 1:100, 10 bar, ohne Feuer, 3:2]:::open
+  L2 --> S1[Code: 1:100, 10 bar, ohne Feuer, Tag 4–6 h]:::open
   L0 --> T1[Kein Feuer an offener Luft]:::set
   T1 --> S1
   Z1 --> S1
@@ -100,7 +100,7 @@ graph TD
   classDef stretch fill:#fff2a8,stroke:#a08a00
 ```
 
-**Was die Karte sagt:** Die Spielentscheidungen vom 11. Dezember 2026 haben die Kette neu gelegt. Oben steht jetzt der **Spielrahmen** (kleine, selbst gebaute Raketen mit 2–3 km/s); er hält Grünhafen bei 63,5 km und verlangt ein dicht gepacktes System. Die engste Stelle der Physik, das **Halten des Xenons**, ist nicht gelöst, sondern **bewusst gedehnt**: Der Stern hat eine schwache Korona (F6, gelb). Die Blindprüfung 5.19 hat gezeigt, dass ohne Dehnung jede dichte Luft auf 63,5 km in Jahrtausenden bis wenigen Mio a fort wäre und jeder Flicken (Ringmond, Hydrat, mehr CO₂) mehr kostet, als er hält. Offen bleiben jetzt vor allem **Ankunft des Xenons (F10)**, **Bahnen im Δv-Rahmen (F7)** und **Zeit und Stickstoff für das Leben (B9)**.
+**Was die Karte sagt:** Die Spielentscheidungen vom 11. Dezember 2026 haben die Kette neu gelegt. Oben steht der **Spielrahmen** (kleine, selbst gebaute Raketen mit 2–3 km/s). Er hält Grünhafen bei 63,5 km und macht den Stern zu einer **Anomalie**: einem Leuchtkörper von wenigen Erdmassen ohne Korona, wie die Sonne in KSP (F4, gelb). Diese eine Abweichung trägt zweierlei: Reisen zwischen normal verteilten Planeten werden bezahlbar, und ohne Korona hält die Xenonluft (5.19). Mit dem schwachen Gezeitenfeld kann Grünhafen seine eigene Drehung von 4–6 h behalten (5.20, blind läuft). Offen bleiben vor allem **das System selbst (F7)**, **die Ankunft des Xenons (F10)** und **Zeit und Stickstoff für das Leben (B9)**.
 
 ### 2.2 Die Knoten (Stand 11. Dezember 2026, nach den Spielentscheidungen und 5.19, Maßstab 1:100)
 
@@ -114,14 +114,14 @@ E = Enge, R = Reichweite, P = E × R. Stufe nach 1.2. „zu prüfen“ heißt: h
 | F1 | G = 100 × wirklich | – | 5 | – | D | – | alles | Frage 62 (vorher 1000×) |
 | F2 | Grünhafen: R 63,5 km, g 9,81, ρ 5 530 kg/m³, v_esc 1,12 km/s, Bahn 0,79 km/s | – | 5 | – | D | F1, G0 | alles | Frage 62; **bestätigt 11. Dezember 2026 als „vorerst“** – wird fest, wenn der Rest passt. 127 km fällt am Δv (Abflug ~1,75 km/s), 12,7 km bräuchte zwei Anomalien (Sonne, Luft) |
 | F3 | c = 3·10⁸ m/s (echt) | 1 | 5 | 5 | D | – | Funk, Sternwind | Frage 55 |
-| F4 | Sonne: **sonnenartiger Fusionsstern** (G/K), 3,5–4,5·10⁻⁴ M☉, 4 400–5 900 K, R 22 000–25 500 km, L 3,4·10⁻⁴–1,5·10⁻³ L☉, Jahr 3–7 d; **Konvektionshülle** (äußere ~20 % des Radius, 1,5–8 % der Masse), Lebensdauer ~3–10 Mrd a | 4 | 5 | 20 | B | F1, F2 | F6, F7, P2, alle Temperaturen | 5.12 und 5.17 Punkt 4, zwei Sternmodelle blind; genaue Gleichwertigkeit: M bei G×100 = 1000 M bei G mit Opazität ÷10. **5.12 „radiativ“ war falsch** |
-| F5 | Energie der Sonne | 1 | 5 | 5 | B | F4 | – | gelöst: Fusion (5.12) |
-| F6 | **Dehnung: schwache Korona.** Der Stern ist sonnenartig, aber seine Korona (und damit XUV und Wind) ist ~10× schwächer als bei jedem echten Stern: **XUV am Planeten alt ≲ 5·10⁻⁴ W/m²** (echt 0,004–0,03), Wind entsprechend schwach. Die aktive Phase gibt es weiter, abgeschwächt | 4 | 5 | 20 | D (Dehnung) | F4 | L1, L4, F10, B4 | **Spieler, 11. Dezember 2026, Option (a) nach 5.19.** Benannte Abweichung von der Physik, keine Rechnung. Der Wert ist so gewählt, dass schon die Wärmeleitung reiner Xenonluft die Oberschicht kühl hält (Prüfer: bis 4,3·10⁻⁴); CO₂ wird oben nicht mehr gebraucht. Ersetzt die alte Setzung „UV-arm“ (Frage 59), diesmal offen als Dehnung |
-| F7 | Bahnen, Monde, Ringe bei G = 100× **im Δv-Rahmen**: Nachbarbahnen 5–10 % auseinander (Übergang 1,1–2,1 km/s, 28–56 gegenseitige Hill-Radien), Monde um Grünhafen (Hill-Radius 2 700–5 000 km) | 5 | 5 | 25 | **X** | F1, F4, G0 | Existenz des Systems, Ziele, Ringe | eigene Rechnung 11. Dezember 2026 (Hohmann bei 45 km/s, Stufe C). Folge: nahe Planeten bekommen ähnliches Licht (83–91 %), Vielfalt kommt aus Stoff und Geschichte; kalte Welten liegen weit draußen und sind teuer. Stabilität über 1 Mrd a nicht gerechnet. Die alten Körper (Kiesel bei 28 km liegt jetzt im Planeten) sind neu auszulegen |
+| F4 | **Der Stern ist ein Leuchtkörper (Anomalie)**: 1,5–5,3 Erdmassen – weit unter jedem Fusionsstern (bei G = 100× ab 25–35 Erdmassen) –, sonnenartiges Spektrum (~5 500 K), Radius ~11 000–22 000 km, am Himmel ~0,75°. Grünhafen läuft mit **6–8 km/s** in **20–30 d** um ihn (a 1,7–3,3·10⁹ m) | – | 5 | – | D (Anomalie) | F1, G0 | F5, F6, F7, P2, alle Temperaturen | **Spieler, 11. Dezember 2026** (wie die Sonne in KSP). Grund: Ein Fusionsstern ließe Grünhafen mit 40–46 km/s laufen; Reisen zwischen normal verteilten Planeten kosteten dann mehrere km/s. Ersetzt den „sonnenartigen Fusionsstern“ (5.12, 5.17) |
+| F5 | Energie des Leuchtkörpers: ~0,3 % seiner Ruheenergie je Mrd a | 1 | 3 | 3 | D / bewusst offen | F4 | – | eigene Rechnung 11. Dezember 2026. Der Vorrat reicht; der Umwandlungsweg bleibt ein Rätsel der Welt (wie früher Frage 56) – ein Forschungsziel im Spiel |
+| F6 | **XUV und Wind**: Der Leuchtkörper hat keine Korona – XUV am Planeten ≲ 5·10⁻⁴ W/m², kaum Wind, keine aktive Phase | 4 | 5 | 20 | D (Teil von F4) | F4 | L1, L4, F10, B4 | **Spieler, 11. Dezember 2026.** Die zuerst gewählte Dehnung „schwache Korona eines Fusionssterns“ ist in der Anomalie F4 aufgegangen: eine Abweichung statt zwei. Bei ≲ 5·10⁻⁴ W/m² hält schon die Wärmeleitung reiner Xenonluft die Oberschicht kühl (5.19) |
+| F7 | Bahnen, Monde, Ringe bei G = 100× **um den Leuchtkörper**: normal verteilte Bahnen (Nachbar ~1,3–2× weiter), Übergang vom Boden ~1,7–2,3 km/s einschließlich Bremsen; Grünhafens Hill-Radius ~10 000–13 000 km (157–206 R) | 5 | 5 | 25 | **X** | F1, F4, G0 | Existenz des Systems, Ziele, Ringe | eigene Rechnung 11. Dezember 2026 (5.20, Stufe C). Planeten bekommen verschieden viel Licht – die Vielfalt darf aus der Temperatur kommen. Stabilität und Bahnen nicht gerechnet. Die alten Körper (Kiesel bei 28 km liegt jetzt im Planeten) sind neu auszulegen |
 | F8 | Alter: Planet ~1 Mrd a, Galaxis alt (Panspermie); **alte Kruste ~800 Mio a muss erhalten sein** | 2 | 4 | 8 | D | – | A1, P3, L9 | Spieler, 11. Dezember 2026 |
 | F9 | Hauptgas: **Xenon** (echt stabil, aus dem r-Prozess-Gipfel, milderes Wetter, friert erst unter 219 K); **entschieden 11. Dezember 2026**, Radon bleibt formal Alternative | 5 | 5 | 25 | D | U3 | alles an der Luft, Code | 5.13 blind: Radon hält besser, Xenon ist glaubhafter in der Herkunft. 5.15–5.17 rechnen alle mit Xenon |
-| F10 | **Ankunft der Luft** (~0,1 % der Planetenmasse) **nach der aktiven Phase** | 5 | 5 | 25 | **X** | F9, U3, F4 | A1, L9, L4 | Schnelle Einschläge (40–64 km/s) tragen ab (5.16, 5.19). Von innen gast Xenon zu früh aus (5.16). **Der Xenon-Hydrat-Ringmond ist unglaubwürdig** (5.19: Xe/Wasser 2,5·10⁵× kosmisch, Hydrat zersetzt sich bei 190–245 K, Einfang nötig, Ring hält nur ~10⁵ a). Mit der Dehnung F6 muss die Lieferung nicht mehr laufen, nur einmal ankommen. Offen |
-| A1 | **Die dichte Luft ist jung** (≤ ~300 Mio a); davor war Grünhafen fast luftlos ohne flüssiges Meer | 5 | 5 | 25 | D (Folgen B) | F8, F10, L9 | L9, L4, Meer, Leben, Erzählung | entschieden 11. Dezember 2026. **Seit F6 setzt nicht mehr das Xenon die Grenze, nur noch der Kohlenstoff** (100–600 Mio a, 5.16). „Davor luftlos, kein Meer“ ist blind bestätigt (5.19 Frage 5): CO₂ hielte höchstens Nano- bis Mikrobar, ein Meer verdampft in 400–40 000 a |
+| F10 | **Ankunft der Luft** (~0,1 % der Planetenmasse) | 5 | 5 | 25 | **X** | F9, U3, F4 | A1, L9, L4 | Schnelle Einschläge tragen ab (5.16, 5.19); der Xenon-Hydrat-Ringmond ist unglaubwürdig (5.19). **Neu mit F4/F6: Ohne Korona gibt es keine aktive Phase.** Damit trägt vermutlich der Weg **von innen** (5.16): Grünhafen entsteht kalt jenseits der Xenon-Linie, wandert nach innen, Xenon gast in den ersten ~10 Mio a aus – und darf jetzt bleiben. Neu zu rechnen |
+| A1 | **Die dichte Luft ist jung** (≤ ~300 Mio a); davor war Grünhafen fast luftlos ohne flüssiges Meer | 5 | 5 | 25 | D (Folgen B) / **neu zu entscheiden** | F8, F10, L9 | L9, L4, Meer, Leben, Erzählung | entschieden 11. Dezember 2026. **Zwei der drei Gründe sind mit F4/F6 weggefallen** (Xenon hält, keine aktive Phase); es bleibt nur der Kohlenstoff (100–600 Mio a, 5.16). Kommt das Xenon von innen, wäre die Luft so alt wie der Planet – dann bräuchte es Kohlenstoff für ~1 Mrd a (1,5–4,7 % des Silikats). Entscheidung des Spielers |
 
 **Luft und Klima (Grünhafen)**
 
@@ -131,12 +131,13 @@ E = Enge, R = Reichweite, P = E × R. Stufe nach 1.2. „zu prüfen“ heißt: h
 | L1 | **Halten des Xenons**: Oberschicht muss ≲ 280 K (± 20) bleiben | 5 | 5 | 25 | D (über F6) | F6, L0 | ob es die Luft gibt | 5.18 eigen, **5.19 blind: ohne Dehnung hebt die Oberschicht schon ab XUV ~0,002–0,003 W/m² ab** (10 % fort in 0,6 Mio a bei 0,004; 2–50 Tsd. a bei 0,03–0,2). Mit F6 (≲ 5·10⁻⁴) hält sie durch Wärmeleitung kühl. Ionenabtrag dann ≲ Budget (Xe⁺-Bildung 0,016–0,05 kg/s gegen 0,055 kg/s). Ein Magnetfeld ist nicht nötig |
 | L2 | Gas Xenon 10 bar: 58 kg/m³, Schall ~170 m/s, Skalenhöhe 1,86 km, trocken 61–65 K/km, feucht 35–40 K/km, Troposphäre ~2–2,5 km | 4 | 5 | 20 | B | L0, F9 | L3, S1, P2 | 5.13 (Stufe C), 5.17 Punkt 3 (line-by-line). Der Code hat noch 1 bar / 184 u (Stufe A für den alten Stand) |
 | L3 | Wetter und Höhe: einige hundert m Gelände = ~10 K kälter, Xenonwolken an der Tropopause | 4 | 4 | 16 | C | L2, L5 | Gelände, Biome, Karte | 5.13, 5.15; Schneegrenze für 305–320 K neu zu rechnen; die Radon-Werte (Wolken ab 120 m) gelten nicht mehr |
-| L5 | **Klima**: Mittel 305–320 K, Albedo 0,45–0,58 bei 0,1–1 % CO₂ (A ≈ 0,47 + 0,035·log₂(CO₂/0,1 %)); CO₂-Hebel +45–65 K; Runaway ab ~330 W/m² absorbiert; Tag–Nacht 2–5 K | 4 | 5 | 20 | B | F4, L0, P2 | L3, L8, B1 | 5.15 blind, 5.17 Punkt 3. **Die CO₂-Spannung (oben viel, unten wenig) ist mit F6 weg:** Die Oberschicht braucht kein CO₂ mehr, also darf es unten wenig sein (0,1–0,3 % erleichtert 3:2, wo 5.14 eher zu heiß fand) |
+| L5 | **Klima**: Mittel 305–320 K, Albedo 0,45–0,58 bei 0,1–1 % CO₂ (A ≈ 0,47 + 0,035·log₂(CO₂/0,1 %)); CO₂-Hebel +45–65 K; Runaway ab ~330 W/m² absorbiert; Tag–Nacht 2–5 K | 4 | 5 | 20 | B | F4, L0, P2 | L3, L8, B1 | 5.15 blind, 5.17 Punkt 3. Die Oberschicht braucht kein CO₂ mehr (F6), unten darf es wenig sein. Mit 4–6-h-Tag ist der Tag–Nacht-Unterschied noch kleiner als gerechnet |
 | L8 | Hydrat: Gleichgewicht **291,5 K bei 10 bar** (Meerwasser ~290,3 K), +1 K/km Tiefe | 3 | 5 | 15 | **A** (Kurve) / B (Folgen) | L0, L5 | L0, Klima | 5.17 Punkt 1, Messdaten. Kälteste Meeresfläche ≳ 290 K – bei L5 erfüllt. Der Radonsee (Frage 62) legt den Druck nicht fest (5.13) |
 | L9 | **Spurengase**: CO₂ 1,2–2,1·10⁵ a, O₂ 0,7–1,3·10⁵ a, zusammen ~10 kg/s Verlust; Nachschub aus der Provinz (P3) und vom Leben; **Kohlenstoff reicht ~100–600 Mio a** | 5 | 5 | 25 | B | P1, P3, A1 | L4, L5 | 5.16 blind, 5.17 Punkt 2, 5.19 bestätigt (~10 kg/s, O₂ ~80 Tsd. a, CO₂ ~130 Tsd. a). Mit der schwachen Korona entweichen sie vermutlich langsamer (nicht gerechnet) |
 | L4 | O₂ und Wasser: O₂ aus Fotosynthese spaltet Wasser; entweicht O, ist **das Meer in 0,4–1,2 Mrd a verbraucht**; bezahlt CO₂ den O₂, wächst der Kohlenstoffbedarf | 4 | 4 | 16 | B | L9, A1 | B7, Meer | 5.17 Punkt 2. Bei junger Luft (≲ 300 Mio a) tragbar; das Meer selbst entweicht nicht (≥ 10¹⁰ a) |
 | L6 | Pol–Äquator, Tag–Nacht: 2–5 K | 2 | 3 | 6 | B | L5, P2 | Eiskappen, Biome | 5.17 Punkt 3 |
 | L7 | Regen, Wasser in der Luft | 3 | 3 | 9 | zu prüfen | L2, L5 | Wälder, Erosion | für Xenon nicht gerechnet |
+| M1 | **Meer: flach** – Becken auf 30–70 % der Fläche, mittlere Tiefe ~100–300 m (langsamste Eigenschwingung ~2–3 h) | 4 | 5 | 20 | D (Folgen B) | P2, L5 | Tag, Riffe, Gelände, Code | **Spieler, 11. Dezember 2026**, als Bedingung für den 4–6-h-Tag (5.20 blind). Genaue Fläche, Beckenform und Inseln offen (Frage 68) |
 
 **Das Innere und die Drehung**
 
@@ -145,7 +146,7 @@ E = Enge, R = Reichweite, P = E × R. Stufe nach 1.2. „zu prüfen“ heißt: h
 | P0 | **Bau**: Kern Fe-Ni mit 10–30 % Platinmetallen, 61–68 % der Masse; Gesteinsschale 15–20 km; 25–45 ppm U, Th/U ≈ 4 | 4 | 4 | 16 | B + D | F2, U3 | P1, P5, P6 | 5.16 blind; **entschieden:** Platinmetalle im Kern. Die Dichte verlangt einen Merkur-Kern |
 | P1 | Wärme: Mittel 0,25–0,4 W/m²; Provinz 0,7–1,3; Hochland 0,05–0,15 | 4 | 3 | 12 | B | P0 | P3, L9 | 5.16 blind; Fenster 0,15–0,4 W/m² (unter ~0,1 schmilzt nichts, über ~0,5 frisst Lava den O₂) |
 | P3 | Vulkanismus: **Provinz im Meeresbecken** (15–30 %, nass), **altes Hochland** mit 3–6 km 800 Mio a alter Kruste | 3 | 4 | 12 | B + D | P1, F8 | L9, Gelände, Wissenschaft | 5.16; **entschieden:** Provinz im Meeresbecken. Offen: wie die Provinz entsteht und am Ort bleibt |
-| P2 | **Drehung: 3:2** wie Merkur – Sterntag 2,4–4 d, **Sonnentag 7–12 d**, Nacht 3,6–6 d | 5 | 5 | 25 | D (Folgen B) | F4, L2 | Tag, Klima, Z1 | **Spieler, 11. Dezember 2026.** 5.14 blind: hält leicht, kostet nichts, e hält 10¹⁴–10¹⁶ a. Setzung zur Geschichte: Einfangen vor der dichten Luft bei e ≈ 0,1 (Chance 20–50 %) – passt zu A1 (vorher luftlos). Zwei „heiße Längengrade“ wie bei Merkur |
+| P2 | **Drehung: eigene, 4–6 h Sonnentag**, festgehalten von einem **flachen Meer** (Richtung offen) | 5 | 5 | 25 | D (Folgen B) | F4, L2, M1 | Tag, Klima, Meerestiefe, alles Zeitliche | **Spieler, 11. Dezember 2026**, ersetzt 3:2. **5.20 blind:** Die Felsgezeit schadet nicht, aber die **thermische Flut der 10-bar-Luft beschleunigt** die Drehung in ≤ 300 Mio a auf ~1 h (Endpunkt Lamb-Resonanz 30–40 min). Ein 4–6-h-Tag hält nur als **Gleichgewicht mit einem flachen Meer**, dessen langsamste Eigenschwingung ~2–3 h hat: mittlere Tiefe ~100–300 m (Becken auf 30–70 % der Fläche) oder ~30–60 m (fast überall Meer) |
 | P6 | **Magnetfeld** aus dem großen Metallkern? | 3 | 2 | 6 | X | P0, P1 | Strahlung | mit F6 für die Luft nicht mehr nötig (5.19: wirkt nur auf Ionen, Dynamo in 63 km unplausibel); nur noch für Strahlung und Aussehen (Polarlichter) |
 | P4 | Sonnenflut 0,1–0,3 m | 3 | 3 | 9 | B | F4 | Küsten | 5.12 |
 | P5 | Strahlendosis am Boden: grob ~7–15× Erde aus 25–45 ppm U und ~100–180 ppm Th (Erdkruste ~3 und ~10 ppm; Kalium wie auf der Erde); 10 bar Luft schirmen die kosmische Strahlung ab | 3 | 3 | 9 | C | P0 | Leben | Schätzung 11. Dezember 2026; nicht gerechnet |
@@ -160,10 +161,10 @@ E = Enge, R = Reichweite, P = E × R. Stufe nach 1.2. „zu prüfen“ heißt: h
 
 | ID | Wert | E | R | P | Stufe | hängt an | wirkt auf | Quelle, Bemerkung |
 |---|---|---|---|---|---|---|---|---|
-| S1 | Code: Maßstab 1:100, 10 bar Xenon (58 kg/m³, Bahn 789 m/s), **ohne Feuer**, **3:2 mit Zeitraffer** | 4 | 4 | 16 | **X** | L2, F9, T1, Z1 | Spielgefühl | der Code hat noch den alten Maßstab und 1 bar; die Fahrzeuge der langsamen Zeit (0.6.68) sind darauf gebaut. Luftatmung des Falken fällt weg (T1) |
+| S1 | Code: Maßstab 1:100, 10 bar Xenon (58 kg/m³, Bahn 789 m/s), **ohne Feuer**, **Tag 4–6 h, Jahr 20–30 d, Zeitraffer** | 4 | 4 | 16 | **X** | L2, F9, T1, Z1 | Spielgefühl | der Code hat noch den alten Maßstab und 1 bar; die Fahrzeuge der langsamen Zeit (0.6.68) sind darauf gebaut. Luftatmung des Falken fällt weg (T1) |
 | T1 | **Kein Feuer an offener Luft**: bei 1 % O₂ erwärmt eine Flamme das Gemisch nur um ~200 K (nötig ~1 500 K) | 3 | 4 | 12 | D (Folgen C) | L0 | Fahrzeugantrieb, Metallurgie, Gesellschaft, S1 | **Spieler, 11. Dezember 2026.** Rechnung: ~4 kJ je mol Luft gegen c_p ~21 J/(mol·K). Verbrennung nur mit mitgeführtem O₂ in geschlossenen Kammern (Raketen tragen den Oxidator ohnehin). Folgen im Spiel: Propeller-Modus elektrisch, Rumpler und Libelle elektrisch oder mit Feder, Ballon mit Sonnenwärme oder leichtem Gas; Metall über Sonnenöfen und Elektrolyse. Mehr O₂ (7–10 %) verworfen: verbraucht das Meer in 40–120 Mio a |
 | T2 | Ballon in 10 bar Xenon: Sonnen- oder Gasballon (kein Brenner, T1); ein CO₂-Gasballon trägt ~38 kg/m³ | 2 | 2 | 4 | C | L2, T1 | Fahrzeuge | eigene Überschlagsrechnung; der Ballon im Code ist für die alte Luft bemessen |
-| Z1 | **Zeit: Echtzeit mit Zeitraffer** (wie KSP) | – | 4 | – | D | P2, F7 | S1, Spielablauf | Folge aus 3:2 (Sonnentag 7–12 d) und den Startfenstern (alle 1–3 Monate, Flug 1,5–4 d) |
+| Z1 | **Zeit: Echtzeit mit Zeitraffer** (wie KSP) | – | 4 | – | D | P2, F7 | S1, Spielablauf | Tag 4–6 h, Jahr 20–30 d; ein Flug zum Nachbarn dauert 2–3 Wochen, Startfenster alle ~6–9 Wochen – darum Zeitraffer |
 | B5 | Raumfahrt (Δv, Start durch dichte Luft) | 4 | 3 | 12 | zu prüfen | F2, L2 | Technik | Raketen tragen ihren Oxidator ohnehin |
 | B7 | Atmen: Vogellungen, ≥ 7–8 kPa O₂ bei 10 bar | 3 | 3 | 9 | B | L0 | Tierwelt | 5.9 blind |
 | B9 | **Zeit und Stickstoff für das Leben**: Meer und Leben sind höchstens so alt wie die dichte Luft (≤ ~300 Mio a); N₂ hält nicht (5.16) – ohne N₂ keine Stickstoff-Fixierung | 4 | 4 | 16 | **X** | A1, L0 | Aliens, Gesellschaft, Biome | neu auf der Karte (aus dem Archiv, Merkliste N1). Panspermie liefert Mikroben, keine Zivilisation; langsame Einschläge für Lithopanspermie gibt es bei 40–64 km/s nicht |
@@ -172,7 +173,7 @@ E = Enge, R = Reichweite, P = E × R. Stufe nach 1.2. „zu prüfen“ heißt: h
 | U1 | Leiter der Körper bei G = 100× | 4 | 3 | 12 | zu prüfen | F1 | Universum, Generator | Mindestmasse Stern ~25–35 Erdmassen (5.12); mit der Gleichwertigkeit aus 5.17 Punkt 4 neu zu prüfen |
 | B1, B2, B4, B6 | Biome, Warmblüter, Pigmente, Bevölkerung | 2 | 2–3 | 4–6 | zu prüfen | L3, L5, F6 | Aussehen | Pigmente: das Spektrum ist sonnenartig (F4) |
 
-**Erledigt oder aufgegangen seit der letzten Ordnung:** Mit F6 (Dehnung) sind L1 und die CO₂-Spannung (L5) aufgelöst; der Ringmond aus Xenon-Hydrat (F10, 5.18 Nachtrag) ist verworfen (5.19); P2 und T1 sind entschieden. Davor: F11 (Thorium) und das alte P1 sind in P0/P1 aufgegangen (U+Th 25–45 ppm, thoriumreich, kein Widerspruch mehr). Die Spur „radiativer Stern ohne Korona“ ist widerlegt (5.17). Der Widerspruch beim O₂ (10⁴ gegen 10⁵ a) ist gelöst (5.17). Der Radonsee als Druckregler fällt weg (5.13).
+**Erledigt oder aufgegangen seit der letzten Ordnung:** Mit F4/F6 (Leuchtkörper ohne Korona) sind L1 und die CO₂-Spannung (L5) aufgelöst; der Ringmond aus Xenon-Hydrat (F10, 5.18 Nachtrag) ist verworfen (5.19); P2 (eigene Drehung) und T1 sind entschieden. Der sonnenartige Fusionsstern (5.12, 5.17) und die 3:2-Drehung (5.14) sind durch 5.20 ersetzt; ihre Rechnungen bleiben als Begründung stehen. Davor: F11 (Thorium) und das alte P1 sind in P0/P1 aufgegangen (U+Th 25–45 ppm, thoriumreich, kein Widerspruch mehr). Die Spur „radiativer Stern ohne Korona“ ist widerlegt (5.17). Der Widerspruch beim O₂ (10⁴ gegen 10⁵ a) ist gelöst (5.17). Der Radonsee als Druckregler fällt weg (5.13).
 
 ### 2.3 Die alte Karte (G = 1000×, Stand 10. Dezember 2026) – überholt
 
@@ -252,20 +253,20 @@ Sortiert nach Priorität, bei Gleichstand nach Reichweite, dann nach dem, was an
 
 | Rang | ID | Thema | P | Stufe heute | Nächster Schritt |
 |---|---|---|---|---|---|
-| 1 | F7 + G0 | **Bahnen und Monde im Δv-Rahmen** | 25 | X | das System neu auslegen: Nachbarn 5–10 % auseinander, Monde um Grünhafen, jeder Körper mit eigenem Kniff; dann N-Körper-Rechnung über 1 Mrd a. Gibt Ziele für das Spiel frei |
+| 1 | F7 + G0 | **Das System um den Leuchtkörper** | 25 | X | das System neu auslegen: Planeten, Abstände, Monde um Grünhafen, jeder Körper mit eigenem Kniff; dann N-Körper-Rechnung über 1 Mrd a. Gibt Ziele für das Spiel frei |
 | 2 | F10 | **Ankunft des Xenons nach der aktiven Phase** | 25 | X | Wege sammeln und grob rechnen (spätes Ausgasen aus kaltem Inneren, langsame Trümmer der eigenen Bahn); Ringmond aus Hydrat ist verworfen |
 | 3 | B9 | **Zeit und Stickstoff für das Leben** | 16 | X | Wie kommen Aliens in ≤ 300 Mio a zustande (Panspermie reicht nicht)? Woher kommt Stickstoff? Das berührt die Erzählung, darum zuerst als Frage an den Spieler |
 | 4 | L9 + A1 | **Kohlenstoff, O₂- und CO₂-Nachschub** | 25 | B | Bilanz für die gewählte Luftdauer festhalten (Weltblatt); prüfen, ob die schwache Korona den Verlust der Spurengase senkt |
-| 5 | F4 + F6 | **Stern mit schwacher Korona festlegen** | 20 | B / D | Masse im Fenster wählen, XUV und Wind der Dehnung als Zahlen ins Weltblatt; aktive Phase (Dauer, Stärke) festlegen |
-| 6 | L5 + P2 | **Klima in 3:2** | 20 | B | CO₂ niedrig (0,1–0,3 %) festlegen, da die Oberschicht es nicht mehr braucht; Albedo und die heißen Längengrade |
-| 7 | L2 + S1 | **Code auf 1:100, 10 bar Xenon, ohne Feuer, 3:2 mit Zeitraffer** | 20 | X | Xenon-Stoffdaten belegen (Stufe A), `sound.ts`; dann Maßstab, Flugmodell, Fahrzeuge (T1, T2) |
+| 5 | F4 + P2 | **Leuchtkörper und Drehung festlegen** | 25 | D / C | Masse, Abstand und Jahr innerhalb 6–8 km/s und 20–30 d wählen; Blindprüfung der Drehung (läuft) einarbeiten; ins Weltblatt |
+| 6 | L5 | **Klima** | 20 | B | CO₂ niedrig (0,1–0,3 %) festlegen, da die Oberschicht es nicht mehr braucht; Albedo begründen |
+| 7 | L2 + S1 | **Code auf 1:100, 10 bar Xenon, ohne Feuer, Tag 4–6 h, Zeitraffer** | 20 | X | Xenon-Stoffdaten belegen (Stufe A), `sound.ts`; dann Maßstab, Flugmodell, Fahrzeuge (T1, T2) |
 | 8 | L3 | **Wetter und Höhe für Xenon** | 16 | C | Schneegrenze und Wolken bei 305–320 K rechnen, mit dem Gelände abgleichen |
 | 9 | P0 | **Bau des Planeten** | 16 | B + D | im Weltblatt festhalten |
 | 10 | L8 | **Hydrat** | 15 | A / B | erledigt bis auf das Weltblatt |
-| – | L1, T1, P2, P6 | ~~Halten des Xenons, Feuer, Drehung, Magnetfeld~~ | – | D | entschieden oder über F6 gedehnt (11. Dezember 2026); P6 nur noch für Strahlung |
+| – | L1, T1, P6 | ~~Halten des Xenons, Feuer, Magnetfeld~~ | – | D | entschieden oder über F4/F6 getragen (11. Dezember 2026); P6 nur noch für Strahlung |
 | – | F11, P1 alt, F5, „UV-arm“ alt, Radonsee | ~~Thorium, Sonnenenergie, ruhiger Stern, Druck über den Radonsee~~ | – | erledigt, aufgegangen oder widerlegt | siehe „Erledigt“ in 2.2 |
 
-**Was die Rangliste sagt:** Die Luft steht jetzt auf einer benannten Dehnung statt auf einer Kette von Flicken. Die engste offene Arbeit ist nicht mehr Physik der Luft, sondern **das System für das Spiel** (Rang 1): Es soll mit kleinen Raketen erreichbar sein und gibt dem Erkunden seine Ziele. Danach kommen die **Ankunft des Xenons** und die **Zeit für das Leben** – letztere ist eher eine Frage der Erzählung als der Rechnung.
+**Was die Rangliste sagt:** Die Luft steht jetzt auf einer benannten Anomalie (dem Leuchtkörper) statt auf einer Kette von Flicken. Die engste offene Arbeit ist nicht mehr Physik der Luft, sondern **das System für das Spiel** (Rang 1): Es soll mit kleinen Raketen erreichbar sein und gibt dem Erkunden seine Ziele. Danach kommen die **Ankunft des Xenons** und die **Zeit für das Leben** – letztere ist eher eine Frage der Erzählung als der Rechnung.
 
 ---
 
@@ -1161,3 +1162,64 @@ Wärmeleitung nach unten trägt nur 0,2–3 mW/m² (Heizung 0,6–36 mW/m²). Gl
 5. **Feuer (T1): keines an offener Luft.** Mehr O₂ wurde verworfen (Wasserhaushalt).
 
 Skripte und Ausgaben des Prüfers: `pruefung/r3/blind-5.19/` (Modell `thermo.py`, dazu bigR.py, analytic.py, ion.py und die Ausgabedateien).
+
+### 5.20 Der Stern als Leuchtkörper – und eine eigene Drehung – 11. Dezember 2026
+
+**Frage des Spielers:** Warum laufen die Planeten mit 40–46 km/s statt ~30 km/s wie die Erde? **Antwort (eigene Rechnung):** v² = G·M/a. Ein Fusionsstern bei G = 100× wiegt ~4·10⁻⁴ M☉ und zieht so auf gleiche Entfernung ~25× schwächer als die Sonne; er leuchtet aber nur ~10⁻³ L☉, also muss Grünhafen ~40–50× näher heran. Zusammen: √(45/25) ≈ 1,4× die Erdgeschwindigkeit. Entscheidend fürs Spiel ist das Verhältnis Bahn um den Planeten zu Lauf um den Stern: Erde und Kerbin 1 : 4, Grünhafen beim Fusionsstern **1 : 55** – Übergänge zwischen Planeten wären relativ 14× teurer als in KSP.
+
+**Entscheidung des Spielers:** Der Stern wird ein **anomaler Leuchtkörper** wie die Sonne in KSP – viel leichter als ein Fusionsstern, ohne Korona. Die schon gewählte „UV-Sonnenbrille“ (5.19) geht darin auf: **eine Anomalie statt zwei**. Dafür bleibt das System normal gebaut (Planeten verschieden warm, weit auseinander). Das Herunterskalieren des ganzen Systems (12,7 km) hatte der Spieler abgewogen und verworfen: Dort hält keine Luft ohne eine zweite Anomalie.
+
+**Reisekosten** (eigene Rechnung, Stufe C; Hohmann, Nachbar 1,5× weiter, vom Boden ohne Luft- und Schwereverluste, Fluchtgeschwindigkeit 1,12 km/s):
+
+| Lauf um den Stern | Abflug vom Boden | Ankunft (v∞) | zusammen |
+|---|---|---|---|
+| 3 km/s | 1,16 | 0,26 | ~1,4 km/s |
+| 5 km/s | 1,22 | 0,43 | ~1,7 km/s |
+| 8 km/s | 1,36 | 0,69 | ~2,1 km/s |
+| 10 km/s | 1,47 | 0,86 | ~2,3 km/s |
+
+**Gewählt: 6–8 km/s, Jahr 20–30 d.** Daraus (eigene Rechnung, Einstrahlung 2 200 W/m²):
+
+| | Lauf 6 km/s, Jahr 20 d | Lauf 8 km/s, Jahr 30 d |
+|---|---|---|
+| Masse des Leuchtkörpers | 1,5 Erdmassen | 5,3 Erdmassen |
+| Abstand | 1,65·10⁹ m | 3,3·10⁹ m |
+| Leuchtkraft | 7,5·10²² W | 3,0·10²³ W |
+| Anteil der Ruheenergie je Mrd a | ~0,3 % | ~0,3 % |
+| Radius bei 5 500 K | ~10 700 km | ~21 500 km |
+| Grünhafens Hill-Radius | ~10 000 km (157 R) | ~13 000 km (206 R) |
+
+Am Himmel ist der Leuchtkörper ~0,75° groß (Sonne 0,53°). Ein Fusionsstern bräuchte bei G = 100× mindestens 25–35 Erdmassen.
+
+**Die Drehung neu (eigene Überschlagsrechnung, Stufe C; Blindprüfung läuft).** Annahmen: Trägheitsmoment 0,33·MR², k₂ 0,011, Q 10–100, Anfangsdrehung 4 h (kleine Körper entstehen mit Stunden; Zerreißgrenze 8,4 min). Felsgezeit ∝ (M/a³)²; thermische Flut aus 5.14 mit dem Gezeitenfeld skaliert und für schnelle Drehung um ~50 abgeschwächt (±10×).
+
+| Lauf, Jahr | Gezeitenfeld gegenüber dem Fusionsstern (5.14) | Gestein bremst 4 h ab in | thermische Flut wirkt in |
+|---|---|---|---|
+| 6–8 km/s, 10 d | 13 % | 0,15–1,5 Mrd a | 10⁷–10⁸ a |
+| 6–8 km/s, 20 d | 3 % | 2,4–24 Mrd a | 4·10⁷–3·10⁸ a |
+| 6–8 km/s, 30 d | 1,4 % | 12–120 Mrd a | 10⁸–10⁹ a |
+
+- Ab einem Jahr von ~20 d überlebt eine Drehung aus der Entstehung das Planetenalter. Die thermische Flut treibt von der gebundenen Drehung weg, sie bremst eine schnelle nicht.
+- **Untergrenze:** Trifft der halbe Tag eine Eigenschwingung des Meeres (je nach Tiefe ~0,3–2 h), schaukelt sich die (sonst mm–cm kleine) Flut auf und bremst. Bis die Meerestiefe entschieden ist, gilt **Tag ≥ ~4 h**.
+- **Entscheidung des Spielers: Jahr 20–30 d, Tag 4–6 h, eigene Drehung** (ersetzt 3:2). Die Richtung ist frei.
+- **Mein Fehler:** Die letzte Spalte zeigt selbst, dass die thermische Flut die Drehung innerhalb der ≤ 300 Mio a dichter Luft verändert. Ich habe nur ihre Richtung bedacht (weg von der Bindung) und daraus geschlossen, sie störe eine schnelle Drehung nicht. Weg von der Bindung heißt aber: schneller.
+
+**Folgen, die neu offen sind:**
+- **Ohne Korona keine aktive Phase.** Damit trägt vermutlich der Weg von innen für das Xenon (5.16): Es darf früh ausgasen und bleiben (F10).
+- **Das Luftalter (A1) ist neu zu entscheiden:** Xenon und aktive Phase begrenzen es nicht mehr, nur noch der Kohlenstoff.
+- Das System ist neu zu bauen (F7), jetzt mit verschieden warmen Planeten.
+
+**Blind geprüft (Drehung; eigener Agent, nur Eingaben, Skript `pruefung/r3/blind-5.20/spin.py`, Stoffdaten aus dem Gedächtnis; Prüfstufe B).**
+
+| | eigene Rechnung | Prüfer |
+|---|---|---|
+| Felsgezeit | 4 h überlebt ab Jahr ~20 d | **bestätigt**: überlebt 1 Mrd a, außer k₂/Q ≳ 10⁻³ bei 20–25 d. Neu: Die Abbremsrate hängt nur am Jahr, nicht an der Masse des Leuchtkörpers (GM/a³ = n²). k₂ 0,008–0,018 fest, 0,015–0,04 mit flüssigem Kern; Q (Andrade) 15–170 |
+| thermische Flut | „bremst schnelle Drehung nicht“ | **beschleunigt sie** (sichere Richtung, Betrag ~3×): δp 12–70 Pa, Moment 0,6–8·10⁹ N·m, je Planet ~1 000× stärker als auf der Erde. Von 5 h nach 300 Mio a: Tag **40–135 min**; Endpunkt Lamb-Resonanz (15–19 min Periode) bei einem Tag von **30–40 min** |
+| Schwereflut der Luft | – | vernachlässigbar (~10⁻⁵ der thermischen) |
+| Meer | Tag ≥ 4 h, um Resonanz zu meiden | umgekehrt: **die Resonanz rettet den Tag.** Gleichgewichtsflut 2–8 mm. Eigenperioden: 30 m → 2,8 h global / 4,8–8,2 h Becken; 100 m → 1,5 / 2,6–4,5 h; 300 m → 0,9 / 1,5–2,6 h; 1 km → 0,5 / 0,8–1,4 h; 4 km → 0,24 / 0,4–0,7 h. Trifft die halbtägige Flut (2–3 h) eine Beckenschwingung, bremst das Meer so stark, dass es die thermische Flut ausgleicht – ein **stabiles Gleichgewicht** knapp auf der langsamen Seite der Schwingung, wie die Venus (Luft gegen Gezeit), hier mit dem Meer als Bremse |
+| Abplattung, Präzession | – | 0,5–1,2·10⁻³ (Äquatorwulst 30–75 m), Präzession 4 000–13 000 a; Gezeiten treiben die Achse Richtung 0° oder 180° |
+| Klima | Tag–Nacht 2–5 K | freie Luft < 1 K, Land einige K; Rossby-Zahl 0,2–0,3, 1–2 Zellen je Halbkugel |
+
+**Urteil der Prüfung:** Ein 4–6-h-Tag hält nicht einfach so; die Luft würde ihn in ≤ 300 Mio a auf ~1 h treiben. **Er hält als Gleichgewicht, wenn das Meer flach ist:** ~100–300 m im Mittel bei Becken auf 30–70 % der Fläche, ~30–60 m bei fast globalem Meer. Tiefe Meere (≥ 0,5 km) halten ihn nicht. Andere Wege (thermische Flut 20× schwächer, dichte Luft jünger als 10–50 Mio a) sind unwahrscheinlich. Vor- und rückwärts sind beide möglich, vorwärts etwas natürlicher. **Der Tag wird damit eine Folge der Meeresform** – er wandert mit Meeresspiegel und Beckenform (ein Spielthema: alte Tageslängen im Gestein).
+
+**Entscheidung des Spielers (11. Dezember 2026):** Das Meer wird flach (Becken auf 30–70 % der Fläche, ~100–300 m im Mittel, Knoten M1); es hält den 4–6-h-Tag.
