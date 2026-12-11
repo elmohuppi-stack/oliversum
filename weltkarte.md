@@ -64,13 +64,14 @@ graph TD
   F4 --> F6[XUV: aktiv 1–9 W/m² für 5–300 Mio a, alt 4–100× über dem Ziel]:::hot
   F4 --> F7[Bahnen und Monde bei G = 100×]:::open
   F4 --> P2[Drehung: gebunden, 3:2 oder schnell]:::dec
-  U3[Galaxis: ~10⁵× r-Prozess]:::open --> F9[Hauptgas: Arbeitsannahme Xenon, formal Radon]:::dec
+  U3[Galaxis: ~10⁵× r-Prozess]:::open --> F9[Hauptgas: Xenon, Radon formal Alternative]:::set
   U3 --> P0[Bau: Kern 61–68 % mit Platinmetallen, Schale 15–20 km, U+Th]:::hot
-  F9 --> F10[Ankunft der Luft: Einschläge tragen ab, von innen nur spät]:::open
-  F8[Alter: Planet ~1 Mrd a, alte Kruste 800 Mio a]:::set --> A1[Alter der dichten Luft ≤ ~300 Mio a?]:::dec
+  F9 --> F10[Ankunft: langsam von außen aus eigenem Ring oder Mond? schnelle Einschläge tragen ab]:::open
+  F10 -- Ringregen auch CO₂, Wasser --> L9
+  F8[Alter: Planet ~1 Mrd a, alte Kruste 800 Mio a]:::set --> A1[Dichte Luft ≤ 300 Mio a, davor fast luftlos]:::set
   F10 --> A1
   F9 --> L0[10 bar, 1 % O₂, CO₂ 0,1–1 %]:::set
-  F6 --> L1[Halten des Xenons über die Luftzeit]:::open
+  F6 --> L1[Halten des Xenons: hält auch 300 Mio a nicht, außer mildester Fall]:::open
   L0 --> L1
   A1 --> L1
   P6[Magnetfeld aus dem Metallkern?]:::open --> L1
@@ -114,16 +115,16 @@ E = Enge, R = Reichweite, P = E × R. Stufe nach 1.2. „zu prüfen“ heißt: h
 | F6 | **XUV und Wind**: aktive Phase 1–9 W/m² für 5–300 Mio a; alt (Rossby ≈ 2) 0,004–0,03 W/m²; Wind alt 2–6× Erde | 4 | 5 | 20 | B | F4 | L1, L4, B4 | 5.17 Punkt 4, blind. **Die Setzung „Stern UV-arm“ (Frage 59) ist aufgehoben** – kein Stern im Fenster ist so ruhig; der Konflikt liegt jetzt bei L1 |
 | F7 | Bahnen, Monde, Ringe bei G = 100× | 5 | 5 | 25 | **X** | F1, F4 | Existenz des Systems, Kiesel, Ringe | alles noch für G = 1000× gerechnet; nicht begonnen |
 | F8 | Alter: Planet ~1 Mrd a, Galaxis alt (Panspermie); **alte Kruste ~800 Mio a muss erhalten sein** | 2 | 4 | 8 | D | – | A1, P3, L9 | Spieler, 11. Dezember 2026 |
-| F9 | Hauptgas: **Arbeitsannahme Xenon** (seit 5.15; echt stabil, aus dem r-Prozess-Gipfel, milderes Wetter, friert erst unter 219 K); formal entschieden ist noch ASR-Radon (Frage 62) | 5 | 5 | 25 | **Entscheidung** | U3 | alles an der Luft, Code | 5.13 blind: Radon hält besser, Xenon ist glaubhafter in der Herkunft. 5.15–5.17 rechnen alle mit Xenon |
-| F10 | **Ankunft der Luft** (~0,1 % der Planetenmasse) | 5 | 5 | 25 | **X** | F9, U3, F4 | A1, L1 | 5.16: Einschläge mit 40–64 km/s (36–57× v_esc) tragen eher ab; von innen tragen Kohlenstoff und Wasser, Xenon gast in ~10 Mio a aus – mitten in der aktiven Phase (5.17). Bleibt: Xenon kommt **spät und langsam** (z. B. Eis/Hydrat, das erst die Provinz aufschmilzt), oder eine Setzung. Stufe C |
-| A1 | **Alter der dichten Luft** ≲ 300 Mio a? | 5 | 5 | 25 | **Entscheidung** | F8, F10, L9, L1 | L1, L9, L4, Erzählung | Kohlenstoff verlangt ≤ 100–600 Mio a (5.16 blind), das XUV verlangt nach der aktiven Phase und kurz (5.17). Offen beim Spieler |
+| F9 | Hauptgas: **Xenon** (echt stabil, aus dem r-Prozess-Gipfel, milderes Wetter, friert erst unter 219 K); **entschieden 11. Dezember 2026**, Radon bleibt formal Alternative | 5 | 5 | 25 | D | U3 | alles an der Luft, Code | 5.13 blind: Radon hält besser, Xenon ist glaubhafter in der Herkunft. 5.15–5.17 rechnen alle mit Xenon |
+| F10 | **Ankunft und Nachschub der Luft** (~0,1 % der Planetenmasse) | 5 | 5 | 25 | **X** | F9, U3, F4 | A1, L1, L9, L4 | Schnelle Einschläge (40–64 km/s) tragen ab (5.16, 5.18). **Neu (5.18 Nachtrag, Einwand des Spielers): langsam von außen aus Grünhafens eigener Umlaufbahn** – ein zerfallener Eismond aus Xenon-Hydrat, Ringregen mit ~0,8 km/s – liefert Xenon, CO₂ und Wasser laufend; hebt die Kohlenstoffgrenze auf; reicht aber nur bei kühler Oberschicht (Mond ~5–12 km), nicht gegen energiebegrenzten Verlust. Von innen: Xenon gast zu früh aus. Stufe C |
+| A1 | **Die dichte Luft ist ≤ 300 Mio a alt**; davor war Grünhafen fast luftlos, Meer und Leben sind wohl ebenso jung | 5 | 5 | 25 | D (Folgen C) | F8, F10, L9, L1 | L1, L9, L4, Meer, Leben, Erzählung | **entschieden 11. Dezember 2026**; „davor luftlos, Meer jung“ ist eigene Einschätzung (5.18), nicht gerechnet |
 
 **Luft und Klima (Grünhafen)**
 
 | ID | Wert | E | R | P | Stufe | hängt an | wirkt auf | Quelle, Bemerkung |
 |---|---|---|---|---|---|---|---|---|
 | L0 | ~10 bar, 99 % Hauptgas, 1 % O₂ (10 kPa), **CO₂ 0,1–1 %** | – | 5 | – | D | F9 | L1–L9, S1, T1 | Frage 62; CO₂-Spanne aus 5.17 Punkt 3 (noch nicht entschieden) |
-| L1 | **Halten des Xenons** über die Luftzeit: Exobase ≲ 235–290 K nötig; alt XUV 4–100× zu viel; Ionenverlust 0,2–10× Budget | 5 | 5 | 25 | **X** | F6, L0, A1, P6 | ob es die Luft gibt | 5.13, 5.16, 5.17 Punkte 2 und 4. Auswege: junge Luft (bei 4× Budget gehen in 300 Mio a ~4–12 %, ab ~30× alles), mehr CO₂ oben (stößt an L5), Magnetfeld (P6). **Für eine junge Luft neu zu rechnen** |
+| L1 | **Halten des Xenons**: Oberschicht muss ≲ 270 K bleiben; das XUV heizt sie auf ≳ 600 K, Xenon (ein Atom) kühlt nicht, CO₂ zu wenig; dann geht die ganze Luft energiebegrenzt in 0,06–23 Mio a | 5 | 5 | 25 | **X** | F6, L0, A1 | ob es die Luft gibt | **5.18 (Stufe C, blind zu prüfen): hält auch 300 Mio a nicht, außer im mildesten Fall** (XUV 0,004 W/m², kleine Heizeffizienz). Auswege: starker Kühler, kleine Heizeffizienz in Xe, größerer Planet, noch jüngere Luft. Ein Magnetfeld hilft thermisch nicht |
 | L2 | Gas Xenon 10 bar: 58 kg/m³, Schall ~170 m/s, Skalenhöhe 1,86 km, trocken 61–65 K/km, feucht 35–40 K/km, Troposphäre ~2–2,5 km | 4 | 5 | 20 | B | L0, F9 | L3, S1, P2 | 5.13 (Stufe C), 5.17 Punkt 3 (line-by-line). Der Code hat noch 1 bar / 184 u (Stufe A für den alten Stand) |
 | L3 | Wetter und Höhe: einige hundert m Gelände = ~10 K kälter, Xenonwolken an der Tropopause | 4 | 4 | 16 | C | L2, L5 | Gelände, Biome, Karte | 5.13, 5.15; Schneegrenze für 305–320 K neu zu rechnen; die Radon-Werte (Wolken ab 120 m) gelten nicht mehr |
 | L5 | **Klima**: Mittel 305–320 K, Albedo 0,45–0,58 bei 0,1–1 % CO₂ (A ≈ 0,47 + 0,035·log₂(CO₂/0,1 %)); CO₂-Hebel +45–65 K; Runaway ab ~330 W/m² absorbiert; Tag–Nacht 2–5 K | 4 | 5 | 20 | B | F4, L0, P2 | L3, L8, B1 | 5.15 blind, 5.17 Punkt 3 (drittes Modell, an der Erde geeicht). **Spannung:** oben ≳ 1–5 % CO₂, unten 0,1–1 % – treffen sich bei ~1 % (A 0,53–0,57) |
@@ -245,26 +246,25 @@ Sortiert nach Priorität, bei Gleichstand nach Reichweite, dann nach dem, was an
 
 | Rang | ID | Thema | P | Stufe heute | Nächster Schritt |
 |---|---|---|---|---|---|
-| 1 | F9 | **Hauptgas: Xenon festschreiben?** | 25 | Entscheidung | Alles seit 5.15 rechnet mit Xenon; formal steht Radon. Ein Satz des Spielers gibt die Grundlage für L2, S1 und den Code frei |
-| 2 | A1 | **Alter der dichten Luft** (≲ 300 Mio a?) | 25 | Entscheidung | Drei Befunde zeigen dorthin (Kohlenstoff, XUV, Ankunft). Entscheidet der Spieler, wird L1 für diese Dauer neu gerechnet |
-| 3 | L1 + F6 | **Hält Xenon gegen einen sonnenartigen Stern?** | 25 | X | Mit Luftalter A1 rechnen: Verlust über die Luftzeit bei XUV 0,004–0,03 W/m², mit ~1 % CO₂ als Kühler und Ionenabtrag für einen Körper von 63,5 km; dazu P6. **Blind prüfen** |
-| 4 | F10 | **Wie kommt das Xenon an?** | 25 | X | Weg „spät und langsam“ rechnen: Xenon in Eis oder Hydrat, das erst die Provinz aufschmilzt – Mengen, Zeiten, ob es nach der aktiven Phase passt. Sonst eine Setzung |
-| 5 | L9 | **Spurengase und Kohlenstoff** | 25 | B | trägt mit Provinz und junger Luft; nach A1 die Kohlenstoffbilanz für die gewählte Dauer festhalten (Weltblatt) |
-| 6 | P2 | **Drehung: gebunden, 3:2 oder schnell** | 25 | B / Entscheidung | 3:2 ist blind bestätigt; die schnelle Drehung ist nicht gerechnet. Entscheidung des Spielers, sonst die schnelle Drehung rechnen |
-| 7 | F7 | **Bahnen und Monde bei G = 100×** | 25 | X | das System neu auslegen (Abstände, Hill, Resonanzen), dann N-Körper-Rechnung. Größte Arbeit, hängt aber an wenig |
-| 8 | L5 | **Klima und die CO₂-Spannung** | 20 | B | CO₂ auf ~1 % festlegen (oben und unten), Albedo 0,53–0,57 begründen (Wolken einer langsam drehenden Meereswelt) |
-| 9 | F4 | **Sonne** | 20 | B | Masse im Fenster festlegen: 3,5·10⁻⁴ M☉ auf 7 d ist absolut am ruhigsten (alt XUV 0,002–0,004 W/m²) |
-| 10 | L2 | **Gas im Code** | 20 | B | nach Rang 1 belegen (Stufe A: Xenon-Stoffdaten nachgeschlagen) und in `sound.ts` bauen |
-| 11 | L4 | **O₂ und Wasser** | 16 | B | mit A1 die Wasserbilanz festhalten; bei junger Luft tragbar |
-| 12 | S1 | **Code auf 1:100 und 10 bar** | 16 | X | nach Rang 1 und 10: Maßstab, Luft, Flugmodell; die Fahrzeuge (0.6.68) danach neu bemessen (T2) |
-| 13 | L3 | **Wetter und Höhe für Xenon** | 16 | C | Schneegrenze und Wolken bei 305–320 K rechnen, mit dem Gelände abgleichen |
-| 14 | P0 | **Bau des Planeten** | 16 | B + D | im Weltblatt festhalten |
-| 15 | L8 | **Hydrat** | 15 | A / B | erledigt bis auf das Weltblatt |
-| 16 | T1 | **Antrieb und Metall ohne Feuer** | 12 | C / Entscheidung | was die Fahrzeuge antreibt (mitgeführter O₂, Strom, Feder, Sonnenwärme) – Entscheidung des Spielers |
-| 17 | P6 | **Magnetfeld** | 12 | X | Kann ein Kern von ~60 % Masse in einem 63,5-km-Körper einen Dynamo tragen? Gehört zu Rang 3 |
+| 1 | L1 + F6 | **Hält Xenon gegen einen sonnenartigen Stern?** | 25 | X | 5.18 (eigene Rechnung): **nein, außer im mildesten Fall** – die Oberschicht heizt sich auf, Xenon kühlt nicht. **Blind prüfen**, vor allem Heizeffizienz und Kühlung einer Xenon-Thermosphäre; dann die Auswege (Kühler, Planetengröße, noch jüngere Luft) |
+| ✓ | F9, A1 | ~~Xenon festschreiben, Alter der dichten Luft~~ | – | D | **entschieden 11. Dezember 2026:** Xenon (Radon formal Alternative), dichte Luft ≤ 300 Mio a |
+| 2 | F10 | **Ankunft und Nachschub: Ringregen eines Xenon-Hydrat-Mondes?** | 25 | X | 5.18 Nachtrag: energetisch tragfähig, liefert auch CO₂ und Wasser; mit Rang 1 zusammen blind prüfen – vor allem, ob der Ringregen die Oberschicht kühl hält, und ob so ein Mond entstehen und zerfallen kann |
+| 3 | L9 | **Spurengase und Kohlenstoff** | 25 | B | trägt mit Provinz und junger Luft – oder ohne Grenze, wenn CO₂ von außen mit dem Ringregen kommt (5.18 Nachtrag); nach A1 die Kohlenstoffbilanz für die gewählte Dauer festhalten (Weltblatt) |
+| 4 | P2 | **Drehung: gebunden, 3:2 oder schnell** | 25 | B / Entscheidung | 3:2 ist blind bestätigt; die schnelle Drehung ist nicht gerechnet. Entscheidung des Spielers, sonst die schnelle Drehung rechnen |
+| 5 | F7 | **Bahnen und Monde bei G = 100×** | 25 | X | das System neu auslegen (Abstände, Hill, Resonanzen), dann N-Körper-Rechnung. Größte Arbeit, hängt aber an wenig |
+| 6 | L5 | **Klima und die CO₂-Spannung** | 20 | B | CO₂ auf ~1 % festlegen (oben und unten), Albedo 0,53–0,57 begründen (Wolken einer langsam drehenden Meereswelt) |
+| 7 | F4 | **Sonne** | 20 | B | Masse im Fenster festlegen: 3,5·10⁻⁴ M☉ auf 7 d ist absolut am ruhigsten (alt XUV 0,002–0,004 W/m²) |
+| 8 | L2 | **Gas im Code** | 20 | B | Xenon ist entschieden: belegen (Stufe A: Xenon-Stoffdaten nachgeschlagen) und in `sound.ts` bauen |
+| 9 | L4 | **O₂ und Wasser** | 16 | B | mit A1 die Wasserbilanz festhalten; bei junger Luft tragbar |
+| 10 | S1 | **Code auf 1:100 und 10 bar** | 16 | X | nach Rang 8: Maßstab, Luft, Flugmodell; die Fahrzeuge (0.6.68) danach neu bemessen (T2) |
+| 11 | L3 | **Wetter und Höhe für Xenon** | 16 | C | Schneegrenze und Wolken bei 305–320 K rechnen, mit dem Gelände abgleichen |
+| 12 | P0 | **Bau des Planeten** | 16 | B + D | im Weltblatt festhalten |
+| 13 | L8 | **Hydrat** | 15 | A / B | erledigt bis auf das Weltblatt |
+| 14 | T1 | **Antrieb und Metall ohne Feuer** | 12 | C / Entscheidung | was die Fahrzeuge antreibt (mitgeführter O₂, Strom, Feder, Sonnenwärme) – Entscheidung des Spielers |
+| 15 | P6 | **Magnetfeld** | 12 | X | Kann ein Kern von ~60 % Masse in einem 63,5-km-Körper einen Dynamo tragen? Hilft nur gegen den Ionenabtrag (5.18) |
 | – | F11, P1 alt, F5, „UV-arm“, Radonsee | ~~Thorium, Sonnenenergie, ruhiger Stern, Druck über den Radonsee~~ | – | erledigt, aufgegangen oder widerlegt | siehe „Erledigt“ in 2.2 |
 
-**Was die Rangliste sagt:** Die obersten zwei Ränge sind **Entscheidungen, keine Rechnungen** – Xenon festschreiben und das Alter der dichten Luft. Beide sind billig und geben die teure Arbeit frei: das Halten des Xenons (Rang 3), seine Ankunft (Rang 4) und den Umbau des Codes (Ränge 10 und 12). Die engste offene **Physik** ist jetzt das Halten des Xenons gegen einen Stern, der nicht ruhig sein kann. Weiter oben als bisher steht nichts mehr am Stern selbst: Er ist zweimal blind gerechnet und gilt als gewöhnlicher, sonnenartiger Stern.
+**Was die Rangliste sagt:** Xenon und das Luftalter sind entschieden (11. Dezember 2026). Damit steht die engste Stelle frei: **Hält Xenon überhaupt?** Die eigene Rechnung 5.18 sagt nein, außer im mildesten Fall – das ist blind zu prüfen, bevor irgendetwas daran gebaut wird. Fällt es, hängen Ankunft (Rang 4), Kohlenstoff (Rang 5) und der Code (Ränge 8 und 10) an der Wahl eines Auswegs. Die engste offene **Physik** ist jetzt das Halten des Xenons gegen einen Stern, der nicht ruhig sein kann. Weiter oben als bisher steht nichts mehr am Stern selbst: Er ist zweimal blind gerechnet und gilt als gewöhnlicher, sonnenartiger Stern.
 
 ---
 
@@ -1059,3 +1059,66 @@ Auf Wunsch des Spielers prüfen weitere Blind-Agenten wichtige ältere Zahlen na
 - **Vertrauen:** ~85–90 %, dass der Stern eine Konvektionshülle hat und nicht XUV-ruhig ist. Größte Unsicherheit: ob Korona und Wind unter G×100 genauso skalieren wie das Innere (bestimmt die Dauer der aktiven Phase auf ×10, nimmt den Dynamo aber nicht weg).
 
 **Folge (eigene Einschätzung, Stufe C):** Eine Xenon-Luft kann **nicht** über Milliarden Jahre ruhig liegen. Mit dem alten Stern ist das XUV 4–100× über dem, was eine Exobase ≲ 235–290 K erlaubt; ohne stärkeren Kühler verliert die Luft über Mrd a viel oder alles. Drei Auswege, die sich nicht ausschließen: (a) **Die dichte Luft ist jung** (≲ 300 Mio a) – das verlangt der Kohlenstoff ohnehin (5.16), und dann zählt die Gesamtmenge, nicht die Dauer: Das Budget war 10 % in 1–3 Mrd a; bei 4× davon gehen in 300 Mio a ~4–12 % des Xenons, bei ≳ 30× alles. (b) **Mehr Kühlung oben** (mehr CO₂ – stößt unten an das Klima, Punkt 3). (c) **Ein Magnetfeld** aus dem großen Metallkern könnte den Ionenabtrag mindern (ungeprüft). Die aktive Phase muss vorbei sein, bevor das Xenon kommt; damit ist der Weg von innen für Xenon nur tragfähig, wenn das Xenon spät und langsam ausgast (z. B. aus Hydrat oder Eis, das erst die Provinz aufschmilzt).
+
+### 5.18 Hält Xenon 300 Mio a gegen einen sonnenartigen Stern? (Rang 3) – 11. Dezember 2026
+
+**Entscheidungen des Spielers vorab (11. Dezember 2026):** Das Hauptgas ist **Xenon** (Radon bleibt formal als Alternative, wahrscheinlich bleibt es bei Xenon). **Die dichte Luft ist höchstens ~300 Mio a alt.**
+
+**Was „jung“ heißt (Frage des Spielers; eigene Einschätzung, Stufe C, nicht gerechnet):** Jung ist die **ganze dichte Luft**, also die 10 bar Xenon – an ihr zehrt das XUV, sie kommt erst nach der aktiven Phase des Sterns, und für ihre ganze Dauer muss CO₂ nachkommen. O₂ und CO₂ sind ohnehin immer jung (jedes Molekül ~10⁵ a, ein Fluss); bei ihnen zählt die Dauer der Nachlieferung, und die ist höchstens die Xenon-Zeit. **Davor war Grünhafen fast luftlos**, wie ein großer Mond: Leichte Gase halten bei 1,12 km/s nicht lange, Fotolyse-Produkte entweichen schon mit ~0,1 eV (O). Ohne Druck gibt es kein flüssiges Meer – **das Meer und wohl auch das Leben wären etwa so jung wie die dichte Luft**; das passt zum trockenen 800 Mio a alten Hochland und zur Panspermie.
+
+**Annahmen:** R 63,5 km, g 9,81, GM = g·R²; 10 bar, 99 % Xe, 1 % CO₂ (Fälle 0,3 und 3 %); Boden 310 K, Tropopause 2,5 km bei 200 K, isotherm bis zur Homopause (K 10–1 000 m²/s gegen die binäre Diffusion CO₂–Xe, harte Kugeln); Durchmesser Xe 4,4 Å, CO₂ 3,9 Å, O 3,0 Å; Anregung von CO₂(ν₂) durch Xe ~3·10⁻¹⁵, durch O ~1,5·10⁻¹² cm³/s; XUV am Planeten **0,004–0,24 W/m²** (alt 0,004–0,03 nach 5.17; bei ~1 Mrd a Sternalter bis ~5–8× mehr, wenn der Stern erst nach 4 Mrd a ganz ruhig ist); Heizeffizienz ε 0,05–0,3. Budget: 10 % der Luft (5,2·10¹⁵ kg) in 300 Mio a = **55 g/s**. Stoffdaten aus dem Gedächtnis. Skripte: `pruefung/r3/xe2.py` (gültig), `xe.py` (statisches Modell, siehe 1).
+
+**1. Die leichten Gase liegen oben, tragen aber nichts.** Über der Homopause (~35–50 km) entmischt sich die Luft; CO₂ und O werden oben häufiger als Xenon. Ein statisches Modell setzt die Exobasis dann auf ~1 200 km – ein Kunstprodukt: CO₂ und O haben dort λ ≈ 1–5, sie bilden keine ruhende Hülle, sondern fließen ab (wie 5.17: CO₂ hält 10⁵ a). **Mitreißen können sie das Xenon nicht:** Sie entweichen höchstens an ihrer Diffusionsgrenze durch das Xenon, dann ist die Übergangsmasse ≤ m_Xe (Hunten 1987).
+
+**2. Die Schwelle: Xenons eigene Oberschicht muss unter ~270 K bleiben.**
+
+| Temperatur der Xe-Oberschicht | 200 K | 230 K | 260 K | 290 K | 320 K | 350 K | ≥ 400 K |
+|---|---|---|---|---|---|---|---|
+| Exobasis über Grund | 90 km | 105 km | 124 km | 153 km | 201 km | 311 km | hydrodynamisch |
+| λ | 20 | 16 | 13 | 10 | 7 | 5 | < 2 |
+| Verlust / Budget (300 Mio a) | 0,0003 | 0,02 | 0,3 | 4 | 31 | 220 | > 7 000 |
+
+Das bestätigt 5.13 und 5.17 (≲ 235–290 K); die Luftzeit von 300 statt 1–3 000 Mio a verschiebt die Schwelle nur um ~20 K.
+
+**3. Wird die Oberschicht wärmer, bremst nur noch die Energie – und die reicht bei weitem.** Die Bindung ist schwach: GM/R = 6,2·10⁵ J/kg (Erde 6,3·10⁷). Das XUV, das der Planet in 300 Mio a abfängt, ist ~400× die Bindungsenergie der ganzen Luft. Energiebegrenzt geht die **ganze Luft in 0,06–23 Mio a** (7–2 500 kg/s, 130–46 000× Budget).
+
+**4. Und die Oberschicht wird warm.** Das XUV wird bei n ~ 10¹⁷ m⁻³ geschluckt, wo das Xenon noch ~93 % stellt (CO₂ ~7 % durch die Entmischung). Xenon ist ein Atom und strahlt im Infrarot nicht; kühlen kann nur CO₂ bei 15 µm, angeregt durch Stöße:
+
+| Kühlung / Heizung (ε 0,15) | XUV 0,004 W/m² | 0,03 | 0,24 |
+|---|---|---|---|
+| CO₂ angeregt durch Xe, 300 K | 0,006 | 0,0008 | 0,0001 |
+| CO₂ angeregt durch O (O = CO₂), 300 K | 0,2 | 0,03 | 0,003 |
+| dasselbe, 600 K | 1,0 | 0,13 | 0,016 |
+
+Wärmeleitung nach unten trägt nur 0,2–3 mW/m² (Heizung 0,6–36 mW/m²). Gleichgewicht stellt sich erst bei ≳ 600 K ein – weit über der Schwelle aus 2.
+
+**5. Ein CO₂-Deckel, der das XUV oben schluckt?** Damit das XUV in einer CO₂-Schicht über dem Xenon hängen bleibt (τ ≳ 6–8), bräuchte es **≳ 10–20 % CO₂** am Boden. Dieser Deckel hätte selbst λ ≈ 6 und entwiche energiebegrenzt mit bis zu ~160 kg/s – der Kohlenstoff hielte nur Mio a. Bei 1–5 % ist der Deckel zu dünn (τ ≈ 1–2).
+
+**Urteil (Stufe C, eigene Rechnung, blind zu prüfen):** **Xenon hält auch 300 Mio a nicht – in fast allen Fällen um Faktor 10–5 000.** Nur der mildeste Fall reicht knapp: XUV ≈ 0,004 W/m² (kleinster Stern im Fenster auf 7 d, schon ganz ruhig), geringe Heizeffizienz (ε ≲ 0,02–0,05, wenn Xenon die Energie der Fotoelektronen über seine UV-Resonanzlinien abstrahlt) und O-angeregte CO₂-Kühlung; dann bleibt die Oberschicht bei ~270–300 K, am Rand des Budgets. **Radon** hält die Schwelle ~1,7× höher (~460 K) und verliert energiebegrenzt genauso viel, sobald sie überschritten ist – wohl auch zu wenig. Der Ionenabtrag (5.17: 0,2–10× Budget) ist daneben zweitrangig; ein **Magnetfeld (P6) hilft gegen das thermische Entweichen nicht**.
+
+**Mögliche Auswege (nicht gerechnet):**
+- (a) **ein starker Kühler in der Heizschicht**: viel mehr CO₂ oder ein anderes Molekül, das bei ~10¹⁷ m⁻³ effizient abstrahlt (CO, NO, H₂O, O-Feinstruktur bei 63 µm) – CO₂ stößt unten ans Klima (L5);
+- (b) **die Heizeffizienz in Xenon** ist viel kleiner als angenommen – das ist die größte Unbekannte;
+- (c) **ein größerer Planet**: Die Schwelle wächst mit v_esc², bei 1:50 (127 km) auf ~1 100 K;
+- (d) **eine noch jüngere Luft** (≲ 1–20 Mio a, ein Ereignis), die gerade verdampft – ein sichtbarer Xenon-Schweif wäre Teil der Welt;
+- (e) **ständiger Nachschub** aus dem Inneren – braucht im mildesten Fall ~13 Luftmassen (~1 % der Planetenmasse) Xenon in 300 Mio a, in den anderen Fällen unmöglich viel.
+
+**Nachtrag: Zufuhr von außen (Einwand des Spielers, 11. Dezember 2026; eigene Rechnung, Stufe C, `pruefung/r3/zufuhr.py`).** 5.16 hat nur den **schnellen** Weg von außen ausgeschlossen, nicht den Weg von außen überhaupt. Kommt das Xenon von außen, können auch CO₂ und Wasser so kommen, und zwar laufend.
+
+| Zufuhr | Geschwindigkeit | mitgebrachte Energie je kg, in Bindungsenergien der Luft | Folge |
+|---|---|---|---|
+| Einschläge um den Stern (Kometen, Staub) | 40–64 km/s | **1 300–3 300** | heizt und trägt ab, statt zu liefern (bestätigt 5.16) |
+| aus Grünhafens eigener Umlaufbahn (Ring, zerfallener Eismond) oder mitlaufende Trümmer | ~0,8–1,1 km/s | **1,5–2** | sanft: liefert Xenon, CO₂ und Wasser zusammen, von oben in die Luft |
+
+- **Der langsame Weg trägt energetisch.** Vorbild ist Saturns Ringregen, nur je Fläche ~10³–10⁵× stärker. Ein Eismond aus **Xenon-Hydrat** (Xe·5,75 H₂O, 56 % Xenon; Xenon muss ohnehin als Eis unter ~45 K kommen, 5.13) zerfällt innerhalb der Roche-Grenze zu einem Ring, und der Ring regnet ab. **Das Alter der Luft wäre das Alter des Rings** – und ein Ring stünde am Himmel.
+- **Mit Nachschub von außen fällt die Kohlenstoffgrenze (A1)**, denn CO₂ und Wasser kommen mit; auch der Wasserverbrauch durch O₂ (L4) wird gedeckt.
+- **Aber Zufuhr allein schlägt einen energiebegrenzten Verlust nicht:**
+
+| Xenon-Verlust | Material in 300 Mio a (56 % Xe) | Anteil der Planetenmasse | entspricht einem Eismond von |
+|---|---|---|---|
+| 0,055 kg/s (= Budget, Oberschicht kalt) | 1·10¹⁵ kg | 0,02 % | 5,5 km Radius |
+| 7 kg/s (mildester energiebegrenzter Fall) | 1,3·10¹⁷ kg | 2 % | 28 km |
+| 50 kg/s | 9,5·10¹⁷ kg | 16 % | 53 km |
+| ≥ 500 kg/s | ≥ 10¹⁹ kg | > 100 % | unmöglich |
+
+**Urteil zum Nachtrag (Stufe C):** Von außen, langsam aus der eigenen Umlaufbahn, ist ein tragfähiger Weg für **Ankunft und Nachschub** von Xenon, CO₂ und Wasser – besser als der Weg von innen (F10). Er hält die Luft aber nur, wenn ihre Oberschicht **kühl** bleibt (Verlust nahe dem Budget, dann reicht ein Mond von ~5–12 km); gegen eine heiße, energiebegrenzt entweichende Oberschicht bräuchte es Monde von 28 km bis unmöglich. **Neue, ungeprüfte Spur:** Der Ringregen bringt Wasser, CO₂ und CO genau in die Heizschicht, wo 5.18 einen Kühler vermisst – Wasser strahlt im Infrarot gut. Vielleicht hält der Ringregen die Oberschicht selbst kühl. Zu prüfen.

@@ -1,0 +1,25 @@
+Planet 5.93e+18 kg, Luft 5.17e+15 kg, Bindung 6.23e+05 J/kg
+
+Energie, die 1 kg Zufuhr mitbringt, in Bindungsenergien von Luft:
+   0.80 km/s:      1.5 kg Luft je kg (Leistung bei 7 kg/s: 6.6e+06 W; XUV 0,004 W/m2 auf den Planeten: 5.1e+07 W)
+   1.12 km/s:      2.0 kg Luft je kg (Leistung bei 7 kg/s: 8.8e+06 W; XUV 0,004 W/m2 auf den Planeten: 5.1e+07 W)
+   3.00 km/s:      8.2 kg Luft je kg (Leistung bei 7 kg/s: 3.6e+07 W; XUV 0,004 W/m2 auf den Planeten: 5.1e+07 W)
+  40.00 km/s:   1285.2 kg Luft je kg (Leistung bei 7 kg/s: 5.6e+09 W; XUV 0,004 W/m2 auf den Planeten: 5.1e+07 W)
+  64.00 km/s:   3288.7 kg Luft je kg (Leistung bei 7 kg/s: 1.4e+10 W; XUV 0,004 W/m2 auf den Planeten: 5.1e+07 W)
+
+Wie viel Material muesste in 300 Mio a kommen, damit es den Xenon-Verlust deckt:
+  Verlust   0.055 kg/s, Xe-Anteil 0.50: 1e+15 kg =   0.0176 % der Planetenmasse (ein Eismond von    5.5 km Radius)
+  Verlust   0.055 kg/s, Xe-Anteil 0.05: 1e+16 kg =    0.176 % der Planetenmasse (ein Eismond von   11.8 km Radius)
+  Verlust   7.000 kg/s, Xe-Anteil 0.50: 1.3e+17 kg =     2.24 % der Planetenmasse (ein Eismond von   27.6 km Radius)
+  Verlust   7.000 kg/s, Xe-Anteil 0.05: 1.3e+18 kg =     22.4 % der Planetenmasse (ein Eismond von   59.5 km Radius)
+  Verlust  50.000 kg/s, Xe-Anteil 0.50: 9.5e+17 kg =       16 % der Planetenmasse (ein Eismond von   53.2 km Radius)
+  Verlust  50.000 kg/s, Xe-Anteil 0.05: 9.5e+18 kg =      160 % der Planetenmasse (ein Eismond von  114.6 km Radius)
+  Verlust 500.000 kg/s, Xe-Anteil 0.50: 9.5e+18 kg =      160 % der Planetenmasse (ein Eismond von  114.6 km Radius)
+  Verlust 500.000 kg/s, Xe-Anteil 0.05: 9.5e+19 kg =  1.6e+03 % der Planetenmasse (ein Eismond von  247.0 km Radius)
+  Verlust 2500.000 kg/s, Xe-Anteil 0.50: 4.7e+19 kg =      799 % der Planetenmasse (ein Eismond von  196.0 km Radius)
+  Verlust 2500.000 kg/s, Xe-Anteil 0.05: 4.7e+20 kg = 7.99e+03 % der Planetenmasse (ein Eismond von  422.4 km Radius)
+
+Vergleich: Saturns Ringregen 400-2800 kg/s auf 4,3e16 m2; Grünhafen 5,07e10 m2
+  7 kg/s auf Grünhafen = 3.7e+03 x Saturns Ringregen je Flaeche
+  50 kg/s auf Grünhafen = 2.7e+04 x Saturns Ringregen je Flaeche
+  500 kg/s auf Grünhafen = 2.7e+05 x Saturns Ringregen je Flaeche

@@ -1,0 +1,49 @@
+Budget 10 % in 300 Mio a: 55 g/s; Bindungsenergie GM/R = 6.23e+05 J/kg (Erde 6,3e7)
+
+(1) Xenon-Exobasis ohne Deckel aus leichtem Gas (konservativ):
+  T  200 K: Exobasis   89.8 km, lambda  20.4, Verlust/Budget  0.000315
+  T  230 K: Exobasis  104.7 km, lambda  16.2, Verlust/Budget    0.0155
+  T  260 K: Exobasis  124.4 km, lambda  12.8, Verlust/Budget     0.323
+  T  290 K: Exobasis  152.8 km, lambda  10.0, Verlust/Budget      3.79
+  T  320 K: Exobasis  200.6 km, lambda   7.4, Verlust/Budget      30.8
+  T  350 K: Exobasis  310.6 km, lambda   4.8, Verlust/Budget       217
+  T  400 K: Exobasis 1078.0 km, lambda   1.4, Verlust/Budget  7.34e+03
+  T  500 K: Exobasis 1782.9 km, lambda   0.7, Verlust/Budget  2.94e+05
+  T  600 K: Exobasis 1832.3 km, lambda   0.5, Verlust/Budget  2.25e+06
+
+(2) Mitreissen: Die leichten Gase entweichen hoechstens an ihrer Diffusionsgrenze durch das Xenon;
+    dann ist die Uebergangsmasse m_c <= m_Xe, und Xenon wird nicht mitgerissen (Hunten 1987).
+
+(3) Energiebegrenzter Verlust  dM/dt = eps * F * pi R_x^2 / (GM/R_x), R_x = 1,2 R:
+  XUV 0.004 W/m2 eps 0.05:    7.03 kg/s =     129 x Budget; ganze Luft in  23.29 Mio a
+  XUV 0.004 W/m2 eps 0.15:   21.08 kg/s =     386 x Budget; ganze Luft in   7.76 Mio a
+  XUV 0.004 W/m2 eps 0.30:   42.17 kg/s =     773 x Budget; ganze Luft in   3.88 Mio a
+  XUV 0.030 W/m2 eps 0.05:   52.71 kg/s =     966 x Budget; ganze Luft in   3.11 Mio a
+  XUV 0.030 W/m2 eps 0.15:  158.13 kg/s =    2899 x Budget; ganze Luft in   1.04 Mio a
+  XUV 0.030 W/m2 eps 0.30:  316.26 kg/s =    5797 x Budget; ganze Luft in   0.52 Mio a
+  XUV 0.240 W/m2 eps 0.05:  421.68 kg/s =    7729 x Budget; ganze Luft in   0.39 Mio a
+  XUV 0.240 W/m2 eps 0.15: 1265.03 kg/s =   23188 x Budget; ganze Luft in   0.13 Mio a
+  XUV 0.240 W/m2 eps 0.30: 2530.06 kg/s =   46377 x Budget; ganze Luft in   0.06 Mio a
+
+(4) Heizung gegen CO2-Kuehlung (15 um) in der Heizschicht, n_tot 1e17 m^-3, H ~ 3 km:
+  XUV 0.004 T  300 K Xe-Stoesse          : Kuehlung/Heizung =  0.00569
+  XUV 0.004 T  300 K O-Stoesse (O = CO2) : Kuehlung/Heizung =    0.199
+  XUV 0.004 T  600 K Xe-Stoesse          : Kuehlung/Heizung =   0.0282
+  XUV 0.004 T  600 K O-Stoesse (O = CO2) : Kuehlung/Heizung =    0.987
+  XUV 0.004 T  900 K Xe-Stoesse          : Kuehlung/Heizung =   0.0481
+  XUV 0.004 T  900 K O-Stoesse (O = CO2) : Kuehlung/Heizung =     1.68
+  XUV 0.030 T  300 K Xe-Stoesse          : Kuehlung/Heizung = 0.000759
+  XUV 0.030 T  300 K O-Stoesse (O = CO2) : Kuehlung/Heizung =   0.0266
+  XUV 0.030 T  600 K Xe-Stoesse          : Kuehlung/Heizung =  0.00376
+  XUV 0.030 T  600 K O-Stoesse (O = CO2) : Kuehlung/Heizung =    0.132
+  XUV 0.030 T  900 K Xe-Stoesse          : Kuehlung/Heizung =  0.00641
+  XUV 0.030 T  900 K O-Stoesse (O = CO2) : Kuehlung/Heizung =    0.224
+  XUV 0.240 T  300 K Xe-Stoesse          : Kuehlung/Heizung = 9.49e-05
+  XUV 0.240 T  300 K O-Stoesse (O = CO2) : Kuehlung/Heizung =  0.00332
+  XUV 0.240 T  600 K Xe-Stoesse          : Kuehlung/Heizung =  0.00047
+  XUV 0.240 T  600 K O-Stoesse (O = CO2) : Kuehlung/Heizung =   0.0164
+  XUV 0.240 T  900 K Xe-Stoesse          : Kuehlung/Heizung = 0.000801
+  XUV 0.240 T  900 K O-Stoesse (O = CO2) : Kuehlung/Heizung =    0.028
+  Waermeleitung bei dT 100 K ueber 3 km: 0.18 mW/m2 (Heizsaeule eps F = 0,6 / 4,5 / 36 mW/m2)
+  Waermeleitung bei dT 300 K ueber 3 km: 0.83 mW/m2 (Heizsaeule eps F = 0,6 / 4,5 / 36 mW/m2)
+  Waermeleitung bei dT 700 K ueber 3 km: 3.09 mW/m2 (Heizsaeule eps F = 0,6 / 4,5 / 36 mW/m2)
