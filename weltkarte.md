@@ -659,3 +659,50 @@ Erdmeer ≈ 2,7 km. Die Lebensdauer des O₂ bleibt kurz (25 Tsd. bis ~1 Mio a) 
 - **Nebenwirkungen:** 10⁵× r-Prozess heißt, Platin, Gold, Barium, seltene Erden, Tellur, Iod sind so häufig wie Eisen und Silizium. **Und Xenon wäre ~30× häufiger als Radon** – Edelgas-Lüfte würden Xenon-Lüfte, außer der Planet bildet sich aus Eis zwischen der Radon- und der Xenon-Linie (57 und 45 K).
 
 **Urteil:** Die Sonne ist gelöst – ein normaler, K-artiger Stern von ~3,5–4,5·10⁻⁴ M☉, mit zwei neuen Folgen (gebundener Planet, XUV wie die Sonne). Das Radon bleibt eng: Der Weg über die Galaxis liefert genug Radon, aber zu viel Thorium und Xenon und braucht eine Trennung um ~100×, die kein bekannter Vorgang schafft. **Prüfstufe B** (blind mit eigenem Sternmodell; Hüllenphysik unter 5 000 K ±2× in L).
+
+### 5.13 Xenon gegen Radon bei 63,5 km – 11. Dezember 2026
+
+**Eigene Schätzung** (Plan Frage 63: Xe hält bis ~230 K Oberschicht, Rn bis ~390 K; Xe-Wolken ab ~1,5 km; Hydrat-Gefahr), dann **blind geprüft** (CoolProp für Xe, Peng-Robinson für Rn, eigenes 1-D-Modell der Oberschicht mit XUV-Heizung, Wärmeleitung und CO₂-Kühlung; Modell grob, Temperaturen ×1,3–1,5).
+
+**1. Halten des Hauptgases** (≤ 10 % Verlust in 3 Mrd a): **Xe bis ~247 K** Exobase (±30 K), **Rn bis ~513 K** (±50 K). Meine Schwellen lagen darunter (vorsichtiger), die Reihenfolge stimmt.
+
+| Oberschicht bei XUV 2·10⁻³ / 6·10⁻³ / 2·10⁻² W/m² | Xe | Rn |
+|---|---|---|
+| ohne CO₂ (nur 1 % O₂) | fliegt weg | fliegt weg |
+| mit 1–5 % CO₂, leichte Gase oben angereichert | 234 K / 312 K / fliegt weg | 211 K / 232 K / ~310 K |
+| aktive Phase des Sterns (≥ 6·10⁻² W/m²) | in Mio a fort | knapp bis fort |
+
+- **Ohne CO₂ als Kühler hält keine der beiden Lüfte** – O₂ und Edelgase strahlen nicht. CO₂ muss dauernd nachgeliefert werden (etwa irdischer Vulkan-Ausstoß je Fläche), denn es entweicht auch.
+- **Xenon hält nur bei einem ruhigen Stern** (XUV ≲ 3·10⁻³ W/m², also am unteren Ende eines ruhigen K-Sterns), Radon bis ~2·10⁻² W/m².
+- **Die Luft muss nach der aktiven Phase des Sterns entstanden oder geliefert sein.**
+- Nicht-thermisch: Heiße O-Atome können Xe herausschlagen (bis 1,36 eV > 0,85 eV Bindung), Rn nicht. Radon bildet eine dichte, langlebige Rn⁺-Ionosphäre.
+
+**2. Druck: Hydrat zieht beide unter 10 bar.** Xe- und Rn-Hydrat sind schwerer als Meerwasser und bei 10 bar schon im Oberflächenwasser stabil. Sie wachsen am Meeresgrund, bis der Luftdruck dem Zerfallsdruck beim Tiefenwasser entspricht:
+
+| | 275 K | 280 K | 285 K | 10 bar halten braucht Tiefenwasser von |
+|---|---|---|---|---|
+| Xe-Hydrat | 1,4–1,8 bar | 2,0–3,2 bar | 3,0–5,3 bar | 291–301 K |
+| Rn-Hydrat (Schätzung ×3) | 0,1–1,2 bar | 0,2–2,1 bar | 0,3–3,6 bar | 295–330 K |
+
+- **Der Radonsee am Meeresgrund legt den Druck nicht fest** – das Hydrat bildet sich vorher und deckelt ihn. Die Entscheidung „10 bar über eine Radonschicht“ (Frage 62) trägt so nicht.
+- Dauer ~10 Tsd. a (Umwälzungen des Meeres). Im Meer gelöst: Xe 12–16 %, Rn 44–62 % der Luft.
+
+**3. Wetter (10 bar, 288 K):**
+
+| | Xe | Rn |
+|---|---|---|
+| Dichte, Schall, Skalenhöhe | 58 kg/m³, 170 m/s, 1,75 km | 107 kg/m³, ~128 m/s, 0,95 km |
+| trocken | 65 K/km | 123 K/km |
+| Wolken aus dem Hauptgas ab | 1,57 km (190 K) | **80 m** |
+| Hauptgas kondensiert am Boden unter | **219 K** | **282 K** – Pole und Nachtseite regnen Radon |
+| Wasser friert ab | ~230 m | ~200 m |
+
+**Neu und eng:** Grünhafen ist wohl gebunden (5.12). Für Radon wäre die Nachtseite eine Kältefalle, die die Luft ausfrieren lässt; für Xenon erst unter 219 K.
+
+**4. Atmen:** Xe halb so dicht wie Rn, Atemarbeit ~1,8× kleiner; O₂ diffundiert etwas schneller. 10 kPa O₂ reichen in beiden (Untergrenze 5–7 kPa für Vogellungen). Beide betäuben irdisches Leben stark (Xe ~15×, Rn ~50–100× über der Schwelle) – die Aliens müssen dagegen gebaut sein.
+
+**5. O₂-Verlust** (Schwere am Mischungsrand): Xe 0,5–0,9 km Wasser je Mrd a, Rn 1,1–2,3 km (bei Bodenschwere ×1,6–2,6 – passt zu 5.9/5.11). O₂ hält 0,1–0,5 Mio a.
+
+**6. Herkunft:** Nötig Xe 1,0·10⁻³, Rn 1,4·10⁻³ der Planetenmasse. Xenon kommt als Eis von außen (friert bei 44–59 K, Clathrat bis ~70–90 K) – mit 10⁵× r-Prozess müsste der Planet nur ~0,6 % seines Anteils fangen, das ist plausibel. **Aber 10⁵× bringt ~18 W/m² aus Thorium und Uran.** Ausweg: ein r-Prozess, der nur den Gipfel bei A ≈ 130 (Xe, Te, I) ~100× stärker hebt als die Aktinide – physikalisch erlaubt. **Radon sitzt im Aktinidenbereich** und kommt immer mit Thorium; seine Herkunft ist viel schwerer.
+
+**Urteil der Prüfung:** Radon hält sich besser gegen Entweichen, Xenon ist in der Herkunft viel glaubhafter, macht milderes Wetter und friert auf der Nachtseite nicht aus. **Beide brauchen** 1–5 % CO₂ als Kühler, eine Luft, die nach der aktiven Phase des Sterns kommt, und **halten keine 10 bar** gegen das Hydrat (Xe ~1,4–5 bar, Rn ~0,1–3,6 bar), außer das Tiefenwasser ist sehr warm. **Prüfstufe B** (Oberschicht-Modell grob, Hydratkurven aus dem Gedächtnis verankert).
