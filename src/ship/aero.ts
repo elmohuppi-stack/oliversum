@@ -26,6 +26,8 @@ export interface AeroSpec {
   /** share of the lift and of the belly drag on the outer wings, which turn with the engines */
   outerLift?: number;
   outerBelly?: number;
+  /** the wings' setting against the body, rad: they lift while the body lies in the wind (early plane, 11.12.2026) */
+  incidence?: number;
 }
 
 export interface AeroResult {
@@ -82,9 +84,10 @@ export function aero(a: AeroSpec, vel: Vector3, rot: Quaternion, spin: Vector3, 
   const alpha = Math.asin(Math.max(-1, Math.min(1, -u.y)));
   const forward = u.z > 0;
   const fo = a.outerLift ?? 0, bo = a.outerBelly ?? 0;
-  const cl = liftCoefficient(a, alpha, forward);
+  const inc = a.incidence ?? 0;
+  const cl = liftCoefficient(a, alpha + inc, forward);
   out.alpha = alpha;
-  out.stalled = !forward || Math.abs(alpha) >= a.stall;
+  out.stalled = !forward || Math.abs(alpha + inc) >= a.stall;
   // the outer wings, turned by −swivel about x: the air as they see it
   const cs = Math.cos(swivel), ss = Math.sin(swivel);
   const uy = u.y * cs - u.z * ss, uz = u.y * ss + u.z * cs;

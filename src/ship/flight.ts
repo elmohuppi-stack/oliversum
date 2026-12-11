@@ -10,7 +10,7 @@ import { airThrust, burn, lightness } from './fuel';
 import { groundNormal, groundRadius, seaRadius, surfaceRadius } from '../physics/ground';
 import { clamp, rng } from '../world/noise';
 import type { PlanetDef } from '../world/types';
-import type { ShipSpec } from './spec';
+import type { ShipSpec, VehicleKind } from './spec';
 import type { MeshHit } from '../physics/trimesh';
 import { meshOf, shapeOf } from './shape';
 import { intoBody, outOfBody, pseudoForces, spinAhead, toBody, turning } from '../physics/spin';
@@ -112,6 +112,10 @@ export interface ShipState {
   fuel: number;
   /** 0..1: share of the engine thrust that came from breathing air in the last step */
   airShare: number;
+  /** balloon: how much the warm air lifts beyond the weight now, m/s² (it follows the burner slowly) */
+  buoy?: number;
+  /** what vehicle this is (missing: the Falke); main.ts takes its spec from here */
+  kind?: VehicleKind;
 }
 
 export type ShipEvent =
@@ -176,6 +180,13 @@ export function spawnOnPad(p: PlanetDef, spec: ShipSpec): ShipState {
   return s;
 }
 
+/** a vehicle standing at the unit direction d of the body frame (a start site), nose along heading (body frame) */
+export function spawnAt(p: PlanetDef, spec: ShipSpec, d: Vector3, heading: Vector3): ShipState {
+  const s = landedAt(p, spec, d.clone(), heading.clone());
+  if (p.spin) leave(p, s, p.spin.q);
+  return s;
+}
+
 /**
  * a ship standing on the ground in the unit direction up, nose along heading, at rest on its gear.
  * up and heading in the fixed frame, and so is the result: it moves with the turning ground.
@@ -215,7 +226,8 @@ export function landedAt(p: PlanetDef, spec: ShipSpec, upDir: Vector3, heading: 
     engine: 0,
     throttle: 0,
     rcs: new Vector3(),
-    rcsOn: true,
+    // vehicles without manoeuvring thrusters steer with flaps and wheels only
+    rcsOn: spec.rcsAccel > 0,
     flaps: new Vector3(),
     rcsTurn: new Vector3(),
     altitude: spec.groundOffset - sag,
@@ -229,6 +241,7 @@ export function landedAt(p: PlanetDef, spec: ShipSpec, upDir: Vector3, heading: 
     lift: 0,
     fuel: spec.fuelMass,
     airShare: 0,
+    ...(spec.kind && spec.kind !== 'falke' ? { kind: spec.kind } : {}),
   };
 }
 
@@ -344,7 +357,12 @@ function stepIn(s: ShipState, c: Controls, p: PlanetDef, spec: ShipSpec, dt: num
 
   // ---------- mode changes ----------
   let req = c.request;
-  if (s.mode === 'landed' && !req && c.move.y > 0.1) req = 'hover';
+  const kind = spec.kind ?? 'falke';
+  // the car and the early plane only roll and fly (no hover); the balloon only rises and sinks
+  const rolls = kind === 'auto' || kind === 'flieger';
+  if (rolls && (req === 'hover' || req === 'full')) req = null;
+  if (kind === 'ballon' && (req === 'flight' || req === 'full')) req = null;
+  if (s.mode === 'landed' && !req && c.move.y > 0.1 && !rolls) req = 'hover';
   if (req && req !== s.mode) {
     const wasLanded = s.mode === 'landed';
     // from the ground, flight mode means rolling on the wheels
@@ -399,7 +417,23 @@ function stepIn(s: ShipState, c: Controls, p: PlanetDef, spec: ShipSpec, dt: num
   wB.copy(s.spin).applyQuaternion(qInv);
   shipUp.set(0, 1, 0).applyQuaternion(s.rot);
 
-  if (s.mode === 'hover') {
+  if (s.mode === 'hover' && spec.balloon) {
+    // the burner warms the air in the envelope: it lifts a little more or less than the weight and follows
+    // slowly; without input it holds the height. Sideways nothing pushes: the drag carries it with the wind.
+    const b = spec.balloon;
+    s.heading.applyAxisAngle(up, -c.turn.y * spec.maxRate.y * dt);
+    tangent(s.heading, up);
+    const vUp = s.vel.dot(up);
+    const want = clamp((c.move.y * b.climb - vUp) * 0.6, -b.lift, b.lift);
+    const buoy = s.buoy ?? 0;
+    s.buoy = buoy + clamp(want - buoy, -b.response * dt, b.response * dt);
+    // on the ground with no wish to rise it rests
+    if (s.gearContact.some(Boolean) && c.move.y <= 0) s.buoy = Math.min(s.buoy, -0.3);
+    thrust.copy(up).multiplyScalar(Math.max(0, -g.dot(up) + s.buoy));
+    s.engine = clamp(s.buoy / b.lift, 0, 1);
+    basisQuat(up, s.heading, qa);
+    attitudePD(s, spec, qa, ctrl);
+  } else if (s.mode === 'hover') {
     s.heading.applyAxisAngle(up, -c.turn.y * spec.maxRate.y * dt);
     tangent(s.heading, up);
     right.crossVectors(s.heading, up);
@@ -479,6 +513,14 @@ function stepIn(s: ShipState, c: Controls, p: PlanetDef, spec: ShipSpec, dt: num
     rcs = s.rcs.length();
     tb.set(0, e * dy, e * dz).add(s.rcs);
     thrust.copy(tb).applyQuaternion(s.rot);
+    if (kind === 'auto') {
+      // the wheels push, so only on the ground, and less towards the top speed in the direction of travel
+      if (!s.gearContact.some(Boolean)) thrust.set(0, 0, 0);
+      else if (spec.topSpeed) {
+        const v = s.vel.dot(thrust) / Math.max(1e-6, thrust.length());
+        thrust.multiplyScalar(clamp(1 - v / spec.topSpeed, 0, 1));
+      }
+    }
   }
   limitControl(ctrl, spec);
   // Holding a turn rate in the air takes flap deflection against the air's spin damping (10.12.2026, with the
@@ -516,7 +558,7 @@ function stepIn(s: ShipState, c: Controls, p: PlanetDef, spec: ShipSpec, dt: num
   const turnCost = (Math.abs(ctrl.x - surf.x) * I.x + Math.abs(ctrl.y - surf.y) * I.y + Math.abs(ctrl.z - surf.z) * I.z) / spec.rcsArm;
   s.control.copy(ctrl);
 
-  if (s.mode === 'hover') {
+  if (s.mode === 'hover' && !spec.balloon) {
     // the autopilot asks for a thrust; the engines turn towards it and give what lies along where they
     // point (plus a little sideways by steering their nozzles), the thrusters help with the rest
     tb.copy(thrust).applyQuaternion(qInv);
@@ -611,6 +653,7 @@ function stepIn(s: ShipState, c: Controls, p: PlanetDef, spec: ShipSpec, dt: num
     s.still += dt;
     if (s.still > 0.8) {
       s.asleep = true;
+      s.buoy = 0;
       s.vel.set(0, 0, 0);
       s.spin.set(0, 0, 0);
     }
@@ -702,7 +745,18 @@ function collide(s: ShipState, p: PlanetDef, spec: ShipSpec, ev: ShipEvent[], dt
   const rolling = s.mode === 'flight' || s.mode === 'full';
   const rollFriction = c.match ? spec.wheelBrake : spec.wheelRoll;
   fwdW.set(0, 0, 1).applyQuaternion(s.rot);
-  const steer = rolling ? (c.turn.y * spec.steerAngle) / (1 + s.vel.length() / 25) : 0;
+  let steer = rolling ? (c.turn.y * spec.steerAngle) / (1 + s.vel.length() / 25) : 0;
+  // the slow vehicles (11.12.2026): no sharper than a sideways pull of ~4 m/s², so the car does not throw
+  // itself over in a turn (bicycle model: a = v² tan(steer) / wheelbase)
+  if (steer !== 0 && spec.kind && spec.kind !== 'falke') {
+    let zMin = Infinity, zMax = -Infinity;
+    for (const g of spec.gearPoints) {
+      zMin = Math.min(zMin, g.z);
+      zMax = Math.max(zMax, g.z);
+    }
+    const v2 = s.vel.lengthSq();
+    if (v2 > 1) steer = Math.sign(steer) * Math.min(Math.abs(steer), Math.atan(((zMax - zMin) * 4) / v2));
+  }
   let gearTouch = 0, deepest = 0;
   const pointVel = () => vp.crossVectors(s.spin, arm).add(s.vel);
   const probe = (lp: Vector3) => {
@@ -747,11 +801,11 @@ function collide(s: ShipState, p: PlanetDef, spec: ShipSpec, ev: ShipEvent[], dt
     const vtl = vt.length();
     if (vtl > 1e-4) {
       if (rolling) {
-        // wheel direction on the ground; the nose wheel (the first leg) steers, to the right for +yaw
+        // wheel direction on the ground; the front wheels (the Falke's nose wheel) steer, to the right for +yaw
         roll.copy(fwdW).addScaledVector(n, -fwdW.dot(n));
         if (roll.lengthSq() > 1e-6) {
           roll.normalize();
-          if (i === 0 && steer !== 0) roll.applyAxisAngle(n, -steer);
+          if (lp.z > 0.5 && steer !== 0) roll.applyAxisAngle(n, -steer);
           const along = vt.dot(roll);
           side.copy(vt).addScaledVector(roll, -along);
           const sl = side.length();

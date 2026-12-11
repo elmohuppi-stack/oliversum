@@ -9,7 +9,7 @@ import { Vector3 } from 'three';
 import { runwayDistance } from '../physics/ground';
 import { newSpin, spinTo } from '../physics/spin';
 import { angDist, mix, normalize, randDir, rng, smooth, type Dir } from '../world/noise';
-import type { PlanetDef, Runway } from '../world/types';
+import type { Fields, PlanetDef, Runway } from '../world/types';
 import { ARCHETYPES, paramsOf, type Surface } from './archetypes';
 import type { ArchetypeId, BodyData, SystemData } from './data';
 import { addOrbitPos, addOrbitVel, orbitOf, type Orbit } from './kepler';
@@ -136,9 +136,11 @@ export function buildBody(b: BodyData, k: number, sunDir: Dir = toStarFrom(b.orb
   }
   const runway = b.base ? placeRunway(r, b.seaLevel, k, radius, pad, padHeight, b.spaceportTurn ?? -Math.PI / 4) : null;
   const blend = Math.max(40, 250 * k);
+  const fields = runway ? placeFields(pad, runway, radius) : null;
   const height = (d: Dir) => {
     let f = smooth(inner, outer, angDist(d, pad, radius));
     if (runway) f = Math.min(f, smooth(4, blend, runwayDistance(runway, radius, d)));
+    if (fields) f = Math.min(f, smooth(16, 45, angDist(d, fields.parking, radius)), smooth(16, 45, angDist(d, fields.balloon, radius)));
     return f === 0 ? padHeight : mix(padHeight, r.raw(d).h * k, f);
   };
   const atmosphere = b.atmosphere && {
@@ -165,6 +167,7 @@ export function buildBody(b: BodyData, k: number, sunDir: Dir = toStarFrom(b.orb
     refuel: b.base || !!b.station,
     station: !b.base && !!b.station,
     runway,
+    fields,
     height,
     color: (d, h, slope) => r.color(d, h / k, slope, angDist(d, pad, radius)),
     forest: r.forest ?? (() => -1),
@@ -238,6 +241,22 @@ export function buildSystem(data: SystemData): StarSystem {
   const sys: StarSystem = { scale: k, sun, bodies, data, unseen: new Set(bodies.filter((b) => b.def.hidden)) };
   setTime(sys, 0);
   return sys;
+}
+
+/**
+ * The parking lot and the balloon field (11.12.2026): on the other side of the pad from the runway, ~65 m out,
+ * one either side along it, so neither the buildings nor the strip are in the way. Levelled to the pad height.
+ */
+function placeFields(pad: Dir, rw: Runway, radius: number): Fields {
+  const p = new Vector3(pad.x, pad.y, pad.z), sd = new Vector3(rw.side.x, rw.side.y, rw.side.z), al = new Vector3(rw.along.x, rw.along.y, rw.along.z);
+  // the runway lies along +side from the pad; the fields go the other way
+  const toRw = new Vector3(rw.center.x, rw.center.y, rw.center.z).sub(p);
+  const away = toRw.dot(sd) > 0 ? -1 : 1;
+  const out = Math.min(65, radius * 0.15), apart = Math.min(28, radius * 0.07);
+  const at = (u: number) => p.clone().addScaledVector(sd, (away * out) / radius).addScaledVector(al, u / radius).normalize();
+  const toDir = (v: Vector3): Dir => ({ x: v.x, y: v.y, z: v.z });
+  const c = at(0);
+  return { parking: toDir(at(apart)), balloon: toDir(at(-apart)), along: toDir(al.clone().addScaledVector(c, -al.dot(c)).normalize()) };
 }
 
 /**

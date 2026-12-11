@@ -100,7 +100,7 @@ E = Enge, R = Reichweite, P = E × R. Stufe nach 1.2. „zu prüfen“ heißt: h
 | F3 | c = 3·10⁸ m/s (echt) | 1 | 5 | 5 | D | – | Funk, Sonnenwind | Frage 55 |
 | F4 | Sonne: gewöhnlicher Fusionsstern, ~3,5–4,5·10⁻⁴ M☉, 4 000–5 500 K, Jahr 3–7 d, Hill 43–78 R | 4 | 5 | 20 | B | F1, F2, Insolation | F6, F7, P2, alle Temperaturen | 5.12, blind mit eigenem Sternmodell; Hülle unter 5 000 K ±2× in L |
 | F5 | Energie der Sonne | 1 | 5 | 5 | B | F4 | – | **gelöst:** Fusion, keine Anomalie mehr (5.12) |
-| F6 | Spektrum: nahes UV arm, **XUV der Korona wie die Sonne** | 4 | 5 | 20 | **X** | F4 | L1, L4, B4 | Widerspruch zur Setzung „Stern UV-arm“ (5.12); braucht eine Begründung (schwache Korona) oder einen Kühler (L1) |
+| F6 | Spektrum: nahes UV arm, **XUV der Korona wie die Sonne** | 4 | 5 | 20 | **X** | F4 | L1, L4, B4 | Widerspruch zur Setzung „Stern UV-arm“ (5.12). **5.17 blind: keine schwache Korona möglich** (Konvektionshülle, alt 4–100× über dem Ziel) – bleibt: junge Luft, Kühler (L1) oder Magnetfeld |
 | F7 | Bahnen, Monde, Ringe bei G = 100× | 5 | 5 | 25 | **X** | F1, F4 | Existenz des Systems, Kiesel, Ringe | alles noch für G = 1000× gerechnet |
 | F8 | Systemalter: locker (Panspermie), Galaxis alt | 2 | 3 | 6 | D | – | F10, F11, L4 | Spieler, 11. Dezember 2026: Radon sammelt sich vor der O₂-Zeit |
 | F9 | Hauptgas: stabiles Radon (Anomalie) – oder Xenon (echt stabil)? | 5 | 5 | 25 | **X** | – | alles an der Luft | Blindprüfung Xenon gegen Radon läuft |
@@ -228,12 +228,12 @@ Sortiert nach Priorität, bei Gleichstand nach Reichweite. „Nächster Schritt�
 
 | Rang | ID | Thema | P | Stufe heute | Nächster Schritt |
 |---|---|---|---|---|---|
-| 1 | L9 (neu) | **Lebensdauer der Spurengase: CO₂ hält ~10⁵–10⁶ a, O₂ ~10⁵ a – Nachschub aus Vulkanismus** | 25 | B | 5.16 blind: stimmige Lösung – Kern mit Platinmetallen (61–68 %), Gesteinsschale 15–20 km, 25–45 ppm U; vulkanische Provinz im Meeresbecken (15–30 %, nass), trockenes altes Hochland (800 Mio a). **Engpass Kohlenstoff: die dichte Luft darf höchstens ~300 Mio a alt sein.** Entschieden: Provinz im Meeresbecken, Platinmetalle im Kern. **Ankunft der Luft:** Einschläge tragen eher ab; von innen tragen Kohlenstoff und Wasser, Xenon nur, wenn der Stern nie aktiv war – **ist der Stern radiativ ohne Korona (Widerspruch in 5.12)?** Blind prüfen |
+| 1 | L9 (neu) | **Lebensdauer der Spurengase: CO₂ hält ~10⁵–10⁶ a, O₂ ~10⁵ a – Nachschub aus Vulkanismus** | 25 | B | 5.16 blind: stimmige Lösung – Kern mit Platinmetallen (61–68 %), Gesteinsschale 15–20 km, 25–45 ppm U; vulkanische Provinz im Meeresbecken (15–30 %, nass), trockenes altes Hochland (800 Mio a). **Engpass Kohlenstoff: die dichte Luft darf höchstens ~300 Mio a alt sein.** Entschieden: Provinz im Meeresbecken, Platinmetalle im Kern. **Ankunft der Luft:** Einschläge tragen eher ab; von innen tragen Kohlenstoff und Wasser, Xenon nur, wenn der Stern nie aktiv war – Die Spur „radiativer Stern ohne Korona“ ist **blind widerlegt (5.17)**: Der Stern ist sonnenartig, alt 4–100× zu viel XUV. Xenon muss nach der aktiven Phase spät und langsam kommen, und die junge Luft (≲ 300 Mio a) wird wahrscheinlicher |
 | 1b | F9 + F10 | **Welches Hauptgas, und woher?** | 25 | X | Blindprüfung Xenon gegen Radon ausgewertet (5.13); dann Herkunft entscheiden (Setzung „von Anfang an“, Galaxis mit 10⁵× schweren Elementen, oder die Anomalie erzeugt das Gas) |
 | 2 | P2 | **Drehung: gebunden, 3:2 oder frei?** | 25 | B | 5.14: 3:2 tragbar (blind bestätigt); Entscheidung des Spielers; schnelle Drehung (0,5–4 h) an Eigenschwingung neu zu rechnen |
 | 3 | F7 | **Bahnen und Monde bei G = 100×** | 25 | X | das System neu auslegen (Abstände, Hill, Resonanzen), dann N-Körper-Rechnung |
 | 4 | L2 | **Gas im Code** | 25 | B | nach Rang 1 neu belegen (Stufe A) und in `sound.ts` bauen |
-| 5 | F6 | **XUV der Korona gegen „UV-arm“** | 25 | B | 5.16: Xenon braucht XUV/L ≲ 5·10⁻⁷ (~7× ruhiger als die Sonne); der Abstand bringt nur ×1,1–1,3. Begründung für einen so ruhigen Stern nötig |
+| 5 | F6 | **XUV der Korona gegen „UV-arm“** | 25 | B | 5.16: Xenon braucht XUV/L ≲ 5·10⁻⁷; **5.17 blind: kein Stern im Fenster ist so ruhig** – alt XUV 0,004–0,03 W/m² (4–100× zu viel), aktive Phase 5–300 Mio a mit 1–9 W/m². Auswege: junge Luft (≲ 300 Mio a, passt zum Kohlenstoff), mehr Kühlung, Magnetfeld |
 | 6 | L1 | **Halten des Hauptgases** | 20 | B | Oberschicht mit XUV und CO₂ als Kühler rechnen (für Xenon eng, für Radon locker) |
 | 7 | L8 | **Druck und Hydrat** | 20 | A/B | 5.17 (Messdaten): Hydrat bei 10 bar ab 291,5 K (Meerwasser ~290,3 K), 3 km tief ~293 K – kälteste Meeresoberfläche ≳ 290 K, Mittel ~300–320 K |
 | 8 | L3 | **Wetter und Höhe** | 20 | B | mit dem Gelände abgleichen: Frost ab ~150–200 m, Wolken ab ~120 m |
@@ -646,7 +646,7 @@ Erdmeer ≈ 2,7 km. Die Lebensdauer des O₂ bleibt kurz (25 Tsd. bis ~1 Mio a) 
 | 5·10⁻⁴ M☉ | 0,044 R☉ | 6 500 K | 0,9–4 Mrd a | 0,044 AU | 15 d | 131 R | 0,01 m | 10⁷–10⁹ a |
 
 - **Fenster: 3,5–4,5·10⁻⁴ M☉** – darunter ist der Hill-Radius zu klein, darüber lebt der Stern zu kurz und wird heiß (UV-reich). Ein K-Zwerg-artiger Stern, ~70–130 Sternradien entfernt.
-- **Überraschung:** Kleine Sterne sind bei G = 100× **heiß und radiativ**, keine roten Zwerge. Meine Skalierung (fest wie M-Zwerge) war dort zu einfach; die Größenordnung stimmte (Faktor ~1,5–2 in der Masse).
+- **Überraschung:** Kleine Sterne sind bei G = 100× **heiß**, keine roten Zwerge. *(Korrektur 5.17 Punkt 4: Sie sind nicht radiativ, sondern sonnenartig mit Konvektionshülle und Korona – G/K-artig.)* Meine Skalierung (fest wie M-Zwerge) war dort zu einfach; die Größenordnung stimmte (Faktor ~1,5–2 in der Masse).
 - **Die Sonnen-Anomalie entfällt:** Die Sonne braucht keine rätselhafte Energiequelle mehr (13.2 überholt).
 
 **2. Aber: Grünhafen wird gebunden.** Bei 3–7 Tagen Jahr dreht sich der Planet in 10⁴–10⁸ a synchron (ein Tag = ein Jahr), außer Q/k₂ ≳ 10⁶. Offen für Frage 61: Hält die dichte Luft (thermische Flut, wie bei der Venus) eine eigene Drehung?
@@ -969,8 +969,8 @@ Erdmeer ≈ 2,7 km. Die Lebensdauer des O₂ bleibt kurz (25 Tsd. bis ~1 Mio a) 
 
 - **Für Kohlenstoff und Wasser trägt der Weg.** Karbonat, Graphit und wasserhaltige Minerale (Serpentin, Ton) halten bis ~700–900 K. Sie werden erst frei, wenn die Provinz sie begräbt und aufheizt – das passt zur Provinz im Meeresbecken. Damit der Kern den Kohlenstoff nicht schluckt, muss das flüchtige Material **nach der Kernbildung** dazukommen (eine letzte, kalte Schicht).
 - **Für Xenon trägt er nicht.** Es gibt keine warme Form, in der 0,3 % des Silikats Xenon gebunden bleiben (Löslichkeit in Gestein bei so geringem Druck viel zu klein; Xenon-Eisen-Verbindungen erst bei > 100 GPa). Xenon gast in den ersten ~10 Mio a nach der Ankunft aus – **mitten in der aktiven Phase des Sterns**, die es in Mio a wegbläst (5.13).
-- **Spur, die alles verbinden könnte – zu prüfen:** 5.12 fand, dass die kleinen Sterne bei G = 100× **heiß und radiativ** sind. Sterne ohne äußere Konvektionszone haben keinen Konvektions-Dynamo und kaum eine Korona (wie A-Sterne, L_X/L ≲ 10⁻⁷). **5.12 hat das XUV aber wie bei einem K-Zwerg mit Korona angesetzt (L_X/L 10⁻⁶–10⁻⁵) – ein Widerspruch in 5.12 selbst.** Ist der Stern radiativ, dann (1) gibt es keine aktive Phase, Xenon darf früh ausgasen und bleiben; (2) ist das XUV von selbst so klein, wie 5.16 es verlangt (XUV/L ≲ 5·10⁻⁷); (3) ist auch der Sternwind schwach (weniger Ionen-Abtrag). **Dann trägt der Weg von innen ganz**, und die Luft wäre so alt wie der Planet nach seiner Ankunft. Der Kohlenstoff muss dann für die ganze Zeit reichen (1,5–4,7 % des Silikats bei 1 Mrd a), oder die Luft wird später durch die Vulkane erst dicht.
-- **Zu prüfen (blind):** Hat der Stern bei 3,5–4,5·10⁻⁴ M☉ und G = 100× eine äußere Konvektionszone, und wie stark ist dann seine Korona? Danach: Ausgasen von innen, Kohlenstoffvorrat, Wanderung.
+- **Spur, die alles verbinden könnte – *blind widerlegt (5.17 Punkt 4): der Stern hat eine Konvektionshülle und eine Korona; alt 4–100× zu viel XUV*:** 5.12 fand, dass die kleinen Sterne bei G = 100× **heiß und radiativ** sind. Sterne ohne äußere Konvektionszone haben keinen Konvektions-Dynamo und kaum eine Korona (wie A-Sterne, L_X/L ≲ 10⁻⁷). **5.12 hat das XUV aber wie bei einem K-Zwerg mit Korona angesetzt (L_X/L 10⁻⁶–10⁻⁵) – ein Widerspruch in 5.12 selbst.** Ist der Stern radiativ, dann (1) gibt es keine aktive Phase, Xenon darf früh ausgasen und bleiben; (2) ist das XUV von selbst so klein, wie 5.16 es verlangt (XUV/L ≲ 5·10⁻⁷); (3) ist auch der Sternwind schwach (weniger Ionen-Abtrag). **Dann trägt der Weg von innen ganz**, und die Luft wäre so alt wie der Planet nach seiner Ankunft. Der Kohlenstoff muss dann für die ganze Zeit reichen (1,5–4,7 % des Silikats bei 1 Mrd a), oder die Luft wird später durch die Vulkane erst dicht.
+- **Blind geprüft (5.17 Punkt 4):** Ja, eine Konvektionszone wie bei der Sonne; aktive Phase 5–300 Mio a, danach XUV 4–100× über dem Ziel. Offen: Ausgasen von innen (spät und langsam), Kohlenstoffvorrat, Wanderung.
 
 ### 5.17 Nachprüfungen alter Zahlen – 11. Dezember 2026
 
@@ -1005,3 +1005,37 @@ Auf Wunsch des Spielers prüfen weitere Blind-Agenten wichtige ältere Zahlen na
 - **Ionenverlust von Xenon:** Photoionisation über der Exobase und Abtransport durch Sternwind und Ionosphärenfeld (Mars 0,4–0,7 V, Venus ~10 V; Xe⁺ braucht nur ~0,3 eV): **0,2–10× das Budget** – bei hohem XUV zu viel. Dazu heißer Sauerstoff (10²¹–5·10²³/s, sehr unsicher). Hängt am Stern (Prüfung läuft).
 - **Neu: Wasser als O₂-Quelle.** Kommt der Sauerstoff aus Fotosynthese (aus Wasser) und entweicht O ins All, verbraucht das das Meer in **0,4–1,2 Mrd a**, obwohl das Meer selbst nicht entweicht. Bezahlt stattdessen CO₂ den Sauerstoff, wächst der Kohlenstoffbedarf (5.16). **Einer der beiden Vorräte zahlt immer.**
 - CO₂-Nachschub 3–30× irdischer Vulkanismus je Fläche; über 1 Mrd a 1,4–12 % der Planetenmasse als CO₂. Passt zu 5.16.
+
+**3. Klima unter 10 bar Xenon – drittes Modell, Linie für Linie (Prüfstufe B).** HITRAN-Linien für H₂O und CO₂, MT_CKD-Kontinuum, CIA, gemessene Brechzahl von Xenon, Zwei-Strom-Kurzwelle; an der Erde geeicht (OLR 272 W/m², 2×CO₂ 4,0 W/m², Runaway-Plateau 284–287 W/m²). Gegenprobe mit vollem Strahlungs-Konvektions-Modell.
+
+| Oberfläche (K), RH 0,5, ohne Wolken-Langwelle | A 0,45 | 0,50 | 0,55 | 0,60 |
+|---|---|---|---|---|
+| 0,1 % CO₂ | 315 | 300 | 287 | < 280 |
+| 1 % CO₂ | 350 | 323 | 302 | 284 |
+| 5 % CO₂ | 373 | 356 | 333 | 306 |
+
+- **Der CO₂-Hebel ist viel stärker als beide früheren Schätzungen:** 0,1 → 5 % gibt **+45 bis +65 K** (am ehesten +55 K), nicht +9–15 (5.16) oder +20–30 K (5.15). Grund: Bei 0,5 bar CO₂, verbreitert durch 10 bar, werden die schwachen CO₂-Banden im Fenster 760–1 150 cm⁻¹ undurchsichtig (~55 W/m²); das Fenster ist der Hauptkühlweg der trockenen Xenon-Luft. Die irdische log-Formel unterschätzt das, und die Rückkopplung sinkt mit mehr CO₂.
+- **Klare Albedo ~0,26 ± 0,03** (Rayleigh-Tiefe 1,23 bei 550 nm, 5,5× Luft je Atom). Die Luft schluckt 105–150 W/m² im nahen Infrarot.
+- **Runaway erst ab ~330 ± 25 W/m²** absorbiert (A < 0,40–0,44): Das schwere Gas hebt die Schwelle als Überschießen um 45–60 W/m²; zurück erst unter ~280 W/m² (Hysterese). Bisher 0,48–0,49.
+- **Für 305–320 K:** A ≈ 0,47 + 0,035·log₂(CO₂/0,1 %) ± 0,04 (mit irdischer Wolken-Langwelle +0,035). Plausibel für eine langsam drehende Meereswelt sind A 0,45–0,58 → **0,1–1 % CO₂ bevorzugt**; 3–5 % brauchen A 0,58–0,64, am Rand.
+- **Kontrast nur 2–5 K** (Luft umrundet den Planeten in Stunden, Strahlungszeit ~4 Wochen); die kälteste Meeresfläche ist bei jedem Mittel ≥ 305 K leicht warm genug.
+- Troposphäre nur ~2–2,5 km dick, trocken 61 K/km, feucht 35–40 K/km: Gelände einige hundert Meter hoch ist schon zehn Grad kälter.
+- Der Hinweis des Prüfers, Wasser entweiche (Jeans-Parameter am Boden ~4,5), zählt nicht: Entweichen geschieht an der Exobase, und Wasser ist an der Tropopause gefangen (Punkt 2: Meer ≥ 10¹⁰ a).
+
+**Folge:** Der Widerspruch zwischen 5.15 und 5.16 ist entschieden – **CO₂ ist ein starker Hebel.** Oben will die Oberschicht viel CO₂ (5.16: ≳ 1–5 %), unten verträgt das Klima bei plausibler Albedo nur ~0,1–1 %. Bei ~1 % treffen sich beide knapp (A ≈ 0,53–0,57); mehr CO₂ braucht hellere Wolken oder einen weiteren Bahnabstand.
+
+**4. Der Stern: Hülle, Korona, XUV, Wind (blind, Prüfstufe B).** Eigenes Sternmodell (Saha-Zustandsgleichung, analytische Opazitäten, pp + CNO, Mischungsweg α 1,8), an der Sonne und an 0,5/1,5 M☉ geeicht; Stand ZAMS. **Genaue Gleichwertigkeit:** Ein Stern der Masse M bei G = 100× hat dieselben T-, ρ- und P-Verläufe wie ein gewöhnlicher Stern von **1000 M** mit einem Zehntel der Opazität und der Kernraten – Radius ÷10, Leuchtkraft ÷100, gleiche Temperatur, **alle Uhren 10× schneller**.
+
+| Masse | Radius | L | T_eff | entspricht | Konvektionshülle | Umwälzzeit |
+|---|---|---|---|---|---|---|
+| 3,5·10⁻⁴ M☉ | 22 000 km | 3,4·10⁻⁴ L☉ | ~4 400 K | K4–K5 V | äußere ~23 % des Radius, 4–8 % der Masse | 1,5–3 d |
+| 4·10⁻⁴ M☉ | 23 600 km | 7,4·10⁻⁴ L☉ | ~5 200 K | K0–G9 V | ~21 %, 3–5 % | 1–2 d |
+| 4,5·10⁻⁴ M☉ | 25 500 km | 1,5·10⁻³ L☉ | ~5 900 K | G0–F9 V | ~18 %, 1,5–3 % | 0,6–1,3 d |
+
+- **5.12 war hier falsch:** Die Sterne im Fenster sind **nicht radiativ**, sondern sonnenartig – strahlender Kern, konvektive Hülle, also Dynamo und Korona. Erst ab ~6,5·10⁻⁴ M☉ (A-artig, > 8 000 K) wird die Hülle strahlend; der wäre 15× heller und lebte nur ~0,6 Mrd a. **Die Spur aus 5.16 (radiativer Stern ohne Korona) ist damit tot.** (Fluchtgeschwindigkeit 650–685 km/s wie bei der Sonne, Lebensdauer ~10 / 5 / 3 Mrd a.)
+- **Aktive Phase:** jung gesättigt, XUV am Planeten **1–9 W/m²** (1 000–30 000× das Ziel) für **5–300 Mio a** (5–30 Mio a, wenn auch Korona und Wind die zehnfach schnelleren Uhren haben).
+- **Alt (Rossby ≈ 2, wie die Sonne):** XUV **0,004–0,03 W/m²**, das sind **4–100× über dem Ziel** (≲ 0,3–1·10⁻³ W/m²). Kein Drehzustand erreicht das Ziel; es läge unter dem niedrigsten Röntgenfluss aller echten kühlen Sterne. Am ruhigsten: 3,5·10⁻⁴ M☉ auf 7 d (alt 0,002–0,004 W/m², noch 2–13× zu viel). Viele schwere Elemente (r-Prozess) machen die Hülle eher tiefer und aktiver.
+- **Wind:** alt 2–6× der Staudruck der Sonne an der Erde, jung 200–600×. Die Abtragsraten des Prüfers gelten für ein venusgroßes Hindernis; für Grünhafen gilt die planetengenaue Schätzung aus Punkt 2 (Xenon-Ionenverlust 0,2–10× Budget, das hohe Ende bei hohem XUV).
+- **Vertrauen:** ~85–90 %, dass der Stern eine Konvektionshülle hat und nicht XUV-ruhig ist. Größte Unsicherheit: ob Korona und Wind unter G×100 genauso skalieren wie das Innere (bestimmt die Dauer der aktiven Phase auf ×10, nimmt den Dynamo aber nicht weg).
+
+**Folge (eigene Einschätzung, Stufe C):** Eine Xenon-Luft kann **nicht** über Milliarden Jahre ruhig liegen. Mit dem alten Stern ist das XUV 4–100× über dem, was eine Exobase ≲ 235–290 K erlaubt; ohne stärkeren Kühler verliert die Luft über Mrd a viel oder alles. Drei Auswege, die sich nicht ausschließen: (a) **Die dichte Luft ist jung** (≲ 300 Mio a) – das verlangt der Kohlenstoff ohnehin (5.16), und dann zählt die Gesamtmenge, nicht die Dauer: Das Budget war 10 % in 1–3 Mrd a; bei 4× davon gehen in 300 Mio a ~4–12 % des Xenons, bei ≳ 30× alles. (b) **Mehr Kühlung oben** (mehr CO₂ – stößt unten an das Klima, Punkt 3). (c) **Ein Magnetfeld** aus dem großen Metallkern könnte den Ionenabtrag mindern (ungeprüft). Die aktive Phase muss vorbei sein, bevor das Xenon kommt; damit ist der Weg von innen für Xenon nur tragfähig, wenn das Xenon spät und langsam ausgast (z. B. aus Hydrat oder Eis, das erst die Provinz aufschmilzt).

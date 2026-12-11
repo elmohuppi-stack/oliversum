@@ -3,6 +3,13 @@ import type { Dir } from './noise';
 export type RGB = [number, number, number];
 
 /** a straight runway on the surface, flat at the pad height */
+/** the parking lot and the balloon field: unit directions of their middles, and their along heading */
+export interface Fields {
+  parking: Dir;
+  balloon: Dir;
+  along: Dir;
+}
+
 export interface Runway {
   /** unit direction of its middle, and unit tangents there along it and across it */
   center: Dir;
@@ -103,6 +110,8 @@ export interface PlanetDef {
   station: boolean;
   /** runway next to the base, or null */
   runway: Runway | null;
+  /** the parking lot and the balloon field beside the base (11.12.2026), with the heading of their rows */
+  fields?: Fields | null;
   /** terrain height over the base radius in the unit direction d */
   height(d: Dir): number;
   /** surface colour, linear 0..1 sRGB components */

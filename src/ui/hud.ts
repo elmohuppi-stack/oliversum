@@ -235,7 +235,11 @@ export class Hud {
     const up = pos.clone().normalize();
     const vUp = (ground ?? vel).dot(up);
     const vH = Math.sqrt(Math.max(0, speed * speed - vUp * vUp));
-    this.mode.textContent = foot ? foot.mode : MODE_NAME[s.mode];
+    // the slow vehicles have their own words: the car drives, the balloon makes a "Fahrt" as balloonists say
+    const slow = spec.kind === 'auto' ? (s.mode === 'landed' ? 'Steht' : 'Fährt')
+      : spec.kind === 'ballon' ? (s.mode === 'landed' ? 'Am Boden' : 'Fahrt')
+      : spec.kind === 'flieger' ? (s.mode === 'landed' ? 'Steht' : s.touching ? 'Rollt' : 'Flug') : null;
+    this.mode.textContent = foot ? foot.mode : slow ?? MODE_NAME[s.mode];
     // one hint per line in the fold-out box
     this.keys.textContent = hint.split(' · ').join('\n');
     const airAlt = Math.max(0, foot ? foot.altitude : s.altitude - spec.groundOffset);
@@ -281,13 +285,16 @@ export class Hud {
       return;
     }
     const maxA = (s.mode === 'flight' ? spec.mainAccel : spec.hoverAccel) * lightness(spec, s.fuel);
-    this.thrust.style.width = `${Math.min(100, (s.thrust.length() / maxA) * 100)}%`;
+    // the balloon has no engine to push: the bar shows its burner
+    this.thrust.style.width = `${Math.min(100, (maxA > 0 ? s.thrust.length() / maxA : s.engine) * 100)}%`;
     const pushing = s.thrust.lengthSq() > 0.01;
-    this.air.textContent = pushing ? (s.airShare > 0.995 ? '· Luft' : s.airShare > 0.005 ? `· Luft ${Math.round(s.airShare * 100)} %` : '· Rakete') : '';
+    this.air.textContent = spec.kind && spec.kind !== 'falke' ? '' : pushing ? (s.airShare > 0.995 ? '· Luft' : s.airShare > 0.005 ? `· Luft ${Math.round(s.airShare * 100)} %` : '· Rakete') : '';
     const share = s.fuel / spec.fuelMass;
     this.fuelBar.style.width = `${Math.max(0, Math.min(100, share * 100))}%`;
     this.fuelBar.parentElement!.classList.toggle('low', share < 0.15);
-    this.fuelK.textContent = `Treibstoff · Δv ${deltaV(spec, s.fuel).toFixed(0)} m/s`;
+    // the slow vehicles use so little that a delta-v means nothing; what drives them is open (at 1 % O₂ nothing
+    // burns in the open air, weltenbau Frage 62)
+    this.fuelK.textContent = spec.kind && spec.kind !== 'falke' ? 'Vorrat · reicht lange' : `Treibstoff · Δv ${deltaV(spec, s.fuel).toFixed(0)} m/s`;
     if (this.hull.length !== HULL_MAX) console.warn('HUD hull segments do not match HULL_MAX');
   }
 }

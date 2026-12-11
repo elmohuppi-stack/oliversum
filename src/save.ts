@@ -7,6 +7,7 @@ import { Quaternion, Vector3 } from 'three';
 import { ASTRONAUT } from './astro/astronaut';
 import type { Spin } from './physics/spin';
 import type { FlyMode, ShipState } from './ship/flight';
+import type { VehicleKind } from './ship/spec';
 import { checkSystemData } from './systems/active';
 import type { SystemData } from './systems/data';
 import { SIZE_SCALE, type PlanetSize } from './systems/standard';
@@ -75,6 +76,8 @@ export interface SavedShipState {
   throttle?: number;
   /** kg; saves from before the fuel have a full tank */
   fuel?: number;
+  /** since 0.7 (11.12.2026): the slow vehicles; missing means the Falke */
+  kind?: VehicleKind;
 }
 
 /** an astronaut aboard: name and the jetpack delta-v he takes along when he gets out, m/s */
@@ -125,6 +128,7 @@ const q4 = (q: Quaternion): Q4 => [q.x, q.y, q.z, q.w];
 const shipState = (s: ShipState): SavedShipState => ({
   pos: v3(s.pos), vel: v3(s.vel), rot: q4(s.rot), spin: v3(s.spin), heading: v3(s.heading),
   mode: s.mode, gearDown: s.gearDown, hull: s.hull, nacelle: s.nacelle, rcsOn: s.rcsOn, throttle: s.throttle, fuel: s.fuel,
+  ...(s.kind ? { kind: s.kind } : {}),
 });
 
 /** what the game passes in to save */
@@ -211,6 +215,7 @@ export function restoreShip(g: SaveGame, s: ShipState, spin: Spin | null = null,
   s.rcsOn = w.rcsOn !== false;
   s.throttle = s.mode === 'flight' && typeof w.throttle === 'number' ? Math.max(-1, Math.min(1, w.throttle)) : 0;
   if (typeof w.fuel === 'number' && Number.isFinite(w.fuel)) s.fuel = Math.max(0, w.fuel);
+  if (w.kind && KINDS.includes(w.kind)) s.kind = w.kind;
   // let the physics settle it again, also a landed ship
   s.asleep = false;
   s.gearContact.fill(false);
@@ -219,6 +224,9 @@ export function restoreShip(g: SaveGame, s: ShipState, spin: Spin | null = null,
 }
 
 const MODES = ['landed', 'hover', 'flight', 'full'];
+const KINDS: VehicleKind[] = ['falke', 'auto', 'ballon', 'flieger'];
+/** the kind of a saved ship (missing or unknown: the Falke) */
+export const kindOf = (w: SavedShipState | undefined): VehicleKind => (w?.kind && KINDS.includes(w.kind) ? w.kind : 'falke');
 const isNum = (x: unknown): x is number => typeof x === 'number' && Number.isFinite(x);
 const isVec = (x: unknown, n: number) => Array.isArray(x) && x.length === n && x.every(isNum);
 const okShip = (w: SavedShipState | undefined): w is SavedShipState =>

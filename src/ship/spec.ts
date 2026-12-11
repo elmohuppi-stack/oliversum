@@ -5,7 +5,18 @@ import { Vector3 } from 'three';
 import type { Box } from '../physics/rigid';
 import type { AeroSpec } from './aero';
 
+/** what a vehicle is: the Falke flies and hovers; the car only rolls; the balloon rises on warm air and drifts
+ *  with the wind; the early plane rolls and flies on its wings, no hover (plan 5, the slow time) */
+export type VehicleKind = 'falke' | 'auto' | 'ballon' | 'flieger';
+
 export interface ShipSpec {
+  /** the kind of vehicle; missing: the Falke */
+  kind?: VehicleKind;
+  /** car: the engine pushes less and less towards this speed over the ground, m/s */
+  topSpeed?: number;
+  /** balloon: climb or sink rate at full input, m/s, and the most the warm air lifts beyond (or below) the
+   *  weight, m/s² */
+  balloon?: { climb: number; lift: number; response: number };
   /** seats for astronauts; 0: a probe */
   seats: number;
   /** only flies with an astronaut aboard (a probe flies without) */
@@ -186,3 +197,146 @@ export const FALKE: ShipSpec = {
     spread: 0.3,
   },
 };
+
+// ---------- the slow time: first test versions (11.12.2026, wish of the player: "for testing and a taste of what the
+// game is to become"). Plain numbers, not yet measured against the world (plan 5). ----------
+
+const noSwivel = { pivot: new Vector3(), hullPoints: [] as Vector3[], boxes: [] as Box[], spread: 0 };
+/** fuel that never matters (first test versions); what drives them is open: at 1 % O₂ nothing burns in the open
+ *  air, so a motor or a burner needs its own oxygen or another way (weltenbau Frage 62) */
+const thrifty = { fuelMass: 40, isp: 1e6, ispAir: 1e6 };
+
+/** a rough, robust car: four wheels, simple and sturdy, about 3.8 × 1.9 × 1.7 m */
+export const AUTO: ShipSpec = {
+  kind: 'auto',
+  name: 'Rumpler',
+  seats: 2,
+  needsPilot: true,
+  dryMass: 1100,
+  ...thrifty,
+  hoverAccel: 0, hoverSpeed: 0, climbSpeed: 0, hoverGain: 1, maxTilt: 0, thrustVectoring: 0,
+  mainAccel: 3.2,
+  topSpeed: 16,
+  rcsAccel: 0,
+  rcsArm: 1,
+  inertia: new Vector3(1.4, 1.5, 0.6),
+  // it cannot turn itself; the steered front wheels do that
+  controlAccel: new Vector3(0.02, 0.02, 0.02),
+  maxRate: new Vector3(1, 1, 1),
+  attitudeKp: 0, attitudeKd: 0,
+  gearAltitude: 1e9,
+  groundOffset: 0.95,
+  gearSpring: 30, gearDamping: 5, gearTravel: 0.35, gearFriction: 1.0,
+  hullBounce: 0.2, hullFriction: 0.6,
+  // robust: bumps and a roll down a slope are fine
+  safeGearSpeed: 9, safeHullSpeed: 7,
+  destroySpeed: 25,
+  waterHitSpeed: 10, waterDestroySpeed: 30, waterDrag: 2, waterDragQuad: 0.05,
+  landSpeed: 0.5,
+  gearPoints: [new Vector3(0.85, -0.95, 1.3), new Vector3(-0.85, -0.95, 1.3), new Vector3(0.85, -0.95, -1.2), new Vector3(-0.85, -0.95, -1.2)],
+  hullPoints: [
+    new Vector3(0.95, -0.3, 1.9), new Vector3(-0.95, -0.3, 1.9), new Vector3(0.95, -0.3, -1.9), new Vector3(-0.95, -0.3, -1.9),
+    new Vector3(0.9, 0.75, 0.6), new Vector3(-0.9, 0.75, 0.6), new Vector3(0.9, 0.75, -1.6), new Vector3(-0.9, 0.75, -1.6),
+  ],
+  boxes: [{ center: new Vector3(0, 0.15, 0), half: new Vector3(0.95, 0.6, 1.9) }],
+  swivel: noSwivel,
+  aero: { k: 0.0025, liftSlope: 0, stall: 0.3, dragFront: 0.45, dragBelly: 1.0, dragSide: 0.9, induced: 0, weathervane: 0, damping: 0.3 },
+  flapAccel: new Vector3(0, 0, 0),
+  wheelRoll: 0.02,
+  wheelBrake: 0.8,
+  steerAngle: 0.55,
+};
+
+/** a hot-air balloon with a basket for two: the burner lifts it, the wind carries it */
+export const BALLON: ShipSpec = {
+  kind: 'ballon',
+  name: 'Ballon',
+  seats: 2,
+  needsPilot: true,
+  dryMass: 550,
+  ...thrifty,
+  hoverAccel: 0, hoverSpeed: 0, climbSpeed: 3, hoverGain: 0.5, maxTilt: 0, thrustVectoring: 0,
+  balloon: { climb: 3, lift: 1.2, response: 0.5 },
+  mainAccel: 0,
+  rcsAccel: 0,
+  rcsArm: 1,
+  inertia: new Vector3(25, 20, 25),
+  // the basket hangs below the envelope: it rights itself, and a little turning fan turns it slowly
+  controlAccel: new Vector3(0.6, 0.15, 0.6),
+  maxRate: new Vector3(0.3, 0.25, 0.3),
+  attitudeKp: 1.2, attitudeKd: 1.6,
+  gearAltitude: 1e9,
+  groundOffset: 0.6,
+  gearSpring: 30, gearDamping: 6, gearTravel: 0.3, gearFriction: 0.9,
+  hullBounce: 0.1, hullFriction: 0.7,
+  safeGearSpeed: 5, safeHullSpeed: 4,
+  destroySpeed: 18,
+  waterHitSpeed: 6, waterDestroySpeed: 20, waterDrag: 2, waterDragQuad: 0.05,
+  landSpeed: 1.2,
+  gearPoints: [new Vector3(0.65, -0.6, 0.65), new Vector3(-0.65, -0.6, 0.65), new Vector3(0.65, -0.6, -0.65), new Vector3(-0.65, -0.6, -0.65)],
+  hullPoints: [
+    new Vector3(0.7, 0.6, 0.7), new Vector3(-0.7, 0.6, 0.7), new Vector3(0.7, 0.6, -0.7), new Vector3(-0.7, 0.6, -0.7),
+    new Vector3(0, 18.5, 0), new Vector3(7.5, 11, 0), new Vector3(-7.5, 11, 0), new Vector3(0, 11, 7.5), new Vector3(0, 11, -7.5),
+  ],
+  boxes: [
+    { center: new Vector3(0, 0, 0), half: new Vector3(0.7, 0.6, 0.7) },
+    { center: new Vector3(0, 11, 0), half: new Vector3(6.5, 7, 6.5) },
+  ],
+  swivel: noSwivel,
+  // a big round envelope: the same drag from every side, no lift; it drifts with the wind within seconds
+  aero: { k: 0.3, liftSlope: 0, stall: 0.3, dragFront: 0.5, dragBelly: 0.5, dragSide: 0.5, induced: 0, weathervane: 0, damping: 0.05 },
+  flapAccel: new Vector3(0, 0, 0),
+  wheelRoll: 0.5,
+  wheelBrake: 0.9,
+  steerAngle: 0,
+};
+
+/** an early plane in the look of the first flying machines: two wings, a canard in front, two pusher
+ *  propellers behind, slow and touchy, no hover; it needs the runway */
+export const FLIEGER: ShipSpec = {
+  kind: 'flieger',
+  name: 'Libelle',
+  seats: 1,
+  needsPilot: true,
+  dryMass: 380,
+  ...thrifty,
+  hoverAccel: 0, hoverSpeed: 0, climbSpeed: 0, hoverGain: 1, maxTilt: 0, thrustVectoring: 0,
+  mainAccel: 3.6,
+  rcsAccel: 0,
+  rcsArm: 1,
+  inertia: new Vector3(3, 6, 4),
+  // without air nothing steers it; in the air the flaps (wing warping, canard, rudder) do
+  controlAccel: new Vector3(0.1, 0.1, 0.1),
+  maxRate: new Vector3(0.7, 0.5, 1.0),
+  attitudeKp: 0, attitudeKd: 0,
+  gearAltitude: 1e9,
+  groundOffset: 1.25,
+  gearSpring: 25, gearDamping: 4, gearTravel: 0.35, gearFriction: 0.8,
+  hullBounce: 0.15, hullFriction: 0.5,
+  safeGearSpeed: 4.5, safeHullSpeed: 3,
+  destroySpeed: 16,
+  waterHitSpeed: 6, waterDestroySpeed: 20, waterDrag: 2, waterDragQuad: 0.05,
+  landSpeed: 1,
+  gearPoints: [new Vector3(0, -1.25, 1.8), new Vector3(1.3, -1.25, -0.5), new Vector3(-1.3, -1.25, -0.5)],
+  hullPoints: [
+    new Vector3(0, -0.2, 3.6), new Vector3(0, 0.3, -3.2),
+    new Vector3(6, 0.9, -0.3), new Vector3(-6, 0.9, -0.3), new Vector3(6, -0.6, -0.3), new Vector3(-6, -0.6, -0.3),
+    new Vector3(0, 1.0, 0), new Vector3(0, -0.8, 0),
+  ],
+  boxes: [
+    { center: new Vector3(0, 0.15, -0.2), half: new Vector3(6, 0.85, 0.9) },
+    { center: new Vector3(0, 0, 2.3), half: new Vector3(1.5, 0.3, 1.2) },
+    { center: new Vector3(0, 0.3, -2.8), half: new Vector3(0.6, 0.8, 0.5) },
+  ],
+  swivel: noSwivel,
+  // lift 9.8 m/s² at about 25 m/s and 6° in the dense air of Grünhafen; stall at 16° (about 14 m/s)
+  aero: { k: 0.045, liftSlope: 5, stall: 0.28, incidence: 0.1, dragFront: 0.06, dragBelly: 1.2, dragSide: 0.6, induced: 0.05, weathervane: 0.6, damping: 0.45 },
+  flapAccel: new Vector3(0.08, 0.05, 0.12),
+  wheelRoll: 0.03,
+  wheelBrake: 0.5,
+  steerAngle: 0.4,
+};
+
+export const VEHICLES: Record<VehicleKind, ShipSpec> = { falke: FALKE, auto: AUTO, ballon: BALLON, flieger: FLIEGER };
+/** the spec of a kind (missing: the Falke) */
+export const specOf = (kind?: VehicleKind): ShipSpec => VEHICLES[kind ?? 'falke'];

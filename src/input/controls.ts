@@ -1,6 +1,7 @@
 // Turns pressed keys and the mouse stick into ship controls, depending on the ship's mode.
 import { clamp } from '../world/noise';
 import type { Controls, FlyMode, Mode } from '../ship/flight';
+import type { VehicleKind } from '../ship/spec';
 import type { Action, Bindings } from './bindings';
 
 export interface Stick {
@@ -92,9 +93,17 @@ export function modeRequest(mode: Mode, toggleFlight: boolean, toggleFull: boole
 }
 
 /** short key hint for the HUD */
-export function hintFor(mode: Mode, b: Bindings, mouse: boolean, name: (code: string) => string): string {
+export function hintFor(mode: Mode, b: Bindings, mouse: boolean, name: (code: string) => string, kind: VehicleKind = 'falke'): string {
   const n = (a: Action) => name(b[a]);
   const pair = (a: Action, z: Action) => `${n(a)}/${n(z)}`;
+  // the slow vehicles (11.12.2026): only the keys they use
+  const out = `${n('cameraMode')} Kamera · ${n('map')} Karte · ${n('board')} aussteigen`;
+  if (kind === 'auto')
+    return `${pair('fThrust', 'fReverse')} Gas mehr/weniger · ${n('throttleCut')} Gas weg · ${pair('fYawLeft', 'fYawRight')} lenken · ${n('brake')} bremsen · ${out}`;
+  if (kind === 'flieger')
+    return `${pair('fThrust', 'fReverse')} Motor · ${n('throttleFull')} voll · ${n('throttleCut')} aus · ${pair('fPitchDown', 'fPitchUp')} nicken · ${pair('fYawLeft', 'fYawRight')} Seitenruder/lenken · ${pair('fRollLeft', 'fRollRight')} rollen · ${n('brake')} bremsen · ${out}`;
+  if (kind === 'ballon')
+    return `${pair('hUp', 'hDown')} Brenner: steigen/sinken · ohne Taste Höhe halten · ${pair('hTurnLeft', 'hTurnRight')} Korb drehen · der Wind trägt dich · ${out}`;
   const nav = `${n('target')} Ziel · ${n('autopilot')} Autopilot (ohne Ziel in der Luft: Kurs halten) · ${n('matchTarget')} Abgleich · ${n('warpDown')} ${n('warpUp')} Zeit · ${n('map')} Karte (Klick auf die Bahn, dann „erstellen“: Manöver) · ${n('alignNode')} aufs Manöver ausrichten · ${n('cameraMode')} Kamera`;
   const general = `${n('toggleFlight')} ${mode === 'flight' ? 'Schweben' : mode === 'landed' ? 'Abheben' : 'Flug'} · ${n('toggleFull')} Ganzkontrolle · ${n('brake')} bremsen · ${n('board')} aussteigen (im All) · ${nav}`;
   if (mode === 'landed') return `${n('hUp')} senkrecht abheben · ${n('toggleFlight')} rollen · ${n('toggleFull')} Ganzkontrolle · ${n('target')} Ziel · ${n('warpDown')} ${n('warpUp')} Zeit · ${n('map')} Karte · ${n('board')} aussteigen`;

@@ -1,8 +1,8 @@
 // Things on the surface: sea or lava, trees, rocks, ice needles, the base and landing beacons.
 // Original designs, all primitives. k is the size of the world (1 = "Groß"); the things keep their real size.
 import {
-  BoxGeometry, BufferGeometry, Color, Float32BufferAttribute, ConeGeometry, CylinderGeometry, DodecahedronGeometry, Group, InstancedMesh, Mesh, MeshBasicMaterial,
-  MeshStandardMaterial, Object3D, SphereGeometry, TorusGeometry, Vector3,
+  BoxGeometry, BufferGeometry, Color, DoubleSide, Float32BufferAttribute, ConeGeometry, CylinderGeometry, DodecahedronGeometry, Group, InstancedMesh, Mesh, MeshBasicMaterial,
+  Matrix4, MeshStandardMaterial, Object3D, SphereGeometry, TorusGeometry, Vector3,
 } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { glossy } from '../view/gloss';
@@ -30,8 +30,10 @@ function near(p: PlanetDef, c: Dir, maxDist: number, rr: Rng): Dir {
   return normalize(c.x + t1.x * u + t2.x * v, c.y + t1.y * u + t2.y * v, c.z + t1.z * u + t2.z * v);
 }
 
-/** keeps trees and rocks off the runway and its edges */
-const onRunway = (p: PlanetDef, d: Dir, margin: number) => p.runway !== null && runwayDistance(p.runway, p.radius, d) < margin;
+/** keeps trees and rocks off the runway and its edges, and off the parking lot and the balloon field */
+const onRunway = (p: PlanetDef, d: Dir, margin: number) =>
+  (p.runway !== null && runwayDistance(p.runway, p.radius, d) < margin) ||
+  (!!p.fields && Math.min(angDist(d, p.fields.parking, p.radius), angDist(d, p.fields.balloon, p.radius)) < margin);
 
 /** height difference over 2 m in two directions: about the slope (1 ≈ 27°) */
 function roughness(p: PlanetDef, d: Dir): number {
@@ -233,6 +235,81 @@ export function runway(p: PlanetDef): Group {
     }
   }
   return g;
+}
+
+/** a group standing on the surface at d with its +Z along the tangent `along` */
+function standAt(obj: Object3D, p: PlanetDef, d: Dir, along: Dir, lift = 0) {
+  const up = new Vector3(d.x, d.y, d.z);
+  const z = new Vector3(along.x, along.y, along.z);
+  z.addScaledVector(up, -z.dot(up)).normalize();
+  const x = up.clone().cross(z);
+  obj.quaternion.setFromRotationMatrix(new Matrix4().makeBasis(x, up, z));
+  const R = p.radius + p.height(d) + lift;
+  obj.position.copy(up).multiplyScalar(R);
+}
+
+/**
+ * The parking lot and the balloon field beside the base (11.12.2026, first test versions): a gravel lot with
+ * painted bays and a hut, and a round meadow with a ring, a windsock and a stack of sandbags.
+ */
+export function fields(p: PlanetDef): { group: Group; update(t: number): void } {
+  const f = p.fields!;
+  const g = new Group();
+  const add = (parent: Group, m: Mesh) => { m.castShadow = true; m.receiveShadow = true; parent.add(m); return m; };
+  // the parking lot: 28 × 18 m of grey gravel, eight bays across
+  const lot = new Group();
+  const ground = add(lot, new Mesh(new BoxGeometry(18, 0.1, 28), mat(0x5d5b55, 0.97)));
+  ground.position.y = 0.02;
+  ground.castShadow = false;
+  const paint = mat(0xe8e2c8, 0.9);
+  for (let i = 0; i <= 8; i++) add(lot, new Mesh(new BoxGeometry(5.5, 0.03, 0.18), paint)).position.set(-5.5, 0.085, -12 + i * 3);
+  for (let i = 0; i <= 8; i++) add(lot, new Mesh(new BoxGeometry(5.5, 0.03, 0.18), paint)).position.set(5.5, 0.085, -12 + i * 3);
+  const hut = add(lot, new Mesh(new BoxGeometry(3, 2.4, 2.4), mat(0x8a6a48)));
+  hut.position.set(0, 1.2, 12.5);
+  add(lot, new Mesh(new BoxGeometry(3.4, 0.15, 2.8), mat(0x6a3a2a))).position.set(0, 2.45, 12.5);
+  const sign = add(lot, new Mesh(new BoxGeometry(1.6, 1.0, 0.08), mat(0x2a5a9a)));
+  sign.position.set(0, 3.2, 12.5);
+  const pole = add(lot, new Mesh(new CylinderGeometry(0.06, 0.06, 0.7, 6), mat(0x55554a)));
+  pole.position.set(0, 2.6, 12.5);
+  standAt(lot, p, f.parking, f.along, 0);
+  g.add(lot);
+
+  // the balloon field: a mown circle of 13 m with a pale ring, a windsock and sandbags
+  const fieldG = new Group();
+  const meadow = add(fieldG, new Mesh(new CylinderGeometry(13, 13, 0.08, 40), mat(0x4f7a3a, 0.97)));
+  meadow.position.y = 0.02;
+  meadow.castShadow = false;
+  const ringM = add(fieldG, new Mesh(new TorusGeometry(9, 0.2, 4, 48), mat(0xe8e2c8, 0.9)));
+  ringM.rotation.x = Math.PI / 2;
+  ringM.position.y = 0.07;
+  ringM.scale.z = 0.2;
+  const cross = mat(0xc8402a, 0.9);
+  add(fieldG, new Mesh(new BoxGeometry(4, 0.03, 0.5), cross)).position.set(0, 0.08, 0);
+  add(fieldG, new Mesh(new BoxGeometry(0.5, 0.03, 4), cross)).position.set(0, 0.08, 0);
+  const mast = add(fieldG, new Mesh(new CylinderGeometry(0.07, 0.1, 6, 6), mat(0xb9bec4, 0.6, 0.3)));
+  mast.position.set(11.5, 3, 0);
+  // the windsock: a striped cone that turns about the mast
+  const sock = new Group();
+  sock.position.set(11.5, 5.8, 0);
+  for (let i = 0; i < 4; i++) {
+    const seg = add(sock, new Mesh(new CylinderGeometry(0.35 - i * 0.06, 0.29 - i * 0.06, 0.6, 10, 1, true), mat(i % 2 ? 0xf0f0f0 : 0xe86a1a, 0.9)));
+    seg.rotation.z = Math.PI / 2;
+    seg.position.x = 0.3 + i * 0.6;
+    (seg.material as MeshStandardMaterial).side = DoubleSide;
+  }
+  fieldG.add(sock);
+  const bag = mat(0x9a8a62, 0.97);
+  for (let i = 0; i < 6; i++) add(fieldG, new Mesh(new BoxGeometry(0.7, 0.3, 0.45), bag)).position.set(-11 + (i % 3) * 0.75, 0.17 + Math.floor(i / 3) * 0.3, -2);
+  standAt(fieldG, p, f.balloon, f.along, 0);
+  g.add(fieldG);
+  return {
+    group: g,
+    update: (t) => {
+      // it swings slowly about a steady breeze
+      sock.rotation.y = 0.6 + 0.35 * Math.sin(t * 0.21) + 0.12 * Math.sin(t * 1.3);
+      sock.rotation.z = -0.15 - 0.1 * Math.sin(t * 0.7);
+    },
+  };
 }
 
 /** landing pad, fuel station, habitat domes, antenna; a landing station (p.station) has no domes */

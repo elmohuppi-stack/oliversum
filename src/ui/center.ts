@@ -2,8 +2,19 @@
 // go to anything out there, recover what stands on Grünhafen (its crew goes back to the base), and see
 // who is at the base and who is missing.
 
-/** where a new ship starts at home */
-export type Site = 'pad' | 'runway';
+import type { VehicleKind } from '../ship/spec';
+
+/** where a new ship starts at home: the pad, the runway, the parking lot or the balloon field (11.12.2026) */
+export type Site = 'pad' | 'runway' | 'parking' | 'balloon';
+
+/** a vehicle the center can start, and where it may start (only sites the home planet has) */
+export interface CenterVehicle {
+  kind: VehicleKind;
+  name: string;
+  seats: number;
+  needsPilot: boolean;
+  sites: Site[];
+}
 
 export interface CenterCraft {
   /** ship:<name> or walker:<name> */
@@ -28,15 +39,14 @@ export interface CenterApi {
   base(): string[];
   /** hours until back, null: never */
   missing(): { name: string; hours: number | null }[];
-  seats: number;
-  needsPilot: boolean;
-  hasRunway: boolean;
+  /** what can be started; the first is chosen at first */
+  vehicles: CenterVehicle[];
   /** what stands on a start site now (recovered when a ship starts there) */
   onSite(site: Site): string[];
   /** a new astronaut at the base; returns the name */
   hire(): string;
   /** a new ship with this crew from the base; the game goes on with it */
-  launch(site: Site, crew: string[]): void;
+  launch(kind: VehicleKind, site: Site, crew: string[]): void;
   /** to a craft; the game goes on there */
   go(id: string): void;
   recover(id: string): void;
@@ -48,7 +58,9 @@ const el = <K extends keyof HTMLElementTagNameMap>(tag: K, props: Record<string,
   return e;
 };
 
-const SITE_NAME: Record<Site, string> = { pad: 'Landeplatz', runway: 'Startbahn' };
+export const SITE_NAME: Record<Site, string> = { pad: 'Landeplatz', runway: 'Startbahn', parking: 'Parkplatz', balloon: 'Ballonplatz' };
+/** "auf dem Landeplatz", "auf der Startbahn", … */
+export const SITE_AT: Record<Site, string> = { pad: 'auf dem Landeplatz', runway: 'auf der Startbahn', parking: 'auf dem Parkplatz', balloon: 'auf dem Ballonplatz' };
 
 const fmtHours = (h: number) => {
   const m = Math.ceil(h * 60);
@@ -57,6 +69,7 @@ const fmtHours = (h: number) => {
 
 export class Center {
   private site: Site = 'pad';
+  private kind: VehicleKind = 'falke';
   /** the crew chosen for the next ship (names at the base) */
   private crew: string[] = [];
   private chosenOnce = false;
@@ -94,7 +107,11 @@ export class Center {
     // the choice holds only who is still at the base; at first the first one there flies
     this.crew = this.crew.filter((n) => base.includes(n));
     if (!this.chosenOnce && !this.crew.length && base.length) this.crew = [base[0]];
-    if (!api.hasRunway) this.site = 'pad';
+    const vehicle = api.vehicles.find((v) => v.kind === this.kind) ?? api.vehicles[0];
+    this.kind = vehicle.kind;
+    if (!vehicle.sites.includes(this.site)) this.site = vehicle.sites[0];
+    const seats = vehicle.seats;
+    this.crew = this.crew.slice(0, seats);
     const busy = api.busy();
     const btn = (text: string, onclick: () => void, cls = '') => el('button', { textContent: text, className: cls, onclick });
 
@@ -117,33 +134,35 @@ export class Center {
       crewSeg.append(btn(n, () => {
         this.chosenOnce = true;
         if (on) this.crew = this.crew.filter((x) => x !== n);
-        else if (this.crew.length < api.seats) this.crew.push(n);
+        else if (this.crew.length < seats) this.crew.push(n);
         else this.crew = [...this.crew.slice(1), n];
         this.render();
       }, on ? 'on' : ''));
     }
-    if (base.length < api.seats) {
+    if (base.length < seats) {
       crewSeg.append(btn('+ Anwerben', () => {
         const n = api.hire();
-        if (this.crew.length < api.seats) this.crew.push(n);
+        if (this.crew.length < seats) this.crew.push(n);
         this.chosenOnce = true;
         this.render();
       }, 'hire'));
     }
     const there = api.onSite(this.site);
-    const ok = !busy && (!api.needsPilot || this.crew.length > 0);
-    const launch = btn('Starten', () => api.launch(this.site, [...this.crew]), 'go');
+    const ok = !busy && (!vehicle.needsPilot || this.crew.length > 0);
+    const launch = btn('Starten', () => api.launch(this.kind, this.site, [...this.crew]), 'go');
     launch.disabled = !ok;
     p.append(
       el('h3', { textContent: 'Neues Schiff' }),
-      el('div', { className: 'row' }, el('span', { textContent: 'Fahrzeug' }), seg([['falke', `Falke · ${api.seats} Sitze`]], 'falke', () => {})),
+      el('div', { className: 'row' }, el('span', { textContent: 'Fahrzeug' }),
+        seg(api.vehicles.map((v) => [v.kind, `${v.name} · ${v.seats} ${v.seats === 1 ? 'Sitz' : 'Sitze'}`] as [VehicleKind, string]), this.kind, (v) => (this.kind = v))),
       el('div', { className: 'row' }, el('span', { textContent: 'Start' }),
-        seg((api.hasRunway ? [['pad', SITE_NAME.pad], ['runway', SITE_NAME.runway]] : [['pad', SITE_NAME.pad]]) as [Site, string][], this.site, (v) => (this.site = v))),
-      el('div', { className: 'row' }, el('span', { textContent: `Mannschaft (${this.crew.length}/${api.seats})` }), crewSeg),
+        seg(vehicle.sites.map((x) => [x, SITE_NAME[x]] as [Site, string]), this.site, (v) => (this.site = v))),
+      el('div', { className: 'row' }, el('span', { textContent: `Mannschaft (${this.crew.length}/${seats})` }), crewSeg),
     );
     if (!base.length) p.append(el('p', { className: 'note', textContent: 'In der Basis ist gerade niemand. Wirb jemanden an, oder birg ein Schiff mit Mannschaft.' }));
-    if (api.needsPilot && !this.crew.length) p.append(el('p', { className: 'note', textContent: 'Der Falke braucht einen Piloten: wähle mindestens eine Person.' }));
-    if (there.length) p.append(el('p', { className: 'note', textContent: `Auf ${this.site === 'pad' ? 'dem Landeplatz' : 'der Startbahn'}: ${there.join(', ')} · wird beim Start geborgen` }));
+    if (vehicle.kind !== 'falke') p.append(el('p', { className: 'note', textContent: 'Erste Testversion aus der langsamen Zeit: zum Ausprobieren, noch ohne Feinschliff.' }));
+    if (vehicle.needsPilot && !this.crew.length) p.append(el('p', { className: 'note', textContent: `${vehicle.name} braucht jemanden am Steuer: wähle mindestens eine Person.` }));
+    if (there.length) p.append(el('p', { className: 'note', textContent: `${SITE_AT[this.site][0].toUpperCase()}${SITE_AT[this.site].slice(1)}: ${there.join(', ')} · wird beim Start geborgen` }));
     p.append(launch);
 
     // ---- out there ----
