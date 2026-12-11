@@ -463,3 +463,54 @@ Annahmen: g 9,81, Gesteinsdichte 5 500 (G folgt aus R), 1 bar, 80 % Hauptgas + 2
 Radon und C₃F₈ unterscheiden sich hier um ≤ 2 %. Mit O oben ×~2. Faustregel: 3 Mrd a verlangen λ ≈ 14–15 an der Exobase. Unsicherheit ±15 % im Radius.
 
 **Urteil:** Eine kalte Oberschicht rettet den Sauerstoff nicht; sie würde sich selbst widersprechen (Hauptgas friert aus, O₂ bläht sich auf). Kürzere Lebenszeit hilft beim Radius wenig (100 Mio a statt 3 Mrd a: nur ~10–15 % kleiner). **Atembare Luft braucht realistisch R ≈ 150–300 km (Exobase 150–300 K) und einen EUV-armen Stern oder ein Magnetfeld.** Die 130 km aus 5.7 sind die untere Kante (kalt, gemischt). Bei ~30 km bleibt nur: O₂ als kurze Episode (~10 Mio a, ~0,5–0,75 km Wasser) – oder eine Weltsetzung. **Prüfstufe B** (blind gerechnet, Literatur aus dem Gedächtnis).
+
+### 5.9 Dichte Luft, wenig Atemgas – wie dicht geht, und wie viel brauchen die Aliens? – 11. Dezember 2026
+
+**Frage des Spielers:** Der Abfluss hängt am *Anteil* des Atemgases, die Biologie am *Partialdruck*. Kann die Luft also extrem dicht sein und das Atemgas nur ein kleiner Bruchteil? Wie dicht kann eine Radon- bzw. C₃F₈-Luft höchstens werden? Setzung dazu: Der Stern bleibt UV-arm; es gibt keine Menschen, nur einheimische Aliens.
+
+**Zwei unabhängige Blindprüfungen** (Atmosphäre; Atmen), dazu meine Vorrechnung der Sättigungsdrücke (Radon 12,3 bar, C₃F₈ 6,5 bar bei 288 K – beide Prüfungen treffen sie auf ≤ 5 %). Die Abflussformel Φ = b·x·g·Δm/(kT) ist bestätigt (Hunten).
+
+**1. Höchster Bodendruck**
+
+| | Radon (ASR) | C₃F₈ |
+|---|---|---|
+| Sättigung bei 288 K | 12 bar | 6,5 bar |
+| **Festgelegt durch Seen am Meeresgrund** | **~9–10 bar** | **~4,4–5 bar** |
+| Wolkendecke des Hauptgases (288 K, trocken-adiabatisch) | 0,8 bar: 950 m · 2 bar: 760 m · 5 bar: 450 m · 10 bar: 120 m | keine (C₃F₈ ist ein „trockenes“ Fluid, kondensiert nur an kalten Flächen) |
+| Pole kälter als Äquator | 0,8 bar: 21–44 K · 10 bar: 3–13 K | 4–17 K bei 0,8 bar, ≤ 2 K ab 10 bar |
+| Rückkopplung | begrenzt sich selbst (mehr Radon → mehr Rayleigh-Albedo → kälter) | starkes Treibhaus, Durchgehen nicht auszuschließen |
+
+- **Neu: Das Kondensat sinkt.** Flüssiges Radon (4,4 g/cm³) und C₃F₈ (1,38 g/cm³) sind dichter als Wasser. Was an kalten Stellen ausfällt, läuft ins Meer, sinkt und sammelt sich als Seen am Meeresgrund. Diese Seen halten den Luftdruck beim Sättigungsdruck des Tiefenwassers (275–280 K). 20 bar sind bei 288 K für beide Gase unmöglich.
+- **Offen:** Radon könnte im kalten Tiefenwasser ein Clathrat-Hydrat bilden; dann läge der Deckel bei ~1–5 bar. Größte Unsicherheit für Radon.
+- **Wetter:** In Radon liegt die Decke bei 10 bar nur 120 m hoch; jeder Hügel steckt in Radonwolken, Berge um 1 km tragen Radon- und Wassereis. Wind ist bei 10 bar so wuchtig wie Wasserströmung (10 m/s ≈ 87 m/s Erdwind); ein m³ H₂ trägt ~90 kg – „Luftwale“ und leichtes Fliegen sind plausibel.
+- **HF taugt nicht** (20 u, leichter als O₂, siedet bei 293 K, löst sich im Meer als Flusssäure).
+
+**2. Wie viel Atemgas die Aliens brauchen** (70 kg, Stoffwechsel wie ein aktives Säugetier; Unsicherheit Faktor 1,5–2)
+
+| Gesamtdruck | groß und aktiv | groß und langsam | Engpass |
+|---|---|---|---|
+| 0,8 bar | ~4 kPa O₂ | ~0,7 kPa | Membran/Blut (wie auf der Erde) |
+| 2 bar | ~4–5 kPa | ~0,8 kPa | Membran/Blut |
+| 5 bar | ~5–6 kPa | ~1 kPa | Atemarbeit |
+| 10 bar | ~7–8 kPa | ~1–1,3 kPa | Atemarbeit |
+
+- **Dichte Luft macht das Atmen schwerer:** Die Atemarbeit wächst mit der Gasdichte (Radon 10 bar: ~100 kg/m³), die Diffusion fällt mit 1/p. Bei gleichem Partialdruck verliert die Lunge also genau so, wie der Abfluss gewinnt. Pflicht: vogelartige Durchflusslunge, ~2–3× weitere Atemwege, Wärme- und Wassertauscher in der Nase. 10⁻⁴ Anteil (ein paar Pa) reicht nur für Mikroben.
+- **H₂ statt O₂** ist bestenfalls gleich gut: halbe Energie je Mol (also doppelter Partialdruck), schnellere Diffusion; die oxidierte Nahrung wäre „ein halber Sprengstoff“, und ein H₂-Träger im Blut ist spekulativ.
+- **Nebenbei:** Stimmen 2,5–3× tiefer, kaum Feuer (unter ~5 % O₂ brennt praktisch nichts), Radon betäubt irdisches Leben schon ab ~0,1–0,2 bar (die Aliens müssen dagegen gebaut sein); C₃F₈ betäubt nicht.
+
+**3. Zusammen: Wasserverbrauch des O₂-Verlusts** (eigene Verknüpfung der beiden Blindprüfungen; Wassersäule über den ganzen Planeten)
+
+| Luft | Aliens groß und aktiv: je 3 Mrd a / je 1 Mrd a | groß und langsam: je 3 Mrd a |
+|---|---|---|
+| Radon 0,8 bar | ~54 / 18 km | ~9 km |
+| Radon 2 bar | ~24 / 8 km | ~4 km |
+| Radon 5 bar | ~12 / 4 km | ~2 km |
+| Radon 9–10 bar | ~8 / 2,7 km | ~1,2 km |
+| C₃F₈ 2 bar | ~15 / 5 km | ~2,7 km |
+| C₃F₈ 4,5–5 bar | ~7 / 2,5 km | ~1,3 km |
+
+Erdmeer ≈ 2,7 km. Die Lebensdauer des O₂ bleibt kurz (25 Tsd. bis ~1 Mio a) – die Pflanzen müssen es laufend nachliefern; der Planet braucht entsprechend viel Wasser.
+
+**4. Die eigentlich engste Zahl dieser Prüfung: Hält das Hauptgas bei 30 km?** Die Atmosphären-Prüfung findet für 3 Mrd a ≤ 10 % Verlust: Radon braucht eine Oberschicht ≲ 182 K (bei 45 km: ≲ 275 K), C₃F₈ ≲ 155 K (bei 45 km: ≲ 230 K). Das bestätigt 5.6/5.7, ist aber unbequem: Radon hat keinen IR-Kühler, C₃F₈ friert oben aus. **Mit ~45 km ist man für beide sicher**; 30 km ist knapp (Radon) bis zu knapp (C₃F₈). Der Wasserverbrauch oben hängt bei festem g nicht vom Radius ab. Zusätzlich: Unter C₃F₈ fehlt eine Kältefalle für Wasser (Wasserdampf entweicht direkt, 0,1–7 km je 3 Mrd a), unter Radon nicht (< 2 m).
+
+**Urteil:** Die Idee trägt, aber nur bis zu einem Punkt. Dichtere Luft senkt den Verlust, die Aliens brauchen dafür aber mehr O₂. Am günstigsten: **Radon bei ~5–10 bar, ~5–8 kPa O₂ (Anteil ~1 %)**, Aliens mit Vogellungen – das kostet ~8–12 km Wasser je 3 Mrd a, bzw. **~3–4 km je 1 Mrd a O₂-Zeit (≈ ein Erdmeer)**. Mit einem jüngeren Planeten (Panspermie, 5.7) passt das zusammen. Grenzen: Hydrat-Frage beim Radon, Radius lieber ~45 km. C₃F₈ ist bei 4,5–5 bar ähnlich gut beim Wasser, aber mit Treibhaus-, Fluor- und Wasserdampf-Problem. **Prüfstufe B** (blind, Literatur teils aus dem Gedächtnis; die Biologie-Werte sind Abschätzungen mit Faktor 1,5–2).
