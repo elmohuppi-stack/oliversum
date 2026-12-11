@@ -117,7 +117,7 @@ E = Enge, R = Reichweite, P = E × R. Stufe nach 1.2. „Quelle“ nennt, wo der
 | ID | Wert | E | R | P | Stufe | hängt an | wirkt auf | Quelle, Bemerkung |
 |---|---|---|---|---|---|---|---|---|
 | L0 | 1 bar, 80 % ASR, 20 % O₂ | – | 5 | – | D | – | L1–L4, S1 | Frage 59 |
-| L1 | Haltezeit über 3 Mrd a: Exobase ≤ ~86 K | 5 | 5 | 25 | **X** | F6, L0 | ob es die Luft überhaupt gibt | O.11. Radon strahlt nicht; **welches Spurengas die Oberschicht kühlt, ist nicht gerechnet** |
+| L1 | Haltezeit über 3 Mrd a: Exobase ≤ ~86 K | 5 | 5 | 25 | **X** | F6, L0, Bahn (Hill-Radius) | ob es die Luft überhaupt gibt | O.11. Radon strahlt nicht; welches Spurengas die Oberschicht kühlt, ist nicht gerechnet. **Neu (11. Dezember 2026, 5.4): Die λ-Rechnung setzte die Exobase bei r ≈ R. Mit g ∝ 1/r² reicht die Luft bis an den Hill-Radius (34,8 km = 5,5 R) und hat dort noch 10–90 Pa – sie liefe über (Roche-Überlauf), in Stunden bis Wochen.** |
 | L2 | Gas: 184 u, c_p/R 2,71, γ 1,59, Schall 144,9 m/s, trocken 80 K/km | 5 | 5 | 25 | **A** | L0 | L3, S1, P2, K3 | O₂-Daten aus CoolProp; Radondaten **belegt am 10. Dezember 2026** (Abschnitt 5): Code nutzt jetzt die gemessene Dampfdruckkurve (NIST/Stull, flüssig und fest); Code `sound.ts`, Tests |
 | L3 | Wetterleiter: Wolkenbasis ~55 m, 0 °C bei ~530 m, Radon-Decke ~2,87 km | 4 | 4 | 16 | **A** | L2 | Biome, Schnee im Gelände, Wolken im Spiel | O.12 und `sound.ts`, dazu die blinde Zweitrechnung vom 10. Dezember 2026 (Abschnitt 5): Abweichungen ≤ 3 % |
 | L4 | O₂ als Strom: ~5 000 a, Photosynthese ~70 g/(m²·a) | 3 | 4 | 12 | C | L0, L1 | B2, B3, „Atem der Lebenden“ | Diffusion O₂ in Rn geschätzt (O.12) |
@@ -168,7 +168,7 @@ Sortiert nach Priorität, bei Gleichstand nach Reichweite. „Nächster Schritt�
 |---|---|---|---|---|---|
 | – | F3 + F5 | ~~c und die Energie der Sonne~~ | 25 → 10 | X → B | **erledigt am 10. Dezember 2026:** Frage 55 entschieden (echtes c); die Sonne braucht 0,13 % ihrer Masse, die Zahl steht im Weltblatt |
 | 1 | P2 | **Rückwärtsdrehung** | 25 | X | gerechnet (5.2): das Gleichgewicht scheitert an der Meeresflut. **Frage 61 entscheiden** (gebundene Drehung, Bahnen weiter außen, Weltsetzung oder junge Drehung); danach P1, P4 (Neigung) und die Tageslängen der anderen Körper nachziehen |
-| 2 | L1 | **Haltezeit der Luft** | 25 | X | Strahlungsbilanz der Oberschicht: welches Spurengas kühlt bis ≤ 86 K bei welchem EUV-Fluss; Ergebnis in den Weltblatt-Test |
+| 0 | L1 | **Haltezeit der Luft – Roche-Überlauf** | 25 | X | **vor allem anderen:** blind bestätigen lassen und rechnen, was es braucht, damit die Luft im Hill-Raum bleibt (größerer Hill-Radius durch Bahnen weiter außen, kältere/dünnere Luft, schwereres Gas). Danach erst die Strahlungsbilanz der Oberschicht |
 | 3 | F7 | **Bahnstabilität** | 25 | B | lange N-Körper-Integration (mindestens 10⁶ Umläufe, mit einem symplektischen Integrator) und blinde Zweitprüfung der Hill-Abstände |
 | – | L2 | ~~Gaseigenschaften~~ | 25 | B → **A** | **erledigt am 10. Dezember 2026:** Radondaten belegt, blinde Zweitrechnung bestanden (Abschnitt 5). Zwei Befunde des Prüfers sind neu offen (Abschnitt 5): die Höhe der Tropopause aus der Strahlungsbilanz und die Radon-Reifkappen (L6) |
 | 4 | F4 | **Leuchtkraft** | 20 | B | festhalten, dass sie aus der Wunschtemperatur folgt; Albedo und Treibhaus als freie Regler benennen; Weltblatt prüft die Kette |
@@ -240,7 +240,7 @@ Sortiert nach Priorität, bei Gleichstand nach Reichweite. „Nächster Schritt�
 
 *Für jeden Weg:*
 1. **Wie tief ist das Meer wirklich?** Im Code sind es im Mittel 86 m, nahe der Resonanz (76–114 m). Ein Meer von mehreren Kilometern bremst ~1 000-mal schwächer. Passt ein tiefes Meer zu 42 % Meeresfläche, zum Gelände und zur Wassermenge (13.31)? Das ist der größte einzelne Hebel.
-2. **Stimmt die Schwereflut der Luft?** 2,5·10¹¹ N·m sind nur blind gerechnet, die eigene Rechnung fehlt. Entscheidend ist, ob die Wellen oben entweichen oder ob eine Schicht (Radon-Decke, kalte Oberschicht) sie zurückwirft.
+2. **Stimmt die Schwereflut der Luft? – gerechnet und blind geprüft (5.4): ja, sie bremst in ~100 a (dünne Schale) bis ~0,5 a (Kugel).** Ursprünglich: 2,5·10¹¹ N·m sind nur blind gerechnet, die eigene Rechnung fehlt. Entscheidend ist, ob die Wellen oben entweichen oder ob eine Schicht (Radon-Decke, kalte Oberschicht) sie zurückwirft.
 3. **Magmaozean gegen ruhiges Gestein.** Das Uran gibt 0,74 W/m²; damit liegt die Schmelze bei 1,5–3 km (P3). Eine flüssige Schicht macht das Gestein weich (k₂/Q ≳ 10⁻⁴) und bremst 100-mal stärker als das Q ≈ 750, das das Gleichgewicht braucht. Beides zugleich geht nicht.
 4. **Wie verhält sich Gestein bei 10-min-Perioden?** Konstantes Q: Gleichgewicht stabil. Andrade: gerade so. Maxwell: instabil. Welches Modell gilt, ist offen.
 5. **Was muss die Drehung im Spiel leisten?** Tag und Nacht in 20 min, Coriolis-Bänder, Wetter, Sonnenuntergang – was davon ist Seele, was ist verzichtbar? Diese Antwort entscheidet zwischen den Wegen mehr als jede Rechnung.
@@ -289,4 +289,34 @@ Sortiert nach Priorität, bei Gleichstand nach Reichweite. „Nächster Schritt�
 **Urteil:** Halten ist leicht, die Energie fehlt um 3–4 Größenordnungen. Die 3:1-Resonanz verlagert die Dissipation nur in ein Auseinanderwandern der beiden Bahnen; die Bilanz bleibt gleich. Säkular erzwingt ein kreisförmiges System kein e (3:1 ist eine Resonanz zweiter Ordnung). **Der einzige Endzustand ohne Energieproblem ist die gebundene Drehung (1:1)**, erreicht in 10²–10³ a; ihre Restdissipation (e-Gezeit, 10²–3·10³ W bei e ≈ 0,001) liegt gerade im Rahmen. Einzige physikalische Hintertür laut Prüfer: Eine thermische Flut, die das Sternlicht bezahlt, könnte eine 3:2-Falle tragen, bräuchte aber δp ≳ 40 Pa mit günstiger Phase – die Rechnung in 5.2 gab 1–2 Pa beim 20-min-Tag; beim 2-h-Tag wäre es mehr, aber kaum das Zwanzigfache. Nicht ausgeschlossen, nicht wahrscheinlich.
 
 **Nebenbefunde des Prüfers** (bekannt oder neu): Kiesel stürzt ab (Teilfrage 18, neu); Ringfels–Salzlauf nur 5,4 gegenseitige Hill-Radien auseinander, über 3 Mrd a = 2,7·10¹³ Umläufe ungeprüft (F7); Entweichen von Luft und Wasser bei warmer Exobase (L1, bekannt); die Neigung könnte über den Knotenumlauf in einen Cassini-Zustand mit großer Neigung geraten (Teilfrage 6).
+
+### 5.4 Schwereflut der Luft (Teilfrage 2) – und der Roche-Überlauf – 11. Dezember 2026
+
+**Eigene Rechnung** (Skripte im Arbeitsordner: analytisch isotherm, dazu Schießverfahren durch das Temperaturprofil des Spiels; linear, hydrostatisch, ohne Drehung, Grad 2, Wellen laufen oben hinaus): Gleichgewichtsflut 712–725 Pa, phasenverschoben 62–104 Pa, **Drehmoment 1,6–2,7·10¹¹ N·m, Bremszeit 60–100 a**. Unempfindlich gegen Lage der Radon-Decke und Höhe der isothermen Oberschicht. 3:2-Zustand: 2,8·10¹⁰ N·m.
+
+**Blinde Zweitrechnung** (eigener Löser mit Hough-Funktionen, also mit Drehung, nicht hydrostatisch):
+
+| Fall | eigen | blind |
+|---|---|---|
+| dünne Schale, Wellen laufen hinaus | 1,6–1,8·10¹¹ N·m (ohne Drehung) | 1,1·10¹¹ N·m (Hough); ohne Drehung ×1,6 → **1,8·10¹¹, deckungsgleich** |
+| Bremszeit | ~90–100 a | ~95 a |
+| mit g ∝ 1/r², Potential ∝ r² („Kugel“) | – | 2,5·10¹³ N·m, ~0,5 a |
+| reflektierender Deckel | – | 0 (bräuchte eine verlustfreie Oberschicht, unglaubwürdig) |
+| thermische Flut zum Vergleich | 2–4·10⁹ | 1–30·10⁹ – **kann die Schwereflut nicht ausgleichen** (≤ 10 %) |
+
+**Urteil zu Teilfrage 2:** Die Schwereflut ist eine echte und starke Bremse, auch für einen trockenen, kalten Planeten. Ein schnell drehendes Gleichgewicht ist damit beim heutigen Abstand ausgeschlossen, egal wie Meer und Gestein sind.
+
+**Der größere Befund (vom Prüfer, eigene Nachrechnung bestätigt):** Die Luft ist keine dünne Schale. Mit g ∝ 1/r² und dem Spielprofil (Boden 293 K, Decke 174 K, darüber bis 86 K) hat sie
+
+| Höhe | r | Druck | λ örtlich |
+|---|---|---|---|
+| 2,9 km (Decke) | 1,45 R | 16 kPa | 5,5 |
+| 13 km | 3,05 R | 450 Pa | 4,9 |
+| 28,4 km (**Hill-Radius**) | 5,48 R | **44 Pa** (9 Pa bei 40 K, 94 Pa bei 120 K) | 2,9 |
+
+Bei 44 Pa ist die Luft am Hill-Radius noch voll stoßbestimmt: Sie fließt über den inneren Lagrange-Punkt ab wie bei heißen Jupitern. Abschätzung ρ·c_s·Fläche: 10⁸–10⁹ kg/s gegen 2·10¹³ kg Luft – **Stunden bis Wochen**. Die Luftmasse ist zudem ~4× größer als die Dünnschicht-Formel p·4πR²/g sagt.
+
+**Eigener Fehler:** Die erste blinde Luftprüfung (10. Dezember) hatte das Entweichen schon als „ernstesten Punkt“ gemeldet (p∞/p₀ ≈ 1 %). Ich habe es L1 zugeordnet und als bekannt abgelegt, ohne zu prüfen, dass die λ-Rechnung (Exobase bei r = R) für eine so ausgedehnte Luft nicht gilt. Lehre: Einen Befund nicht in eine bestehende Schublade legen, bevor seine Annahmen geprüft sind.
+
+**Wurzel:** dieselbe wie bei P2 – r_H/R = (m/3M★)^⅓·a/R = 5,5 (Erde: 235). Weiter außen wächst r_H ∝ a. Die Luftfrage (L1) ist damit **enger als die Drehung** und muss zuerst gelöst werden; sie gehört zu Frage 62 im Plan.
 
