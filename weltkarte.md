@@ -228,7 +228,7 @@ Sortiert nach Priorität, bei Gleichstand nach Reichweite. „Nächster Schritt�
 
 | Rang | ID | Thema | P | Stufe heute | Nächster Schritt |
 |---|---|---|---|---|---|
-| 1 | L9 (neu) | **Lebensdauer der Spurengase: CO₂ hält ~10⁵–10⁶ a, O₂ 10⁴–10⁵ a – Nachschub aus Vulkanismus?** | 25 | B | 5.16: „geologisch tot“ folgt nur aus erdähnlicher Radioaktivität je kg; mit 120–600× (0,1–0,5 W/m², passt zur Xenon-Herkunft) Vulkanismus möglich – blind prüfen; dazu Kohlenstoffvorrat ~1–4 % |
+| 1 | L9 (neu) | **Lebensdauer der Spurengase: CO₂ hält ~10⁵–10⁶ a, O₂ ~10⁵ a – Nachschub aus Vulkanismus** | 25 | B | 5.16 blind: Fenster 0,15–0,4 W/m² aus Thorium und Uran (30–85 ppm), Kohlenstoff 1–2,5 % (bis 4 %), kleiner Kern; offen: ob die U/Th-reiche Kruste wieder eingeschmolzen wird; Entscheidung des Spielers |
 | 1b | F9 + F10 | **Welches Hauptgas, und woher?** | 25 | X | Blindprüfung Xenon gegen Radon ausgewertet (5.13); dann Herkunft entscheiden (Setzung „von Anfang an“, Galaxis mit 10⁵× schweren Elementen, oder die Anomalie erzeugt das Gas) |
 | 2 | P2 | **Drehung: gebunden, 3:2 oder frei?** | 25 | B | 5.14: 3:2 tragbar (blind bestätigt); Entscheidung des Spielers; schnelle Drehung (0,5–4 h) an Eigenschwingung neu zu rechnen |
 | 3 | F7 | **Bahnen und Monde bei G = 100×** | 25 | X | das System neu auslegen (Abstände, Hill, Resonanzen), dann N-Körper-Rechnung |
@@ -845,7 +845,7 @@ Erdmeer ≈ 2,7 km. Die Lebensdauer des O₂ bleibt kurz (25 Tsd. bis ~1 Mio a) 
 **Neu und sehr eng:**
 - **CO₂ hält nur ~2·10⁵ a** (10⁵–10⁶), unabhängig vom Anteil: Es ist leichter als Xenon und entweicht nahe der Diffusionsgrenze. 1 % zu halten braucht ~2,4 kg/s, je Fläche etwa 2× irdischer Vulkanismus. Über 3 Mrd a wären das 3–4 km Karbonat – unmöglich.
 - **Der Planet ist geologisch tot:** Wärmefluss 6·10⁻⁴ W/m², das Zentrum nur ~6 K wärmer als die Oberfläche. Es gibt keinen Vulkanismus, keine Ausgasung und keinen Karbonat-Silikat-Thermostat. Gezeitenwärme in 3:2: 10⁻⁸–10⁻⁵ W/m².
-- **O₂ (1 %) hält 10⁴–10⁵ a** (passt zu 5.7/5.8). Biologischer Ersatz vergräbt Kohlenstoff, also eine zweite CO₂-Senke gleicher Größe.
+- **O₂ (1 %) hält 10⁴–10⁵ a** laut Bericht; aus seinem eigenen O-Fluss (1–4·10¹⁵ m⁻²s⁻¹ = 1,4–5,4 kg/s) folgen aber **0,7–3·10⁵ a** (passt zu 5.7/5.8/5.13). Dieser Wert gilt. Biologischer Ersatz vergräbt Kohlenstoff, also eine zweite CO₂-Senke gleicher Größe.
 - **Nicht-thermisch:** Xe⁺ entsteht über der Exobase in der Größe des ganzen Verlustbudgets; ohne Magnetfeld reißt der Sternwind es mit. Holt er mehr als ~25 % davon ab, scheitert Xenon auch so. Heißer Sauerstoff kann Xe herausschlagen (bis 0,97 eV > 0,85 eV).
 - Tiefenwasser: Ohne Erdwärme hat es die Temperatur des kältesten Oberflächenwassers; der Druck hebt die Hydratgrenze um 1–4 K. **Die kälteste nasse Oberfläche muss ≳ 295–298 K haben.**
 - Nur Xenon (vielleicht Radon) überlebt Mrd a; N₂, Ar, Ne, CO, CH₄ nicht.
@@ -865,4 +865,25 @@ Erdmeer ≈ 2,7 km. Die Lebensdauer des O₂ bleibt kurz (25 Tsd. bis ~1 Mio a) 
 - **Passt zur Herkunft des Xenons (5.13):** Ein r-Prozess mit 10⁵× schweren Elementen gab ~18 W/m² aus Thorium und Uran; hebt er den Xenon-Gipfel ~100× stärker als die Aktinide, bleiben ~0,2–0,6 W/m² – genau das Fenster, ohne zusätzliche Annahme (Faktor 30–300 statt 100 gäbe 0,06–2 W/m²).
 - **Nachschub:** 1 % CO₂ halten braucht 2,4 kg/s, je Fläche 2–3× irdischer Vulkanismus; der O₂-Ersatz kostet etwa gleich viel nochmal. Bei erdähnlichem Wärmefluss je Fläche ist das plausibel in der Größenordnung (Faktor ~3–5 offen).
 - **Vorrat:** Über 1 Mrd a entweichen ~1,3 % der Planetenmasse als CO₂ (über 3 Mrd a ~4 %). Das verlangt kohlenstoffreiches Baumaterial wie kohlige Chondrite (CI: ~3,5 % C) – möglich, aber eine Festlegung. Kürzere Zeit mit dichter Luft (die Luft kommt ohnehin spät, 5.13) senkt den Bedarf.
-- **Offen:** Konvektion statt Leitung (das Zentrum bleibt kühler, der Vulkanismus braucht dann mehr Wärme), Ausgasung je Wärme, reduzierende Vulkangase gegen O₂. **Blind zu prüfen.**
+- **Offen:** Konvektion statt Leitung (das Zentrum bleibt kühler, der Vulkanismus braucht dann mehr Wärme), Ausgasung je Wärme, reduzierende Vulkangase gegen O₂.
+
+**Blind geprüft (Vulkanismus und Nachschub):**
+
+| | eigene Rechnung | Prüfung |
+|---|---|---|
+| irdische Radioaktivität je kg | 7·10⁻¹² W/kg (Gesamtwärme) | 5·10⁻¹² W/kg (nur radiogen); also **170–860×** für 0,1–0,5 W/m² |
+| Schmelzbeginn | ~0,1–0,2 W/m² | **0,10–0,13 W/m²** (trocken; mit Wasser 0,08–0,10) |
+| Konvektion | nicht gerechnet | erst ab ~0,15–0,2 W/m² (der Körper ist zu klein); bei 0,5–1 W/m² Io-artige „Wärmeröhre“ durch Magmagänge |
+| Magmaozean | ab einigen W/m² | **keiner bis 1 W/m²** (die Schmelze steigt auf) |
+| Kohlenstoff | „~1,3 % als CO₂ je Mrd a“ | 0,35 % **C** je Mrd a bei 2,4 kg/s; mit O₂-Ersatz und Vulkan-Senken ~1,5 % je Mrd a; **1–2,5 % C (bis 4 %)** |
+
+- **Kalium geht nicht:** 100–600× wären 3–17 % K, das hält kein Gestein. Die Wärme muss aus **Uran und Thorium** kommen: 30–85 ppm U+Th (1–5× Granit, chemisch möglich). **Das passt zur Herkunft:** Der r-Prozess macht Aktinide, kein Kalium. Thoriumreich ist auch günstig für die Dauer: Nach 3 Mrd a bleiben 86 % der Wärme (Erdmischung 63 %).
+- **Ausstoß:** Bei 0,2–0,5 W/m² brechen 0,02–0,12 km³/a Magma aus, die Oberfläche erneuert sich um 0,35–2,4 mm/a. Für 2,4–4,8 kg/s CO₂ reichen dann 0,06–0,4 % CO₂ in der Schmelze. Je Fläche ist das 2–5× irdischer Ausstoß bei 2–4× irdischem Wärmefluss – **plausibel. Nicht die Rate ist das Problem, sondern der Vorrat.**
+- **Vorrat:** Der Mantel wird je Mrd a 90–700-mal umgeschmolzen; der Kohlenstoff reicht nur, wenn alte Kruste immer wieder versinkt und neu schmilzt (das tut eine Wärmeröhre von selbst). Ein Eisenkern nähme 50–90 % des Kohlenstoffs; **ein kleiner oder kein Kern hilft**. Vorbild: kohlige Chondrite CM/CI (2–3,5 % C), ~50× Erde.
+- **Neu: Lava frisst O₂.** Frische Lava oxidiert (Eisen), 0,02–0,09 mol O₂ je kg Schmelze; bei 0,3 W/m² sind das 3–14 kg/s O₂, so viel wie das Entweichen oder mehr. **Über ~0,2 W/m² entscheidet der Vulkanismus über den O₂-Haushalt**, nicht das All. Die Schmelze braucht dafür ≥ 0,5–1 % CO₂, oxidiertes, schwefelarmes Gestein hilft. Das Leben muss je Fläche 3–10× so viel vergraben wie auf der Erde – erreichbar.
+- **Oberfläche:** Bei 0,15–0,2 W/m² ist Land 1–10 Mio a alt, Erosionslandschaften gibt es. Ab 0,5 W/m² ist alles jünger als 1 Mio a (Io). Die kalte, steife Außenschale trägt Blockgebirge bis ~10 km. Heiß wird es erst 1–3 km tief.
+- **Größte Unbekannte:** U und Th wandern in 1–10 Mio a in die Kruste. Bleibt die Kruste oben, kühlt das Innere aus und der Vulkanismus erlischt (wie beim Mond). Er hält nur, wenn alte Kruste schneller versinkt.
+- **Strahlung tragbar:** Gamma 0,6–3 mGy/a aus dem Gestein (Kruste 10× angereichert: 7–30 mGy/a; Erde ~2,4 mSv/a, Hochgebiete bis 260). Radon über Land 2–75× Erde; Helium und Ar-40 kein Problem.
+- **Widerspruch in meinen Vorgaben:** Mit O₂-Lebensdauer 10⁴ a bräuchte der Ersatz 55 kg/s CO₂ – unmöglich. Mit dem Wert aus dem O-Fluss (0,7–3·10⁵ a) sind es 2–7 kg/s, zusammen mit dem CO₂ selbst ~4–10 kg/s. Das deckt sich mit der Prüfung (~10 kg/s mit Vulkan-Senken).
+
+**Urteil der Prüfung (Prüfstufe B, mittlere Sicherheit):** **Ein Fenster gibt es, enger als vorgeschlagen:** Wärmefluss **0,15–0,4 W/m²** zu Beginn der Zeit mit dichter Luft (am besten 0,2–0,3), also ~250–700× irdische Radioaktivität je kg, als 30–85 ppm U+Th, **thoriumreich**, Kalium wie auf der Erde, 10–35 % Vorrat für den Zerfall. **Kohlenstoff 1–2,5 %** (bis 4 %), wenig im Kern, oxidierter Mantel. 1 Mrd a ist sicher, 3 Mrd a brauchen ~2 % C und vor allem Thorium. Unter 0,10–0,13 W/m² schmilzt nichts; über 0,5 W/m² wird es Io und die Lava frisst den O₂. Offen: ob die U/Th-reiche Kruste wieder eingeschmolzen wird, wie viel Kohlenstoff in den Kern geht, wie stark Lava oxidiert.
