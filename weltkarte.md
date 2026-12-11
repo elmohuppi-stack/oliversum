@@ -117,10 +117,10 @@ E = Enge, R = Reichweite, P = E × R. Stufe nach 1.2. „Quelle“ nennt, wo der
 | ID | Wert | E | R | P | Stufe | hängt an | wirkt auf | Quelle, Bemerkung |
 |---|---|---|---|---|---|---|---|---|
 | L0 | 1 bar, 80 % ASR, 20 % O₂ | – | 5 | – | D | – | L1–L4, S1 | Frage 59 |
-| L1 | Haltezeit über 3 Mrd a: Exobase ≤ ~86 K | 5 | 5 | 25 | **X** | F6, L0, Bahn (Hill-Radius) | ob es die Luft überhaupt gibt | O.11. Radon strahlt nicht; welches Spurengas die Oberschicht kühlt, ist nicht gerechnet. **Neu (11. Dezember 2026, 5.4): Die λ-Rechnung setzte die Exobase bei r ≈ R. Mit g ∝ 1/r² reicht die Luft bis an den Hill-Radius (34,8 km = 5,5 R) und hat dort noch 10–90 Pa – sie liefe über (Roche-Überlauf), in Stunden bis Wochen.** |
+| L1 | Haltezeit über 3 Mrd a | 5 | 5 | 25 | **X → widerlegt** | F1 (Größe, G), L0 | ob es die Luft überhaupt gibt | **Gerechnet und blind geprüft am 11. Dezember 2026 (5.5): Bei R = 6,35 km hält keine Luft – sie ist in Stunden bis höchstens 10⁵ a fort, bei jedem Bahnabstand.** λ am Boden 4,7 (O₂: 0,8); es gibt keine Exobase, die Luft strömt als Parker-Wind ab, begrenzt nur durch die Energie (Bindungsenergie der ganzen Luft = 20 Tage Sonnenlicht). Die alte Rechnung (Exobase bei r = R, λ 16) war falsch. Ausweg nur über v_esc: ≥ 0,8 km/s für Radon, 1,4–2,4 km/s auch für O₂ |
 | L2 | Gas: 184 u, c_p/R 2,71, γ 1,59, Schall 144,9 m/s, trocken 80 K/km | 5 | 5 | 25 | **A** | L0 | L3, S1, P2, K3 | O₂-Daten aus CoolProp; Radondaten **belegt am 10. Dezember 2026** (Abschnitt 5): Code nutzt jetzt die gemessene Dampfdruckkurve (NIST/Stull, flüssig und fest); Code `sound.ts`, Tests |
 | L3 | Wetterleiter: Wolkenbasis ~55 m, 0 °C bei ~530 m, Radon-Decke ~2,87 km | 4 | 4 | 16 | **A** | L2 | Biome, Schnee im Gelände, Wolken im Spiel | O.12 und `sound.ts`, dazu die blinde Zweitrechnung vom 10. Dezember 2026 (Abschnitt 5): Abweichungen ≤ 3 % |
-| L4 | O₂ als Strom: ~5 000 a, Photosynthese ~70 g/(m²·a) | 3 | 4 | 12 | C | L0, L1 | B2, B3, „Atem der Lebenden“ | Diffusion O₂ in Rn geschätzt (O.12) |
+| L4 | O₂ als Strom: ~5 000 a, Photosynthese ~70 g/(m²·a) | 4 | 4 | 16 | C | *(11. Dezember 2026: O₂ ist mit λ 0,8 schon am Boden ungebunden, Verlust ~5 kg/s, fort in 10³–10⁴ a – bräuchte ~7× mehr Photosynthese; hängt an L1)* | L0, L1 | B2, B3, „Atem der Lebenden“ | Diffusion O₂ in Rn geschätzt (O.12) |
 | L5 | Mitteltemperatur 293 K, Albedo, Treibhaus 5–15 K | 2 | 4 | 8 | C | F4 | L3, Biologie | die Albedo ist der freie Regler (13.35) |
 | L6 | Pol–Äquator: Luft 1–2 K, Landboden bis 12–30 K | 3 | 3 | 9 | C | L2 | Eiskappen, Biome | O.9, O.12; der Boden hat im Code keine eigene Temperatur |
 | L7 | Regen 1–2 m/a, Wasser in der Luft 4–8 mm | 3 | 3 | 9 | C | L2, L5 | Wälder, Erosion | für ASR nicht neu gerechnet |
@@ -168,7 +168,7 @@ Sortiert nach Priorität, bei Gleichstand nach Reichweite. „Nächster Schritt�
 |---|---|---|---|---|---|
 | – | F3 + F5 | ~~c und die Energie der Sonne~~ | 25 → 10 | X → B | **erledigt am 10. Dezember 2026:** Frage 55 entschieden (echtes c); die Sonne braucht 0,13 % ihrer Masse, die Zahl steht im Weltblatt |
 | 1 | P2 | **Rückwärtsdrehung** | 25 | X | gerechnet (5.2): das Gleichgewicht scheitert an der Meeresflut. **Frage 61 entscheiden** (gebundene Drehung, Bahnen weiter außen, Weltsetzung oder junge Drehung); danach P1, P4 (Neigung) und die Tageslängen der anderen Körper nachziehen |
-| 0 | L1 | **Haltezeit der Luft – Roche-Überlauf** | 25 | X | **vor allem anderen:** blind bestätigen lassen und rechnen, was es braucht, damit die Luft im Hill-Raum bleibt (größerer Hill-Radius durch Bahnen weiter außen, kältere/dünnere Luft, schwereres Gas). Danach erst die Strahlungsbilanz der Oberschicht |
+| 0 | L1 | **Haltezeit der Luft – die Welt ist zu klein für ihre Luft** | 25 | widerlegt | **Grundentscheidung des Spielers (Frage 62):** Planetengröße bzw. Fluchtgeschwindigkeit (5.5). Alles andere – Drehung (P2), Bahnen, Kiesel – erst danach neu rechnen, weil es an R und a hängt |
 | 3 | F7 | **Bahnstabilität** | 25 | B | lange N-Körper-Integration (mindestens 10⁶ Umläufe, mit einem symplektischen Integrator) und blinde Zweitprüfung der Hill-Abstände |
 | – | L2 | ~~Gaseigenschaften~~ | 25 | B → **A** | **erledigt am 10. Dezember 2026:** Radondaten belegt, blinde Zweitrechnung bestanden (Abschnitt 5). Zwei Befunde des Prüfers sind neu offen (Abschnitt 5): die Höhe der Tropopause aus der Strahlungsbilanz und die Radon-Reifkappen (L6) |
 | 4 | F4 | **Leuchtkraft** | 20 | B | festhalten, dass sie aus der Wunschtemperatur folgt; Albedo und Treibhaus als freie Regler benennen; Weltblatt prüft die Kette |
@@ -319,4 +319,27 @@ Bei 44 Pa ist die Luft am Hill-Radius noch voll stoßbestimmt: Sie fließt über
 **Eigener Fehler:** Die erste blinde Luftprüfung (10. Dezember) hatte das Entweichen schon als „ernstesten Punkt“ gemeldet (p∞/p₀ ≈ 1 %). Ich habe es L1 zugeordnet und als bekannt abgelegt, ohne zu prüfen, dass die λ-Rechnung (Exobase bei r = R) für eine so ausgedehnte Luft nicht gilt. Lehre: Einen Befund nicht in eine bestehende Schublade legen, bevor seine Annahmen geprüft sind.
 
 **Wurzel:** dieselbe wie bei P2 – r_H/R = (m/3M★)^⅓·a/R = 5,5 (Erde: 235). Weiter außen wächst r_H ∝ a. Die Luftfrage (L1) ist damit **enger als die Drehung** und muss zuerst gelöst werden; sie gehört zu Frage 62 im Plan.
+
+### 5.5 Kann Grünhafen seine Luft halten – und hilft ein größerer Bahnabstand? – 11. Dezember 2026
+
+**Eigene Rechnung** (Skript im Arbeitsordner): Bindungsenergie der ganzen Luft 1,4·10¹⁸ J, also dürften über 3 Mrd a im Mittel nur **~14 W** in ihr Entweichen gehen (Sonnenlicht auf der Scheibe: 2,8·10¹¹ W). Isothermer Parker-Wind ab der Höhe, in der die Luft ihre Obertemperatur erreicht:
+
+| Planetenradius (g 9,81) | Obertemperatur | λ dort | Luft fort in |
+|---|---|---|---|
+| 6,35 km (heute) | 40 / 86 / 150 / 300 K | 8 / 5 / 5 / 2 | 1 Tag / 1 h / 20 min / 7 min |
+| 12,7 km (×2) | 40 / 86 / 150 K | 27 / 15 / 13 | 3·10⁷ a / 34 a / 1 Monat |
+| 25,4 km (×4) | 86 / 150 / 300 K | 42 / 30 / 15 | 10¹⁴ a / 1,5·10⁶ a / 1 a |
+| 51 km (×8) | 150 / 300 K | 66 / 33 | sicher / 3·10⁷ a |
+
+Der Bahnabstand kommt in dieser Rechnung nicht vor (bei gleichem Klima, L ∝ a²).
+
+**Blinde Zweitrechnung** (eigener Agent, Hydrostatik mit g(r), Parker- und Roche-Abfluss im Hill-Potential, energiebegrenztes Entweichen nach Watson 1981 / Erkaev 2007, Jeans an der Exobase):
+- Keine Exobase innerhalb des Hill-Radius bei 30–500 K; die Luft ist bis dorthin stoßbestimmt. Lebensdauer **Minuten bis ein Monat** (Parker/Roche), energiebegrenzt **3·10³–10⁷ a** je nach UV-Fluss; 3 Mrd a nur, wenn die Luft weniger als 10⁻¹¹–10⁻¹⁰ des Sternlichts als UV aufnimmt.
+- **Weiter außen hilft nicht:** Der Schallpunkt liegt schon innerhalb des Hill-Radius; außen wird aus dem Roche-Überlauf ein Parker-Wind, die Rate ändert sich um weniger als den Faktor 10. Kein Abstand ändert λ.
+- **Was hilft:** nur λ ∝ g·R. Für 3 Mrd a nötig: **R ≥ 31 km** (Radon, Obertemperatur 174 K; v_esc 0,78 km/s), 45–100 km bei 250–500 K; **O₂ mitzuhalten braucht R ≥ 100–280 km** (v_esc 1,4–2,4 km/s). Geringerer Druck macht es schlimmer; ein schwereres Gas gibt es nicht.
+- Nebenbefunde: O₂ ist mit λ 0,8 schon am Boden ungebunden (fort in 10³–10⁴ a, L4); das Uran liefert mit der richtigen Luftmasse nur ~35 % der Luft nach, und je Radon-Atom vier Heliumatome, die ebenfalls entweichen müssen (F10); entlang der Radon-Reifkurve wären ~15 K/km statt 8 K/km zu erwarten (L3, Feinheit).
+
+**Übereinstimmung:** eigene und blinde Rechnung decken sich (Lebensdauer beim heutigen Radius Minuten bis Tage; nötiger Radius ~25–31 km für Radon bei 150–174 K).
+
+**Urteil:** Der engste Punkt der ganzen Welt liegt nicht bei der Drehung, sondern bei ihrer Grundentscheidung „klein und 1000-fach schwer“: Ein 6,35-km-Körper mit 9,81 m/s² hat 353 m/s Fluchtgeschwindigkeit, und das reicht für keine Luft. Frage 62 ist damit eine Entscheidung über die Planetengröße (oder eine Weltsetzung), nicht über den Bahnabstand. Erst danach lohnt es, Drehung, Bahnen und Kiesel neu zu rechnen.
 
