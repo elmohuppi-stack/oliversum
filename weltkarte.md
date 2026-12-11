@@ -1,6 +1,6 @@
 # Weltkarte: was trägt, was daran hängt, wie sicher es ist
 
-Stand: 11. Dezember 2026 (Karte und Rangliste **dreimal** neu geordnet: nach Frage 62, Maßstab 1:100; nach den Prüfungen 5.13–5.17; und **nach den Spielentscheidungen und der Blindprüfung 5.19** – 63,5 km vorerst, Δv-Rahmen 2–3 km/s, Stern mit schwacher Korona als benannte Dehnung, 3:2-Drehung, kein Feuer an offener Luft); erstellt am 10. Dezember 2026, nach Version 0.6.66. Wunsch des Spielers: Nach dem Fehler mit der Perfluorkohlenstoff-Luft (c_p = 4k angenommen statt nachgeschlagen; die Luft war nicht einmal gebunden, Anhang O.8–O.10) soll so etwas nicht wieder passieren. Dieses Dokument hat drei Teile:
+Stand: 11. Dezember 2026 (zuletzt: **System um den Leuchtkörper ausgelegt**, 5.21; Karte und Rangliste **dreimal** neu geordnet: nach Frage 62, Maßstab 1:100; nach den Prüfungen 5.13–5.17; und **nach den Spielentscheidungen und der Blindprüfung 5.19** – 63,5 km vorerst, Δv-Rahmen 2–3 km/s, Stern mit schwacher Korona als benannte Dehnung, 3:2-Drehung, kein Feuer an offener Luft); erstellt am 10. Dezember 2026, nach Version 0.6.66. Wunsch des Spielers: Nach dem Fehler mit der Perfluorkohlenstoff-Luft (c_p = 4k angenommen statt nachgeschlagen; die Luft war nicht einmal gebunden, Anhang O.8–O.10) soll so etwas nicht wieder passieren. Dieses Dokument hat drei Teile:
 
 1. **Die Arbeitsweise und der Prüfstandard** – wie ein Wert bestätigt wird und wer prüft.
 2. **Die Karte** – die Hauptthemen des Weltenbaus, ihre Abhängigkeiten, ihre Enge und Reichweite, ihr Prüfstand.
@@ -61,7 +61,7 @@ graph TD
   G0[Spielrahmen: kleine eigene Raketen, 2–3 km/s]:::set --> F2
   G0 --> F7
   F1[G = 100×]:::set --> F2[Grünhafen R 63,5 km vorerst, g 9,81]:::set
-  F1 --> F4[Anomalie: Leuchtkörper 1,5–5 Erdmassen, Lauf 6–8 km/s, Jahr 20–30 d]:::stretch
+  F1 --> F4[Anomalie: Leuchtkörper 2,96 Erdmassen, Lauf 7 km/s, Jahr 25 d]:::stretch
   F2 --> F4
   F4 --> F6[keine Korona: XUV ≲ 5·10⁻⁴ W/m²]:::set
   F4 --> F7[Bahnen: normal verteilt, Monde um Grünhafen]:::open
@@ -111,13 +111,14 @@ E = Enge, R = Reichweite, P = E × R. Stufe nach 1.2. „zu prüfen“ heißt: h
 | ID | Wert | E | R | P | Stufe | hängt an | wirkt auf | Quelle, Bemerkung |
 |---|---|---|---|---|---|---|---|---|
 | G0 | **Spielrahmen**: kleine, selbst gebaute Raketen kommen weit – **2–3 km/s** reichen für Grünhafens Bahn, seine Monde und die Nachbarplaneten (Mischung aus KSP und Outer Wilds, keine riesigen Raketen) | – | 5 | – | D | – | F2, F7, Z1, Code | **Spieler, 11. Dezember 2026.** Der Falke ist provisorisch; später werden Fluggeräte aus Teilen gebaut |
+| G1 | **Start von Grünhafen: Ballon als erste Stufe.** Vom Boden kostet die Umlaufbahn eine kleine Rakete ~2,4–2,9 km/s (10 bar Xenon, 58 kg/m³, Schall ~170 m/s), aus 8 km Höhe ~0,93 km/s (ohne Luft ~0,85) | 4 | 5 | 20 | **C** (Blindprüfung läuft) | G0, L2 | Hüpfer, Ballon, Fahrzeuge, Code | **Spieler, 11. Dezember 2026.** Eigene Rechnung (5.21): einfache Bahnrechnung, cw 0,3, Isp 300 s, ohne Schubverlust der Düse – eher zu günstig. Rückkehr fast umsonst (Bremsen in der Luft, kleiner Fallschirm) |
 | F1 | G = 100 × wirklich | – | 5 | – | D | – | alles | Frage 62 (vorher 1000×) |
 | F2 | Grünhafen: R 63,5 km, g 9,81, ρ 5 530 kg/m³, v_esc 1,12 km/s, Bahn 0,79 km/s | – | 5 | – | D | F1, G0 | alles | Frage 62; **bestätigt 11. Dezember 2026 als „vorerst“** – wird fest, wenn der Rest passt. 127 km fällt am Δv (Abflug ~1,75 km/s), 12,7 km bräuchte zwei Anomalien (Sonne, Luft) |
 | F3 | c = 3·10⁸ m/s (echt) | 1 | 5 | 5 | D | – | Funk, Sternwind | Frage 55 |
-| F4 | **Der Stern ist ein Leuchtkörper (Anomalie)**: 1,5–5,3 Erdmassen – weit unter jedem Fusionsstern (bei G = 100× ab 25–35 Erdmassen) –, sonnenartiges Spektrum (~5 500 K), Radius ~11 000–22 000 km, am Himmel ~0,75°. Grünhafen läuft mit **6–8 km/s** in **20–30 d** um ihn (a 1,7–3,3·10⁹ m) | – | 5 | – | D (Anomalie) | F1, G0 | F5, F6, F7, P2, alle Temperaturen | **Spieler, 11. Dezember 2026** (wie die Sonne in KSP). Grund: Ein Fusionsstern ließe Grünhafen mit 40–46 km/s laufen; Reisen zwischen normal verteilten Planeten kosteten dann mehrere km/s. Ersetzt den „sonnenartigen Fusionsstern“ (5.12, 5.17) |
+| F4 | **Der Stern ist ein Leuchtkörper (Anomalie)**: **2,96 Erdmassen** – weit unter jedem Fusionsstern (bei G = 100× ab 25–35 Erdmassen) –, sonnenartiges Spektrum (~5 500 K), Radius ~15 700 km, am Himmel ~0,75°, Leuchtkraft 1,6·10²³ W. Grünhafen läuft mit **7 km/s** in **25 d** um ihn (a 2,41·10⁹ m) | – | 5 | – | D (Anomalie) | F1, G0 | F5, F6, F7, P2, alle Temperaturen | **Spieler, 11. Dezember 2026** (wie die Sonne in KSP; Punkt 7 km/s, 25 d gewählt am selben Tag, 5.21). Grund: Ein Fusionsstern ließe Grünhafen mit 40–46 km/s laufen; Reisen zwischen normal verteilten Planeten kosteten dann mehrere km/s. Ersetzt den „sonnenartigen Fusionsstern“ (5.12, 5.17) |
 | F5 | Energie des Leuchtkörpers: ~0,3 % seiner Ruheenergie je Mrd a | 1 | 3 | 3 | D / bewusst offen | F4 | – | eigene Rechnung 11. Dezember 2026. Der Vorrat reicht; der Umwandlungsweg bleibt ein Rätsel der Welt (wie früher Frage 56) – ein Forschungsziel im Spiel |
 | F6 | **XUV und Wind**: Der Leuchtkörper hat keine Korona – XUV am Planeten ≲ 5·10⁻⁴ W/m², kaum Wind, keine aktive Phase | 4 | 5 | 20 | D (Teil von F4) | F4 | L1, L4, F10, B4 | **Spieler, 11. Dezember 2026.** Die zuerst gewählte Dehnung „schwache Korona eines Fusionssterns“ ist in der Anomalie F4 aufgegangen: eine Abweichung statt zwei. Bei ≲ 5·10⁻⁴ W/m² hält schon die Wärmeleitung reiner Xenonluft die Oberschicht kühl (5.19) |
-| F7 | Bahnen, Monde, Ringe bei G = 100× **um den Leuchtkörper**: normal verteilte Bahnen (Nachbar ~1,3–2× weiter), Übergang vom Boden ~1,7–2,3 km/s einschließlich Bremsen; Grünhafens Hill-Radius ~10 000–13 000 km (157–206 R) | 5 | 5 | 25 | **X** | F1, F4, G0 | Existenz des Systems, Ziele, Ringe | eigene Rechnung 11. Dezember 2026 (5.20, Stufe C). Planeten bekommen verschieden viel Licht – die Vielfalt darf aus der Temperatur kommen. Stabilität und Bahnen nicht gerechnet. Die alten Körper (Kiesel bei 28 km liegt jetzt im Planeten) sind neu auszulegen |
+| F7 | **Das System um den Leuchtkörper** (5.21): Glutstein 0,4 a₀ · heiße Schwester 0,7 a₀ (**Probe**) · Grünhafen 1 a₀ mit zwei Monden (ein kleiner innerhalb der Synchronbahn von 687 km, ein größerer bei ~3 000–5 000 km) · kalte Schwester 1,9 a₀ · Gürtel 2,6 a₀ · erster Riese, Neptun-artig, 4 a₀ · zweiter Riese, Saturn-artig mit Ringen, 7–8 a₀ (**Probe**, der ferne Zwerg als sein Mond). Grünhafens Hill-Radius ~11 600 km (183 R) | 5 | 5 | 25 | **C** (Blindprüfung läuft) | F1, F4, G0 | Ziele, Ringe, Code | **Spieler, 11. Dezember 2026** (Liste und Probekörper); Zahlen eigene Rechnung (5.21, Stufe C). Massen der Riesen und Stabilität offen: bei je 0,2–0,6 % der Masse des Leuchtkörpers liegen die Riesen nur ~4 gegenseitige Hill-Radien auseinander – vermutlich zu eng, eher ≤ 0,1–0,2 % |
 | F8 | Alter: Planet ~1 Mrd a, Galaxis alt (Panspermie); **alte Kruste ~800 Mio a muss erhalten sein** | 2 | 4 | 8 | D | – | A1, P3, L9 | Spieler, 11. Dezember 2026 |
 | F9 | Hauptgas: **Xenon** (echt stabil, aus dem r-Prozess-Gipfel, milderes Wetter, friert erst unter 219 K); **entschieden 11. Dezember 2026**, Radon bleibt formal Alternative | 5 | 5 | 25 | D | U3 | alles an der Luft, Code | 5.13 blind: Radon hält besser, Xenon ist glaubhafter in der Herkunft. 5.15–5.17 rechnen alle mit Xenon |
 | F10 | **Ankunft der Luft** (~0,1 % der Planetenmasse) | 5 | 5 | 25 | **X** | F9, U3, F4 | A1, L9, L4 | Schnelle Einschläge tragen ab (5.16, 5.19); der Xenon-Hydrat-Ringmond ist unglaubwürdig (5.19). **Neu mit F4/F6: Ohne Korona gibt es keine aktive Phase.** Damit trägt vermutlich der Weg **von innen** (5.16): Grünhafen entsteht kalt jenseits der Xenon-Linie, wandert nach innen, Xenon gast in den ersten ~10 Mio a aus – und darf jetzt bleiben. Neu zu rechnen |
@@ -161,10 +162,10 @@ E = Enge, R = Reichweite, P = E × R. Stufe nach 1.2. „zu prüfen“ heißt: h
 
 | ID | Wert | E | R | P | Stufe | hängt an | wirkt auf | Quelle, Bemerkung |
 |---|---|---|---|---|---|---|---|---|
-| S1 | Code: Maßstab 1:100, 10 bar Xenon (58 kg/m³, Bahn 789 m/s), **ohne Feuer**, **Tag 4–6 h, Jahr 20–30 d, Zeitraffer** | 4 | 4 | 16 | **X** | L2, F9, T1, Z1 | Spielgefühl | der Code hat noch den alten Maßstab und 1 bar; die Fahrzeuge der langsamen Zeit (0.6.68) sind darauf gebaut. Luftatmung des Falken fällt weg (T1) |
+| S1 | Code: Maßstab 1:100, 10 bar Xenon (58 kg/m³, Bahn 789 m/s), **ohne Feuer**, **Tag 4–6 h, Jahr 25 d, Zeitraffer** | 4 | 4 | 16 | **X** | L2, F9, T1, Z1 | Spielgefühl | der Code hat noch den alten Maßstab und 1 bar; die Fahrzeuge der langsamen Zeit (0.6.68) sind darauf gebaut. Luftatmung des Falken fällt weg (T1) |
 | T1 | **Kein Feuer an offener Luft**: bei 1 % O₂ erwärmt eine Flamme das Gemisch nur um ~200 K (nötig ~1 500 K) | 3 | 4 | 12 | D (Folgen C) | L0 | Fahrzeugantrieb, Metallurgie, Gesellschaft, S1 | **Spieler, 11. Dezember 2026.** Rechnung: ~4 kJ je mol Luft gegen c_p ~21 J/(mol·K). Verbrennung nur mit mitgeführtem O₂ in geschlossenen Kammern (Raketen tragen den Oxidator ohnehin). Folgen im Spiel: Propeller-Modus elektrisch, Rumpler und Libelle elektrisch oder mit Feder, Ballon mit Sonnenwärme oder leichtem Gas; Metall über Sonnenöfen und Elektrolyse. Mehr O₂ (7–10 %) verworfen: verbraucht das Meer in 40–120 Mio a |
 | T2 | Ballon in 10 bar Xenon: Sonnen- oder Gasballon (kein Brenner, T1); ein CO₂-Gasballon trägt ~38 kg/m³ | 2 | 2 | 4 | C | L2, T1 | Fahrzeuge | eigene Überschlagsrechnung; der Ballon im Code ist für die alte Luft bemessen |
-| Z1 | **Zeit: Echtzeit mit Zeitraffer** (wie KSP) | – | 4 | – | D | P2, F7 | S1, Spielablauf | Tag 4–6 h, Jahr 20–30 d; ein Flug zum Nachbarn dauert 2–3 Wochen, Startfenster alle ~6–9 Wochen – darum Zeitraffer |
+| Z1 | **Zeit: Echtzeit mit Zeitraffer** (wie KSP) | – | 4 | – | D | P2, F7 | S1, Spielablauf | Tag 4–6 h, Jahr 25 d; Flüge zu den Schwestern 10–22 d, Startfenster alle ~5–6 Wochen, zum zweiten Riesen ~110 d – darum Zeitraffer |
 | B5 | Raumfahrt (Δv, Start durch dichte Luft) | 4 | 3 | 12 | zu prüfen | F2, L2 | Technik | Raketen tragen ihren Oxidator ohnehin |
 | B7 | Atmen: Vogellungen, ≥ 7–8 kPa O₂ bei 10 bar | 3 | 3 | 9 | B | L0 | Tierwelt | 5.9 blind |
 | B9 | **Zeit und Stickstoff für das Leben**: Meer und Leben sind höchstens so alt wie die dichte Luft (≤ ~300 Mio a); N₂ hält nicht (5.16) – ohne N₂ keine Stickstoff-Fixierung | 4 | 4 | 16 | **X** | A1, L0 | Aliens, Gesellschaft, Biome | neu auf der Karte (aus dem Archiv, Merkliste N1). Panspermie liefert Mikroben, keine Zivilisation; langsame Einschläge für Lithopanspermie gibt es bei 40–64 km/s nicht |
@@ -253,11 +254,11 @@ Sortiert nach Priorität, bei Gleichstand nach Reichweite, dann nach dem, was an
 
 | Rang | ID | Thema | P | Stufe heute | Nächster Schritt |
 |---|---|---|---|---|---|
-| 1 | F7 + G0 | **Das System um den Leuchtkörper** | 25 | X | das System neu auslegen: Planeten, Abstände, Monde um Grünhafen, jeder Körper mit eigenem Kniff; dann N-Körper-Rechnung über 1 Mrd a. Gibt Ziele für das Spiel frei |
+| 1 | F7 + G1 | **Das System um den Leuchtkörper und der Ballonstart** | 25 | C | ausgelegt (5.21); Blindprüfung läuft (Start, Reisen, Riesen, Stabilität, Schwestern, Glutstein); danach Massen der Riesen festlegen und N-Körper-Rechnung über 1 Mrd a |
 | 2 | F10 | **Ankunft des Xenons nach der aktiven Phase** | 25 | X | Wege sammeln und grob rechnen (spätes Ausgasen aus kaltem Inneren, langsame Trümmer der eigenen Bahn); Ringmond aus Hydrat ist verworfen |
 | 3 | B9 | **Zeit und Stickstoff für das Leben** | 16 | X | Wie kommen Aliens in ≤ 300 Mio a zustande (Panspermie reicht nicht)? Woher kommt Stickstoff? Das berührt die Erzählung, darum zuerst als Frage an den Spieler |
 | 4 | L9 + A1 | **Kohlenstoff, O₂- und CO₂-Nachschub** | 25 | B | Bilanz für die gewählte Luftdauer festhalten (Weltblatt); prüfen, ob die schwache Korona den Verlust der Spurengase senkt |
-| 5 | F4 + P2 | **Leuchtkörper und Drehung festlegen** | 25 | D / C | Masse, Abstand und Jahr innerhalb 6–8 km/s und 20–30 d wählen; Blindprüfung der Drehung (läuft) einarbeiten; ins Weltblatt |
+| 5 | F4 + P2 | **Leuchtkörper und Drehung ins Weltblatt** | 25 | D / B | Punkt gewählt (7 km/s, 25 d, 2,96 Erdmassen; 5.21), Drehung blind geprüft (5.20); beides ins Weltblatt |
 | 6 | L5 | **Klima** | 20 | B | CO₂ niedrig (0,1–0,3 %) festlegen, da die Oberschicht es nicht mehr braucht; Albedo begründen |
 | 7 | L2 + S1 | **Code auf 1:100, 10 bar Xenon, ohne Feuer, Tag 4–6 h, Zeitraffer** | 20 | X | Xenon-Stoffdaten belegen (Stufe A), `sound.ts`; dann Maßstab, Flugmodell, Fahrzeuge (T1, T2) |
 | 8 | L3 | **Wetter und Höhe für Xenon** | 16 | C | Schneegrenze und Wolken bei 305–320 K rechnen, mit dem Gelände abgleichen |
@@ -1223,3 +1224,47 @@ Am Himmel ist der Leuchtkörper ~0,75° groß (Sonne 0,53°). Ein Fusionsstern b
 **Urteil der Prüfung:** Ein 4–6-h-Tag hält nicht einfach so; die Luft würde ihn in ≤ 300 Mio a auf ~1 h treiben. **Er hält als Gleichgewicht, wenn das Meer flach ist:** ~100–300 m im Mittel bei Becken auf 30–70 % der Fläche, ~30–60 m bei fast globalem Meer. Tiefe Meere (≥ 0,5 km) halten ihn nicht. Andere Wege (thermische Flut 20× schwächer, dichte Luft jünger als 10–50 Mio a) sind unwahrscheinlich. Vor- und rückwärts sind beide möglich, vorwärts etwas natürlicher. **Der Tag wird damit eine Folge der Meeresform** – er wandert mit Meeresspiegel und Beckenform (ein Spielthema: alte Tageslängen im Gestein).
 
 **Entscheidung des Spielers (11. Dezember 2026):** Das Meer wird flach (Becken auf 30–70 % der Fläche, ~100–300 m im Mittel, Knoten M1); es hält den 4–6-h-Tag.
+
+### 5.21 Das System um den Leuchtkörper – und der Ballonstart – 11. Dezember 2026
+
+**Entscheidungen des Spielers:** Lauf **7 km/s**, Jahr **25 d** (Leuchtkörper 2,96 Erdmassen, a₀ = 2,41·10⁹ m, Leuchtkraft 1,6·10²³ W, Radius ~15 700 km bei 5 500 K, Grünhafens Hill-Radius ~11 600 km). **Ballonstart** als Weg ins All. **Die Liste der Körper** wie unten, mit **heißer Schwester und zweitem Riesen als Probekörpern**: Sie werden gebaut und im Spiel ausprobiert; ob sie bleiben, entscheidet der Spieler danach.
+
+**Eigene Rechnung (Stufe C; Skripte `pruefung/r3/sys-5.21/`).**
+
+*Was G = 100× erlaubt:*
+- Felskörper bei fester Dichte: g ∝ G·ρ·R. Erdschwere bei R ~64 km (Flucht 1,12 km/s), Marsschwere bei ~34 km (0,50 km/s), Mondschwere bei ~17 km (0,24 km/s).
+- Luft hält nur auf Körpern ab etwa Grünhafens Größe. Jeans-Parameter λ = v_esc²/v_th² für Xenon bei 300 K: Grünhafen 33, marsgroß 6,6. N₂ und CH₄ halten auf keinem kleinen Körper.
+- **Gasriesen behalten die Fluchtgeschwindigkeit ihres echten Vorbilds** (M ∝ G^−³ᐟ², R ∝ G^−½): Neptun-Analog 0,017 Erdmassen, R ~2 500 km, g ~110 m/s², Flucht 23 km/s; Sub-Neptun 0,005 Erdmassen, R ~1 500 km, Flucht 16 km/s. Landen nie; Monde über Zünden tief im Schwerefeld oder Bremsen in der Luft.
+- Unter 10 bar regnet Xenon unter ~220 K (Clausius-Clapeyron, ΔH 12,6 kJ/mol, Siedepunkt 165 K; grob). Unter 161 K ist es fest.
+
+*Der Start durch 10 bar Xenon* (einfache Bahnrechnung: senkrechter Start, Kippprogramm optimiert, cw 0,3, Isp 300 s, Kreisbahn in 20 km Höhe; ohne Schubverlust der Düse bei 10 bar Außendruck und ohne Wellenwiderstand – eher zu günstig):
+
+| Start | 0,3 t (Ø 0,5 m) | 2 t (Ø 1 m) | 10 t (Ø 1,6 m) | 60 t (Ø 3 m) |
+|---|---|---|---|---|
+| Boden | 2,89 km/s | 2,37 | 1,91 | 1,65 |
+| 2 km | 1,90 | 1,64 | 1,42 | 1,25 |
+| 4 km | 1,38 | 1,22 | 1,10 | 1,04 |
+| 8 km | 0,95 | 0,93 | 0,91 | 0,91 |
+| 12 km | 0,85 | 0,85 | 0,84 | 0,84 |
+
+Ohne Ballon frisst schon der Weg in die Bahn den Spielrahmen G0. Ein Ballon in Xenon trägt gewaltig: am Boden ~56 kg je m³ leichten Gases, in 8 km Höhe noch ~0,8 kg. Mit dem Ballonstart (G1) hängen langsame Zeit, Ballonfeld und Hüpfer zusammen.
+
+*Das System* (Hohmann, ab niedriger Bahn um Grünhafen; Kosten ab Ballonstart bis zur Landung, ohne Vorbeiflüge; T_eq bei Albedo 0,3 nur als Maß für die Lage):
+
+| a/a₀ | Körper | T_eq | Ab Bahn | v∞ an | Landen | Ab Ballon gesamt | Flug |
+|---|---|---|---|---|---|---|---|
+| 0,4 | Glutstein: klein, luftlos, gebunden; Blei- und Zinnseen am Sonnenpunkt (~650 K) | ~455 K | 1,28 | 2,16 | 2,18 | ~4,4 km/s | 7 d |
+| 0,7 | **Probe:** heiße Schwester | ~345 K | 0,48 | 0,71 | ~0 (Luft) | ~1,4 | 10 d |
+| 1 | Grünhafen; Monde ab Bahn ~0,35 km/s, Flug 0,5–18 h | 287 K | | | | | |
+| 1,9 | kalte Schwester: Xenonregen, Seen aus flüssigem Xenon | ~210 K | 0,72 | 0,86 | ~0 (Luft) | ~1,65 | 22 d |
+| 2,6 | Gürtel | ~180 K | 1,03 | 1,11 | ~1,1 | ~3,1 | 30 d |
+| 4 | erster Riese, Neptun-artig | ~145 K | 1,41 | 1,29 | – | ~2,3 bis zur Ankunft | 49 d |
+| 7–8 | **Probe:** zweiter Riese, Saturn-artig mit Ringen; ferner Zwerg als Mond | ~105 K | ~1,8 | ~1,3 | – | ~2,7 bis zur Ankunft | ~100–110 d |
+
+**Die heiße Schwester** (eigene Einschätzung, nicht gerechnet): Bei 0,7 a₀ kommen im Mittel ~1 100 W/m² an; selbst Albedo 0,7 liegt über der Runaway-Schwelle. Das Meer verdampft. Ohne Kältefalle erreicht Wasserdampf die Oberschicht und entweicht (λ für H₂O bei 300 K ~4,5), CO₂ ebenso. Übrig bleibt **eine trockene Wüste unter ~10 bar Xenon, ~350–380 K**, kaum Treibhaus, Dünen in dichter Luft. Ohne Meer bremst nichts die thermische Gezeit: **Tag ~30–40 min** (Endpunkt aus 5.20), sichtbar abgeplattet. Keine Venus, sondern Grünhafen ohne Meer.
+
+**Grünhafens Monde:** Synchronbahn bei Tag 5 h in 687 km Abstand vom Mittelpunkt. Ein kleiner Mond darunter wandert langsam nach innen (die Kiesel-Idee; wie schnell, ist offen). Ein größerer Mond bei ~3 000–5 000 km liegt sicher in der Hill-Sphäre.
+
+**Mein Fehler beim Gespräch:** Ich nannte zwei Riesen mit je ~0,2–0,6 % der Masse des Leuchtkörpers „stabil wie Jupiter und Saturn“. Nachgerechnet liegen sie bei 4 und 7,5 a₀ dann nur ~4 gegenseitige Hill-Radien auseinander; Jupiter und Saturn haben ~8 bei 0,1 % und 0,03 %. Die Massen der Riesen müssen wohl kleiner sein (≤ 0,1–0,2 %, also Sub-Neptune), oder die Abstände größer. Das prüft die Blindprüfung.
+
+**Blindprüfung:** läuft (Start, Reisen, Riesen, Stabilität und Monde, kalte Schwester, heiße Schwester, Glutstein). Bis dahin bleiben F7 und G1 auf Stufe C.
