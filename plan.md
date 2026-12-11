@@ -635,3 +635,290 @@ Die Fragen zur Welt (gleiche Nummern) stehen in [weltenbau.md, Offene Fragen](we
 | 36 | Luft: was beim Durchsehen auffiel ([13.11](weltenbau.md#luftspiel)) | **Stand 0.6.48:** (1) ✅ **Wind gebaut** – glattes Feld je Körper (8/12/6/14 m/s), stärker oben, Böen, wirkt auf Auftrieb, Widerstand und Mach, im HUD als „Wind x m/s“; (4) ✅ **Dämmers Hülle ist Staub** (entschieden 8. Dezember 2026), `drag` 0,15 bleibt. **Offen:** (2) **keine Temperatur je Körper** – Glutstein schallt wie Grünhafen, obwohl heiß; (3) **Luftatmung bei 1 gedeckelt** – Glutsteins 1,33 wirkt nur als Auftrieb/Widerstand |
 | 38 | Wie dick wird der Luftsaum gezeichnet? | **geklärt 8. Dezember 2026:** Die Exosphäre bis 3,8 R ist **unsichtbar** (Vakuum); sichtbar ist der Dunst bis 1–4 km über dem Grund, also **1,15–1,4 R**. Das Spiel zeichnet 1,13 R – etwas knapp. **Entscheidung: 1,25–1,4 R**, gebaut in 0.6.49 als `scale` 1,30 (etwa 2 km Saum) |
 | 39 | Bekommt der Wind Bänder statt Rauschen? | **entschieden 8. Dezember 2026 (Spieler): ja, Bänder – gebaut in 0.6.50** (zonale Jets, etwa zwei je Halbkugel, mit der Drehung, 14 % Meridionaldrift, Böen). Die Drehung ist schnell, also gibt es **zonale Bänder** ([13.12](weltenbau.md#luftschichten); seit Frage 59 ist die feuchte Luft bedingt labil – Schauer und Gewitter kommen dazu, die Bänder bleiben). Der Wind ist seit 0.6.50 ein Bandfeld; Bänder (Ost–West, rückwärts wegen der Anomalie, 8–15 m/s) wären physikalisch richtiger und für den Ballon schöner |
+
+<a id="bereinigung"></a>
+## Anhang (vorläufig): Bereinigung Spiel ↔ Code
+
+Aus dem alten Anhang übernommen (Sichtung vom 11. Dezember 2026, [weltenbau-archiv.md](weltenbau-archiv.md)). Jeder Punkt wird gegen den heutigen Code geprüft und dann an seiner Stelle im Plan, im README oder in stufen/ eingearbeitet oder gestrichen. Vieles wird mit der Umstellung des Codes auf 1:100 ohnehin neu geschrieben; zuerst kommt, was danach noch stimmt (z. B. die still gelockerten Steilheitstests).
+
+**Aus A (Aufbau und Form)**
+
+6. **Wunschliste D:** Einträge nicht in Reihenfolge (0.6.58, 0.6.56, 0.6.55, 0.6.51 …), es fehlen 0.6.52, 0.6.54, 0.6.57, 0.6.59 ff.; der Kopf des Plans nennt 0.6.65, der Text reicht nur bis 0.6.60.
+7. **stufen/6-inhalt.md** endet bei 0.6.47; alles danach steht nur im README und im Plan.
+8. **README:** „Stand: Stufe 2 ist gebaut“ passt nicht zu 0.6.x; die Chronik ist durcheinander; „Aufbau von src siehe stufen/2-flugprototyp.md“ ist veraltet (heute u. a. `systems/`, `physics/`, `world/`).
+9. **Plan 9 „Mögliche Ordnerstruktur“** (Generator in `world/`, `ui/Logbuch`) ≠ wirkliche Struktur (`src/systems`, kein Logbuch-Modul). „Letzte Version 7.x“ passt nicht zur Zählung 0.x.
+10. **Weltblatt:** Die Einleitung zu 13 sagt „Weltblatt (geplant)“, Frage 10 „kommt mit dem Weltblatt“, Weiterarbeiten „Vor dem Weltblatt …“ – `src/world/sheet.test.ts` gibt es längst.
+
+**Aus C (Zahlen im Code gegen Texte)**
+
+| Größe | Werte und Stellen |
+|---|---|
+| Druck Landeplatz | „0.30 bar“ (README) · 0,27 bar (Plan, Landeplatz) – Code `p0: 30000` ist der Meeresspiegel |
+| Mitteltemperatur | 12 °C (HUD 0.6.55) · 20 °C (0.6.65); Code `ground: 288` (15 °C) – prüfen, welcher Wert gemeint ist |
+| Wind am Boden Grünhafen | 8 m/s (README 0.6.48, Code `wind: 8` als Körperwert) · 4,4 m/s (13.30: 55 % des Jets) |
+
+**Aus D (Berge, Meer, Landeplatz)**
+
+1. **Gipfelhöhe Grünhafen** wandert: 630 (stufe 2) → 1000/350 (10.3.3 Geschichte) → 254 (0.6.6) → 620 („vorher 620“ in Plan 3, 13.6, 13.15, 13.32) → 550 (README „von 550“, Tabelle 13.33) → 567/568/560 (Frage 34, Zonentabelle 13.4, 13.31) → 626 → **724** (Code-Kommentar, heute). Viele Texte nennen noch einen alten Wert als „heute“.
+2. **Steile Fläche:** Plan 3 und README „3,3 % des Landes steiler als 50°“, 13.33 „1,7 %“ für peaks 150. Die Prüfung warnt ab **3 %** (`systems/check.ts:168`), Stufe 3.5 Punkt 6 nennt „> 1 %“ – mit 3,3 % würde die Warnung anschlagen.
+4. **Wasser:** Abschnitt 6 „Wasserfläche … noch nicht gebaut“, Frage 34 „noch nicht gebaut“ – gebaut seit 0.6.59.1 (42 %, `landBias -0.08`). Weiterarbeiten 5 „zuerst mehr Wasser“ und „vor dem Ballon muss Wind gebaut werden (heute steht die Luft still)“ – Wind gibt es seit 0.6.48. Tabelle 13.31 „wie gebaut 22 %“.
+5. **Höhe Landeplatz:** 130 m (13.8, 0.6.18) · 135 m (13.31) · 126 m.
+6. **Breite der Basis:** 14° N (6-inhalt 0.6.21) · 7,6° S (0.6.26, Wunschliste A) · **15° S** (README, Plan 3). Der **Code-Kommentar** in `systems/standard.ts:69` sagt noch „leaning so that the base lies at 14° north“.
+
+**Aus E (Kiesel)**
+
+3. **Gezeitenregel widersprüchlich:** 6-inhalt 0.6.40 „von beiden Seiten zum synchronen Radius gezogen, Bindung 10⁴–10⁵ a“ · 13.8 und Code-Kommentar (`standard.ts:117`) „der synchrone Radius ist kein Attraktor, wer innen gegenläufig ist, fällt“.
+
+**Aus F (Ringfels, Salzlauf, Dämmer)**
+
+1. **Mondbahnen:** Plan 3 Standardtabelle (Groß) Hüter/Nuss/Treiber 4,3/5,7/7,3 km · 0.6.61 10,4/16,0/25,5 km Kop (Code Groß 4 259/6 550/10 440 → passt zu 0.6.61). 6-inhalt-Tabelle (Kop): Radius 5 860 m, Bahn 732 km, Monde 8,25/11,1/14,05, Ringe 8,5–13,7 km, Dämmer 146 km, „vier Monde“ – alles alt.
+2. **Zahl und Art der Schäfermonde:** README „zwei Schäferhundmonde + Lückenmond“ · README 0.6.61 „drei Schäfermonde“ · 13.34/README 0.6.64 „sechs Schäfermonde“. Im Code sind es drei Monde bei Ringfels (Hüter, Treiber = Schäferhund; Nuss = Lückenmond) und drei bei Salzlauf (Muschel = Schäferhund, Perle = Lückenmond, **Schaum = „Eismond“**, nach 13.23 ein eingefangener unregelmäßiger). „Sechs Schäfermonde“ stimmt also weder in der Zahl noch in der Art.
+3. **Masse:** „doppelte Masse“ (README 0.6.59, Plankopf „Ringfels ×2“) · ×1,59 (13.23, 13.30, Code-Kommentar „not twice“).
+4. **Bahn:** 3 401 · 3 398 km. „drei Stufen“ · „wenigen Stufen“ (Gelände).
+5. **Dämmer-Bahn:** 60 km Groß / 146 km (alt) · 120 km (Code 49 134 Groß ×2,44).
+6. **Was Dämmer ist** – sechs Fassungen: „dichte orange Dunstluft“ (Plan 3, README „wie Titan mit Dunst“, Code-Kommentar `standard.ts:162` „thick orange haze and dark methane lakes, like Titan … a glider's world“) · „zweieinhalbmal so zäh“ (6-inhalt) · „Staub“ (README, 0.6.48, Zahlentabelle „0 Pa“) · „keine Luft, nur Geysir-Hülle“ (Plan 2, 13.10, 13.17) · „Staub und Asche“ (13.11) · „Staubmond“ (13.19).
+
+**Aus G (Frostkern, Kleinplaneten)**
+
+5. **Frostkern:** „sechs Geysire“ (Weltenbau) – im Code gibt es keine Geysire (weder Frostkern noch Dämmer).
+6. **Kleinplaneten Scherbe, Flocke, Krümel, Scholle** und Scherbes Mond (13.2x) – im Code nicht vorhanden, README erwähnt sie nicht; im Plan nicht als „geplant“ markiert.
+
+**Aus H (veraltete Code-Aussagen)**
+
+6. **Veraltete Code-Aussagen im Weltenbau:** 13.11 „Druck nicht im Code“ (p0 seit 0.6.55); Frage 36 „offen: keine Temperatur je Körper, Luftatmung“ (gebaut 0.6.51); 13.11 Punkt 1 Wind „55 → 130 % gleichmäßig nach oben“ (Jet seit 0.6.55, Code `wind.ts:36` 55/130/85 %); Frage 39 Restsatz „Bänder wären physikalisch richtiger“ (Bänder gebaut).
+
+**Aus K (Spiel/Dokumente ↔ Code)**
+
+| Text sagt | Code/Stand |
+|---|---|
+| Notruf auf Taste N (stufe 2) | `input/bindings.ts:26` N = Schub auf null (`throttleCut`), Notruf ist ein Knopf |
+| Schaden: 3 Hüllenpunkte, Neustart am Landeplatz, kein Game Over (Plan 5, stufe 2) | Besatzung, Vermisste, Weltraumcenter gebaut; Hülle `x/3` gibt es weiter (main.ts) |
+| Fahrwerk-Grenzen 5/3/25 m/s (stufe 2) | 11/9/30 (Plan 10.3.3); Code `safeGearSpeed 11`, `safeHullSpeed 9` |
+| Isp 320/3 200 (stufe 4 „Gebaut“) | `ship/spec.ts:104` 507/5 070 (seit 0.6.16) |
+| Landehilfe „noch nicht gebaut“ (Plan 5) | gebaut (stufe 2) |
+| Notreserve (Plan 5) | nicht gebaut (stufe 4) |
+| README „unter Hoch bauen nur zwei Helfer“ | stimmt mit `terrainPool.ts` (Hoch bis vier, Mittel/Niedrig zwei) – aber 0.6.39-Text klingt anders, prüfen |
+| Gamepad (Plan 2, optional) | nicht gebaut, nirgends als offen geführt |
+| Spielstände nur für das geflogene Schiff, zu Fuß nicht (stufe 5) | Spielstand v5/v6 hält Besatzung und Fußgänger; `SAVE_VERSION = 6` |
+| Spielstand v7 | doppelt vergeben: Notizbuch (erkundung.md) und Fahrzeugart (Plan 5/13.9) |
+| „Flamme zeigt immer nach unten“ (stufe 5) | Gondeln drehen sich |
+| „fünf Größen“ (stufe 3.5) | sechs Größen |
+| Plan 7 Laden-Liste ohne Kopernikus; „Exzentrizität (heute Kreisbahnen)“ | Kopernikus ist Standard; Komet hat e = 0,66 |
+| Grünhafen-Einfluss „etwa 17 km“ (Plan 4, 6-inhalt) | 32,1 Kop / 13,2 Groß; Knolle 7,2–7,6 · 10,2 km |
+| Plan 3 „Planeten 1 000–3 000 m Radius“, „5–12 m/s²“ | Ringfels 3 024, Salzlauf 4 860 m; Frostkern 4 m/s² |
+| „Alle Bahnen außer Kiesels prograd“ | Dämmer auch rückläufig (`i: π − plane.i`) |
+| Delta-v-Tabelle „Stand 0.6.20“, „Transfer kostet fast nichts“ | vor 0.6.59 (Sonne ×100) |
+| 1b „äußerste Bahn ~290 km“, Frage 9 „Ringfels ~290 km“ | 3 401 km |
+| 1b „Fortbewegung: Auto, Boot …“ in der Spalte „gebaut“; „fliegt ein Schiff, das man nicht gebaut hat“ | Fahrzeuge nicht gebaut; Spieler baut Schiffe |
+| Plan 6 „Wolken – nächste Schritte“, E-Liste ohne ✅ | Wolken gebaut 0.6.50 |
+| D „Ziel durch Klick“ als offen | „gebaut in 0.6.38“ im selben Eintrag |
+| erkundung.md Haken 6 „Drehung kommt erst mit Stufe 6“; Reihenfolge-Punkte | Drehung gebaut; Punkte erledigt |
+| erkundung.md „Teilchenzähler“ / „Zählrohr“, „Logbuch“ / „Notizbuch“ | Namen uneinheitlich |
+| Hüpfer: „der Anfang geht Stufe 7 vor / erstes Fahrzeug im Weltraumcenter“ (10.6, 13.9), „mit ihm beginnt der Spieler“ (erkundung) · „kommt nach 5 und 6“ (Weiterarbeiten 7) · „Auto ist erstes Fahrzeug“ (Plan 5) | Reihenfolge ungeklärt |
+| Plan 3 Standardtabelle „in den Mockups so umgesetzt“ | Mockups überholt |
+| Zahlentabelle Spalte „Bahn heute“ | enthält 0.6.58-Werte; 13.23 „heute 1,8–2,3“ ebenso |
+| 13.26 Brocken „40–380 m“ in einem Kopernikus-Abschnitt | Groß-Werte |
+| 13.26 Sonne kleiner zeichnen, Planeten mit Phasen („heute Marken“) | nicht gebaut, nicht als Wunsch geführt |
+
+**Aus L (Welt ↔ Code)**
+
+1. **Dämmer ist im Code ein Titan:** `systems/standard.ts:186–193` – `liquid: 'methane'`, Seen (`seaLevel -10`), Atmosphäre mit `drag 0.15`, `wind 14`, Schall (64/65 m/s im README), aber `p0: 0`. Der Weltenbau (13.10, 13.17) sagt: keine Luft, nur Geysir-Hülle. Ein luftloser Körper mit Wind, Widerstand und Schall widerspricht beidem.
+2. **Glutstein hat im Code Lava** (`liquid: 'lava'`, Hülle verbrennt, main.ts:1111–1122), der neuere Weltenbau Schwefelseen bei 500 K.
+3. **Reif auf Ringfels:** 13.34 begründet den Reif mit Salzlaufs entweichender Luft. Im Code tragen auch Hüter/Nuss/Treiber `frost: 1`, und die Ringe von Ringfels sind seit 0.6.64 reifweiß (`world/belt.ts:99`) – 3 401 km von Salzlauf entfernt.
+5. **Wasser als Boden:** Regel „Wasser ist kein Boden“ (stufe 2, Plan 4) gegen Salzlauf (nur Ozean, `liquid: 'water'`) – wo landet man dort? Im Text nicht geklärt.
+6. **Schall nach Breite:** 13.35 115 → 109 m/s, `wind.ts` kennt die Breite – ob `sound.ts` sie nutzt, prüfen.
+
+**Aus M (Wiederholungen im Spiel)**
+
+- **README ↔ Plan:** Das README wiederholt große Teile des Plans und die Versionschronik (116 m/s steht zweimal im README selbst).
+- **Wunschliste D ↔ stufen/6-inhalt.md ↔ 13.11/13.12:** Wind, Schall und Wolken sind je dreimal beschrieben, mit abweichenden Zahlen (siehe C).
+- **Hüpfer:** Plan 5, 10.6, 13.9, Frage 28, Weiterarbeiten 7, erkundung.md.
+- **Langsame Zeit / Zeitalter vor dem Flug:** 1b, 5, 10, Fragen 32/33, erkundung.md.
+- **Kopernikus-Zahlen:** drei Tabellen (Plan 3, 6-inhalt, Zahlentabelle in 13) mit verschiedenen Ständen.
+
+**Aus O.0 Punkt 10 (Bahnen und Δv im Spiel)**
+
+10. **Bahnen und Δv im Spiel (Abschnitt 5, Fragen).** Die Δv-Tabellen sind von vor der ×100-Sonne: der Transfer kostet 51–158 m/s (8–22 % der Reise); Bahnplanung spart jetzt Treibstoff; Tankgrößen 450/750 m/s gelten nicht mehr. Ebenenwechsel: Glutstein (12,5 km) und Frostkern (73 km) liegen bis jenseits ihres Einflussbereichs neben der Ebene („man trifft trotzdem“ falsch), am Knoten eingefaltet kostet der Wechsel aber nur 0,3–12 m/s statt 79/14/19. Gürtel-Ankunft v_∞ ≈ 231–234 m/s, nicht 440 (Schluss „Einfang schwer“ bleibt). Das System verletzt die eigene Regel R3 (Grünhafen–Dünenkamm 3,033:1, 1,1 % neben 3:1; Ringfels–Salzlauf 0,2 % neben 7:3).
+
+**Aus O.0a (Steilheit)**
+
+| Anhang | Entscheidung |
+|---|---|
+| D Steilheit | 3,1 % des *Landes* (1,7 % der ganzen Fläche) – README/Plan 3 haben recht, 13.33 verwechselt die Bezugsfläche; die genannte 55°-Grenze ist gerissen, Tests wurden still auf 57°/58° gelockert |
+
+**Aus O.1 (Prüfung der Spielabschnitte 0–12, Stand 10. Dezember 2026; Zeilennummern beziehen sich auf das alte plan.md)**
+
+Grundlage: `src/systems/standard.ts` (k = SIZE_SCALE.kopernikus = 6350/2600 = 2,4423; Sonne ×100 mit SUN_F = 100^⅓), `check.ts` (GM = g·(R·k)², SOI = a·(m/M)^0,4), `sound.ts`, `sheet.test.ts`. Masse/Dichte mit G = 1000·6,674·10⁻¹¹. Skripte: `pruefung/o1/` (sys.py, more.py, air.py, chk.ts; chk.ts ruft `checkSystem(standardData('kopernikus'))` und tastet Grünhafen mit 200 000 Punkten ab).
+
+---
+
+##### 1b / 2 Entscheidungen (Zeilen 99–183)
+
+| Z. | Behauptung | Nachgerechnet | Urteil | Anmerkung |
+|---|---|---|---|---|
+| 99, 591 | Schall 120 m/s, Falke über Grund fast überall Überschall (240 m/s = Mach 2) | c = √(γkT/m): γ 1,33 → 120,3; γ 1,23 (Code) → 115,7 m/s | ✓ (rechnerisch) / ⚠ (Physik) | Rechnung stimmt mit dem γ im Code. Das γ selbst ist für das Gas falsch, siehe 13er-Block unten (Z. 591/599): ein realistisches γ ≈ 1,05 ergibt c ≈ 106 m/s. Der Überschall-Befund wird damit noch stärker. |
+| 106, 123 | Heimat 12,7 km, Bahn 250 m/s | 2·6350 m; √(9,81·6350) = 249,6 | ✓ | |
+| 106 | „äußerste Bahn ~290 km“ | heute: Ringfels 3 401 km, Salzlauf 5 990 km (Kopernikus) | ✗ | Überholt seit 0.6.59 (Sonne ×100). Das ist der Wert vor 0.6.59, bei Groß. |
+| 117 | 2,8 kg/m³ Luft | ρ = pM/(RT) = 30 000·0,222/(8,314·288) = 2,78 | ✓ | |
+| 182 | „ohne Schwerluft hält kein Körper Luft, erst ab etwa 90 km Radius“ | λ = gRm/kT = 10 bei g = 9,81 (festes g), N₂, 288 K → R = 87 km | ⚠ | Gilt nur bei festem g = 9,81. Bei Erddichte (Skalierung wie im Spiel, g ∝ R) reichen 26 km (λ 12,2), wie Frage 35 selbst nachträgt. Die Zeile widerspricht der eigenen Nachrechnung. Richtig ist **26 km bei Erddichte** (oder 87 km bei g = 9,81). |
+| 183 | Skalenhöhen nach 222 u und Bodentemperatur | H = kT/(mg) Grünhafen 1 100 m (Code 450·k = 1 099) ✓; Dünenkamm 1 249 (Code 511·k = 1 248) ✓; Glutstein 2 676 (Code 1096·k = 2 677) ✓ | ✓ | |
+
+##### 3 Maßstab und System, Tabelle Groß (Zeilen 186–219)
+
+| Z. | Behauptung | Nachgerechnet | Urteil | Anmerkung |
+|---|---|---|---|---|
+| 192 | Sonne R 10 000 m, GM 5,64·10¹⁰ | 564·10⁸ | ✓ | |
+| 193 | Planeten R 1 000–3 000 m | Salzlauf 4 860 m, Ringfels 3 024 m (Groß) | ✗ | Der Bereich ist veraltet und muss bis ~5 000 m gehen. |
+| 195 | Neigungen 3,5/1,5/2,5°, Wanderer 29°, Brocken ≤ 1,4° | Daten: 0,5 rad = 28,6°, 0,025 rad = 1,43° | ✓ | |
+| 195 | „höchstens einige Kilometer neben der Ebene, die Einflussbereiche trifft man trotzdem“ | max. Abstand von der Ebene = a·sin i. Kopernikus: Glutstein 12,5 km (SOI 6,0), Dünenkamm 26 km (SOI 44,7), **Frostkern 73 km (SOI 56)**; Groß: Frostkern 30 km (SOI 23) | ✗ | Seit 0.6.59 (Bahnen ×4,642) sind es Dutzende km. Abseits der Knotenlinie verfehlt man **Glutstein und Frostkern** ohne Ebenenwechsel. |
+| 196 | Sonnenaufgang alle 19,9 min, im Westen | 1/(1/30 + 1/59,31) = 19,92 min, rückläufig | ✓ | |
+| 196 | Äquator 22 m/s | 2π·6350/1800 = 22,17 | ✓ | |
+| 196 | „Umlaufbahn kostet etwa 44 m/s mehr“ | 2·22,2·cos 15° = 42,8 | ≈ / ⚠ | Gilt nur, wenn man unbedingt nach Osten (prograd zur Bahn) in die Umlaufbahn will. Man kann nach Westen starten und spart 22 m/s. Auch Abflüge zu anderen Planeten lassen sich aus einer rückläufigen Parkbahn brennen, denn die Richtung der Austrittshyperbel hängt nur vom Brennort ab. Es ist also kein Zwangsaufschlag. Ziel Kiesel: der Start nach Westen ist sogar der richtige. |
+| 196 | Glutstein Drehung 14,6 min, Jahr 17 | 1/(1/120 + 1/16,64) = 14,61; Jahr 16,64 | ✓ | |
+| 196 | Dünenkamm 60, Frostkern 40, Ringfels 38,6, Wanderer 17 min | 60,0 / 40,4 / 38,64 / 17,2 | ✓ | |
+| 196 | synchroner Radius 31,9 km, Kiesel innen bei 28,1 km | (GM·T²/4π²)^⅓ = 31,90 km; a = 11 500·k = 28,09 | ✓ | |
+| 196 | Kiesel überholt den Boden in 2,4 h (143 min) | Umlauf 24,78 min; 1/(1/24,78 − 1/30) = 142,5 min | ✓ | Der Code-Kommentar in standard.ts („Its own lap is 26.4 min“) ist veraltet. |
+| 196 | Konzept: Mond gegen die Drehung fällt immer, mit der Drehung innen fällt / außen wandert | Gezeitenmoment ∝ sign(n−Ω) | ✓ | |
+| 196 | Zeiten wachsen mit √Größe | T ∝ √(R/g) bei festem g | ✓ | |
+| 197 | Bahnradien 84–896 km (Gürtel), Wasserplanet 2 453 km | 18 000·4,642 = 83,6; 193 000·4,642 = 895,9; 5 990/2,442 = 2 452,6 | ✓ | |
+| 198 | Umlaufzeiten 16,6 min … 6,5 h, Ringfels 18,9 h, Gürtel 9–9,7 h, Wasser 44,1 h | Kopernikus: 16,64 min / 6,54 h / 18,87 h / 9,00–9,73 h / 44,1 h | ✓ (Kopernikus) / ✗ (Einheit) | Die Tabelle ist laut Z. 201 in Groß-Maßen. Die Zeiten sind aber Kopernikus-Zeiten; bei Groß sind sie um den Faktor 1,563 kürzer (Glutstein 10,6 min). |
+| 199 | Glutstein–Grünhafen 111 km, gut 9 min bei 200 m/s; Hohmann → Dünenkamm 37 min | 195,0 − 83,6 = 111,4 km → 557 s; Hohmann Groß 36,5 min | ✓ | Groß-Werte, stimmig. |
+| 201 | ×10 → Geschwindigkeiten, Zeiten ×≈3; GM ×100; „kleiner“ 65 m, „größer“ 26 km | √10 = 3,16; k² = 100; 2600·0,025; 2600·10 | ✓ | |
+| 210 | 9,81 m/s² = Erddichte bei 1000·G (Kopernikus) | g = 4/3·π·G·ρ·R = 4/3·π·6,674·10⁻⁸·5514·6350 = 9,79 | ≈ | 0,2 % daneben; „genau“ ist leicht übertrieben. |
+| 211 | Kiesel 11,5 km, SOI 1,2 km (Groß) | SOI Groß = 2 820/2,442 = 1 155 m | ✓ | |
+| 214 | Ringe 1,46–3,24 R | 4410/3024 = 1,458; 9800/3024 = 3,241 | ✓ | Die Roche-Grenze aus dem Code-Kommentar (3,37 R = 24,9 km) passt zu Ringteilchen mit ρ ≈ 920 kg/m³ (Eis) ✓. |
+| 215 | Hüter/Nuss/Treiber 4,3 / 5,7 / 7,3 km (Groß) | Daten seit 0.6.61: 4 259 / 6 550 / 10 440 m | ✗ | Nuss und Treiber sind veraltet: richtig sind **6,55 / 10,44 km**. |
+| 216 | Dämmer 60 km um Ringfels (Groß) | Daten seit 0.6.62: 49 134 m | ✗ | Richtig ist **49,1 km** (Kopernikus 120 km, wie in der Tabelle Z. 233). |
+| 217 | Wanderer a 316 km, e 0,66 | 68 000·4,642 = 315,6 | ✓ | |
+| 218 | Salzlauf Ringe 3,6–6,2 R | 17 496/4 860 = 3,60; 30 132/4 860 = 6,20 | ✓ | |
+
+##### 3 Kopernikus-Tabelle (Zeilen 221–241)
+
+| Z. | Behauptung | Nachgerechnet (`checkSystem` bei Kopernikus) | Urteil | Anmerkung |
+|---|---|---|---|---|
+| 225–235 | Radien, Bahnen, SOI, Kreisbahn, Flucht | Glut 2 687/204,1 km/6,03/137,1/193,9; Grün 6 350/476,1/32,05/249,6/353,0; Kiesel 1 343/28,09/2,82/30,7/43,4; Düne 4 885/997,6/44,72/171,2/242,1; Frost 4 152/1 678/56,16/128,9/182,3; Wanderer 733/771/1,47/8,6/12,1; Ring 7 386/3 401/197,3/192,2/271,8; Dämmer 1 710/120,0/22,4/48,9/69,2; Salz 11 870/5 990/532,3/258,3/365,3 | ✓ | alle innerhalb der Rundung |
+| 226–234 | Flüge 705 / 646 / 646 / 761 / 859 m/s; 18 / 57 / 101 min / 4,1 h / 8,8 h | 705,5 / 646,4 / 646,1 / 760,8 / 858,9; 17,9 / 57,1 / 100,9 / 243,6 min / 524,8 min | ✓ | |
+| 235 | Gürtel 2 075–2 187 km, Knolle SOI 7,2–7,6 km, 16/23 m/s, 580–584 m/s, 130–139 min | a 2 076–2 186; Knolle (a = 2 166 km) SOI 7,51; 16,0/22,6; 579–584; 130,1–138,7 | ✓ | |
+| 237 | Ebenenwechsel Glutstein 79, Dünenkamm 14, Frostkern 19 m/s „am Knoten gebrannt“ | 2·v_Planet·sin(i/2) = 78,4 / 15,2 / 19,5 | ≈ (Formel) / ⚠ (Konzept) | Das ist ein **eigener Brennvorgang bei Bahngeschwindigkeit**. Liegt der Knoten am Abflug- oder Ankunftsort (dann liegt auch der andere Endpunkt auf der Knotenlinie), wird der Wechsel in den Hyperbel-Brennvorgang gefaltet und kostet durch den Oberth-Effekt fast nichts: Glutstein +11,7 m/s bei der Ankunft bzw. +2,5 m/s beim Abflug, Dünenkamm 0,3–0,7, Frostkern 0,5–2,0. Abseits der Knoten braucht es einen Brennvorgang auf halbem Weg (Größenordnung v_Transfer·sin i, für Glutstein ~50–90 m/s). Die Tabelle überschätzt also den Fall „am Knoten“ etwa ×7. |
+| 237 | Groß: 160 / 226 / 413 m/s; ×1,56 | 159,7 / 225,9 / 413,6; √2,442 = 1,563 | ✓ | |
+| 238 | Grünhafen–Dünenkamm hin und zurück 1 290 m/s | 2·646,4 = 1 292,8 | ✓ | |
+| 239 | Fernbild 9,7 m/px statt 4 m | (π/2)·R/1024: 9,74 / 3,99 | ✓ | |
+| 240 | höchster Berg 724 m, 3,3 % des Landes steiler als 50° | 200 000 Stichproben: Maximum **748 m**. checkSystem: steep 1,6 % der Oberfläche, Meer 41,2 % → 2,7 % des Landes (±0,6 bei 1 500 Stichproben) | ≈ | Der Code-Kommentar in standard.ts sagt 1,7 %. Das passt zum Flächenanteil, nicht zum Landanteil: einheitlich angeben, worauf sich der Anteil bezieht. |
+| 240/394 | feinste Stufe 8 statt 7, etwa 1 m zwischen den Punkten | 9 975 m/2⁸/32 = 1,22 m (Kop.), 4 084/2⁷/32 = 1,0 m (Groß) | ✓ | Annahme: 32 Segmente je Kachel (35² Höhen mit Rand, Z. 395). |
+| 241 | dichte Brocken 48 und 41 m | Daten | ✓ | |
+
+##### 3 „System in Zahlen“ (Zeilen 244–281)
+
+| Z. | Behauptung | Nachgerechnet | Urteil | Anmerkung |
+|---|---|---|---|---|
+| 248 | Sonne alt 12,2 km, 5,04·10¹⁶, 742; neu 24,4 km, 5,04·10¹⁸, 82 500, 564, 5 249 | M = 564·24 423²/G = 5,04·10¹⁸; ρ = 82 500; v = √(2gR) = 5 249 | ✓ | |
+| 249–258 | Dichten, Massen, Fluchtgeschwindigkeiten aller Körper | Glut 9 320 / 7,57·10¹⁴; Grün 5 526 / 5,93·10¹⁵; Kiesel 1 864; Düne 4 394 / 2,14·10¹⁵; Frost 3 446 / 1,03·10¹⁵; Ring 2 422 / 4,09·10¹⁵; Dämmer 2 929 / 6,13·10¹³; Wanderer 488 / 8,0·10¹¹; Salz 1 694 / 1,186·10¹⁶; Hüter/Nuss/Treiber 5,1/1,8/4,0·10¹²; Perle/Muschel/Schaum 3,3/1,2/1,5·10¹¹⁻¹² | ✓ | |
+| 249 | Glutstein „1 Pa (SO₂)“ | Der Code rechnet H mit 222 u (2 677 m). SO₂ (64 u) hätte H = 9,3 km und λ = 0,29. | ✗ (Konzept) | Gas und Skalenhöhe passen nicht zusammen. Bei λ = 1,0 (oder 0,29) ist keine Luft gebunden (Abfluss mit ~Schallgeschwindigkeit, Lebensdauer von 1 Pa ~Sekunden bis Stunden, Bedarf ~10⁵–10⁶ kg/s). Der Kommentar in sheet.test.ts „thin but bound“ ist falsch: eine Hülle bei λ ≈ 1 ist ein Wind, keine Atmosphäre. |
+| 252 | Dünenkamm 3 mbar, „hält seine dünne Luft knapp“ (auch Frage 49) | λ = 3,9 bei 200 K | ⚠ | Wäre die Hülle bis weit hinauf 200 K warm, ergäbe das einen Parker-Wind (Schallpunkt 1,95 R). Die Energie begrenzt den Verlust auf ~9·10⁵ kg/s, die Luftmasse (1,5·10¹⁰ kg) wäre in **Stunden** fort. „Hält knapp“ gilt nur mit einer sehr kalten Oberschicht. Das muss gerechnet sein, nicht behauptet. |
+| 258 | Wasserplanet 275 K, 3 bar (210 u) | T_eq (A 0,3) = 81,3 K aus L = 0,024·σ·5000⁴·4π·24,4 km² = 6,4·10¹⁵ W | ✓ (81 K) | Das Treibhaus von 81 → 275 K ist hier nicht geprüft (13.x). |
+| 260 | Kleinplaneten: Massen, g, Flucht | Scherbe 1,41·10¹³ / 0,419 / 35,5; Flocke 3,77·10¹² / 0,252 / 22,4; Krümel 9,0·10¹¹ / 0,168 / 14,2; Scholle 3,35·10¹³ / 0,559 / 47,3 | ✓ | |
+| 260 | „81 K (T_eff)“ für alle vier | T ∝ a^-½ von 81 K bei 5 990 km: Scherbe 70,8, Flocke 58,5, Krümel 64,3, Scholle 49,6 K | ✗ | 81 K gilt nur im Abstand von Salzlauf. |
+| 264–279 | alte Bahnen/Jahre (0.6.58), neue Bahnen, Jahre, Hill, SOI | Hill: Glut 7,52, Grün 34,84, Düne 52,0, Frost 68,6, Ring 219,9, Salz 552,5, Kiesel 2,87 ✓; Jahre: Kiesel 24,78 min, Dämmer 4,39 h, Wanderer 122 min, Hüter/Nuss/Treiber 6,73/12,83/25,82 min ✓; Scherbe 3:2 → 5 990·1,5^⅔ = 7 849,5 km, 66,2 h ✓; Krümel 2:1 → 9 508,6 km, 88,2 h ✓; Flocke 4,89 d ✓; Scholle 8,02 d ✓; Dämmer 0,546 r_H ✓; alte Jahre (Kiesel 26,4, Hüter 6,0, Nuss 9,4, Treiber 13,3, Dämmer 7,47 h) ✓ | ✓ | |
+| 270 | SOI Hüter/Nuss/Treiber 0,6 / 0,9 / 1,2 km | auf den heutigen Bahnen 0,72 / 0,73 / 1,60 km | ✗ | Die Werte gehören nicht zu den fett gesetzten Bahnen (10,4/16,0/25,5 km). |
+| 274 | SOI Perle/Muschel/Schaum 0,6 / 2,2 / 4,3 km | 0,59 / 2,10 / **3,92** | ✗ (Schaum), ≈ (Muschel) | |
+| 279 | Gürtel: SOI 0.6.59 „10,2 km (Knolle)“ | 7,51 km (die 10,2 sind der Wert vor 0.6.59: 7,51/0,7356) | ✗ | **7,5 km** ist richtig, wie in der Kopernikus-Tabelle Z. 235. |
+| 233/271 | Dämmer SOI 22,3 km | 22,37 km; der Hill-Radius von Dämmer ist aber nur **20,5 km** | ⚠ | SOI > Hill, weil m/M = 0,015 groß ist (r_SOI/r_H = 3^⅓·(m/M)^(1/15) = 1,09). Im Saum zwischen 20,5 und 22,4 km rechnet das Spiel um Dämmer gebundene Bahnen, die real nicht gebunden wären. Klein, aber der einzige Körper mit diesem Fall. |
+| 281 | ×100: v ×4,642 (181 → 841 m/s), SOI −26 %, Hill unverändert | √(3,364·10⁹/102 600) = 181; 840,6; 4,642·100^-0,4 = 0,7356; 4,642·100^-⅓ = 1 | ✓ | |
+| 288 | v = √(2gr); Grünhafen Groß 226; Kiesel bräuchte 0,02 m/s² für 5 m/s | 225,9; 25/1100 = 0,0227 | ✓ | |
+| 291 | „Brocken haben die Dichte von Kiesel“ | `beltG = 0,4·r/550`, das ist Kiesels **alte** Schwere (0,4 m/s²). Knolle 1 065 kg/m³, Kiesel heute 1 864 | ✗ | Seit 0.6.17 (Kiesel 0,7) ist der Gürtel nur noch 57 % so dicht wie Kiesel. Entweder den Text oder `beltG` anpassen. |
+| 291 | Gürtel 849–896 km (Kop. 2 075–2 187) | 183 000·4,642 = 849,5; 895,9 | ✓ | |
+
+##### 4 Schwerkraft und Bahnen (Zeilen 294–325)
+
+| Z. | Behauptung | Nachgerechnet | Urteil | Anmerkung |
+|---|---|---|---|---|
+| 299 | r_SOI = a·(m/M)^⅖ | Laplace-Formel, so im Code | ✓ | |
+| 301 | Start nach Osten „kostet auf Grünhafen doppelt“ | +22 statt −22 m/s gegenüber ruhendem Planeten | ≈ / ⚠ | wie bei Z. 196: nach Westen starten schenkt 22 m/s. |
+| 305 | „Sphäre etwa 17 km“, Sprung 0,2–0,5 m/s², 1–3 % des Haupttriebwerks, mehr als in KSP | SOI Groß 13,1 km, Kop. 32,1 km. g_Planet am SOI-Rand = 0,385 m/s² (größenunabhängig), Gezeitenterm der Sonne ~0,2; 0,385/20 = 1,9 %; Kerbin am SOI-Rand 5·10⁻⁴ m/s² | ✓ (Sprung) / ✗ (17 km) | Die 17 km sind veraltet: richtig sind 13,1 km (Groß) bzw. 32,1 km (Kopernikus). |
+
+##### 5 Schiff, Delta-v, langsame Zeit, Hüpfer (Zeilen 328–388)
+
+| Z. | Behauptung | Nachgerechnet | Urteil | Anmerkung |
+|---|---|---|---|---|
+| 340–343 | Groß: Orbit/Flucht 160/226, 110/155, 88/124, 82/117 | √(gR): 159,7/225,9; 109,5/154,9; 87,7/124,1; 82,5/116,6 | ✓ | |
+| 340–343 | Bahngeschwindigkeit um die Sonne 116 / 80 / 177 / 62 m/s | alte Sonne (GM 5,65·10⁸, Groß): 116,0/80,1/177,2/61,8 ✓. **Heute** (Groß): 538 / 372 / 822 / 287 | ✗ (veraltet) | Seit 0.6.59 ×4,642. |
+| 349–351 | Hohmann 370/345/335 m/s, 26/12/34 min | mit den Bahnen von 0.6.20 und der alten Sonne: Düne 382/36,5 min, Glut 356/11,4, Frost 346/**64,5** min. Heute (Groß): 414/451/413 m/s, 36,5/11,5/64,6 min; Kop. 646/705/646 | ✗ (veraltet) | Die Tabelle passt weder zu 0.6.20 (die Flugzeiten weichen ab, sie stammt von vor 0.6.16) noch zu heute. Die „Direkt mit 200 m/s“-Spalte ist nicht mehr nachrechenbar (?): heute laufen die Planeten mit 260–1 420 m/s relativ zueinander. |
+| 355 | „Transfer kostet fast nichts (10–28 m/s), über 90 % gehen für Starten und Landen drauf; Meisterschaft vor allem in der Zeit“ | Kopernikus heute: Transferanteil (Hohmann − Summe der Fluchtgeschwindigkeiten) Glut 158 m/s (22 %), Düne 51 (8 %), Frost 111 (17 %), Ring 137 (18 %), Salz 141 (16 %); v∞ bis 304 m/s | ✗ | Seit der ×100-Sonne ist der Transfer kein „fast nichts“ mehr. Die Folgerung im Spiel kippt teilweise: Bahnplanung (Fenster, Oberth, Knoten) spart jetzt echten Treibstoff, nicht nur Zeit. |
+| 356 / Frage 2 | Tank ~450 m/s = Nachbarplanet, ~750 hin und zurück | heute Kop. 646–705 m/s einfach, 1 290–1 410 hin und zurück | ✗ (veraltet) | |
+| 357 | 1 min Schweben = 590 m/s | 9,81·60 = 588,6 | ✓ | |
+| 358 | luftatmend ~10× sparsamer | Isp Strahltriebwerk ~3 000–6 000 s gegen Rakete 300–450 s | ≈ / ⚠ | Ein **Brenn**-Triebwerk braucht Sauerstoff aus der Luft. Die Luft hat 15 % O₂ (4,5 kPa, Frage 43), also ~0,6× des irdischen O₂-Partialdrucks (21 kPa) pro Volumen. Das trägt, aber die „×10“ sind nicht nachgewiesen. Auf Dünenkamm (3 mbar) und Glutstein ist praktisch kein Oxidator da. |
+| 374 | 294 km² Land, 42 % Wasser; Boot 50 km bei 6 m/s = gut 2 h, 10 m/s knapp 1,5 h; Auto 14 min quer | 0,58·506,7 = 293,9 ✓; 50 000/6 = 2,31 h ✓; 1,39 h ✓; der Kreis mit 181 km² hat 15,2 km Durchmesser → 16,9 min bei 15 m/s | ✓ / ≈ | Die Stichprobe (Z. 240) gibt heute 304 km² Land (40 % Meer). |
+| 377 | Hüpfer: 1 400·ln(240/180) ≈ 400 m/s, reicht für den Luftrand, nicht für eine Bahn | 402,8 m/s. Ideal (Vakuum) zur Kreisbahn 4 km über Grund: 278 + 25 = **303 m/s** < 400 | ✓ (mit Begründung Luft) | Im Vakuum würde es reichen. Nur der Widerstand verhindert es: 1 m², c_w 0,5, 280 m/s in 2,78 kg/m³ → ~300 m/s² Verzögerung. Die Begründung „die Luft frisst das meiste“ ist also die einzige und trägt. |
+| 371 | Ballon mit heißer Luft | Auftrieb Δρ = ρ(1 − T₀/T), 2,3× irdisch | ✓ / ⚠ | Naheliegender wäre in Schwerluft ein **Leichtgasballon** mit jedem gewöhnlichen Gas: Wasserdampf, N₂ oder O₂ gibt 87–92 % von ρ als Auftrieb, etwa 2,4 kg/m³, ohne Brenner. Ein Weltenbau-Befund, kein Fehler. |
+
+##### 6 Oberflächen (Zeilen 393–403)
+
+| Z. | Behauptung | Nachgerechnet | Urteil | Anmerkung |
+|---|---|---|---|---|
+| 395 | 1 225 Höhen, 1 089 Farben | 35², 33² | ✓ | |
+| 396 | 1024² je Seite, 24 MB | 6·1024²·4 B = 24 MiB | ✓ | |
+| 397 | „alle 30 Körper“ | heute 33 Körper (15 + 18 Gürtel) + Sonne | ≈ | Stand 0.6.25. |
+| 400 | 21,9 % Wasser = 396 km² Land | 0,781·506,7 = 395,7 | ✓ | Gipfel/Meerestiefen: ? (alter Geländestand) |
+
+##### 7–9 Generator, Architektur (Zeilen 406–527)
+
+| Z. | Behauptung | Nachgerechnet | Urteil | Anmerkung |
+|---|---|---|---|---|
+| 427 | nur G·M zählt | Bahnen hängen nur an μ | ✓ | |
+| 430 | Kerbin 600 km = 23× „größer“ (26 km); echter Mars-Flug braucht 10⁵× | 23,1; 259 d/10⁵ = 224 s | ✓ | |
+| 473–503 | Messwerte | Messungen, nicht nachrechenbar | ? | |
+
+##### 10 Ausbaustufen (Zeilen 530–612), physikalische Punkte
+
+| Z. | Behauptung | Nachgerechnet | Urteil | Anmerkung |
+|---|---|---|---|---|
+| 570 | 200-m-Kreisbahn → alle Punkte bei 6 550 m | 6 350 + 200 | ✓ | |
+| 591 | 1 km Schall „gut 8 s“ | 1000/116 = 8,6 s | ✓ | |
+| 591 | γ = 1,33 → 1,23 „weil die Luft 15 % O₂ führt“ | Siehe unten | ⚠ / ✗ | **Der schwerste Befund dieses Abschnitts.** Ein Perfluorkarbon (C₃F₈ … C₅F₁₂) hat bei 288 K viele angeregte Schwingungsmoden. c_p (Gas) liegt bei ~0,65–0,8 kJ/(kg·K) (zum Vergleich SF₆, 146 u: γ = 1,10; C₃F₈ ≈ 1,06). Mit 85 % Trägergas (256 u) und 15 % O₂ folgt γ ≈ **1,05**, nicht 1,23 oder 1,33. Daraus: c ≈ **106 m/s** (statt 116). Die 1,33 = 6 Freiheitsgrade ohne Schwingungen ist das Modell eines kleinen starren Moleküls; O₂ (γ 1,4) mit 15 % hebt γ nur um ~0,003. Die Richtung „O₂ senkt γ“ ist falsch: O₂ **hebt** γ. Die Senkung von 1,33 auf 1,23 hat in der Plan-Rechnung (Frage 43) einen anderen Grund (schwereres Trägergas), wird hier aber dem O₂ zugeschrieben. |
+| 599 | Adiabate g/c_p = 65 / 47 / 40 K/km, mit c_p = 4k/m | 9,81/(4k/m) = 64,9 K/km ✓ (rechnerisch) | ✗ (Physik) / ✗ (Konsistenz) | (a) **Im Code widersprüchlich:** `GAMMA = 1,23` und `CP = 4k/m` passen nicht zusammen. c_p = 4k/m bedeutet γ = 4/3; γ = 1,23 bedeutet c_p = γ/(γ−1)·k/m = 5,35 k/m → 48,5 K/km. Der Kommentar „6,5 Freiheitsgrade, beide passen“ ist falsch (Mayer: c_p − c_v = k/m). (b) **Realistisch:** c_p ≈ 0,8 kJ/(kg·K) → Γ = g/c_p ≈ **12–15 K/km**, also 4–5× flacher. Folgen: Frage 20 („die steile Abkühlung erklärt den Schnee auf wenigen hundert Metern“) kippt, denn 450 m mal 12 K/km sind nur 5,5 K. Frage 37 (Wolkendecke 200 K bei 1,3 km) kippt: 200 K lägen bei ~6–7 km, über `top`. Das HUD zeigt in 724 m Höhe 47 K Abkühlung statt ~9 K. |
+| 599 | Schall 116 / 153 / 97 / 65 m/s | √(T/288)·116: 152,8 / 96,7 / 64,8 | ✓ (rechnerisch) | Glutstein mit „SO₂“ hätte 283 m/s. |
+| 599 | „Luftatmung bei 1 gedeckelt: dichtere Luft gibt Masse und Schub, nicht besseren Impuls“ | Strahltheorie: Schwebeleistung P = T^1,5/√(2ρA) | ⚠ | Für Propeller oder Mantelstrom (Z. 358 „Propeller-Modus“) **senkt** dichtere Luft den Treibstoffbedarf beim Schweben: ×1/√(ρ/ρ_ref). 2,3× dichtere Luft heißt 1,5× weniger Leistung. Der Satz gilt für ein reines Strahltriebwerk bei fester Austrittsgeschwindigkeit, nicht allgemein. |
+| 593 | Weltblatt 0.6.49: Grünhafen λ 5,8, Dünenkamm 2,6, Glutstein 0,6; Glutstein SOI 8 198 m; H 4 274 / 1 868 m | 6 350/1 099 = 5,78 ✓; mit 300 K / 800 K von damals 2,61 / 0,63 ✓; alte SOI 6 031/0,7356 = 8 199 ✓ | ✓ (historisch) | Heute λ 3,9 / 1,0 (Frage 49 ✓). Abrissgeschwindigkeiten: ? (Aerodynamik nicht nachgerechnet) |
+| 604 | Refraktion ∝ √(2πR/H): Erde 69, Grünhafen 6; ~0,05° statt 0,57° | 68,6; 6,03; 0,57·6/69 = 0,050° | ✓ / ≈ | „Erdähnliche Luft“ heißt gleiches n−1. Die Schwerluft hat ~0,3× so viele Moleküle, aber ~5× die Polarisierbarkeit (PFC gegen N₂), also n−1 ≈ 1,4× Erde → ~0,07°. Die Schlussfolgerung „kaum sichtbar“ bleibt. |
+| 605 | alle 1,1 km ÷ e, 760 m halbiert; an `top` 0,3 % übrig | 1 099·ln 2 = 762; e^(−6350/1099) = 0,31 % | ✓ (Modell) / ⚠ | (a) Konstantes g ist bei H/R = 0,17 schlecht. Hydrostatisch mit g ∝ 1/r² ist es bei h = R noch **5,6 %**, also 18× mehr. (b) `airPressure` und `airDensity` nehmen dieselbe Exponentialfunktion wie isotherm, `airTemperature` aber 65 K/km. Bei 3 km sind p und ρ laut Code 6,5 %, für die Adiabate wären es 1,1 % und 3,4 %. p = ρkT/m gilt im Spiel also nicht. Klein fürs Fliegen, aber ein Bruch im „Weltblatt“. |
+
+##### 12 Offene Fragen (Zeilen 628–687)
+
+| Nr. | Behauptung | Nachgerechnet | Urteil | Anmerkung |
+|---|---|---|---|---|
+| 7 | Mini-Neptun 100 km, g 28 → 4,2·10¹⁸ kg = 83× alte Sonne; R7 m ≤ 1,2·10¹⁶ (2,4·10⁻³); Wasserplanet 2× Grünhafen, 5,4 Hill | 4,195·10¹⁸; 83,2; 2,38·10⁻³; 1,186·10¹⁶/5,93·10¹⁵ = 2,00; Δa/R_H,mutual = 2 589/478 = 5,42 | ✓ | **„bei 5,99 Mio km“ ✗:** 5 990 km = 5,99·10⁶ **m**. Ebenso Frage 58. Der Kern (6,35 km, 5 526 kg/m³) plus 5,52 km Wasser ergibt genau 1,186·10¹⁶ kg ✓. Außerhalb des Bereichs: der Code-Kommentar „floor 155 bar“ in standard.ts ist ✗, mit Eigengravitation sind es **≈ 381 bar**. |
+| 8 | Jetpack 8 < 9,81 | – | ✓ | |
+| 10 | Groß mit 1000·G: 13 500 kg/m³; mit Erddichte 2 450·G | 13 497; 2 448 | ✓ | |
+| 20 | Luft hält ~1 Mio Jahre mit H = 1,1 km; steile Abkühlung erklärt den Schnee | λ = 5,78 | ⚠ / ✗ | Die Haltezeit hängt exponentiell an der Temperatur der Oberschicht. Bei isothermen 288 K bildet sich ein Parker-Wind (Schallpunkt 2,9 R, ρ_s = ρ₀·e^(1,5−λ)). Die Energiegrenze (2 240 W/m², 2·10¹¹ W absorbiert, gR = 62 kJ/kg) gibt dann ~3·10⁶ kg/s, also **Tage**. Nur eine kalte Oberschicht (≤ 150 K, PFC als IR-Kühler) gibt Jahrmillionen; das muss die Begründung tragen. Der Plan nennt dafür an anderer Stelle 91 Mio a (150 K) bzw. 6,6 Mio a (200 K), hier 1 Mio a: drei Werte. Der „Schnee“-Teil ist ✗, siehe Z. 599 (realistisch 12–15 K/km). |
+| 25 | 1,2·10⁸ W = 0,23 W/m²; Radioaktivität 0,007 W/m² | 1,2·10⁸/5,07·10⁸ = 0,237 ✓; H·R/3 mit 3,3·10⁻⁶ W/m³ = 0,007 ✓ (plausibel) | ✓ / ? | Gezeitenleistung der Sonne und 5 kW von Kiesel: ? (13.8, nicht nachgerechnet) |
+| 35 | Stickstoff „in Tagen fort“ | λ_N₂ = 0,73 → freier Abfluss; Energiegrenze ~6 Tage, hydrodynamisch sogar Minuten | ≈ | |
+| 35 | Eisenkern 10 km, 90 K: λ 15,7 | mit ρ = 7 874 (Eisen): g = 22,0, **λ = 8,2**. 15,7 braucht ρ = 15 000 | ✗ | Der Zentraldruck ist nur 0,9 GPa (Eisen: K = 170 GPa, Kompression < 1 %), also bleibt es bei 7 900 kg/m³. λ 8,2 hält N₂ nur schwach. Der Satz „der erste Ort mit gewöhnlicher Luft“ wird fraglich. |
+| 35 | 26 km Erddichte, 288 K: λ 12,2 | 12,18 (N₂) | ✓ | |
+| 37 | 150 K → 2,2 km, 100 K → 3,0 km | (288−T)/62: 2,23 / 3,03 | ✓ (rechnerisch) / ✗ (Physik) | hängt an der falschen Adiabate (Z. 599). Dazu: C₅F₁₂ (Siedepunkt 302 K) und C₄F₁₀ (271 K) kondensieren bei den Partialdrücken am Boden (~0,09 bzw. 0,16 bar) nach Clausius-Clapeyron schon bei **~245 bzw. ~230 K** (ΔH ≈ 26/23 kJ/mol, grob ±10 K). Die gewählten 200 K passen nicht zum Trägergas aus Frage 43. |
+| 38 | sichtbarer Saum 1,15–1,4 R | ? | ? | Exosphäre 3,8 R nicht nachgerechnet |
+| 42/44 | Kiesel 3,8 km innen; Roche 22,3 km; ~4 cm/a; Ring in ~6·10⁴ a (k₂/Q 10⁻⁵) | 31,90 − 28,09 = 3,81 ✓; Roche (flüssig) 2,44·R·(5526/1864)^⅓ = 22,26 ✓. Drift mit konstantem Q: **21 cm/a**, Zeit bis Roche **1,6·10⁴ a**. Mit dem Plan-Faktor (n−Ω)/n = 0,174: 3,7 cm/a und 6,2·10⁴ a | ⚠ | Der Plan mischt die Modelle. Der Faktor (n−Ω)/n gehört zum Modell mit konstanter Zeitverzögerung; „k₂/Q = 10⁻⁵“ ist die Angabe des Modells mit konstantem Q. Bei konstantem Q ist der Mond 4–6× schneller unten. Die Größenordnung der Erzählung („Besucher mit Verfallsdatum“) hält, die Zahl „4 cm/a, fast wie Erde–Mond“ nicht sicher. |
+| 44 | 34,5 km = 0,99 Hill-Radien | 34,5/34,84 = 0,990 | ✓ | Kiesel steht bei 0,806 r_H. Selbst rückläufig liegt das am Rand der Stabilität (~0,7–0,9). Im Spiel ist das unsichtbar, weil die Sonne in Grünhafens SOI nicht zieht. Die starke Störung (Evektion) fehlt, Kiesel läuft auf einer perfekten Ellipse. |
+| 45 | Flucht in Kiesels Abstand 168 m/s; Gürtel-Fragment käme mit ~440 m/s | √(2GM/a) = 167,8 ✓. Hohmann-artig vom Gürtel: v∞ = **231–237 m/s** | ✗ | 440 = 841 − 400 vergleicht die Bahngeschwindigkeit des Gürtels **dort** mit der von Grünhafen **hier**. Ein fallender Brocken gewinnt aber Geschwindigkeit. Die Folgerung (Einfang schwer) bleibt. Außerdem ist ein dauerhafter Einfang im Zweikörperproblem bei jedem v∞ > 0 unmöglich; „leicht bei co-orbital“ braucht Dreikörper-Dynamik oder Dämpfung. |
+| 48/49 | 1 300 K: Schall 255, H 6 955; 500 K: H 2 677, 153 m/s, λ 1,0; Dünenkamm 1 249, 97, 3,9 | 255 / 6 956 / 2 676 / 152,8 / 1,00 / 1 249 / 96,7 / 3,91 | ✓ (rechnerisch) | Die Schallwerte erben das γ-Problem. „λ 1,0“ heißt **nicht gebunden** (siehe Z. 249). |
+| 49 | Temperaturen passen zu den Bahnen | T_eq (A 0,3, L 6,4·10¹⁵ W): Glut 440, Grün 288, Düne 199, Frost 154, Ring 108 K | ✓ | Nebenbefund: Grünhafen erreicht 288 K schon **ohne** Treibhaus (A 0,3), trotz 0,3 bar eines extrem IR-aktiven Gases (C₄F₁₀ hat GWP ~9 000). Entweder ist die Albedo viel höher oder die Oberfläche deutlich wärmer: ⚠ für 13.x. |
+| 50 | Fusion 0,29 Sonnenmassen (c echt), ~3·10⁵ (c = 300 km/s); Uran 9 M☉; Bildungswärme 208 a; metallisches H 1 207 a | 0,285; 2,86·10⁵; 8,7 (vollständiger Zerfall U-238, 2,1·10¹³ J/kg; in 4,6 Mrd a zerfällt nur ~½ → ~18); 8,3·10⁶ J/kg ✓; 4,79·10⁷ J/kg = Frage 52 ✓ | ✓ / ≈ | Uran nur unter der Annahme, dass alles zerfällt. |
+| 51 | 5 000 K, 2,4 % Emissionsgrad, Schale 24,4 km | L = 6,38·10¹⁵ W = 9,2·10³²/4,6 Mrd a = 6,34·10¹⁵ | ✓ | |
+| 53 | 9,5·10¹¹ m ≈ 2·10⁶ Bahnen, 37 Lichttage, 120 a bei 250 m/s | 1,995·10⁶; 36,7 d; 120,4 a | ✓ | +4,2 mag: ? |
+| 54 | Mc² = 4,5·10²⁹ J; ×2 000; Vernichtung 2 030 M☉; Akkretion 36 000; Hawking 0,24 g, 10⁻⁹ s | 4,54·10²⁹; 2 028; 35 600 (bei 5,7 %); Hawking (G×1000, c/1000): M = 0,237 g, τ = 1,1·10⁻⁹ s | ✓ | |
+| 55 | 203 200 %; 0,20 % mit echtem c | 202 800 %; 0,203 % | ✓ | |
+| 57 | Hill 34,8 km; 0,806 r_H; 24,8 min | 34,84; 0,806; 24,78 | ✓ | |
+| 58 | Δ 5,4 R_H, Periodenverhältnis 2,34 | 5,42; (5 990/3 401)^1,5 = 2,34 | ✓ | Die 2:1-Resonanz liegt bei 3 401·2^⅔ = 5 399 km ✓. Hier auch „Mio km“ ✗ (Mio m). |
+
+---
+
+##### Wichtigste Fehler (nach Schwere)
+
+1. **Wärmekapazität der Schwerluft falsch (γ, Adiabate)**, Z. 591/599, Fragen 20, 37, 43, Code `sound.ts`. Ein Perfluorkarbon mit 220–256 u hat γ ≈ 1,05 und c_p ≈ 0,8 kJ/(kg·K), nicht γ 1,23/1,33 und c_p = 4k/m. Daraus folgen c ≈ 106 m/s und eine trockene Adiabate von **≈ 12–15 K/km statt 62–65**. Es kippen: der Schnee „auf wenigen hundert Metern“ durch Abkühlung, die Wolkendecke bei 1,3 km / 200 K, die HUD-Temperaturen in der Höhe. Dazu ist der Code in sich widersprüchlich (GAMMA 1,23 mit CP = 4k/m, das γ = 4/3 bedeutet). „O₂ senkt γ“ ist falsch herum.
+2. **Atmosphären mit λ ≤ 4 sind nicht „gebunden“**, Z. 249/252, Fragen 20, 49, `sheet.test.ts`. Glutstein (λ 1,0) verliert 1 Pa in Sekunden bis Stunden. Dünenkamm (λ 3,9) wäre bei warmer Oberschicht in Stunden leer. Grünhafens Haltezeit (λ 5,8) hängt ganz an einer kalten Oberschicht, warm wären es Tage (energiebegrenzt). Diese enge Stelle (Enge 5) muss mit der Temperatur der Exobase begründet werden. Glutsteins „SO₂“ passt nicht zur Skalenhöhe für 222 u.
+3. **Transfers kosten seit 0.6.59 nicht mehr „fast nichts“**, Z. 340–356, Frage 2. Die Delta-v-Tabellen und Folgerungen in Abschnitt 5 sind von vor 0.6.16 bzw. vor 0.6.59. Heute ist der Transferanteil 51–158 m/s (8–22 %), v∞ bis 300 m/s. Bahnkunst spart jetzt Treibstoff, nicht nur Zeit, und die Tankgrößen „450 / 750 m/s“ gelten nicht mehr.
+4. **Ebenenwechsel**, Z. 195/237. Seit ×4,642 liegen Glutstein (12,5 km) und Frostkern (73 km) bis über ihre SOI neben der Bezugsebene, „man trifft trotzdem“ ist falsch. Umgekehrt sind die 79/14/19 m/s „am Knoten“ als eigener Brennvorgang gerechnet; in den Hyperbel-Brennvorgang gefaltet kostet es 0,3–12 m/s.
+5. **Kiesels Gezeitendrift modellabhängig**, Fragen 42/44. Mit dem genannten konstanten k₂/Q: 21 cm/a und 1,6·10⁴ a bis zur Roche-Grenze statt 4 cm/a und 6·10⁴ a. Der Faktor (n−Ω)/n stammt aus einem anderen Gezeitenmodell.
+6. **Gürtel-Einfang**, Frage 45. v∞ vom Gürtel ist ~231 m/s, nicht 440 (falsche Differenz zweier Bahngeschwindigkeiten an verschiedenen Orten). Die Schlussfolgerung bleibt.
+7. **Eisenkern λ 15,7**, Frage 35. Das braucht 15 000 kg/m³. Echtes Eisen bei 0,9 GPa Zentraldruck gibt λ 8,2: der „erste Ort mit gewöhnlicher Luft“ ist nicht belegt.
+8. **Veraltete Tabellenwerte**, bei denen die Rechnung entscheidet: SOI Knolle **7,5 km** (nicht 10,2); SOI Hüter/Nuss/Treiber **0,72/0,73/1,60 km**; Schaum **3,9 km**; Nuss/Treiber/Dämmer bei Groß **6,55/10,44/49,1 km**; Grünhafens SOI **13,1 (Groß) / 32,1 km (Kop.)**, nicht 17; Kleinplaneten T_eff **71/58/64/50 K**, nicht 81; Gürtel-Dichte = Kiesels **alte** Dichte; Umlaufzeiten der Groß-Tabelle sind Kopernikus-Zeiten; „5,99 Mio km“ = 5,99 Mio m.
+9. **Kleinere Konzeptpunkte:** Der 44-m/s-Aufschlag ist vermeidbar (Start nach Westen); Dämmers SOI ragt über seinen Hill-Radius; Druck, Dichte und Temperatur im Code passen nicht zum idealen Gas (isotherme Exponentialfunktion gegen Adiabate); dichtere Luft verbessert sehr wohl den Treibstoffverbrauch beim Propeller-Schweben; außerhalb des Bereichs: der Meeresboden von Salzlauf liegt bei ~381 bar, nicht 155.
