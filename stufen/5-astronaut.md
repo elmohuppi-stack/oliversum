@@ -1,5 +1,7 @@
 # Stufe 5 – Astronaut zu Fuß
 
+> Abgeschlossene Stufe (Protokoll). Beschreibt den Code im alten Maßstab; Weltaussagen sind überholt – es gilt [weltkarte.md](../weltkarte.md) und [weltenbau.md](../weltenbau.md). Aktueller Stand des Codes: [plan.md](../plan.md).
+
 Stand: 7. Dezember 2026. Kurzer Plan und Stand für Stufe 5 aus [plan.md](../plan.md), Abschnitt 10.
 
 ## Entscheidungen (7. Dezember 2026)

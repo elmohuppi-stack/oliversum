@@ -1,5 +1,7 @@
 # Stufe 6 – Inhalt des Standard-Systems
 
+> Abgeschlossene Stufe (Protokoll). Beschreibt den Code im alten Maßstab; Weltaussagen sind überholt – es gilt [weltkarte.md](../weltkarte.md) und [weltenbau.md](../weltenbau.md). Aktueller Stand des Codes: [plan.md](../plan.md).
+
 Stand: 8. Dezember 2026. Kurzer Plan und Stand für Stufe 6 aus [plan.md](../plan.md), Abschnitt 10.
 
 ## Entscheidungen (7. Dezember 2026)

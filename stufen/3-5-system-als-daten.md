@@ -1,5 +1,7 @@
 # Stufe 3.5 – System als Daten, Generator als Werkzeug
 
+> Abgeschlossene Stufe (Protokoll). Beschreibt den Code im alten Maßstab; Weltaussagen sind überholt – es gilt [weltkarte.md](../weltkarte.md) und [weltenbau.md](../weltenbau.md). Aktueller Stand des Codes: [plan.md](../plan.md).
+
 Stand: 7. Dezember 2026. Kurzer Plan für Schritt 3.5 aus [plan.md](../plan.md), Abschnitt 10. Hintergrund in Abschnitt 1a (Seele) und Abschnitt 7 (Multiversum-Generator).
 
 ## Ziel
@@ -92,3 +94,7 @@ Entschieden am 7. Dezember 2026: **Ja zu allen vier Vorschlägen.** Der Kraterk�
 2. **Schwerkraft oder Dichte als Regler?** Vorschlag: Schwerkraft am Boden als Regler, die Dichte wird nur angezeigt. Wer am Radius dreht, behält dann das Gefühl beim Laufen und Landen, und die Dichte folgt.
 3. **Wie frei sind die Regler im Panel?** Vorschlag: Im Panel ist fast alles erlaubt, auch Schwerkraft unter 5 m/s² (mit Warnung), damit man die Grenzen findet. Der Generator würfelt in vorsichtigeren Bereichen.
 4. **Neuladen beim Anwenden** ist einfach und reicht für ein Werkzeug, dauert aber jedes Mal ein paar Sekunden. Ein Umbau ohne Neuladen wäre deutlich mehr Arbeit in `main.ts`. Vorschlag: Neuladen.
+
+## Bezug zum Code-Umbau 1:100
+
+Der Code-Umbau auf die neue Welt (Schritt 2 der [Reihenfolge der Arbeit](../plan.md#reihenfolge)) beginnt mit **einer Datenquelle für alle Weltwerte**: G, Größen, Luft, Tag, Jahr, Stern und System sollen aus Daten kommen, damit eine spätere Zahlenänderung nur Daten ändert ([plan.md, 9](../plan.md#architektur)). Diese Stufe hat dafür den Anfang gemacht: Das System ist hier schon reine Daten (`standard.ts`, `data.ts`, `archetypes.ts`), mit Prüfung (`check.ts`) und Schnappschuss-Test. Welche Weltwerte heute noch außerhalb dieser Daten im Code stehen und wie die Datenquelle aussieht, legt der Umbau fest; die Werte selbst kommen aus [weltkarte.md](../weltkarte.md) und dem Weltblatt (`src/world/sheet.test.ts`).

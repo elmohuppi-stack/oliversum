@@ -1,25 +1,59 @@
-# Auftrag: Rechnungen im Plan rigoros nachprüfen
+# Vorlage: Auftrag für eine blinde Zweitprüfung
 
-Projekt: dieses Repository – ein Browser-Raumfahrtspiel (Vite/TS/Three.js) mit eigenem, ausgedachtem Universum. `plan.md` ist der Plan auf Deutsch; Abschnitt 13 ist der „Weltenbau“ (Physik dieses Universums: Schwerkraft 1000-fach, kleine Planeten, schwere Luft ~220 u aus Perfluorkarbonen, Schall ~116 m/s usw.). Die Spielgrößen: „Groß“ ist die Datenbasis in `src/systems/standard.ts`, „Kopernikus“ (×2,44, siehe `SIZE_SCALE`) ist der Standard, in dem der Plan meist rechnet. Physik-Code: `src/physics/` (gravity, sound, wind, spin), `src/world/` (clouds, ring, sheet.test.ts = „Weltblatt“), `src/orbit/` (kepler, nbody), `src/systems/` (standard.ts, check.ts, archetypes.ts).
+Diese Vorlage wird für jede blinde Zweitprüfung ausgefüllt, so wie sie seit den Runden 5.19 und 5.20 der [Weltkarte](../weltkarte.md) laufen. Grundlage ist [Weltkarte 1.3](../weltkarte.md): Ein Agent, der sein eigenes Ergebnis nachrechnet, findet meist seine eigenen Annahmen wieder. Darum bekommt der Prüfer **nur die Eingaben und die Fragen** – nicht das Ergebnis, nicht die Herleitung, nicht das Repository. Pflicht ist das für jeden Knoten mit E × R ≥ 16 oder R = 5 ([Weltkarte 1.1–1.2](../weltkarte.md)).
 
-## Deine Aufgabe
-Prüfe **jede Rechnung, jedes Modell, jede Simulation und jede physikalische Begründung** in deinem Abschnitt von plan.md (Zeilenbereich unten). Lies den Bereich vollständig (in Stücken von ~150 Zeilen; Zeilen sind sehr lang).
+## Für den Auftraggeber (wird nicht mitgeschickt)
 
-Für jede Behauptung mit Zahlen oder physikalischer Folgerung:
-1. Rechne sie mit `python3` nach (eigene Skripte, heute in `pruefung/o1` … `pruefung/o7`). Echte Naturkonstanten und die Annahmen des Plans verwenden; wo der Plan seine Eingangswerte nennt, mit genau denen rechnen. Wo der Plan Werte aus dem Code nimmt, die Werte im Code nachsehen.
-2. Prüfe auch die **Konzeption**: ist die Physik richtig angewandt (richtige Formel, richtiger Gültigkeitsbereich, Größenordnung, Einheiten, Vorzeichen, Skalierung zwischen Groß/Kopernikus, Folgerung folgt aus Prämisse)? Fehlende Effekte, die die Folgerung kippen würden, sind Befunde.
-3. Simulationen/Tests: die ganze Testsuite lief gerade grün (47 Dateien, 269 Tests). Kurze Läufe einzelner Tests oder kleiner node/tsx-Skripte sind erlaubt (`npx vitest run <datei>`), **keine langen n-Körper-Langzeitläufe**. Prüfe, ob Zahlen im Text zu dem passen, was Code/Tests tatsächlich liefern.
-4. Ändere **keine** Projektdateien. Nur lesen und rechnen.
+1. **Eingaben auswählen:** nur das, was gesetzt oder entschieden ist (Knoten mit Stufe D) und was der Prüfer zum Rechnen braucht. Keine eigenen Zwischenergebnisse, keine Spannen, die man selbst herausbekommen hat, keine Vermutung, was herauskommen sollte.
+2. **Fragen offen stellen:** „Wie lange hält …?“, nicht „Bestätige, dass … 300 Mio a hält“. Wo eine Entscheidung des Spielers ansteht, nach den Möglichkeiten fragen, nicht nach der bevorzugten.
+3. **Ordner anlegen:** einen leeren Arbeitsordner außerhalb des Repositorys (zum Beispiel im Scratchpad), Name `<runde>`.
+4. **Danach:** Skripte und Ausgaben des Prüfers nach `pruefung/<runde>/` kopieren (bisher etwa `pruefung/r3/blind-5.19/`, `pruefung/r3/blind-5.20/`). Den Bericht als neues Protokoll in [Weltkarte 5](../weltkarte.md) eintragen: was blind geprüft wurde, Modell und Stoffdaten, Tabelle „eigene Rechnung gegen Prüfer“, Urteil, Prüfstufe. Weichen die Ergebnisse ab, wird der Grund gesucht, bevor ein Wert in Karte, Weltenbau oder Plan wandert. Dann die Knoten in 2.2 und die Rangliste nachführen, und was an einem geänderten Knoten hängt, auf „zu prüfen“ setzen.
 
-Reine Textwidersprüche zwischen Abschnitten (gleiche Größe, verschiedene Zahl) sind schon erfasst (plan.md „Anhang (vorläufig)“, ab ca. Zeile 2204) – nicht wiederholen, außer deine Rechnung entscheidet, welcher Wert richtig ist (dann sag das).
+---
 
-## Ausgabe
-Schreibe deine Befunde **auf Deutsch** als Markdown in die Datei, die unten steht. Form:
+## Auftrag (dieser Teil geht an den Prüfer)
 
-```
-#### <Abschnitt, z. B. 13.8 Schwerluft …> (Zeilen a–b)
-| Z. | Behauptung | Nachgerechnet | Urteil | Anmerkung |
-```
-Urteil: **✓** stimmt · **≈** stimmt im Rahmen der Rundung/Größenordnung · **✗** falsch · **⚠** Konzept fragwürdig · **?** nicht prüfbar (Grund). Bei ✗ und ⚠ den richtigen Wert bzw. die Begründung knapp, aber nachvollziehbar angeben (Formel + Eingangswerte). Die ✓-Fälle dürfen knapp sein, aber sie gehören hinein, damit man sieht, was geprüft wurde. Am Ende des Abschnitts eine Liste „Wichtigste Fehler“ (die, die Folgerungen im Spiel oder im Weltenbau kippen), nach Schwere sortiert.
+Du prüfst eine physikalische Frage für ein ausgedachtes Universum. Die Eingaben unten sind **Setzungen**: Sie gelten, auch wenn sie von der Wirklichkeit abweichen. Alles andere ist echte Physik mit echten Stoffdaten.
 
-Deine Abschlussnachricht an mich: nur die 5–10 schwersten Befunde in je einem Satz und der Pfad der Datei. Sei rigoros und kritisch; erfinde nichts – wenn du etwas nicht nachrechnen konntest, schreib „?“.
+**Arbeitsweise:**
+
+- **Lies kein Repository und keine Projektdateien.** Du bekommst alles, was du brauchst, in diesem Auftrag. Fehlt dir eine Eingabe, nimm eine begründete Annahme und kennzeichne sie.
+- **Arbeite nur in deinem Ordner:** `<arbeitsordner>`. Rechne mit eigenen Skripten (`python3`), lege jedes Skript und seine Ausgabe dort ab.
+- **Annahmen zuerst:** Beginne mit einer Liste aller Annahmen und Näherungen (zum Beispiel ideales Gas, isotherm, eingefroren, Gleichgewicht) und woher jede Zahl kommt.
+- **Stoffdaten:** Nenne für jeden Stoffwert und jede Konstante die Quelle. Werte aus dem Gedächtnis sind erlaubt, werden aber als **„aus dem Gedächtnis“** markiert, mit deiner Sicherheit.
+- **Schranken vor Modellen:** Prüfe zuerst die groben Schranken – Energieerhaltung, Bindung gegen Schwerkraft, Zeitskalen gegen das Alter, Freiheitsgrade, echte Stoffdaten. Fällt eine Schranke, sag das und baue kein Modell darauf.
+- **Ehrlich in Spannen:** Gib jedes Ergebnis als Spanne mit dem Grund der Spanne an, dazu deine **Sicherheit** (hoch, mittel, gering). Nenne Effekte, die das Ergebnis kippen könnten, auch wenn du sie nicht rechnen konntest.
+- **Keine Vorgabe bestätigen:** Es gibt kein erwartetes Ergebnis. Widerspricht deine Rechnung einer Eingabe oder einer Frage, sag es.
+
+### Eingaben
+
+<!-- Nur Setzungen und Entscheidungen, je mit Wert und Einheit. Beispiel der Form, nicht der Werte:
+- Schwerkraftkonstante: G = <Faktor> × wirklich
+- Planet: Radius <…> km, Schwere <…> m/s², Dichte <…> kg/m³, Alter <…>
+- Luft: <Druck> bar, <Zusammensetzung>
+- Stern: <Masse>, <Spektrum>, <Abstand>, <Bahngeschwindigkeit>, <XUV am Planeten>
+- Meer: <Fläche>, <mittlere Tiefe>
+- Weitere Setzungen: <…> -->
+
+- <Eingabe 1>
+- <Eingabe 2>
+- <…>
+
+### Fragen
+
+<!-- Offen gestellt, eine Frage je Punkt, ohne erwartetes Ergebnis. -->
+
+1. <Frage 1>
+2. <Frage 2>
+3. <…>
+
+### Bericht
+
+Schreib den Bericht auf Deutsch, als Markdown, in deinen Ordner (`bericht.md`) und schick ihn als Abschlussnachricht. Er enthält:
+
+1. **Annahmen** (Liste, mit Quelle oder „aus dem Gedächtnis“).
+2. **Schranken**, die du geprüft hast, und ihr Ergebnis.
+3. **Antwort je Frage:** Ergebnis als Spanne, Sicherheit, Modell in zwei, drei Sätzen, das Skript, aus dem es kommt.
+4. **Was das Ergebnis kippen könnte** und was du nicht rechnen konntest.
+5. **Auswege oder Möglichkeiten**, wo eine Frage danach fragt, nach Rang geordnet.
+6. **Liste der Dateien** in deinem Ordner (Skripte und Ausgaben).
