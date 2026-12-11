@@ -228,7 +228,7 @@ Sortiert nach Priorität, bei Gleichstand nach Reichweite. „Nächster Schritt�
 
 | Rang | ID | Thema | P | Stufe heute | Nächster Schritt |
 |---|---|---|---|---|---|
-| 1 | L9 (neu) | **Lebensdauer der Spurengase: CO₂ hält ~10⁵–10⁶ a, O₂ ~10⁵ a – Nachschub aus Vulkanismus** | 25 | B | 5.16 blind: stimmige Lösung – Kern mit Platinmetallen (61–68 %), Gesteinsschale 15–20 km, 25–45 ppm U; vulkanische Provinz im Meeresbecken (15–30 %, nass), trockenes altes Hochland (800 Mio a). **Engpass Kohlenstoff: die dichte Luft darf höchstens ~300 Mio a alt sein.** Entschieden: Provinz im Meeresbecken, Platinmetalle im Kern. **Neu offen: Ankunft der Luft** – Einschläge mit 40–64 km/s (36–57× Flucht) tragen eher ab als zu liefern; Wege: Staub, von innen (Vulkane), langsame Körper |
+| 1 | L9 (neu) | **Lebensdauer der Spurengase: CO₂ hält ~10⁵–10⁶ a, O₂ ~10⁵ a – Nachschub aus Vulkanismus** | 25 | B | 5.16 blind: stimmige Lösung – Kern mit Platinmetallen (61–68 %), Gesteinsschale 15–20 km, 25–45 ppm U; vulkanische Provinz im Meeresbecken (15–30 %, nass), trockenes altes Hochland (800 Mio a). **Engpass Kohlenstoff: die dichte Luft darf höchstens ~300 Mio a alt sein.** Entschieden: Provinz im Meeresbecken, Platinmetalle im Kern. **Ankunft der Luft:** Einschläge tragen eher ab; von innen tragen Kohlenstoff und Wasser, Xenon nur, wenn der Stern nie aktiv war – **ist der Stern radiativ ohne Korona (Widerspruch in 5.12)?** Blind prüfen |
 | 1b | F9 + F10 | **Welches Hauptgas, und woher?** | 25 | X | Blindprüfung Xenon gegen Radon ausgewertet (5.13); dann Herkunft entscheiden (Setzung „von Anfang an“, Galaxis mit 10⁵× schweren Elementen, oder die Anomalie erzeugt das Gas) |
 | 2 | P2 | **Drehung: gebunden, 3:2 oder frei?** | 25 | B | 5.14: 3:2 tragbar (blind bestätigt); Entscheidung des Spielers; schnelle Drehung (0,5–4 h) an Eigenschwingung neu zu rechnen |
 | 3 | F7 | **Bahnen und Monde bei G = 100×** | 25 | X | das System neu auslegen (Abstände, Hill, Resonanzen), dann N-Körper-Rechnung |
@@ -955,3 +955,19 @@ Erdmeer ≈ 2,7 km. Die Lebensdauer des O₂ bleibt kurz (25 Tsd. bis ~1 Mio a) 
 - (b) **Von innen:** Grünhafen entstand kalt und weit draußen (jenseits der Xenon-Linie) und wanderte früh nach innen. Xenon, Kohlenstoff und Wasser wären im Inneren eingeschlossen und gasen erst über den Vulkanismus aus; dann **kommt die Luft durch die Vulkane**. Zu klären: ob Xenon das frühe Aufheizen im Inneren übersteht, und wann es ausgast.
 - (c) **Langsame Körper:** nur Körper auf fast gleicher Bahn (z. B. Trümmer eines zerbrochenen Mondes oder Begleiters) treffen mit wenigen km/s.
 - (d) Eine Weltsetzung.
+
+**Rechnung: der Weg von innen (eigene Rechnung, Stufe C, nicht blind geprüft).** Idee: Grünhafen entsteht kalt jenseits der Xenon-Linie, wandert früh nach innen, und Xenon, Kohlenstoff und Wasser gasen später über die Vulkane aus.
+
+| | Ergebnis |
+|---|---|
+| Xenon-Linie (45–60 K) | 0,18–0,47 AU, Umlauf 0,4–1,7 a (12–21× weiter draußen als heute) |
+| Masse relativ zum Stern | 8,5·10⁻⁹ (wie ein Mond um die Sonne): wandert langsam |
+| Wanderzeit (Typ I) | 3–9·10⁷ a bei einer leichten Scheibe; **0,6–9 Mio a erst bei einer 10–50× schwereren Scheibe** (Gasscheiben leben wenige Mio a) |
+| Halt der Wanderung | Am Innenrand der Scheibe bleiben Planeten liegen; der liegt dort, wo die Scheibe so schnell umläuft, wie der junge Stern sich dreht (Tage). **Das gäbe von selbst ein Jahr von einigen Tagen.** |
+| Xenon im Inneren | Xenon-Eis und -Clathrat halten nur unter ~90 K. Weit draußen ist das nur bis 0,5–1,4 km Tiefe so, innen auf der heutigen Bahn nirgends (Oberfläche ohne Luft ~287 K, 1 km tief 320–390 K). Die Gesteinsschale gleicht ihre Wärme in 7–13 Mio a aus. |
+| Bedarf je Silikat (32–39 % der Masse) | Xenon 0,26–0,31 %, Wasser 3–4 %, Kohlenstoff 1,5–4,7 % (für 1 Mrd a) – wie kohlige Chondrite, nur Xenon viel mehr |
+
+- **Für Kohlenstoff und Wasser trägt der Weg.** Karbonat, Graphit und wasserhaltige Minerale (Serpentin, Ton) halten bis ~700–900 K. Sie werden erst frei, wenn die Provinz sie begräbt und aufheizt – das passt zur Provinz im Meeresbecken. Damit der Kern den Kohlenstoff nicht schluckt, muss das flüchtige Material **nach der Kernbildung** dazukommen (eine letzte, kalte Schicht).
+- **Für Xenon trägt er nicht.** Es gibt keine warme Form, in der 0,3 % des Silikats Xenon gebunden bleiben (Löslichkeit in Gestein bei so geringem Druck viel zu klein; Xenon-Eisen-Verbindungen erst bei > 100 GPa). Xenon gast in den ersten ~10 Mio a nach der Ankunft aus – **mitten in der aktiven Phase des Sterns**, die es in Mio a wegbläst (5.13).
+- **Spur, die alles verbinden könnte – zu prüfen:** 5.12 fand, dass die kleinen Sterne bei G = 100× **heiß und radiativ** sind. Sterne ohne äußere Konvektionszone haben keinen Konvektions-Dynamo und kaum eine Korona (wie A-Sterne, L_X/L ≲ 10⁻⁷). **5.12 hat das XUV aber wie bei einem K-Zwerg mit Korona angesetzt (L_X/L 10⁻⁶–10⁻⁵) – ein Widerspruch in 5.12 selbst.** Ist der Stern radiativ, dann (1) gibt es keine aktive Phase, Xenon darf früh ausgasen und bleiben; (2) ist das XUV von selbst so klein, wie 5.16 es verlangt (XUV/L ≲ 5·10⁻⁷); (3) ist auch der Sternwind schwach (weniger Ionen-Abtrag). **Dann trägt der Weg von innen ganz**, und die Luft wäre so alt wie der Planet nach seiner Ankunft. Der Kohlenstoff muss dann für die ganze Zeit reichen (1,5–4,7 % des Silikats bei 1 Mrd a), oder die Luft wird später durch die Vulkane erst dicht.
+- **Zu prüfen (blind):** Hat der Stern bei 3,5–4,5·10⁻⁴ M☉ und G = 100× eine äußere Konvektionszone, und wie stark ist dann seine Korona? Danach: Ausgasen von innen, Kohlenstoffvorrat, Wanderung.
