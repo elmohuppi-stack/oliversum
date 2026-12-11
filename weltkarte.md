@@ -125,7 +125,7 @@ E = Enge, R = Reichweite, P = E × R. Stufe nach 1.2. „zu prüfen“ heißt: h
 
 | ID | Wert | E | R | P | Stufe | hängt an | wirkt auf | Quelle, Bemerkung |
 |---|---|---|---|---|---|---|---|---|
-| P2 | Drehung: bei Jahr 3–7 d in 10⁴–10⁸ a gebunden – oder 3:2 (Sonnentag 7–12 d), oder eine eigene Drehung durch die 10-bar-Luft? | 5 | 5 | 25 | **C** | F4, L2 | Tag, Klima, Nachtseite, alles Zeitliche | 5.14: 3:2 hält leicht und kostet kaum Energie, braucht eine Setzung zum Einfangen; thermische Flut als offene Spur; blind zu prüfen |
+| P2 | Drehung: bei Jahr 3–7 d in 10⁴–10⁸ a gebunden – oder 3:2 (Sonnentag 7–12 d), oder eine eigene Drehung durch die 10-bar-Luft? | 5 | 5 | 25 | **B** | F4, L2 | Tag, Klima, Nachtseite, alles Zeitliche | 5.14 blind: 3:2 hält und kostet kaum Energie; Einfangen vor der dichten Luft (Setzung, ~20–50 %); neu offen: schnelle Drehung 0,5–4 h an einer Eigenschwingung |
 | P1 | Erdwärme | 5 | 4 | 20 | **X** | F11 | P3, P5, Vulkane | hängt an Thorium (F11) |
 | P3 | Kern, Dynamo, Vulkane | 3 | 3 | 9 | zu prüfen | P1 | Magnetfeld | |
 | P4 | Sonnenflut 0,1–0,3 m | 3 | 3 | 9 | B | F4 | Küsten | 5.12 (h = R/(3·Hill³)) |
@@ -229,7 +229,7 @@ Sortiert nach Priorität, bei Gleichstand nach Reichweite. „Nächster Schritt�
 | Rang | ID | Thema | P | Stufe heute | Nächster Schritt |
 |---|---|---|---|---|---|
 | 1 | F9 + F10 | **Welches Hauptgas, und woher?** | 25 | X | Blindprüfung Xenon gegen Radon auswerten; dann Herkunft entscheiden (Setzung „von Anfang an“, Galaxis mit 10⁵× schweren Elementen, oder die Anomalie erzeugt das Gas) |
-| 2 | P2 | **Drehung: gebunden, 3:2 oder frei?** | 25 | C | 5.14: 3:2 tragbar (Stufe C); blind prüfen, dazu die thermische Flut gegen Fels, Meer und Schwereflut der Luft |
+| 2 | P2 | **Drehung: gebunden, 3:2 oder frei?** | 25 | B | 5.14: 3:2 tragbar (blind bestätigt); Entscheidung des Spielers; schnelle Drehung (0,5–4 h) an Eigenschwingung neu zu rechnen |
 | 3 | F7 | **Bahnen und Monde bei G = 100×** | 25 | X | das System neu auslegen (Abstände, Hill, Resonanzen), dann N-Körper-Rechnung |
 | 4 | L2 | **Gas im Code** | 25 | B | nach Rang 1 neu belegen (Stufe A) und in `sound.ts` bauen |
 | 5 | F6 | **XUV der Korona gegen „UV-arm“** | 20 | X | entscheiden: Begründung für eine schwache Korona – oder XUV annehmen und L1 mit Kühler rechnen |
@@ -722,9 +722,63 @@ Erdmeer ≈ 2,7 km. Die Lebensdauer des O₂ bleibt kurz (25 Tsd. bis ~1 Mio a) 
 | e-Dämpfung, Bahnzerfall | 10¹³–10¹⁵ a | 10¹⁴–10¹⁶ a |
 
 - **Halten ist leicht.** Gleiche Schwere und Festigkeit wie die Erde erlauben gleich hohe Berge, relativ zu R aber 100× höher: (B−A)/C ≈ 10⁻⁴–10⁻³ (Erde 2·10⁻⁵). Das ist 100–1 000× mehr als nötig, auch gegen die thermische Flut.
-- **Die Energie ist kein Problem mehr** (am alten Maßstab der Grund für das Scheitern, 5.3). Die Leistung liegt bei 10³–4·10⁵ W, die Radiogenwärme des Planeten bei ~10⁹ W. Eine Exzentrizität aus der Entstehung hält ~10⁴-mal länger als das System alt ist. Es braucht keine Resonanz mit Nachbarplaneten, die e nachpumpt.
+- **Die Energie ist kein Problem mehr** (am alten Maßstab der Grund für das Scheitern, 5.3). Die Leistung liegt bei 10³–4·10⁵ W, die Radiogenwärme des Planeten bei ~3–5·10⁷ W (erdähnlich je kg; meine erste Angabe 10⁹ W war falsch, sie rechnete mit irdischer Wärme je Fläche). Eine Exzentrizität aus der Entstehung hält ~10⁴-mal länger als das System alt ist. Es braucht keine Resonanz mit Nachbarplaneten, die e nachpumpt.
 - **Offen bleibt das Einfangen.** Ob der Planet beim Abbremsen in 3:2 hängen bleibt, ist Zufall der Geschichte. Merkur: ~7 % (viskose Flut) bis ~55 % (mit chaotischem e und Kern-Mantel-Reibung). Bei e ≈ 0,2 und großem (B−A)/C kann er auch schon in 2:1 oder 5:2 hängen bleiben. **Für den Weltenbau reicht eine Setzung zur Geschichte; die Physik verbietet 3:2 nicht.**
 - **Klima in 3:2:** Jeder Ort hat 3,6–6 d Tag und ebenso lange Nacht. Bei 10 bar kühlt die Nacht kaum aus (Strahlungszeit der Luft ≫ Tage). Die Einstrahlung schwankt im Jahr 1,5× (e = 0,1) oder 2,25× (e = 0,2). Wie bei Merkur gibt es zwei „heiße Längengrade“, die im Perihel zur Sonne zeigen. **Das nimmt der Nachtseite die Kältefalle:** Radon (kondensiert unter 282 K) wird damit wieder denkbar.
 - **Neue, offene Spur:** Die thermische Flut ist 10–1 000× stärker als die Felsflut. Rechnet man nur diese beiden, läge das Gleichgewicht weit weg von jeder Bindung (Sonnentag ~0,1–9 h, Venus-artig). Dann kehren aber Meeresflut und Schwereflut der Luft zurück; beim schnellen Tag kommt die Meeresresonanz in den Bereich von 15 m bis 16 km Tiefe. Genau das ließ am alten Maßstab die Drehung scheitern (5.2, 5.4). Die Formel für δp ist bei schnellem Tag zu grob, deshalb **nicht als Ergebnis zu werten**. Eine eigene Drehung ohne Bindung ist damit **wieder offen**, nicht belegt.
 
 **Urteil (Stufe C):** 3:2 ist bei 63,5 km physikalisch tragbar, energetisch billig und auf Dauer stabil. Es hängt nur an einer Setzung zur Geschichte (Einfangen, e ≈ 0,1–0,2). Blind zu prüfen (P = 25): Halten, Leistung, e-Lebensdauer, Einfangwahrscheinlichkeit, thermische Flut gegen Fels, Meer und Schwereflut der Luft.
+
+**Blind geprüft** (eigenes Skript des Prüfers, nur Eingangsdaten; thermische Flut am Venus-Fall geprüft, dort 3–10× zu hoch, also ±10×):
+
+| | eigene Rechnung | Prüfung |
+|---|---|---|
+| Felsflut-Moment | 6·10⁸–4·10¹⁰ N·m | 4·10⁸–4·10¹⁰ N·m |
+| thermische Flut bei 3:2 | 5·10¹¹–4·10¹² N·m | 2·10¹¹–3,5·10¹² N·m (δp 50–1 000 Pa) |
+| Schwereflut der Luft / Meer | – / vernachlässigbar | 10⁹–10¹⁰ N·m / vernachlässigbar |
+| nötiges (B−A)/C (3:2, e 0,05/0,1/0,2) | ~10⁻⁶ bei e 0,1 | ≲ 4·10⁻⁶ / 2·10⁻⁶ / 10⁻⁶ |
+| plausibles (B−A)/C | 10⁻⁴–10⁻³ | 10⁻⁴–10⁻³ (Merkur 1,2·10⁻⁴, Mond 2,3·10⁻⁴) |
+| Gezeitenwärme in 3:2 / Radiogenwärme | 10³–4·10⁵ W | 10³–10⁵ W / 3·10⁷ W (6·10⁻⁴ W/m²) |
+| e-Dämpfung | 10¹³–10¹⁶ a | 10¹⁴–10¹⁶ a |
+
+- **Halten und Energie bestätigt** (hohe Sicherheit): Spielraum 2–3 Größenordnungen, keine e-Pumpe nötig. Die thermische Flut wird nicht im Fels verheizt, sie geht über die Resonanz in die Bahn (Wirkung erst in ~10¹³ a).
+- **Neu und eng: Mit der 10-bar-Luft bremst der Planet gar nicht ab** – die thermische Flut ist bei jeder langsameren Drehung stärker als die Felsflut. Das Einfangen in 3:2 muss also **vor der dichten Luft** geschehen (ohne Luft: Abbremsen in 10⁷–10⁸ a). **Das passt zu 5.13:** Die Luft muss ohnehin nach der aktiven Phase des Sterns kommen.
+- **Einfangen** (mittlere bis geringe Sicherheit): Die große Unwucht fängt den Planeten in der ersten starken Resonanz: bei e ≥ 0,15 eher 5:2 oder 2:1, bei e ≈ 0,1 2:1 oder 3:2, bei e ≈ 0,05 3:2 oder 1:1. Grobe Chance für 3:2 bei e = 0,1: **20–50 %**. Also eine Setzung, keine Vorhersage.
+- **Freie Drehung ohne Resonanz:** Ein Gleichgewicht gibt es, aber **schnell, nicht Venus-artig langsam**. Auf dem Weg dorthin trifft die Flut die Eigenschwingungen (Lamb-Welle der Xe-Luft ~15 min, Meer 1 000–7 000 s); dort bleibt die Drehung vermutlich hängen. Sonnentag **~0,5–4 h**, vor- oder rückläufig (wie der vermutete „21-h-Tag“ der Präkambrium-Erde). Sicherheit mittel, Tageslänge unsicher. Damit wird Frage 61 (eigene schnelle Drehung) wieder möglich – **neu zu rechnen**, eng.
+- **Klima in 3:2:** bestätigt (Tag und Nacht je 3,5–7 d, Luft fast gleich warm, Land 5–20 K Schwankung, Meer kaum). **Xenon:** kein Ausfrieren am Boden; flüssige Xenonwolken und -regen in ~2 km (185 K, 2,8 bar) – passt zu 5.13/5.15. **Radon:** Nebel und Regen schon ab ~0,4 km, Kondensation am Boden der Pole und auf kaltem Nachtland. Der Prüfer nennt den Zerfall von Rn-222 (3,8 d) tödlich – im Spiel ist Radon aber als stabil gesetzt (die Anomalie, Frage 63); ohne diese Setzung gälte es.
+- **Zusammen mit 5.15:** In 3:2 wird das Klima eher zu heiß (erwartete Albedo 0,35–0,55); tragbar nur mit 0,01–0,3 % CO₂ oder sehr wolkig.
+
+**Urteil:** 3:2 ist **tragbar und bestätigt (Prüfstufe B)**: hält, kostet nichts, e bleibt. Bedingungen: Einfangen vor der dichten Luft (Setzung zur Geschichte, Chance ~20–50 %) und wenig CO₂ fürs Klima. **Neu offen:** eine schnelle eigene Drehung (0,5–4 h), festgehalten an einer Eigenschwingung von Luft oder Meer.
+
+### 5.15 Warmes Tiefenwasser unter 10 bar Xenon (Frage 63) – 11. Dezember 2026
+
+**Eigene Einschätzung** (Stufe C, nicht gerechnet): Oberfläche ~310–340 K, die Albedo regelt; Vorbild Kreidezeit (Bodenwasser 17–25 °C), salziges Meer verschiebt die Hydratgrenze. Dann **blind geprüft**. Der Prüfer nutzte eine eigene spektrale Strahlungs-Konvektions-Säule (an der Erde geeicht: OLR 263 W/m², 2×CO₂ 4,7 W/m²), CoolProp für Xe und Wasser und eine Hydratkurve nach Clausius-Clapeyron. Die Säule ist über ~330 K unzuverlässig, die Werte haben ±15–30 K.
+
+**1. Die Gefahr ist zu heiß, nicht das Hydrat.** Einstrahlung im Mittel 550 W/m² (1,6× Erde). Ab einer Albedo unter **~0,49** geht das Treibhaus durch (Wasser-Runaway, Grenze ~282 W/m² absorbiert). 10 bar Xe streuen schon allein 0,25–0,34 zurück; Wolken müssen +0,25–0,4 dazugeben.
+
+| Albedo | 1 % CO₂ | 3 % CO₂ | 5 % CO₂ |
+|---|---|---|---|
+| 0,50 | 353 K (Runaway-Rand) | 361 K | 364 K |
+| 0,55 | 342 K | 352 K | 355 K |
+| 0,60 | 326 K | 339 K | 344 K |
+| 0,65 | 302 K | 319 K | 326 K |
+| 0,70 | 275 K | 287 K | 294 K |
+
+- Bei 10 bar wirkt schon wenig CO₂ stark (Albedo 0,55: 100 ppm → 294 K, 0,1 % → 317 K). Wasserdampf verstärkt kaum (steiler Gradient, Verdünnung).
+- Größte Unsicherheit: die Stratosphäre (Tropopause schon bei 2–3,6 bar). Sie kann nicht viel unter ~185–195 K liegen, sonst kondensiert Xenon dort.
+
+**2. Wärmetransport:** Säule 27–40 d Strahlungszeit, Wellen umrunden den Planeten in ~0,6 h. **Beide Drehzustände sind dynamisch „langsam“** (Rossby-Radius 1 200–4 100 km ≫ R). Freie Troposphäre nahezu ausgeglichen (< 1 K). Gebunden: Meer Tag–Nacht 3–12 K, kältestes Meer am Gegenpunkt bei T_mittel − 5–12 K. In 3:2: Tagesgang < 1 K, Pol–Äquator 2–6 K.
+
+**3. Tiefenwasser ≈ kältestes absinkendes Oberflächenwasser.** Warmes salziges Bodenwasser (Brass-Weg) braucht nur +2–14 g/kg Salz (Rotes Meer genügt), **aber** das Meer (1,06·10¹⁴ m³) auf einem kleinen Planeten zu füllen, braucht Verdunstungsbecken auf **4–30 % der Fläche**.
+
+**4. Salz und Hydrat:** Hydratgrenze bei 10 bar Xe, Süßwasser **294,5 K (290–299)**, passt zu 5.13. Salz senkt sie: Meerwasser −1,4 K, 10 % −4,4 K, 20 % −11 K, gesättigt −18 K. Hydrat (1,8 g/cm³) sinkt. Kreidezeit-Bodenwasser mit normalem Salz liegt **genau auf der Grenze**; sicher wird es erst mit 100–200 g/kg Sole oder ≥ 296–300 K.
+
+**5. Neu und eng:**
+- **Die Kältefalle ist die kälteste nasse Oberfläche, nicht nur das Tiefenwasser.** Nachtseite (gebunden) oder Pole (3:2) müssen über ~293–295 K bleiben, sonst zieht sinkendes Hydrat das Xenon aus der Luft.
+- **Hydratgletscher:** Schnee und Regen werden über ~0,1–1,8 km Höhe zu Hydrat; Hochland wird zur Senke für Xe und Wasser. Gefrierhöhe 0,3–1,6 km.
+- **Xenonwolken an der Tropopause** (180–195 K bei 2–4 bar) bei kühlen, hellen Lösungen; „Xenon ist passiv“ gilt dort nicht.
+- **CO₂ ist auf einem 63,5-km-Körper kaum zu halten:** Verwitterung zieht es in 10⁴–10⁵ a ab; 1–5 % zu halten bräuchte 5–50× irdischen Vulkanausstoß je Fläche.
+- **Widerspruch zu 5.13:** Dort brauchte die Oberschicht 1–5 % CO₂ als Kühler, hier sind 1–5 % unten ein sehr starkes Treibhaus (kühles Klima nur mit Albedo 0,62–0,72); 0,01–1 % wäre fürs Klima leichter. Zu klären, wie wenig CO₂ die Oberschicht noch kühlt.
+- Entweichen: CO₂ und O₂ halten nur bei Exobase ~100–150 K (Fluchtgeschwindigkeit 1,12 km/s), passt zur Sorge aus 5.8/5.13.
+
+**Urteil der Prüfung:** Gebunden geht es in einem schmalen Fenster: 1 % CO₂ bei Albedo ~0,57–0,65 (oder 3–5 % bei 0,62–0,68), Mittel ~305–335 K, kältestes Meer ≥ 295 K, Tiefenwasser hydratfrei auch bei normalem Salz. In 3:2 landet die erwartete Albedo (0,35–0,55) im Runaway oder über 340 K; tragbar nur mit 0,01–0,3 % CO₂ bei Albedo 0,5–0,6 oder sehr wolkig. Der salzige Kreidezeit-Weg zählt nur bei ~300–310 K Mittel. **Meine Einschätzung (310–340 K, Albedo als Regler) stimmt**; neu sind die Runaway-Grenze, die Kältefalle an der kältesten Oberfläche, die Hydratgletscher und die CO₂-Spannung. **Prüfstufe B.**
