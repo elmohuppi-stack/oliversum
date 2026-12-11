@@ -359,7 +359,7 @@ Der Bahnabstand kommt in dieser Rechnung nicht vor (bei gleichem Klima, L ∝ a�
 
 **Bei Gesteinsdichte (5 500 kg/m³) heißt größer: kleineres G.** g = 4/3·π·G·ρ·R – ein 25-km-Grünhafen braucht G ≈ 250× statt 1 000× (50 km: 130×, 200 km: ~35×, 380 km: ~17×). Bleibt G bei 1 000×, fällt die Dichte mit 1/R (25 km: 1 400 kg/m³, Eis statt Gestein). Mit kleinerem G wird auch die Luft relativ zum Planeten leichter (1 bar = 4πpG/g² der Planetenmasse: 8,7·10⁻⁴ bei 1 000×, 1,7·10⁻⁴ bei 200×), das Uran reicht dann für das Radon.
 
-**Sauerstoff:** In einer Radon-Luft von 25–50 km entweicht das O₂ trotzdem (diffusionsbegrenzt, Lebensdauer ~10³–10⁴ a). ~~Es kann ein Strom bleiben (Produktivität irdischer Pflanzen).~~ **Korrigiert in 5.7:** Entweichendes O₂ ist für immer verloren; es nachzuliefern verbraucht in 3 Mrd a das Wasser einer 150–290 km tiefen Schicht oder das 100-Fache der irdischen Kohlenstoff-Einlagerung – nicht tragbar. Gehalten wird O₂ erst ab ~130–310 km.
+**Sauerstoff:** In einer Radon-Luft von 25–50 km entweicht das O₂ trotzdem (diffusionsbegrenzt, Lebensdauer ~2–5·10⁴ a, korrigiert in 5.8). ~~Es kann ein Strom bleiben (Produktivität irdischer Pflanzen).~~ **Korrigiert in 5.7:** Entweichendes O₂ ist für immer verloren; es nachzuliefern verbraucht in 3 Mrd a das Wasser einer 150–290 km tiefen Schicht oder das 100-Fache der irdischen Kohlenstoff-Einlagerung – nicht tragbar. Gehalten wird O₂ erst ab ~130–310 km.
 
 **Was die Obertemperatur bestimmt** (Energiebilanz der Oberschicht):
 - *Heizung:* UV/EUV des Sterns (O₂ schluckt unter 242 nm, O₃ bei 200–310 nm, alles unter ~100 nm); dazu **Wellen, die von unten kommen und oben brechen** – die Schwereflut der Luft trägt beim schnellen Tag ~1 W/m² hinauf (Erde: EUV-Heizung ~0,001–0,003 W/m²); Teilchen und Sternwind.
@@ -398,7 +398,7 @@ Annahmen: g 9,81, Gesteinsdichte 5 500 (G folgt aus R), 1 bar, 80 % Hauptgas + 2
 **Übereinstimmung:** Luftwerte auf ≤ 5 %, Mindestradien auf ≤ 10 %, Jahreslängen im Faktor ~1,5. Unterschied im Gezeitenbild: In C₃F₈ (R/c_p = 0,068, schwache Schichtung) laufen die Flutwellen beim 30-min-Tag nicht nach oben ab (evaneszent) – die Luft bremst dort kaum. Beide Rechnungen sehen das.
 
 **Befunde, die beide Kandidaten treffen (eng):**
-1. **Sauerstoff hält bei 25–50 km nicht** – er entweicht diffusionsbegrenzt in 4–10 Tsd. a. Ihn nachzuliefern ist nicht tragbar (5.6 korrigiert). Atembare Luft für 3 Mrd a braucht **R ≥ ~130–310 km** – fast so groß wie für Erdluft (N₂: ~190–380 km).
+1. **Sauerstoff hält bei 25–50 km nicht** – er entweicht diffusionsbegrenzt in ~2–5·10⁴ a ~~4–10 Tsd. a~~ (Rechenfehler, korrigiert in 5.8). Ihn nachzuliefern ist nicht tragbar (5.6 korrigiert). Atembare Luft für 3 Mrd a braucht **R ≥ ~130–310 km** – fast so groß wie für Erdluft (N₂: ~190–380 km).
 2. **Die Sonne:** Mit 5·10¹⁸ kg müsste sie in 3 Mrd a 20–80 % ihrer Ruhemasse abstrahlen, und der Planet hätte 7–54 % ihrer Masse (ein Doppelsystem). Sie muss ~10⁵–10⁶-mal schwerer werden (Anteil ∝ M★^−⅓); F5 wird wieder eng.
 3. **Die thermische Flut wird zum Taktgeber:** Bremsen ∝ n⁴, thermische Flut ∝ n² – bei Jahren von einigen Tagen gewinnt sie und treibt die Drehung in ein Venus-artiges Gleichgewicht. Der Tag wäre dann von der Physik bestimmt, nicht frei gewählt – ein mögliches Merkmal.
 
@@ -420,3 +420,46 @@ Annahmen: g 9,81, Gesteinsdichte 5 500 (G folgt aus R), 1 bar, 80 % Hauptgas + 2
 
 (Erdmeer: ~2,7 km Säule. Ein kleiner Planet hat je m² Oberfläche nur ρR/3 = 5,5·10⁷ kg Masse.) **Ein jüngerer Planet hilft dem Sauerstoff nicht genug:** Schon 1 Mrd a O₂-Luft verbrauchen etwa den ganzen Planeten. Tragbar ist eine O₂-reiche Zeit von ~10 Mio a (bei einem erdähnlichen Meer). Was zählt, ist nur die Dauer der O₂-Luft, nicht das Alter des Planeten. Das jüngere Alter hilft aber anderswo: Sonnenenergie (F5) ÷3, Uran/Radon-Bilanz, Gezeiten-Zeitskalen.
 
+### 5.8 Sauerstoffverlust – und hilft eine kalte Oberschicht? – 11. Dezember 2026
+
+**Frage des Spielers:** Könnte eine kalte Oberschicht den Sauerstoffverlust senken? Dazu die allgemeinen Verlustzahlen blind prüfen.
+
+**Blind gerechnet** (nur Eingaben, eigener Ordner, Diffusionskoeffizienten nach Chapman–Enskog, Probe O₂–N₂ trifft die Literatur). Die eigene Vorschätzung (Drossel erst bei ~80–110 K Exobase-Temperatur, kurz vor dem Ausfrieren des Hauptgases) lag in der Richtung richtig, war aber zu günstig.
+
+**Der Verlust (R = 30 und 45 km, g = 9,81, 20 kPa O₂):**
+
+| Größe | Radon-Luft | C₃F₈-Luft |
+|---|---|---|
+| Diffusionskoeffizient b (300 K / 150 K) | 2,6 / 1,3·10²⁰ m⁻¹s⁻¹ | 1,9 / 1,0·10²⁰ |
+| Fluss je m² | 3,9·10¹⁶ m⁻²s⁻¹ | 2,4·10¹⁶ |
+| Gesamt bei 30 km | 24 kg/s | 14,5 kg/s |
+| **Lebensdauer der O₂-Luft** | **~3·10⁴ a** | **~5·10⁴ a** |
+| Wasser je 10 Mio a | 0,75 km Säule | 0,46 km |
+| Wasser je 1 Mrd a | 75 km | 46 km |
+
+- **Die Lebensdauer hängt nicht vom Radius ab**, solange die Diffusion begrenzt (bei festem g). Ein größerer Planet hilft erst, wenn die Obergrenze (Jeans) zur Engstelle wird; der Sprung liegt zwischen ~45 und ~130 km.
+- **Korrektur:** In 5.7 stand „fort in 4–10 Tsd. a“. Das war ein Rechenfehler von mir (der Fluss 2,4–5,2·10¹⁶ war richtig; Säule 3,8·10²⁸ m⁻² ÷ Fluss = 2–5·10⁴ a). Die Wassertabelle in 5.7 stimmt mit der blinden überein (0,5–1 km je 10 Mio a).
+- **Energie ist keine Grenze:** ~10⁷ W gegen ~6·10¹² W Sonnenlicht.
+- **Wohin mit den Resten:** Wasserspaltung, Wasserstoff entweicht sofort (λ_H ≈ 0,1). Alternative: Kohlenstoff begraben halbiert das Wasser, braucht aber ~170× irdisches Vulkan-CO₂ je Fläche und ~0,6 km organische Sedimente je 10 Mio a.
+
+**Hilft eine kalte Oberschicht? Nein.**
+
+1. **Die Diffusionsgrenze ist temperaturblind:** Φ ∝ b/T ∝ T^−0,05. Kälter ändert nichts.
+2. **Die Obergrenze drosselt erst sehr kalt:** bei 30 km erst unter 63–94 K, für 100 Mio a Lebensdauer unter 47–63 K, für 3 Mrd a unter 42–54 K (bei 45 km ähnlich, ≤ 42–92 K).
+3. **So kalt geht nicht:** Unter ~207 K (Radon) bzw. ~231 K (C₃F₈) friert das Hauptgas aus. Darüber bleibt fast reines O₂ mit 6× größerer Skalenhöhe – das macht es **schlimmer** (Radius ×1,4). Den eigenen Kühler (C₃F₈) verliert die Oberschicht dabei mit; O₂ und Radon strahlen nicht; nur CO₂-Spuren kühlen, und auch die frieren bei ~100–130 K aus.
+4. **Jedes UV heizt:** Die kälteste glaubhafte Exobase liegt bei ~150 K, und auch das nur mit einem Stern fast ohne EUV/FUV. 120 K ist Spekulation, 100 K nicht glaubhaft.
+5. **Atomarer Sauerstoff** (aus Photolyse, oben bei Erde, Venus und Mars vorherrschend) halbiert λ – der nötige Radius verdoppelt sich etwa, wenn O oben dominiert.
+6. **Nicht-thermischer Verlust lässt sich nicht kühlen:** Dissoziative Rekombination (O₂⁺ + e) schleudert O mit 2–6 km/s fort, schneller als die Fluchtgeschwindigkeit selbst bei 300 km (2,4 km/s). Von Mars hochgerechnet: ~10¹² m⁻²s⁻¹ bei sonnenartigem EUV, das kostet die O₂-Luft **auch bei großem Radius in ~0,5–1,5 Mrd a**. 3 Mrd a verlangen EUV ≤ 0,1× sonnenartig – oder ein Magnetfeld bzw. Nachlieferung. Neu, und eng für jede Größe.
+
+**Nötiger Radius für 20 kPa O₂** (Jeans-begrenzt, K_zz 1–10³ m²/s; „O₂ oben“ = Hauptgas ausgefroren, physikalisch der stimmige Fall unter ~200 K):
+
+| Obertemperatur | 3 Mrd a: gemischt / O₂ oben | 1 Mrd a | 100 Mio a |
+|---|---|---|---|
+| 300 K | 186–235 / 315 km | 177–226 / 306 | 159–209 / 289 |
+| 200 K | 121–154 / 211 | 115–148 / 205 | 103–136 / 194 |
+| 150 K | 89–114 / 159 | 85–110 / 154 | 76–101 / 146 |
+| 120 K | 71–90 / 127 | 67–87 / 124 | 60–80 / 117 |
+
+Radon und C₃F₈ unterscheiden sich hier um ≤ 2 %. Mit O oben ×~2. Faustregel: 3 Mrd a verlangen λ ≈ 14–15 an der Exobase. Unsicherheit ±15 % im Radius.
+
+**Urteil:** Eine kalte Oberschicht rettet den Sauerstoff nicht; sie würde sich selbst widersprechen (Hauptgas friert aus, O₂ bläht sich auf). Kürzere Lebenszeit hilft beim Radius wenig (100 Mio a statt 3 Mrd a: nur ~10–15 % kleiner). **Atembare Luft braucht realistisch R ≈ 150–300 km (Exobase 150–300 K) und einen EUV-armen Stern oder ein Magnetfeld.** Die 130 km aus 5.7 sind die untere Kante (kalt, gemischt). Bei ~30 km bleibt nur: O₂ als kurze Episode (~10 Mio a, ~0,5–0,75 km Wasser) – oder eine Weltsetzung. **Prüfstufe B** (blind gerechnet, Literatur aus dem Gedächtnis).
