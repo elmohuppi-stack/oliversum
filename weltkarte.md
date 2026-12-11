@@ -228,7 +228,7 @@ Sortiert nach Priorität, bei Gleichstand nach Reichweite. „Nächster Schritt�
 
 | Rang | ID | Thema | P | Stufe heute | Nächster Schritt |
 |---|---|---|---|---|---|
-| 1 | L9 (neu) | **Lebensdauer der Spurengase: CO₂ hält ~10⁵–10⁶ a, O₂ ~10⁵ a – Nachschub aus Vulkanismus** | 25 | B/C | 5.16: Vulkanismus aus U+Th trägt (blind); aber Grünhafen hat einen Merkur-Kern (55–75 %, Mantel 10–23 km), Schmelzen erst ab ~0,2–0,6 W/m² (Stufe C); Vorgabe: uralte Kruste (~800 Mio a) muss bleiben → gebündelter Vulkanismus? Kohlenstoff spät mit dem Xenon-Eis; rechnen und blind prüfen |
+| 1 | L9 (neu) | **Lebensdauer der Spurengase: CO₂ hält ~10⁵–10⁶ a, O₂ ~10⁵ a – Nachschub aus Vulkanismus** | 25 | B/C | 5.16: Vulkanismus aus U+Th trägt (blind); Merkur-Kern (55–75 %, Mantel 10–23 km), Schmelzen ab ~0,2–0,6 W/m²; Vorgabe uralte Kruste (~800 Mio a) → Mond-Vorbild: vulkanische Provinz (10–50 %, 0,4–1 W/m²) und altes Hochland (0,1–0,2 W/m²) (Stufe C); blind prüfen |
 | 1b | F9 + F10 | **Welches Hauptgas, und woher?** | 25 | X | Blindprüfung Xenon gegen Radon ausgewertet (5.13); dann Herkunft entscheiden (Setzung „von Anfang an“, Galaxis mit 10⁵× schweren Elementen, oder die Anomalie erzeugt das Gas) |
 | 2 | P2 | **Drehung: gebunden, 3:2 oder frei?** | 25 | B | 5.14: 3:2 tragbar (blind bestätigt); Entscheidung des Spielers; schnelle Drehung (0,5–4 h) an Eigenschwingung neu zu rechnen |
 | 3 | F7 | **Bahnen und Monde bei G = 100×** | 25 | X | das System neu auslegen (Abstände, Hill, Resonanzen), dann N-Körper-Rechnung |
@@ -905,3 +905,22 @@ Erdmeer ≈ 2,7 km. Die Lebensdauer des O₂ bleibt kurz (25 Tsd. bis ~1 Mio a) 
 - **Kohlenstoff:** Ein großer Kern nähme den Kohlenstoff mit. **Ausweg: der Kohlenstoff kommt spät**, nach der Kernbildung, mit demselben Eis, das das Xenon bringt (5.13: Xenon kommt als Eis von außen; Kometeneis enthält CO, CO₂ und Wasser). Die späte Luft, das Xenon und der Kohlenstoff wären dann ein einziges Ereignis.
 - **Gegen die alten Überreste:** Bei 0,2–0,5 W/m² ist die Oberfläche im Mittel 1–10 Mio a alt. Brechen die Vulkane überall gleich verteilt aus, überlebt **nichts** 800 Mio a (Anteil ~e⁻⁸⁰). Alte Kruste bleibt nur, wenn der Vulkanismus **örtlich gebündelt** ist (wie Tharsis auf dem Mars: eine Hälfte vulkanisch, die andere 4 Mrd a alt) und das alte Hochland weder versinkt noch begraben wird. In einer Wärmeröhre wird alte Kruste zugeschüttet und versinkt; alte Gesteine lägen dann in der Tiefe.
 - **Zu rechnen und blind zu prüfen:** Ob ein Mantel von 10–23 km mit 0,2–0,5 W/m² gebündelten Vulkanismus macht und genug alte Fläche (≥ 800 Mio a) übrig lässt. Ob die alte Kruste ihr eigenes Uran und Thorium übersteht (angereicherte Kruste heizt sich selbst). Ob späte Kohlenstofflieferung den Bedarf deckt.
+
+**Rechnung: gebündelter Vulkanismus und altes Hochland (eigene Rechnung, Stufe C, nicht blind geprüft).** Ebene Näherung für den Mantel, Kern passiv, k = 3 W/m/K, Schmelze kostet 1,6 MJ/kg (Schmelzwärme und Aufheizen).
+
+1. **Der dünne Mantel konvektiert kaum:** Rayleigh-Zahl 10–10⁴ (Schwelle ~10³), nur nahe der Schmelze knapp darüber. Wärme geht durch Leitung und aufsteigendes Magma (Wärmeröhre). **Das ist gut für die Bündelung:** Ohne Konvektion wird der Mantel nicht durchmischt, Unterschiede bleiben erhalten.
+2. **Vorbild Mond:** Auf der Vorderseite sammelte sich Uran und Thorium (KREEP), dort sind die Mare. Die Rückseite ist altes Hochland. **Bei Grünhafen genauso:** Eine Provinz mit 2–10× mehr U+Th auf 10–50 % der Fläche schmilzt, der Rest bleibt darunter. Die Wärmeröhre hält die Provinz von selbst angereichert: Lava trägt U und Th nach oben, wird begraben und wieder eingeschmolzen.
+
+| Mantel 15 km (Schmelzen ab 0,32–0,44 W/m²) | Provinz 10 % der Fläche | 30 % | 50 % |
+|---|---|---|---|
+| Magma 800 kg/s: Wärmefluss Provinz | 0,57–0,69 W/m² | 0,40–0,52 | 0,37–0,49 |
+| Erneuerung in der Provinz | 1,7 mm/a (1 km in 0,6 Mio a) | 0,6 mm/a | 0,3 mm/a |
+| Magma 2 000 kg/s: Wärmefluss Provinz | 0,95–1,07 W/m² (Io) | 0,53–0,65 | 0,45–0,57 |
+| Mittel des Planeten (alte Fläche 0,1–0,2 W/m²) | 0,15–0,29 W/m² | 0,19–0,34 | 0,24–0,38 |
+
+- 800–2 000 kg/s Magma mit 0,5–1 % CO₂ geben 4–20 kg/s CO₂, das reicht (Bedarf ~4–10 kg/s). Die Lava frisst dabei 0,5–6 kg/s O₂.
+- **Altes Hochland bleibt kühl:** Bei 0,1–0,2 W/m² und 15–21 km Mantel erreicht der Mantelgrund 560–1 010 K, wenn U und Th gleich verteilt sind; das liegt unter der Schmelze. Sammelt sich U+Th in einer 3–6 km dicken Kruste (wie bei irdischen Kontinenten), sind es nur 360–510 K. **Angereicherte Kruste heizt sich also nicht kaputt**, im Gegenteil: Wärmequellen nahe der Oberfläche halten das Innere kühl. Seitlich reicht der Einfluss der Provinz nur ~1–2 Manteldicken (15–40 km) über ihren Rand.
+- **Erosion:** Altes Hochland verliert in 800 Mio a 0,8 km (1 m/Mio a, wie irdische Kratone) bis 4 km (5 m/Mio a). Bei 3–6 km Kruste bleiben **alte Gesteine** erhalten, oft unter Sedimenten und in Schluchten angeschnitten. **Alte Oberflächen** mit Kratern überleben bei Regen und Meer nicht. Fürs Spiel: Gesteine und Minerale von ~800 Mio a ja, eine 800 Mio a alte Landschaft nein.
+- **U+Th im Gestein:** Das Mittel von 0,15–0,35 W/m² sitzt nur im Silikat (30–45 % der Masse): ~70–250 ppm U+Th im Mantel und in der Kruste, das 3–10-fache von Granit. Hoch, aber im r-Prozess-Universum stimmig. Radiometrische Datierung wäre auf Grünhafen besonders leicht (viel U, Th, Pb in Mineralen).
+
+**Urteil (Stufe C):** Gebündelter Vulkanismus wie auf dem Mond passt zur Vorgabe. Eine junge vulkanische Provinz auf 10–50 % der Fläche (0,4–1 W/m², Io-artig) liefert das CO₂. Das alte Hochland (0,1–0,2 W/m²) bewahrt 800 Mio a alte Gesteine. **Offen:** wie die Provinz entsteht und am Ort bleibt (frühe Anreicherung wie KREEP, ein Einschlag, die Drehung?), ob der dünne Mantel unter der Provinz nicht doch konvektiert und die Anreicherung verwischt, und die Lavasenke für O₂ in der Provinz. **Blind zu prüfen**, zusammen mit Kern und Schmelzgrenze.
