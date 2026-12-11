@@ -343,3 +343,34 @@ Der Bahnabstand kommt in dieser Rechnung nicht vor (bei gleichem Klima, L ∝ a�
 
 **Urteil:** Der engste Punkt der ganzen Welt liegt nicht bei der Drehung, sondern bei ihrer Grundentscheidung „klein und 1000-fach schwer“: Ein 6,35-km-Körper mit 9,81 m/s² hat 353 m/s Fluchtgeschwindigkeit, und das reicht für keine Luft. Frage 62 ist damit eine Entscheidung über die Planetengröße (oder eine Weltsetzung), nicht über den Bahnabstand. Erst danach lohnt es, Drehung, Bahnen und Kiesel neu zu rechnen.
 
+### 5.6 Option 1: Wie groß muss Grünhafen werden – je nach Gas und Obertemperatur – 11. Dezember 2026
+
+**Eigene Rechnung, nicht blind geprüft** (Skript im Arbeitsordner): Jeans-Entweichen an der Exobase einer isothermen Oberschicht mit g ∝ 1/r², ≤ 10 % Verlust in 3 Mrd a; „keine Exobase“ oder λ_Exobase < 3 zählt als Abströmen; mehratomige Gase müssen zusätzlich adiabatisch gebunden sein (λ_Boden > c_p/k). Kalibrierung: Titan (v_esc 2,6 km/s, Exobase ~150 K) hält N₂ – das Modell verlangt 1,9 km/s ✓. Die Radon- und O₂-Schwellen decken sich mit der blinden Rechnung aus 5.5.
+
+| Mindestradius (g 9,81) | Obertemperatur 150 K | 300 K | 600 K | 1 000 K |
+|---|---|---|---|---|
+| Radon (222 u) | **25 km** | **49 km** | 98 km | 163 km |
+| C₄F₁₀ (238 u) | 32 km | 46 km | 92 km | 151 km |
+| C₃F₈ (188 u) | 29 km | 59 km | 115 km | 192 km |
+| Xenon (131 u) | 42 km | 83 km | 165 km | 276 km |
+| O₂ (32 u) | 170 km | 335 km | 668 km | 1 097 km |
+| N₂ (28 u) | 192 km | 383 km | 765 km | 1 256 km |
+| O, atomar (16 u, entsteht aus O₂ unter UV) | 335 km | 668 km | 1 333 km | > 2 000 km |
+
+**Bei Gesteinsdichte (5 500 kg/m³) heißt größer: kleineres G.** g = 4/3·π·G·ρ·R – ein 25-km-Grünhafen braucht G ≈ 250× statt 1 000× (50 km: 130×, 200 km: ~35×, 380 km: ~17×). Bleibt G bei 1 000×, fällt die Dichte mit 1/R (25 km: 1 400 kg/m³, Eis statt Gestein). Mit kleinerem G wird auch die Luft relativ zum Planeten leichter (1 bar = 4πpG/g² der Planetenmasse: 8,7·10⁻⁴ bei 1 000×, 1,7·10⁻⁴ bei 200×), das Uran reicht dann für das Radon.
+
+**Sauerstoff:** In einer Radon-Luft von 25–50 km entweicht das O₂ trotzdem (diffusionsbegrenzt, Lebensdauer ~10³–10⁴ a). Es kann ein **Strom** bleiben (L4): 20 kPa O₂ in 10⁴ a nachzuliefern braucht ~0,2 kg O₂/(m²·a) – etwa die Produktivität irdischer Pflanzen. Gehalten wird O₂ erst ab ~170–335 km.
+
+**Was die Obertemperatur bestimmt** (Energiebilanz der Oberschicht):
+- *Heizung:* UV/EUV des Sterns (O₂ schluckt unter 242 nm, O₃ bei 200–310 nm, alles unter ~100 nm); dazu **Wellen, die von unten kommen und oben brechen** – die Schwereflut der Luft trägt beim schnellen Tag ~1 W/m² hinauf (Erde: EUV-Heizung ~0,001–0,003 W/m²); Teilchen und Sternwind.
+- *Kühlung:* nur Moleküle mit Dipol strahlen im IR – CO₂ (15 µm), NO, O₃, H₂O, **Fluorkohlenstoffe besonders stark**, atomarer Sauerstoff (63 µm). Radon, Xenon, O₂ und N₂ strahlen praktisch nicht.
+- *Ergebnis:* Fehlen Kühler und gibt es UV, leitet die Oberschicht ihre Wärme nur nach unten ab und wird heiß (Erde 700–1 400 K). Mit Kühlern und wenig UV bleibt sie kalt (Venus-Nachtseite ~100 K, Titan ~150 K, Mars ~200–300 K). **Für Grünhafen hängt sie also an drei Stellschrauben:** dem UV des Sterns (Frage 59: „kaum EUV“, F-Knoten Sonne), einem Kühler in Spuren (CO₂) oder als Hauptgas (PFC), und der Wellenheizung – also wieder an der Drehung (P2).
+
+**Fluorkohlenstoffe und Xenon neu bewertet:**
+- *PFC* fiel in Frage 59 aus zwei Gründen: (1) adiabatisch ungebunden (λ 5,8 < c_p/k 22) – **ab ~25 km Radius erfüllt**; (2) nur 12 K/km, also kaum Schnee auf 724-m-Bergen – auf einem größeren Planeten mit km-hohen Bergen ist das **erdähnlich** (Erde 9,8 K/km). Neu dafür: PFC kühlt die Oberschicht selbst (gut), ist ein sehr starkes Treibhausgas (Klima neu), und die Herkunft ist offen: 1 bar braucht bei G 200× ~130 ppm Fluor im Planeten (Chondrite: ~60–200 ppm – die Menge ginge), aber Fluor wird gewöhnlich Mineral (Fluorit), nicht Gas; eine Quelle (Leben? Anomalie?) fehlt.
+- *Xenon* ist einatomig wie Radon (steile Abkühlung bleibt), braucht aber ~1,7× den Radius (42–83 km). Sein Problem ist die Menge: kosmisch extrem selten (Massenanteil ~10⁻¹⁰–10⁻⁸), 1 bar bräuchte eine Anreicherung um 10⁴–10⁶ – ohne Anomalie unmöglich, also nicht besser als ASR, aber größer.
+- *Radon (ASR)* bleibt der kleinste Weg (25–50 km) mit gewöhnlicher Quelle (Uran).
+- *Erdluft (N₂/O₂) ohne jede Anomalie* geht ab ~200–400 km (G ~17–35×) – dann braucht die Welt das schwere Gas gar nicht mehr, verliert aber den langsamen Schall und die steile Abkühlung.
+
+**Noch nicht gerechnet:** Was ein größerer Planet für Fluten, Hill-Radius, Bahnen, Monde und das Spiel heißt (bei gleichem Jahr wächst die Fluthöhe ∝ R² – die Bahnen müssten mitwachsen). Blinde Prüfung der PFC-, Xenon- und N₂-Zeilen.
+
