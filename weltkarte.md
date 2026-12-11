@@ -235,7 +235,7 @@ Sortiert nach Priorität, bei Gleichstand nach Reichweite. „Nächster Schritt�
 | 4 | L2 | **Gas im Code** | 25 | B | nach Rang 1 neu belegen (Stufe A) und in `sound.ts` bauen |
 | 5 | F6 | **XUV der Korona gegen „UV-arm“** | 25 | B | 5.16: Xenon braucht XUV/L ≲ 5·10⁻⁷ (~7× ruhiger als die Sonne); der Abstand bringt nur ×1,1–1,3. Begründung für einen so ruhigen Stern nötig |
 | 6 | L1 | **Halten des Hauptgases** | 20 | B | Oberschicht mit XUV und CO₂ als Kühler rechnen (für Xenon eng, für Radon locker) |
-| 7 | L8 | **Druck und Hydrat** | 20 | B | 5.13/5.15/5.16: kälteste nasse Oberfläche ≳ 295–298 K, Mittel 305–320 K, Albedo 0,52–0,56 am Bezugsabstand |
+| 7 | L8 | **Druck und Hydrat** | 20 | A/B | 5.17 (Messdaten): Hydrat bei 10 bar ab 291,5 K (Meerwasser ~290,3 K), 3 km tief ~293 K – kälteste Meeresoberfläche ≳ 290 K, Mittel ~300–320 K |
 | 8 | L3 | **Wetter und Höhe** | 20 | B | mit dem Gelände abgleichen: Frost ab ~150–200 m, Wolken ab ~120 m |
 | 9 | F4 | **Sonne** | 20 | B | Masse im Fenster festlegen; Hülle genauer rechnen |
 | 10 | F11 + P1 | **Thorium und Erdwärme** | 20 | X | hängt an Rang 1 (Herkunft) |
@@ -971,3 +971,37 @@ Erdmeer ≈ 2,7 km. Die Lebensdauer des O₂ bleibt kurz (25 Tsd. bis ~1 Mio a) 
 - **Für Xenon trägt er nicht.** Es gibt keine warme Form, in der 0,3 % des Silikats Xenon gebunden bleiben (Löslichkeit in Gestein bei so geringem Druck viel zu klein; Xenon-Eisen-Verbindungen erst bei > 100 GPa). Xenon gast in den ersten ~10 Mio a nach der Ankunft aus – **mitten in der aktiven Phase des Sterns**, die es in Mio a wegbläst (5.13).
 - **Spur, die alles verbinden könnte – zu prüfen:** 5.12 fand, dass die kleinen Sterne bei G = 100× **heiß und radiativ** sind. Sterne ohne äußere Konvektionszone haben keinen Konvektions-Dynamo und kaum eine Korona (wie A-Sterne, L_X/L ≲ 10⁻⁷). **5.12 hat das XUV aber wie bei einem K-Zwerg mit Korona angesetzt (L_X/L 10⁻⁶–10⁻⁵) – ein Widerspruch in 5.12 selbst.** Ist der Stern radiativ, dann (1) gibt es keine aktive Phase, Xenon darf früh ausgasen und bleiben; (2) ist das XUV von selbst so klein, wie 5.16 es verlangt (XUV/L ≲ 5·10⁻⁷); (3) ist auch der Sternwind schwach (weniger Ionen-Abtrag). **Dann trägt der Weg von innen ganz**, und die Luft wäre so alt wie der Planet nach seiner Ankunft. Der Kohlenstoff muss dann für die ganze Zeit reichen (1,5–4,7 % des Silikats bei 1 Mrd a), oder die Luft wird später durch die Vulkane erst dicht.
 - **Zu prüfen (blind):** Hat der Stern bei 3,5–4,5·10⁻⁴ M☉ und G = 100× eine äußere Konvektionszone, und wie stark ist dann seine Korona? Danach: Ausgasen von innen, Kohlenstoffvorrat, Wanderung.
+
+### 5.17 Nachprüfungen alter Zahlen – 11. Dezember 2026
+
+Auf Wunsch des Spielers prüfen weitere Blind-Agenten wichtige ältere Zahlen nach: Hydrat, Klima, Entweichen der Spurengase und den Stern.
+
+**1. Xenon-Hydrat – mit Messdaten (Prüfstufe A für die Gleichgewichtskurve).** Bisher stammten die Werte aus dem Gedächtnis (5.13, 5.15). Gemessene Punkte (Süßwasser, Struktur I): 273,15 K 1,52 bar (Ewing & Ionescu 1974), 279,15 K 2,84 bar und 289,15 K 7,74 bar (Ohgaki-Gruppe, Osaka), 283 K ~4,2 bar (Sugahara et al. 2016, J. Chem. Eng. Data 61, 4057), 299,85 K 25 bar (Dyadin et al. 1997). Bildungsenthalpie ~65 kJ/mol (Ohgaki et al. 2000).
+
+| Xenondruck | Gleichgewicht (Süßwasser) | Meerwasser | bisher |
+|---|---|---|---|
+| 10 bar | **291,5 K ± 1** | ~290,3 K | 294,5 K (290–299) – **~3 K zu warm** |
+| 5 bar | 284,8 K | ~283,7 K | Rn/Xe-Tabelle 5.13: passt |
+| 2 bar | 275,8 K | ~274,8 K | passt |
+
+- **Salz** (Schätzung über die Wasseraktivität; Messdaten fehlen): Meerwasser −1,1 bis −1,4 K, 100 g/kg −4 bis −5 K, 200 g/kg −10 bis −12 K, gesättigt −16 bis −19 K. Bisherige Werte bestätigt.
+- **Tiefe:** etwa +1 K je km, wenn das Tiefenwasser so warm bleibt, wie es an der Oberfläche gesättigt wurde (3 km: ~294,5 K Süßwasser, ~293,4 K Meerwasser). Kälter gewordenes Tiefenwasser bildet schwerer Hydrat. Ohne Gasphase braucht die Bildung Übersättigung; die Schwellen sind Obergrenzen. Bisher 1–4 K: bestätigt.
+- **CO₂ (1–5 %)** verdünnt das Xenon: −0,1 bis −0,5 K. Reines CO₂-Hydrat bildet sich bei ≤ 0,5 bar CO₂ nicht.
+- **Dichte** 1,75–1,89 g/cm³ (am ehesten 1,85): sinkt. Bestätigt.
+- **Löslichkeit** bei 10 bar (Henry-Konstanten, Sander): 8,9 g/L bei 280 K, 6,7 bei 290 K, 5,1 bei 300 K, 4,0 bei 310 K; Meerwasser 15–20 % weniger. Ein 3-km-Meer löst ~15–20 t/m², die Luft trägt ~100 t/m².
+
+**Folgen:** Die Schwelle liegt **~3 K tiefer** als bisher. Die kälteste Meeresoberfläche muss über **~290 K** bleiben (bisher 293–295), Tiefenwasser bei 3 km über ~293 K (bisher 295–298). Das entspannt das Klima (5.15, 5.16) etwas: Ein Mittel von ~300–305 K kann reichen.
+
+**2. Entweichen der Spurengase (Prüfstufe B).** Diffusionsgrenze durch Xenon mit Chapman-Enskog-Koeffizienten (He-Xe gegen Literatur ±10 %). Auf dem kleinen Körper heben sich fallende Schwere und ausgedehnte Luft genau auf: Die Rate hängt nicht von der Höhe der Mischungsgrenze ab, die Lebensdauer nicht vom Anteil.
+
+| Gas | Lebensdauer | Nachschub für 1 % | Grenze |
+|---|---|---|---|
+| O₂ (1 %) | **0,7–1,3·10⁵ a** (bis 3·10⁵) | 3,2–5,5 kg/s O | Diffusion; O strömt schon an der Mischungsgrenze überschallnah ab |
+| CO₂ (1–5 %) | 1,2–2,1·10⁵ a | 2,7–4,6 kg/s je 1 % (5 %: 13–23 kg/s) | als CO + O, 0,5–1× Diffusionsgrenze |
+| Meer | ≥ 10¹⁰ a | < 0,2 kg/s | Kältefalle an der Tropopause (≥ 180–195 K, sonst kondensiert Xenon) |
+| Xenon (10 % in 1–3 Mrd a) | – | Verlust ≤ 5,5–16 g/s | Exobase ≲ **235–290 K**; bei 300 K 20–60× zu viel, ab 400 K hydrodynamisch, Luft in 1–10 Mio a fort |
+
+- **Widerspruch beim O₂ gelöst:** ~10⁵ a gilt (Bereich 7·10⁴–3·10⁵). Die „10⁴ a“ der Prüfung 5.16 waren unmöglich (Energiegrenze ohne Diffusionsdeckel).
+- **Ionenverlust von Xenon:** Photoionisation über der Exobase und Abtransport durch Sternwind und Ionosphärenfeld (Mars 0,4–0,7 V, Venus ~10 V; Xe⁺ braucht nur ~0,3 eV): **0,2–10× das Budget** – bei hohem XUV zu viel. Dazu heißer Sauerstoff (10²¹–5·10²³/s, sehr unsicher). Hängt am Stern (Prüfung läuft).
+- **Neu: Wasser als O₂-Quelle.** Kommt der Sauerstoff aus Fotosynthese (aus Wasser) und entweicht O ins All, verbraucht das das Meer in **0,4–1,2 Mrd a**, obwohl das Meer selbst nicht entweicht. Bezahlt stattdessen CO₂ den Sauerstoff, wächst der Kohlenstoffbedarf (5.16). **Einer der beiden Vorräte zahlt immer.**
+- CO₂-Nachschub 3–30× irdischer Vulkanismus je Fläche; über 1 Mrd a 1,4–12 % der Planetenmasse als CO₂. Passt zu 5.16.
