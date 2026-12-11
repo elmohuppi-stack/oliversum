@@ -228,19 +228,22 @@ Sortiert nach Priorität, bei Gleichstand nach Reichweite. „Nächster Schritt�
 
 | Rang | ID | Thema | P | Stufe heute | Nächster Schritt |
 |---|---|---|---|---|---|
-| 1 | F9 + F10 | **Welches Hauptgas, und woher?** | 25 | X | Blindprüfung Xenon gegen Radon auswerten; dann Herkunft entscheiden (Setzung „von Anfang an“, Galaxis mit 10⁵× schweren Elementen, oder die Anomalie erzeugt das Gas) |
+| 1 | L9 (neu) | **Lebensdauer der Spurengase: CO₂ hält ~10⁵–10⁶ a, O₂ 10⁴–10⁵ a, der Planet ist geologisch tot** | 25 | B | 5.16: Ausweg wählen (junge Luft, Setzung für eine Quelle, Kreislauf durch Leben, andere Kühlung, größerer Planet) |
+| 1b | F9 + F10 | **Welches Hauptgas, und woher?** | 25 | X | Blindprüfung Xenon gegen Radon ausgewertet (5.13); dann Herkunft entscheiden (Setzung „von Anfang an“, Galaxis mit 10⁵× schweren Elementen, oder die Anomalie erzeugt das Gas) |
 | 2 | P2 | **Drehung: gebunden, 3:2 oder frei?** | 25 | B | 5.14: 3:2 tragbar (blind bestätigt); Entscheidung des Spielers; schnelle Drehung (0,5–4 h) an Eigenschwingung neu zu rechnen |
 | 3 | F7 | **Bahnen und Monde bei G = 100×** | 25 | X | das System neu auslegen (Abstände, Hill, Resonanzen), dann N-Körper-Rechnung |
 | 4 | L2 | **Gas im Code** | 25 | B | nach Rang 1 neu belegen (Stufe A) und in `sound.ts` bauen |
-| 5 | F6 | **XUV der Korona gegen „UV-arm“** | 20 | X | entscheiden: Begründung für eine schwache Korona – oder XUV annehmen und L1 mit Kühler rechnen |
+| 5 | F6 | **XUV der Korona gegen „UV-arm“** | 25 | B | 5.16: Xenon braucht XUV/L ≲ 5·10⁻⁷ (~7× ruhiger als die Sonne); der Abstand bringt nur ×1,1–1,3. Begründung für einen so ruhigen Stern nötig |
 | 6 | L1 | **Halten des Hauptgases** | 20 | B | Oberschicht mit XUV und CO₂ als Kühler rechnen (für Xenon eng, für Radon locker) |
-| 7 | L8 | **Druck und Hydrat** | 20 | X | Hydrat-Gleichgewicht von Radon/Xenon im Tiefenwasser klären |
+| 7 | L8 | **Druck und Hydrat** | 20 | B | 5.13/5.15/5.16: kälteste nasse Oberfläche ≳ 295–298 K, Mittel 305–320 K, Albedo 0,52–0,56 am Bezugsabstand |
 | 8 | L3 | **Wetter und Höhe** | 20 | B | mit dem Gelände abgleichen: Frost ab ~150–200 m, Wolken ab ~120 m |
 | 9 | F4 | **Sonne** | 20 | B | Masse im Fenster festlegen; Hülle genauer rechnen |
 | 10 | F11 + P1 | **Thorium und Erdwärme** | 20 | X | hängt an Rang 1 (Herkunft) |
 | 11 | L4 | **Sauerstoff** | 16 | B | trägt; mit F6 nachziehen |
 | 12 | S1 | **Flugmodell und Raketenstart** | 16 | X | nach Rang 4: dichte Luft im Flugmodell, Startphase |
 | – | L1 alt, P2 alt, F3, F5 | ~~Luft bei 6,35 km, Rückwärtsdrehung, c, Sonnenenergie~~ | – | erledigt oder überholt | 1:100 löst die Luft; die Sonne ist ein Fusionsstern |
+
+**Nachtrag 11. Dezember 2026 (5.16):** Neue engste Stelle ist die **Zeit**: CO₂ und O₂ entweichen in 10⁴–10⁶ a, und ein geologisch toter Planet liefert nichts nach. Dazu braucht Xenon einen außergewöhnlich ruhigen Stern (F6 auf P 25).
 
 **Was die Rangliste sagt:** Der Maßstab 1:100 hat die zwei alten Bruchstellen (Luft hält nicht, Sonne ohne Energie) gelöst. Die neuen engen Stellen sitzen **am Hauptgas und seiner Herkunft**, an der **Drehung** und am **Neuaufbau des Systems**. Alles am Gas (Code, Wetter, Flug) wartet auf Rang 1.
 
@@ -821,3 +824,30 @@ Erdmeer ≈ 2,7 km. Die Lebensdauer des O₂ bleibt kurz (25 Tsd. bis ~1 Mio a) 
 - Das Modell der Oberschicht ist grob (Temperaturen ×1,3–1,5), die Tabelle für unten ±15–30 K.
 
 **Urteil (Stufe C):** Mit **~0,3–1 % CO₂** passen oben und unten zusammen. Der Abstand ist ein Regler um ±20–30 %: weiter draußen bei dunklerem Himmel und mehr CO₂, weiter innen bei hellem Himmel und wenig CO₂. **Kühler als ~305 K im Mittel darf der Planet nicht werden** (Hydrat). Der eigentliche Engpass ist ein sehr ruhiger Stern.
+
+**Blind geprüft – widerspricht in wichtigen Punkten.** Der Prüfer baute eigene Modelle: eine kugelförmige Oberschicht, an der Erde geeicht (Erde 900–1 100 K nur mit Heizwirkung η ≈ 0,5; mein Modell nahm 0,2), dazu CO₂-Kühlung außerhalb des Gleichgewichts, und ein Band-Strahlungsmodell unten (Erde: OLR 265 W/m², 2×CO₂ 3,7 W/m²).
+
+| | eigene Rechnung | Prüfung |
+|---|---|---|
+| kritische Exobase-Temperatur Xe | ~247 K | 280–305 K (isotherm 245 K) |
+| höchstes XUV am Planeten, 0,3 % CO₂ | ~2·10⁻³ W/m² | **3·10⁻⁴** (CO₂-reiche Oberschicht 4·10⁻⁴) |
+| höchstes XUV, 1 % / 5 % CO₂ | ~2,5·10⁻³ | 4·10⁻⁴ / 8·10⁻⁴ (CO₂-reich 7·10⁻⁴ / 4,5·10⁻³) |
+| sättigt CO₂ oben über ~1 %? | ja | **nein**, schwacher Gewinn ∝ x^0,3 |
+| CO₂ als Hebel unten (0,1 → 5 %) | +20–30 K (Tabelle 5.15) | **+9–15 K**; die Albedo dominiert (0,05 → 15–20 K) |
+| Ziel 305–320 K am Bezugsabstand | Albedo 0,57–0,65 (1 %) | Albedo 0,52–0,56 |
+| Abstand als Regler | ×1,1–1,3 | bei fester Albedo nur ±2,5 %; höchstens ×1,10–1,15 (bei Albedo 0,45); ×1,3 → ~270 K, Hydrat |
+
+- **Meine Aussage „der Widerspruch löst sich“ ist widerlegt.** Oben braucht es **≳ 1–5 % CO₂ und** ein XUV von ≲ 0,3–1·10⁻³ W/m² am Planeten. Nur im günstigsten Fall (CO₂-reiche Oberschicht, 5 %) sind es bis ~5·10⁻³. Das gemeinsame Fenster ist eine schmale Ecke: 3–5 % CO₂, Albedo 0,45–0,50, a ×1,05–1,15, **ein Stern mit XUV/L ≲ 5·10⁻⁷**, rund 7× ruhiger als die heutige Sonne. Das schaffen nur die ruhigsten alten K-Zwerge.
+- **Der Abstand ersetzt den ruhigen Stern nicht** (bestätigt, aber noch deutlicher): Er bringt 1,1–1,3×, nötig wären 2–20×.
+- Wird die Oberschicht zu heiß, entweicht das Xenon hydrodynamisch. Der Sprung von ~300 K auf über 1 000 K geschieht innerhalb eines XUV-Faktors 2; danach ist die Luft in ~10 Mio a fort.
+- **Ein gebundener Planet halbiert das erlaubte XUV** (Tagseite); 3:2 ist besser.
+
+**Neu und sehr eng:**
+- **CO₂ hält nur ~2·10⁵ a** (10⁵–10⁶), unabhängig vom Anteil: Es ist leichter als Xenon und entweicht nahe der Diffusionsgrenze. 1 % zu halten braucht ~2,4 kg/s, je Fläche etwa 2× irdischer Vulkanismus. Über 3 Mrd a wären das 3–4 km Karbonat – unmöglich.
+- **Der Planet ist geologisch tot:** Wärmefluss 6·10⁻⁴ W/m², das Zentrum nur ~6 K wärmer als die Oberfläche. Es gibt keinen Vulkanismus, keine Ausgasung und keinen Karbonat-Silikat-Thermostat. Gezeitenwärme in 3:2: 10⁻⁸–10⁻⁵ W/m².
+- **O₂ (1 %) hält 10⁴–10⁵ a** (passt zu 5.7/5.8). Biologischer Ersatz vergräbt Kohlenstoff, also eine zweite CO₂-Senke gleicher Größe.
+- **Nicht-thermisch:** Xe⁺ entsteht über der Exobase in der Größe des ganzen Verlustbudgets; ohne Magnetfeld reißt der Sternwind es mit. Holt er mehr als ~25 % davon ab, scheitert Xenon auch so. Heißer Sauerstoff kann Xe herausschlagen (bis 0,97 eV > 0,85 eV).
+- Tiefenwasser: Ohne Erdwärme hat es die Temperatur des kältesten Oberflächenwassers; der Druck hebt die Hydratgrenze um 1–4 K. **Die kälteste nasse Oberfläche muss ≳ 295–298 K haben.**
+- Nur Xenon (vielleicht Radon) überlebt Mrd a; N₂, Ar, Ne, CO, CH₄ nicht.
+
+**Urteil der Prüfung (Prüfstufe B, mittlere Sicherheit, Zahlen ±2–3×):** Der eigentliche Engpass ist nicht mehr der CO₂-Anteil, sondern **die Zeit**. CO₂ und O₂ halten auf diesem Körper nur 10⁴–10⁶ a und brauchen eine Quelle, die ein geologisch toter Planet nicht hat. Dazu braucht es einen außergewöhnlich ruhigen Stern. Auswege, alle offen: (a) eine junge Luft (≤ 10⁵–10⁶ a, z. B. ein spätes Ereignis); (b) eine Weltsetzung für eine CO₂-Quelle; (c) Leben, das CO₂ und O₂ im Kreislauf hält, ohne Kohlenstoff zu vergraben (verlustfrei geht es nicht, denn das Entweichen bleibt); (d) eine andere Kühlung der Oberschicht; (e) ein größerer Planet (der Wärmefluss je Fläche wächst ∝ R, das Entweichen fällt).
