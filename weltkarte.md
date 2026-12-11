@@ -258,7 +258,35 @@ Sortiert nach Priorität, bei Gleichstand nach Reichweite. „Nächster Schritt�
 11. **Um wie viel?** Das hängt an den Fragen 1–4: von ×5,6 (Meer 2 km tief) bis ×10 (86 m). Daraus folgen das Jahr (15–30 h), die Leuchtkraft (∝ a²) und der Sonnenanteil (F5: 0,13 % → 4–12 %).
 12. Bahnstabilität (F7), Hill-Radien, Monde, Ringfels und Gürtel neu; Δv und Flugzeiten; die Größe der Sonne am Himmel.
 
+*Weg (e), 3:2-Resonanz wie Merkur (Vorschlag des Spielers, 11. Dezember 2026; eigene Überschlagsrechnung, noch nicht blind geprüft):* prograde Drehung 39,5 min, Sonnentag 119 min, Jahr 59 min.
+- **Halten ist leicht:** Die Resonanz braucht (B−A)/C ≥ 10⁻⁷–10⁻⁴ (je nach e und Bremse); ein Körper mit 724-m-Bergen auf 6,35 km Radius ist weit unrunder.
+- **Das Meer wird ruhig:** Die Flut läuft nur noch mit 5,6 m/s um, die Resonanztiefe sinkt auf ~3 m. Bei 86 m Tiefe bleiben ~1,3·10⁸ W Reibung, bei ≥ 500 m unter 10⁶ W; das Gestein (Q ≈ 750) gibt ~3·10⁶ W.
+15. **Was hält die Exzentrizität? – gerechnet und blind geprüft am 11. Dezember 2026 (5.3): nichts, auf Dauer.** Die 3:1-Nähe mit Dünenkamm gibt heute e ≈ 0,001, genau in 3:1 e ≈ 0,01 (max 0,02–0,03). Das hielte die 3:2-Resonanz, aber die Energie fehlt: Weg (e) scheitert.
+16. **Kiesel begrenzt e:** Er steht bei 0,806 Hill-Radien; am Perihel schrumpft der Hill-Radius mit (1−e). Bei e = 0,2 läge er bei 1,01 r_H und ginge verloren; schon e ≈ 0,05 ist zu prüfen.
+17. **Neigung:** In einer Spin-Bahn-Resonanz läuft die Achse in einen Cassini-Zustand mit kleiner Neigung (Merkur: ~0°). Die 22,5° wären weg.
+
+*Unabhängig vom Weg (neu, 11. Dezember 2026):*
+18. **Kiesel stürzt ab.** Ein rückläufiger Mond wandert durch die Flut, die er auf Grünhafen hebt, immer nach innen: bei Q 100 mit 0,23 m/a, Absturz in ~2·10⁴ a (Q 10: 2·10³ a); 3 Mrd Jahre hielte er erst ab Q ≈ 10⁷. Seine Flutfrequenz liegt zudem nahe der Eigenschwingung des 86-m-Meeres. Gerechnet blind, eigene Nachrechnung der Rate stimmt (0,23 m/a). Kiesels Herkunft (Einfang, 13.16) und sein Alter sind damit offen.
+
 *Weg (c), Weltsetzung, und Weg (d), junge Drehung:*
 13. Welche Setzung hielte die Drehung, und was kostet sie an anderer Stelle (Regel 3 im Plan: Anomalien nur mit Erklärung)?
 14. Wie jung müsste die Drehung sein (Jahre bis Jahrhunderte), und wie verträgt sich das mit 3 Mrd Jahren Leben, Klima und Geologie?
+
+### 5.3 3:2-Resonanz und die 3:1-Nähe zu Dünenkamm (Weg e) – 11. Dezember 2026
+
+**Eigene Rechnung:** N-Körper (Leapfrog, 6 Planeten, Schritt 25 s, 3·10⁷ s ≈ 8 400 Grünhafen-Jahre, Start kreisförmig wie im Code). Heute (Verhältnis 3,033): e_Grünhafen im Mittel 0,001, max 0,002. Dünenkamm genau in 3:1 gerückt (a × 0,99275): e im Mittel 0,008, max 0,017. Energiebilanz: Der 3:2-Zustand dissipiert mindestens ~3·10⁶ W (Gestein Q 750; das 86-m-Meer gibt ~10⁸ W). Gebunden kommt jedes Watt aus der Bahn; in 3 Mrd Jahren sind das 2,8·10²³ J = **130-mal Grünhafens ganze Bahnenergie** (2,1·10²¹ J), 74-mal die aller Planeten. Tragbar wären ~2·10³ W.
+
+**Blinde Zweitrechnung** (eigener Agent, Wisdom-Holman-Integrator in C, Schritt 20 s, 10⁹ s ≈ 2,8·10⁵ Umläufe, mehrere Startwerte):
+
+| Größe | eigen | blind |
+|---|---|---|
+| e heute (3,03:1) | ~0,001, max 0,002 | 1–3·10⁻³, max 6·10⁻³ |
+| e genau in 3:1 | ~0,008, max 0,017 | 0,007–0,015, max 0,033 (nur in ~der Hälfte der Läufe, teils chaotisch) |
+| nötiges (B−A)/C | 10⁻⁷–10⁻⁴ | 6·10⁻⁶ bei e = 0,01; Relief gibt 10⁻³–10⁻² |
+| Dissipation 3:2 | ≥ 3·10⁶ W | 10⁷–10⁸ W |
+| tragbar über 3 Mrd a | ~2·10³ W | ~2·10³ W (10 % Bahn), 4·10⁴ W (alle Bahnen ganz) |
+
+**Urteil:** Halten ist leicht, die Energie fehlt um 3–4 Größenordnungen. Die 3:1-Resonanz verlagert die Dissipation nur in ein Auseinanderwandern der beiden Bahnen; die Bilanz bleibt gleich. Säkular erzwingt ein kreisförmiges System kein e (3:1 ist eine Resonanz zweiter Ordnung). **Der einzige Endzustand ohne Energieproblem ist die gebundene Drehung (1:1)**, erreicht in 10²–10³ a; ihre Restdissipation (e-Gezeit, 10²–3·10³ W bei e ≈ 0,001) liegt gerade im Rahmen. Einzige physikalische Hintertür laut Prüfer: Eine thermische Flut, die das Sternlicht bezahlt, könnte eine 3:2-Falle tragen, bräuchte aber δp ≳ 40 Pa mit günstiger Phase – die Rechnung in 5.2 gab 1–2 Pa beim 20-min-Tag; beim 2-h-Tag wäre es mehr, aber kaum das Zwanzigfache. Nicht ausgeschlossen, nicht wahrscheinlich.
+
+**Nebenbefunde des Prüfers** (bekannt oder neu): Kiesel stürzt ab (Teilfrage 18, neu); Ringfels–Salzlauf nur 5,4 gegenseitige Hill-Radien auseinander, über 3 Mrd a = 2,7·10¹³ Umläufe ungeprüft (F7); Entweichen von Luft und Wasser bei warmer Exobase (L1, bekannt); die Neigung könnte über den Knotenumlauf in einen Cassini-Zustand mit großer Neigung geraten (Teilfrage 6).
 
