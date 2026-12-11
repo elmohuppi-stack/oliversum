@@ -6,7 +6,7 @@ Stand: 11. Dezember 2026 (Karte und Rangliste neu geordnet nach Frage 62, Maßst
 2. **Die Karte** – die Hauptthemen des Weltenbaus, ihre Abhängigkeiten, ihre Enge und Reichweite, ihr Prüfstand.
 3. **Die Rangliste** – was bombenfest stehen muss, wie weit es heute ist und was als Nächstes zu tun ist.
 
-Der Plan ([plan.md](plan.md)) bleibt die Erzählung und das Protokoll der Entscheidungen. **Diese Karte ist die Stelle, an der die tragenden Werte stehen**, mit Status und Quelle.
+Der Weltenbau ([weltenbau.md](weltenbau.md), seit 11. Dezember 2026 aus plan.md ausgelagert) bleibt die Erzählung und das Protokoll der Entscheidungen; [plan.md](plan.md) beschreibt nur noch das Spiel. **Diese Karte ist die Stelle, an der die tragenden Werte stehen**, mit Status und Quelle.
 
 ---
 
@@ -14,7 +14,7 @@ Der Plan ([plan.md](plan.md)) bleibt die Erzählung und das Protokoll der Entsch
 
 ### 1.1 Die Heuristik: Enge und Reichweite
 
-Die Regel der Enge ([plan.md, Abschnitt 0](plan.md#universum)) gilt, mit der Schärfung vom 10. Dezember 2026:
+Die Regel der Enge ([plan.md, Abschnitt 0](weltenbau.md#universum)) gilt, mit der Schärfung vom 10. Dezember 2026:
 
 - **Enge (E, 1–5):** Wie wenige Erklärungen lässt die Physik zu? „Die Sonne hat nicht genug Energie in sich“ ist enger als „Sie hat genug, aber der Umwandlungsweg ist unklar“. „Das System fliegt in kurzer Zeit auseinander“ ist enger als „ein Mond kann nicht so entstanden sein“.
 - **Reichweite (R, 1–5):** Wie viel anderes im Spiel und im Universum hängt daran? **Die Reichweite zählt mehr als die Enge.** Ein Fehler in einem weit reichenden Wert zieht alles nach sich, auch wenn er auf den ersten Blick locker aussieht.

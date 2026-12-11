@@ -14,20 +14,20 @@ Stand: 7. Dezember 2026, überarbeitet am 8. Dezember 2026. Noch nichts davon is
 
 ## Überarbeitet am 8. Dezember 2026
 
-Die Entscheidungen des Spielers vom 8. Dezember 2026 ändern das Papier. Zwei kommen aus dem Vergleich mit den eigenen Spielen ([plan.md 1b](../plan.md#ist)), zwei aus dem frühen Anfang ([plan.md 13.9](../plan.md#anfang)):
+Die Entscheidungen des Spielers vom 8. Dezember 2026 ändern das Papier. Zwei kommen aus dem Vergleich mit den eigenen Spielen ([plan.md 1b](../plan.md#ist)), zwei aus dem frühen Anfang ([plan.md 13.9](../weltenbau.md#anfang)):
 
 | Frage | Entscheidung | Warum |
 |---|---|---|
 | Was schalten Funde frei? | **Instrumente und Werkzeuge des Messens**, keine Macht: kein Reaktor, kein Sternenantrieb, keine stärkeren Triebwerke. Wissen führt zu besserem Wissen. | Sonst wäre Oliversum „Frontier mit Bahnen“ – dort schaltet der Codex Baupläne frei. Was gebaut wird, entscheiden hier Rohstoffe und Handwerk (Stufe 8) |
-| Was ist das erste Instrument? | Das **Notizbuch des Astronauten**, kein Modul und kein Schiffsteil. Danach Barometer, Thermometer, Prisma, Zählrohr, Spektrometer, Magnetometer, Radar. | Der Anfang ist früh ([13.9](../plan.md#anfang)): Feuerwerk, Kapsel, Heft. Ein Notizbuch ist billiger zu bauen als ein Modul und näher an der Sache |
-| Wie sprechen die Funde? | **Von innen**, ohne Vergleich mit einem anderen Universum, in der Sprache der Leute: „Es gibt sehr schwere Teilchen in unserer Luft?“ Funde sind die **ersten** dieser Welt. | Die Leute kennen nur dieses Universum; Stilregel in [13.9](../plan.md#anfang) |
+| Was ist das erste Instrument? | Das **Notizbuch des Astronauten**, kein Modul und kein Schiffsteil. Danach Barometer, Thermometer, Prisma, Zählrohr, Spektrometer, Magnetometer, Radar. | Der Anfang ist früh ([13.9](../weltenbau.md#anfang)): Feuerwerk, Kapsel, Heft. Ein Notizbuch ist billiger zu bauen als ein Modul und näher an der Sache |
+| Wie sprechen die Funde? | **Von innen**, ohne Vergleich mit einem anderen Universum, in der Sprache der Leute: „Es gibt sehr schwere Teilchen in unserer Luft?“ Funde sind die **ersten** dieser Welt. | Die Leute kennen nur dieses Universum; Stilregel in [13.9](../weltenbau.md#anfang) |
 | Was ist ein Ort? | Eine **Frage an die Gesetze**: die Geysire (Gezeitenwärme), das Methanmeer (Kältefalle), die Ringlücke (Schäferhunde), das Nicken des Monds (die Anomalie), das Radontal (Radioaktivität), das Spektrum der Sonne (keine Fusion). | Sichtbare Orte ohne Messung bleiben (siehe Haken 5), aber der Lohn ist ein Gesetz, kein Katalogstück |
 
 **Für die Kette heißt das:** Schritt 5 unten („Punkte in einem Fachgebiet schalten passende Module frei“) lautet jetzt **„… schalten passende Instrumente frei“**. Schritt 6 bleibt: Jeder Fund zeigt auf den nächsten Ort.
 
 **Nachtrag vom selben Tag:** Der Spieler **baut seine Schiffe selbst**, wie in KSP ([plan.md Frage 31](../plan.md#fragen)). Damit ist das Bauen der härteste Test des Verstehens, siehe unten „Wie das Spiel merkt, dass man verstanden hat“.
 
-**Lockrufe ohne Instrument** (8. Dezember 2026): Ein Ort zählt auch, wenn man ihn nur *sieht* – ein Riff, das vom Ballon als türkisfarbene Untiefe erscheint ([plan.md 13.4](../plan.md#leben)), eine Nachbarinsel über dem Wasser, die nur mit dem Boot erreichbar ist ([Frage 34](../plan.md#fragen)). Der erste Ort der ganzen Kette ist aber ein **Berg**, den man zu Fuß oder mit dem Auto erreicht.
+**Lockrufe ohne Instrument** (8. Dezember 2026): Ein Ort zählt auch, wenn man ihn nur *sieht* – ein Riff, das vom Ballon als türkisfarbene Untiefe erscheint ([plan.md 13.4](../weltenbau.md#leben)), eine Nachbarinsel über dem Wasser, die nur mit dem Boot erreichbar ist ([Frage 34](../plan.md#fragen)). Der erste Ort der ganzen Kette ist aber ein **Berg**, den man zu Fuß oder mit dem Auto erreicht.
 
 ## Die Kette
 
@@ -140,7 +140,7 @@ Die Ursache **folgt aus dem System**: Hat der Planet einen Vulkanmond? Wie stark
 
 ## Instrumente (Vorschlag)
 
-**Vor allem anderen: das Notizbuch** (entschieden am 8. Dezember 2026, [plan.md 13.9](../plan.md#anfang)). Es ist kein Modul und kein Gerät, sondern ein Heft: Es hält fest, was man gesehen, gemessen und geschlossen hat, und es wächst mit jeder Seite. Mit ihm beginnt der Spieler im Hüpfer; Messgeräte kommen erst, wenn das Notizbuch eine Frage aufgeworfen hat, die man ohne Gerät nicht beantworten kann. Damit ist das Notizbuch auch der Grund, warum Wissen zu besseren Instrumenten führt und nicht zu mehr Macht.
+**Vor allem anderen: das Notizbuch** (entschieden am 8. Dezember 2026, [plan.md 13.9](../weltenbau.md#anfang)). Es ist kein Modul und kein Gerät, sondern ein Heft: Es hält fest, was man gesehen, gemessen und geschlossen hat, und es wächst mit jeder Seite. Mit ihm beginnt der Spieler im Hüpfer; Messgeräte kommen erst, wenn das Notizbuch eine Frage aufgeworfen hat, die man ohne Gerät nicht beantworten kann. Damit ist das Notizbuch auch der Grund, warum Wissen zu besseren Instrumenten führt und nicht zu mehr Macht.
 
 | Instrument | aus der Ferne | vor Ort | schlägt auch an bei … |
 |---|---|---|---|
@@ -168,7 +168,7 @@ So bleibt **Können** der Weg und **Wissen** der Lohn.
 
 ## Haken und offene Fragen
 
-1. **Frage 1 in plan.md ist seit 8. Dezember 2026 beantwortet:** *„Können bringt dich hin, Wissen öffnet die Augen, das Schiff wächst mit der Zeit.“* Wissen schaltet Instrumente frei, das Schiff wächst mit der Geschichte der Raumfahrt (Hüpfer → Falke, [plan.md 13.9](../plan.md#anfang)), nicht mit Punkten.
+1. **Frage 1 in plan.md ist seit 8. Dezember 2026 beantwortet:** *„Können bringt dich hin, Wissen öffnet die Augen, das Schiff wächst mit der Zeit.“* Wissen schaltet Instrumente frei, das Schiff wächst mit der Geschichte der Raumfahrt (Hüpfer → Falke, [plan.md 13.9](../weltenbau.md#anfang)), nicht mit Punkten.
 2. **Henne und Ei, entschärft am 8. Dezember 2026:** Der Sternenantrieb kommt **nicht** mehr aus Wissen (das wäre Frontiers Weg), sondern aus Rohstoffen und Handwerk (Stufe 8–9). Wissen liefert die Einsicht, *dass* man ihn braucht und wie die Strahlung unterwegs aussieht. Das Standard-System muss deshalb jedes Fachgebiet bis zur Sternreise füllen – nicht als Freischaltung, sondern als Notizbuch, das vollständig werden *kann*.
 3. **Macht Messen Spaß?** Das ist unbekannt. Es ist das größte Risiko des ganzen Konzepts und sollte früh und klein ausprobiert werden.
 4. **Die Reihenfolge im Plan ist geklärt (8. Dezember 2026):** Der Test kommt vor Stufe 7 und braucht kein Modul, weil sein Instrument das **Notizbuch** ist. Orte und Logbuch bleiben in Stufe 7.
@@ -178,7 +178,7 @@ So bleibt **Können** der Weg und **Wissen** der Lohn.
 ## Reihenfolge (entschieden am 7. Dezember 2026, ergänzt am 8. Dezember 2026)
 
 1. **Stufe 6 ohne „Orte und Logbuch“ weiter:** Wanderer, Asteroidengürtel, Gelände im Worker mit den Außenplaneten und Ringfels, Tag und Nacht. Die Funde brauchen diese Körper und die Drehung.
-2. **Früher, kleiner Test:** Das **Notizbuch des Astronauten** als einziges Instrument – kein Modul, keine Punkte, kein Freischalten. Dazu **eine einzige Kette** über Grünhafen und Kiesel, in der Sprache der Welt ([plan.md 13.9](../plan.md#anfang)). Prüfen: Macht das Spaß? **Zeitpunkt (entschieden 8. Dezember 2026, Frage 27 im Plan):** nach den kleinen Wünschen (D) und vor der gekürzten Welt (E), zusammen mit dem Namensgeber-Modus.
+2. **Früher, kleiner Test:** Das **Notizbuch des Astronauten** als einziges Instrument – kein Modul, keine Punkte, kein Freischalten. Dazu **eine einzige Kette** über Grünhafen und Kiesel, in der Sprache der Welt ([plan.md 13.9](../weltenbau.md#anfang)). Prüfen: Macht das Spaß? **Zeitpunkt (entschieden 8. Dezember 2026, Frage 27 im Plan):** nach den kleinen Wünschen (D) und vor der gekürzten Welt (E), zusammen mit dem Namensgeber-Modus.
 3. **Stufe 7, Module – und damit der Weg zum Schiffbau:** erst Teile am Falken (Tanks, Triebwerke, Sitze, Instrumente), dann der Hangar, in dem der Spieler seine Schiffe selbst baut ([plan.md Frage 31](../plan.md#fragen), [Abschnitt 5](../plan.md#schiff)). Kein Kolonisieren.
-4. **Die langsame Zeit** (entschieden 8. Dezember 2026): Auto, Boot, Ballon und Frühflugzeug, dazu Parkplatz, Hafen und Ballonfeld am Weltraumcenter; **Raketen erst später** ([plan.md Frage 33](../plan.md#fragen), [Abschnitt 5](../plan.md#schiff)). Hierher gehört die erste Messkette ohne Raumschiff: mit dem Auto auf den Berg, mit dem Ballon über das Meer. **Der Hüpfer** (Kapsel, Feuerwerk, [plan.md 13.9](../plan.md#anfang)) ist darin der **letzte** Schritt und bleibt zurückgestellt.
+4. **Die langsame Zeit** (entschieden 8. Dezember 2026): Auto, Boot, Ballon und Frühflugzeug, dazu Parkplatz, Hafen und Ballonfeld am Weltraumcenter; **Raketen erst später** ([plan.md Frage 33](../plan.md#fragen), [Abschnitt 5](../plan.md#schiff)). Hierher gehört die erste Messkette ohne Raumschiff: mit dem Auto auf den Berg, mit dem Ballon über das Meer. **Der Hüpfer** (Kapsel, Feuerwerk, [plan.md 13.9](../weltenbau.md#anfang)) ist darin der **letzte** Schritt und bleibt zurückgestellt.
 5. **Danach Wissenschaft voll:** Fachgebiete, Freischalten von Instrumenten, Logbuch, Funde im Generator.

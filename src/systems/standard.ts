@@ -118,7 +118,7 @@ export const STANDARD: SystemData = {
       // Grünhafen has 9.81 m/s²)
       // 8.12.2026 (0.6.40): it runs WITH Grünhafen's backwards turn, i = π, instead of against it (the player's
       // wish: the sun and the planets pull at it and it has not settled yet). A moon going with the spin is drawn
-      // to the synchronous radius (31.9 km at a 30 min day), one going against it always falls in (plan.md 13.8).
+      // to the synchronous radius (31.9 km at a 30 min day), one going against it always falls in (weltenbau.md 13.8).
       // Its own lap is 26.4 min, so it still overtakes the ground and every side of Grünhafen sees it. The phase
       // is mirrored so that it starts on the same spot: only the direction of travel changes.
       id: 'kiesel', name: 'Kiesel', kind: 'Mond', type: 'krater', seed: 50, radius: 550, g: 0.7,
