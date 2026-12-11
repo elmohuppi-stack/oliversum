@@ -563,3 +563,34 @@ Erdmeer ≈ 2,7 km. Die Lebensdauer des O₂ bleibt kurz (25 Tsd. bis ~1 Mio a) 
 - 288 K braucht kein Treibhaus (Albedo 0,3) – aber es gibt auch keinen Wärmepuffer.
 
 **Prüfstufe B** (Anreicherung, Wärme, Einfang blind gerechnet; Literatur aus dem Gedächtnis).
+
+### 5.12 Die Sonne bei G = 100× – und die Geschichte des Radons in der Galaxis – 11. Dezember 2026
+
+**Eigene Rechnung** (Homologie-Skalierung, Stufe C), dann **blind geprüft** mit einem eigenen kleinen Sternmodell (pp+CNO, Kramers + Elektronenstreuung + H⁻, Konvektion, Entartung).
+
+**1. Die Sonne kann ein gewöhnlicher Fusionsstern sein.** Alle Massenskalen (Mindestmasse für Wasserstoffbrennen, Chandrasekhar) wandern mit G^−³ᐟ²: bei G = 100× ist die Mindestmasse ~0,8–1·10⁻⁴ M☉ (25–35 Erdmassen), die Chandrasekhar-Masse ~1,5·10⁻³ M☉ (eine Jupitermasse). Meine Skalierung fand Sterne von 4–6·10²⁶ kg; die blinde Rechnung engt ein:
+
+| Masse | Radius | T_eff | Lebensdauer | Abstand | Jahr | Hill | Flut | gebunden nach |
+|---|---|---|---|---|---|---|---|---|
+| 3·10⁻⁴ M☉ | 0,037 R☉ | 3 400–4 200 K | 6–50 Mrd a | 0,010–0,013 AU | 2–3 d | 35–46 R | 0,2–0,5 m | 10⁴–10⁷ a |
+| **3,5·10⁻⁴ M☉ (7·10²⁶ kg)** | 0,039 R☉ | 3 750–4 700 K | 4–36 Mrd a | 0,013–0,017 AU | 2,8–4,2 d | 43–56 R | 0,1–0,3 m | 10⁴–10⁷ a |
+| **4·10⁻⁴ M☉ (8·10²⁶ kg)** | 0,041 R☉ | 4 400–5 500 K | 2–19 Mrd a | 0,019–0,025 AU | 4,7–7 d | 60–78 R | 0,04–0,1 m | 10⁵–10⁸ a |
+| 5·10⁻⁴ M☉ | 0,044 R☉ | 6 500 K | 0,9–4 Mrd a | 0,044 AU | 15 d | 131 R | 0,01 m | 10⁷–10⁹ a |
+
+- **Fenster: 3,5–4,5·10⁻⁴ M☉** – darunter ist der Hill-Radius zu klein, darüber lebt der Stern zu kurz und wird heiß (UV-reich). Ein K-Zwerg-artiger Stern, ~70–130 Sternradien entfernt.
+- **Überraschung:** Kleine Sterne sind bei G = 100× **heiß und radiativ**, keine roten Zwerge. Meine Skalierung (fest wie M-Zwerge) war dort zu einfach; die Größenordnung stimmte (Faktor ~1,5–2 in der Masse).
+- **Die Sonnen-Anomalie entfällt:** Die Sonne braucht keine rätselhafte Energiequelle mehr (13.2 überholt).
+
+**2. Aber: Grünhafen wird gebunden.** Bei 3–7 Tagen Jahr dreht sich der Planet in 10⁴–10⁸ a synchron (ein Tag = ein Jahr), außer Q/k₂ ≳ 10⁶. Offen für Frage 61: Hält die dichte Luft (thermische Flut, wie bei der Venus) eine eigene Drehung?
+
+**3. „UV-arm“ gilt nur für die Fotosphäre.** Das nahe UV ist 10–100× schwächer als bei der Sonne. Röntgen und EUV aus der Korona aber nie: ruhig L_X/L_bol ~10⁻⁶–10⁻⁵ → XUV ~2·10⁻³–2·10⁻² W/m² (heute Erde ~4,6·10⁻³); aktive Phase ~0,1–1 Mrd a. **Das widerspricht der Setzung „Stern bleibt UV-arm“** und trifft Sauerstoff (nicht-thermischer Verlust, 5.8) und die Oberschicht (5.6). Für einen wirklich XUV-armen Stern braucht es eine Begründung (z. B. eine schwache Korona).
+
+**4. Die Zerfallssonne trägt nicht.** Mit Thorium oder U-238 bräuchte sie für Hill 40–60 R das 13- bis 500-fache der Chandrasekhar-Masse (sie bräche zusammen). Nur reines U-235 passt in die Masse – heiß, UV-reich, in 1 Mrd a halbiert, und weit überkritisch für Kernspaltung.
+
+**5. Radon aus einer Galaxis mit ~10⁵× mehr schweren Elementen:**
+- **Radon gibt es dann genug** (Rn/Gestein ≈ 0,4–0,6 %, genau der Bedarf). Neu: Mit stabilem Rn-222 enden auch alle Kerne der Massen 226, 230, 234 binnen ~1 Mio a als Radon.
+- **Das Problem ist Thorium:** Rn/Th bleibt im All ≤ ~5 (Thorium lebt 20 Mrd a). Für ≤ 0,1–0,3 W/m² braucht der Planet Rn/Th ≥ 40–120 – **Radon muss gegenüber U+Th ~10–300× angereichert sein** (typisch ~100×).
+- **Radon-Schneegrenze:** Radon friert bei 55–60 K aus, ~13× weiter draußen als Grünhafens Bahn. Kalter-Finger-Anreicherung bringt 2–10×, nicht 100×. Und Radon-Eis kommt mit Wassereis: Der Planet bekäme 6–40 % Wasser – passt schlecht zur Erddichte.
+- **Nebenwirkungen:** 10⁵× r-Prozess heißt, Platin, Gold, Barium, seltene Erden, Tellur, Iod sind so häufig wie Eisen und Silizium. **Und Xenon wäre ~30× häufiger als Radon** – Edelgas-Lüfte würden Xenon-Lüfte, außer der Planet bildet sich aus Eis zwischen der Radon- und der Xenon-Linie (57 und 45 K).
+
+**Urteil:** Die Sonne ist gelöst – ein normaler, K-artiger Stern von ~3,5–4,5·10⁻⁴ M☉, mit zwei neuen Folgen (gebundener Planet, XUV wie die Sonne). Das Radon bleibt eng: Der Weg über die Galaxis liefert genug Radon, aber zu viel Thorium und Xenon und braucht eine Trennung um ~100×, die kein bekannter Vorgang schafft. **Prüfstufe B** (blind mit eigenem Sternmodell; Hüllenphysik unter 5 000 K ±2× in L).
