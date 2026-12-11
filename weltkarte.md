@@ -1,6 +1,6 @@
 # Weltkarte: was trägt, was daran hängt, wie sicher es ist
 
-Stand: 11. Dezember 2026 (Karte und Rangliste neu geordnet nach Frage 62, Maßstab 1:100); erstellt am 10. Dezember 2026, nach Version 0.6.66. Wunsch des Spielers: Nach dem Fehler mit der Perfluorkohlenstoff-Luft (c_p = 4k angenommen statt nachgeschlagen; die Luft war nicht einmal gebunden, Anhang O.8–O.10) soll so etwas nicht wieder passieren. Dieses Dokument hat drei Teile:
+Stand: 11. Dezember 2026 (Karte und Rangliste **zweimal** neu geordnet: nach Frage 62, Maßstab 1:100, und nach den Prüfungen 5.13–5.17 – Xenon als Arbeitsannahme, sonnenartiger Stern, Bau des Planeten, Klima, Hydrat, Feuer); erstellt am 10. Dezember 2026, nach Version 0.6.66. Wunsch des Spielers: Nach dem Fehler mit der Perfluorkohlenstoff-Luft (c_p = 4k angenommen statt nachgeschlagen; die Luft war nicht einmal gebunden, Anhang O.8–O.10) soll so etwas nicht wieder passieren. Dieses Dokument hat drei Teile:
 
 1. **Die Arbeitsweise und der Prüfstandard** – wie ein Wert bestätigt wird und wer prüft.
 2. **Die Karte** – die Hauptthemen des Weltenbaus, ihre Abhängigkeiten, ihre Enge und Reichweite, ihr Prüfstand.
@@ -54,82 +54,96 @@ Die Texte des Plans haben KI-Agenten geschrieben, und auch die Korrekturen stamm
 
 ### 2.1 Übersicht als Diagramm
 
-Pfeile zeigen „hängt an → wirkt auf“. Rot: offen (X). Orange: E × R ≥ 20, aber noch nicht Stufe A. Grau: gesetzt (D). **Stand 11. Dezember 2026: Maßstab 1:100** (Frage 62). Die alte Karte für G = 1000× steht unten in 2.3, zum Nachlesen.
+Pfeile zeigen „hängt an → wirkt auf“. Rot: offen oder widerlegt (X). Orange: E × R ≥ 20, aber noch nicht Stufe A. Grau: gesetzt oder entschieden (D). Blau: **Entscheidung des Spielers ausstehend**. **Stand 11. Dezember 2026, nach 5.13–5.17** (Maßstab 1:100). Die alte Karte für G = 1000× steht unten in 2.3, zum Nachlesen.
 
 ```mermaid
 graph TD
   F1[G = 100×]:::set --> F2[Grünhafen R 63,5 km, g 9,81]:::set
-  F1 --> F4[Sonne: K-artiger Fusionsstern 3,5–4,5·10⁻⁴ M☉]:::hot
+  F1 --> F4[Sonne: sonnenartiger Fusionsstern G/K, 4 400–5 900 K, Konvektionshülle]:::hot
   F2 --> F4
-  F4 --> F6[XUV der Korona wie die Sonne – Widerspruch zu ‚UV-arm‘]:::open
+  F4 --> F6[XUV: aktiv 1–9 W/m² für 5–300 Mio a, alt 4–100× über dem Ziel]:::hot
   F4 --> F7[Bahnen und Monde bei G = 100×]:::open
-  F4 --> P2[Drehung: gebunden in 10⁴–10⁸ a?]:::open
-  F9[Hauptgas: Radon stabil – oder Xenon?]:::open --> F10[Herkunft der schweren Luft]:::open
-  U3[Galaxis: ~10⁵× schwere Elemente?]:::open --> F10
-  F10 --> F11[Thorium und Uran im Planeten]:::open
-  F11 --> P1[Erdwärme]:::open
-  F9 --> L0[10 bar, 1 % O₂]:::set
-  L0 --> L1[Halten des Hauptgases: Oberschicht und Kühler]:::hot
-  F6 --> L1
-  F6 --> L4[O₂: Verlust und Wasser]
-  L0 --> L8[Druck: Radonsee, Hydrat, 2,5 %/K]:::open
-  L0 --> L2[Gas: Schall, Abkühlung, Dichte]:::hot
-  L2 --> L3[Wetter und Höhe: Wolken ab 120 m, Frost ab 150–200 m]:::hot
-  L2 --> S1[Flugmodell, Raketenstart]:::hot
-  L2 --> P2
+  F4 --> P2[Drehung: gebunden, 3:2 oder schnell]:::dec
+  U3[Galaxis: ~10⁵× r-Prozess]:::open --> F9[Hauptgas: Arbeitsannahme Xenon, formal Radon]:::dec
+  U3 --> P0[Bau: Kern 61–68 % mit Platinmetallen, Schale 15–20 km, U+Th]:::hot
+  F9 --> F10[Ankunft der Luft: Einschläge tragen ab, von innen nur spät]:::open
+  F8[Alter: Planet ~1 Mrd a, alte Kruste 800 Mio a]:::set --> A1[Alter der dichten Luft ≤ ~300 Mio a?]:::dec
+  F10 --> A1
+  F9 --> L0[10 bar, 1 % O₂, CO₂ 0,1–1 %]:::set
+  F6 --> L1[Halten des Xenons über die Luftzeit]:::open
+  L0 --> L1
+  A1 --> L1
+  P6[Magnetfeld aus dem Metallkern?]:::open --> L1
+  P0 --> P6
+  P0 --> P1[Wärme 0,25–0,4 W/m², Provinz 0,7–1,3]:::hot
+  P1 --> P3[Provinz im Meeresbecken, altes Hochland]:::set
+  P3 --> L9[Spurengase: CO₂ und O₂ halten ~10⁵ a, Nachschub aus der Provinz]:::hot
+  A1 --> L9
+  L9 --> L4[O₂ und Wasser: Meer in 0,4–1,2 Mrd a verbraucht?]:::hot
+  L0 --> L5[Klima: 305–320 K, Albedo 0,45–0,58]:::hot
+  L1 -- CO₂ oben ≳1 % --> L5
+  L5 --> L8[Hydrat: 291,5 K bei 10 bar, gemessen]
+  L0 --> L2[Gas Xenon: 58 kg/m³, Schall 170 m/s, H 1,86 km]:::hot
+  L2 --> L3[Wetter und Höhe]:::hot
+  L2 --> S1[Flugmodell, Fahrzeuge, Code noch alt]:::open
+  L0 --> T1[Kein Feuer an offener Luft: Antrieb und Metall]:::dec
+  T1 --> S1
   L3 --> B1[Biome und Gelände]
   L4 --> B7[Atmen: Vogellungen]
-  P1 --> P3[Inneres, Vulkane]
-  P1 --> P5[Strahlung]
-  U3 --> U4[Xenon, Platin, Gold häufig]
   classDef open fill:#f4c7c3,stroke:#b03a2e
   classDef hot fill:#fde3c3,stroke:#c0702a
   classDef set fill:#e6e6e6,stroke:#888
+  classDef dec fill:#cfe2f3,stroke:#3d6e9e
 ```
 
-### 2.2 Die Knoten (Stand 11. Dezember 2026, Maßstab 1:100)
+**Was die Karte sagt:** Die Kette läuft heute vom **Stern** über das **Halten des Xenons** zum **Alter der Luft** und von dort zum **Kohlenstoff**. Drei Befunde ziehen in dieselbe Richtung: Der Kohlenstoff reicht nur ~100–600 Mio a (5.16), der sonnenartige Stern lässt Xenon über Mrd a nicht ruhig liegen (5.17), und Xenon kann erst nach der aktiven Phase des Sterns kommen (5.16, 5.17). **Eine junge dichte Luft (≲ 300 Mio a)** löst alle drei zugleich – sie ist die naheliegende Entscheidung, aber eine Entscheidung des Spielers.
 
-E = Enge, R = Reichweite, P = E × R. Stufe nach 1.2. „zu prüfen“ heißt: hing an G = 1000× und ist noch nicht neu gerechnet.
+### 2.2 Die Knoten (Stand 11. Dezember 2026, nach 5.13–5.17, Maßstab 1:100)
+
+E = Enge, R = Reichweite, P = E × R. Stufe nach 1.2. „zu prüfen“ heißt: hing an G = 1000× oder an einem geänderten Knoten und ist noch nicht neu gerechnet. **Entscheidung** heißt: Die Physik ist gerechnet, der Spieler wählt.
 
 **Fundament**
 
 | ID | Wert | E | R | P | Stufe | hängt an | wirkt auf | Quelle, Bemerkung |
 |---|---|---|---|---|---|---|---|---|
 | F1 | G = 100 × wirklich | – | 5 | – | D | – | alles | Frage 62 (vorher 1000×) |
-| F2 | Grünhafen: R 63,5 km, g 9,81, ρ 5 530 kg/m³, v_esc 1,12 km/s | – | 5 | – | D | F1 | alles | Frage 62, Plan 13.0 |
-| F3 | c = 3·10⁸ m/s (echt) | 1 | 5 | 5 | D | – | Funk, Sonnenwind | Frage 55 |
-| F4 | Sonne: gewöhnlicher Fusionsstern, ~3,5–4,5·10⁻⁴ M☉, 4 000–5 500 K, Jahr 3–7 d, Hill 43–78 R | 4 | 5 | 20 | B | F1, F2, Insolation | F6, F7, P2, alle Temperaturen | 5.12, blind mit eigenem Sternmodell; Hülle unter 5 000 K ±2× in L |
-| F5 | Energie der Sonne | 1 | 5 | 5 | B | F4 | – | **gelöst:** Fusion, keine Anomalie mehr (5.12) |
-| F6 | Spektrum: nahes UV arm, **XUV der Korona wie die Sonne** | 4 | 5 | 20 | **X** | F4 | L1, L4, B4 | Widerspruch zur Setzung „Stern UV-arm“ (5.12). **5.17 blind: keine schwache Korona möglich** (Konvektionshülle, alt 4–100× über dem Ziel) – bleibt: junge Luft, Kühler (L1) oder Magnetfeld |
-| F7 | Bahnen, Monde, Ringe bei G = 100× | 5 | 5 | 25 | **X** | F1, F4 | Existenz des Systems, Kiesel, Ringe | alles noch für G = 1000× gerechnet |
-| F8 | Systemalter: locker (Panspermie), Galaxis alt | 2 | 3 | 6 | D | – | F10, F11, L4 | Spieler, 11. Dezember 2026: Radon sammelt sich vor der O₂-Zeit |
-| F9 | Hauptgas: stabiles Radon (Anomalie) – oder Xenon (echt stabil)? | 5 | 5 | 25 | **X** | – | alles an der Luft | Blindprüfung Xenon gegen Radon läuft |
-| F10 | Herkunft der schweren Luft (~0,4 % der Planetenmasse) | 5 | 5 | 25 | **X** | F9, U3, F8 | F11, L0 | 5.11, 5.12: Uran scheidet aus; Urwolke braucht ~2·10⁵ bzw. bei 10⁵× r-Prozess eine Trennung ~100× (Frage 63) |
-| F11 | Thorium und Uran im Planeten | 5 | 4 | 20 | **X** | F10, U3 | P1, P5 | Rn/Th ≤ 5 im All, nötig 40–120; Erdwärme sonst 1–10 W/m² (5.12) |
+| F2 | Grünhafen: R 63,5 km, g 9,81, ρ 5 530 kg/m³, v_esc 1,12 km/s | – | 5 | – | D | F1 | alles | Frage 62, weltenbau 13.0 |
+| F3 | c = 3·10⁸ m/s (echt) | 1 | 5 | 5 | D | – | Funk, Sternwind | Frage 55 |
+| F4 | Sonne: **sonnenartiger Fusionsstern** (G/K), 3,5–4,5·10⁻⁴ M☉, 4 400–5 900 K, R 22 000–25 500 km, L 3,4·10⁻⁴–1,5·10⁻³ L☉, Jahr 3–7 d; **Konvektionshülle** (äußere ~20 % des Radius, 1,5–8 % der Masse), Lebensdauer ~3–10 Mrd a | 4 | 5 | 20 | B | F1, F2 | F6, F7, P2, alle Temperaturen | 5.12 und 5.17 Punkt 4, zwei Sternmodelle blind; genaue Gleichwertigkeit: M bei G×100 = 1000 M bei G mit Opazität ÷10. **5.12 „radiativ“ war falsch** |
+| F5 | Energie der Sonne | 1 | 5 | 5 | B | F4 | – | gelöst: Fusion (5.12) |
+| F6 | **XUV und Wind**: aktive Phase 1–9 W/m² für 5–300 Mio a; alt (Rossby ≈ 2) 0,004–0,03 W/m²; Wind alt 2–6× Erde | 4 | 5 | 20 | B | F4 | L1, L4, B4 | 5.17 Punkt 4, blind. **Die Setzung „Stern UV-arm“ (Frage 59) ist aufgehoben** – kein Stern im Fenster ist so ruhig; der Konflikt liegt jetzt bei L1 |
+| F7 | Bahnen, Monde, Ringe bei G = 100× | 5 | 5 | 25 | **X** | F1, F4 | Existenz des Systems, Kiesel, Ringe | alles noch für G = 1000× gerechnet; nicht begonnen |
+| F8 | Alter: Planet ~1 Mrd a, Galaxis alt (Panspermie); **alte Kruste ~800 Mio a muss erhalten sein** | 2 | 4 | 8 | D | – | A1, P3, L9 | Spieler, 11. Dezember 2026 |
+| F9 | Hauptgas: **Arbeitsannahme Xenon** (seit 5.15; echt stabil, aus dem r-Prozess-Gipfel, milderes Wetter, friert erst unter 219 K); formal entschieden ist noch ASR-Radon (Frage 62) | 5 | 5 | 25 | **Entscheidung** | U3 | alles an der Luft, Code | 5.13 blind: Radon hält besser, Xenon ist glaubhafter in der Herkunft. 5.15–5.17 rechnen alle mit Xenon |
+| F10 | **Ankunft der Luft** (~0,1 % der Planetenmasse) | 5 | 5 | 25 | **X** | F9, U3, F4 | A1, L1 | 5.16: Einschläge mit 40–64 km/s (36–57× v_esc) tragen eher ab; von innen tragen Kohlenstoff und Wasser, Xenon gast in ~10 Mio a aus – mitten in der aktiven Phase (5.17). Bleibt: Xenon kommt **spät und langsam** (z. B. Eis/Hydrat, das erst die Provinz aufschmilzt), oder eine Setzung. Stufe C |
+| A1 | **Alter der dichten Luft** ≲ 300 Mio a? | 5 | 5 | 25 | **Entscheidung** | F8, F10, L9, L1 | L1, L9, L4, Erzählung | Kohlenstoff verlangt ≤ 100–600 Mio a (5.16 blind), das XUV verlangt nach der aktiven Phase und kurz (5.17). Offen beim Spieler |
 
 **Luft und Klima (Grünhafen)**
 
 | ID | Wert | E | R | P | Stufe | hängt an | wirkt auf | Quelle, Bemerkung |
 |---|---|---|---|---|---|---|---|---|
-| L0 | ~10 bar, 99 % Hauptgas, 1 % O₂ (10 kPa) | – | 5 | – | D | F9 | L1–L8, S1 | Frage 62 |
-| L1 | Halten des Hauptgases über Mrd a | 4 | 5 | 20 | B | F2, F6, L0 | ob es die Luft gibt | Radon hält bei 63,5 km bis ~390 K Oberschicht, Xenon nur bis ~230 K; mit XUV wie die Sonne und ohne Kühler zu prüfen (5.9, 5.12); CO₂ als Kühler? |
-| L2 | Gas: Radon 99 %: trocken 105 K/km, Schall 134 m/s, 100 kg/m³, Skalenhöhe 1,1 km | 5 | 5 | 25 | B | L0 | L3, S1, P2 | 5.9, 5.11 blind; der Code hat noch 1 bar / 184 u (A für den alten Stand) |
-| L3 | Wetter und Höhe: Radonwolken ab ~120 m, Wasser friert ab ~150–200 m, 1 km ≈ 240 K, Radonschnee ab ~2 km | 4 | 5 | 20 | B | L2 | Gelände, Biome, Karte | 5.11; beißt sich mit km-hohen Bergen |
-| L8 | Druck: Radonsee am Meeresgrund legt 10 bar fest (2,5 %/K); Hydrat könnte ihn auf 1–5 bar ziehen | 4 | 5 | 20 | **X** | L0, Tiefenwasser | L0, Klima | 5.9, 5.11; Radon-Kreislauf mit dem Meer |
-| L4 | O₂: 10 kPa, Verlust 2,7–5,4 km Wasser je Mrd a O₂-Zeit (kalte Oberschicht: 0,1–1 km) | 4 | 4 | 16 | B | L0, F6 | B7, B3 | 5.8, 5.9, 5.11 blind |
-| L5 | Mitteltemperatur 288 K braucht kein Treibhaus (Albedo 0,3) | 2 | 4 | 8 | B | F4 | L3 | 5.11 |
-| L6 | Pol–Äquator, Tag–Nacht (gebunden?) | 4 | 3 | 12 | zu prüfen | P2, L2 | Eiskappen, Biome | bei gebundener Drehung neu |
-| L7 | Regen, Wasser in der Luft | 3 | 3 | 9 | zu prüfen | L2, L5 | Wälder, Erosion | |
+| L0 | ~10 bar, 99 % Hauptgas, 1 % O₂ (10 kPa), **CO₂ 0,1–1 %** | – | 5 | – | D | F9 | L1–L9, S1, T1 | Frage 62; CO₂-Spanne aus 5.17 Punkt 3 (noch nicht entschieden) |
+| L1 | **Halten des Xenons** über die Luftzeit: Exobase ≲ 235–290 K nötig; alt XUV 4–100× zu viel; Ionenverlust 0,2–10× Budget | 5 | 5 | 25 | **X** | F6, L0, A1, P6 | ob es die Luft gibt | 5.13, 5.16, 5.17 Punkte 2 und 4. Auswege: junge Luft (bei 4× Budget gehen in 300 Mio a ~4–12 %, ab ~30× alles), mehr CO₂ oben (stößt an L5), Magnetfeld (P6). **Für eine junge Luft neu zu rechnen** |
+| L2 | Gas Xenon 10 bar: 58 kg/m³, Schall ~170 m/s, Skalenhöhe 1,86 km, trocken 61–65 K/km, feucht 35–40 K/km, Troposphäre ~2–2,5 km | 4 | 5 | 20 | B | L0, F9 | L3, S1, P2 | 5.13 (Stufe C), 5.17 Punkt 3 (line-by-line). Der Code hat noch 1 bar / 184 u (Stufe A für den alten Stand) |
+| L3 | Wetter und Höhe: einige hundert m Gelände = ~10 K kälter, Xenonwolken an der Tropopause | 4 | 4 | 16 | C | L2, L5 | Gelände, Biome, Karte | 5.13, 5.15; Schneegrenze für 305–320 K neu zu rechnen; die Radon-Werte (Wolken ab 120 m) gelten nicht mehr |
+| L5 | **Klima**: Mittel 305–320 K, Albedo 0,45–0,58 bei 0,1–1 % CO₂ (A ≈ 0,47 + 0,035·log₂(CO₂/0,1 %)); CO₂-Hebel +45–65 K; Runaway ab ~330 W/m² absorbiert; Tag–Nacht 2–5 K | 4 | 5 | 20 | B | F4, L0, P2 | L3, L8, B1 | 5.15 blind, 5.17 Punkt 3 (drittes Modell, an der Erde geeicht). **Spannung:** oben ≳ 1–5 % CO₂, unten 0,1–1 % – treffen sich bei ~1 % (A 0,53–0,57) |
+| L8 | Hydrat: Gleichgewicht **291,5 K bei 10 bar** (Meerwasser ~290,3 K), +1 K/km Tiefe | 3 | 5 | 15 | **A** (Kurve) / B (Folgen) | L0, L5 | L0, Klima | 5.17 Punkt 1, Messdaten. Kälteste Meeresfläche ≳ 290 K – bei L5 erfüllt. Der Radonsee (Frage 62) legt den Druck nicht fest (5.13) |
+| L9 | **Spurengase**: CO₂ 1,2–2,1·10⁵ a, O₂ 0,7–1,3·10⁵ a; Nachschub aus der Provinz (P3); **Kohlenstoff reicht ~100–600 Mio a** | 5 | 5 | 25 | B | P1, P3, A1 | L1, L4, L5 | 5.16 blind, 5.17 Punkt 2. Trägt, wenn die Luft jung ist |
+| L4 | O₂ und Wasser: O₂ aus Fotosynthese spaltet Wasser; entweicht O, ist **das Meer in 0,4–1,2 Mrd a verbraucht**; bezahlt CO₂ den O₂, wächst der Kohlenstoffbedarf | 4 | 4 | 16 | B | L9, A1 | B7, Meer | 5.17 Punkt 2. Bei junger Luft (≲ 300 Mio a) tragbar; das Meer selbst entweicht nicht (≥ 10¹⁰ a) |
+| L6 | Pol–Äquator, Tag–Nacht: 2–5 K | 2 | 3 | 6 | B | L5, P2 | Eiskappen, Biome | 5.17 Punkt 3 |
+| L7 | Regen, Wasser in der Luft | 3 | 3 | 9 | zu prüfen | L2, L5 | Wälder, Erosion | für Xenon nicht gerechnet |
 
 **Das Innere und die Drehung**
 
 | ID | Wert | E | R | P | Stufe | hängt an | wirkt auf | Quelle, Bemerkung |
 |---|---|---|---|---|---|---|---|---|
-| P2 | Drehung: bei Jahr 3–7 d in 10⁴–10⁸ a gebunden – oder 3:2 (Sonnentag 7–12 d), oder eine eigene Drehung durch die 10-bar-Luft? | 5 | 5 | 25 | **B** | F4, L2 | Tag, Klima, Nachtseite, alles Zeitliche | 5.14 blind: 3:2 hält und kostet kaum Energie; Einfangen vor der dichten Luft (Setzung, ~20–50 %); neu offen: schnelle Drehung 0,5–4 h an einer Eigenschwingung |
-| P1 | Erdwärme | 5 | 4 | 20 | **X** | F11 | P3, P5, Vulkane | hängt an Thorium (F11) |
-| P3 | Kern, Dynamo, Vulkane | 3 | 3 | 9 | zu prüfen | P1 | Magnetfeld | |
-| P4 | Sonnenflut 0,1–0,3 m | 3 | 3 | 9 | B | F4 | Küsten | 5.12 (h = R/(3·Hill³)) |
-| P5 | Strahlendosis | 3 | 3 | 9 | X | F11 | Leben | ohne Thorium ~10× Erde, mit Thorium ~600× (5.11) |
+| P0 | **Bau**: Kern Fe-Ni mit 10–30 % Platinmetallen, 61–68 % der Masse; Gesteinsschale 15–20 km; 25–45 ppm U, Th/U ≈ 4 | 4 | 4 | 16 | B + D | F2, U3 | P1, P5, P6 | 5.16 blind; **entschieden:** Platinmetalle im Kern. Die Dichte verlangt einen Merkur-Kern |
+| P1 | Wärme: Mittel 0,25–0,4 W/m²; Provinz 0,7–1,3; Hochland 0,05–0,15 | 4 | 3 | 12 | B | P0 | P3, L9 | 5.16 blind; Fenster 0,15–0,4 W/m² (unter ~0,1 schmilzt nichts, über ~0,5 frisst Lava den O₂) |
+| P3 | Vulkanismus: **Provinz im Meeresbecken** (15–30 %, nass), **altes Hochland** mit 3–6 km 800 Mio a alter Kruste | 3 | 4 | 12 | B + D | P1, F8 | L9, Gelände, Wissenschaft | 5.16; **entschieden:** Provinz im Meeresbecken. Offen: wie die Provinz entsteht und am Ort bleibt |
+| P2 | Drehung: gebunden, **3:2** (Sonnentag 7–12 d) oder **schnell** (0,5–4 h an einer Eigenschwingung) | 5 | 5 | 25 | B / **Entscheidung** | F4, L2 | Tag, Klima, alles Zeitliche | 5.14 blind: 3:2 hält leicht, Einfangen vor der dichten Luft (~20–50 %). Schnelle Drehung nicht gerechnet. Mit 5.17 (Kontrast 2–5 K) ist auch gebunden fürs Klima tragbar |
+| P6 | **Magnetfeld** aus dem großen Metallkern? | 3 | 4 | 12 | **X** | P0, P1 | L1 (Ionenverlust), Strahlung | neu, nicht gerechnet; könnte den Ionenabtrag des Xenons mindern |
+| P4 | Sonnenflut 0,1–0,3 m | 3 | 3 | 9 | B | F4 | Küsten | 5.12 |
+| P5 | Strahlendosis am Boden: grob ~7–15× Erde aus 25–45 ppm U und ~100–180 ppm Th (Erdkruste ~3 und ~10 ppm; Kalium wie auf der Erde); 10 bar Luft schirmen die kosmische Strahlung ab | 3 | 3 | 9 | C | P0 | Leben | Schätzung 11. Dezember 2026; nicht gerechnet |
 
 **Andere Körper**
 
@@ -141,14 +155,17 @@ E = Enge, R = Reichweite, P = E × R. Stufe nach 1.2. „zu prüfen“ heißt: h
 
 | ID | Wert | E | R | P | Stufe | hängt an | wirkt auf | Quelle, Bemerkung |
 |---|---|---|---|---|---|---|---|---|
-| S1 | Flugmodell und Raketenstart: 100 t/m² Luftsäule, 100 kg/m³ am Boden, Bahn 789 m/s | 4 | 4 | 16 | **X** | L2 | Spielgefühl | 13.0; Code noch alt |
-| B5 | Raumfahrt (Δv, Start durch dichte Luft) | 4 | 3 | 12 | zu prüfen | F2, L2 | Technik | |
+| S1 | Code: Flugmodell, Fahrzeuge, Raketenstart in 10 bar Xenon (58 kg/m³, Bahn 789 m/s) | 4 | 4 | 16 | **X** | L2, F9 | Spielgefühl | der Code hat noch den alten Maßstab und 1 bar; die Fahrzeuge der langsamen Zeit (0.6.68) sind darauf gebaut. Wartet auf F9 |
+| T1 | **Kein Feuer an offener Luft**: bei 1 % O₂ erwärmt eine Flamme das Gemisch nur um ~190 K (nötig ~1 500 K) | 3 | 4 | 12 | C / **Entscheidung** | L0 | Fahrzeugantrieb, Metallurgie, Gesellschaft | 5.9; eigene Überschlagsrechnung 11. Dezember 2026. Motoren und Brenner brauchen mitgeführten O₂ oder andere Wege (Strom, Feder, Dampf aus Sonnenwärme, Sonnenofen). Ersetzt B3 |
+| T2 | Ballon in 10 bar Xenon: heiße Luft trägt je m³ ~48× mehr als auf der Erde; ein CO₂-Gasballon ~38 kg/m³ | 2 | 2 | 4 | C | L2 | Fahrzeuge | eigene Überschlagsrechnung; der Ballon im Code ist für die alte Luft bemessen |
+| B5 | Raumfahrt (Δv, Start durch dichte Luft) | 4 | 3 | 12 | zu prüfen | F2, L2 | Technik | Raketen tragen ihren Oxidator ohnehin |
 | B7 | Atmen: Vogellungen, ≥ 7–8 kPa O₂ bei 10 bar | 3 | 3 | 9 | B | L0 | Tierwelt | 5.9 blind |
-| B3 | Feuer brennt praktisch nicht (< 5 % O₂) | 3 | 3 | 9 | B | L0 | Technik, Gesellschaft | 5.9 |
-| U3 | Galaxis mit ~10⁵× schweren Elementen | 3 | 4 | 12 | C | – | F10, F11, U4 | Vorschlag (5.12), nicht entschieden |
+| U3 | Galaxis mit ~10⁵× schweren Elementen (r-Prozess) | 3 | 4 | 12 | C | – | F9, P0, U4 | Vorschlag (5.12); trägt inzwischen Xenon, Platinmetalle und U+Th – **nicht entschieden** |
 | U4 | Folgen: Xenon 30× Radon, Platin, Gold, seltene Erden so häufig wie Eisen | 3 | 3 | 9 | C | U3 | Rohstoffe, Generator | 5.12 |
-| U1 | Leiter der Körper bei G = 100× | 4 | 3 | 12 | zu prüfen | F1 | Universum, Generator | Mindestmasse Stern ~25–35 Erdmassen, Chandrasekhar ~1 Jupitermasse (5.12) |
-| B1, B2, B4, B6 | Biome, Warmblüter, Pigmente, Bevölkerung | 2 | 2–3 | 4–6 | zu prüfen | L3, F6 | Aussehen | |
+| U1 | Leiter der Körper bei G = 100× | 4 | 3 | 12 | zu prüfen | F1 | Universum, Generator | Mindestmasse Stern ~25–35 Erdmassen (5.12); mit der Gleichwertigkeit aus 5.17 Punkt 4 neu zu prüfen |
+| B1, B2, B4, B6 | Biome, Warmblüter, Pigmente, Bevölkerung | 2 | 2–3 | 4–6 | zu prüfen | L3, L5, F6 | Aussehen | Pigmente: das Spektrum ist sonnenartig (F4) |
+
+**Erledigt oder aufgegangen seit der letzten Ordnung:** F11 (Thorium) und das alte P1 sind in P0/P1 aufgegangen (U+Th 25–45 ppm, thoriumreich, kein Widerspruch mehr). Die Spur „radiativer Stern ohne Korona“ ist widerlegt (5.17). Der Widerspruch beim O₂ (10⁴ gegen 10⁵ a) ist gelöst (5.17). Der Radonsee als Druckregler fällt weg (5.13).
 
 ### 2.3 Die alte Karte (G = 1000×, Stand 10. Dezember 2026) – überholt
 
@@ -224,28 +241,30 @@ E = Enge, R = Reichweite, P = E × R. Stufe nach 1.2. „Quelle“ nennt, wo der
 
 ## 3. Die Rangliste: was bombenfest stehen muss
 
-Sortiert nach Priorität, bei Gleichstand nach Reichweite. „Nächster Schritt“ ist ein Vorschlag, keine Entscheidung. **Neu geordnet am 11. Dezember 2026** nach dem Maßstab 1:100.
+Sortiert nach Priorität, bei Gleichstand nach Reichweite, dann nach dem, was anderes freigibt. „Nächster Schritt“ ist ein Vorschlag. **Neu geordnet am 11. Dezember 2026** nach 5.13–5.17.
 
 | Rang | ID | Thema | P | Stufe heute | Nächster Schritt |
 |---|---|---|---|---|---|
-| 1 | L9 (neu) | **Lebensdauer der Spurengase: CO₂ hält ~10⁵–10⁶ a, O₂ ~10⁵ a – Nachschub aus Vulkanismus** | 25 | B | 5.16 blind: stimmige Lösung – Kern mit Platinmetallen (61–68 %), Gesteinsschale 15–20 km, 25–45 ppm U; vulkanische Provinz im Meeresbecken (15–30 %, nass), trockenes altes Hochland (800 Mio a). **Engpass Kohlenstoff: die dichte Luft darf höchstens ~300 Mio a alt sein.** Entschieden: Provinz im Meeresbecken, Platinmetalle im Kern. **Ankunft der Luft:** Einschläge tragen eher ab; von innen tragen Kohlenstoff und Wasser, Xenon nur, wenn der Stern nie aktiv war – Die Spur „radiativer Stern ohne Korona“ ist **blind widerlegt (5.17)**: Der Stern ist sonnenartig, alt 4–100× zu viel XUV. Xenon muss nach der aktiven Phase spät und langsam kommen, und die junge Luft (≲ 300 Mio a) wird wahrscheinlicher |
-| 1b | F9 + F10 | **Welches Hauptgas, und woher?** | 25 | X | Blindprüfung Xenon gegen Radon ausgewertet (5.13); dann Herkunft entscheiden (Setzung „von Anfang an“, Galaxis mit 10⁵× schweren Elementen, oder die Anomalie erzeugt das Gas) |
-| 2 | P2 | **Drehung: gebunden, 3:2 oder frei?** | 25 | B | 5.14: 3:2 tragbar (blind bestätigt); Entscheidung des Spielers; schnelle Drehung (0,5–4 h) an Eigenschwingung neu zu rechnen |
-| 3 | F7 | **Bahnen und Monde bei G = 100×** | 25 | X | das System neu auslegen (Abstände, Hill, Resonanzen), dann N-Körper-Rechnung |
-| 4 | L2 | **Gas im Code** | 25 | B | nach Rang 1 neu belegen (Stufe A) und in `sound.ts` bauen |
-| 5 | F6 | **XUV der Korona gegen „UV-arm“** | 25 | B | 5.16: Xenon braucht XUV/L ≲ 5·10⁻⁷; **5.17 blind: kein Stern im Fenster ist so ruhig** – alt XUV 0,004–0,03 W/m² (4–100× zu viel), aktive Phase 5–300 Mio a mit 1–9 W/m². Auswege: junge Luft (≲ 300 Mio a, passt zum Kohlenstoff), mehr Kühlung, Magnetfeld |
-| 6 | L1 | **Halten des Hauptgases** | 20 | B | Oberschicht mit XUV und CO₂ als Kühler rechnen (für Xenon eng, für Radon locker) |
-| 7 | L8 | **Druck und Hydrat** | 20 | A/B | 5.17 (Messdaten): Hydrat bei 10 bar ab 291,5 K (Meerwasser ~290,3 K), 3 km tief ~293 K – kälteste Meeresoberfläche ≳ 290 K, Mittel ~300–320 K |
-| 8 | L3 | **Wetter und Höhe** | 20 | B | mit dem Gelände abgleichen: Frost ab ~150–200 m, Wolken ab ~120 m |
-| 9 | F4 | **Sonne** | 20 | B | Masse im Fenster festlegen; Hülle genauer rechnen |
-| 10 | F11 + P1 | **Thorium und Erdwärme** | 20 | X | hängt an Rang 1 (Herkunft) |
-| 11 | L4 | **Sauerstoff** | 16 | B | trägt; mit F6 nachziehen |
-| 12 | S1 | **Flugmodell und Raketenstart** | 16 | X | nach Rang 4: dichte Luft im Flugmodell, Startphase |
-| – | L1 alt, P2 alt, F3, F5 | ~~Luft bei 6,35 km, Rückwärtsdrehung, c, Sonnenenergie~~ | – | erledigt oder überholt | 1:100 löst die Luft; die Sonne ist ein Fusionsstern |
+| 1 | F9 | **Hauptgas: Xenon festschreiben?** | 25 | Entscheidung | Alles seit 5.15 rechnet mit Xenon; formal steht Radon. Ein Satz des Spielers gibt die Grundlage für L2, S1 und den Code frei |
+| 2 | A1 | **Alter der dichten Luft** (≲ 300 Mio a?) | 25 | Entscheidung | Drei Befunde zeigen dorthin (Kohlenstoff, XUV, Ankunft). Entscheidet der Spieler, wird L1 für diese Dauer neu gerechnet |
+| 3 | L1 + F6 | **Hält Xenon gegen einen sonnenartigen Stern?** | 25 | X | Mit Luftalter A1 rechnen: Verlust über die Luftzeit bei XUV 0,004–0,03 W/m², mit ~1 % CO₂ als Kühler und Ionenabtrag für einen Körper von 63,5 km; dazu P6. **Blind prüfen** |
+| 4 | F10 | **Wie kommt das Xenon an?** | 25 | X | Weg „spät und langsam“ rechnen: Xenon in Eis oder Hydrat, das erst die Provinz aufschmilzt – Mengen, Zeiten, ob es nach der aktiven Phase passt. Sonst eine Setzung |
+| 5 | L9 | **Spurengase und Kohlenstoff** | 25 | B | trägt mit Provinz und junger Luft; nach A1 die Kohlenstoffbilanz für die gewählte Dauer festhalten (Weltblatt) |
+| 6 | P2 | **Drehung: gebunden, 3:2 oder schnell** | 25 | B / Entscheidung | 3:2 ist blind bestätigt; die schnelle Drehung ist nicht gerechnet. Entscheidung des Spielers, sonst die schnelle Drehung rechnen |
+| 7 | F7 | **Bahnen und Monde bei G = 100×** | 25 | X | das System neu auslegen (Abstände, Hill, Resonanzen), dann N-Körper-Rechnung. Größte Arbeit, hängt aber an wenig |
+| 8 | L5 | **Klima und die CO₂-Spannung** | 20 | B | CO₂ auf ~1 % festlegen (oben und unten), Albedo 0,53–0,57 begründen (Wolken einer langsam drehenden Meereswelt) |
+| 9 | F4 | **Sonne** | 20 | B | Masse im Fenster festlegen: 3,5·10⁻⁴ M☉ auf 7 d ist absolut am ruhigsten (alt XUV 0,002–0,004 W/m²) |
+| 10 | L2 | **Gas im Code** | 20 | B | nach Rang 1 belegen (Stufe A: Xenon-Stoffdaten nachgeschlagen) und in `sound.ts` bauen |
+| 11 | L4 | **O₂ und Wasser** | 16 | B | mit A1 die Wasserbilanz festhalten; bei junger Luft tragbar |
+| 12 | S1 | **Code auf 1:100 und 10 bar** | 16 | X | nach Rang 1 und 10: Maßstab, Luft, Flugmodell; die Fahrzeuge (0.6.68) danach neu bemessen (T2) |
+| 13 | L3 | **Wetter und Höhe für Xenon** | 16 | C | Schneegrenze und Wolken bei 305–320 K rechnen, mit dem Gelände abgleichen |
+| 14 | P0 | **Bau des Planeten** | 16 | B + D | im Weltblatt festhalten |
+| 15 | L8 | **Hydrat** | 15 | A / B | erledigt bis auf das Weltblatt |
+| 16 | T1 | **Antrieb und Metall ohne Feuer** | 12 | C / Entscheidung | was die Fahrzeuge antreibt (mitgeführter O₂, Strom, Feder, Sonnenwärme) – Entscheidung des Spielers |
+| 17 | P6 | **Magnetfeld** | 12 | X | Kann ein Kern von ~60 % Masse in einem 63,5-km-Körper einen Dynamo tragen? Gehört zu Rang 3 |
+| – | F11, P1 alt, F5, „UV-arm“, Radonsee | ~~Thorium, Sonnenenergie, ruhiger Stern, Druck über den Radonsee~~ | – | erledigt, aufgegangen oder widerlegt | siehe „Erledigt“ in 2.2 |
 
-**Nachtrag 11. Dezember 2026 (5.16):** Neue engste Stelle ist die **Zeit**: CO₂ und O₂ entweichen in 10⁴–10⁶ a, und ein geologisch toter Planet liefert nichts nach. Dazu braucht Xenon einen außergewöhnlich ruhigen Stern (F6 auf P 25).
-
-**Was die Rangliste sagt:** Der Maßstab 1:100 hat die zwei alten Bruchstellen (Luft hält nicht, Sonne ohne Energie) gelöst. Die neuen engen Stellen sitzen **am Hauptgas und seiner Herkunft**, an der **Drehung** und am **Neuaufbau des Systems**. Alles am Gas (Code, Wetter, Flug) wartet auf Rang 1.
+**Was die Rangliste sagt:** Die obersten zwei Ränge sind **Entscheidungen, keine Rechnungen** – Xenon festschreiben und das Alter der dichten Luft. Beide sind billig und geben die teure Arbeit frei: das Halten des Xenons (Rang 3), seine Ankunft (Rang 4) und den Umbau des Codes (Ränge 10 und 12). Die engste offene **Physik** ist jetzt das Halten des Xenons gegen einen Stern, der nicht ruhig sein kann. Weiter oben als bisher steht nichts mehr am Stern selbst: Er ist zweimal blind gerechnet und gilt als gewöhnlicher, sonnenartiger Stern.
 
 ---
 
@@ -253,7 +272,8 @@ Sortiert nach Priorität, bei Gleichstand nach Reichweite. „Nächster Schritt�
 
 - Neue Themen bekommen eine Zeile in 2.2 mit E, R, Stufe, Abhängigkeiten und Quelle, bevor sie im Plan ausgebaut werden.
 - Ändert sich ein Knoten, werden alle Knoten in seiner Spalte „wirkt auf“ in der Spalte Stufe mit „zu prüfen“ markiert, bis sie neu bestätigt sind.
-- Die Einstufungen E und R sind ein Vorschlag (Stand 10. Dezember 2026). Der Spieler entscheidet, wo sie anders liegen.
+- Die Einstufungen E und R sind ein Vorschlag (Stand 11. Dezember 2026). Der Spieler entscheidet, wo sie anders liegen.
+- Steht eine Rechnung, deren Ergebnis eine Wahl ist, bekommt der Knoten die Stufe **Entscheidung** (blau in der Karte), bis der Spieler gewählt hat.
 
 ---
 
