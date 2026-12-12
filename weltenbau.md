@@ -48,7 +48,7 @@ Neu geschrieben am 11. Dezember 2026, nach den Spielentscheidungen und den Prüf
 | Klima | Mittel 305–320 K, kaum Tag–Nacht-Unterschied | L5 |
 | Meer | **flach**: Becken auf 30–70 % der Fläche, ~100–300 m tief; es hält den Tag | M1 |
 | Inneres | Merkur-artig: großer Metallkern mit Platinmetallen, dünne Gesteinsschale, U+Th-reich | P0, P1 |
-| Alter | Planet ~1 Mrd a, alte Kruste ~800 Mio a; dichte Luft bisher ≤ ~300 Mio a – **neu zu entscheiden** | F8, A1 |
+| Alter | Planet ~1 Mrd a, alte Kruste ~800 Mio a; **dichte Luft so alt wie der Planet** (~1 Mrd a; entschieden 12. Dezember 2026) | F8, A1 |
 | Bewohner | Aliens mit Vogellungen, zwei Beine, zwei Arme, aufrecht | B7 |
 
 <a id="dehnungen"></a>
@@ -113,7 +113,7 @@ Die alten Körper (Glutstein, Dünenkamm, Frostkern, Salzlauf, Ringfels, Kiesel)
 - Das **alte Hochland** ist trocken und kühl (0,05–0,15 W/m²) und bewahrt **Gesteine von ~800 Mio a** – keine alten Landschaften (Erosion 1–8 km), aber alte Minerale, oft in Schluchten angeschnitten (F8).
 - **Datierung** ist leicht (viel U, Th, Pb), aber Zirkon ist durch Strahlung amorph; datiert wird über Monazit, Baddeleyit, Titanit. K-Ar und Spaltspuren datieren die Hebung – selbst ein Spielthema.
 
-**Geschichte.** Der Planet ist ~1 Mrd a alt. Lange war er **fast luftlos** und ohne flüssiges Meer (blind bestätigt, Weltkarte 5.19): Leichte Gase entweichen, ein Meer verdampft in Jahrhunderten bis Jahrtausenden, Eis hält nur in Kältefallen. Dann kam die **dichte Luft**, mit ihr das Meer und das Leben. Bisher galt: Sie ist jung (≤ ~300 Mio a). Seit der Stern ein Leuchtkörper ohne aktive Jugend ist, begrenzt das nur noch der Kohlenstoff für den CO₂- und O₂-Nachschub (A1, L9); kommt das Xenon von innen, könnte die Luft auch so alt sein wie der Planet. **Das ist neu zu entscheiden.**
+**Geschichte.** Der Planet ist ~1 Mrd a alt. **Die dichte Luft ist so alt wie der Planet** (entschieden 12. Dezember 2026, Weltkarte A1): Das Xenon steckte im Entstehungsmaterial und gaste in den ersten Millionen Jahren aus; ohne Korona und aktive Jugend des Sterns blieb es. Mit der Luft kamen das Meer und das Leben früh. Das Meer **schwindet** aber: Der Sauerstoff der Lebenden entweicht, und das Wasser wird dabei verbraucht (0,4–1,2 Mrd a, L4); früher gab es viel mehr davon. Was die Luft über ~1 Mrd a hält, sind der Kohlenstoff für CO₂ und O₂ (L9) und das Meer; beides ist im Weltblatt festzuhalten.
 
 **Luft.** ~10 bar, 99 % Xenon, 1 % O₂ (10 kPa), wenig CO₂ (L0). Xenon ist ein Edelgas: schwer (58 kg/m³ am Boden), träge, im Infraroten durchsichtig. Der Schall läuft ~170 m/s, die Skalenhöhe ist ~1,9 km, die Troposphäre nur ~2–2,5 km dick (L2). Gelände einige hundert Meter hoch ist schon zehn Grad kälter; an der Tropopause können **Xenonwolken** stehen (L3, noch zu rechnen). O₂ und CO₂ sind keine Vorräte, sondern **Flüsse**: Jedes Molekül bleibt nur ~10⁵ a, dann ist es ins All entwichen; Leben und Provinz liefern laufend nach (L9).
 
@@ -143,7 +143,7 @@ Was aus dem bisherigen Weltenbau trägt (neu formuliert für Xenon, 10 bar, Tag 
 
 **Neu durch den 4–6-h-Tag:** Tag und Nacht von je 2–3 Stunden – ein schneller Rhythmus, aber kein Minutentakt. Wie sich Pflanzen und Tiere darauf einstellen, ist offen.
 
-**Offen und eng (B9):** Meer und Leben sind höchstens so alt wie die dichte Luft (bisher ≤ ~300 Mio a, neu zu entscheiden). Reicht das für Aliens mit Kultur und Technik? Panspermie bringt Mikroben, keine Zivilisation; sie ist beim Leuchtkörper möglich, weil Auswurf der Nachbarplaneten mit ~1,3–1,5 km/s eintrifft und die dichte Luft ihn bremst (Weltkarte 5.22). Und woher kommt Stickstoff überhaupt in nennenswerter Menge? Frage 66.
+**Offen und eng (B9):** Meer und Leben sind höchstens so alt wie die dichte Luft, also bis ~1 Mrd a (entschieden 12. Dezember 2026; vorher ≤ ~300 Mio a). Reicht das für Aliens mit Kultur und Technik? Panspermie bringt Mikroben, keine Zivilisation; sie ist beim Leuchtkörper möglich, weil Auswurf der Nachbarplaneten mit ~1,3–1,5 km/s eintrifft und die dichte Luft ihn bremst (Weltkarte 5.22). Und woher kommt Stickstoff überhaupt in nennenswerter Menge? Frage 66.
 
 <a id="gesellschaft"></a>
 ## 8. Gesellschaft und Technik ohne Feuer
@@ -165,7 +165,7 @@ Entschieden am 8. Dezember 2026, Grundsätze unverändert:
 - **Sie fliegen, bevor sie verstehen.** Raketenbau ist Handwerk wie Segeln: Erfahrung, Tabellen, Weitergabe. Man weiß, *dass* es geht, und lange nicht, *warum*.
 - **Die Sprache der Funde (Stilregel):** Alle Texte sprechen **von innen**. Kein Vergleich mit einem anderen Universum, nie „Erde“, nie „bei uns“, nie „anders als normal“. Namen beschreiben, was man sieht und fühlt. Maße bleiben m, s, kg, K. Die Simulation bleibt ehrlich; nur die Texte und Instrumente sind früh.
 - **Das Notizbuch ist das erste Instrument.** Seiten entstehen aus Beobachtungen; die ersten sind banal, die letzten erschüttern die Welt.
-- **Was sie wissen, vermuten und nicht wissen** wird für die neue Welt neu geschrieben. Kandidaten für Funde, die die Welt erschüttern: *Die Luft ist ein einziges schweres Gas* · *der Sauerstoff ist jung* · *der Stern ist zu leicht, um zu leuchten* · *Grünhafen war einmal ohne Luft* · *die Kruste ist älter als das Meer*.
+- **Was sie wissen, vermuten und nicht wissen** wird für die neue Welt neu geschrieben. Kandidaten für Funde, die die Welt erschüttern: *Die Luft ist ein einziges schweres Gas* · *der Sauerstoff ist jung* · *der Stern ist zu leicht, um zu leuchten* · *Grünhafen hatte einmal viel mehr Wasser* (das Meer schwindet, weil der Sauerstoff entweicht) · *ein Mond ist gefallen und liegt als Staub und Schutt im Gestein* (Gestein aus der Zeit, als Kiesel oder ein Vorgänger entstand oder zerbrach).
 - **Der Hüpfer** (Kapsel mit Feuerwerk) bleibt zurückgestellt ([plan.md](plan.md)). Feuerwerk geht auch ohne Luft – es trägt seinen Oxidator selbst (Salpeter); dass Salpeter Stickstoff braucht, macht ihn auf Grünhafen kostbar.
 
 Die alte Fassung mit den Zahlen von Kopernikus steht in [Archiv 2, 13.9](weltenbau-archiv-2.md#anfang).
@@ -180,8 +180,8 @@ Die Nummern laufen weiter; beantwortete und überholte Fragen 1–62 stehen in [
 | 63 | (In der Weltkarte 5.11/5.15/5.16 hieß „Frage 63“ noch „Woher kommen 10 bar Radon?“ – das ist jetzt Frage 65.) Woher kommen die schweren Elemente – ist die r-Prozess-Galaxis die Setzung? | offen; trägt Xenon, Platinmetalle, U+Th | U3 |
 | 64 | Wie sieht das System um den Leuchtkörper aus: welche Körper, wo, welche Monde, welcher Kniff je Körper? | **entschieden 11. Dezember 2026** ([5](#system)): sieben Körper samt Gürtel, heiße Schwester und zweiter Riese als Probe; Ballonstart. blind geprüft (Weltkarte 5.21); offen: Lage der Riesen, kleiner Mond, Wasser der kalten Schwester, Luft der heißen Schwester | F7, G0, G1 |
 | 65 | Wie kommen 10 bar Xenon nach Grünhafen? | **entschieden 12. Dezember 2026: natives Xenon** (Entstehung aus Material mit ≥ 200 × solarem Xenon; Einschläge können es nicht liefern, 5.22 blind). Folge: es gast früh aus (Weltkarte F10) | F10 |
-| 70 | Wie alt ist die dichte Luft, nachdem Xenon und Stern sie nicht mehr begrenzen? | neu zu entscheiden. Mit nativem Xenon kann sie so alt sein wie der Planet (~1 Mrd a); begrenzt nur durch Kohlenstoff und Meer. Jung (≤ 300–700 Mio a) geht nur mit einer zweiten Setzung (späte Auslösung) | A1 |
-| 66 | Reichen ≤ 300 Mio a für Aliens mit Kultur – und woher kommt Stickstoff? | offen, Rang 3 | B9 |
+| 70 | Wie alt ist die dichte Luft, nachdem Xenon und Stern sie nicht mehr begrenzen? | **entschieden 12. Dezember 2026 (Spieler): so alt wie der Planet** (~1 Mrd a). Dafür fallen die Funde „ohne Luft“ und „Kruste älter als das Meer“; dafür kommen „früher mehr Wasser“ und „Mondschutt im Gestein“. Offen: Kohlenstoff und Meer über 1 Mrd a (Weltblatt), Wirkung des schwindenden Meeres auf den Tag (P2) | A1 |
+| 66 | Reicht die Zeit (bis ~1 Mrd a seit der dichten Luft) für Aliens mit Kultur – und woher kommt Stickstoff? | offen, Rang 3 | B9 |
 | 67 | Welche Farbe haben die Pflanzen unter einem sonnenartigen Stern in 10 bar Xenon? | offen | B4 |
 | 68 | Wie viel Meer, wie tief, wie groß die Inseln bei 63,5 km? | **teils entschieden (11. Dezember 2026): flach**, damit es den 4–6-h-Tag hält: ~100–300 m im Mittel (Becken auf 30–70 % der Fläche) oder ~30–60 m (fast überall Meer). Das alte Spiel hatte 42 % Meer, 86 m tief | P2 |
 | 69 | Wie kommt eine Kultur ohne Feuer zu Metall, Strom und Raketen? | offen | T1 |
