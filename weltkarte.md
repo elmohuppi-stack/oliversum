@@ -1388,7 +1388,7 @@ Statt **36–57** mal die Fluchtgeschwindigkeit sind es meist **1–6**; nur sel
 4. **Die Chemie spricht für CO₂-Eis, nicht für Karbonat.** Gelöstes Karbonat lässt überschüssiges Kalzium und Alkalinität zurück; oxidierter Kohlenstoff als CO₂ im Wassereis liefert beides (Kohlenstoff und Wasser) ohne Rest, braucht aber ein Reservoir im äußeren System.
 5. **Ein lokaler Weg** wäre effizienter: Ein Mond oder Ring, der auf Grünhafen fällt, liefert fast alles (Wirkungsgrad ~100 %), aber 10¹⁷ kg Eis sind ein Körper von 30–40 km Radius, also mehr als die Hälfte des Planeten. Der kleine Mond (F7) ist viel kleiner.
 
-**Urteil (Stufe C):** Stetiger Eintrag von außen ist physikalisch möglich und gibt ein hübsches Bild, aber sechs- bis mehrhundertmal teurer als Karbonat im Planeten. **Nächster Schritt:** blinde Zweitrechnung (Einschlagswahrscheinlichkeit, Kreuzerzeit und Speisung unter diesen Riesen, Eintritt von Eis, Chemie, lokale Alternativen).
+**Urteil (Stufe C):** Stetiger Eintrag von außen ist physikalisch möglich und gibt ein hübsches Bild, aber sechs- bis mehrhundertmal teurer als Karbonat im Planeten. **Blind geprüft, bestätigt und schärfer: siehe unten.**
 
 **Blind geprüft** (eigener Agent, nur Setzungen mit G = 100 × und U/Th im Auftrag, Repository nicht gelesen; Skripte, N-Körper-Läufe, Ausgaben und Bericht `pruefung/r3/blind-5.24/`; Stoffdaten aus dem Gedächtnis; Prüfstufe B, N-Körper bis 0,3–1,5 Mio a, nicht 1 Mrd a).
 
