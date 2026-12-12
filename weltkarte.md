@@ -1,6 +1,6 @@
 # Weltkarte: was trägt, was daran hängt, wie sicher es ist
 
-Stand: 11. Dezember 2026 (zuletzt: **System um den Leuchtkörper ausgelegt**, 5.21; Karte und Rangliste **dreimal** neu geordnet: nach Frage 62, Maßstab 1:100; nach den Prüfungen 5.13–5.17; und **nach den Spielentscheidungen und den Blindprüfungen 5.19–5.21** – 63,5 km vorerst, Δv-Rahmen 2–3 km/s, Stern als Leuchtkörper (Anomalie), eigene Drehung von 4–6 h mit flachem Meer, kein Feuer an offener Luft); erstellt am 10. Dezember 2026, nach Version 0.6.66. Wunsch des Spielers: Nach dem Fehler mit der Perfluorkohlenstoff-Luft (c_p = 4k angenommen statt nachgeschlagen; die Luft war nicht einmal gebunden, Anhang O.8–O.10) soll so etwas nicht wieder passieren. Dieses Dokument hat drei Hauptteile (dazu Pflege und die Prüfprotokolle in Abschnitt 5):
+Stand: 11. Dezember 2026 (zuletzt: **System um den Leuchtkörper ausgelegt**, 5.21; Karte und Rangliste **dreimal** neu geordnet: nach Frage 62, Maßstab 1:100; nach den Prüfungen 5.13–5.17; und **nach den Spielentscheidungen und den Blindprüfungen 5.19–5.21** – 63,5 km vorerst, Δv-Rahmen 2–3 km/s (am 12. Dezember auf 3–4, spät 4–5 angehoben), Stern als Leuchtkörper (Anomalie), eigene Drehung von 4–6 h mit flachem Meer, kein Feuer an offener Luft); erstellt am 10. Dezember 2026, nach Version 0.6.66. Wunsch des Spielers: Nach dem Fehler mit der Perfluorkohlenstoff-Luft (c_p = 4k angenommen statt nachgeschlagen; die Luft war nicht einmal gebunden, Anhang O.8–O.10) soll so etwas nicht wieder passieren. Dieses Dokument hat drei Hauptteile (dazu Pflege und die Prüfprotokolle in Abschnitt 5):
 
 1. **Die Arbeitsweise und der Prüfstandard** – wie ein Wert bestätigt wird und wer prüft.
 2. **Die Karte** – die Hauptthemen des Weltenbaus, ihre Abhängigkeiten, ihre Enge und Reichweite, ihr Prüfstand.
@@ -58,7 +58,7 @@ Pfeile zeigen „hängt an → wirkt auf“. Rot: offen oder widerlegt (X). Oran
 
 ```mermaid
 graph TD
-  G0[Spielrahmen: kleine eigene Raketen, 2–3 km/s]:::set --> F2
+  G0[Spielrahmen: kleine eigene Raketen, 3–4 km/s, spät 4–5]:::set --> F2
   G0 --> F7
   F1[G = 100×]:::set --> F2[Grünhafen R 63,5 km vorerst, g 9,81]:::set
   F1 --> F4[Anomalie: Leuchtkörper 2,96 Erdmassen, Lauf 7 km/s, Jahr 25 d]:::stretch
@@ -100,7 +100,7 @@ graph TD
   classDef stretch fill:#fff2a8,stroke:#a08a00
 ```
 
-**Was die Karte sagt:** Die Spielentscheidungen vom 11. Dezember 2026 haben die Kette neu gelegt. Oben steht der **Spielrahmen** (kleine, selbst gebaute Raketen mit 2–3 km/s). Er hält Grünhafen bei 63,5 km und macht den Stern zu einer **Anomalie**: einem Leuchtkörper von wenigen Erdmassen ohne Korona, wie die Sonne in KSP (F4, gelb). Diese eine Abweichung trägt zweierlei: Reisen zwischen normal verteilten Planeten werden bezahlbar, und ohne Korona hält die Xenonluft (5.19). Mit dem schwachen Gezeitenfeld überlebt eine eigene Drehung die Gesteinsflut; die thermische Flut der Luft treibt sie aber an, und den 4–6-h-Tag hält nur ein flaches Meer (5.20, blind geprüft). Offen bleiben vor allem **das System selbst (F7)**, **die Ankunft des Xenons (F10)** und **Zeit und Stickstoff für das Leben (B9)**.
+**Was die Karte sagt:** Die Spielentscheidungen vom 11. Dezember 2026 haben die Kette neu gelegt. Oben steht der **Spielrahmen** (kleine, selbst gebaute Raketen mit 3–4 km/s, in der späten Stufe 4–5). Er hält Grünhafen bei 63,5 km und macht den Stern zu einer **Anomalie**: einem Leuchtkörper von wenigen Erdmassen ohne Korona, wie die Sonne in KSP (F4, gelb). Diese eine Abweichung trägt zweierlei: Reisen zwischen normal verteilten Planeten werden bezahlbar, und ohne Korona hält die Xenonluft (5.19). Mit dem schwachen Gezeitenfeld überlebt eine eigene Drehung die Gesteinsflut; die thermische Flut der Luft treibt sie aber an, und den 4–6-h-Tag hält nur ein flaches Meer (5.20, blind geprüft). Offen bleiben vor allem **das System selbst (F7)**, **die Ankunft des Xenons (F10)** und **Zeit und Stickstoff für das Leben (B9)**.
 
 ### 2.2 Die Knoten (Stand 11. Dezember 2026, nach den Spielentscheidungen und 5.19, Maßstab 1:100)
 
@@ -110,7 +110,7 @@ E = Enge, R = Reichweite, P = E × R. Stufe nach 1.2. „zu prüfen“ heißt: h
 
 | ID | Wert | E | R | P | Stufe | hängt an | wirkt auf | Quelle, Bemerkung |
 |---|---|---|---|---|---|---|---|---|
-| G0 | **Spielrahmen**: kleine, selbst gebaute Raketen kommen weit – **2–3 km/s** reichen für Grünhafens Bahn, seine Monde und die Nachbarplaneten (Mischung aus KSP und Outer Wilds, keine riesigen Raketen) | – | 5 | – | D | – | F2, F7, Z1, Code | **Spieler, 11. Dezember 2026.** Der Falke ist provisorisch; später werden Fluggeräte aus Teilen gebaut |
+| G0 | **Spielrahmen**: kleine, selbst gebaute Raketen kommen weit – **3–4 km/s** reichen für Grünhafens Bahn, seine Monde, die Nachbarplaneten und die Riesen samt Mond; **spät (Stufe 7, größere gebaute Raketen) 4–5 km/s** für Glutstein samt Landung und die fernen Ziele (Mischung aus KSP und Outer Wilds, keine riesigen Raketen). **Der Ballon bleibt der Anfangsweg ins All** (G1); der Bodenstart (2,5–3,3 km/s bis in die Bahn) ist möglich, lässt aber kaum Δv für die Reise und gilt als Meisterleistung guten Baus | – | 5 | – | D | – | F2, F7, Z1, Code | **Spieler, 11. Dezember 2026; am 12. Dezember von 2–3 auf 3–4 km/s (spät 4–5) angehoben**, Ballon bleibt Anfangsweg. Der Falke ist provisorisch; später werden Fluggeräte aus Teilen gebaut |
 | G1 | **Start von Grünhafen: Ballon als erste Stufe.** Die erste haltbare Bahn liegt bei **~80–100 km Höhe** (492 m/s; g fällt nach oben stark, die Luft reicht weit hinaus); ideal ohne Verluste 1,05 km/s. Vom Boden: 3,0–3,3 km/s (0,3 t), 2,5–2,7 (2 t), 2,2–2,4 (10 t) – Staudruck 2–6× realer Raketen, Düse verliert bei 10 bar 14–38 % Schub. **Ab Ballon in 8 km: 1,1–1,2 km/s** (4 km: 1,3–1,7; 12 km: 1,04–1,07). Ballon für 2 t auf 8 km: 2 600–3 600 m³ Wasserstoff (Ø 17–19 m), der in 1 % O₂ nicht brennt | 4 | 5 | 20 | **B** | G0, L2 | Hüpfer, Ballon, Fahrzeuge, Code | **Spieler, 11. Dezember 2026**; blind geprüft (5.21). Heikel: Druck in 8 km hängt um ×3 am unbekannten Temperaturprofil (L3); Zündung unter dem Ballon; 222 K in der Höhe. Rückkehr: Eintritt mit 0,8–2 km/s in engem Korridor, bis 15 g, 14–450 kW/m²; der Stoß in Xenon wird schon bei 2 km/s 7 000–12 000 K heiß und leuchtet – ein Hitzeschild ist nötig |
 | F1 | G = 100 × wirklich | – | 5 | – | D | – | alles | Frage 62 (vorher 1000×) |
 | F2 | Grünhafen: R 63,5 km, g 9,81, ρ 5 530 kg/m³, v_esc 1,12 km/s, Bahn 0,79 km/s | – | 5 | – | D | F1, G0 | alles | Frage 62; **bestätigt 11. Dezember 2026 als „vorerst“** – wird fest, wenn der Rest passt. 127 km fällt am Δv (Abflug ~1,75 km/s), 12,7 km bräuchte zwei Anomalien (Sonne, Luft) |
@@ -1158,7 +1158,7 @@ Wärmeleitung nach unten trägt nur 0,2–3 mW/m² (Heizung 0,6–36 mW/m²). Gl
 
 **Spielentscheidungen (Spieler, 11. Dezember 2026)**, vorbereitet in einer Durchsicht aller Dokumente:
 
-1. **Spielrahmen (G0):** kleine, selbst gebaute Raketen sollen weit kommen, 2–3 km/s, keine riesigen Raketen. Eigene Rechnung dazu (Hohmann bei 45 km/s Bahngeschwindigkeit um den Stern): Nachbarbahnen 5 / 7 / 10 / 20 % auseinander kosten 1,1 / 1,5 / 2,1 / 3,9 km/s (Abflug + Ankunft), Startfenster alle 14 / 10 / 7,5 / 4 Grünhafen-Jahre (ein Jahr 3–7 d, also alle 1–3 Monate), Flug ~0,5 Jahre (1,5–4 d). Vom Boden bis „unterwegs“ bei 7 %: 0,9 km/s (12,7 km), 1,35 km/s (63,5 km), 1,75 km/s (127 km). **Der Hebel für das Δv ist der Bau des Systems, nicht die Größe der Heimat.**
+1. **Spielrahmen (G0):** kleine, selbst gebaute Raketen sollen weit kommen, 2–3 km/s (am 12. Dezember 2026 auf 3–4, spät 4–5 km/s angehoben, s. G0), keine riesigen Raketen. Eigene Rechnung dazu (Hohmann bei 45 km/s Bahngeschwindigkeit um den Stern): Nachbarbahnen 5 / 7 / 10 / 20 % auseinander kosten 1,1 / 1,5 / 2,1 / 3,9 km/s (Abflug + Ankunft), Startfenster alle 14 / 10 / 7,5 / 4 Grünhafen-Jahre (ein Jahr 3–7 d, also alle 1–3 Monate), Flug ~0,5 Jahre (1,5–4 d). Vom Boden bis „unterwegs“ bei 7 %: 0,9 km/s (12,7 km), 1,35 km/s (63,5 km), 1,75 km/s (127 km). **Der Hebel für das Δv ist der Bau des Systems, nicht die Größe der Heimat.**
 2. **Größe (F2): 63,5 km, vorerst.** Fest wird sie, wenn der Rest passt.
 3. **Luft (F6, L1): Dehnung „schwache Korona“** statt Ringmond, Wasserregen oder kurzlebiger Luft. Gewählt ist XUV alt ≲ 5·10⁻⁴ W/m², ~10× unter dem ruhigsten echten alten Stern, weil dort schon die Wärmeleitung reiner Xenonluft die Oberschicht kühl hält (Prüfer: bis 4,3·10⁻⁴). Damit braucht die Oberschicht kein CO₂ mehr, und der Ionenabtrag fällt unter das Budget.
 4. **Drehung (P2): 3:2**, Sonnentag 7–12 d; Zeit läuft echt mit Zeitraffer (Z1).
@@ -1288,7 +1288,7 @@ Ohne Ballon frisst schon der Weg in die Bahn den Spielrahmen G0. Ein Ballon in X
 
 **Der dünnste Faden – auch für Grünhafen:** Der Jeans-Verlust von Xenon hängt extrem an der Temperatur der Exobase: 0,005 % je Mrd a bei 200 K, 0,3 % bei 220 K, 9 % bei 240 K, bei ≥ 260 K ist die ganze Luft weg. Grünhafens Hauttemperatur liegt bei Albedo 0,5 um 222 K; ohne Röntgen- und EUV-Licht ist eine Exobase unter ~230–240 K plausibel, aber nicht gerechnet (vgl. 5.16, 5.18, 5.19). **Nebenbefund:** 1 % O₂ entweicht in ~10⁵ a (bestätigt L9); Wasser hält die Kältefalle.
 
-**Urteil:** Ballonstart und Reisen tragen den Spielrahmen; Grünhafens Weg in die Bahn liegt ab Ballon bei 1,1–1,2 km/s, danach kosten Monde und Schwestern je unter 1 km/s, die Riesen samt Mond 2–3 km/s. Zu entscheiden: Lage der Riesen, der kleine Mond, das Wasser der kalten Schwester, die Luft der heißen Schwester.
+**Urteil:** Ballonstart und Reisen tragen den Spielrahmen (damals 2–3 km/s, heute 3–4); Grünhafens Weg in die Bahn liegt ab Ballon bei 1,1–1,2 km/s, danach kosten Monde und Schwestern je unter 1 km/s, die Riesen samt Mond 2–3 km/s. Zu entscheiden: Lage der Riesen, der kleine Mond, das Wasser der kalten Schwester, die Luft der heißen Schwester.
 
 ### 5.22 Einschlaggeschwindigkeiten beim Leuchtkörper – 12. Dezember 2026
 
