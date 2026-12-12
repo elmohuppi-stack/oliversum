@@ -1,6 +1,6 @@
 # Oliversum – Weltenbau
 
-Neu geschrieben am 11. Dezember 2026, nach den Spielentscheidungen und den Prüfungen 5.19 und 5.20. Hier steht die **Erzählung** der Welt: was in diesem Universum gilt, warum, und was daraus folgt. Die **tragenden Zahlen** mit Prüfstand stehen nur in der [Weltkarte](weltkarte.md); dieser Text nennt sie höchstens zur Orientierung und verweist auf den Knoten (F2, L1 …). Das Spiel beschreibt [plan.md](plan.md).
+Neu geschrieben am 11. Dezember 2026, nach den Spielentscheidungen und den Prüfungen 5.19 bis 5.21. Hier steht die **Erzählung** der Welt: was in diesem Universum gilt, warum, und was daraus folgt. Die **tragenden Zahlen** mit Prüfstand stehen nur in der [Weltkarte](weltkarte.md); dieser Text nennt sie höchstens zur Orientierung und verweist auf den Knoten (F2, L1 …). Das Spiel beschreibt [plan.md](plan.md).
 
 **Was nicht mehr hier steht:** die Welt mit G = 1000× (R 6,35 km, Glutkörper als Sonne, 1 bar Radon, 20-Minuten-Tag, Kiesel bei 28 km) und alle Kapitel 13.1–13.37 alter Fassung. Sie liegen vollständig in [weltenbau-archiv-2.md](weltenbau-archiv-2.md); der ältere Anhang und die Fluorkohlenstoff-Luft in [weltenbau-archiv.md](weltenbau-archiv.md). **Keine Klammervermerke mehr:** Was überholt ist, wandert ins Archiv; was gilt, steht hier neu formuliert.
 
@@ -37,7 +37,7 @@ Neu geschrieben am 11. Dezember 2026, nach den Spielentscheidungen und den Prüf
 
 | Thema | Stand | Karte |
 |---|---|---|
-| Spielrahmen | kleine, selbst gebaute Raketen kommen weit: **2–3 km/s** reichen für Bahn, Monde und Nachbarplaneten | G0 |
+| Spielrahmen | kleine, selbst gebaute Raketen kommen weit: **2–3 km/s** reichen mit Ballonstart für Bahn, Monde und Nachbarplaneten (vom Boden kostet die Bahn allein 2,5–3,3) | G0 |
 | Schwerkraft, Licht | **G = 100× real**, echtes c | F1, F3 |
 | Grünhafen | **R 63,5 km** (vorerst), g 9,81, Erddichte, Bahn 0,79 km/s, Flucht 1,12 km/s | F2 |
 | Stern | **anomaler Leuchtkörper** von wenigen Erdmassen, sonnenartiges Licht, ohne Korona (wie die Sonne in KSP); Grünhafen läuft mit 7 km/s, **Jahr 25 d** | F4, F6 |
@@ -59,7 +59,7 @@ Neu geschrieben am 11. Dezember 2026, nach den Spielentscheidungen und den Prüf
 | **G = 100×** | Grundsetzung | ein kleiner, schneller Kosmos mit Erdschwere | alles folgt daraus |
 | **Der Stern ist ein Leuchtkörper** (F4, F6): 2,96 Erdmassen, weit unter jedem Fusionsstern, ohne Korona | **Anomalie** (11. Dezember 2026) | Ein Fusionsstern ließe Grünhafen mit 40–46 km/s laufen – Reisen zwischen Planeten kosteten mehrere km/s. Und seine Korona bliese die Xenonluft in Jahrtausenden bis wenigen Mio a fort (Weltkarte 5.19, 5.20) | Woher er ~0,3 % seiner Ruheenergie je Mrd a umsetzt, ist ein Rätsel – ein Forschungsziel im Spiel. Die zuerst gewählte Dehnung „schwache Korona“ ist darin aufgegangen |
 | **Galaxis mit ~10⁵× r-Prozess** (U3), mit überhöhtem Xenon-Gipfel | offene Setzung | Sie liefert Xenon, Platinmetalle und Uran/Thorium | noch nicht entschieden; ohne sie gibt es kein Xenon in dieser Menge |
-| **Ankunft des Xenons** (F10) | offen | 10 bar Xenon müssen irgendwie nach Grünhafen | Einschläge sind zu schnell, ein Hydrat-Mond unglaubwürdig; **ohne aktive Phase des Sterns trägt vermutlich der Weg von innen** (neu zu rechnen) |
+| **Ankunft des Xenons** (F10) | offen | 10 bar Xenon müssen irgendwie nach Grünhafen | schnelle Einschläge tragen Luft ab (die 40–64 km/s galten für den Fusionsstern, mit 7 km/s Lauf neu zu rechnen), ein Hydrat-Mond ist unglaubwürdig; **ohne aktive Phase des Sterns trägt vermutlich der Weg von innen** (neu zu rechnen) |
 
 <a id="licht"></a>
 ## 3. Das Universum
@@ -85,21 +85,21 @@ Neu geschrieben am 11. Dezember 2026, nach den Spielentscheidungen und den Prüf
 
 **Ein normal gebautes System** um den Leuchtkörper (ausgelegt 11. Dezember 2026, blind geprüft, Weltkarte 5.21): Die Planeten liegen weit auseinander und bekommen verschieden viel Licht, von heiß bis eisig – **ihre Vielfalt kommt aus der Temperatur**, dazu aus Stoff, Größe und Geschichte. Weil die ganze Galaxis reich an Xenon ist, kann jeder Felsplanet von Grünhafens Größe Xenonluft haben; was daraus wird, entscheidet der Abstand.
 
-| Abstand | Körper | Kniff |
+| Abstand (in a₀ = Grünhafens Bahnradius, 2,41 Mio km) | Körper | Kniff |
 |---|---|---|
 | 0,4 | **Glutstein**, klein, luftlos, dem Leuchtkörper gebunden | Seen aus Zinn, Gallium und Indium am Sonnenpunkt (800–1 000 K); Blei verdampft dort und liegt als Bleifrost auf der Nachtseite |
 | 0,7 | **heiße Schwester** (Probe) | Grünhafen ohne Meer: das Wasser verdampft und entweicht in 0,25–8 Mio a, übrig bleibt eine trockene Wüste (~350–450 K); ohne Meer treibt die Luft die Drehung auf einen Tag von ~0,5–2 h. **Offen:** Bei ihrer Wärme verliert sie vermutlich auch das Xenon in weniger als 1 Mrd a |
-| 1 | **Grünhafen** mit zwei Monden | ein kleiner Mond innerhalb der Synchronbahn (590–780 km), der fällt – in 0,04–60 Mio a bis zur Roche-Grenze, also jung oder winzig (**offen**); ein größerer bei ~3 000–4 600 km |
+| 1 | **Grünhafen** mit zwei Monden | ein kleiner Mond innerhalb der Synchronbahn (590–780 km), der fällt – in 0,04–60 Mio a bis zur Roche-Grenze, also jung oder winzig (**offen**); ein größerer bei ~3 000–4 600 km (stabil bis ~4 600–5 800 km) |
 | 1,9 | **kalte Schwester** | ~205–255 K: Xenon regnet an Pol und Nachtseite, Seen aus flüssigem Xenon, Wassereis schwimmt darauf; die kalten Stellen halten den Druck bei ~3–5 bar. Sie muss **trocken** sein: schon ~80 m Wasser bänden das ganze Xenon als Hydrat (**offen**) |
 | 2,6 | **Gürtel**, dicht | |
 | 4 (oder 4,5) | **erster Riese**, kalter Mini-Neptun | ein Eismond mit Ozean und Geysiren |
-| 7–8 | **zweiter Riese** (Probe), kalter Mini-Neptun mit Ringen | der ferne Zwerg als sein Mond, mit Xenonschnee |
+| 7–8 | **zweiter Riese** (Probe), kalter Mini-Neptun mit Ringen (nicht Saturn-artig; 5.21 nennt ihn in der Rechentabelle noch so) | der ferne Zwerg als sein Mond, mit Xenonschnee |
 
 - **Probekörper** werden gebaut und im Spiel ausprobiert; ob sie bleiben, entscheidet der Spieler danach.
 - **Riesen sind tiefe Brunnen.** Bei G = 100× behält ein Gasriese die Fluchtgeschwindigkeit seines Vorbilds. Kopien von Saturn oder Jupiter wögen 3–11 % des Leuchtkörpers und störten das System; die Riesen sind darum **kalte Mini-Neptune** (höchstens 0,1 % des Leuchtkörpers, R 1 200–1 500 km, an den Wolken 55–85 m/s², Flucht 11–16 km/s). Auf ihnen landet niemand, und in ihrer Luft zu bremsen hieße Eintritt mit 12–22 km/s. Man kommt hinein mit einer **Zündung tief im Schwerefeld** (~0,1 km/s) und zu den Monden mit Vorbeiflügen. **Offen:** Bei 4 a₀ läge der erste Riese so, dass kalte Schwester und Gürtel in seinen Resonanzen stehen (3:1, 2:1); vorgeschlagen sind 4,5 und 8 a₀.
 - **Luft nur auf großen Körpern.** Kleinere Körper als Grünhafen halten kein Xenon; Stickstoff und Methan hält kein kleiner Körper.
 
-**Reisen** (G0, G1): Ins All geht es **mit dem Ballon**. Die erste haltbare Bahn liegt bei ~80–100 km Höhe, weil die Schwere nach oben stark fällt und die Luft weit hinausreicht. Vom Boden kostet sie eine kleine Rakete ~2,5–3,3 km/s, aus 8 km Höhe ~1,1–1,2 km/s; ein Wasserstoffballon von 17–19 m Durchmesser hebt 2 t dorthin und brennt in der sauerstoffarmen Luft nicht. Ab der Bahn kosten die Monde 0,13–0,26 km/s, die heiße Schwester ~0,6, die kalte ~0,85, der Gürtel ~2,2, die Riesen samt einem Mond 2–3 km/s; Glutstein (~3,5, mit Vorbeiflug an der heißen Schwester 2,8–3,2) ist ein Meisterziel. Heim geht es billig, aber nicht umsonst: Der Eintritt in Grünhafens Luft verlangt einen engen Korridor und einen Hitzeschild – der Stoß in Xenon wird schon bei 2 km/s 7 000–12 000 K heiß und leuchtet. Ein Flug zu den Schwestern dauert 10–22 Tage, zum zweiten Riesen ~110 Tage, Startfenster kommen alle ~4–6 Wochen – darum der Zeitraffer ([Zeit](#zeit)).
+**Reisen** (G0, G1): Ins All geht es **mit dem Ballon**. Die erste haltbare Bahn liegt bei ~80–100 km Höhe, weil die Schwere nach oben stark fällt und die Luft weit hinausreicht. Vom Boden kostet sie eine kleine Rakete ~2,5–3,3 km/s, aus 8 km Höhe ~1,1–1,2 km/s; ein Wasserstoffballon von 17–19 m Durchmesser hebt 2 t dorthin und brennt in der sauerstoffarmen Luft nicht. Ab der Bahn kosten die Monde laut Prüfer 0,13–0,26 km/s (eigene Rechnung 0,35, offen), die heiße Schwester ~0,6, die kalte ~0,85, der Gürtel ~2,2, die Riesen samt einem Mond 2–3 km/s; Glutstein (~3,5, mit Vorbeiflug an der heißen Schwester 2,8–3,2) ist ein Meisterziel. Heim geht es billig, aber nicht umsonst: Der Eintritt in Grünhafens Luft verlangt einen engen Korridor und einen Hitzeschild – der Stoß in Xenon wird schon bei 2 km/s 7 000–12 000 K heiß und leuchtet. Ein Flug zu den Schwestern dauert 10–22 Tage, zum zweiten Riesen ~110 Tage, Startfenster kommen alle ~5–6 Wochen – darum der Zeitraffer ([Zeit](#zeit)).
 
 Die alten Körper (Glutstein, Dünenkamm, Frostkern, Salzlauf, Ringfels, Kiesel) waren für G = 1000× gebaut; ihre Ideen sind in die Liste eingegangen. Die alten Zahlen stehen in [Archiv 2, 13.17–13.24](weltenbau-archiv-2.md#stand).
 
@@ -125,7 +125,7 @@ Die alten Körper (Glutstein, Dünenkamm, Frostkern, Salzlauf, Ringfels, Kiesel)
 ### Drehung und Zeit
 
 - **Eigene Drehung, Tag 4–6 h** (P2, entschieden 11. Dezember 2026). Der leichte Leuchtkörper hebt nur schwache Gezeiten im Gestein; eine Drehung aus der Entstehung überlebt das Planetenalter. **Aber die dichte Luft treibt die Drehung schneller:** Die Tageswärme hebt eine Druckwelle, die den Planeten antreibt, und ohne Gegenhalt läge der Tag nach 300 Mio a bei ~1 h (blind geprüft, Weltkarte 5.20). **Den 4–6-h-Tag hält das Meer**, wenn es flach ist: Seine langsamste Schwingung (~2–3 h) bremst genau so stark, wie die Luft antreibt – ein Gleichgewicht wie bei der Venus. Der Tag ist damit eine Folge der Meeresform. Ob Grünhafen vor- oder rückwärts dreht, ist frei.
-- **Ein Jahr dauert 25 Tage**, also 100–150 Tage Grünhafens. Ob es Jahreszeiten gibt, hängt an der Neigung der Achse (offen).
+- **Ein Jahr dauert 25 Tage**, also 100–150 Tage Grünhafens. Jahreszeiten sind unwahrscheinlich: Die Gezeiten treiben die Achse Richtung 0° oder 180° (5.20).
 - **Zeit:** Die Spielzeit ist die echte Zeit; der Spieler kann sie raffen (Z1).
 
 <a id="leben"></a>
@@ -139,7 +139,7 @@ Was aus dem bisherigen Weltenbau trägt (neu formuliert für Xenon, 10 bar, Tag 
 - **Warmblüter** an Land und im Meer (Frage 60). 10 kPa O₂ reichen mit **Vogellungen** und weiten Atemwegen (B7); die dichte Luft macht das Atmen mühsamer.
 - **Die Bewohner** passen in den Anzug: zwei Beine, zwei Arme, aufrecht. Wer genau im Anzug steckt, ist offen.
 
-**Was nicht mehr gilt:** Minutentage und Minutentakte (der Tag dauert jetzt 4–6 h), „grün ist eine Eisenlinie“ (das Spektrum ist sonnenartig, kein Linienspektrum – welche Farbe Pflanzen haben, ist neu zu fragen, Frage 67), die Inselregel mit alten Flächen, Lithopanspermie durch sanfte Einschläge (Einschläge kommen mit 40–64 km/s).
+**Was nicht mehr gilt:** Minutentage und Minutentakte (der Tag dauert jetzt 4–6 h), „grün ist eine Eisenlinie“ (das Spektrum ist sonnenartig, kein Linienspektrum – welche Farbe Pflanzen haben, ist neu zu fragen, Frage 67), die Inselregel mit alten Flächen, Lithopanspermie durch sanfte Einschläge (mit dem Leuchtkörper neu zu rechnen: die 40–64 km/s galten für den Fusionsstern).
 
 **Neu durch den 4–6-h-Tag:** Tag und Nacht von je 2–3 Stunden – ein schneller Rhythmus, aber kein Minutentakt. Wie sich Pflanzen und Tiere darauf einstellen, ist offen.
 
@@ -154,7 +154,7 @@ Was aus dem bisherigen Weltenbau trägt (neu formuliert für Xenon, 10 bar, Tag 
   - **Metall** über Sonnenöfen und Elektrolyse; Platin und Gold sind häufig, Eisen ist Arbeit.
   - **Kochen, Wärme, Licht** ohne Flamme – in einer warmen Welt ohnehin wenig nötig.
   - **Verbrennen geht nur geschlossen**, mit mitgeführtem Sauerstoff.
-- **Raumfahrt:** Die Bahn kostet 0,79 km/s, aber durch 10 bar Luft. **Raketen tragen ihren Oxidator ohnehin** – Feuerlosigkeit trifft sie nicht. Naheliegend (Vorschlag, nicht entschieden): Sonnenstrom spaltet Wasser in Wasserstoff und Sauerstoff, also genau den Treibstoff einer Rakete. Fluggeräte in der Luft fliegen elektrisch oder mit Federkraft; Ballone tragen mit Sonnenwärme oder leichtem Gas.
+- **Raumfahrt:** Die Kreisbahngeschwindigkeit am Boden ist 0,79 km/s, die erste haltbare Bahn liegt in 80–100 km Höhe; durch 10 bar Luft kostet sie vom Boden 2,5–3,3, ab Ballon 1,1–1,2 km/s. **Raketen tragen ihren Oxidator ohnehin** – Feuerlosigkeit trifft sie nicht. Naheliegend (Vorschlag, nicht entschieden): Sonnenstrom spaltet Wasser in Wasserstoff und Sauerstoff, also genau den Treibstoff einer Rakete. Fluggeräte in der Luft fliegen elektrisch oder mit Federkraft; Ballone tragen mit Sonnenwärme oder leichtem Gas.
 - **Offen:** der genaue Weg vom Handwerk zur Rakete (Frage 69), und was es für eine Kultur heißt, nie ein offenes Feuer gekannt zu haben.
 
 <a id="anfang"></a>
@@ -173,11 +173,11 @@ Die alte Fassung mit den Zahlen von Kopernikus steht in [Archiv 2, 13.9](weltenb
 <a id="fragen-welt"></a>
 ## 10. Offene Fragen zur Welt
 
-Die Nummern laufen weiter; beantwortete und überholte Fragen 1–63 stehen in [Archiv 2, Abschnitt 12](weltenbau-archiv-2.md#fragen-welt). Die Fragen zum Spiel stehen in [plan.md](plan.md#fragen).
+Die Nummern laufen weiter; beantwortete und überholte Fragen 1–62 stehen in [Archiv 2, Abschnitt 12](weltenbau-archiv-2.md#fragen-welt). Die Fragen zum Spiel stehen in [plan.md](plan.md#fragen).
 
 | # | Frage | Stand | Karte |
 |---|---|---|---|
-| 63 | Woher kommen die schweren Elemente – ist die r-Prozess-Galaxis die Setzung? | offen; trägt Xenon, Platinmetalle, U+Th | U3 |
+| 63 | (In der Weltkarte 5.11/5.15/5.16 hieß „Frage 63“ noch „Woher kommen 10 bar Radon?“ – das ist jetzt Frage 65.) Woher kommen die schweren Elemente – ist die r-Prozess-Galaxis die Setzung? | offen; trägt Xenon, Platinmetalle, U+Th | U3 |
 | 64 | Wie sieht das System um den Leuchtkörper aus: welche Körper, wo, welche Monde, welcher Kniff je Körper? | **entschieden 11. Dezember 2026** ([5](#system)): sieben Körper samt Gürtel, heiße Schwester und zweiter Riese als Probe; Ballonstart. blind geprüft (Weltkarte 5.21); offen: Lage der Riesen, kleiner Mond, Wasser der kalten Schwester, Luft der heißen Schwester | F7, G0, G1 |
 | 65 | Wie kommen 10 bar Xenon nach Grünhafen – trägt jetzt der Weg von innen? | offen, Rang 2 | F10 |
 | 70 | Wie alt ist die dichte Luft, nachdem Xenon und Stern sie nicht mehr begrenzen? | neu zu entscheiden | A1 |
