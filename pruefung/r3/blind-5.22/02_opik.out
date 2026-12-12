@@ -1,0 +1,48 @@
+
+== A1 ejecta hot sister 0.7 (Pareto 1.5, vmax 4.0vesc): N=200000, crossing fraction 0.261
+  v_inf km/s (impact-weighted 5,25,50,75,95%): [0.67 0.89 1.33 2.14 3.49]
+  v_imp km/s: [1.3  1.43 1.74 2.41 3.67]   v_imp/vesc median 1.56
+  v_imp unweighted among crossers: [1.58 2.28 3.17 4.29 5.59]
+  mean P_hit per crossing body per yr 2.11e-07 (median 3.79e-08); focusing mean 1.99
+
+== A2 ejecta cold sister 1.9 (Pareto 1.5, vmax 4.0vesc): N=200000, crossing fraction 0.163
+  v_inf km/s (impact-weighted 5,25,50,75,95%): [1.15 1.75 2.85 4.36 7.45]
+  v_imp km/s: [1.6  2.07 3.06 4.5  7.53]   v_imp/vesc median 2.75
+  v_imp unweighted among crossers: [2.11 3.27 4.65 6.49 8.29]
+  mean P_hit per crossing body per yr 4.94e-08 (median 1.19e-08); focusing mean 1.28
+
+== A3 ejecta Glutstein 0.4 (Pareto 1.5, vmax 4.0vesc): N=200000, crossing fraction 0.071
+  v_inf km/s (impact-weighted 5,25,50,75,95%): [1.75 2.25 3.06 4.15 5.96]
+  v_imp km/s: [2.08 2.51 3.26 4.3  6.06]   v_imp/vesc median 2.92
+  v_imp unweighted among crossers: [2.6  3.6  4.75 5.99 7.09]
+  mean P_hit per crossing body per yr 1.44e-07 (median 3.23e-08); focusing mean 1.17
+
+== B1 belt pumped e<=0.7 i~Ray0.10: N=200000, crossing fraction 0.457
+  v_inf km/s (impact-weighted 5,25,50,75,95%): [1.86 2.26 2.81 3.53 4.36]
+  v_imp km/s: [2.17 2.52 3.02 3.7  4.5 ]   v_imp/vesc median 2.71
+  v_imp unweighted among crossers: [2.45 2.94 3.44 4.   4.64]
+  mean P_hit per crossing body per yr 1.85e-08 (median 1.12e-08); focusing mean 1.18
+
+== B2 belt pumped e to 0.9 i~Ray0.2: N=200000, crossing fraction 0.730
+  v_inf km/s (impact-weighted 5,25,50,75,95%): [2.13 3.24 4.63 6.14 7.46]
+  v_imp km/s: [2.41 3.43 4.77 6.24 7.55]   v_imp/vesc median 4.27
+  v_imp unweighted among crossers: [3.08 4.33 5.51 6.67 7.69]
+  mean P_hit per crossing body per yr 6.98e-09 (median 4.42e-09); focusing mean 1.09
+
+== C1 scattered Jupiter-family-like i Ray0.15: N=200000, crossing fraction 1.000
+  v_inf km/s (impact-weighted 5,25,50,75,95%): [1.76 2.69 3.66 4.73 5.81]
+  v_imp km/s: [2.08 2.91 3.83 4.86 5.92]   v_imp/vesc median 3.43
+  v_imp unweighted among crossers: [2.86 3.82 4.71 5.55 6.42]
+  mean P_hit per crossing body per yr 7.64e-09 (median 4.05e-09); focusing mean 1.14
+
+== C2 same, i Ray0.3: N=200000, crossing fraction 1.000
+  v_inf km/s (impact-weighted 5,25,50,75,95%): [2.03 3.18 4.25 5.25 6.46]
+  v_imp km/s: [2.31 3.37 4.39 5.37 6.55]   v_imp/vesc median 3.93
+  v_imp unweighted among crossers: [3.3  4.5  5.42 6.25 7.36]
+  mean P_hit per crossing body per yr 4.36e-09 (median 2.37e-09); focusing mean 1.11
+
+== D1 long-period isotropic: N=200000, crossing fraction 1.000
+  v_inf km/s (impact-weighted 5,25,50,75,95%): [ 5.92 10.39 13.78 15.56 16.56]
+  v_imp km/s: [ 6.03 10.45 13.83 15.6  16.6 ]   v_imp/vesc median 12.39
+  v_imp unweighted among crossers: [ 6.79  9.72 12.16 14.2  15.8 ]
+  mean P_hit per crossing body per yr 9.82e-12 (median 7.80e-13); focusing mean 1.01

@@ -1,0 +1,18 @@
+solarer Xe-Massenanteil 1.68e-08; Xe/O (Zahl) 3.55e-07; Xe/H2O-Eis massenmaessig falls alles O in H2O: 2.59e-06
+Xe/Gestein solar (alles Xe im Gestein, Obergrenze) 4.8e-06; Xe/(Gestein+Eis) 1.1e-06
+Bedarf Xe/Planetenmasse 8.43e-04 -> 175x solar/Gestein, 736x solar/(Gestein+Eis)
+Chondrit Xe 1e-10 cm3STP/g -> Massenanteil 5.9e-13; noetige Masse fuer 5e15 kg: 8.5e+27 kg = 1.4e+09 Grünhafen-Massen
+Chondrit Xe 1e-09 cm3STP/g -> Massenanteil 5.9e-12; noetige Masse fuer 5e15 kg: 8.5e+26 kg = 1.4e+08 Grünhafen-Massen
+Chondrit Xe 1e-08 cm3STP/g -> Massenanteil 5.9e-11; noetige Masse fuer 5e15 kg: 8.5e+25 kg = 1.4e+07 Grünhafen-Massen
+
+Lieferbare Masse M_lief = M_quelle * f_zu_Kreuzern * P_Treffer (Spannen)
+ Guertel (1e19..1e21 kg), f_Kreuzer 0.2-0.5 (N-Koerper 23% ausgeworfen/1e5a), P_Treffer(Lebenszeit) 3e-5..3e-4
+   M_lief = 6.0e+13 .. 1.5e+17 kg -> noetiger Xe-Massenanteil 3.3e-02 .. 8.3e+01
+ Eisguertel (1e20..1e22 kg), f_innen 1e-3..3e-2, P_Treffer 1e-5..1e-3 (Gesamtweg: N-Koerper 4 Durchgaenge/800)
+   M_lief = 1.0e+12 .. 3.0e+17 kg -> noetiger Xe-Massenanteil 1.7e-02 .. 5.0e+03
+ Auswurf Schwestern (Auswurfmasse 1e15..1e17 kg), P_Treffer 1e-3..1e-2
+   M_lief = 1.0e+12 .. 1.0e+15 kg -> noetiger Xe-Massenanteil 5.0e+00 .. 5.0e+03
+Xe-Clathrat Xe*5.75H2O Xe-Massenanteil 0.559199318568995 ; reines Xe-Eis 1.0
+Bondi-Radius H2-Huelle 300K [m] 27483.902777777777 < R = 63500.0
+geloest im Ozean bei 10 bar: 5.6 g/L -> 5.01e+11 kg (Ozean 9e16 kg ~ 9e13 m3)
+Ozeanmasse/Planetenmasse 0.01517706576728499 (Erde 2.3e-4)

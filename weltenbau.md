@@ -59,7 +59,7 @@ Neu geschrieben am 11. Dezember 2026, nach den Spielentscheidungen und den Prüf
 | **G = 100×** | Grundsetzung | ein kleiner, schneller Kosmos mit Erdschwere | alles folgt daraus |
 | **Der Stern ist ein Leuchtkörper** (F4, F6): 2,96 Erdmassen, weit unter jedem Fusionsstern, ohne Korona | **Anomalie** (11. Dezember 2026) | Ein Fusionsstern ließe Grünhafen mit 40–46 km/s laufen – Reisen zwischen Planeten kosteten mehrere km/s. Und seine Korona bliese die Xenonluft in Jahrtausenden bis wenigen Mio a fort (Weltkarte 5.19, 5.20) | Woher er ~0,3 % seiner Ruheenergie je Mrd a umsetzt, ist ein Rätsel – ein Forschungsziel im Spiel. Die zuerst gewählte Dehnung „schwache Korona“ ist darin aufgegangen |
 | **Galaxis mit ~10⁵× r-Prozess** (U3), mit überhöhtem Xenon-Gipfel | offene Setzung | Sie liefert Xenon, Platinmetalle und Uran/Thorium | noch nicht entschieden; ohne sie gibt es kein Xenon in dieser Menge |
-| **Ankunft des Xenons** (F10) | offen | 10 bar Xenon müssen irgendwie nach Grünhafen | Einschläge sind beim Leuchtkörper nicht mehr zu schnell (meist 1–6-fache Fluchtgeschwindigkeit, Weltkarte 5.22; ob sie liefern oder abtragen, ist ungerechnet), ein Hydrat-Mond ist unglaubwürdig; **ohne aktive Phase des Sterns trägt vermutlich der Weg von innen** (neu zu rechnen) |
+| **Ankunft des Xenons** (F10) | offen | 10 bar Xenon müssen irgendwie nach Grünhafen | Einschläge sind beim Leuchtkörper nicht mehr zu schnell (meist 1,3–4,5-fache Fluchtgeschwindigkeit, Weltkarte 5.22 blind bestätigt), aber **die Menge fehlt**: 5·10¹⁵ kg Xenon sind ~175 × das Xenon von solarem Gestein, Lieferung bräuchte Körper mit ≳ 2 % Xenon; ein Hydrat-Mond ist als Herkunft erfunden; **Xenon ist eine Setzung der Herkunft** (natives Xenon in der Entstehung oder ein einzelner Xenon-Körper), keine Rechnung – Entscheidung des Spielers |
 
 <a id="licht"></a>
 ## 3. Das Universum
@@ -179,7 +179,7 @@ Die Nummern laufen weiter; beantwortete und überholte Fragen 1–62 stehen in [
 |---|---|---|---|
 | 63 | (In der Weltkarte 5.11/5.15/5.16 hieß „Frage 63“ noch „Woher kommen 10 bar Radon?“ – das ist jetzt Frage 65.) Woher kommen die schweren Elemente – ist die r-Prozess-Galaxis die Setzung? | offen; trägt Xenon, Platinmetalle, U+Th | U3 |
 | 64 | Wie sieht das System um den Leuchtkörper aus: welche Körper, wo, welche Monde, welcher Kniff je Körper? | **entschieden 11. Dezember 2026** ([5](#system)): sieben Körper samt Gürtel, heiße Schwester und zweiter Riese als Probe; Ballonstart. blind geprüft (Weltkarte 5.21); offen: Lage der Riesen, kleiner Mond, Wasser der kalten Schwester, Luft der heißen Schwester | F7, G0, G1 |
-| 65 | Wie kommen 10 bar Xenon nach Grünhafen – trägt jetzt der Weg von innen? | offen, Rang 2 | F10 |
+| 65 | Wie kommen 10 bar Xenon nach Grünhafen? | Rechnung ist am Ende (5.22 blind): Einschläge sind nicht zu schnell, aber 175 × zu viel Xenon für solares Gestein. **Entscheidung des Spielers:** natives Xenon (Entstehung aus Xenon-reichem Material, ≥ 200 × solar), ein einzelner Xenon-Hydrat-Körper von 9–15 km Radius, oder anderes | F10 |
 | 70 | Wie alt ist die dichte Luft, nachdem Xenon und Stern sie nicht mehr begrenzen? | neu zu entscheiden | A1 |
 | 66 | Reichen ≤ 300 Mio a für Aliens mit Kultur – und woher kommt Stickstoff? | offen, Rang 3 | B9 |
 | 67 | Welche Farbe haben die Pflanzen unter einem sonnenartigen Stern in 10 bar Xenon? | offen | B4 |

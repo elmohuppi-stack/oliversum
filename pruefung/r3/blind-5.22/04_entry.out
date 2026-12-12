@@ -1,0 +1,61 @@
+Eintritt 1,4 km/s, 45 Grad, Xe 10 bar (isotherm H=2 km), Ch=0.03 (Spanne 0.01-0.1 -> E,abl linear)
+Stoff                    D v_Boden m/s Zerbr.[km] q_max MW/m2  E MJ/m2  abl mm Haut mm pmax MPa
+Stein                 0.01        29.4          -         0.1     0.59    0.07    0.03     0.01
+Stein                 0.10        29.7          -         0.7     5.89    0.65    0.03     0.05
+Stein                 1.00        30.0          -         7.2    58.92    6.55    3.68     0.51
+Stein                 3.00        48.0          -        21.5   176.76   19.64    4.33     1.53
+Stein                10.00        87.7        6.1        59.5   193.17   21.46    3.30     3.37
+Stein                30.00       151.9        7.2        58.5   199.66   22.18    3.52     3.01
+Stein               100.00       277.4        7.9        88.4   402.06   44.67    4.11     4.86
+Stein               300.00       480.4        8.5       238.2  1221.27  135.70    4.66    13.85
+Stein              1000.00      1088.1        9.1      1011.2  3560.10  395.57    3.97    60.45
+Eisen                 0.01        28.9          -         0.2     1.53    0.20    0.10     0.01
+Eisen                 0.10        29.2          -         1.9    15.32    1.96    8.15     0.13
+Eisen                 1.00        44.7          -        18.6   153.19   19.64   13.45     1.33
+Eisen                 3.00        77.5          -        55.8   459.58   58.92   15.44     3.98
+Eisen                10.00       346.3          -       186.0  1438.18  184.38   14.03    13.27
+Eisen                30.00       882.0          -       557.9  2768.85  354.98   12.85    39.66
+Eisen               100.00      1218.6          -      1381.5  3705.39  475.05   12.55    75.47
+Eisen               300.00      1336.7          -      1819.8  4052.87  519.60   12.47    90.72
+Eisen              1000.00      1414.4          -      2004.2  4184.88  536.52   12.45    96.76
+Eis(fest)             0.01        29.2          -         0.0     0.18    0.06    0.03     0.00
+Eis(fest)             0.10        29.5          -         0.2     1.81    0.58    0.03     0.02
+Eis(fest)             1.00        29.8          -         2.2    18.07    5.78    3.02     0.16
+Eis(fest)             3.00        29.6          -         6.6    54.21   17.33    3.97     0.47
+Eis(fest)            10.00        48.6        9.6        12.9    38.86   12.42    2.89     0.68
+Eis(fest)            30.00        84.1       10.5        12.9    47.63   15.23    3.17     0.67
+Eis(fest)           100.00       153.6       11.1        22.8   109.34   34.96    3.85     1.27
+Eis(fest)           300.00       266.1       11.7        67.9   354.62  113.37    4.49     3.98
+Eis(fest)          1000.00       485.7       12.3       302.6  1663.44  531.79    4.95    18.23
+Kometeneis(por.)      0.01        29.2          -         0.0     0.10    0.06    0.02     0.00
+Kometeneis(por.)      0.10        29.5          -         0.1     0.98    0.58    0.02     0.01
+Kometeneis(por.)      1.00        27.0       14.1         1.0     3.32    1.96    0.27     0.06
+Kometeneis(por.)      3.00        28.8       15.3         1.0     2.98    1.75    0.02     0.05
+Kometeneis(por.)     10.00        35.8       16.0         1.0     4.87    2.86    0.34     0.05
+Kometeneis(por.)     30.00        62.0       16.5         2.0    11.83    6.96    1.21     0.11
+Kometeneis(por.)    100.00       113.2       17.2         7.3    41.93   24.67    1.73     0.42
+Kometeneis(por.)    300.00       196.1       17.7        30.0   165.00   97.06    2.08     1.79
+Kometeneis(por.)   1000.00       358.1       18.3       153.1   857.43  504.37    2.45     9.29
+
+Analytik ohne Zerbrechen: v_end/v0=exp(-Cd*S/(sin*(8/3)*r*rho_m)... (Kugel)
+Stein              v_end=0.5 v0 ab D>    73.5 m (Einfall 90 Grad)
+Stein              v_end=0.5 v0 ab D>   104.0 m (Einfall 45 Grad)
+Stein              v_end=0.1 v0 ab D>    22.1 m (Einfall 90 Grad)
+Stein              v_end=0.1 v0 ab D>    31.3 m (Einfall 45 Grad)
+Eisen              v_end=0.5 v0 ab D>    28.3 m (Einfall 90 Grad)
+Eisen              v_end=0.5 v0 ab D>    40.0 m (Einfall 45 Grad)
+Eisen              v_end=0.1 v0 ab D>     8.5 m (Einfall 90 Grad)
+Eisen              v_end=0.1 v0 ab D>    12.0 m (Einfall 45 Grad)
+Eis(fest)          v_end=0.5 v0 ab D>   239.8 m (Einfall 90 Grad)
+Eis(fest)          v_end=0.5 v0 ab D>   339.1 m (Einfall 45 Grad)
+Eis(fest)          v_end=0.1 v0 ab D>    72.2 m (Einfall 90 Grad)
+Eis(fest)          v_end=0.1 v0 ab D>   102.1 m (Einfall 45 Grad)
+Kometeneis(por.)   v_end=0.5 v0 ab D>   441.2 m (Einfall 90 Grad)
+Kometeneis(por.)   v_end=0.5 v0 ab D>   623.9 m (Einfall 45 Grad)
+Kometeneis(por.)   v_end=0.1 v0 ab D>   132.8 m (Einfall 90 Grad)
+Kometeneis(por.)   v_end=0.1 v0 ab D>   187.8 m (Einfall 45 Grad)
+terminal v m/s D= 0.01 {'Stein': np.float64(2.8), 'Eisen': np.float64(4.5), 'Eis(fest)': np.float64(1.5), 'Kometeneis(por.)': np.float64(1.1)}
+terminal v m/s D= 0.1 {'Stein': np.float64(8.8), 'Eisen': np.float64(14.1), 'Eis(fest)': np.float64(4.9), 'Kometeneis(por.)': np.float64(3.6)}
+terminal v m/s D= 1 {'Stein': np.float64(27.7), 'Eisen': np.float64(44.7), 'Eis(fest)': np.float64(15.4), 'Kometeneis(por.)': np.float64(11.3)}
+terminal v m/s D= 10 {'Stein': np.float64(87.7), 'Eisen': np.float64(141.4), 'Eis(fest)': np.float64(48.6), 'Kometeneis(por.)': np.float64(35.8)}
+T_stag K at 1.4 km/s 6500.777005685407 post-shock T (strong shock) K 5795.763255089893

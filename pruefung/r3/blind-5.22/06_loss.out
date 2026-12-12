@@ -1,0 +1,45 @@
+Atmosphaere 5.17e+15 kg; Kappe ueber Tangentialebene 8.15e+13 kg (0.016); Bindungsenergie/kg 0.62 MJ/kg; Energie Kappe 5.07e+19 J, ganze Atm 3.22e+21 J
+
+Energiegrenze: Projektilmasse m, die die Kappe (k=1) bei Wirkungsgrad eta ausblaest; Radius Stein 3000; r/H
+ v km/s v/vesc KE MJ/kg | m_lost/m (eta=0.03 / 0.3)   | r[km] fuer Kappe eta=0.03 / 0.3 | r/H
+    1.3   1.16     0.84 |    0.04 /    0.41        |   5.42 /   2.52          | 2.71 / 1.26
+    1.5   1.34     1.12 |    0.05 /    0.54        |   4.93 /   2.29          | 2.46 / 1.14
+    2.0   1.79     2.00 |    0.10 /    0.96        |   4.07 /   1.89          | 2.03 / 0.94
+    3.0   2.69     4.50 |    0.22 /    2.17        |   3.10 /   1.44          | 1.55 / 0.72
+    5.0   4.48    12.50 |    0.60 /    6.02        |   2.21 /   1.02          | 1.10 / 0.51
+   10.0   8.96    50.00 |    2.41 /   24.09        |   1.39 /   0.65          | 0.70 / 0.32
+   15.0  13.44   112.50 |    5.42 /   54.20        |   1.06 /   0.49          | 0.53 / 0.25
+
+Shuvalov-Skalierung (D/H)^3[(v/vesc)^2-1]: D/H fuer Wert 1 (Groessenordnung des Beginns spuerbaren Verlusts):
+  v= 1.3 km/s: D/H = 1.41 -> D = 2.82 km
+  v= 1.5 km/s: D/H = 1.07 -> D = 2.15 km
+  v= 2.0 km/s: D/H = 0.77 -> D = 1.54 km
+  v= 3.0 km/s: D/H = 0.54 -> D = 1.09 km
+  v= 5.0 km/s: D/H = 0.37 -> D = 0.75 km
+  v=10.0 km/s: D/H = 0.23 -> D = 0.47 km
+  v=15.0 km/s: D/H = 0.18 -> D = 0.35 km
+
+Bilanz ueber 1 Mrd a (nur Stein, Verteilung b=2,5, D 10 m-20 km, Bremsgrenze 100 m; Sattigung Kappe je Einschlag; ohne Wiederauffuellung): Verlust/Lieferung
+M_imp=1e+15 kg v=1.5: Verlust Xe-Luft (eta .01/.1) 1.6e+13/1.1e+14 kg; Lieferung bei Xe-Anteil 1e-6: 1.0e+09 kg; Einschlaege >100m: 9.4e+03
+M_imp=1e+15 kg v=2.5: Verlust Xe-Luft (eta .01/.1) 3.9e+13/2.6e+14 kg; Lieferung bei Xe-Anteil 1e-6: 1.0e+09 kg; Einschlaege >100m: 9.4e+03
+M_imp=1e+15 kg v=4.0: Verlust Xe-Luft (eta .01/.1) 8.5e+13/5.6e+14 kg; Lieferung bei Xe-Anteil 1e-6: 1.0e+09 kg; Einschlaege >100m: 9.4e+03
+M_imp=1e+15 kg v=7.0: Verlust Xe-Luft (eta .01/.1) 2.1e+14/1.4e+15 kg; Lieferung bei Xe-Anteil 1e-6: 1.0e+09 kg; Einschlaege >100m: 9.4e+03
+M_imp=1e+16 kg v=1.5: Verlust Xe-Luft (eta .01/.1) 1.6e+14/1.1e+15 kg; Lieferung bei Xe-Anteil 1e-6: 1.0e+10 kg; Einschlaege >100m: 9.4e+04
+M_imp=1e+16 kg v=2.5: Verlust Xe-Luft (eta .01/.1) 3.9e+14/2.6e+15 kg; Lieferung bei Xe-Anteil 1e-6: 1.0e+10 kg; Einschlaege >100m: 9.4e+04
+M_imp=1e+16 kg v=4.0: Verlust Xe-Luft (eta .01/.1) 8.5e+14/5.6e+15 kg; Lieferung bei Xe-Anteil 1e-6: 1.0e+10 kg; Einschlaege >100m: 9.4e+04
+M_imp=1e+16 kg v=7.0: Verlust Xe-Luft (eta .01/.1) 2.1e+15/1.4e+16 kg; Lieferung bei Xe-Anteil 1e-6: 1.0e+10 kg; Einschlaege >100m: 9.4e+04
+M_imp=1e+17 kg v=1.5: Verlust Xe-Luft (eta .01/.1) 1.6e+15/1.1e+16 kg; Lieferung bei Xe-Anteil 1e-6: 1.0e+11 kg; Einschlaege >100m: 9.4e+05
+M_imp=1e+17 kg v=2.5: Verlust Xe-Luft (eta .01/.1) 3.9e+15/2.6e+16 kg; Lieferung bei Xe-Anteil 1e-6: 1.0e+11 kg; Einschlaege >100m: 9.4e+05
+M_imp=1e+17 kg v=4.0: Verlust Xe-Luft (eta .01/.1) 8.5e+15/5.6e+16 kg; Lieferung bei Xe-Anteil 1e-6: 1.0e+11 kg; Einschlaege >100m: 9.4e+05
+M_imp=1e+17 kg v=7.0: Verlust Xe-Luft (eta .01/.1) 2.1e+16/1.4e+17 kg; Lieferung bei Xe-Anteil 1e-6: 1.0e+11 kg; Einschlaege >100m: 9.4e+05
+M_imp=1e+18 kg v=1.5: Verlust Xe-Luft (eta .01/.1) 1.6e+16/1.1e+17 kg; Lieferung bei Xe-Anteil 1e-6: 1.0e+12 kg; Einschlaege >100m: 9.4e+06
+M_imp=1e+18 kg v=2.5: Verlust Xe-Luft (eta .01/.1) 3.9e+16/2.6e+17 kg; Lieferung bei Xe-Anteil 1e-6: 1.0e+12 kg; Einschlaege >100m: 9.4e+06
+M_imp=1e+18 kg v=4.0: Verlust Xe-Luft (eta .01/.1) 8.5e+16/5.6e+17 kg; Lieferung bei Xe-Anteil 1e-6: 1.0e+12 kg; Einschlaege >100m: 9.4e+06
+M_imp=1e+18 kg v=7.0: Verlust Xe-Luft (eta .01/.1) 2.1e+17/1.4e+18 kg; Lieferung bei Xe-Anteil 1e-6: 1.0e+12 kg; Einschlaege >100m: 9.4e+06
+
+Noetiger Xe-Massenanteil des Projektils fuer netto-Null (Lieferung=Verlust) = Verlust/Masse:
+  v=1.5 km/s: m_lost/m (eta .01..0.3) = 0.018 .. 0.54  (ohne Kappensaettigung, nur wenn m<=Kappe)
+  v=2.5 km/s: m_lost/m (eta .01..0.3) = 0.050 .. 1.51  (ohne Kappensaettigung, nur wenn m<=Kappe)
+  v=4 km/s: m_lost/m (eta .01..0.3) = 0.128 .. 3.85  (ohne Kappensaettigung, nur wenn m<=Kappe)
+  v=7 km/s: m_lost/m (eta .01..0.3) = 0.393 .. 11.80  (ohne Kappensaettigung, nur wenn m<=Kappe)
+  v=14 km/s: m_lost/m (eta .01..0.3) = 1.574 .. 47.21  (ohne Kappensaettigung, nur wenn m<=Kappe)

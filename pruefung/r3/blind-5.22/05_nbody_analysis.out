@@ -1,0 +1,27 @@
+
+mode 0: Guertel a 2,0-3,0, e 0.02-0.12, i<0.1: N=800; ausgeworfen(>150a0) 183, nach innen(<0.3a0) 15
+  erfasste Durchgaenge <2 R_H: 761; auf Nachweis korrigiert ~ 3423 (4.28 je Teilchen in der Laufzeit)
+  v_rel (korr. gewichtet) m/s 5/25/50/75/95%: [1718. 1975. 2494. 3366. 5017.]
+  v_Aufschlag km/s: [2.05 2.27 2.73 3.55 5.14]; Median/vesc 2.45
+  daraus Treffer auf Gruenhafen je Teilchen in der Laufzeit ~ 3.61e-05 (Durchgaenge mit Wiederholung/Kobahn-Teilchen enthalten)
+
+mode 1: Auswurf heisse Schwester (0,7): N=800; ausgeworfen(>150a0) 130, nach innen(<0.3a0) 236
+  erfasste Durchgaenge <2 R_H: 30553; auf Nachweis korrigiert ~ 105168 (131.46 je Teilchen in der Laufzeit)
+  v_rel (korr. gewichtet) m/s 5/25/50/75/95%: [ 957. 1593. 2228. 3005. 4182.]
+  v_Aufschlag km/s: [1.47 1.95 2.49 3.21 4.33]; Median/vesc 2.23
+  daraus Treffer auf Gruenhafen je Teilchen in der Laufzeit ~ 1.31e-03 (Durchgaenge mit Wiederholung/Kobahn-Teilchen enthalten)
+
+mode 2: Auswurf kalte Schwester (1,9): N=800; ausgeworfen(>150a0) 336, nach innen(<0.3a0) 55
+  erfasste Durchgaenge <2 R_H: 5377; auf Nachweis korrigiert ~ 20687 (25.86 je Teilchen in der Laufzeit)
+  v_rel (korr. gewichtet) m/s 5/25/50/75/95%: [1079. 1741. 2533. 3366. 4881.]
+  v_Aufschlag km/s: [1.55 2.07 2.77 3.55 5.01]; Median/vesc 2.48
+  daraus Treffer auf Gruenhafen je Teilchen in der Laufzeit ~ 2.42e-04 (Durchgaenge mit Wiederholung/Kobahn-Teilchen enthalten)
+
+mode 3: gestreut a 3-12, q 0.8-3.5: N=800; ausgeworfen(>150a0) 759, nach innen(<0.3a0) 32
+  Durchgaenge (erfasst): 4
+
+mode 4: Test a=1,6 e=0,5 (Oepik-Validierung): N=1600; ausgeworfen(>150a0) 1, nach innen(<0.3a0) 0
+  erfasste Durchgaenge <2 R_H: 1408; auf Nachweis korrigiert ~ 7765 (4.85 je Teilchen in der Laufzeit)
+  v_rel (korr. gewichtet) m/s 5/25/50/75/95%: [2961. 3046. 3091. 3136. 3196.]
+  v_Aufschlag km/s: [3.16 3.24 3.29 3.33 3.39]; Median/vesc 2.94
+  daraus Treffer auf Gruenhafen je Teilchen in der Laufzeit ~ 3.81e-05 (Durchgaenge mit Wiederholung/Kobahn-Teilchen enthalten)
