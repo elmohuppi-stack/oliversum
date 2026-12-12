@@ -54,6 +54,16 @@ export const ASTRONAUT = {
   com: 0.95,
   /** contact spheres: feet, body, head (height of the centre over the feet, radius), m */
   spheres: [{ y: 0.15, r: 0.15 }, { y: 0.9, r: 0.28 }, { y: 1.55, r: 0.22 }],
+  /**
+   * what sticks out of that line and touches the ground only when he lies or tumbles (x to his left, y up,
+   * z forward, from the feet, m). Three spheres in a row are a cylinder: he rolls like a wheel for ever, so
+   * rolling needed its own damping. These make him lumpy, and the rolling dies out of the bumps.
+   */
+  limbs: [
+    // eight lumps spiralling up his body (arms, knees, shoulders), 0.38 m off the axis
+    ...Array.from({ length: 8 }, (_, k) => ({ x: Math.cos(k * 2.4) * 0.38, y: 0.35 + (1.2 * k) / 7, z: Math.sin(k * 2.4) * 0.38, r: 0.13 })),
+    { x: 0, y: 1.1, z: -0.32, r: 0.2 }, // the jetpack on his back
+  ] as { x: number; y: number; z: number; r: number }[],
   /** lands on his feet when he tilts less than this (rad) and comes down slower than fallSpeed (m/s) */
   maxTilt: 0.6,
   fallSpeed: 8,
@@ -68,14 +78,11 @@ export const ASTRONAUT = {
   bounce: 0.15,
   friction: 0.7,
   /**
-   * lying on the ground, rolling and sliding die out by two things: arms and legs dragging (a constant
-   * braking of rollFric × g, like dry friction, so it grows with gravity and a steep slope still speeds him
-   * up as it does a Kerbal) and a little viscous damping, 1/s. His spheres in a row would roll like a wheel
-   * for ever, arms and legs do not. (Before 0.6.70 a viscous damping of 2/s alone capped the roll at
-   * g·sin(slope)/2, ~2 m/s on a slope of 25° at g = 9.8, and ~0.1 m/s on a small body.)
+   * lying on the ground, a little viscous damping, 1/s (arms and legs flailing, the air): the rolling dies
+   * out of the bumps of his shape, not out of this (see limbs; before 0.6.70 it was 2/s, which held him at
+   * about 2 m/s on any slope, and his three spheres in a row rolled like a wheel)
    */
-  rollFric: 0.3,
-  rollDamp: 0.5,
+  rollDamp: 0.3,
   /** getting up needs him slower than this over what he lies on, m/s, and a spin under this, rad/s */
   riseSpeed: 1,
   riseSpin: 1.6,
@@ -550,8 +557,10 @@ function tumble(a: Astronaut, inp: FootInput, p: PlanetDef, dt: number, ev: Foot
   bind(a);
   let feetOnly = true, touched = false, worst = 0, feetSolid: Solid | null = null, nTouch = 0;
   let lyingOn = null as Solid | null;
-  ASTRONAUT.spheres.forEach((sp, i) => {
-    c.set(0, sp.y - ASTRONAUT.com, 0).applyQuaternion(a.rot).add(com);
+  // the lumps count only while he lies or tumbles: in a jump or a drift they would only be in the way
+  const all: { x?: number; y: number; z?: number; r: number }[] = a.pose === 'down' ? [...ASTRONAUT.spheres, ...ASTRONAUT.limbs] : ASTRONAUT.spheres;
+  all.forEach((sp, i) => {
+    c.set(sp.x ?? 0, sp.y - ASTRONAUT.com, sp.z ?? 0).applyQuaternion(a.rot).add(com);
     if (!p.star) {
       dirV.copy(c).normalize();
       const pen = groundRadius(p, dirV) + sp.r - c.length();
@@ -595,21 +604,12 @@ function tumble(a: Astronaut, inp: FootInput, p: PlanetDef, dt: number, ev: Foot
   if (a.pose === 'down') {
     // arms and legs catch on the ground: the roll and the sliding die out (relative to what he lies on)
     const k = Math.exp(-ASTRONAUT.rollDamp * dt);
-    const brake = ASTRONAUT.rollFric * g.length() * dt;
     a.spin.multiplyScalar(k);
     supportVel(a, supVel);
     rel.copy(a.vel).sub(supVel);
     const vUp = rel.dot(up);
     rel.addScaledVector(up, -vUp);
-    const vt0 = rel.length();
-    // on his head or hands he topples over: gravity alone would take a long time from a balance
-    const bodyUp = tmp.set(0, 1, 0).applyQuaternion(a.rot);
-    if (bodyUp.dot(up) < -0.7) {
-      axis.crossVectors(bodyUp, up);
-      if (axis.lengthSq() < 1e-6) axis.set(1, 0, 0).applyQuaternion(a.rot);
-      a.spin.addScaledVector(axis.normalize(), 6 * dt);
-    }
-    rel.multiplyScalar((1 - k) + (vt0 > 1e-9 ? Math.min(vt0, brake) / vt0 * k : 0));
+    rel.multiplyScalar(1 - k);
     a.vel.sub(rel);
     // ... and they soak up the bounce: a spinning body would else throw itself up off the ground
     if (vUp > ASTRONAUT.tumbleBounce) a.vel.addScaledVector(up, ASTRONAUT.tumbleBounce - vUp);
