@@ -68,10 +68,17 @@ export const ASTRONAUT = {
   bounce: 0.15,
   friction: 0.7,
   /**
-   * lying on the ground, how fast rolling and sliding die out, 1/s: his spheres in a row would roll
-   * like a wheel for ever, arms and legs do not (a roll of 4 m/s is down to a walk in about a second)
+   * lying on the ground, rolling and sliding die out by two things: arms and legs dragging (a constant
+   * braking of rollFric × g, like dry friction, so it grows with gravity and a steep slope still speeds him
+   * up as it does a Kerbal) and a little viscous damping, 1/s. His spheres in a row would roll like a wheel
+   * for ever, arms and legs do not. (Before 0.6.70 a viscous damping of 2/s alone capped the roll at
+   * g·sin(slope)/2, ~2 m/s on a slope of 25° at g = 9.8, and ~0.1 m/s on a small body.)
    */
-  rollDamp: 2,
+  rollFric: 0.3,
+  rollDamp: 0.5,
+  /** getting up needs him slower than this over what he lies on, m/s, and a spin under this, rad/s */
+  riseSpeed: 1,
+  riseSpin: 1.6,
   /** lying, the fastest he bounces up off the ground, m/s */
   tumbleBounce: 1.5,
 };
@@ -588,11 +595,21 @@ function tumble(a: Astronaut, inp: FootInput, p: PlanetDef, dt: number, ev: Foot
   if (a.pose === 'down') {
     // arms and legs catch on the ground: the roll and the sliding die out (relative to what he lies on)
     const k = Math.exp(-ASTRONAUT.rollDamp * dt);
+    const brake = ASTRONAUT.rollFric * g.length() * dt;
     a.spin.multiplyScalar(k);
     supportVel(a, supVel);
     rel.copy(a.vel).sub(supVel);
     const vUp = rel.dot(up);
-    rel.addScaledVector(up, -vUp).multiplyScalar(1 - k);
+    rel.addScaledVector(up, -vUp);
+    const vt0 = rel.length();
+    // on his head or hands he topples over: gravity alone would take a long time from a balance
+    const bodyUp = tmp.set(0, 1, 0).applyQuaternion(a.rot);
+    if (bodyUp.dot(up) < -0.7) {
+      axis.crossVectors(bodyUp, up);
+      if (axis.lengthSq() < 1e-6) axis.set(1, 0, 0).applyQuaternion(a.rot);
+      a.spin.addScaledVector(axis.normalize(), 6 * dt);
+    }
+    rel.multiplyScalar((1 - k) + (vt0 > 1e-9 ? Math.min(vt0, brake) / vt0 * k : 0));
     a.vel.sub(rel);
     // ... and they soak up the bounce: a spinning body would else throw itself up off the ground
     if (vUp > ASTRONAUT.tumbleBounce) a.vel.addScaledVector(up, ASTRONAUT.tumbleBounce - vUp);
@@ -625,7 +642,9 @@ function tumble(a: Astronaut, inp: FootInput, p: PlanetDef, dt: number, ev: Foot
   }
 
   // lying: once he has come to rest on ground flat enough, he gets up
-  const resting = a.vel.length() < 0.6 && a.spin.length() < 0.8;
+  supportVel(a, supVel);
+  const resting = rel.copy(a.vel).sub(supVel).length() < ASTRONAUT.riseSpeed && a.spin.length() < ASTRONAUT.riseSpin
+    && tmp.set(0, 1, 0).applyQuaternion(a.rot).dot(up) > -0.5;
   a.timer = resting ? a.timer + dt : 0;
   if (a.timer < ASTRONAUT.downTime) return;
   // where to stand: on what is under him, looked for under his centre and under every sphere that lies on

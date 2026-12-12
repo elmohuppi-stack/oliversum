@@ -39,6 +39,12 @@ export class FootCamera {
       cam.quaternion.copy(q).multiply(q2.setFromAxisAngle(X, a.pitch));
       // the eyes: in the helmet, wherever the head is
       cam.position.set(0, ASTRONAUT.eye, 0.08).applyQuaternion(a.rot);
+      // lying head down on the ground the eyes are in it: never look from under the surface
+      if (!p.star) {
+        world.copy(a.pos).add(cam.position);
+        const minR = groundRadius(p, toBody(p, world).normalize()) + 0.35, r = world.length();
+        if (r < minR) cam.position.addScaledVector(world.normalize(), minR - r);
+      }
       return;
     }
     // behind him: mouse down moves the camera down (while in the first person it looks down)
