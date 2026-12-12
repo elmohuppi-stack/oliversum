@@ -59,7 +59,7 @@ Neu geschrieben am 11. Dezember 2026, nach den Spielentscheidungen und den Prüf
 | **G = 100×** | Grundsetzung | ein kleiner, schneller Kosmos mit Erdschwere | alles folgt daraus |
 | **Der Stern ist ein Leuchtkörper** (F4, F6): 2,96 Erdmassen, weit unter jedem Fusionsstern, ohne Korona | **Anomalie** (11. Dezember 2026) | Ein Fusionsstern ließe Grünhafen mit 40–46 km/s laufen – Reisen zwischen Planeten kosteten mehrere km/s. Und seine Korona bliese die Xenonluft in Jahrtausenden bis wenigen Mio a fort (Weltkarte 5.19, 5.20) | Woher er ~0,3 % seiner Ruheenergie je Mrd a umsetzt, ist ein Rätsel – ein Forschungsziel im Spiel. Die zuerst gewählte Dehnung „schwache Korona“ ist darin aufgegangen |
 | **Galaxis mit ~10⁵× r-Prozess** (U3), mit überhöhtem Xenon-Gipfel | offene Setzung | Sie liefert Xenon, Platinmetalle und Uran/Thorium | noch nicht entschieden; ohne sie gibt es kein Xenon in dieser Menge |
-| **Ankunft des Xenons** (F10) | offen | 10 bar Xenon müssen irgendwie nach Grünhafen | schnelle Einschläge tragen Luft ab (die 40–64 km/s galten für den Fusionsstern, mit 7 km/s Lauf neu zu rechnen), ein Hydrat-Mond ist unglaubwürdig; **ohne aktive Phase des Sterns trägt vermutlich der Weg von innen** (neu zu rechnen) |
+| **Ankunft des Xenons** (F10) | offen | 10 bar Xenon müssen irgendwie nach Grünhafen | Einschläge sind beim Leuchtkörper nicht mehr zu schnell (meist 1–6-fache Fluchtgeschwindigkeit, Weltkarte 5.22; ob sie liefern oder abtragen, ist ungerechnet), ein Hydrat-Mond ist unglaubwürdig; **ohne aktive Phase des Sterns trägt vermutlich der Weg von innen** (neu zu rechnen) |
 
 <a id="licht"></a>
 ## 3. Das Universum
@@ -139,11 +139,11 @@ Was aus dem bisherigen Weltenbau trägt (neu formuliert für Xenon, 10 bar, Tag 
 - **Warmblüter** an Land und im Meer (Frage 60). 10 kPa O₂ reichen mit **Vogellungen** und weiten Atemwegen (B7); die dichte Luft macht das Atmen mühsamer.
 - **Die Bewohner** passen in den Anzug: zwei Beine, zwei Arme, aufrecht. Wer genau im Anzug steckt, ist offen.
 
-**Was nicht mehr gilt:** Minutentage und Minutentakte (der Tag dauert jetzt 4–6 h), „grün ist eine Eisenlinie“ (das Spektrum ist sonnenartig, kein Linienspektrum – welche Farbe Pflanzen haben, ist neu zu fragen, Frage 67), die Inselregel mit alten Flächen, Lithopanspermie durch sanfte Einschläge (mit dem Leuchtkörper neu zu rechnen: die 40–64 km/s galten für den Fusionsstern).
+**Was nicht mehr gilt:** Minutentage und Minutentakte (der Tag dauert jetzt 4–6 h), „grün ist eine Eisenlinie“ (das Spektrum ist sonnenartig, kein Linienspektrum – welche Farbe Pflanzen haben, ist neu zu fragen, Frage 67), die Inselregel mit alten Flächen.
 
 **Neu durch den 4–6-h-Tag:** Tag und Nacht von je 2–3 Stunden – ein schneller Rhythmus, aber kein Minutentakt. Wie sich Pflanzen und Tiere darauf einstellen, ist offen.
 
-**Offen und eng (B9):** Meer und Leben sind höchstens so alt wie die dichte Luft (bisher ≤ ~300 Mio a, neu zu entscheiden). Reicht das für Aliens mit Kultur und Technik? Panspermie bringt Mikroben, keine Zivilisation. Und woher kommt Stickstoff überhaupt in nennenswerter Menge? Frage 66.
+**Offen und eng (B9):** Meer und Leben sind höchstens so alt wie die dichte Luft (bisher ≤ ~300 Mio a, neu zu entscheiden). Reicht das für Aliens mit Kultur und Technik? Panspermie bringt Mikroben, keine Zivilisation; sie ist beim Leuchtkörper möglich, weil Auswurf der Nachbarplaneten mit ~1,3–1,5 km/s eintrifft und die dichte Luft ihn bremst (Weltkarte 5.22). Und woher kommt Stickstoff überhaupt in nennenswerter Menge? Frage 66.
 
 <a id="gesellschaft"></a>
 ## 8. Gesellschaft und Technik ohne Feuer
