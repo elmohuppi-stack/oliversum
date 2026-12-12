@@ -1,0 +1,52 @@
+
+--- Drehung: Resonanzantwort Meer + konstante Luft-Beschleunigung
+Eichung: h0=224 m fuer D=5 h; margin=0.5 (N_Luft = margin * Spitzentorque des heutigen Meeres)
+
+M0=5e+15 alpha=0.6 L0=1e+07 cw=0.560 (Rueckkopplung an, Vw=0)
+  frueher t=     +0 Myr  M/M0=1.00  Meeresflaeche=50%  h=  197 m  D_eq=  5.3 h
+  frueher t=   -100 Myr  M/M0=1.11  Meeresflaeche=53%  h=  206 m  D_eq=  5.2 h
+  frueher t=   -250 Myr  M/M0=1.29  Meeresflaeche=58%  h=  219 m  D_eq=  5.1 h
+  frueher t=   -500 Myr  M/M0=1.61  Meeresflaeche=66%  h=  239 m  D_eq=  4.9 h
+  frueher t=   -750 Myr  M/M0=1.94  Meeresflaeche=74%  h=  257 m  D_eq=  4.8 h
+  frueher t=  -1000 Myr  M/M0=2.30  Meeresflaeche=82%  h=  276 m  D_eq=  4.6 h
+  spaeter t=     +0 Myr  M/M0=1.00  Meeresflaeche=50%  h=  197 m  D_eq=  5.3 h
+  spaeter t=   +100 Myr  M/M0=0.89  Meeresflaeche=47%  h=  188 m  D_eq=  5.4 h
+  spaeter t=   +250 Myr  M/M0=0.73  Meeresflaeche=41%  h=  174 m  D_eq=  5.6 h
+  spaeter t=   +500 Myr  M/M0=0.49  Meeresflaeche=33%  h=  148 m  D_eq=  6.0 h
+  spaeter t=   +750 Myr  M/M0=0.27  Meeresflaeche=23%  h=  117 m  D_eq=  --  <- kein Gleichgewicht (Luft treibt schneller als Meer bremsen kann)
+  spaeter t=  +1000 Myr  M/M0=0.08  Meeresflaeche=11%  h=   73 m  D_eq=  --  <- kein Gleichgewicht (Luft treibt schneller als Meer bremsen kann)
+
+M0=5e+15 alpha=0.6 L0=3e+07 cw=0.560 (Rueckkopplung an, Vw=0)
+  frueher t=     +0 Myr  M/M0=1.00  Meeresflaeche=50%  h=  197 m  D_eq=  5.3 h
+  frueher t=   -100 Myr  M/M0=1.35  Meeresflaeche=60%  h=  223 m  D_eq=  5.1 h
+  frueher t=   -250 Myr  M/M0=1.94  Meeresflaeche=74%  h=  257 m  D_eq=  4.8 h
+  frueher t=   -500 Myr  M/M0=3.09  Meeresflaeche=98%  h=  310 m  D_eq=  4.4 h
+  frueher t=   -750 Myr  M/M0=4.44  Meeresflaeche=100%  h=  438 m  D_eq=  3.7 h
+  frueher t=  -1000 Myr  M/M0=5.98  Meeresflaeche=100%  h=  590 m  D_eq=  3.2 h
+  spaeter t=     +0 Myr  M/M0=1.00  Meeresflaeche=50%  h=  197 m  D_eq=  5.3 h
+  spaeter t=   +100 Myr  M/M0=0.68  Meeresflaeche=40%  h=  169 m  D_eq=  5.7 h
+  spaeter t=   +250 Myr  M/M0=0.27  Meeresflaeche=23%  h=  117 m  D_eq=  --  <- kein Gleichgewicht (Luft treibt schneller als Meer bremsen kann)
+  spaeter t=   +376 Myr  M/M0=0.00  Meeresflaeche=0%  h=    7 m  D_eq=  --  <- kein Gleichgewicht (Luft treibt schneller als Meer bremsen kann)
+
+M0=5e+15 alpha=0.6 L0=1e+08 cw=0.560 (Rueckkopplung an, Vw=0)
+  frueher t=     +0 Myr  M/M0=1.00  Meeresflaeche=50%  h=  197 m  D_eq=  5.3 h
+  frueher t=   -100 Myr  M/M0=2.30  Meeresflaeche=82%  h=  276 m  D_eq=  4.6 h
+  frueher t=   -250 Myr  M/M0=4.93  Meeresflaeche=100%  h=  486 m  D_eq=  3.5 h
+  frueher t=   -500 Myr  M/M0=11.11  Meeresflaeche=100%  h= 1097 m  D_eq=  2.3 h
+  frueher t=   -750 Myr  M/M0=19.65  Meeresflaeche=100%  h= 1939 m  D_eq=  1.8 h
+  frueher t=  -1000 Myr  M/M0=30.68  Meeresflaeche=100%  h= 3027 m  D_eq=  1.4 h
+  spaeter t=     +0 Myr  M/M0=1.00  Meeresflaeche=50%  h=  197 m  D_eq=  5.3 h
+  spaeter t=   +100 Myr  M/M0=0.08  Meeresflaeche=11%  h=   73 m  D_eq=  --  <- kein Gleichgewicht (Luft treibt schneller als Meer bremsen kann)
+  spaeter t=   +113 Myr  M/M0=0.00  Meeresflaeche=0%  h=    7 m  D_eq=  --  <- kein Gleichgewicht (Luft treibt schneller als Meer bremsen kann)
+
+M0=5e+15 alpha=0.6 L0=1e+08 cw=0.225 (Rueckkopplung an, Vw=0)
+  frueher t=     +0 Myr  M/M0=1.00  Meeresflaeche=50%  h=  197 m  D_eq=  5.3 h
+  frueher t=   -100 Myr  M/M0=1.48  Meeresflaeche=63%  h=  231 m  D_eq=  5.0 h
+  frueher t=   -250 Myr  M/M0=2.31  Meeresflaeche=83%  h=  276 m  D_eq=  4.6 h
+  frueher t=   -500 Myr  M/M0=3.98  Meeresflaeche=100%  h=  393 m  D_eq=  3.9 h
+  frueher t=   -750 Myr  M/M0=6.01  Meeresflaeche=100%  h=  593 m  D_eq=  3.2 h
+  frueher t=  -1000 Myr  M/M0=8.41  Meeresflaeche=100%  h=  830 m  D_eq=  2.7 h
+  spaeter t=     +0 Myr  M/M0=1.00  Meeresflaeche=50%  h=  197 m  D_eq=  5.3 h
+  spaeter t=   +100 Myr  M/M0=0.58  Meeresflaeche=36%  h=  159 m  D_eq=  5.8 h
+  spaeter t=   +250 Myr  M/M0=0.08  Meeresflaeche=11%  h=   72 m  D_eq=  --  <- kein Gleichgewicht (Luft treibt schneller als Meer bremsen kann)
+  spaeter t=   +281 Myr  M/M0=0.00  Meeresflaeche=0%  h=    7 m  D_eq=  --  <- kein Gleichgewicht (Luft treibt schneller als Meer bremsen kann)

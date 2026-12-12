@@ -1,0 +1,59 @@
+Photonen < 175 nm: 3.76e+17 /m2/s (Planck, Obergrenze; reale Photosphaere 0,02-1 davon)
+Photonen < 242 nm: 1.30e+19 /m2/s (Planck, Obergrenze; reale Photosphaere 0,02-1 davon)
+Photonen < 102 nm: 2.36e+13 /m2/s (Planck, Obergrenze; reale Photosphaere 0,02-1 davon)
+  Mittel ueber Kugel (x1/4): <175 nm 9.4e+16, <102 nm 5.9e+12
+
+Ionenpaare max (XUV 5e-4 W/m2, /4, 30 eV/Ion): 2.6e+13 /m2/s
+  Dissoziative Rekombination, 1 heisse O je Ion, alle entkommen: 1.1e+06 kg O/yr
+  Dissoziative Rekombination, 2 heisse O je Ion, alle entkommen: 2.2e+06 kg O/yr
+  SR-Photolyse oberhalb Exobase (N_O2=1e19 m-2*0,01, sigma 1e-21): 1.9e+13 O/m2/s
+  v_esc(Exobase 174 km)=577 m/s, Energie je O = 0.028 eV, XUV-Energielimit: 2.8e+16 O/m2/s (100% Effizienz) 
+
+Kaltfalle: p_ice, Mischungsverhaeltnis, H-Fluss (Hunten, b_H=5.9e21*(T/280)^0.5)
+ T_trop=190 K p_trop=2.94e+05 Pa e_ice=3.24e-02 Pa f_H2O=1.1e-07  H-Fluss=7.5e+11 /m2/s  -> 2.0e+03 kg H/yr = 1.8e+04 kg Wasser/yr, O2-Aequiv 1.6e+04 kg/yr
+ T_trop=210 K p_trop=3.78e+05 Pa e_ice=7.02e-01 Pa f_H2O=1.9e-06  H-Fluss=1.3e+13 /m2/s  -> 3.4e+04 kg H/yr = 3.0e+05 kg Wasser/yr, O2-Aequiv 2.7e+05 kg/yr
+ T_trop=230 K p_trop=4.74e+05 Pa e_ice=8.95e+00 Pa f_H2O=1.9e-05  H-Fluss=1.3e+14 /m2/s  -> 3.4e+05 kg H/yr = 3.1e+06 kg Wasser/yr, O2-Aequiv 2.7e+06 kg/yr
+
+Stoechiometrie je kg O2 (Netto-Entzug aus Oberflaeche):
+ Graphit/C      C: 1.000 mol/molO2 -> 0.375 kg C/kg O2 ; H2O: 0.000 kg/kg O2
+ Kerogen CH     C: 0.800 mol/molO2 -> 0.300 kg C/kg O2 ; H2O: 0.225 kg/kg O2
+ Kerogen CH1,5  C: 0.727 mol/molO2 -> 0.273 kg C/kg O2 ; H2O: 0.307 kg/kg O2
+ CH2 (Lipid)    C: 0.667 mol/molO2 -> 0.250 kg C/kg O2 ; H2O: 0.375 kg/kg O2
+ CH2O (Kohlenhydrat): 0.375 kg C, 0.5625 kg H2O je kg O2
+ H2-Verlust-Weg (2 H2O -> 2 H2^ + O2): 1.125 kg Wasser je kg O2, kein C
+
+Eisenanteil (unkomprimiert, Zweikomponenten): 0.70, Silikatanteil 0.30 -> Silikatmasse 1.78e+18 kg
+
+Verlust L [kg O2/yr] -> C und Wasser in 1 Mrd a
+  L       O2-Summe   C(x=0..CH)[kg]     C/Sil(30%)  C/Sil(100%)  C/Planet   H2O(CH)[kg]  H2O(CH2O)  H2O(H2-Weg) | Meer jetzt 1,5e15..1e16 ; Gesamt 9e16
+ 4e+06  4.0e+15  1.2e+15..1.5e+15    0.1%..  0.1%  0.0%..0.0%  0.0%..0.0%  9.0e+14  2.2e+15  4.5e+15
+ 1e+07  1.0e+16  3.0e+15..3.8e+15    0.2%..  0.2%  0.1%..0.1%  0.1%..0.1%  2.2e+15  5.6e+15  1.1e+16
+ 3e+07  3.0e+16  9.0e+15..1.1e+16    0.5%..  0.6%  0.2%..0.2%  0.2%..0.2%  6.8e+15  1.7e+16  3.4e+16
+ 1e+08  1.0e+17  3.0e+16..3.8e+16    1.7%..  2.1%  0.5%..0.6%  0.5%..0.6%  2.2e+16  5.6e+16  1.1e+17
+ 3e+08  3.0e+17  9.0e+16..1.1e+17    5.1%..  6.3%  1.5%..1.9%  1.5%..1.9%  6.8e+16  1.7e+17  3.4e+17
+ 6e+08  6.0e+17  1.8e+17..2.2e+17   10.1%.. 12.7%  3.1%..3.8%  3.1%..3.8%  1.4e+17  3.4e+17  6.8e+17
+
+Sedimentdicke: Kerogen-C bei L=1e8 -> 3.0e+16 kg in 1 Gyr: Volumen 2.3e+13 m3 -> 455 m ueber ganze Flaeche (rho_C 1300)
+  bei 1 Gew-% C in Sediment: Sedimentmasse 3.0e+18 kg = 50.8% der Planetenmasse
+  Netto C-Vergrabung je Flaeche (L=1e8): 0.59 g C/m2/yr  (Erde ~0,4 g C/m2/yr)
+
+Zentraldruck 17.2 MPa
+ radiogen 5e-12 W/kg Silikat -> q=1.76e-04 W/m2, P_ges=8.9e+06 W, dT(Zentrum-Oberfl., k=3)=1.9 K
+    Schmelzmenge (10% der Waerme ueber Schmelze): 2.3e+07 kg/yr -> CO2 (0,3-1 Gew-%): 7.0e+04..2.3e+05 kg/yr ; C: 1.9e+04..6.4e+04 ; H2O(0,5-2%): 1.2e+05..4.7e+05 kg/yr
+    Schmelzmenge (100% der Waerme ueber Schmelze): 2.3e+08 kg/yr -> CO2 (0,3-1 Gew-%): 7.0e+05..2.3e+06 kg/yr ; C: 1.9e+05..6.4e+05 ; H2O(0,5-2%): 1.2e+06..4.7e+06 kg/yr
+ radiogen 1e-11 W/kg Silikat -> q=5.29e-04 W/m2, P_ges=2.7e+07 W, dT(Zentrum-Oberfl., k=3)=5.6 K
+    Schmelzmenge (10% der Waerme ueber Schmelze): 7.0e+07 kg/yr -> CO2 (0,3-1 Gew-%): 2.1e+05..7.0e+05 kg/yr ; C: 5.8e+04..1.9e+05 ; H2O(0,5-2%): 3.5e+05..1.4e+06 kg/yr
+    Schmelzmenge (100% der Waerme ueber Schmelze): 7.0e+08 kg/yr -> CO2 (0,3-1 Gew-%): 2.1e+06..7.0e+06 kg/yr ; C: 5.8e+05..1.9e+06 ; H2O(0,5-2%): 3.5e+06..1.4e+07 kg/yr
+ radiogen 5e-11 W/kg Silikat -> q=1.76e-03 W/m2, P_ges=8.9e+07 W, dT(Zentrum-Oberfl., k=3)=18.6 K
+    Schmelzmenge (10% der Waerme ueber Schmelze): 2.3e+08 kg/yr -> CO2 (0,3-1 Gew-%): 7.0e+05..2.3e+06 kg/yr ; C: 1.9e+05..6.4e+05 ; H2O(0,5-2%): 1.2e+06..4.7e+06 kg/yr
+    Schmelzmenge (100% der Waerme ueber Schmelze): 2.3e+09 kg/yr -> CO2 (0,3-1 Gew-%): 7.0e+06..2.3e+07 kg/yr ; C: 1.9e+06..6.4e+06 ; H2O(0,5-2%): 1.2e+07..4.7e+07 kg/yr
+
+Wasserkapazitaet: Planetenvolumen 1.07e+15 m3
+ Porenwasser bei mittlerer Porositaet 2% (ganzer Planet): 2.1e+16 kg
+ Porenwasser bei mittlerer Porositaet 5% (ganzer Planet): 5.4e+16 kg
+ Porenwasser bei mittlerer Porositaet 10% (ganzer Planet): 1.1e+17 kg
+ hydratisierte Minerale: 10% des Silikats mit 5 Gew-% H2O: 8.9e+15 kg
+ hydratisierte Minerale: 30% des Silikats mit 5 Gew-% H2O: 2.7e+16 kg
+ hydratisierte Minerale: 100% des Silikats mit 5 Gew-% H2O: 8.9e+16 kg
+ hydratisierte Minerale: 30% des Silikats mit 13 Gew-% H2O: 6.9e+16 kg
+Ozean jetzt: Flaeche 30-70% x 100-300 m: 1.5e+15 .. 1.1e+16 kg ; entspricht globaler Schicht 9..210 m (Gesamtwasser 9e16 = 1776 m global)
