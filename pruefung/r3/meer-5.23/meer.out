@@ -1,0 +1,50 @@
+O2-Inventar 5.17e+13 kg
+  Verweilzeit 7.0e+04 a -> Verlust O2 23.4 kg/s
+  Verweilzeit 1.0e+05 a -> Verlust O2 16.4 kg/s
+  Verweilzeit 1.3e+05 a -> Verlust O2 12.6 kg/s
+CO2 0,1 %: Inventar 5.2e+12 kg, bei 1,3e5 a: 1.3 kg/s
+CO2 1 %: Inventar 5.2e+13 kg, bei 1,3e5 a: 12.6 kg/s
+(L9 nennt ~10 kg/s zusammen; Rueckrechnung aus dem Inventar gibt fuer O2 allein 12-24 kg/s: Abweichung merken)
+
+heutiges flaches Meer: 1.5e+15 - 1.1e+16 kg (1.7-11.8 % von W0)
+globale Tiefe von W0: 1776 m
+
+Kohlenstoff, der in 1 Mrd a vergraben wird (= O2-Verlust x 12/32):
+  O2-Verlust 10 kg/s: C 1.2e+17 kg = 2.0 % der Planetenmasse = 5.7 % des Silikats (35 %)
+  O2-Verlust 15 kg/s: C 1.8e+17 kg = 3.0 % der Planetenmasse = 8.6 % des Silikats (35 %)
+  O2-Verlust 24 kg/s: C 2.8e+17 kg = 4.8 % der Planetenmasse = 13.7 % des Silikats (35 %)
+
+Wasserverbrauch je kg O2 (x mol H2O je mol O2 -> 18x/32 kg/kg), Zeit bis W0 verbraucht (Jahre):
+   F\x       x=0.2       x=0.5       x=1.0       x=2.0
+    5     4.06e+09    2.03e+09    1.01e+09    5.07e+08
+   10     2.03e+09    1.01e+09    5.07e+08    2.53e+08
+   15     1.35e+09    6.76e+08    3.38e+08    1.69e+08
+   24     8.45e+08    4.22e+08    2.11e+08    1.06e+08
+
+Wasserverbrauch, den das heutige Meer nach 1 Mrd a verlangt: 2.5 - 2.8 kg/s
+  entspricht bei O2-Verlust 10/24 kg/s: 0.25 / 0.10 kg Wasser je kg O2 (x = 0.45 / 0.19)
+
+Tag, den das Meer haelt (Tag = 2 x Beckenperiode, aus 5.20, Stufe C):
+  Tiefe    30 m: Beckenperiode 4.8-8.2 h -> Tag 9.6-16.4 h
+  Tiefe   100 m: Beckenperiode 2.6-4.5 h -> Tag 5.2-9.0 h
+  Tiefe   300 m: Beckenperiode 1.5-2.6 h -> Tag 3.0-5.2 h
+  Tiefe  1000 m: Beckenperiode 0.8-1.4 h -> Tag 1.6-2.8 h
+  Tiefe  4000 m: Beckenperiode 0.4-0.7 h -> Tag 0.8-1.4 h
+
+Mittlere Tiefe auf 50 %% der Flaeche (Becken), Wasser W(t)=W0-r*t, r aus dem heutigen Meer (x so, dass heute 100-300 m):
+  heute 100 m (flach) : r = 8.7e+07 kg/a
+     t=0.00 Mrd a: Tiefe 3552 m
+     t=0.25 Mrd a: Tiefe 2689 m
+     t=0.50 Mrd a: Tiefe 1826 m
+     t=0.75 Mrd a: Tiefe 963 m
+     t=1.00 Mrd a: Tiefe 100 m
+     t=1.25 Mrd a: Tiefe 0 m
+     t=1.50 Mrd a: Tiefe 0 m
+  heute 300 m : r = 8.2e+07 kg/a
+     t=0.00 Mrd a: Tiefe 3552 m
+     t=0.25 Mrd a: Tiefe 2739 m
+     t=0.50 Mrd a: Tiefe 1926 m
+     t=0.75 Mrd a: Tiefe 1113 m
+     t=1.00 Mrd a: Tiefe 300 m
+     t=1.25 Mrd a: Tiefe 0 m
+     t=1.50 Mrd a: Tiefe 0 m
