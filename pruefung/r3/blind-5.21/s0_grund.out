@@ -1,0 +1,18 @@
+M_Stern=1.768e+25 kg GM=1.180e+17
+a0=2.4077e+09 m = 0.0161 AE, P0=25.01 d
+Gruenhafen M=5.927e+18 kg, mu=3.956e+10, g(rho)=9.79
+v_esc=1116 m/s, v_kreis Boden=789 m/s
+Hill-Radius=11598 km = 183 R
+Synchronbahn Tag 4 h: 592 km (9.3 R)
+Synchronbahn Tag 5 h: 687 km (10.8 R)
+Synchronbahn Tag 6 h: 776 km (12.2 R)
+Roche fluessig (gleiche Dichte) 2.44R=155 km, starr 1.26R=80 km
+Breakup-Periode: 8.4 min
+a=0.4 a0: S=13750 W/m2, v_kreis=11.07 km/s, P=6.3 d
+a=0.7 a0: S=4490 W/m2, v_kreis=8.37 km/s, P=14.6 d
+a=1.0 a0: S=2200 W/m2, v_kreis=7.00 km/s, P=25.0 d
+a=1.9 a0: S=609 W/m2, v_kreis=5.08 km/s, P=65.5 d
+a=2.6 a0: S=325 W/m2, v_kreis=4.34 km/s, P=104.9 d
+a=4 a0: S=138 W/m2, v_kreis=3.50 km/s, P=200.1 d
+a=7.5 a0: S=39 W/m2, v_kreis=2.56 km/s, P=513.8 d
+L=1.603e+23 W = 0.0004 Lsun, Radius Leuchtkoerper=15678 km, Winkel von GH 0.75 deg

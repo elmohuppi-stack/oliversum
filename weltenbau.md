@@ -83,23 +83,23 @@ Neu geschrieben am 11. Dezember 2026, nach den Spielentscheidungen und den Prüf
 <a id="system"></a>
 ## 5. Das System
 
-**Ein normal gebautes System** um den Leuchtkörper (ausgelegt 11. Dezember 2026, Weltkarte 5.21; Zahlen eigene Rechnung, Blindprüfung läuft): Die Planeten liegen weit auseinander und bekommen verschieden viel Licht, von heiß bis eisig – **ihre Vielfalt kommt aus der Temperatur**, dazu aus Stoff, Größe und Geschichte. Weil die ganze Galaxis reich an Xenon ist, kann jeder Felsplanet von Grünhafens Größe Xenonluft haben; was daraus wird, entscheidet der Abstand.
+**Ein normal gebautes System** um den Leuchtkörper (ausgelegt 11. Dezember 2026, blind geprüft, Weltkarte 5.21): Die Planeten liegen weit auseinander und bekommen verschieden viel Licht, von heiß bis eisig – **ihre Vielfalt kommt aus der Temperatur**, dazu aus Stoff, Größe und Geschichte. Weil die ganze Galaxis reich an Xenon ist, kann jeder Felsplanet von Grünhafens Größe Xenonluft haben; was daraus wird, entscheidet der Abstand.
 
 | Abstand | Körper | Kniff |
 |---|---|---|
-| 0,4 | **Glutstein**, klein, luftlos, dem Leuchtkörper gebunden | Seen aus Blei und Zinn am Sonnenpunkt (~650 K) |
-| 0,7 | **heiße Schwester** (Probe) | Grünhafen ohne Meer: das Wasser verdampft und entweicht, übrig bleibt eine trockene Wüste unter 10 bar Xenon (~350–380 K) mit Dünen; ohne Meer treibt die Luft die Drehung auf einen Tag von ~30–40 min |
-| 1 | **Grünhafen** mit zwei Monden | ein kleiner Mond innerhalb der Synchronbahn (687 km), der langsam fällt; ein größerer bei ~3 000–5 000 km |
-| 1,9 | **kalte Schwester** | ~210 K: Xenon regnet, Seen aus flüssigem Xenon, Wassereis schwimmt darauf |
+| 0,4 | **Glutstein**, klein, luftlos, dem Leuchtkörper gebunden | Seen aus Zinn, Gallium und Indium am Sonnenpunkt (800–1 000 K); Blei verdampft dort und liegt als Bleifrost auf der Nachtseite |
+| 0,7 | **heiße Schwester** (Probe) | Grünhafen ohne Meer: das Wasser verdampft und entweicht in 0,25–8 Mio a, übrig bleibt eine trockene Wüste (~350–450 K); ohne Meer treibt die Luft die Drehung auf einen Tag von ~0,5–2 h. **Offen:** Bei ihrer Wärme verliert sie vermutlich auch das Xenon in weniger als 1 Mrd a |
+| 1 | **Grünhafen** mit zwei Monden | ein kleiner Mond innerhalb der Synchronbahn (590–780 km), der fällt – in 0,04–60 Mio a bis zur Roche-Grenze, also jung oder winzig (**offen**); ein größerer bei ~3 000–4 600 km |
+| 1,9 | **kalte Schwester** | ~205–255 K: Xenon regnet an Pol und Nachtseite, Seen aus flüssigem Xenon, Wassereis schwimmt darauf; die kalten Stellen halten den Druck bei ~3–5 bar. Sie muss **trocken** sein: schon ~80 m Wasser bänden das ganze Xenon als Hydrat (**offen**) |
 | 2,6 | **Gürtel**, dicht | |
-| 4 | **erster Riese**, Neptun-artig | ein Eismond mit Ozean und Geysiren |
-| 7–8 | **zweiter Riese** (Probe), Saturn-artig mit Ringen | der ferne Zwerg als sein Mond, mit Xenonschnee |
+| 4 (oder 4,5) | **erster Riese**, kalter Mini-Neptun | ein Eismond mit Ozean und Geysiren |
+| 7–8 | **zweiter Riese** (Probe), kalter Mini-Neptun mit Ringen | der ferne Zwerg als sein Mond, mit Xenonschnee |
 
 - **Probekörper** werden gebaut und im Spiel ausprobiert; ob sie bleiben, entscheidet der Spieler danach.
-- **Riesen sind tiefe Brunnen.** Bei G = 100× behält ein Gasriese die Fluchtgeschwindigkeit seines Vorbilds (16–23 km/s), an den Wolken ~100 m/s² Schwere. Auf ihm landet niemand; seine Monde erreicht man durch Zünden tief im Schwerefeld, Bremsen in seiner Luft und Vorbeiflüge. Wie schwer die Riesen sein dürfen, ohne das System zu stören, ist offen (eher leicht, Sub-Neptune).
+- **Riesen sind tiefe Brunnen.** Bei G = 100× behält ein Gasriese die Fluchtgeschwindigkeit seines Vorbilds. Kopien von Saturn oder Jupiter wögen 3–11 % des Leuchtkörpers und störten das System; die Riesen sind darum **kalte Mini-Neptune** (höchstens 0,1 % des Leuchtkörpers, R 1 200–1 500 km, an den Wolken 55–85 m/s², Flucht 11–16 km/s). Auf ihnen landet niemand, und in ihrer Luft zu bremsen hieße Eintritt mit 12–22 km/s. Man kommt hinein mit einer **Zündung tief im Schwerefeld** (~0,1 km/s) und zu den Monden mit Vorbeiflügen. **Offen:** Bei 4 a₀ läge der erste Riese so, dass kalte Schwester und Gürtel in seinen Resonanzen stehen (3:1, 2:1); vorgeschlagen sind 4,5 und 8 a₀.
 - **Luft nur auf großen Körpern.** Kleinere Körper als Grünhafen halten kein Xenon; Stickstoff und Methan hält kein kleiner Körper.
 
-**Reisen** (G0, G1): Ins All geht es **mit dem Ballon** – vom Boden fräße schon der Weg in die Bahn den Spielrahmen (~2,4–2,9 km/s für eine kleine Rakete), aus 8 km Höhe sind es ~0,93 km/s. Ab Ballonstart bis zur Landung kosten die Monde ~1,3 km/s, die Schwestern ~1,4–1,65 km/s (Landen in ihrer Luft fast umsonst, Wegkommen schwer), der erste Riese ~2,3 km/s bis zur Ankunft, der zweite ~2,7. Glutstein (~4,4) und der Gürtel (~3,1) sind Meisterziele für Vorbeiflüge. Heim geht es billig: Grünhafens dichte Luft bremst. Ein Flug zu den Schwestern dauert 10–22 Tage, zum zweiten Riesen ~100 Tage, Startfenster kommen alle ~5–6 Wochen – darum der Zeitraffer ([Zeit](#zeit)).
+**Reisen** (G0, G1): Ins All geht es **mit dem Ballon**. Die erste haltbare Bahn liegt bei ~80–100 km Höhe, weil die Schwere nach oben stark fällt und die Luft weit hinausreicht. Vom Boden kostet sie eine kleine Rakete ~2,5–3,3 km/s, aus 8 km Höhe ~1,1–1,2 km/s; ein Wasserstoffballon von 17–19 m Durchmesser hebt 2 t dorthin und brennt in der sauerstoffarmen Luft nicht. Ab der Bahn kosten die Monde 0,13–0,26 km/s, die heiße Schwester ~0,6, die kalte ~0,85, der Gürtel ~2,2, die Riesen samt einem Mond 2–3 km/s; Glutstein (~3,5, mit Vorbeiflug an der heißen Schwester 2,8–3,2) ist ein Meisterziel. Heim geht es billig, aber nicht umsonst: Der Eintritt in Grünhafens Luft verlangt einen engen Korridor und einen Hitzeschild – der Stoß in Xenon wird schon bei 2 km/s 7 000–12 000 K heiß und leuchtet. Ein Flug zu den Schwestern dauert 10–22 Tage, zum zweiten Riesen ~110 Tage, Startfenster kommen alle ~4–6 Wochen – darum der Zeitraffer ([Zeit](#zeit)).
 
 Die alten Körper (Glutstein, Dünenkamm, Frostkern, Salzlauf, Ringfels, Kiesel) waren für G = 1000× gebaut; ihre Ideen sind in die Liste eingegangen. Die alten Zahlen stehen in [Archiv 2, 13.17–13.24](weltenbau-archiv-2.md#stand).
 
@@ -178,7 +178,7 @@ Die Nummern laufen weiter; beantwortete und überholte Fragen 1–63 stehen in [
 | # | Frage | Stand | Karte |
 |---|---|---|---|
 | 63 | Woher kommen die schweren Elemente – ist die r-Prozess-Galaxis die Setzung? | offen; trägt Xenon, Platinmetalle, U+Th | U3 |
-| 64 | Wie sieht das System um den Leuchtkörper aus: welche Körper, wo, welche Monde, welcher Kniff je Körper? | **entschieden 11. Dezember 2026** ([5](#system)): sieben Körper samt Gürtel, heiße Schwester und zweiter Riese als Probe; Ballonstart. Blindprüfung läuft; offen bleiben die Massen der Riesen und die Stabilität | F7, G0, G1 |
+| 64 | Wie sieht das System um den Leuchtkörper aus: welche Körper, wo, welche Monde, welcher Kniff je Körper? | **entschieden 11. Dezember 2026** ([5](#system)): sieben Körper samt Gürtel, heiße Schwester und zweiter Riese als Probe; Ballonstart. blind geprüft (Weltkarte 5.21); offen: Lage der Riesen, kleiner Mond, Wasser der kalten Schwester, Luft der heißen Schwester | F7, G0, G1 |
 | 65 | Wie kommen 10 bar Xenon nach Grünhafen – trägt jetzt der Weg von innen? | offen, Rang 2 | F10 |
 | 70 | Wie alt ist die dichte Luft, nachdem Xenon und Stern sie nicht mehr begrenzen? | neu zu entscheiden | A1 |
 | 66 | Reichen ≤ 300 Mio a für Aliens mit Kultur – und woher kommt Stickstoff? | offen, Rang 3 | B9 |
@@ -189,4 +189,4 @@ Die Nummern laufen weiter; beantwortete und überholte Fragen 1–63 stehen in [
 <a id="fahrplan"></a>
 ## 11. Fahrplan
 
-Die Reihenfolge folgt der [Rangliste der Weltkarte](weltkarte.md): das System um den Leuchtkörper (64) ist ausgelegt und in der Blindprüfung; dann die Ankunft des Xenons (65) und die Zeit für das Leben (66), dann Luftalter (70), Kohlenstoff, Leuchtkörper und Klima als Zahlen ins Weltblatt. Gesellschaft, Technik und der Anfang werden neu geschrieben, wenn System und Leben stehen. Jede Antwort mit Zahlen kommt in die Weltkarte und ins Weltblatt; jede Dehnung in [Abschnitt 2](#dehnungen).
+Die Reihenfolge folgt der [Rangliste der Weltkarte](weltkarte.md): das System um den Leuchtkörper (64) ist ausgelegt und blind geprüft, vier Punkte sind offen; dann die Ankunft des Xenons (65) und die Zeit für das Leben (66), dann Luftalter (70), Kohlenstoff, Leuchtkörper und Klima als Zahlen ins Weltblatt. Gesellschaft, Technik und der Anfang werden neu geschrieben, wenn System und Leben stehen. Jede Antwort mit Zahlen kommt in die Weltkarte und ins Weltblatt; jede Dehnung in [Abschnitt 2](#dehnungen).

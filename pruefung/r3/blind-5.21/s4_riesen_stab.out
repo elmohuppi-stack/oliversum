@@ -1,0 +1,81 @@
+Skalierung: gleiches Innenleben (gleiche Dichte, gleicher Druck) -> M'=M/1000, R'=R/10, g'=10g, v_esc gleich
+  Jupiter                         : M=1.90e+24 kg (0.3178 ME, mu=M/M*=1.1e-01) R= 7149 km g=  248 m/s2 v_esc= 59.5 km/s
+  Saturn                          : M=5.68e+23 kg (0.0952 ME, mu=M/M*=3.2e-02) R= 5823 km g=  112 m/s2 v_esc= 36.1 km/s
+  Neptun                          : M=1.02e+23 kg (0.0171 ME, mu=M/M*=5.8e-03) R= 2476 km g=  111 m/s2 v_esc= 23.5 km/s
+  Uranus                          : M=8.68e+22 kg (0.0145 ME, mu=M/M*=4.9e-03) R= 2536 km g=   90 m/s2 v_esc= 21.4 km/s
+  kalter Mini-Neptun 3 ME, 2.2 RE : M=1.79e+22 kg (0.0030 ME, mu=M/M*=1.0e-03) R= 1402 km g=   61 m/s2 v_esc= 13.1 km/s
+  Mini-Neptun 2 ME, 1.9 RE        : M=1.19e+22 kg (0.0020 ME, mu=M/M*=6.8e-04) R= 1210 km g=   54 m/s2 v_esc= 11.5 km/s
+  Mini-Neptun 5 ME, 2.4 RE        : M=2.99e+22 kg (0.0050 ME, mu=M/M*=1.7e-03) R= 1529 km g=   85 m/s2 v_esc= 16.1 km/s
+
+Jeans-Parameter lambda=v_esc^2 m/(2kT) am Exobase; noetig ~ >= 20-25 fuer H2 (Gyr):
+  T=100 K H2: v_esc fuer lambda=20: 4.1 km/s, lambda=25: 4.6 km/s
+  T=100 K H: v_esc fuer lambda=20: 5.8 km/s, lambda=25: 6.4 km/s
+  T=150 K H2: v_esc fuer lambda=20: 5.0 km/s, lambda=25: 5.6 km/s
+  T=150 K H: v_esc fuer lambda=20: 7.1 km/s, lambda=25: 7.9 km/s
+  T=250 K H2: v_esc fuer lambda=20: 6.4 km/s, lambda=25: 7.2 km/s
+  T=250 K H: v_esc fuer lambda=20: 9.1 km/s, lambda=25: 10.2 km/s
+  T_eq bei 4 a0, A=0.3: 144 K, Haut 121 K
+  T_eq bei 4 a0, A=0.5: 132 K, Haut 111 K
+  T_eq bei 7.5 a0, A=0.3: 105 K, Haut 88 K
+  T_eq bei 7.5 a0, A=0.5: 96 K, Haut 81 K
+
+Einfang (Zuendung in Periapsis 1.1 R, in sehr lange Ellipse bis 0.3 Hill) und Weg zu Monden:
+  Mini-Neptun 3 ME-Kopie @4 a0 (Hill 670756 km): v_inf 1000: Periapsis 12.5 km/s, Einfang dv=88 m/s
+  Mini-Neptun 3 ME-Kopie @4 a0 (Hill 670756 km): v_inf 1300: Periapsis 12.5 km/s, Einfang dv=115 m/s
+  Mini-Neptun 3 ME-Kopie @4 a0 (Hill 670756 km): v_inf 1500: Periapsis 12.5 km/s, Einfang dv=137 m/s
+  Mini-Neptun 3 ME-Kopie @7.5 a0 (Hill 1257667 km): v_inf 1000: Periapsis 12.5 km/s, Einfang dv=65 m/s
+  Mini-Neptun 3 ME-Kopie @7.5 a0 (Hill 1257667 km): v_inf 1300: Periapsis 12.5 km/s, Einfang dv=93 m/s
+  Mini-Neptun 3 ME-Kopie @7.5 a0 (Hill 1257667 km): v_inf 1500: Periapsis 12.5 km/s, Einfang dv=115 m/s
+    Mond bei 10 R (14016 km): v_c=2921, Ankunft direkt rel. 1410 m/s, T_Mond=0.3 d
+    Mond bei 30 R (42049 km): v_c=1686, Ankunft direkt rel. 1030 m/s, T_Mond=1.8 d
+    Mond bei 100 R (140162 km): v_c=924, Ankunft direkt rel. 919 m/s, T_Mond=11.0 d
+  Neptun-Kopie @4 a0 (Hill 1199271 km): v_inf 1000: Periapsis 22.4 km/s, Einfang dv=107 m/s
+  Neptun-Kopie @4 a0 (Hill 1199271 km): v_inf 1300: Periapsis 22.4 km/s, Einfang dv=122 m/s
+  Neptun-Kopie @4 a0 (Hill 1199271 km): v_inf 1500: Periapsis 22.5 km/s, Einfang dv=134 m/s
+  Neptun-Kopie @7.5 a0 (Hill 2248633 km): v_inf 1000: Periapsis 22.4 km/s, Einfang dv=67 m/s
+  Neptun-Kopie @7.5 a0 (Hill 2248633 km): v_inf 1300: Periapsis 22.4 km/s, Einfang dv=83 m/s
+  Neptun-Kopie @7.5 a0 (Hill 2248633 km): v_inf 1500: Periapsis 22.5 km/s, Einfang dv=95 m/s
+    Mond bei 10 R (24760 km): v_c=5254, Ankunft direkt rel. 2289 m/s, T_Mond=0.3 d
+    Mond bei 30 R (74280 km): v_c=3033, Ankunft direkt rel. 1449 m/s, T_Mond=1.8 d
+    Mond bei 100 R (247600 km): v_c=1661, Ankunft direkt rel. 1024 m/s, T_Mond=10.8 d
+  Luftbremsen im Riesen bei 14 km/s: Energie 98 MJ/kg (Erde LEO 30); q_konv ~ 2 MW/m2 bei rho=1e-4
+  Luftbremsen im Riesen bei 20 km/s: Energie 200 MJ/kg (Erde LEO 30); q_konv ~ 5 MW/m2 bei rho=1e-4
+
+Gegenseitige Hill-Abstaende Riesen 4 a0 / 7.5 a0:
+  mu je Riese=3.0e-04 (M=5.3e+21 kg=0.0009 ME): Delta= 10.4 R_H,m; Chaoszone Riese1 innen bis 3.49 a0
+  mu je Riese=1.0e-03 (M=1.8e+22 kg=0.0030 ME): Delta=  7.0 R_H,m; Chaoszone Riese1 innen bis 3.28 a0
+  mu je Riese=3.0e-03 (M=5.3e+22 kg=0.0089 ME): Delta=  4.8 R_H,m; Chaoszone Riese1 innen bis 3.01 a0
+  mu je Riese=6.0e-03 (M=1.1e+23 kg=0.0178 ME): Delta=  3.8 R_H,m; Chaoszone Riese1 innen bis 2.79 a0
+  mu je Riese=1.0e-02 (M=1.8e+23 kg=0.0296 ME): Delta=  3.2 R_H,m; Chaoszone Riese1 innen bis 2.60 a0
+  mu je Riese=3.2e-02 (M=5.7e+23 kg=0.0947 ME): Delta=  2.2 R_H,m; Chaoszone Riese1 innen bis 2.06 a0
+Resonanzen mit Riese 1 bei a1:
+  a1=4.0: innen 2:1 bei 2.52, 5:2 bei 2.17, 3:1 bei 1.92, 4:1 bei 1.59; Periodenverh. zu 7.5: 2.57
+  a1=4.5: innen 2:1 bei 2.83, 5:2 bei 2.44, 3:1 bei 2.16, 4:1 bei 1.79; Periodenverh. zu 7.5: 2.15
+  a1=5.0: innen 2:1 bei 3.15, 5:2 bei 2.71, 3:1 bei 2.40, 4:1 bei 1.98; Periodenverh. zu 7.5: 1.84
+Innere Planeten mu=3.4e-07; Hill-Abst. 0.7/1.0: 58
+
+Innerer Mond: da/dt = -3 k2/Q (m/M) (R/a)^5 n a
+  k2 fester Koerper (Rigiditaet 3e+10) = 0.0179
+  k2 fester Koerper (Rigiditaet 6e+10) = 0.0090
+  Mond R=2 km, k2/Q=1e-04, a=300 km: da/dt= 2.06e+04 km/Gyr, Zeit bis 160 km  2.20e-03 Gyr
+  Mond R=2 km, k2/Q=1e-04, a=500 km: da/dt= 1.24e+03 km/Gyr, Zeit bis 160 km  6.18e-02 Gyr
+  Mond R=2 km, k2/Q=1e-03, a=300 km: da/dt= 2.06e+05 km/Gyr, Zeit bis 160 km  2.20e-04 Gyr
+  Mond R=2 km, k2/Q=1e-03, a=500 km: da/dt= 1.24e+04 km/Gyr, Zeit bis 160 km  6.18e-03 Gyr
+  Mond R=2 km, k2/Q=1e-02, a=300 km: da/dt= 2.06e+06 km/Gyr, Zeit bis 160 km  2.20e-05 Gyr
+  Mond R=2 km, k2/Q=1e-02, a=500 km: da/dt= 1.24e+05 km/Gyr, Zeit bis 160 km  6.18e-04 Gyr
+  Mond R=5 km, k2/Q=1e-04, a=300 km: da/dt= 3.23e+05 km/Gyr, Zeit bis 160 km  1.41e-04 Gyr
+  Mond R=5 km, k2/Q=1e-04, a=500 km: da/dt= 1.94e+04 km/Gyr, Zeit bis 160 km  3.96e-03 Gyr
+  Mond R=5 km, k2/Q=1e-03, a=300 km: da/dt= 3.23e+06 km/Gyr, Zeit bis 160 km  1.41e-05 Gyr
+  Mond R=5 km, k2/Q=1e-03, a=500 km: da/dt= 1.94e+05 km/Gyr, Zeit bis 160 km  3.96e-04 Gyr
+  Mond R=5 km, k2/Q=1e-02, a=300 km: da/dt= 3.23e+07 km/Gyr, Zeit bis 160 km  1.41e-06 Gyr
+  Mond R=5 km, k2/Q=1e-02, a=500 km: da/dt= 1.94e+06 km/Gyr, Zeit bis 160 km  3.96e-05 Gyr
+Glutstein g=1.62 R=17.6 km v_esc=239, Rigid.1e+09 k2=1.5e-02 Q=10: Bindungszeit      2.7 Myr
+Glutstein g=1.62 R=17.6 km v_esc=239, Rigid.1e+09 k2=1.5e-02 Q=100: Bindungszeit     26.6 Myr
+Glutstein g=1.62 R=17.6 km v_esc=239, Rigid.3e+10 k2=4.9e-04 Q=10: Bindungszeit     79.0 Myr
+Glutstein g=1.62 R=17.6 km v_esc=239, Rigid.3e+10 k2=4.9e-04 Q=100: Bindungszeit    789.6 Myr
+Glutstein g=3.0 R=32.5 km v_esc=442, Rigid.1e+09 k2=4.9e-02 Q=10: Bindungszeit      0.8 Myr
+Glutstein g=3.0 R=32.5 km v_esc=442, Rigid.1e+09 k2=4.9e-02 Q=100: Bindungszeit      7.9 Myr
+Glutstein g=3.0 R=32.5 km v_esc=442, Rigid.3e+10 k2=1.7e-03 Q=10: Bindungszeit     23.0 Myr
+Glutstein g=3.0 R=32.5 km v_esc=442, Rigid.3e+10 k2=1.7e-03 Q=100: Bindungszeit    230.4 Myr
+Gruenhafen/Schwester bei a0, nur feste Gezeit k2=0.011 Q=10: 2.4 Gyr; bei 0.7 a0: 0.28 Gyr
+Gruenhafen/Schwester bei a0, nur feste Gezeit k2=0.011 Q=100: 23.9 Gyr; bei 0.7 a0: 2.81 Gyr

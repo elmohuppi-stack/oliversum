@@ -1,0 +1,25 @@
+Abflugbahn Gruenhafen 100 km: v_c=492 m/s, v_esc=696 m/s
+Name | v_inf ab | dv Abflug | v_inf an | dv Ankunft/Landung | Flugzeit | Fensterabstand
+Glutstein                |  1708 |  1353 |  2161 | Einfang niedr. Bahn 2022, Landung gesamt ~2174 |   7.3 d |    8.5 d (Umlauf 6 d)
+heisse Schwester         |   648 |   459 |   708 | Eintritt mit 1322 m/s, Luftbremse+Schirm ~50-150 m/s; Einfang in Bahn ohne Luft 501 |   9.8 d |   35.4 d (Umlauf 15 d)
+kalte Schwester          |  1013 |   737 |   861 | Eintritt mit 1410 m/s, Luftbremse+Schirm ~50-150 m/s; Einfang in Bahn ohne Luft 615 |  21.8 d |   40.5 d (Umlauf 66 d)
+Guertel (Brocken R 5 km) |  1413 |  1083 |  1105 | Geschwindigkeit angleichen ~1105 m/s |  30.2 d |   32.8 d (Umlauf 105 d)
+Riese 1                  |  1854 |  1489 |  1286 | siehe s5_riesen |  49.4 d |   28.6 d (Umlauf 200 d)
+Riese 2                  |  2299 |  1910 |  1316 | siehe s5_riesen | 109.6 d |   26.3 d (Umlauf 514 d)
+
+Rueckkehr: v_inf bei Gruenhafen = v_inf Abflug der Hinreise (symmetrisch)
+  von Glutstein               : Eintritt (100 km Hoehe) 1845 m/s; Einfang in 100-km-Bahn antriebsgest. 1353 m/s
+  von heisse Schwester        : Eintritt (100 km Hoehe) 950 m/s; Einfang in 100-km-Bahn antriebsgest. 459 m/s
+  von kalte Schwester         : Eintritt (100 km Hoehe) 1229 m/s; Einfang in 100-km-Bahn antriebsgest. 737 m/s
+  von Guertel (Brocken R 5 km): Eintritt (100 km Hoehe) 1575 m/s; Einfang in 100-km-Bahn antriebsgest. 1083 m/s
+  von Riese 1                 : Eintritt (100 km Hoehe) 1981 m/s; Einfang in 100-km-Bahn antriebsgest. 1489 m/s
+  von Riese 2                 : Eintritt (100 km Hoehe) 2402 m/s; Einfang in 100-km-Bahn antriebsgest. 1910 m/s
+
+Monde Gruenhafen (aus 100-km-Bahn, Hohmann im Schwerefeld):
+  Mondbahn   300 km: dv= 126 m/s, Flugzeit 0.5 h, v_c Mond 363 m/s
+  Mondbahn   500 km: dv= 196 m/s, Flugzeit 0.8 h, v_c Mond 281 m/s
+  Mondbahn  1000 km: dv= 246 m/s, Flugzeit 1.9 h, v_c Mond 199 m/s
+  Mondbahn  2000 km: dv= 263 m/s, Flugzeit 4.9 h, v_c Mond 141 m/s
+  Mondbahn  4000 km: dv= 262 m/s, Flugzeit 13.2 h, v_c Mond 99 m/s
+
+Vorbeiflug heisse Schwester mit v_inf 708: Umlenkung bis 58 Grad, dv_max=688 m/s

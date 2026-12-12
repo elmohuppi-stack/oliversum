@@ -1,0 +1,47 @@
+Duese pc=100 bar, gamma 1.2:
+  eps=  2 pe= 12.08 bar  CF_vak=1.466  CF(10bar)=1.266  Anteil=0.86
+  eps=  3 pe=  6.56 bar  CF_vak=1.554  CF(10bar)=1.254  Anteil=0.81
+  eps=  4 pe=  4.35 bar  CF_vak=1.607  CF(10bar)=1.207  Anteil=0.75
+  eps=  6 pe=  2.49 bar  CF_vak=1.672  CF(10bar)=1.166  Anteil=0.70
+  eps= 10 pe=  1.25 bar  CF_vak=1.742  CF(10bar)=1.166  Anteil=0.67
+  eps= 20 pe=  0.51 bar  CF_vak=1.820  CF(10bar)=1.166  Anteil=0.64
+  eps= 40 pe=  0.21 bar  CF_vak=1.884  CF(10bar)=1.166  Anteil=0.62
+  pc=50 eps=3: Schubanteil bei 10 bar=0.62
+  pc=50 eps=6: Schubanteil bei 10 bar=0.58
+  pc=50 eps=10: Schubanteil bei 10 bar=0.56
+  pc=200 eps=3: Schubanteil bei 10 bar=0.90
+  pc=200 eps=6: Schubanteil bei 10 bar=0.82
+  pc=200 eps=10: Schubanteil bei 10 bar=0.76
+
+Ideal (ohne Verluste, Hohmann vom Boden, Drehung 5h): 1049 m/s; Kreisbahn 100 km v=492 m/s
+Ideal ab 4 km: 1003 m/s
+Ideal ab 8 km: 961 m/s
+Ideal ab 12 km: 921 m/s
+
+=== Luftmodell A, Duese eps=4, pc=100 bar, Isp_vak 330 s ===
+z0=   0 km m0=   300 kg D=0.39 m | dv= 3025 (Aufstieg 2785+Kreisen 240) Verl.: Wid  983 Schw  758 Druck  182 | max q=  72.5 kPa bei M 0.77 | T/W=1.4 h_end=20 km p=1.2 tB=102s
+z0=   0 km m0=  2000 kg D=0.74 m | dv= 2501 (Aufstieg 2263+Kreisen 239) Verl.: Wid  604 Schw  668 Druck  152 | max q= 109.5 kPa bei M 0.78 | T/W=1.4 h_end=20 km p=1.2 tB=89s
+z0=   0 km m0= 10000 kg D=1.26 m | dv= 2213 (Aufstieg 1993+Kreisen 220) Verl.: Wid  538 Schw  487 Druck  135 | max q= 220.9 kPa bei M 0.79 | T/W=1.7 h_end=20 km p=0.8 tB=67s
+z0=   4 km m0=   300 kg D=0.39 m | dv= 1579 (Aufstieg 1389+Kreisen 190) Verl.: Wid  278 Schw  304 Druck    8 | max q=  36.8 kPa bei M 0.98 | T/W=2.5 h_end=20 km p=0.5 tB=51s
+z0=   4 km m0=  2000 kg D=0.74 m | dv= 1439 (Aufstieg 1219+Kreisen 220) Verl.: Wid  208 Schw  198 Druck    9 | max q=  73.7 kPa bei M 1.89 | T/W=3.5 h_end=35 km p=0.3 tB=33s
+z0=   4 km m0= 10000 kg D=1.26 m | dv= 1338 (Aufstieg 1148+Kreisen 191) Verl.: Wid  137 Schw  178 Druck    9 | max q=  90.7 kPa bei M 2.09 | T/W=3.5 h_end=20 km p=0.3 tB=31s
+z0=   8 km m0=   300 kg D=0.39 m | dv= 1175 (Aufstieg 1023+Kreisen 152) Verl.: Wid   59 Schw  145 Druck    1 | max q=  11.6 kPa bei M 2.53 | T/W=3.5 h_end=10 km p=0.3 tB=32s
+z0=   8 km m0=  2000 kg D=0.74 m | dv= 1139 (Aufstieg 1008+Kreisen 131) Verl.: Wid   42 Schw  121 Druck    1 | max q=  15.2 kPa bei M 3.27 | T/W=3.5 h_end=5 km p=0.3 tB=32s
+z0=   8 km m0= 10000 kg D=1.26 m | dv= 1115 (Aufstieg 989+Kreisen 125) Verl.: Wid   24 Schw  120 Druck    1 | max q=  15.5 kPa bei M 3.33 | T/W=3.5 h_end=5 km p=0.3 tB=31s
+z0=  12 km m0=   300 kg D=0.39 m | dv= 1051 (Aufstieg 938+Kreisen 114) Verl.: Wid   11 Schw  113 Druck    0 | max q=   2.1 kPa bei M 3.52 | T/W=3.5 h_end=5 km p=0.3 tB=33s
+z0=  12 km m0=  2000 kg D=0.74 m | dv= 1044 (Aufstieg 931+Kreisen 113) Verl.: Wid    6 Schw  113 Druck    0 | max q=   2.1 kPa bei M 3.49 | T/W=3.5 h_end=5 km p=0.3 tB=33s
+z0=  12 km m0= 10000 kg D=1.26 m | dv= 1041 (Aufstieg 928+Kreisen 113) Verl.: Wid    3 Schw  113 Druck    0 | max q=   2.1 kPa bei M 3.53 | T/W=3.5 h_end=5 km p=0.3 tB=33s
+
+=== Luftmodell A, Duese eps=10, pc=100 bar, Isp_vak 330 s ===
+z0=   0 km m0=   300 kg D=0.39 m | dv= 3316 (Aufstieg 3050+Kreisen 266) Verl.: Wid 1097 Schw  727 Druck  363 | max q=  81.2 kPa bei M 0.81 | T/W=1.4 h_end=20 km p=1.2 tB=96s
+z0=   0 km m0=  2000 kg D=0.74 m | dv= 2697 (Aufstieg 2433+Kreisen 265) Verl.: Wid  660 Schw  637 Druck  297 | max q= 115.9 kPa bei M 0.82 | T/W=1.4 h_end=20 km p=1.2 tB=83s
+z0=   0 km m0= 10000 kg D=1.26 m | dv= 2372 (Aufstieg 2130+Kreisen 241) Verl.: Wid  569 Schw  466 Druck  263 | max q= 215.1 kPa bei M 0.80 | T/W=1.7 h_end=20 km p=0.8 tB=63s
+z0=   4 km m0=   300 kg D=0.39 m | dv= 1592 (Aufstieg 1425+Kreisen 167) Verl.: Wid  249 Schw  349 Druck   18 | max q=  28.9 kPa bei M 0.94 | T/W=2.0 h_end=20 km p=0.5 tB=63s
+z0=   4 km m0=  2000 kg D=0.74 m | dv= 1451 (Aufstieg 1304+Kreisen 147) Verl.: Wid  190 Schw  249 Druck   19 | max q=  45.7 kPa bei M 1.43 | T/W=2.5 h_end=10 km p=0.5 tB=47s
+z0=   4 km m0= 10000 kg D=1.26 m | dv= 1352 (Aufstieg 1156+Kreisen 196) Verl.: Wid  138 Schw  175 Druck   20 | max q=  92.6 kPa bei M 2.18 | T/W=3.5 h_end=20 km p=0.3 tB=30s
+z0=   8 km m0=   300 kg D=0.39 m | dv= 1176 (Aufstieg 1022+Kreisen 154) Verl.: Wid   59 Schw  145 Druck    2 | max q=  11.6 kPa bei M 2.46 | T/W=3.5 h_end=10 km p=0.3 tB=32s
+z0=   8 km m0=  2000 kg D=0.74 m | dv= 1141 (Aufstieg 1007+Kreisen 133) Verl.: Wid   42 Schw  120 Druck    2 | max q=  15.3 kPa bei M 3.24 | T/W=3.5 h_end=5 km p=0.3 tB=32s
+z0=   8 km m0= 10000 kg D=1.26 m | dv= 1116 (Aufstieg 989+Kreisen 127) Verl.: Wid   24 Schw  120 Druck    2 | max q=  15.5 kPa bei M 3.29 | T/W=3.5 h_end=5 km p=0.3 tB=31s
+z0=  12 km m0=   300 kg D=0.39 m | dv= 1052 (Aufstieg 935+Kreisen 117) Verl.: Wid   11 Schw  113 Druck    0 | max q=   2.1 kPa bei M 3.52 | T/W=3.5 h_end=5 km p=0.3 tB=33s
+z0=  12 km m0=  2000 kg D=0.74 m | dv= 1044 (Aufstieg 932+Kreisen 112) Verl.: Wid    6 Schw  113 Druck    0 | max q=   2.1 kPa bei M 3.49 | T/W=3.5 h_end=5 km p=0.3 tB=33s
+z0=  12 km m0= 10000 kg D=1.26 m | dv= 1041 (Aufstieg 928+Kreisen 112) Verl.: Wid    3 Schw  113 Druck    0 | max q=   2.1 kPa bei M 3.53 | T/W=3.5 h_end=5 km p=0.3 tB=33s

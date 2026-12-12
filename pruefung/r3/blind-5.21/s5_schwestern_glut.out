@@ -1,0 +1,95 @@
+Xe: B=1556 K (L~12.9 kJ/mol); Kontrolle Siedepunkt 1.013 bar -> 165.1 K (Tabelle 165.05)
+  T_sat(1 bar)=165 K
+  T_sat(2 bar)=178 K
+  T_sat(3 bar)=187 K
+  T_sat(5 bar)=199 K
+  T_sat(10 bar)=218 K
+  T_sat(20 bar)=242 K
+  p_sat(180 K)=2.21 bar
+  p_sat(190 K)=3.49 bar
+  p_sat(200 K)=5.25 bar
+  p_sat(210 K)=7.60 bar
+  p_sat(220 K)=10.65 bar
+  p_sat(230 K)=14.48 bar
+
+Kalte Schwester 1.9 a0: S=609 W/m2
+  A=0.2: T_eq=215 K; mit Treibhaus +15..+45 K -> 230-260 K; Haut 181 K
+  A=0.3: T_eq=208 K; mit Treibhaus +15..+45 K -> 223-253 K; Haut 175 K
+  A=0.4: T_eq=200 K; mit Treibhaus +15..+45 K -> 215-245 K; Haut 168 K
+  A=0.5: T_eq=191 K; mit Treibhaus +15..+45 K -> 206-236 K; Haut 161 K
+  Druck nach Kaltfalle (p = p_sat(T_kalt)):
+    kaelteste Stelle 180 K -> Luftdruck 2.2 bar
+    kaelteste Stelle 190 K -> Luftdruck 3.5 bar
+    kaelteste Stelle 200 K -> Luftdruck 5.2 bar
+    kaelteste Stelle 210 K -> Luftdruck 7.6 bar
+    kaelteste Stelle 218 K -> Luftdruck 10.0 bar
+  Xe-Saeule bei 10 bar: 4.69e+29 Atome/m2
+
+Xe-Hydrat (Xe*5.75 H2O, aus dem Gedaechtnis gering): Xe/H2O-Massenverh. = 1.27
+  Wassersaeule, die 10 bar Xe (1.02e5 kg/m2) bindet: 81 m GEL
+  Zersetzungsdruck auf Eis bei 180 K (dH~25 kJ/mol): 0.005 bar
+  Zersetzungsdruck auf Eis bei 200 K (dH~25 kJ/mol): 0.027 bar
+  Zersetzungsdruck auf Eis bei 220 K (dH~25 kJ/mol): 0.106 bar
+  Zersetzungsdruck auf Eis bei 250 K (dH~25 kJ/mol): 0.545 bar
+  ueber fluess. Wasser 280 K (dH~65 kJ/mol): 3.1 bar
+  ueber fluess. Wasser 290 K (dH~65 kJ/mol): 8.0 bar
+  ueber fluess. Wasser 300 K (dH~65 kJ/mol): 19.7 bar
+  ueber fluess. Wasser 310 K (dH~65 kJ/mol): 45.8 bar
+
+Diffusionsbegrenztes Entweichen durch Xenon (Koerper R 63.5 km, g 9.81):
+  H2O heisse Schw. f=0.1-0.5: b=4.63e+20, f=1.0e-01: 2.69e+16 /m2s = 2.53e-02 kg/m2/a -> Vorrat 3e+04-2e+05 kg/m2 weg in 1.2e+06-8.3e+06 a
+  H2O heisse Schw. f=0.1-0.5: b=4.63e+20, f=5.0e-01: 1.34e+17 /m2s = 1.27e-01 kg/m2/a -> Vorrat 3e+04-2e+05 kg/m2 weg in 2.4e+05-1.7e+06 a
+  H2O Gruenhafen Kaltfalle f=6e-6 (220K,4bar): b=4.63e+20, f=4.0e-07: 1.07e+11 /m2s = 1.01e-07 kg/m2/a -> Vorrat 3e+04-2e+05 kg/m2 weg in 3.0e+11-2.1e+12 a
+  H2O Gruenhafen Kaltfalle f=6e-6 (220K,4bar): b=4.63e+20, f=6.5e-06: 1.75e+12 /m2s = 1.65e-06 kg/m2/a -> Vorrat 3e+04-2e+05 kg/m2 weg in 1.8e+10-1.3e+11 a
+  O2 f=0.01: b=2.89e+20, f=1.0e-02: 1.47e+15 /m2s = 2.46e-03 kg/m2/a -> Vorrat 2e+02-2e+02 kg/m2 weg in 9.7e+04-9.7e+04 a
+  O2 f=0.01: b=2.89e+20, f=1.0e-02: 1.47e+15 /m2s = 2.46e-03 kg/m2/a -> Vorrat 2e+02-2e+02 kg/m2 weg in 9.7e+04-9.7e+04 a
+
+Jeans-Verlust von Xenon als Funktion der Exobasen-Temperatur (isotherme Oberluft):
+  T=180 K: lambda_Boden=52.9, lambda_Exo=26.9, r_exo=129 km, Verlust 3.63e-02 kg/m2/Gyr = 3.6e-05 % der 10-bar-Luft je Gyr
+  T=200 K: lambda_Boden=47.6, lambda_Exo=21.6, r_exo=144 km, Verlust 5.51e+00 kg/m2/Gyr = 0.0054 % der 10-bar-Luft je Gyr
+  T=220 K: lambda_Boden=43.2, lambda_Exo=17.3, r_exo=164 km, Verlust 3.21e+02 kg/m2/Gyr = 0.31 % der 10-bar-Luft je Gyr
+  T=240 K: lambda_Boden=39.6, lambda_Exo=13.7, r_exo=190 km, Verlust 9.08e+03 kg/m2/Gyr = 8.9 % der 10-bar-Luft je Gyr
+  T=260 K: lambda_Boden=36.6, lambda_Exo=10.6, r_exo=225 km, Verlust 1.46e+05 kg/m2/Gyr = 1.4e+02 % der 10-bar-Luft je Gyr
+  T=280 K: lambda_Boden=34.0, lambda_Exo=8.0, r_exo=277 km, Verlust 1.49e+06 kg/m2/Gyr = 1.5e+03 % der 10-bar-Luft je Gyr
+  T=300 K: lambda_Boden=31.7, lambda_Exo=5.8, r_exo=361 km, Verlust 1.04e+07 kg/m2/Gyr = 1e+04 % der 10-bar-Luft je Gyr
+  T=350: lambda_Boden=27.2, Exobasen-lambda<=1.5 -> hydrodynamisch, Xe geht verloren
+Heisse Schwester A=0.3: absorbiert 786 W/m2 (Runaway ab 330+-25), T_eq 343 K, Haut 289 K
+Heisse Schwester A=0.5: absorbiert 561 W/m2 (Runaway ab 330+-25), T_eq 315 K, Haut 265 K
+Heisse Schwester A=0.7: absorbiert 337 W/m2 (Runaway ab 330+-25), T_eq 278 K, Haut 233 K
+  Wasser 30 m GEL -> Dampfdruck 3 bar
+  Wasser 210 m GEL -> Dampfdruck 21 bar
+Thermische Gezeit dp/p=0.0001: Drehmoment ~1.5e+10 Nm
+Thermische Gezeit dp/p=0.001: Drehmoment ~1.5e+11 Nm
+Koerpergezeit k2/Q=0.0001: 1.4e+07 Nm
+Koerpergezeit k2/Q=0.001: 1.4e+08 Nm
+Drehimpuls bei 5 h: 2.8e+24 -> Aenderungszeit bei 6e10 Nm: 1.5 Myr
+Lamb-Resonanz halbtaegig: Tag ~ 32 min
+
+Glutstein 0.4 a0: S=13750 W/m2
+  Gestein A=0.05 eps=0.95: Sonnenpunkt 702 K
+  Gestein A=0.1 eps=0.9: Sonnenpunkt 702 K
+  Gestein A=0.2 eps=0.85: Sonnenpunkt 691 K
+  Metallsee alpha_sicht=0.3 eps_IR=0.15: 835 K (ohne Waermeabfluss)
+  Metallsee alpha_sicht=0.4 eps_IR=0.1: 992 K (ohne Waermeabfluss)
+  Metallsee alpha_sicht=0.5 eps_IR=0.3: 797 K (ohne Waermeabfluss)
+  Gallium          Schmelzp. 303 K: fluessig bis 88 Grad vom Sonnenpunkt (48 % der Oberflaeche)
+  Indium           Schmelzp. 430 K: fluessig bis 82 Grad vom Sonnenpunkt (43 % der Oberflaeche)
+  Zinn             Schmelzp. 505 K: fluessig bis 74 Grad vom Sonnenpunkt (37 % der Oberflaeche)
+  Bismut           Schmelzp. 545 K: fluessig bis 69 Grad vom Sonnenpunkt (32 % der Oberflaeche)
+  Thallium         Schmelzp. 577 K: fluessig bis 63 Grad vom Sonnenpunkt (27 % der Oberflaeche)
+  Cadmium          Schmelzp. 594 K: fluessig bis 59 Grad vom Sonnenpunkt (24 % der Oberflaeche)
+  Blei             Schmelzp. 601 K: fluessig bis 57 Grad vom Sonnenpunkt (23 % der Oberflaeche)
+  Zink             Schmelzp. 693 K: fluessig bis 18 Grad vom Sonnenpunkt (2 % der Oberflaeche)
+  Tellur           Schmelzp. 723 K: fluessig bis 0 Grad vom Sonnenpunkt (0 % der Oberflaeche)
+  Pb-Sn-Eutektikum Schmelzp. 456 K: fluessig bis 80 Grad vom Sonnenpunkt (41 % der Oberflaeche)
+  Verdampfung ins Vakuum Blei    : 600K: 4.5e+00 km/Gyr; 700K: 8.3e+02 km/Gyr; 800K: 4.1e+04 km/Gyr; 1000K: 9.7e+06 km/Gyr
+  Verdampfung ins Vakuum Zinn    : 600K: 2.9e-09 km/Gyr; 700K: 1.3e-05 km/Gyr; 800K: 7.2e-03 km/Gyr; 1000K: 4.9e+01 km/Gyr
+  Verdampfung ins Vakuum Bismut  : 600K: 9.9e+00 km/Gyr; 700K: 2.0e+03 km/Gyr; 800K: 1.0e+05 km/Gyr; 1000K: 2.6e+07 km/Gyr
+  Verdampfung ins Vakuum Zink    : 600K: 4.5e+06 km/Gyr; 700K: 1.7e+08 km/Gyr; 800K: 2.7e+09 km/Gyr; 1000K: 1.2e+11 km/Gyr
+  Verdampfung ins Vakuum Cadmium : 600K: 1.4e+08 km/Gyr; 700K: 3.2e+09 km/Gyr; 800K: 3.3e+10 km/Gyr; 1000K: 8.5e+11 km/Gyr
+  Verdampfung ins Vakuum Gallium : 600K: 3.0e-06 km/Gyr; 700K: 5.1e-03 km/Gyr; 800K: 1.4e+00 km/Gyr; 1000K: 3.3e+03 km/Gyr
+  Verdampfung ins Vakuum Indium  : 600K: 5.4e-04 km/Gyr; 700K: 4.2e-01 km/Gyr; 800K: 6.2e+01 km/Gyr; 1000K: 6.5e+04 km/Gyr
+  Jeans lambda Blei bei 700 K, v_esc 239: 1.01
+  Jeans lambda Blei bei 1000 K, v_esc 239: 0.71
+  Jeans lambda Zinn bei 700 K, v_esc 239: 0.58
+  Jeans lambda Zinn bei 1000 K, v_esc 239: 0.41

@@ -1,0 +1,51 @@
+cp Xe-Luft=159 J/kgK, trockenadiabat. Gradient am Boden=62 K/km
+Schall 310K=181 m/s, 222K=154 m/s
+Dichte Boden=50.6 kg/m3; Saeule p/g=1.02e+05 kg/m2
+
+A: trockenadiabat 310->222K
+  z=   0 km T=  310 K p=1.000e+01 bar rho=5.064e+01 kg/m3
+  z=   2 km T=  222 K p=3.045e+00 bar rho=2.154e+01 kg/m3
+  z=   4 km T=  222 K p=8.590e-01 bar rho=6.075e+00 kg/m3
+  z=   8 km T=  222 K p=8.451e-02 bar rho=5.977e-01 kg/m3
+  z=  12 km T=  222 K p=1.063e-02 bar rho=7.518e-02 kg/m3
+  z=  16 km T=  222 K p=1.648e-03 bar rho=1.165e-02 kg/m3
+  z=  20 km T=  222 K p=3.053e-04 bar rho=2.159e-03 kg/m3
+  z=  30 km T=  222 K p=8.481e-06 bar rho=5.997e-05 kg/m3
+  z=  40 km T=  222 K p=4.709e-07 bar rho=3.330e-06 kg/m3
+  z=  50 km T=  222 K p=4.351e-08 bar rho=3.077e-07 kg/m3
+  z=  60 km T=  222 K p=5.913e-09 bar rho=4.182e-08 kg/m3
+  z=  80 km T=  222 K p=2.516e-10 bar rho=1.779e-09 kg/m3
+  z= 100 km T=  222 K p=2.317e-11 bar rho=1.639e-10 kg/m3
+  z= 150 km T=  222 K p=4.214e-13 bar rho=2.980e-12 kg/m3
+
+B: halber Gradient, Strat 240K
+  z=   0 km T=  310 K p=1.000e+01 bar rho=5.064e+01 kg/m3
+  z=   2 km T=  250 K p=3.430e+00 bar rho=2.151e+01 kg/m3
+  z=   4 km T=  240 K p=1.068e+00 bar rho=6.989e+00 kg/m3
+  z=   8 km T=  240 K p=1.251e-01 bar rho=8.183e-01 kg/m3
+  z=  12 km T=  240 K p=1.838e-02 bar rho=1.203e-01 kg/m3
+  z=  16 km T=  240 K p=3.277e-03 bar rho=2.143e-02 kg/m3
+  z=  20 km T=  240 K p=6.890e-04 bar rho=4.507e-03 kg/m3
+  z=  30 km T=  240 K p=2.504e-05 bar rho=1.638e-04 kg/m3
+  z=  40 km T=  240 K p=1.727e-06 bar rho=1.130e-05 kg/m3
+  z=  50 km T=  240 K p=1.908e-07 bar rho=1.248e-06 kg/m3
+  z=  60 km T=  240 K p=3.011e-08 bar rho=1.970e-07 kg/m3
+  z=  80 km T=  240 K p=1.624e-09 bar rho=1.062e-08 kg/m3
+  z= 100 km T=  240 K p=1.788e-10 bar rho=1.170e-09 kg/m3
+  z= 150 km T=  240 K p=4.392e-12 bar rho=2.873e-11 kg/m3
+
+C: isotherm 310K (oberes Extrem)
+  z=   0 km T=  310 K p=1.000e+01 bar rho=5.064e+01 kg/m3
+  z=   2 km T=  310 K p=3.816e+00 bar rho=1.932e+01 kg/m3
+  z=   4 km T=  310 K p=1.542e+00 bar rho=7.807e+00 kg/m3
+  z=   8 km T=  310 K p=2.929e-01 bar rho=1.484e+00 kg/m3
+  z=  12 km T=  310 K p=6.638e-02 bar rho=3.362e-01 kg/m3
+  z=  16 km T=  310 K p=1.746e-02 bar rho=8.845e-02 kg/m3
+  z=  20 km T=  310 K p=5.222e-03 bar rho=2.645e-02 kg/m3
+  z=  30 km T=  310 K p=4.012e-04 bar rho=2.032e-03 kg/m3
+  z=  40 km T=  310 K p=5.061e-05 bar rho=2.563e-04 kg/m3
+  z=  50 km T=  310 K p=9.195e-06 bar rho=4.656e-05 kg/m3
+  z=  60 km T=  310 K p=2.202e-06 bar rho=1.115e-05 kg/m3
+  z=  80 km T=  310 K p=2.296e-07 bar rho=1.163e-06 kg/m3
+  z= 100 km T=  310 K p=4.161e-08 bar rho=2.107e-07 kg/m3
+  z= 150 km T=  310 K p=2.360e-09 bar rho=1.195e-08 kg/m3
