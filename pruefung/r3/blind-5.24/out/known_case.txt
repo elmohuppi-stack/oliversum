@@ -1,0 +1,5 @@
+Erde, Einzelorbits (a,e,i) -> Treffer je Jahr:
+  Apophis-aehnlich Apollo: 4.82e-09 /a
+  Typischer Apollo a=1.8 e=0.55 i=10: 2.46e-09 /a
+  Icarus: 1.77e-09 /a
+Mischung kreuzender Orbits: Mittel 1.30e-08 /a, Median 3.76e-09 /a (Literatur: ~1.5-2e-9 /a je NEA >1km bei 1000 Objekten, 1 Einschlag/0.5-0.7 Mio a)

@@ -1,0 +1,21 @@
+O2-Geschichte (Anteil in % von 1 %)                      L1  O2 verloren       C (kg)  Wasser (kg)
+konstant 1 % (5.23)                                   6e+07      6.0e+16      1.9e+16 1.2e+16-6.6e+16
+konstant 1 % (5.23)                                   4e+08      4.0e+17      1.2e+17 8.0e+16-4.4e+17
+0,1 % bis -300 Mio a, Anstieg bis -100 Mio a          6e+07      1.7e+16      5.2e+15 3.4e+15-1.8e+16
+0,1 % bis -300 Mio a, Anstieg bis -100 Mio a          4e+08      1.1e+17      3.5e+16 2.2e+16-1.2e+17
+0,05 % bis -300 Mio a, Anstieg bis -100 Mio a         6e+07      1.4e+16      4.5e+15 2.9e+15-1.6e+16
+0,05 % bis -300 Mio a, Anstieg bis -100 Mio a         4e+08      9.6e+16      3.0e+16 1.9e+16-1.1e+17
+0,1 % bis -150 Mio a, Anstieg bis -50 Mio a           6e+07      1.1e+16      3.6e+15 2.3e+15-1.3e+16
+0,1 % bis -150 Mio a, Anstieg bis -50 Mio a           4e+08      7.6e+16      2.4e+16 1.5e+16-8.4e+16
+0,3 % bis -300 Mio a, Anstieg bis -100 Mio a          6e+07      2.6e+16      8.2e+15 5.3e+15-2.9e+16
+0,3 % bis -300 Mio a, Anstieg bis -100 Mio a          4e+08      1.8e+17      5.5e+16 3.5e+16-1.9e+17
+
+Zum Vergleich: Kohlenstoff im Planeten bisher 3e16-1e17 kg (1,5-4,7 % des Silikats, 5.16), Wasser gesamt 9e16 kg, heutiges Meer 1,5e15-1e16 kg
+
+Einschlagszeitalter: Eintrag E kg Eis (CO2+Wasser) in D Mio a -> kg/a, Steine (1 m, Eis 500 kg) je Jahr, Schichtdicke
+ E=3e+16 kg in  20 Mio a: 1.5e+09 kg/a, 1-m-Eisbrocken je Jahr 3.0e+06 (einer je 11 s), Flaeche je Brocken 16900 m2
+ E=3e+16 kg in 100 Mio a: 3.0e+08 kg/a, 1-m-Eisbrocken je Jahr 6.0e+05 (einer je 53 s), Flaeche je Brocken 84500 m2
+ E=1e+17 kg in  20 Mio a: 5.0e+09 kg/a, 1-m-Eisbrocken je Jahr 1.0e+07 (einer je 3 s), Flaeche je Brocken 5070 m2
+ E=1e+17 kg in 100 Mio a: 1.0e+09 kg/a, 1-m-Eisbrocken je Jahr 2.0e+06 (einer je 16 s), Flaeche je Brocken 25350 m2
+Reservoir fuer ein einmaliges Zeitalter bei Treffer je Koerper 1e-4...1e-2 (5.24, Oepik, Kreuzerzeit): 1e+19 - 1e+21 kg fuer E=1e17
+Lokale Quelle (Ring/Mond, Wirkungsgrad ~1): Eisbrocken mit 1e17 kg = Kugel R 29 km (930 kg/m3), das 1.7 % der Planetenmasse

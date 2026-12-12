@@ -1,0 +1,26 @@
+
+Cdot=1e+07 kg C/a -> Karbonat 8.33e+07 kg/a, 1 Mrd a 8.33e+16 kg
+  F=1.3e-08/a: Karbonatmasse in Kreuzerbahnen M_c = 6.41e+15 kg (0.001 Grünhafen-Massen)
+     riesengekoppelt mu=1e-3: Zufluss in den Kreuzerzustand 2.91e+11 kg/a -> 2.9e+20 kg in 1 Mrd a
+     riesengekoppelt mu=1e-4: Zufluss in den Kreuzerzustand 4.58e+10 kg/a -> 4.6e+19 kg in 1 Mrd a
+     innere Kreuzer (zensiert, >=): Zufluss in den Kreuzerzustand 1.28e+10 kg/a -> 1.3e+19 kg in 1 Mrd a
+  F=3.2e-08/a: Karbonatmasse in Kreuzerbahnen M_c = 2.60e+15 kg (0.000 Grünhafen-Massen)
+     riesengekoppelt mu=1e-3: Zufluss in den Kreuzerzustand 1.18e+11 kg/a -> 1.2e+20 kg in 1 Mrd a
+     riesengekoppelt mu=1e-4: Zufluss in den Kreuzerzustand 1.86e+10 kg/a -> 1.9e+19 kg in 1 Mrd a
+     innere Kreuzer (zensiert, >=): Zufluss in den Kreuzerzustand 5.21e+09 kg/a -> 5.2e+18 kg in 1 Mrd a
+  Gürtelmasse aus Treffer-Ausbeute (konstante Rate wie in 1. Mio a, Anteil nachhaltig 1.0): 1.5e+19 kg = 2 Grünhafen-Massen
+  Gürtelmasse aus Treffer-Ausbeute (konstante Rate wie in 1. Mio a, Anteil nachhaltig 0.3): 4.9e+19 kg = 8 Grünhafen-Massen
+  Gürtelmasse aus Treffer-Ausbeute (konstante Rate wie in 1. Mio a, Anteil nachhaltig 0.03): 4.9e+20 kg = 82 Grünhafen-Massen
+
+Cdot=1e+08 kg C/a -> Karbonat 8.33e+08 kg/a, 1 Mrd a 8.33e+17 kg
+  F=1.3e-08/a: Karbonatmasse in Kreuzerbahnen M_c = 6.41e+16 kg (0.011 Grünhafen-Massen)
+     riesengekoppelt mu=1e-3: Zufluss in den Kreuzerzustand 2.91e+12 kg/a -> 2.9e+21 kg in 1 Mrd a
+     riesengekoppelt mu=1e-4: Zufluss in den Kreuzerzustand 4.58e+11 kg/a -> 4.6e+20 kg in 1 Mrd a
+     innere Kreuzer (zensiert, >=): Zufluss in den Kreuzerzustand 1.28e+11 kg/a -> 1.3e+20 kg in 1 Mrd a
+  F=3.2e-08/a: Karbonatmasse in Kreuzerbahnen M_c = 2.60e+16 kg (0.004 Grünhafen-Massen)
+     riesengekoppelt mu=1e-3: Zufluss in den Kreuzerzustand 1.18e+12 kg/a -> 1.2e+21 kg in 1 Mrd a
+     riesengekoppelt mu=1e-4: Zufluss in den Kreuzerzustand 1.86e+11 kg/a -> 1.9e+20 kg in 1 Mrd a
+     innere Kreuzer (zensiert, >=): Zufluss in den Kreuzerzustand 5.21e+10 kg/a -> 5.2e+19 kg in 1 Mrd a
+  Gürtelmasse aus Treffer-Ausbeute (konstante Rate wie in 1. Mio a, Anteil nachhaltig 1.0): 1.5e+20 kg = 25 Grünhafen-Massen
+  Gürtelmasse aus Treffer-Ausbeute (konstante Rate wie in 1. Mio a, Anteil nachhaltig 0.3): 4.9e+20 kg = 82 Grünhafen-Massen
+  Gürtelmasse aus Treffer-Ausbeute (konstante Rate wie in 1. Mio a, Anteil nachhaltig 0.03): 4.9e+21 kg = 822 Grünhafen-Massen

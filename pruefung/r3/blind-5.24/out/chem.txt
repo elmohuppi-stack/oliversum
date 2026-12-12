@@ -1,0 +1,39 @@
+== Stoechiometrie je kg organischem Kohlenstoff (Kohlenhydrat CH2O / Lipid CH2) ==
+Kohlenhydrat CH2O: O2 2.66 kg/kg C ; Wasser eingebaut 1.50 kg/kg C ; = 0.56 kg je kg O2 ; C je kg O2 = 0.375
+Lipid/Kerogen CH2: O2 4.00 kg/kg C ; Wasser eingebaut 1.50 kg/kg C ; = 0.38 kg je kg O2 ; C je kg O2 = 0.250
+
+== Traeger A: CO2 (Eis/Gas):  CO2 + H2O -> CH2O + O2 ==
+  CO2 je kg C: 3.66 kg ; Rueckstand: keiner ; Alkalinitaet: 0 ; netto O2 je kg C: 2.66 kg ; Wasser: 1.50 kg/kg C
+
+== Traeger B: CaCO3 ==
+  CaCO3 je kg C: 8.33 kg ; C-Anteil 0.120
+  Reaktion CaCO3 + H2O -> CH2O + O2 + CaO(=Ca(OH)2-Basenueberschuss): Ueberschuss 4.67 kg CaO (= 3.34 kg Ca) je kg C; Alkalinitaet 167 mol Aeq je kg C (167 Aeq)
+  Neutralisierung durch Entgasung: CaCO3 + SiO2 -> CaSiO3 + CO2 (Thermometamorphose >600-700 C): je kg C 5.00 kg SiO2 verbraucht, 9.67 kg CaSiO3 bleibt; Enthalpie +90 kJ/mol -> 7.5 MJ/kg C
+  Alternative Neutralisierung durch Atmosphaeren-CO2: CaO + CO2 -> CaCO3: je kg C 3.66 kg CO2 aus der Luft noetig (= soviel wie Traeger A bringt)
+
+== Mengen bei 1e7..1e8 kg C/a ueber 1 Mrd a ==
+Luftmasse 5.17e+15 kg; CO2 in der Luft 1.7e+12-1.7e+13 kg => Verweilzeit des CO2 gegen Photosynthese:
+  Cdot=1e+07: CO2-Verbrauch 3.66e+07 kg/a -> Verweilzeit 4.8e+04-4.8e+05 a
+  Cdot=1e+08: CO2-Verbrauch 3.66e+08 kg/a -> Verweilzeit 4.8e+03-4.8e+04 a
+
+Cdot=1e+07 kg C/a x 1e9 a = 1.0e+16 kg C:
+  Karbonat angeliefert 8.33e+16 kg = 1.4 % Planetenmasse ; Schicht (rho=2700) 0.61 km ; (mit Porositaet 30 %: 0.87 km)
+  davon bleibt nach Entgasung als CaSiO3 9.67e+16 kg (1.6 % Pl.) ; Dicke (rho 2900) 0.66 km
+  Organisches Gestein (Kerogen CH2, rho 1100): 1.17e+16 kg = Schicht 0.21 km ; Kohlenhydrat 2.50e+16 kg
+  Traeger A: CO2 angeliefert 3.66e+16 kg (0.62 % Pl.), Rest-Gestein = nur organischer C 1.0e+16 kg: Schicht (rho 1100) 0.18 km; Wasser 1.5e+16 kg
+
+Cdot=1e+08 kg C/a x 1e9 a = 1.0e+17 kg C:
+  Karbonat angeliefert 8.33e+17 kg = 14.1 % Planetenmasse ; Schicht (rho=2700) 6.09 km ; (mit Porositaet 30 %: 8.70 km)
+  davon bleibt nach Entgasung als CaSiO3 9.67e+17 kg (16.3 % Pl.) ; Dicke (rho 2900) 6.58 km
+  Organisches Gestein (Kerogen CH2, rho 1100): 1.17e+17 kg = Schicht 2.10 km ; Kohlenhydrat 2.50e+17 kg
+  Traeger A: CO2 angeliefert 3.66e+17 kg (6.18 % Pl.), Rest-Gestein = nur organischer C 1.0e+17 kg: Schicht (rho 1100) 1.79 km; Wasser 1.5e+17 kg
+
+== Alkalinitaets-Abschaetzung (ohne Entgasung): Aeq-Ueberschuss je Jahr ==
+  Cdot=1e+07: 1.67e+09 Aeq/a ; Erdozean hat 3e18 Aeq bei 1.4e21 kg Wasser; bei 1e17 kg Meer: ~2e14 Aeq*(1e17/1.4e21)=2.3e11 -> Ozean-Alkalinitaet verdoppelt in 138 a
+  Cdot=1e+08: 1.67e+10 Aeq/a ; Erdozean hat 3e18 Aeq bei 1.4e21 kg Wasser; bei 1e17 kg Meer: ~2e14 Aeq*(1e17/1.4e21)=2.3e11 -> Ozean-Alkalinitaet verdoppelt in 14 a
+
+== Thermometamorphose-Tiefe (Waermefluss 0.25-0.4 W/m2, k=2.5 W/m/K, T_s=310 K) fuer CaCO3+SiO2 -> ~900 K ==
+  q=0.25: Tiefe 5.9 km  (Gradient 100 K/km)
+  q=0.4: Tiefe 3.7 km  (Gradient 160 K/km)
+  Lava-Ueberdeckung wenn 3 % des Waermestroms als Magmaadvektion (1.5 MJ/kg, rho 3000): 63 m/Mio a -> 5 km Ueberdeckung in 79 Mio a
+  Lava-Ueberdeckung wenn 10 % des Waermestroms als Magmaadvektion (1.5 MJ/kg, rho 3000): 210 m/Mio a -> 5 km Ueberdeckung in 24 Mio a

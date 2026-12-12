@@ -1,0 +1,31 @@
+GM=1.1813e+17  v_circ(a0)=7001.2 m/s  P0=25.033 d  Orbits/Gyr=1.459e+10
+v_esc Gruenhafen (G=100x) = 1116.5 m/s ; g=9.82
+R_Zentralkoerper = 1.566e+07 m = 0.0065 a0 ; v_esc star=122810 m/s
+Einstrahlung bei a0 = 2192 W/m2 ; absorbierte Leistung (A=0.3) = 1.94e+13 W
+  a= 0.40 a0: P=     6.3 d  S= 13701.1 W/m2  T_eq(A=0.3)= 453.5 K
+  a= 0.70 a0: P=    14.7 d  S=  4473.8 W/m2  T_eq(A=0.3)= 342.8 K
+  a= 1.00 a0: P=    25.0 d  S=  2192.2 W/m2  T_eq(A=0.3)= 286.8 K
+  a= 1.90 a0: P=    65.6 d  S=   607.3 W/m2  T_eq(A=0.3)= 208.1 K
+  a= 2.60 a0: P=   104.9 d  S=   324.3 W/m2  T_eq(A=0.3)= 177.9 K
+  a= 4.25 a0: P=   219.3 d  S=   121.4 W/m2  T_eq(A=0.3)= 139.1 K
+  a= 7.50 a0: P=   514.1 d  S=    39.0 W/m2  T_eq(A=0.3)= 104.7 K
+  a=14.00 a0: P=  1311.2 d  S=    11.2 W/m2  T_eq(A=0.3)=  76.6 K
+  a=30.00 a0: P=  4112.8 d  S=     2.4 W/m2  T_eq(A=0.3)=  52.4 K
+Riese a=4.25: Hill-Radius=0.295 a0, chaotische Zone aussen/innen ~ 1.3*mu^(2/7)*a=0.77 a0, Umlauf 219 d
+Riese a=7.5: Hill-Radius=0.520 a0, chaotische Zone aussen/innen ~ 1.3*mu^(2/7)*a=1.35 a0, Umlauf 514 d
+Hill-Stabilitaet Riesen (mu=1e-3 beide): Delta/R_H,mutual = 6.33 (>3.46 noetig)
+Gruenhafen Hill-Radius = 11606 km
+Luftmasse = 5.165e+15 kg ; O2-Masse (1 mol%) = 1.27e+13 kg ; CO2 (0.1-1 mol%) = 1.74e+12 - 1.74e+13 kg => C = 4.8e+11 - 4.8e+12 kg
+O2-Verlust 6e+07 kg/a, C je O2 0.25: C = 1.50e+07 kg/a ; 1 Mrd a: 1.50e+16 kg C = 0.25 % Planetenmasse
+O2-Verlust 6e+07 kg/a, C je O2 0.375: C = 2.25e+07 kg/a ; 1 Mrd a: 2.25e+16 kg C = 0.38 % Planetenmasse
+O2-Verlust 4e+08 kg/a, C je O2 0.25: C = 1.00e+08 kg/a ; 1 Mrd a: 1.00e+17 kg C = 1.69 % Planetenmasse
+O2-Verlust 4e+08 kg/a, C je O2 0.375: C = 1.50e+08 kg/a ; 1 Mrd a: 1.50e+17 kg C = 2.53 % Planetenmasse
+Bedarf laut Auftrag: 1e7-1e8 kg C/a
+Cdot=1e+07: Karbonat 8.33e+07 kg/a ; 1 Mrd a 8.33e+16 kg = 1.4 % Planetenmasse ; Schicht (rho 2700, ganze Kugel) = 0.61 km
+        CO2-Eis(rein): 3.67e+07 kg/a, 1 Mrd a 3.67e+16 kg (0.6 % Pl.) ; Kohlenstoff organisch: Schicht (rho 1300) 0.15 km
+Cdot=1e+08: Karbonat 8.33e+08 kg/a ; 1 Mrd a 8.33e+17 kg = 14.1 % Planetenmasse ; Schicht (rho 2700, ganze Kugel) = 6.09 km
+        CO2-Eis(rein): 3.67e+08 kg/a, 1 Mrd a 3.67e+17 kg (6.2 % Pl.) ; Kohlenstoff organisch: Schicht (rho 1300) 1.52 km
+Eintrag Karbonat 8.3e+07 kg/a bei v_ein=2.3 km/s: Leistung=6.98e+06 W = 0.4 ppm der absorbierten Strahlung
+Eintrag Karbonat 8.3e+08 kg/a bei v_ein=2.3 km/s: Leistung=6.98e+07 W = 3.6 ppm der absorbierten Strahlung
+Gesteinsschale 17,5 km: Masse 2.66e+18 kg ; C bei 0.03/0.3/1 wt%: 8.0e+14 8.0e+15 2.7e+16 kg
+Waermeleistung Gruenhafen 1.27e+10 - 2.03e+10 W gegen Erde 4.7e13 W: Faktor 3.2e-04

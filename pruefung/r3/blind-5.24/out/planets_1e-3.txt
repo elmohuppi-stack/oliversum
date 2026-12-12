@@ -1,0 +1,19 @@
+# planets tmax=0.3 Myr mug=0.001 a=4.25,7.5 dtfac=0.01 m_small=3.35e-07
+t=0.0300 Myr: [Glutstein a=0.4000 e=0.0027 i=0.81] [heisse Schw. a=0.7000 e=0.0227 i=1.05] [Gruenhafen a=1.0000 e=0.0449 i=0.23] [kalte Schw. a=1.9004 e=0.0430 i=6.14] [Riese1 a=4.2519 e=0.0260 i=1.02] [Riese2 a=7.4893 e=0.0377 i=0.88]
+t=0.0600 Myr: [Glutstein a=0.4000 e=0.0038 i=0.39] [heisse Schw. a=0.7000 e=0.0337 i=0.60] [Gruenhafen a=1.0000 e=0.0649 i=0.81] [kalte Schw. a=1.9008 e=0.0336 i=1.00] [Riese1 a=4.2533 e=0.0321 i=1.36] [Riese2 a=7.4660 e=0.0315 i=0.43]
+t=0.0900 Myr: [Glutstein a=0.4000 e=0.0048 i=0.91] [heisse Schw. a=0.7000 e=0.0218 i=0.39] [Gruenhafen a=1.0000 e=0.0614 i=1.12] [kalte Schw. a=1.9007 e=0.0205 i=6.28] [Riese1 a=4.2542 e=0.0327 i=0.88] [Riese2 a=7.4579 e=0.0344 i=0.99]
+t=0.1200 Myr: [Glutstein a=0.4000 e=0.0051 i=0.42] [heisse Schw. a=0.7000 e=0.0079 i=0.98] [Gruenhafen a=1.0000 e=0.0322 i=1.27] [kalte Schw. a=1.9007 e=0.0353 i=1.85] [Riese1 a=4.2520 e=0.0262 i=0.83] [Riese2 a=7.4776 e=0.0363 i=1.02]
+t=0.1500 Myr: [Glutstein a=0.4000 e=0.0045 i=0.74] [heisse Schw. a=0.7000 e=0.0202 i=0.59] [Gruenhafen a=1.0000 e=0.0116 i=0.81] [kalte Schw. a=1.9003 e=0.0521 i=5.55] [Riese1 a=4.2508 e=0.0270 i=1.35] [Riese2 a=7.5042 e=0.0393 i=0.45]
+t=0.1800 Myr: [Glutstein a=0.4000 e=0.0036 i=0.39] [heisse Schw. a=0.7000 e=0.0281 i=0.41] [Gruenhafen a=1.0000 e=0.0474 i=0.46] [kalte Schw. a=1.8999 e=0.0200 i=1.98] [Riese1 a=4.2579 e=0.0340 i=1.08] [Riese2 a=7.5104 e=0.0353 i=0.83]
+t=0.2100 Myr: [Glutstein a=0.4000 e=0.0029 i=0.71] [heisse Schw. a=0.7000 e=0.0207 i=1.15] [Gruenhafen a=1.0000 e=0.0656 i=0.22] [kalte Schw. a=1.9000 e=0.0207 i=5.89] [Riese1 a=4.2530 e=0.0317 i=0.69] [Riese2 a=7.5067 e=0.0276 i=1.10]
+t=0.2400 Myr: [Glutstein a=0.4000 e=0.0027 i=0.62] [heisse Schw. a=0.7000 e=0.0153 i=0.32] [Gruenhafen a=1.0000 e=0.0582 i=0.48] [kalte Schw. a=1.9004 e=0.0534 i=3.26] [Riese1 a=4.2522 e=0.0235 i=1.25] [Riese2 a=7.4853 e=0.0381 i=0.61]
+t=0.2700 Myr: [Glutstein a=0.4000 e=0.0032 i=0.75] [heisse Schw. a=0.7000 e=0.0232 i=0.68] [Gruenhafen a=1.0000 e=0.0265 i=0.85] [kalte Schw. a=1.9011 e=0.0418 i=5.34] [Riese1 a=4.2539 e=0.0190 i=1.24] [Riese2 a=7.4620 e=0.0386 i=0.64]
+t=0.3000 Myr: [Glutstein a=0.4000 e=0.0036 i=0.63] [heisse Schw. a=0.7000 e=0.0223 i=1.00] [Gruenhafen a=1.0000 e=0.0149 i=1.26] [kalte Schw. a=1.9006 e=0.0243 i=3.77] [Riese1 a=4.2543 e=0.0312 i=0.68] [Riese2 a=7.4582 e=0.0344 i=1.11]
+t=0.3000 Myr: [Glutstein a=0.4000 e=0.0036 i=0.63] [heisse Schw. a=0.7000 e=0.0222 i=1.00] [Gruenhafen a=1.0000 e=0.0149 i=1.26] [kalte Schw. a=1.9005 e=0.0243 i=3.77] [Riese1 a=4.2544 e=0.0311 i=0.68] [Riese2 a=7.4575 e=0.0342 i=1.11]
+# ZUSAMMENFASSUNG (Min/Max ueber Lauf, 200 Stichproben)
+# Glutstein: a 0.4000-0.4000  e 0.0022-0.0052  imax 0.97 deg
+# heisse Schw.: a 0.7000-0.7000  e 0.0048-0.0343  imax 1.15 deg
+# Gruenhafen: a 1.0000-1.0000  e 0.0018-0.0671  imax 1.30 deg
+# kalte Schw.: a 1.8999-1.9013  e 0.0029-0.0592  imax 6.60 deg
+# Riese1: a 4.2502-4.2593  e 0.0171-0.0378  imax 1.36 deg
+# Riese2: a 7.4557-7.5143  e 0.0276-0.0436  imax 1.11 deg

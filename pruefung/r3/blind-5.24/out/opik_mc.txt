@@ -1,0 +1,5 @@
+== Öpik analytische Formel vs. Monte-Carlo-Kreuzungslogik (korrigierte Zählung) ==
+a=2.0 e=0.6 i=20.0: U=0.611  analytisch 1.2130e-04  MC 1.2141e-04 (Treffer 30514)  Verhaeltnis MC/an=1.001
+a=1.5 e=0.45 i=10.0: U=0.423  analytisch 2.0953e-04  MC 2.0939e-04 (Treffer 52626)  Verhaeltnis MC/an=0.999
+a=3.0 e=0.7 i=30.0: U=0.724  analytisch 1.2468e-04  MC 1.2620e-04 (Treffer 31718)  Verhaeltnis MC/an=1.012
+a=2.5 e=0.8 i=5.0: U=0.843  analytisch 3.6778e-04  MC 3.6775e-04 (Treffer 92426)  Verhaeltnis MC/an=1.000

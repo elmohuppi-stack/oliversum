@@ -1,0 +1,27 @@
+PR-Zeit t = c r^2 /(4 beta GM) (Kreisbahn, Absorption Q_pr=1), beta = L Q A/(4 pi GM c m)
+Karbonat r=1e-06 m beta=9.99e-02  t_PR(1.0a0)=1.17e+03 a  t_PR(1.9a0)=4.22e+03 a  t_PR(2.6a0)=7.90e+03 a
+Karbonat r=1e-05 m beta=9.99e-03  t_PR(1.0a0)=1.17e+04 a  t_PR(1.9a0)=4.22e+04 a  t_PR(2.6a0)=7.90e+04 a
+Karbonat r=0.0001 m beta=9.99e-04  t_PR(1.0a0)=1.17e+05 a  t_PR(1.9a0)=4.22e+05 a  t_PR(2.6a0)=7.90e+05 a
+Karbonat r=0.001 m beta=9.99e-05  t_PR(1.0a0)=1.17e+06 a  t_PR(1.9a0)=4.22e+06 a  t_PR(2.6a0)=7.90e+06 a
+Karbonat r=0.01 m beta=9.99e-06  t_PR(1.0a0)=1.17e+07 a  t_PR(1.9a0)=4.22e+07 a  t_PR(2.6a0)=7.90e+07 a
+Karbonat r=0.1 m beta=9.99e-07  t_PR(1.0a0)=1.17e+08 a  t_PR(1.9a0)=4.22e+08 a  t_PR(2.6a0)=7.90e+08 a
+Karbonat r=0.5 m beta=2.00e-07  t_PR(1.0a0)=5.85e+08 a  t_PR(1.9a0)=2.11e+09 a  t_PR(2.6a0)=3.95e+09 a
+Karbonat r=5 m beta=2.00e-08  t_PR(1.0a0)=5.85e+09 a  t_PR(1.9a0)=2.11e+10 a  t_PR(2.6a0)=3.95e+10 a
+
+Sublimationsrueckgang (Kugel, Gleichgewicht Absorption (1-A) S/4 = L_sub * Massenfluss), A=0.3:
+  H2O-Eis                                r= 1.0 a0: Rueckgang 4.665e+00 m/a
+  H2O-Eis                                r= 2.6 a0: Rueckgang 6.901e-01 m/a
+  H2O-Eis                                r= 5.0 a0: Rueckgang 1.866e-01 m/a
+  H2O-Eis                                r=10.0 a0: Rueckgang 4.665e-02 m/a
+  H2O-Eis                                r=20.0 a0: Rueckgang 1.166e-02 m/a
+  H2O-Eis                                r=40.0 a0: Rueckgang 2.916e-03 m/a
+  CO2-Eis                                r= 1.0 a0: Rueckgang 1.362e+01 m/a
+  CO2-Eis                                r= 2.6 a0: Rueckgang 2.014e+00 m/a
+  CO2-Eis                                r= 5.0 a0: Rueckgang 5.446e-01 m/a
+  CO2-Eis                                r=10.0 a0: Rueckgang 1.362e-01 m/a
+  CO2-Eis                                r=20.0 a0: Rueckgang 3.404e-02 m/a
+  CO2-Eis                                r=40.0 a0: Rueckgang 8.509e-03 m/a
+
+Verweilzeit auf parabolischer Bahn q=1 innerhalb r<5 a0:  t = (2/3)sqrt2 ... 
+ Verweil (beide Aeste) bei r<2a0: 0.041 a (Barker)
+ Verweil (beide Aeste) bei r<5a0: 0.144 a (Barker)

@@ -1,0 +1,180 @@
+
+### Gürtel-Kreuzer 2,3 km/s (Winkel 45°, c_H=0,1)
+
+Karbonat (rho=2700, S=3e+07 Pa, Q=3.0e+06 J/kg)
+| D [m] | Bruch-Höhe [km] | Höhe 50 % Massenabtrag [km] | abgetragen [%] | Ende |
+|---|---|---|---|---|
+| 0.01 | - | 14.0 | 9 | gestoppt in 8.6 km |
+| 0.03 | - | 12.4 | 9 | gestoppt in 7.0 km |
+| 0.1 | - | 10.7 | 9 | gestoppt in 5.3 km |
+| 0.3 | - | 9.2 | 10 | gestoppt in 3.7 km |
+| 1 | - | 7.4 | 10 | gestoppt in 1.9 km |
+| 3 | - | 5.9 | 10 | Boden, v=35 m/s, E=2.1e+07 J |
+| 10 | - | 4.1 | 10 | Boden, v=67 m/s, E=2.9e+09 J |
+| 30 | 4.0 | 3.6 | 10 | gestoppt in 2.7 km |
+| 100 | 4.3 | 3.0 | 10 | gestoppt in 0.3 km |
+
+Wassereis (rho=917, S=1e+06 Pa, Q=2.8e+06 J/kg)
+| D [m] | Bruch-Höhe [km] | Höhe 50 % Massenabtrag [km] | abgetragen [%] | Ende |
+|---|---|---|---|---|
+| 0.01 | - | 15.6 | 10 | gestoppt in 10.2 km |
+| 0.03 | - | 14.0 | 10 | gestoppt in 8.6 km |
+| 0.1 | - | 12.3 | 10 | gestoppt in 6.9 km |
+| 0.3 | - | 10.7 | 10 | gestoppt in 5.3 km |
+| 1 | - | 9.0 | 10 | gestoppt in 3.6 km |
+| 3 | 8.9 | 8.7 | 10 | gestoppt in 7.6 km |
+| 10 | 9.1 | 8.4 | 10 | gestoppt in 5.8 km |
+| 30 | 9.2 | 7.4 | 10 | gestoppt in 4.3 km |
+| 100 | 9.2 | 5.7 | 10 | gestoppt in 2.6 km |
+
+CO2-Wassereis (rho=1300, S=5e+05 Pa, Q=2.0e+06 J/kg)
+| D [m] | Bruch-Höhe [km] | Höhe 50 % Massenabtrag [km] | abgetragen [%] | Ende |
+|---|---|---|---|---|
+| 0.01 | - | 15.1 | 14 | gestoppt in 9.7 km |
+| 0.03 | - | 13.5 | 14 | gestoppt in 8.2 km |
+| 0.1 | - | 11.8 | 14 | gestoppt in 6.4 km |
+| 0.3 | - | 10.2 | 14 | gestoppt in 4.9 km |
+| 1 | 9.8 | 9.7 | 14 | gestoppt in 8.7 km |
+| 3 | 10.1 | 9.6 | 14 | gestoppt in 7.2 km |
+| 10 | 10.2 | 8.8 | 14 | gestoppt in 5.4 km |
+| 30 | 10.2 | 7.4 | 14 | gestoppt in 3.8 km |
+| 100 | 10.2 | 5.4 | 14 | gestoppt in 2.1 km |
+
+Komet porös (rho=400, S=2e+04 Pa, Q=2.5e+06 J/kg)
+| D [m] | Bruch-Höhe [km] | Höhe 50 % Massenabtrag [km] | abgetragen [%] | Ende |
+|---|---|---|---|---|
+| 0.01 | - | 16.8 | 11 | gestoppt in 11.4 km |
+| 0.03 | - | 15.2 | 11 | gestoppt in 9.8 km |
+| 0.1 | 14.2 | 14.2 | 11 | gestoppt in 13.6 km |
+| 0.3 | 14.6 | 14.4 | 11 | gestoppt in 12.1 km |
+| 1 | 14.7 | 14.0 | 11 | gestoppt in 10.4 km |
+| 3 | 14.8 | 13.1 | 11 | gestoppt in 8.8 km |
+| 10 | 14.8 | 11.5 | 11 | gestoppt in 7.1 km |
+| 30 | 14.8 | 9.6 | 11 | gestoppt in 5.5 km |
+| 100 | 14.8 | 7.3 | 11 | gestoppt in 3.8 km |
+
+### kurzperiodisch 4,3 km/s (Winkel 45°, c_H=0,1)
+
+Karbonat (rho=2700, S=3e+07 Pa, Q=3.0e+06 J/kg)
+| D [m] | Bruch-Höhe [km] | Höhe 50 % Massenabtrag [km] | abgetragen [%] | Ende |
+|---|---|---|---|---|
+| 0.01 | - | 14.2 | 27 | gestoppt in 8.9 km |
+| 0.03 | - | 12.7 | 27 | gestoppt in 7.4 km |
+| 0.1 | - | 11.0 | 27 | gestoppt in 5.6 km |
+| 0.3 | - | 9.4 | 27 | gestoppt in 4.1 km |
+| 1 | - | 7.7 | 27 | gestoppt in 2.3 km |
+| 3 | - | 6.1 | 27 | Boden, v=31 m/s, E=1.3e+07 J |
+| 10 | 5.7 | 5.4 | 27 | gestoppt in 4.6 km |
+| 30 | 5.9 | 5.0 | 27 | gestoppt in 3.0 km |
+| 100 | 6.0 | 3.8 | 27 | gestoppt in 0.8 km |
+
+Wassereis (rho=917, S=1e+06 Pa, Q=2.8e+06 J/kg)
+| D [m] | Bruch-Höhe [km] | Höhe 50 % Massenabtrag [km] | abgetragen [%] | Ende |
+|---|---|---|---|---|
+| 0.01 | - | 15.8 | 29 | gestoppt in 10.5 km |
+| 0.03 | - | 14.2 | 29 | gestoppt in 8.9 km |
+| 0.1 | - | 12.5 | 29 | gestoppt in 7.2 km |
+| 0.3 | - | 11.0 | 29 | gestoppt in 5.6 km |
+| 1 | 10.6 | 10.4 | 29 | gestoppt in 9.5 km |
+| 3 | 10.8 | 10.3 | 29 | gestoppt in 7.9 km |
+| 10 | 10.9 | 9.4 | 29 | gestoppt in 6.2 km |
+| 30 | 10.9 | 8.0 | 29 | gestoppt in 4.6 km |
+| 100 | 10.9 | 6.1 | 29 | gestoppt in 2.9 km |
+
+CO2-Wassereis (rho=1300, S=5e+05 Pa, Q=2.0e+06 J/kg)
+| D [m] | Bruch-Höhe [km] | Höhe 50 % Massenabtrag [km] | abgetragen [%] | Ende |
+|---|---|---|---|---|
+| 0.01 | - | 15.4 | 38 | gestoppt in 10.2 km |
+| 0.03 | - | 13.8 | 38 | gestoppt in 8.6 km |
+| 0.1 | - | 12.1 | 38 | gestoppt in 6.9 km |
+| 0.3 | 11.5 | 11.4 | 38 | gestoppt in 10.8 km |
+| 1 | 11.8 | 11.4 | 38 | gestoppt in 9.2 km |
+| 3 | 11.8 | 10.9 | 38 | gestoppt in 7.6 km |
+| 10 | 11.9 | 9.6 | 38 | gestoppt in 5.9 km |
+| 30 | 11.9 | 7.9 | 38 | gestoppt in 4.3 km |
+| 100 | 11.9 | 5.7 | 38 | gestoppt in 2.6 km |
+
+Komet porös (rho=400, S=2e+04 Pa, Q=2.5e+06 J/kg)
+| D [m] | Bruch-Höhe [km] | Höhe 50 % Massenabtrag [km] | abgetragen [%] | Ende |
+|---|---|---|---|---|
+| 0.01 | - | 17.0 | 32 | gestoppt in 11.7 km |
+| 0.03 | 15.8 | 15.8 | 32 | gestoppt in 15.4 km |
+| 0.1 | 16.3 | 16.1 | 32 | gestoppt in 14.0 km |
+| 0.3 | 16.4 | 15.9 | 32 | gestoppt in 12.5 km |
+| 1 | 16.5 | 15.0 | 32 | gestoppt in 10.7 km |
+| 3 | 16.5 | 13.7 | 32 | gestoppt in 9.2 km |
+| 10 | 16.5 | 11.9 | 32 | gestoppt in 7.4 km |
+| 30 | 16.5 | 9.9 | 32 | gestoppt in 5.9 km |
+| 100 | 16.5 | 7.5 | 32 | gestoppt in 4.1 km |
+
+### langperiodisch 10 km/s (Winkel 45°, c_H=0,1)
+
+Karbonat (rho=2700, S=3e+07 Pa, Q=3.0e+06 J/kg)
+| D [m] | Bruch-Höhe [km] | Höhe 50 % Massenabtrag [km] | abgetragen [%] | Ende |
+|---|---|---|---|---|
+| 0.01 | - | 15.2 | 81 | gestoppt in 10.9 km |
+| 0.03 | - | 13.7 | 81 | gestoppt in 9.3 km |
+| 0.1 | - | 12.0 | 81 | gestoppt in 7.6 km |
+| 0.3 | - | 10.4 | 81 | gestoppt in 6.0 km |
+| 1 | - | 8.7 | 81 | gestoppt in 4.3 km |
+| 3 | 8.2 | 8.0 | 81 | gestoppt in 7.5 km |
+| 10 | 8.3 | 7.6 | 81 | gestoppt in 6.5 km |
+| 30 | 8.4 | 6.6 | 81 | gestoppt in 5.0 km |
+| 100 | 8.4 | 4.9 | 81 | gestoppt in 3.1 km |
+
+Wassereis (rho=917, S=1e+06 Pa, Q=2.8e+06 J/kg)
+| D [m] | Bruch-Höhe [km] | Höhe 50 % Massenabtrag [km] | abgetragen [%] | Ende |
+|---|---|---|---|---|
+| 0.01 | - | 16.8 | 83 | gestoppt in 12.6 km |
+| 0.03 | - | 15.3 | 83 | gestoppt in 11.0 km |
+| 0.1 | - | 13.6 | 83 | gestoppt in 9.3 km |
+| 0.3 | 13.1 | 13.0 | 83 | gestoppt in 12.5 km |
+| 1 | 13.2 | 12.8 | 83 | gestoppt in 11.6 km |
+| 3 | 13.2 | 12.1 | 83 | gestoppt in 10.0 km |
+| 10 | 13.3 | 10.8 | 83 | gestoppt in 8.3 km |
+| 30 | 13.3 | 9.0 | 83 | gestoppt in 6.7 km |
+| 100 | 13.3 | 6.8 | 83 | gestoppt in 4.9 km |
+
+CO2-Wassereis (rho=1300, S=5e+05 Pa, Q=2.0e+06 J/kg)
+| D [m] | Bruch-Höhe [km] | Höhe 50 % Massenabtrag [km] | abgetragen [%] | Ende |
+|---|---|---|---|---|
+| 0.01 | - | 16.8 | 92 | gestoppt in 13.1 km |
+| 0.03 | - | 15.2 | 92 | gestoppt in 11.5 km |
+| 0.1 | 14.0 | 14.0 | 92 | gestoppt in 13.7 km |
+| 0.3 | 14.2 | 13.9 | 92 | gestoppt in 13.3 km |
+| 1 | 14.2 | 13.5 | 92 | gestoppt in 12.1 km |
+| 3 | 14.2 | 12.5 | 92 | gestoppt in 10.5 km |
+| 10 | 14.2 | 10.8 | 92 | gestoppt in 8.8 km |
+| 30 | 14.2 | 8.9 | 92 | gestoppt in 7.2 km |
+| 100 | 14.2 | 6.6 | 92 | gestoppt in 5.0 km |
+
+Komet porös (rho=400, S=2e+04 Pa, Q=2.5e+06 J/kg)
+| D [m] | Bruch-Höhe [km] | Höhe 50 % Massenabtrag [km] | abgetragen [%] | Ende |
+|---|---|---|---|---|
+| 0.01 | 18.5 | 18.5 | 87 | gestoppt in 18.2 km |
+| 0.03 | 18.8 | 18.6 | 87 | gestoppt in 17.9 km |
+| 0.1 | 18.9 | 18.4 | 87 | gestoppt in 16.4 km |
+| 0.3 | 18.9 | 17.7 | 87 | gestoppt in 14.8 km |
+| 1 | 18.9 | 16.4 | 87 | gestoppt in 13.1 km |
+| 3 | 18.9 | 14.9 | 87 | gestoppt in 11.5 km |
+| 10 | 18.9 | 12.8 | 87 | gestoppt in 9.8 km |
+| 30 | 18.9 | 10.6 | 87 | gestoppt in 8.2 km |
+| 100 | 18.9 | 8.2 | 87 | gestoppt in 6.4 km |
+
+### Empfindlichkeit (Karbonat, 2,3 km/s): abgetragener Anteil [%] für c_H=0,03/0,1/0,5; Bruchhöhe für S=3e6/3e7/3e8 Pa
+D=0.01 m: abgetragen 3/9/39 %  Bruchhöhe ['-', '-', '-'] km
+D=0.1 m: abgetragen 3/9/39 %  Bruchhöhe ['-', '-', '-'] km
+D=1 m: abgetragen 3/10/39 %  Bruchhöhe ['-', '-', '-'] km
+D=10 m: abgetragen 3/10/40 %  Bruchhöhe ['7.5', '-', '-'] km
+D=100 m: abgetragen 3/10/40 %  Bruchhöhe ['7.6', '4.3', '-'] km
+
+### Wassereis/CO2-Wassereis bei 10 km/s abgetragen % mit c_H=0,1 / 0,5
+Wassereis D=1: 83 / 100 %
+Wassereis D=10: 83 / 100 %
+Wassereis D=100: 83 / 100 %
+CO2-Wassereis D=1: 92 / 100 %
+CO2-Wassereis D=10: 92 / 100 %
+CO2-Wassereis D=100: 92 / 100 %
+Komet porös D=1: 87 / 100 %
+Komet porös D=10: 87 / 100 %
+Komet porös D=100: 87 / 100 %

@@ -1,0 +1,5 @@
+== Test 1: analytische Formel gegen Monte-Carlo (Kreuzungslogik) und Brute-Force-Zeitschrittzaehlung ==
+a=2.0 e=0.6 i=20.0: U=0.611  analytisch 1.2130e-04  MC 2.4282e-04 (Treffer 30514)  Verhaeltnis MC/an=2.002
+a=1.5 e=0.45 i=10.0: U=0.423  analytisch 2.0953e-04  MC 4.1878e-04 (Treffer 52626)  Verhaeltnis MC/an=1.999
+a=3.0 e=0.7 i=30.0: U=0.724  analytisch 1.2468e-04  MC 2.5240e-04 (Treffer 31718)  Verhaeltnis MC/an=2.024
+BRUTE a=2.0 e=0.6 i=20.0: analytisch 4.8520e-04  Zeitschritt 5.1111e-04 (Treffer 115, +-4.8e-05)  Verh.=1.053

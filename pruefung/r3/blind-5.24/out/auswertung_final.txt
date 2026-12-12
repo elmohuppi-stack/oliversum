@@ -1,0 +1,145 @@
+/private/tmp/claude-501/s/857319806681/scratchpad/blind-5.24/analyze.py:23: RuntimeWarning: invalid value encountered in scalar divide
+  print(f"   P(Treffer Gruenhafen) je Startkoerper: Mittel {d.Phit.mean():.3e}  (Median {d.Phit.median():.2e}, max {d.Phit.max():.2e}); je Jahr Kreuzerzeit: {d.Phit.sum()/d.tcross_yr.sum():.3e} /a")
+== Gürtel 2.2-3.0 (mu=1e-3), 1 Mio a: N=400, max Zeit 1e+06 a ==
+   Schicksal lebt: 373 (93 %)
+   Schicksal ausgeworfen: 26 (6 %)
+   Schicksal Zentralkoerper: 1 (0 %)
+   Zeit bis Verlust (Ausgeworfen/Stern): Median 5.1e+05 a, Mittel 4.69e+05 a (nur Gestorbene); alle gesamt Mittel(zensiert) 9.64e+05 a
+   Zeit als Kreuzer: Median 0 a, Mittel 452 a, 90%% 0 a
+   P(Treffer Gruenhafen) je Startkoerper: Mittel 5.706e-06  (Median 0.00e+00, max 1.08e-03); je Jahr Kreuzerzeit: 1.263e-08 /a
+   P(Treffer Riese1) 6.173e-04  P(Treffer Riese2) 1.526e-04  (je Startkoerper)
+   Fenster [a]:  Kreuzerzeit je Startkoerper | P_Treffer je Startkoerper
+     1e+04-1e+05: 33.3 a | 2.455e-07
+     1e+05-3e+05: 26.3 a | 1.249e-07
+     3e+05-1e+06: 392 a | 5.336e-06
+   Anteil je Kreuzer geworden: 0.045  Anzahl 18  Anteil verloren 0.0675
+         a0      e0     i0  fate  tfirst_yr  tcross_yr    Phit
+3    2.2271  0.0368  7.636     1    71605.1    11143.6  0.0001
+4    2.2083  0.0511  2.323     1   517431.8    13491.1  0.0001
+5    2.6838  0.0874  0.620     1   570834.7     1154.9  0.0000
+19   2.2375  0.0697  9.429     0   525676.5    40001.7  0.0005
+101  2.6884  0.0375  6.079     1   528539.5     3055.8  0.0001
+103  2.9203  0.0866  0.659     1   634639.6    52497.8  0.0011
+104  2.8902  0.0821  6.882     1   673837.0        6.4  0.0000
+200  2.9494  0.0996  1.683     1    76406.4     1213.4  0.0000
+201  2.9157  0.0552  3.085     2   224274.9      189.5  0.0000
+202  2.9861  0.0882  2.441     1   369362.1      314.9  0.0000
+203  2.7182  0.0432  0.162     1   739965.8      380.8  0.0000
+204  2.7167  0.0722  1.070     1   983586.6     2834.5  0.0000
+224  2.2491  0.0669  8.615     0   955868.3        0.5  0.0000
+232  2.3021  0.0703  8.378     0   616058.2    42135.8  0.0002
+302  2.2305  0.0558  9.358     1    15482.3    11282.1  0.0001
+306  2.7390  0.0848  3.381     1   500292.3       27.5  0.0000
+308  2.9251  0.0989  7.950     1   794306.1      206.0  0.0000
+309  2.6994  0.0271  6.119     1   894039.2      852.2  0.0000
+   a0 2.2-2.4: N=92 Kreuzer 6 verloren 3 <Phit>=1.10e-05
+   a0 2.4-2.6: N=93 Kreuzer 0 verloren 0 <Phit>=0.00e+00
+   a0 2.6-2.8: N=95 Kreuzer 6 verloren 11 <Phit>=1.97e-06
+   a0 2.8-3.0: N=120 Kreuzer 6 verloren 13 <Phit>=9.06e-06
+   Verlorene a0: [2.94, 2.74, 2.98, 2.23, 2.21, 2.68, 2.71, 2.69, 2.72, 2.92, 2.89, 2.7, 2.95, 2.92, 2.99, 2.72, 2.72, 3.0, 2.95, 2.23, 2.92, 2.92, 2.71, 2.74, 2.87, 2.93, 2.7] t [111000.0, 179000.0, 210000.0, 256000.0, 542000.0, 590000.0, 534000.0, 589000.0, 599000.0, 751000.0, 820000.0, 826000.0, 115000.0, 261000.0, 375000.0, 787000.0, 988000.0, 88000.0, 124000.0, 153000.0, 215000.0, 222000.0, 409000.0, 510000.0, 707000.0, 797000.0, 895000.0]
+== Reservoir 12-30 (mu=1e-3), 1 Mio a: N=300, max Zeit 1e+06 a ==
+   Schicksal lebt: 300 (100 %)
+   Zeit bis Verlust (Ausgeworfen/Stern): Median nan a, Mittel nan a (nur Gestorbene); alle gesamt Mittel(zensiert) 1e+06 a
+   Zeit als Kreuzer: Median 0 a, Mittel 0 a, 90%% 0 a
+   P(Treffer Gruenhafen) je Startkoerper: Mittel 0.000e+00  (Median 0.00e+00, max 0.00e+00); je Jahr Kreuzerzeit: nan /a
+   P(Treffer Riese1) 0.000e+00  P(Treffer Riese2) 0.000e+00  (je Startkoerper)
+   Fenster [a]:  Kreuzerzeit je Startkoerper | P_Treffer je Startkoerper
+   Anteil je Kreuzer geworden: 0.0  Anzahl 0  Anteil verloren 0.0
+   a0 12-18: N=96 Kreuzer 0 verloren 0 <Phit>=0.00e+00
+   a0 18-24: N=97 Kreuzer 0 verloren 0 <Phit>=0.00e+00
+   a0 24-30: N=107 Kreuzer 0 verloren 0 <Phit>=0.00e+00
+== Kreuzer mu=1e-3: N=200, max Zeit 3e+05 a ==
+   Schicksal ausgeworfen: 165 (82 %)
+   Schicksal Zentralkoerper: 23 (12 %)
+   Schicksal lebt: 12 (6 %)
+   Zeit bis Verlust (Ausgeworfen/Stern): Median 9.01e+03 a, Mittel 2.26e+04 a (nur Gestorbene); alle gesamt Mittel(zensiert) 3.92e+04 a
+   Zeit als Kreuzer: Median 1.05e+03 a, Mittel 2.2e+04 a, 90%% 2.58e+04 a
+   P(Treffer Gruenhafen) je Startkoerper: Mittel 3.457e-04  (Median 1.91e-06, max 1.63e-02); je Jahr Kreuzerzeit: 1.569e-08 /a
+   P(Treffer Riese1) 2.077e-02  P(Treffer Riese2) 1.527e-03  (je Startkoerper)
+   Fenster [a]:  Kreuzerzeit je Startkoerper | P_Treffer je Startkoerper
+     0e+00-1e+02: 83.7 a | 7.879e-07
+     1e+02-1e+03: 467 a | 3.209e-06
+     1e+03-1e+04: 2.02e+03 a | 2.086e-05
+     1e+04-1e+05: 7.77e+03 a | 1.219e-04
+     1e+05-3e+05: 1.17e+04 a | 1.990e-04
+   v_inf-Verteilung der Treffer (Kreuzer mu=1e-3), U in Einheiten 7,0 km/s:
+     U=0.2-0.3 (1.4-2.1 km/s): 0.8 %
+     U=0.3-0.4 (2.1-2.8 km/s): 4.0 %
+     U=0.4-0.5 (2.8-3.5 km/s): 9.9 %
+     U=0.5-0.6 (3.5-4.2 km/s): 22.0 %
+     U=0.6-0.7 (4.2-4.9 km/s): 36.7 %
+     U=0.7-0.8 (4.9-5.6 km/s): 16.5 %
+     U=0.8-0.9 (5.6-6.3 km/s): 8.2 %
+     U=0.9-1.0 (6.3-7.0 km/s): 1.0 %
+     U=1.0-1.1 (7.0-7.7 km/s): 0.3 %
+     U=1.1-1.2 (7.7-8.4 km/s): 0.2 %
+     U=1.2-1.3 (8.4-9.1 km/s): 0.1 %
+     U=1.3-1.4 (9.1-9.8 km/s): 0.2 %
+     mittlere v_inf = 4.43 km/s ; Eintrittsgeschwindigkeit rms = 4.67 km/s
+   Phit V0/V1/V2 Mittel: 0.000379886389485 0.000345735150485 0.0003440472863000001
+   Treffer je Kreuzerjahr: 1.5694867881668826e-08
+== Kreuzer mu=1e-4, 0.5 Mio a: N=150, max Zeit 5e+05 a ==
+   Schicksal lebt: 70 (47 %)
+   Schicksal ausgeworfen: 62 (41 %)
+   Schicksal Zentralkoerper: 18 (12 %)
+   Zeit bis Verlust (Ausgeworfen/Stern): Median 1.32e+05 a, Mittel 1.84e+05 a (nur Gestorbene); alle gesamt Mittel(zensiert) 3.32e+05 a
+   Zeit als Kreuzer: Median 3.97e+04 a, Mittel 1.41e+05 a, 90%% 5e+05 a
+   P(Treffer Gruenhafen) je Startkoerper: Mittel 2.480e-03  (Median 7.88e-05, max 5.48e-02); je Jahr Kreuzerzeit: 1.756e-08 /a
+   P(Treffer Riese1) 2.529e-02  P(Treffer Riese2) 3.942e-03  (je Startkoerper)
+   Fenster [a]:  Kreuzerzeit je Startkoerper | P_Treffer je Startkoerper
+     0e+00-1e+02: 98.9 a | 1.248e-06
+     1e+02-1e+03: 802 a | 9.125e-06
+     1e+03-1e+04: 6.62e+03 a | 7.107e-05
+     1e+04-1e+05: 3.62e+04 a | 5.625e-04
+     1e+05-3e+05: 5.35e+04 a | 9.628e-04
+     3e+05-1e+06: 4.4e+04 a | 8.734e-04
+   v_inf-Verteilung der Treffer (Kreuzer mu=1e-4, 0.5 Mio a), U in Einheiten 7,0 km/s:
+     U=0.1-0.2 (0.7-1.4 km/s): 8.8 %
+     U=0.2-0.3 (1.4-2.1 km/s): 15.8 %
+     U=0.3-0.4 (2.1-2.8 km/s): 12.5 %
+     U=0.4-0.5 (2.8-3.5 km/s): 15.0 %
+     U=0.5-0.6 (3.5-4.2 km/s): 12.3 %
+     U=0.6-0.7 (4.2-4.9 km/s): 6.0 %
+     U=0.7-0.8 (4.9-5.6 km/s): 5.7 %
+     U=0.8-0.9 (5.6-6.3 km/s): 12.4 %
+     U=0.9-1.0 (6.3-7.0 km/s): 7.9 %
+     U=1.0-1.1 (7.0-7.7 km/s): 2.4 %
+     U=1.1-1.2 (7.7-8.4 km/s): 0.7 %
+     U=1.2-1.3 (8.4-9.1 km/s): 0.2 %
+     U=1.3-1.4 (9.1-9.8 km/s): 0.3 %
+     mittlere v_inf = 3.73 km/s ; Eintrittsgeschwindigkeit rms = 4.33 km/s
+   Phit V0/V1/V2 Mittel: 0.0027225374120000007 0.0024801142693333337 0.002409183602666667
+   Treffer je Kreuzerjahr: 1.7564997643518615e-08
+== Innere Kreuzer a 1.4-2.8, 1.5 Mio a: N=120, max Zeit 1.5e+06 a ==
+   Schicksal ausgeworfen: 66 (55 %)
+   Schicksal lebt: 40 (33 %)
+   Schicksal Zentralkoerper: 14 (12 %)
+   Zeit bis Verlust (Ausgeworfen/Stern): Median 2.16e+04 a, Mittel 1.31e+05 a (nur Gestorbene); alle gesamt Mittel(zensiert) 5.88e+05 a
+   Zeit als Kreuzer: Median 3.89e+04 a, Mittel 5.06e+05 a, 90%% 1.5e+06 a
+   P(Treffer Gruenhafen) je Startkoerper: Mittel 1.609e-02  (Median 2.94e-04, max 3.01e-01); je Jahr Kreuzerzeit: 3.177e-08 /a
+   P(Treffer Riese1) 9.800e-01  P(Treffer Riese2) 6.721e-04  (je Startkoerper)
+   Fenster [a]:  Kreuzerzeit je Startkoerper | P_Treffer je Startkoerper
+     0e+00-1e+02: 87.6 a | 2.400e-06
+     1e+02-1e+03: 734 a | 1.771e-05
+     1e+03-1e+04: 5.87e+03 a | 1.303e-04
+     1e+04-1e+05: 4.07e+04 a | 1.214e-03
+     1e+05-3e+05: 7.71e+04 a | 2.369e-03
+     3e+05-1e+06: 2.33e+05 a | 7.366e-03
+     1e+06-3e+06: 1.48e+05 a | 4.986e-03
+   v_inf-Verteilung der Treffer (Innere Kreuzer a 1.4-2.8, 1.5 Mio a), U in Einheiten 7,0 km/s:
+     U=0.1-0.2 (0.7-1.4 km/s): 21.3 %
+     U=0.2-0.3 (1.4-2.1 km/s): 24.0 %
+     U=0.3-0.4 (2.1-2.8 km/s): 25.3 %
+     U=0.4-0.5 (2.8-3.5 km/s): 11.6 %
+     U=0.5-0.6 (3.5-4.2 km/s): 9.5 %
+     U=0.6-0.7 (4.2-4.9 km/s): 7.3 %
+     U=0.7-0.8 (4.9-5.6 km/s): 0.9 %
+     U=0.8-0.9 (5.6-6.3 km/s): 0.1 %
+     U=0.9-1.0 (6.3-7.0 km/s): 0.0 %
+     U=1.0-1.1 (7.0-7.7 km/s): 0.0 %
+     U=1.1-1.2 (7.7-8.4 km/s): 0.0 %
+     U=1.2-1.3 (8.4-9.1 km/s): 0.0 %
+     U=1.3-1.4 (9.1-9.8 km/s): 0.0 %
+     mittlere v_inf = 2.38 km/s ; Eintrittsgeschwindigkeit rms = 2.84 km/s
+   Phit V0/V1/V2 Mittel: 0.016956647082 0.016086417485333335 0.015684598623083336
+   Treffer je Kreuzerjahr: 3.177228923966401e-08
