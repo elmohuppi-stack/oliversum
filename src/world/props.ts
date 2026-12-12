@@ -106,8 +106,11 @@ export function rocks(p: PlanetDef, count: number, color: number, spread: number
   const mesh = new InstancedMesh(geo, mat(color, 0.88, 0, true), count);
   mesh.castShadow = true;
   const rr = rng(p.radius * 7), o = new Object3D();
-  let i = 0;
-  while (i < count) {
+  // bounded like the other scatterers: on a small planet the exclusion zones (landing spot, runway, sea) can leave
+  // no room at all, and an unbounded loop froze the page at "Lade Grünhafen" (12.12.2026)
+  let i = 0, tries = 0;
+  while (i < count && tries < 200 * count + 2000) {
+    tries++;
     const d = rr() < 0.8 ? near(p, p.pad, spread, rr) : randDir(rr);
     if (p.seaLevel !== null && p.height(d) < p.seaLevel + 1) continue;
     if (angDist(d, p.pad, p.radius) < 48) continue;
@@ -117,6 +120,7 @@ export function rocks(p: PlanetDef, count: number, color: number, spread: number
     o.updateMatrix();
     mesh.setMatrixAt(i++, o.matrix);
   }
+  mesh.count = i;
   return mesh;
 }
 
