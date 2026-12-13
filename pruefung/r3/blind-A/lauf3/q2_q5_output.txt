@@ -1,0 +1,35 @@
+H_exo (Xe, 270 K, g=9.81) = 1743.0 m
+Schranke: Anteil 130-145 nm = 1.301e-05 -> Mittel 7.161e-03 W/m2 (Grenze 4e-4 gesamt <145 nm)
+Band 130-175 nm: f=2.0102e-04, F_perp=0.4427 W/m2, Mittel=0.1107 W/m2, Photonenfluss senkrecht=3.637e+17 /m2/s
+
+Kuehlung je Teilchen (T=270 K): CO2 15um: 4.999e-22 W (f_u=0.0539); O 63um: 5.487e-26 W (f_u=0.1959)
+Verhaeltnis P_CO2/P_O = 9.11e+03
+
+Tabelle Qmax (W/m2, absorbiert), zentral; Spanne ueber A_CO2 0.3-1.5 und Schichtdicke 0.5-2 H
+n[m-3]   | CO2 0.1%, O 1%  | CO2 0.1%, O 0.01% | CO2 0.3%, O 1%  | CO2 0.3%, O 0.01% | Spanne CO2 0.1%
+1e+16 | 8.723e-06 | 8.713e-06 | 2.615e-05 | 2.614e-05 | 1.9e-06 ... 3.7e-05
+1e+17 | 8.723e-05 | 8.713e-05 | 2.615e-04 | 2.614e-04 | 1.9e-05 ... 3.7e-04
+1e+18 | 8.723e-04 | 8.713e-04 | 2.615e-03 | 2.614e-03 | 1.9e-04 ... 3.7e-03
+1e+19 | 8.723e-03 | 8.713e-03 | 2.615e-02 | 2.614e-02 | 1.9e-03 ... 3.7e-02
+6e+19 | 5.234e-02 | 5.228e-02 | 1.569e-01 | 1.568e-01 | 1.1e-02 ... 2.2e-01
+Eingestrahlt noetig (= Qmax/0.4): n=1e19, CO2 0.1%: 2.178e-02 W/m2
+
+Boden: rho=50.94 kg/m3, c=180.9 m/s, rho*c=9214.0
+Brunt-Vaisala N=0.0343 rad/s (Periode 183 s); Tide-Frequenz omega=3.49e-04 rad/s, omega/N=0.0102
+Akustische Grenzfrequenz c/(2H) = 0.045 rad/s (Periode 139 s); Gezeit ist darunter -> keine Schallwelle
+p=  12 Pa: F_akustisch (obere Schranke) = 7.814e-03 W/m2, Skalierung omega/N: 7.952e-05 W/m2
+p=  70 Pa: F_akustisch (obere Schranke) = 2.659e-01 W/m2, Skalierung omega/N: 2.706e-03 W/m2
+
+Schwellenanteil f* = Qmax/(0.4*F_Boden) (akustische obere Schranke)
+  n=1e+16: Qmax=8.71e-06  f*(12Pa)=2.79e-03  f*(70Pa)=8.19e-05
+  n=1e+17: Qmax=8.71e-05  f*(12Pa)=2.79e-02  f*(70Pa)=8.19e-04
+  n=1e+18: Qmax=8.71e-04  f*(12Pa)=2.79e-01  f*(70Pa)=8.19e-03
+  n=1e+19: Qmax=8.71e-03  f*(12Pa)=2.79e+00  f*(70Pa)=8.19e-02
+
+Frage 5: UV-Heizung der Oberschicht 0.4*F_mean*(1-exp(-tau)), tau=sigXe*n*H
+  n=1e+16: sXe=1e-24 -> 7.72e-07, 1e-23 -> 7.71e-06, 1e-22 -> 7.71e-05  | Qmax(CO2 0.1%, O 0.01%)=8.71e-06
+  n=1e+17: sXe=1e-24 -> 7.71e-06, 1e-23 -> 7.71e-05, 1e-22 -> 7.65e-04  | Qmax(CO2 0.1%, O 0.01%)=8.71e-05
+  n=1e+18: sXe=1e-24 -> 7.71e-05, 1e-23 -> 7.65e-04, 1e-22 -> 7.08e-03  | Qmax(CO2 0.1%, O 0.01%)=8.71e-04
+  n=1e+19: sXe=1e-24 -> 7.65e-04, 1e-23 -> 7.08e-03, 1e-22 -> 3.65e-02  | Qmax(CO2 0.1%, O 0.01%)=8.71e-03
+  n=6e+19: sXe=1e-24 -> 4.40e-03, 1e-23 -> 2.87e-02, 1e-22 -> 4.43e-02  | Qmax(CO2 0.1%, O 0.01%)=5.23e-02
+  Obergrenze (volle Absorption): 0.4*F_mean = 0.0443 W/m2

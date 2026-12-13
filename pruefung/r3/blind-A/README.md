@@ -34,3 +34,27 @@ Die Größenordnungen stimmen überein, die Abweichungen liegen bei Faktor 2 bis
 - Schranke F6 (≤ 4·10⁻⁴ W/m² unter 145 nm) verlangt bei Schwarzkörper 5 500 K einen Xenon-Absorptionsquerschnitt ≤ 10⁻²³ m². Das ist kein Befund zur Luft, sondern eine Folge der Setzung.
 - Atomarer Sauerstoff: bei σ_Xe = 10⁻²³ m² und 10¹⁹ m⁻³ sinkt der O-Anteil nach 10 Jahren auf ~2 %, bei 6·10¹⁹ auf ~0,06 %. Das Weltblatt (`atomicOxygen` = 2·x(O₂)) berücksichtigt die Abschirmung nicht.
 - Bandfluss im Mittel 0,11 W/m² (Lauf 1: 0,111): stimmt mit dem Weltblatt überein.
+
+## Lauf 3 (13. Dezember 2026, Agent a5479f9e)
+
+Auftrag wie Lauf 2, Setzung W neu gefasst („Großteil bei Dichten über 10¹⁸ m⁻³ gedämpft“). Dateien in `lauf3/`.
+
+**Obergrenze der Heizung** (W/m², CO₂ 0,3 %, O 1 %, Zentralwert; Spanne Faktor 0,21–4,3), gegen Lauf 2 und `HEAT_TOLERANCE`:
+
+| n [m⁻³] | Lauf 3 | Lauf 2 | Weltblatt |
+|---|---|---|---|
+| 10¹⁶ | 2,6·10⁻⁵ | 3,6·10⁻⁶ | 3,5·10⁻⁵ |
+| 10¹⁷ | 2,6·10⁻⁴ | 1,8·10⁻⁴ | 1,3·10⁻⁴ |
+| 10¹⁸ | 2,6·10⁻³ | 5,4·10⁻³ | 8,9·10⁻⁴ |
+| 10¹⁹ | 0,026 | 0,060 | 0,11 |
+| 6·10¹⁹ | 0,16 | 0,30 | > 0,3 |
+
+Die drei Quellen liegen im Faktor 2–10 auseinander. Die Obergrenze ist also weiterhin nur bis auf eine Größenordnung bestimmt.
+
+**Befunde:**
+- **Frage 4 bleibt offen.** Setzung W nennt keinen Anteil der Wellenenergie, der die Oberschicht erreicht. Der Prüfer kann deshalb nicht sagen, ob die Wellen die Grenze überschreiten; er rechnet nur Schwellenanteile. Ohne Zahl für W gibt es keine Antwort.
+- **Wellenfluss**: Lauf 3 kommt mit der Schwerewellen-Skalierung auf 8·10⁻⁵ bis 2,7·10⁻³ W/m², Lauf 2 auf 6,6·10⁻⁴ bis 4,5·10⁻² W/m², das Weltblatt auf 0,008 bis 0,26 W/m² (akustisch). Die Unsicherheit liegt bei 10² bis 10³.
+- **Sauerstoff (Frage 3) widerspricht Lauf 2**: Lauf 3 hält O bei 10¹⁹ m⁻³ auch mit σ_Xe = 10⁻²² m² bei etwa 2 %, Lauf 2 fand dort fast null. Welcher Wert stimmt, ist offen.
+- **Exobase**: Beide Läufe finden die Exobase bei n ≈ 8–9·10¹⁴ m⁻³. Die Obergrenze gilt damit für eine Schicht bei gegebener Dichte, nicht für die Exobase; das Weltblatt nennt sie aber „Exobase ≤ 270 K“.
+- **UV-Schranke** (≤ 4·10⁻⁴ W/m² unter 145 nm) wird mit Schwarzkörper 5 500 K um den Faktor 21 verletzt (Lauf 3 bestätigt Lauf 2).
+- **Frage 5** (ein Satz, Lauf 3): knapp bei σ_Xe ≤ 10⁻²³ m²; nein bei σ_Xe = 10⁻²² m² und n ≤ 10¹⁹ m⁻³; größte Heizquelle ist das Band 130–175 nm.

@@ -1,0 +1,17 @@
+Stern: sigma T^4 =5.1887e+07 W/m2, L=4piR^2 sigT^4 = 1.6072e+23 W (Eingabe 1.6e23)
+Stern Oberflaechengravitation g_s=GM/R^2 = 479.2 m/s^2 (mit G=100*G)
+Stern Mittlere Dichte rho = 1091.9 kg/m3
+Planet: M_p = gR^2/G = 5.927e+18 kg, v_esc = 1116.2 m/s
+Bahn: P_orb = 2.163e+06 s = 25.03 Tage
+Rotation 4-6 h: Verhaeltnis P_orb/P_rot = 100 bis 150
+Einstrahlung am Planeten (bolometrisch, senkrecht): 2192.2 W/m2
+Kontrolle: sigT^4 (R/a)^2 = 2202.1 W/m2
+
+Schranke UV<145nm: Anteil BB = 1.567e-05
+  Mittel ueber Kugel (Finc/4) * Anteil = 8.589e-03 W/m2 (Grenze laut Eingabe: 4e-4)
+  Verhaeltnis zur Grenze = 21.47
+
+Frage 1: Band 130-175 nm
+ T= 5200 K  f=9.9599e-05  F_perp=1.7525e-01 W/m2  Mittel (Tag+Kugel)=4.3811e-02 W/m2
+ T= 5500 K  f=2.0102e-04  F_perp=4.4266e-01 W/m2  Mittel (Tag+Kugel)=1.1067e-01 W/m2
+ T= 5800 K  f=3.7420e-04  F_perp=1.0190e+00 W/m2  Mittel (Tag+Kugel)=2.5476e-01 W/m2

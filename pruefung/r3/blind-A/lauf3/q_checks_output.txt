@@ -1,0 +1,9 @@
+Energiebilanz: T_eq (A=0, Tagesmittel=F/4) = 313.9 K (Eingabe Oberflaeche 305-320 K)
+Hill-Radius Planet = 1.160e+07 m (Bahn a=2.41e+09 m)
+Band 130-145 nm: f=1.301e-05, Mittel 0.0072 W/m2 | 145-175 nm: f=1.880e-04, Mittel 0.1035 W/m2
+Mit Schranke (130-145 nm <= 4e-4 W/m2): Band-Mittel <= 0.1039 W/m2 (statt 0.1107)
+
+Xe sigma_kin ~ 5.28e-19 m2: Exobase (lambda=H) bei n ~ 7.68e+14 m-3
+  n=1e+16: mittlere freie Weglaenge = 1.34e+02 m (H=1743 m)
+  n=1e+18: mittlere freie Weglaenge = 1.34e+00 m (H=1743 m)
+  n=6e+19: mittlere freie Weglaenge = 2.23e-02 m (H=1743 m)
