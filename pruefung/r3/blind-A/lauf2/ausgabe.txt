@@ -1,0 +1,153 @@
+== Schranken Stern / Orbit / Planet ==
+L aus Stefan-Boltzmann = 1.6072e+23 W; Eingabe 1.60e+23 W; Abweichung +0.45 %
+Stern-Oberflaechenschwere = 479.2 m/s^2
+Flux am Planeten S = L/(4 pi a^2) = 2192.2 W/m^2
+  Mittel ueber Kugel S/4 = 548.0 W/m^2 ; Tagseitenmittel S/2 = 1096.1 W/m^2
+Umlaufzeit = 2.1628e+06 s = 25.0 d (mit G*100); mit echtem G: 250 d
+a/R_Stern = 154
+Planet: GM_p = g R^2 = 3.9556e+10 m^3/s^2 ; M_p = 5.927e+18 kg (mit G*100); v_esc = 1116 m/s
+Gesamtleistung auf Planetenscheibe pi R^2 S = 2.777e+13 W
+
+== Planck-Kontrolle ==
+frac(lam< 1 mm, 5500 K) = 1.000000 (soll ~1)
+
+== Frage 1: Strahlungsfluss 130-175 nm ==
+T = 5200 K: Anteil Band = 9.9599e-05; Mittel ueber Kugel und Tag S/4*f = 0.0546 W/m^2 (Tagseite S/2*f = 0.1092; subsolar S*f = 0.2183)
+T = 5500 K: Anteil Band = 2.0102e-04; Mittel ueber Kugel und Tag S/4*f = 0.1102 W/m^2 (Tagseite S/2*f = 0.2203; subsolar S*f = 0.4407)
+T = 5800 K: Anteil Band = 3.7420e-04; Mittel ueber Kugel und Tag S/4*f = 0.2051 W/m^2 (Tagseite S/2*f = 0.4102; subsolar S*f = 0.8203)
+Schranke <145 nm: Anteil 1.5672e-05; Mittel ueber Kugel 8.5890e-03 W/m^2 (Eingabe: Heizung <= 4e-4 W/m^2)
+  -> Heizung = eta * f_abs * F145 <= 4e-4 verlangt f_abs <= 0.116 (Anteil absorbiert in der Oberschicht)
+
+== Atmosphaere und Schranke 'Exobase / Jeans' ==
+n0 (Boden, 310 K) = 2.336e+26 m^-3 ; H0 = 2016 m ; rho0 = 50.6 kg/m^3
+Dichte im Unendlichen (isotherm 310 K) n_inf = 4.92e+12 m^-3 ; lambda_J(Xe, R, 270 K) = 36.4
+sig_coll n H (270 K) bei n=1e13: 17.4 (>1 : noch kollisional)
+Xe-Jeans-Exobase (lambda_J=1): r =   2313 km (Hoehe   2250 km), n = 1.17e+13 m^-3, lambda_J(O) = 0.12
+Xe-Jeans-Exobase (lambda_J=6): r =    386 km (Hoehe    322 km), n = 8.80e+14 m^-3, lambda_J(O) = 0.73
+Verwendete Exobase (lambda_J(Xe)=6): n_exo = 8.80e+14 m^-3 bei 322 km Hoehe
+Jeans-Parameter bei r_exo (T=270 K): Xe = 6.00, O = 0.73
+Hoehen der Teilchendichten (isotherm 310 K): 
+  n = 1e+13 m^-3 : Hoehe  2759.2 km, H_s(270 K) = 3470.49 km
+  n = 1e+14 m^-3 : Hoehe   600.6 km, H_s(270 K) = 192.10 km
+  n = 1e+16 m^-3 : Hoehe   199.1 km, H_s(270 K) =  30.03 km
+  n = 1e+17 m^-3 : Hoehe   138.1 km, H_s(270 K) =  17.70 km
+  n = 1e+18 m^-3 : Hoehe   100.1 km, H_s(270 K) =  11.66 km
+  n = 1e+19 m^-3 : Hoehe    74.2 km, H_s(270 K) =   8.26 km
+  n = 6e+19 m^-3 : Hoehe    59.1 km, H_s(270 K) =   6.54 km
+Waermeleitung (Schaetzung): Fluss ~ kappa*dT/H = 5.5e-03*50 K/11661 m = 2.36e-05 W/m^2
+Schranke <145 nm: Saeule oberhalb n=1e18 = 1.166e+22 m^-2 -> sig_Xe(<145 nm) muss <= 1.06e-23 m^2 sein
+  (sonst wird mehr als 12 % der <145-nm-Strahlung oberhalb 1e18 absorbiert)
+
+== Frage 2: Obergrenze der Heizung H_max(n) [W/m^2, nach Wirkungsgrad] ==
+hnu15/kT = 3.553; Boltzmann-Faktor exp(-h nu/kT) = 0.0287; f_O63(270 K) = 0.196
+Spalten: CO2 / O  |  Zelle: zentral (kXe=1e-18, kO=3e-18) [Min - Max ueber Gitter]
+n [m^-3]   CO2 0.1%/O 1%   CO2 0.3%/O 1%   CO2 0.1%/O 0.01%   CO2 0.3%/O 0.01%
+1e+16     1.31e-06 [2.9e-07-1.0e-05]  3.60e-06 [5.4e-07-3.0e-05]  1.12e-06 [1.2e-07-9.9e-06]  3.37e-06 [3.4e-07-3.0e-05]
+1e+17     6.06e-05 [8.2e-06-2.7e-04]  1.80e-04 [2.3e-05-8.2e-04]  5.86e-05 [6.6e-06-2.7e-04]  1.76e-04 [2.0e-05-8.2e-04]
+1e+18     1.81e-03 [4.2e-04-2.8e-03]  5.42e-03 [1.3e-03-8.5e-03]  1.79e-03 [3.9e-04-2.8e-03]  5.38e-03 [1.2e-03-8.5e-03]
+1e+19     2.00e-02 [1.3e-02-2.1e-02]  6.00e-02 [3.9e-02-6.4e-02]  2.00e-02 [1.3e-02-2.1e-02]  5.99e-02 [3.8e-02-6.4e-02]
+6e+19     1.00e-01 [9.2e-02-1.0e-01]  3.01e-01 [2.8e-01-3.0e-01]  1.00e-01 [9.1e-02-1.0e-01]  3.01e-01 [2.7e-01-3.0e-01]
+
+Kuehlung CO2 vs O-Fein-Struktur (zentral, n=1e18, CO2 0,1 %, O 1 %):
+  L_CO2 = 1.549e-07 W/m^3 ; L_O63 = 5.497e-10 W/m^3 ; Verhaeltnis O/CO2 = 3.5e-03
+
+== Frage 3: atomarer O (zeitabhaengig, lokal, ohne Transport) ==
+phi_top (subsolar, 130-145 nm) = 1.967e+16 Photonen/(m^2 s); sig_O2 = 1e-23 m^2; O2_0 = 1 % von n
+Vollspaltung ergibt O = 2 x O2_0 = 2 % (Mischungsverhaeltnis); Setzung 'bis 2 %' ist damit konsistent.
+-- sig_Xe = 1e-24 m^2, k3(O+O+Xe) = 3e-46 m^6/s, kO3 = 8e-46 m^6/s
+   n=1e+16: tau=3.27e-04 J=4.92e-08/s t_J= 2.35e+02 d t_rec(2%)= 2.64e+07 a | 1 a: gespalten  78.80 %, O-Anteil am Gespaltenen  100.0 %, xO  1.576 % | 10 a: gespalten 100.00 %, O-Anteil  100.0 %, xO  2.000 %
+   n=1e+17: tau=1.93e-03 J=4.91e-08/s t_J= 2.36e+02 d t_rec(2%)= 2.64e+05 a | 1 a: gespalten  78.75 %, O-Anteil am Gespaltenen  100.0 %, xO  1.575 % | 10 a: gespalten 100.00 %, O-Anteil  100.0 %, xO  2.000 %
+   n=1e+18: tau=1.27e-02 J=4.85e-08/s t_J= 2.38e+02 d t_rec(2%)= 2.64e+03 a | 1 a: gespalten  78.39 %, O-Anteil am Gespaltenen  100.0 %, xO  1.568 % | 10 a: gespalten  99.98 %, O-Anteil  100.0 %, xO  1.999 %
+   n=1e+19: tau=9.00e-02 J=4.49e-08/s t_J= 2.58e+02 d t_rec(2%)= 2.64e+01 a | 1 a: gespalten  75.69 %, O-Anteil am Gespaltenen   98.0 %, xO  1.483 % | 10 a: gespalten  97.72 %, O-Anteil   96.0 %, xO  1.876 %
+   n=6e+19: tau=4.28e-01 J=3.21e-08/s t_J= 3.61e+02 d t_rec(2%)= 7.33e-01 a | 1 a: gespalten  70.86 %, O-Anteil am Gespaltenen   50.7 %, xO  0.718 % | 10 a: gespalten  97.29 %, O-Anteil   15.8 %, xO  0.307 %
+-- sig_Xe = 1e-24 m^2, k3(O+O+Xe) = 1e-45 m^6/s, kO3 = 8e-46 m^6/s
+   n=1e+16: tau=3.27e-04 J=4.92e-08/s t_J= 2.35e+02 d t_rec(2%)= 7.92e+06 a | 1 a: gespalten  78.80 %, O-Anteil am Gespaltenen  100.0 %, xO  1.576 % | 10 a: gespalten 100.00 %, O-Anteil  100.0 %, xO  2.000 %
+   n=1e+17: tau=1.93e-03 J=4.91e-08/s t_J= 2.36e+02 d t_rec(2%)= 7.92e+04 a | 1 a: gespalten  78.75 %, O-Anteil am Gespaltenen  100.0 %, xO  1.575 % | 10 a: gespalten 100.00 %, O-Anteil  100.0 %, xO  2.000 %
+   n=1e+18: tau=1.27e-02 J=4.85e-08/s t_J= 2.38e+02 d t_rec(2%)= 7.92e+02 a | 1 a: gespalten  78.37 %, O-Anteil am Gespaltenen  100.0 %, xO  1.567 % | 10 a: gespalten  99.92 %, O-Anteil  100.0 %, xO  1.998 %
+   n=1e+19: tau=9.00e-02 J=4.49e-08/s t_J= 2.58e+02 d t_rec(2%)= 7.92e+00 a | 1 a: gespalten  74.22 %, O-Anteil am Gespaltenen   97.9 %, xO  1.454 % | 10 a: gespalten  93.41 %, O-Anteil   93.2 %, xO  1.742 %
+   n=6e+19: tau=4.28e-01 J=3.21e-08/s t_J= 3.61e+02 d t_rec(2%)= 2.20e-01 a | 1 a: gespalten  60.85 %, O-Anteil am Gespaltenen   44.6 %, xO  0.543 % | 10 a: gespalten  95.93 %, O-Anteil   10.2 %, xO  0.196 %
+-- sig_Xe = 1e-24 m^2, k3(O+O+Xe) = 3e-45 m^6/s, kO3 = 8e-46 m^6/s
+   n=1e+16: tau=3.27e-04 J=4.92e-08/s t_J= 2.35e+02 d t_rec(2%)= 2.64e+06 a | 1 a: gespalten  78.80 %, O-Anteil am Gespaltenen  100.0 %, xO  1.576 % | 10 a: gespalten 100.00 %, O-Anteil  100.0 %, xO  2.000 %
+   n=1e+17: tau=1.93e-03 J=4.91e-08/s t_J= 2.36e+02 d t_rec(2%)= 2.64e+04 a | 1 a: gespalten  78.75 %, O-Anteil am Gespaltenen  100.0 %, xO  1.575 % | 10 a: gespalten 100.00 %, O-Anteil  100.0 %, xO  2.000 %
+   n=1e+18: tau=1.27e-02 J=4.85e-08/s t_J= 2.38e+02 d t_rec(2%)= 2.64e+02 a | 1 a: gespalten  78.33 %, O-Anteil am Gespaltenen  100.0 %, xO  1.566 % | 10 a: gespalten  99.75 %, O-Anteil  100.0 %, xO  1.995 %
+   n=1e+19: tau=9.00e-02 J=4.49e-08/s t_J= 2.58e+02 d t_rec(2%)= 2.64e+00 a | 1 a: gespalten  70.42 %, O-Anteil am Gespaltenen   97.8 %, xO  1.378 % | 10 a: gespalten  85.23 %, O-Anteil   87.9 %, xO  1.499 %
+   n=6e+19: tau=4.28e-01 J=3.21e-08/s t_J= 3.61e+02 d t_rec(2%)= 7.33e-02 a | 1 a: gespalten  48.47 %, O-Anteil am Gespaltenen   38.3 %, xO  0.371 % | 10 a: gespalten  93.27 %, O-Anteil    7.6 %, xO  0.141 %
+-- sig_Xe = 1e-23 m^2, k3(O+O+Xe) = 3e-46 m^6/s, kO3 = 8e-46 m^6/s
+   n=1e+16: tau=3.00e-03 J=4.90e-08/s t_J= 2.36e+02 d t_rec(2%)= 2.64e+07 a | 1 a: gespalten  78.71 %, O-Anteil am Gespaltenen  100.0 %, xO  1.574 % | 10 a: gespalten 100.00 %, O-Anteil  100.0 %, xO  2.000 %
+   n=1e+17: tau=1.77e-02 J=4.83e-08/s t_J= 2.40e+02 d t_rec(2%)= 2.64e+05 a | 1 a: gespalten  78.23 %, O-Anteil am Gespaltenen  100.0 %, xO  1.565 % | 10 a: gespalten 100.00 %, O-Anteil  100.0 %, xO  2.000 %
+   n=1e+18: tau=1.17e-01 J=4.38e-08/s t_J= 2.65e+02 d t_rec(2%)= 2.64e+03 a | 1 a: gespalten  74.87 %, O-Anteil am Gespaltenen  100.0 %, xO  1.497 % | 10 a: gespalten  99.97 %, O-Anteil  100.0 %, xO  1.999 %
+   n=1e+19: tau=8.26e-01 J=2.15e-08/s t_J= 5.38e+02 d t_rec(2%)= 2.64e+01 a | 1 a: gespalten  49.71 %, O-Anteil am Gespaltenen   97.3 %, xO  0.968 % | 10 a: gespalten  95.79 %, O-Anteil   92.8 %, xO  1.778 %
+   n=6e+19: tau=3.93e+00 J=9.70e-10/s t_J= 1.19e+04 d t_rec(2%)= 7.33e-01 a | 1 a: gespalten   4.98 %, O-Anteil am Gespaltenen   39.5 %, xO  0.039 % | 10 a: gespalten  55.07 %, O-Anteil    5.6 %, xO  0.062 %
+-- sig_Xe = 1e-23 m^2, k3(O+O+Xe) = 1e-45 m^6/s, kO3 = 8e-46 m^6/s
+   n=1e+16: tau=3.00e-03 J=4.90e-08/s t_J= 2.36e+02 d t_rec(2%)= 7.92e+06 a | 1 a: gespalten  78.71 %, O-Anteil am Gespaltenen  100.0 %, xO  1.574 % | 10 a: gespalten 100.00 %, O-Anteil  100.0 %, xO  2.000 %
+   n=1e+17: tau=1.77e-02 J=4.83e-08/s t_J= 2.40e+02 d t_rec(2%)= 7.92e+04 a | 1 a: gespalten  78.23 %, O-Anteil am Gespaltenen  100.0 %, xO  1.565 % | 10 a: gespalten 100.00 %, O-Anteil  100.0 %, xO  2.000 %
+   n=1e+18: tau=1.17e-01 J=4.38e-08/s t_J= 2.65e+02 d t_rec(2%)= 7.92e+02 a | 1 a: gespalten  74.85 %, O-Anteil am Gespaltenen  100.0 %, xO  1.497 % | 10 a: gespalten  99.91 %, O-Anteil  100.0 %, xO  1.998 %
+   n=1e+19: tau=8.26e-01 J=2.15e-08/s t_J= 5.38e+02 d t_rec(2%)= 7.92e+00 a | 1 a: gespalten  49.04 %, O-Anteil am Gespaltenen   97.3 %, xO  0.954 % | 10 a: gespalten  88.80 %, O-Anteil   89.1 %, xO  1.582 %
+   n=6e+19: tau=3.93e+00 J=9.70e-10/s t_J= 1.19e+04 d t_rec(2%)= 2.20e-01 a | 1 a: gespalten   4.91 %, O-Anteil am Gespaltenen   39.2 %, xO  0.039 % | 10 a: gespalten  51.54 %, O-Anteil    5.2 %, xO  0.054 %
+-- sig_Xe = 1e-23 m^2, k3(O+O+Xe) = 3e-45 m^6/s, kO3 = 8e-46 m^6/s
+   n=1e+16: tau=3.00e-03 J=4.90e-08/s t_J= 2.36e+02 d t_rec(2%)= 2.64e+06 a | 1 a: gespalten  78.71 %, O-Anteil am Gespaltenen  100.0 %, xO  1.574 % | 10 a: gespalten 100.00 %, O-Anteil  100.0 %, xO  2.000 %
+   n=1e+17: tau=1.77e-02 J=4.83e-08/s t_J= 2.40e+02 d t_rec(2%)= 2.64e+04 a | 1 a: gespalten  78.23 %, O-Anteil am Gespaltenen  100.0 %, xO  1.565 % | 10 a: gespalten 100.00 %, O-Anteil  100.0 %, xO  2.000 %
+   n=1e+18: tau=1.17e-01 J=4.38e-08/s t_J= 2.65e+02 d t_rec(2%)= 2.64e+02 a | 1 a: gespalten  74.81 %, O-Anteil am Gespaltenen  100.0 %, xO  1.496 % | 10 a: gespalten  99.73 %, O-Anteil  100.0 %, xO  1.994 %
+   n=1e+19: tau=8.26e-01 J=2.15e-08/s t_J= 5.38e+02 d t_rec(2%)= 2.64e+00 a | 1 a: gespalten  47.25 %, O-Anteil am Gespaltenen   97.2 %, xO  0.919 % | 10 a: gespalten  77.45 %, O-Anteil   82.9 %, xO  1.284 %
+   n=6e+19: tau=3.93e+00 J=9.70e-10/s t_J= 1.19e+04 d t_rec(2%)= 7.33e-02 a | 1 a: gespalten   4.73 %, O-Anteil am Gespaltenen   38.6 %, xO  0.037 % | 10 a: gespalten  45.41 %, O-Anteil    4.7 %, xO  0.043 %
+-- sig_Xe = 1e-22 m^2, k3(O+O+Xe) = 3e-46 m^6/s, kO3 = 8e-46 m^6/s
+   n=1e+16: tau=2.98e-02 J=4.77e-08/s t_J= 2.43e+02 d t_rec(2%)= 2.64e+07 a | 1 a: gespalten  77.83 %, O-Anteil am Gespaltenen  100.0 %, xO  1.557 % | 10 a: gespalten 100.00 %, O-Anteil  100.0 %, xO  2.000 %
+   n=1e+17: tau=1.75e-01 J=4.13e-08/s t_J= 2.81e+02 d t_rec(2%)= 2.64e+05 a | 1 a: gespalten  72.80 %, O-Anteil am Gespaltenen  100.0 %, xO  1.456 % | 10 a: gespalten 100.00 %, O-Anteil  100.0 %, xO  2.000 %
+   n=1e+18: tau=1.16e+00 J=1.55e-08/s t_J= 7.48e+02 d t_rec(2%)= 2.64e+03 a | 1 a: gespalten  38.66 %, O-Anteil am Gespaltenen  100.0 %, xO  0.773 % | 10 a: gespalten  99.18 %, O-Anteil   99.9 %, xO  1.982 %
+   n=1e+19: tau=8.18e+00 J=1.37e-11/s t_J= 8.42e+05 d t_rec(2%)= 2.64e+01 a | 1 a: gespalten   0.04 %, O-Anteil am Gespaltenen   96.3 %, xO  0.001 % | 10 a: gespalten   0.53 %, O-Anteil   71.8 %, xO  0.008 %
+   n=6e+19: tau=3.89e+01 J=6.26e-25/s t_J= 1.85e+19 d t_rec(2%)= 7.33e-01 a | 1 a: gespalten   0.00 %, O-Anteil am Gespaltenen    nan %, xO  0.000 % | 10 a: gespalten   0.00 %, O-Anteil    nan %, xO  0.000 %
+-- sig_Xe = 1e-22 m^2, k3(O+O+Xe) = 1e-45 m^6/s, kO3 = 8e-46 m^6/s
+   n=1e+16: tau=2.98e-02 J=4.77e-08/s t_J= 2.43e+02 d t_rec(2%)= 7.92e+06 a | 1 a: gespalten  77.83 %, O-Anteil am Gespaltenen  100.0 %, xO  1.557 % | 10 a: gespalten 100.00 %, O-Anteil  100.0 %, xO  2.000 %
+   n=1e+17: tau=1.75e-01 J=4.13e-08/s t_J= 2.81e+02 d t_rec(2%)= 7.92e+04 a | 1 a: gespalten  72.80 %, O-Anteil am Gespaltenen  100.0 %, xO  1.456 % | 10 a: gespalten 100.00 %, O-Anteil  100.0 %, xO  2.000 %
+   n=1e+18: tau=1.16e+00 J=1.55e-08/s t_J= 7.48e+02 d t_rec(2%)= 7.92e+02 a | 1 a: gespalten  38.65 %, O-Anteil am Gespaltenen  100.0 %, xO  0.773 % | 10 a: gespalten  99.01 %, O-Anteil   99.9 %, xO  1.979 %
+   n=1e+19: tau=8.18e+00 J=1.37e-11/s t_J= 8.42e+05 d t_rec(2%)= 7.92e+00 a | 1 a: gespalten   0.04 %, O-Anteil am Gespaltenen   96.3 %, xO  0.001 % | 10 a: gespalten   0.53 %, O-Anteil   71.7 %, xO  0.008 %
+   n=6e+19: tau=3.89e+01 J=6.26e-25/s t_J= 1.85e+19 d t_rec(2%)= 2.20e-01 a | 1 a: gespalten   0.00 %, O-Anteil am Gespaltenen    nan %, xO  0.000 % | 10 a: gespalten   0.00 %, O-Anteil    nan %, xO  0.000 %
+-- sig_Xe = 1e-22 m^2, k3(O+O+Xe) = 3e-45 m^6/s, kO3 = 8e-46 m^6/s
+   n=1e+16: tau=2.98e-02 J=4.77e-08/s t_J= 2.43e+02 d t_rec(2%)= 2.64e+06 a | 1 a: gespalten  77.83 %, O-Anteil am Gespaltenen  100.0 %, xO  1.557 % | 10 a: gespalten 100.00 %, O-Anteil  100.0 %, xO  2.000 %
+   n=1e+17: tau=1.75e-01 J=4.13e-08/s t_J= 2.81e+02 d t_rec(2%)= 2.64e+04 a | 1 a: gespalten  72.80 %, O-Anteil am Gespaltenen  100.0 %, xO  1.456 % | 10 a: gespalten 100.00 %, O-Anteil  100.0 %, xO  2.000 %
+   n=1e+18: tau=1.16e+00 J=1.55e-08/s t_J= 7.48e+02 d t_rec(2%)= 2.64e+02 a | 1 a: gespalten  38.64 %, O-Anteil am Gespaltenen  100.0 %, xO  0.773 % | 10 a: gespalten  98.54 %, O-Anteil   99.9 %, xO  1.969 %
+   n=1e+19: tau=8.18e+00 J=1.37e-11/s t_J= 8.42e+05 d t_rec(2%)= 2.64e+00 a | 1 a: gespalten   0.04 %, O-Anteil am Gespaltenen   96.3 %, xO  0.001 % | 10 a: gespalten   0.53 %, O-Anteil   71.7 %, xO  0.008 %
+   n=6e+19: tau=3.89e+01 J=6.26e-25/s t_J= 1.85e+19 d t_rec(2%)= 7.33e-02 a | 1 a: gespalten   0.00 %, O-Anteil am Gespaltenen    nan %, xO  0.000 % | 10 a: gespalten   0.00 %, O-Anteil    nan %, xO  0.000 %
+
+== Frage 4: Wellenenergiefluss am Boden ==
+c_s = 181.6 m/s ; rho0 = 50.6 kg/m^3 ; N (Brunt-Vaisala, Boden) = 0.0342 1/s (Periode 184 s)
+Akustische Grenzperiode 4 pi H/c = 140 s  << Gezeitenperiode 4-6 h -> Tide ist Schwerewelle, kein Schall
+s=1, Periode 4 h: k_h=1.57e-05/m, m=1.23e-03/m (lambda_z=5.1 km), m*H=2.5
+      p'=  12 Pa: F_Schwere = 6.565e-04 W/m^2
+      p'=  70 Pa: F_Schwere = 2.234e-02 W/m^2
+s=1, Periode 6 h: k_h=1.57e-05/m, m=1.85e-03/m (lambda_z=3.4 km), m*H=3.7
+      p'=  12 Pa: F_Schwere = 6.564e-04 W/m^2
+      p'=  70 Pa: F_Schwere = 2.234e-02 W/m^2
+s=2, Periode 4 h: k_h=3.15e-05/m, m=2.47e-03/m (lambda_z=2.5 km), m*H=5.0
+      p'=  12 Pa: F_Schwere = 1.313e-03 W/m^2
+      p'=  70 Pa: F_Schwere = 4.468e-02 W/m^2
+s=2, Periode 6 h: k_h=3.15e-05/m, m=3.70e-03/m (lambda_z=1.7 km), m*H=7.5
+      p'=  12 Pa: F_Schwere = 1.313e-03 W/m^2
+      p'=  70 Pa: F_Schwere = 4.467e-02 W/m^2
+Naeherung F = p'^2 k_h /(2 rho N) (unabhaengig von omega):
+   s=1, p'=12 Pa: F = 6.564e-04 W/m^2
+   s=1, p'=70 Pa: F = 2.234e-02 W/m^2
+   s=2, p'=12 Pa: F = 1.313e-03 W/m^2
+   s=2, p'=70 Pa: F = 4.467e-02 W/m^2
+Obere Schranke (falsch fuer Tide, nur Vergleich) akustisch F = p'^2/(2 rho c_s):
+   p'=12 Pa: F_ac = 7.844e-03 W/m^2
+   p'=70 Pa: F_ac = 2.669e-01 W/m^2
+
+== Frage 5: Heizbilanz (global, nach Wirkungsgrad) ==
+Band 130-175 nm: H = eta*f_abs*S/4*f = 4.41e-03 .. 4.41e-02 W/m^2 (f_abs 0,1..1)
+Wellen: H = Grossteil*F_Schwere = 3.28e-04 .. 4.47e-02 W/m^2 (12..70 Pa, Grossteil 0,5..1)
+Summe Heizung: 4.74e-03 .. 8.87e-02 W/m^2
+Obergrenzen (alle Zellen): min 1.16e-07, max 3.04e-01 W/m^2
+Verhaeltnis Heizung/Obergrenze (Summe, zentrale Werte):
+  n=1e+16:    3.6e+03..  6.8e+04   1.3e+03..  2.5e+04   4.2e+03..  7.9e+04   1.4e+03..  2.6e+04
+  n=1e+17:    7.8e+01..  1.5e+03   2.6e+01..  4.9e+02   8.1e+01..  1.5e+03   2.7e+01..  5.0e+02
+  n=1e+18:    2.6e+00..  4.9e+01   8.7e-01..  1.6e+01   2.6e+00..  5.0e+01   8.8e-01..  1.7e+01
+  n=1e+19:    2.4e-01..  4.4e+00   7.9e-02..  1.5e+00   2.4e-01..  4.4e+00   7.9e-02..  1.5e+00
+  n=6e+19:    4.7e-02..  8.8e-01   1.6e-02..  2.9e-01   4.7e-02..  8.9e-01   1.6e-02..  3.0e-01
+
+Zentral: Band (f_abs=0,5) = 2.20e-02 W/m^2; Wellen (s=1, Grossteil 0,75) gleich gross bei p' = 80 Pa
+Groesste Heizquelle: Band 130-175 nm, sofern Wellen unter ~80 Pa bleiben (s=1)
+Obergrenze bei n<=1e18 (zentral, Max ueber Fallspalten) vs Heizung Wellen allein (12..70 Pa):
+  n=1e+16: Obergrenze 1.1e-06 .. 3.6e-06 W/m^2 ; Wellen 3.3e-04 .. 4.5e-02
+  n=1e+17: Obergrenze 5.9e-05 .. 1.8e-04 W/m^2 ; Wellen 3.3e-04 .. 4.5e-02
+  n=1e+18: Obergrenze 1.8e-03 .. 5.4e-03 W/m^2 ; Wellen 3.3e-04 .. 4.5e-02

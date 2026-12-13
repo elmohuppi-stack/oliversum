@@ -1,0 +1,4 @@
+130-175 nm, T=5500 K: numerisch = 6.39877e-05
+130-175 nm, T=5200 K: numerisch = 3.17034e-05
+130-175 nm, T=5800 K: numerisch = 1.19112e-04
+1-145 nm, T=5500 K: numerisch = 4.98856e-06
