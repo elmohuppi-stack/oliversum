@@ -104,7 +104,7 @@ export interface ShipView {
   update(dt: number, time: number, o: ShipViewInput): void;
 }
 
-const COL = { main: 0x7f8891, accent: 0xd8b02a, dark: 0x1b1f24, glass: 0x10202e, flame: 0x9fd2ff, rocket: 0xffcf96 };
+const COL = { main: 0xb8231f, accent: 0xd8b02a, dark: 0x1b1f24, glass: 0x10202e, flame: 0x9fd2ff, rocket: 0xffcf96 };
 
 export function buildFalke(): ShipView {
   const std = (color: number, rough: number, metal: number) => glossy(new MeshStandardMaterial({ color, roughness: rough, metalness: metal, flatShading: true }));
