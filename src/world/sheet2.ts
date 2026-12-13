@@ -197,14 +197,14 @@ export function hydrateTemp(pBar: number) {
 }
 
 /** height (km) where the dry adiabat reaches the hydrate curve, and where it reaches 273.15 K (dry and 37 K/km moist) */
-export function lineHeights(T0: number) {
+export function lineHeights(T0: number, p0Bar = 10) {
   const a = air(T0);
   const Gam = a.dryLapse; // K/km
   let hydrate = NaN;
   for (let z = 0; z < 6; z += 0.001) {
     const T = T0 - Gam * z;
     if (T <= 0) break;
-    const p = 10 * Math.pow(T / T0, a.kAdiabat);
+    const p = p0Bar * Math.pow(T / T0, a.kAdiabat);
     if (T <= hydrateTemp(p)) { hydrate = z; break; }
   }
   return {
@@ -344,4 +344,51 @@ export function oRecombinationTime(nM_m3: number, xO: number, T = 200, rateFacto
   const nM = nM_m3 * 1e-6; // cm⁻³
   const k = 4.7e-33 * (300 / T) ** 2 * rateFactor;
   return 1 / (2 * k * nM * (xO * nM));
+}
+
+/**
+ * Abschätzung C. Land above the hydrate line is covered by hydrate glaciers (rain and snow there turn to Xe hydrate); in
+ * a steady state they are as thick as ablation allows, `thickness` (m; Earth: mountain glaciers 100–300 m, ice sheets ~2 km).
+ * Returns the share of the air's xenon they hold, for a land surface whose area above height z falls like exp(-z/hs)
+ * (`hs` m, mean land height above the sea; Earth ~840 m) and `landFraction` of the planet, with the line at `lineKm`.
+ */
+export function hydrateHeld(lineKm: number, hs: number, landFraction: number, thickness: number) {
+  const area = landFraction * planet().A * Math.exp(-(lineKm * 1e3) / hs);
+  const xe = 0.56 * 1900 * thickness * area;
+  return { area, areaShare: area / planet().A, xe, share: xe / xenonInventory() };
+}
+
+/**
+ * Steady surface pressure (bar) when hydrate glaciers take xenon from the air and the pressure (∝ xenon mass) moves the
+ * hydrate line (T0, K at the sea): fixed point by bisection. Same hypsometry as `hydrateHeld`.
+ */
+export function steadyPressure(T0: number, hs: number, landFraction: number, thickness: number) {
+  let lo = 0.5, hi = 10;
+  for (let i = 0; i < 60; i++) {
+    const mid = (lo + hi) / 2;
+    const h = lineHeights(T0, mid).hydrate;
+    const held = hydrateHeld(h, hs, landFraction, thickness).share; // share of the ORIGINAL 10 bar
+    (10 * (1 - held) > mid ? (lo = mid) : (hi = mid));
+  }
+  return (lo + hi) / 2;
+}
+
+/** Xe saturation pressure (bar), ideal-gas Clausius–Clapeyron [mem]: vapour from the normal boiling point (165.05 K, 1.013 bar, 12.64 kJ/mol), solid below the triple point (161.4 K, 0.817 bar, 15.8 kJ/mol) */
+export function xenonSaturation(T: number) {
+  const R = 8.314;
+  if (T >= 161.4) return 1.013 * Math.exp(-(12640 / R) * (1 / T - 1 / 165.05));
+  return 0.8168 * Math.exp(-(15800 / R) * (1 / T - 1 / 161.4));
+}
+
+/** height (km) at which the dry adiabat (or a lapse rate `lapse` K/km) reaches xenon saturation: above it xenon freezes out of the air (cold trap) */
+export function xenonFrostHeight(T0: number, p0Bar = 10, lapse?: number) {
+  const a = air(T0);
+  const L = lapse ?? a.dryLapse;
+  for (let z = 0; z < 8; z += 0.001) {
+    const T = T0 - L * z;
+    if (T <= 20) break;
+    const p = p0Bar * Math.pow(T / T0, a.kAdiabat);
+    if (p >= 0.0 && xenonSaturation(T) <= p * SET.xe) return z;
+  }
+  return NaN;
 }

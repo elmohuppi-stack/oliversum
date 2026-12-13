@@ -213,3 +213,29 @@ describe('heating of the upper layer (Abschätzung A, Frage 83)', () => {
     within(S.oRecombinationTime(6e19, 0.02) / 86400, 7, 8);
   });
 });
+
+describe('hydrate on land and the height of mountains (Abschätzung C, Frage 85)', () => {
+  it('the hydrate line rises with lower pressure by only ~0.04–0.1 km per bar lost', () => {
+    within(S.lineHeights(312, 10).hydrate, 0.3, 0.4);
+    within(S.lineHeights(312, 4).hydrate - S.lineHeights(312, 10).hydrate, 0.1, 0.2);
+    within(S.lineHeights(305, 10).hydrate, 0.22, 0.26);
+    within(S.lineHeights(320, 10).hydrate, 0.48, 0.52);
+  });
+  it('a world with 15 % of its surface above the line and 300 m thick glaciers would hold half of its air (hs 300 m)', () => {
+    const h = S.hydrateHeld(S.lineHeights(312).hydrate, 300, 0.5, 300);
+    within(h.areaShare, 0.14, 0.16);
+    within(h.share, 0.44, 0.50);
+  });
+  it('steady pressure: flat land (hs 150 m) with 100 m glaciers keeps ~9–10 bar, hs 300 m with 1 km glaciers only ~1.6–4 bar', () => {
+    within(S.steadyPressure(312, 150, 0.5, 100), 9.3, 9.9);
+    within(S.steadyPressure(312, 150, 0.5, 300), 8.4, 9.2);
+    within(S.steadyPressure(312, 300, 0.5, 1000), 2, 3.4);
+  });
+  it('xenon freezes out of the air at 1.9–2.2 km (dry adiabat) or 3.2–3.7 km (37 K/km): a cold trap above', () => {
+    within(S.xenonFrostHeight(305), 1.8, 2.0);
+    within(S.xenonFrostHeight(320), 2.1, 2.3);
+    within(S.xenonFrostHeight(305, 10, 37), 3.1, 3.3);
+    within(S.xenonFrostHeight(320, 10, 37), 3.6, 3.8);
+    expect(S.xenonSaturation(165.05)).toBeCloseTo(1.013, 3);
+  });
+});
