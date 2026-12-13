@@ -165,7 +165,7 @@ E = Enge, R = Reichweite, P = E × R. Stufe nach 1.2. „zu prüfen“ heißt: h
 | S1 | Code: Maßstab 1:100, 10 bar Xenon (58 kg/m³, Bahn 789 m/s), **ohne Feuer**, **Tag 4–6 h, Jahr 25 d, Zeitraffer** | 4 | 4 | 16 | **X** | L2, F9, T1, Z1 | Spielgefühl | der Code hat noch den alten Maßstab und 1 bar; die Fahrzeuge der langsamen Zeit (0.6.68) sind darauf gebaut. Luftatmung des Falken fällt weg (T1) |
 | T1 | **Kein Feuer an offener Luft**: bei 1 % O₂ erwärmt eine Flamme das Gemisch nur um ~200 K (nötig ~1 500 K) | 3 | 4 | 12 | D (Folgen C) | L0 | Fahrzeugantrieb, Metallurgie, Gesellschaft, S1 | **Spieler, 11. Dezember 2026.** Rechnung: ~4 kJ je mol Luft gegen c_p ~21 J/(mol·K). Verbrennung nur mit mitgeführtem O₂ in geschlossenen Kammern (Raketen tragen den Oxidator ohnehin). Folgen im Spiel: Propeller-Modus elektrisch, Rumpler und Libelle elektrisch oder mit Feder, Ballon mit Sonnenwärme oder leichtem Gas; Metall über Sonnenöfen und Elektrolyse. Mehr O₂ (7–10 %) verworfen: verbraucht das Meer in 40–120 Mio a |
 | T2 | Ballon in 10 bar Xenon: Sonnen- oder Gasballon (kein Brenner, T1); ein CO₂-Gasballon trägt ~38 kg/m³ | 2 | 2 | 4 | C | L2, T1 | Fahrzeuge | eigene Überschlagsrechnung; der Ballon im Code ist für die alte Luft bemessen |
-| Z1 | **Zeit: Echtzeit mit Zeitraffer** (wie KSP) | – | 4 | – | D | P2, F7 | S1, Spielablauf | Tag 4–6 h, Jahr 25 d; Flüge zu den Schwestern 10–22 d, Startfenster alle ~5–6 Wochen (synodisch 35–41 d), zum zweiten Riesen ~110 d – darum Zeitraffer |
+| Z1 | **Zeit: Echtzeit mit Zeitraffer** (wie KSP) | – | 4 | – | D | P2, F7 | S1, Spielablauf | Tag 4–6 h, Jahr 25 d; Flüge zu den Schwestern 10–22 d, Startfenster alle ~5–6 Wochen (synodisch 35–41 d), zum ersten Riesen ~56 d, zum zweiten ~130 d (Probeeinstellung 4,4 und 8,5 a₀, 5.26), Fenster zu den Riesen alle ~26–28 d – darum Zeitraffer |
 | B5 | Raumfahrt (Δv, Start durch dichte Luft) | 4 | 3 | 12 | zu prüfen | F2, L2 | Technik | Raketen tragen ihren Oxidator ohnehin |
 | B7 | Atmen: Vogellungen, ≥ 7–8 kPa O₂ bei 10 bar | 3 | 3 | 9 | B | L0 | Tierwelt | 5.9 blind |
 | B9 | **Zeit und Stickstoff für das Leben**: Meer und Leben sind höchstens so alt wie die dichte Luft (bis ~1 Mrd a, A1 12. Dezember 2026); N₂ hält nicht (5.16) – ohne N₂ keine Stickstoff-Fixierung | 4 | 4 | 16 | **X** (zu prüfen mit A1: Tiere erst seit ~100–300 Mio a, O₂-Geschichte) | A1, L0 | Aliens, Gesellschaft, Biome | neu auf der Karte (aus dem Archiv, Merkliste N1). Panspermie liefert Mikroben, keine Zivilisation; Lithopanspermie ist mit 7 km/s Lauf wieder möglich (5.22: Auswurf der Nachbarn trifft mit ~1,3–1,5 km/s ein, die dichte Luft bremst Körper bis ~35 m); Meterbrocken kommen kühl an (5.22 blind); ob Mikroben den Start überstehen, ist offen |
@@ -1450,3 +1450,29 @@ Statt **36–57** mal die Fluchtgeschwindigkeit sind es meist **1–6**; nur sel
 **Was kippen könnte:** nur 1–3 Anfangswinkel je Anordnung (die kalte Schwester reagiert empfindlich, ein Test mit 10–20 Winkeln fehlt); 10⁹ a bleibt Extrapolation; nicht gerechnet: Monde, Gezeiten, Schiefe, Gürtel über 10⁹ a; Säkulartheorie linear. Der Prüfer fand die Saturn-Umlaufzeit in seiner Sonnensystem-Gegenprobe 0,7 % daneben (Jupiter 0,04 %), Ursache ungeklärt (vermutlich Startwerte).
 
 **Urteil (Stufe B):** Die Anordnung **μ₁ = 10⁻³ bei 4,4 a₀, μ₂ = 3·10⁻⁴ bei 8,5 a₀, Riesen-e 0,03 mit gegenüberliegenden Perihelen** trägt in 4 Mio a und gibt dem Spieler sein Jupiter-Saturn-Bild (Masse 1,8·10²² und 5,3·10²¹ kg). **Meine Anordnung aus dem ersten Teil (4,5/8, μ ≤ 3·10⁻⁴) ist damit ersetzt:** 4,5/8 mit schwerem inneren Riesen wirft die kalte Schwester aus. Setzung steht noch aus; offen: ein Test der kalten Schwester mit 10–20 Anfangswinkeln, Langzeitstabilität (10⁹ a), Eisgürtel bei 12–15 a₀.
+
+### 5.26 Reisekosten zu den Riesen in der Probeeinstellung (4,4 und 8,5 a₀) – 13. Dezember 2026
+
+**Frage (Spieler):** Was kosten Reisen zu den Riesen in der Probeeinstellung? **Eigene Rechnung, Stufe C, nicht blind geprüft;** Skript und Ausgabe `pruefung/r3/reisen-5.26/` (`reisen.py`, `reisen.out`).
+
+**Annahmen:** Hohmann-Übergang in der Ebene (Neigungen ≤ 1°, ohne Ebenenwechsel), kreisförmige Planetenbahnen; Start aus der Kreisbahn in 90 km Höhe (508 m/s, Flucht von dort 718 m/s); Ankunft durch Zünden im Periapsis bei 1,2 Radien der Riesen (kein Bremsen in der Luft) in eine gestreckte Ellipse mit Apoapsis bei 0,1 Hill-Radius (73 500 km beim inneren, 95 000 km beim äußeren Riesen); Massen 1,77·10²² und 5,3·10²¹ kg, Radius 1 350 km. **Gegenprobe:** derselbe Code gibt für die Erde nach Mars 2,946 und 2,650 km/s und 259 d (bekannt 2,94, 2,65, 259).
+
+| Ziel | a₀ | Abflug | Einfang | Summe ab Bahn | Flug | Fenster (synodisch) |
+|---|---|---|---|---|---|---|
+| heiße Schwester | 0,7 | 0,46 km/s | 0,35 | **0,81** | 10 d | 35 d |
+| kalte Schwester | 1,9 | 0,73 | 0,43 | **1,16** | 22 d | 40 d |
+| Gürtel | 2,6 | 1,08 | 1,11 | **2,18** | 30 d | 33 d |
+| Riese 1 (alt, 4,0) | 4,0 | 1,48 | 0,21 | 1,69 | 49 d | 29 d |
+| **Riese 1 (neu, 4,4)** | 4,4 | **1,56** | **0,20** | **1,76** | **56 d** | 28 d |
+| Riese 2 (alt, 7,5) | 7,5 | 1,90 | 0,15 | 2,05 | 110 d | 26 d |
+| **Riese 2 (neu, 8,5)** | 8,5 | **1,96** | **0,18** | **2,15** | **130 d** | 26 d |
+| Glutstein | 0,4 | 1,35 | 2,06 | 3,41 | 7 d | 8 d |
+
+**Befunde:**
+1. **Die Lagen ändern wenig:** Riese 1 kostet 0,07 km/s mehr (1,76 statt 1,69), Riese 2 0,10 mehr (2,15 statt 2,05); die Flugzeiten wachsen von 49 auf 56 d und von 110 auf 130 d. **Zum Mond kommen weiter 0,5–1,4 km/s (5.21):** ab Bahn **Riese 1 samt Mond ~2,3–3,2, Riese 2 ~2,6–3,5 km/s**, im Spielrahmen 3–4 km/s (spät 4–5). Die Angabe „2–3“ im Plan war zu niedrig (5.21 nannte 2,1–2,6 und 2,5–3,0).
+2. **Der leichtere äußere Riese** (5,3·10²¹ kg) hat Flucht 7,2 km/s und g ≈ 19 m/s² an den Wolken (R 1 350 km), der Einfang kostet 0,03 mehr, weil sein Hill-Radius kleiner ist (950 000 gegen 1,25 Mio km bei 7,5 a₀ mit 1,77·10²² kg).
+3. **Fenster zu den Riesen alle 26–28 d**, zu den Schwestern 35–40 d, zum Gürtel 33 d. Bei 56 und 130 d Flug ist der Zeitraffer nötig (Z1).
+4. **Glutstein bleibt Meisterziel (3,4 km/s)**, der Einfang in eine Ellipse ist dort das Teuerste (2,1 km/s).
+5. **Nicht gerechnet:** Exzentrizität der Riesen (0,03 verschiebt Abflug um ~±50 m/s), Ebenenwechsel (≤ 1°, ~0,1 km/s), Gravitationsschleudern (Hohmann ist nur die Obergrenze für einfache Reisen), die Kosten zu den Monden der Riesen (aus 5.21 übernommen), Gezeiten des Zentralkörpers, die Photonendruck-Bahnen.
+
+**Urteil (Stufe C):** Die Probeeinstellung ändert die Reisekosten kaum. Alle Ziele bleiben im Rahmen von 3–4 km/s; der äußere Riese samt Mond liegt mit bis 3,5 km/s an dessen oberer Kante (spät 4–5 km/s reichen).

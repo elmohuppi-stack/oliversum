@@ -197,7 +197,7 @@ Daraus folgt die Grenze, die am leichtesten verwischt: **Oliversums Wissen ist P
 | Monde Grünhafens | zwei: ein kleiner innerhalb der Synchronbahn (590–780 km), der fällt (jung oder winzig, offen); ein größerer bei ~3 000–4 600 km | F7 |
 | Körper | Glutstein 0,4 · heiße Schwester 0,7 (Probe) · Grünhafen 1 · kalte Schwester 1,9 · Gürtel 2,6 · **erster Riese 4,4 (1,8·10²² kg) · zweiter Riese 8,5 (5,3·10²¹ kg, Probe)**, ein Paar im Verhältnis von Jupiter und Saturn, Probeeinstellung 13. Dezember 2026; Riesen sind kalte Mini-Neptune, in Grünhafens Bahnradien; Kniffe in [Weltenbau 5](weltenbau.md#system) | F7 |
 | Start | **Ballonstart**: erste haltbare Bahn bei 80–100 km Höhe; aus 8 km ~1,1–1,2 km/s, vom Boden 2,5–3,3 km/s für eine kleine Rakete; Wasserstoffballon Ø 17–19 m für 2 t. Rückkehr mit Hitzeschild | G1 |
-| Reisen | ab der Bahn: Monde 0,13–0,26 km/s, Schwestern 0,6–0,85, Gürtel ~2,2, Riesen samt Mond 2–3 (Zündung tief im Schwerefeld, kein Bremsen in ihrer Luft; für 4,4 und 8,5 a₀ neu zu rechnen); Glutstein ~3,5 ist ein Meisterziel; Flüge 10–110 Tage, Fenster alle ~4–6 Wochen | F7, Z1 |
+| Reisen | ab der Bahn: Monde 0,13–0,26 km/s, Schwestern 0,6–0,85, Gürtel ~2,2, Riesen samt Mond 2,3–3,5 (Zündung tief im Schwerefeld, kein Bremsen in ihrer Luft; gerechnet für 4,4 und 8,5 a₀, Weltkarte 5.26); Glutstein ~3,5 ist ein Meisterziel; Flüge 10–130 Tage, Fenster alle ~4–6 Wochen (zu den Riesen alle ~4 Wochen) | F7, Z1 |
 | Tag | eigene Drehung, 4–6 h, Richtung frei | P2 |
 | Zeit | Echtzeit mit Zeitraffer | Z1 |
 
