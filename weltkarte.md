@@ -1,6 +1,6 @@
 # Weltkarte: was trägt, was daran hängt, wie sicher es ist
 
-Stand: 11. Dezember 2026 (zuletzt: **System um den Leuchtkörper ausgelegt**, 5.21; Karte und Rangliste **dreimal** neu geordnet: nach Frage 62, Maßstab 1:100; nach den Prüfungen 5.13–5.17; und **nach den Spielentscheidungen und den Blindprüfungen 5.19–5.21** – 63,5 km vorerst, Δv-Rahmen 2–3 km/s (am 12. Dezember auf 3–4, spät 4–5 angehoben), Stern als Leuchtkörper (Anomalie), eigene Drehung von 4–6 h mit flachem Meer, kein Feuer an offener Luft); erstellt am 10. Dezember 2026, nach Version 0.6.66. Wunsch des Spielers: Nach dem Fehler mit der Perfluorkohlenstoff-Luft (c_p = 4k angenommen statt nachgeschlagen; die Luft war nicht einmal gebunden, Anhang O.8–O.10) soll so etwas nicht wieder passieren. Dieses Dokument hat drei Hauptteile (dazu Pflege und die Prüfprotokolle in Abschnitt 5):
+Stand: 13. Dezember 2026 (zuletzt: **Riesen als Probeeinstellung** (5.25–5.27), Reisekosten (5.26) und die Einarbeitung der Durchsicht aus Abschnitt 6; davor **System um den Leuchtkörper ausgelegt**, 5.21; Karte und Rangliste **dreimal** neu geordnet: nach Frage 62, Maßstab 1:100; nach den Prüfungen 5.13–5.17; und **nach den Spielentscheidungen und den Blindprüfungen 5.19–5.21** – 63,5 km vorerst, Δv-Rahmen 2–3 km/s (am 12. Dezember auf 3–4, spät 4–5 angehoben), Stern als Leuchtkörper (Anomalie), eigene Drehung von 4–6 h mit flachem Meer, kein Feuer an offener Luft); erstellt am 10. Dezember 2026, nach Version 0.6.66. Wunsch des Spielers: Nach dem Fehler mit der Perfluorkohlenstoff-Luft (c_p = 4k angenommen statt nachgeschlagen; die Luft war nicht einmal gebunden, Anhang O.8–O.10) soll so etwas nicht wieder passieren. Dieses Dokument hat drei Hauptteile (dazu Pflege und die Prüfprotokolle in Abschnitt 5):
 
 1. **Die Arbeitsweise und der Prüfstandard** – wie ein Wert bestätigt wird und wer prüft.
 2. **Die Karte** – die Hauptthemen des Weltenbaus, ihre Abhängigkeiten, ihre Enge und Reichweite, ihr Prüfstand.
@@ -54,7 +54,7 @@ Die Texte des Plans haben KI-Agenten geschrieben, und auch die Korrekturen stamm
 
 ### 2.1 Übersicht als Diagramm
 
-Pfeile zeigen „hängt an → wirkt auf“. Rot: offen oder widerlegt (X). Orange: E × R ≥ 20, aber noch nicht Stufe A. Grau: gesetzt oder entschieden (D). Blau: **Entscheidung des Spielers ausstehend**. Gelb: **Anomalie oder Dehnung** (eine bewusste Abweichung von der echten Physik, an genau einer Stelle). **Stand 11. Dezember 2026, nach den Spielentscheidungen und 5.19** (Maßstab 1:100). Die alte Karte für G = 1000× steht unten in 2.3, zum Nachlesen.
+Pfeile zeigen „hängt an → wirkt auf“. Rot: offen oder widerlegt (X). Orange: E × R ≥ 20, aber noch nicht Stufe A. Grau: gesetzt oder entschieden (D). Blau: **Entscheidung des Spielers ausstehend**. Gelb: **Anomalie oder Dehnung** (eine bewusste Abweichung von der echten Physik, an genau einer Stelle). **Stand 13. Dezember 2026 (Riesen als Probeeinstellung), nach den Spielentscheidungen und 5.19** (Maßstab 1:100). Die alte Karte für G = 1000× steht unten in 2.3, zum Nachlesen.
 
 ```mermaid
 graph TD
@@ -63,14 +63,14 @@ graph TD
   F1[G = 100×]:::set --> F2[Grünhafen R 63,5 km vorerst, g 9,81]:::set
   F1 --> F4[Anomalie: Leuchtkörper 2,96 Erdmassen, Lauf 7 km/s, Jahr 25 d]:::stretch
   F2 --> F4
-  F4 --> F6[keine Korona: XUV ≲ 5·10⁻⁴ W/m²]:::set
-  F4 --> F7[Bahnen: normal verteilt, Monde um Grünhafen]:::open
+  F4 --> F6[keine Korona: XUV ≲ 4·10⁻⁴ W/m²]:::set
+  F4 --> F7[Bahnen: normal verteilt, Monde um Grünhafen, Riesen als Probe]:::set
   F4 --> P2[eigene Drehung, Tag 4–6 h]:::set
   P2 --> Z1[Echtzeit mit Zeitraffer]:::set
   F7 --> Z1
   U3[Galaxis: ~10⁵× r-Prozess]:::open --> F9[Hauptgas: Xenon]:::set
   U3 --> P0[Bau: Kern 61–68 % mit Platinmetallen, Schale 15–20 km, U+Th]:::hot
-  F9 --> F10[Ankunft des Xenons nach der aktiven Phase?]:::open
+  F9 --> F10[Ankunft des Xenons: natives Xenon, gesetzt]:::set
   F6 --> L1[Halten des Xenons: hält dank Dehnung]:::set
   F8[Alter: Planet ~1 Mrd a, alte Kruste 800 Mio a]:::set --> A1[Dichte Luft so alt wie der Planet, Grenze Kohlenstoff und Meer]:::hot
   F10 --> A1
@@ -100,9 +100,9 @@ graph TD
   classDef stretch fill:#fff2a8,stroke:#a08a00
 ```
 
-**Was die Karte sagt:** Die Spielentscheidungen vom 11. Dezember 2026 haben die Kette neu gelegt. Oben steht der **Spielrahmen** (kleine, selbst gebaute Raketen mit 3–4 km/s, in der späten Stufe 4–5). Er hält Grünhafen bei 63,5 km und macht den Stern zu einer **Anomalie**: einem Leuchtkörper von wenigen Erdmassen ohne Korona, wie die Sonne in KSP (F4, gelb). Diese eine Abweichung trägt zweierlei: Reisen zwischen normal verteilten Planeten werden bezahlbar, und ohne Korona hält die Xenonluft (5.19). Mit dem schwachen Gezeitenfeld überlebt eine eigene Drehung die Gesteinsflut; die thermische Flut der Luft treibt sie aber an, und den 4–6-h-Tag hält nur ein flaches Meer (5.20, blind geprüft). Offen bleiben vor allem **das System selbst (F7)**, **die Ankunft des Xenons (F10)** und **Zeit und Stickstoff für das Leben (B9)**.
+**Was die Karte sagt:** Die Spielentscheidungen vom 11. Dezember 2026 haben die Kette neu gelegt. Oben steht der **Spielrahmen** (kleine, selbst gebaute Raketen mit 3–4 km/s, in der späten Stufe 4–5). Er hält Grünhafen bei 63,5 km und macht den Stern zu einer **Anomalie**: einem Leuchtkörper von wenigen Erdmassen ohne Korona, wie die Sonne in KSP (F4, gelb). Diese eine Abweichung trägt zweierlei: Reisen zwischen normal verteilten Planeten werden bezahlbar, und ohne Korona hält die Xenonluft (5.19). Mit dem schwachen Gezeitenfeld überlebt eine eigene Drehung die Gesteinsflut; die thermische Flut der Luft treibt sie aber an, und den 4–6-h-Tag hält nur ein flaches Meer (5.20, blind geprüft). Offen bleiben vor allem **das System selbst (F7: Kältefalle, Radius des äußeren Riesen)**, **der Kohlenstoff-Vorrat der Luft (A1, Frage 75)** und **Zeit und Stickstoff für das Leben (B9)**. Die Ankunft des Xenons ist gesetzt (F10, D).
 
-### 2.2 Die Knoten (Stand 11. Dezember 2026, nach den Spielentscheidungen und 5.19, Maßstab 1:100)
+### 2.2 Die Knoten (Stand 13. Dezember 2026, nach den Spielentscheidungen und 5.19, Maßstab 1:100)
 
 E = Enge, R = Reichweite, P = E × R. Stufe nach 1.2. „zu prüfen“ heißt: hing an G = 1000× oder an einem geänderten Knoten und ist noch nicht neu gerechnet. **Entscheidung** heißt: Die Physik ist gerechnet, der Spieler wählt.
 
@@ -110,35 +110,35 @@ E = Enge, R = Reichweite, P = E × R. Stufe nach 1.2. „zu prüfen“ heißt: h
 
 | ID | Wert | E | R | P | Stufe | hängt an | wirkt auf | Quelle, Bemerkung |
 |---|---|---|---|---|---|---|---|---|
-| G0 | **Spielrahmen**: kleine, selbst gebaute Raketen kommen weit – **3–4 km/s** reichen für Grünhafens Bahn, seine Monde, die Nachbarplaneten und die Riesen samt Mond; **spät (Stufe 7, größere gebaute Raketen) 4–5 km/s** für Glutstein samt Landung und die fernen Ziele (Mischung aus KSP und Outer Wilds, keine riesigen Raketen). **Der Ballon bleibt der Anfangsweg ins All** (G1); der Bodenstart (2,5–3,3 km/s bis in die Bahn) ist möglich, lässt aber kaum Δv für die Reise und gilt als Meisterleistung guten Baus | – | 5 | – | D | – | F2, F7, Z1, Code | **Spieler, 11. Dezember 2026; am 12. Dezember von 2–3 auf 3–4 km/s (spät 4–5) angehoben**, Ballon bleibt Anfangsweg. Der Falke ist provisorisch; später werden Fluggeräte aus Teilen gebaut |
+| G0 | **Spielrahmen**: kleine, selbst gebaute Raketen kommen weit – **3–4 km/s** reichen für Grünhafens Bahn, seine Monde und die Nachbarplaneten; **spät (Stufe 7, größere gebaute Raketen) 4–5 km/s** für Glutstein samt Landung, die Riesen samt Mond (3,4–4,7 km/s vom Ballon aus, 5.26) und die fernen Ziele (Mischung aus KSP und Outer Wilds, keine riesigen Raketen). **Der Ballon bleibt der Anfangsweg ins All** (G1); der Bodenstart (2,2–3,3 km/s bis in die Bahn, je nach Masse) ist möglich, lässt aber kaum Δv für die Reise und gilt als Meisterleistung guten Baus | – | 5 | – | D | – | F2, F7, Z1, Code | **Spieler, 11. Dezember 2026; am 12. Dezember von 2–3 auf 3–4 km/s (spät 4–5) angehoben**, Ballon bleibt Anfangsweg. Der Falke ist provisorisch; später werden Fluggeräte aus Teilen gebaut |
 | G1 | **Start von Grünhafen: Ballon als erste Stufe.** Die erste haltbare Bahn liegt bei **~80–100 km Höhe** (492 m/s; g fällt nach oben stark, die Luft reicht weit hinaus); ideal ohne Verluste 1,05 km/s. Vom Boden: 3,0–3,3 km/s (0,3 t), 2,5–2,7 (2 t), 2,2–2,4 (10 t) – Staudruck 2–6× realer Raketen, Düse verliert bei 10 bar 14–38 % Schub. **Ab Ballon in 8 km: 1,1–1,2 km/s** (4 km: 1,3–1,7; 12 km: 1,04–1,07). Ballon für 2 t auf 8 km: 2 600–3 600 m³ Wasserstoff (Ø 17–19 m), der in 1 % O₂ nicht brennt | 4 | 5 | 20 | **B** | G0, L2 | Hüpfer, Ballon, Fahrzeuge, Code | **Spieler, 11. Dezember 2026**; blind geprüft (5.21). Heikel: Druck in 8 km hängt um ×3 am unbekannten Temperaturprofil (L3); Zündung unter dem Ballon; 222 K in der Höhe. Rückkehr: Eintritt mit 0,8–2 km/s in engem Korridor, bis 15 g, 14–450 kW/m²; der Stoß in Xenon wird schon bei 2 km/s 7 000–12 000 K heiß und leuchtet – ein Hitzeschild ist nötig |
 | F1 | G = 100 × wirklich | – | 5 | – | D | – | alles | Frage 62 (vorher 1000×) |
 | F2 | Grünhafen: R 63,5 km, g 9,81, ρ 5 530 kg/m³, v_esc 1,12 km/s, Bahn 0,79 km/s | – | 5 | – | D | F1, G0 | alles | Frage 62; **bestätigt 11. Dezember 2026 als „vorerst“** – wird fest, wenn der Rest passt. 127 km fällt am Δv (Abflug ~1,75 km/s), 12,7 km bräuchte zwei Anomalien (Sonne, Luft) |
 | F3 | c = 3·10⁸ m/s (echt) | 1 | 5 | 5 | D | – | Funk, Sternwind | Frage 55 |
 | F4 | **Der Stern ist ein Leuchtkörper (Anomalie)**: **2,96 Erdmassen** – weit unter jedem Fusionsstern (bei G = 100× ab 25–35 Erdmassen) –, sonnenartiges Spektrum (~5 500 K), Radius ~15 700 km, am Himmel ~0,75°, Leuchtkraft 1,6·10²³ W. Grünhafen läuft mit **7 km/s** in **25 d** um ihn (a 2,41·10⁹ m) | – | 5 | – | D (Anomalie) | F1, G0 | F5, F6, F7, P2, alle Temperaturen | **Spieler, 11. Dezember 2026** (wie die Sonne in KSP; Punkt 7 km/s, 25 d gewählt am selben Tag, 5.21). Grund: Ein Fusionsstern ließe Grünhafen mit 40–46 km/s laufen; Reisen zwischen normal verteilten Planeten kosteten dann mehrere km/s. Ersetzt den „sonnenartigen Fusionsstern“ (5.12, 5.17) |
 | F5 | Energie des Leuchtkörpers: ~0,3 % seiner Ruheenergie je Mrd a | 1 | 3 | 3 | D / bewusst offen | F4 | – | eigene Rechnung 11. Dezember 2026. Der Vorrat reicht; der Umwandlungsweg bleibt ein Rätsel der Welt (wie früher Frage 56) – ein Forschungsziel im Spiel |
-| F6 | **XUV und Wind**: Der Leuchtkörper hat keine Korona – XUV am Planeten ≲ 5·10⁻⁴ W/m², kaum Wind, keine aktive Phase | 4 | 5 | 20 | D (Teil von F4) | F4 | L1, L4, F10, B4 | **Spieler, 11. Dezember 2026.** Die zuerst gewählte Dehnung „schwache Korona eines Fusionssterns“ ist in der Anomalie F4 aufgegangen: eine Abweichung statt zwei. Bei ≲ 5·10⁻⁴ W/m² hält schon die Wärmeleitung reiner Xenonluft die Oberschicht kühl (5.19) |
-| F7 | **Das System um den Leuchtkörper** (5.21): Glutstein 0,4 a₀ · heiße Schwester 0,7 a₀ (**Probe**) · Grünhafen 1 a₀ mit zwei Monden · kalte Schwester 1,9 a₀ · Gürtel 2,6 a₀ · **erster Riese 4,4 a₀ (1,8·10²² kg)** · **zweiter Riese 8,5 a₀ (5,3·10²¹ kg; Probe, der ferne Zwerg als sein Mond)**, ein Jupiter-Saturn-artiges Paar (Massenverhältnis 3,3). Riesen sind **kalte Mini-Neptune** (R 1 200–1 500 km; der innere an den Wolken 55–85 m/s², Flucht 11–16 km/s; der äußere ~19–25 m/s², ~7–8 km/s, noch nachzurechnen); ein Gasriese im Jupiter-Sinn wäre bei G = 100 × 0,11 des Leuchtkörpers (5.25). Grünhafens Monde: Synchronbahn 590–780 km, Roche-Grenze 80–155 km, stabil bis ~4 600–5 800 km | 5 | 5 | 25 | **B** (Riesen: Probeeinstellung, 13. Dezember 2026; offen: kleiner Mond) | F1, F4, G0 | Ziele, Ringe, Code | **Spieler, 11. Dezember 2026**; blind geprüft (5.21). **Riese 1 bei 4 a₀ setzte kalte Schwester auf 3:1 und Gürtel auf 2:1** (5.21, 5.22 blind). **Probeeinstellung der Riesen, Spieler, 13. Dezember 2026, nach 5.25 (eigen und blind):** innen μ₁ = 10⁻³ bei **4,4 a₀**, außen μ₂ = 3·10⁻⁴ bei **8,5 a₀**, Exzentrizität der Riesen 0,03 mit gegenüberliegenden Perihelen, Neigungen 0,3° und 0,9°; Grünhafen e ≤ 0,014, kalte Schwester e ≤ 0,09 und i ≤ 1,9°, 4 Mio a regelmäßig. **Zu prüfen:** kalte Schwester mit 10–20 Anfangswinkeln (bei 4,5/8 wurde sie in zwei von drei Läufen ausgeworfen), Langzeit 1 Mrd a, Eisgürtel (18 % bei 12–15 a₀ angeregt), Gürtel auf 5:2 (2,39 a₀) und 7:3 (2,50 a₀) statt 2:1 (2,77 a₀), Reisekosten und Flugzeiten (Z1) für die neuen Lagen |
+| F6 | **XUV und Wind**: Der Leuchtkörper hat keine Korona – XUV am Planeten ≲ 4·10⁻⁴ W/m², kaum Wind, keine aktive Phase | 4 | 5 | 20 | D (Teil von F4) | F4 | L1, L4, F10, B4 | **Spieler, 11. Dezember 2026.** Die zuerst gewählte Dehnung „schwache Korona eines Fusionssterns“ ist in der Anomalie F4 aufgegangen: eine Abweichung statt zwei. Bei ≲ 4·10⁻⁴ W/m² (Grenze der Wärmeleitung 4,3·10⁻⁴, 5.19) hält schon die Wärmeleitung reiner Xenonluft die Oberschicht kühl (5.19) |
+| F7 | **Das System um den Leuchtkörper** (5.21): Glutstein 0,4 a₀ · heiße Schwester 0,7 a₀ (**Probe**) · Grünhafen 1 a₀ mit zwei Monden · kalte Schwester 1,9 a₀ · Gürtel 2,6 a₀ · **erster Riese 4,4 a₀ (1,77·10²² kg)** · **zweiter Riese 8,5 a₀ (5,3·10²¹ kg; Probe, der ferne Zwerg als sein Mond)**, ein Jupiter-Saturn-artiges Paar (Massenverhältnis 3,3). Riesen sind **kalte Mini-Neptune**: innen R 1 350 km, ~1 720 kg/m³, an den Wolken 65 m/s², Flucht 13 km/s; außen R 900 km (Vorschlag, Frage 77; bei 1 350 km wäre er mit 515 kg/m³ unmöglich), 44 m/s², Flucht 9 km/s; ein Gasriese im Jupiter-Sinn wäre bei G = 100 × 0,11 des Leuchtkörpers (5.25). Grünhafens Monde: Synchronbahn 590–780 km, Roche-Grenze 80–155 km, stabil bis ~4 600–5 800 km | 5 | 5 | 25 | **B** (Riesen: Probeeinstellung, 13. Dezember 2026; offen: kleiner Mond) | F1, F4, G0 | Ziele, Ringe, Code | **Spieler, 11. Dezember 2026**; blind geprüft (5.21). **Riese 1 bei 4 a₀ setzte kalte Schwester auf 3:1 und Gürtel auf 2:1** (5.21, 5.22 blind). **Probeeinstellung der Riesen, Spieler, 13. Dezember 2026, nach 5.25 (eigen und blind):** innen μ₁ = 10⁻³ bei **4,4 a₀**, außen μ₂ = 3·10⁻⁴ bei **8,5 a₀**, Exzentrizität der Riesen 0,03 mit gegenüberliegenden Perihelen, Neigungen 0,3° und 0,9°; Grünhafen e ≤ 0,019, kalte Schwester e ≤ 0,072 und i ≤ 2,0° (5.27, 20 Anfangswinkel), 4 Mio a regelmäßig. **Zu prüfen:** Langzeit 1 Mrd a, Eisgürtel (18 % bei 12–15 a₀ angeregt), Gürtel auf 5:2 (2,39 a₀) und 7:3 (2,50 a₀) statt 2:1 (2,77 a₀), Kältefalle (Frage 76), Radius des äußeren Riesen (Frage 77). Reisekosten gerechnet (5.26), kalte Schwester geprüft (5.27) |
 | F8 | Alter: Planet ~1 Mrd a, Galaxis alt (Panspermie); **alte Kruste ~800 Mio a muss erhalten sein** | 2 | 4 | 8 | D | – | A1, P3, L9 | Spieler, 11. Dezember 2026 |
 | F9 | Hauptgas: **Xenon** (echt stabil, aus dem r-Prozess-Gipfel, milderes Wetter, friert erst unter 219 K); **entschieden 11. Dezember 2026**, Radon bleibt formal Alternative | 5 | 5 | 25 | D | U3 | alles an der Luft, Code | 5.13 blind: Radon hält besser, Xenon ist glaubhafter in der Herkunft. 5.15–5.17 rechnen alle mit Xenon |
-| F10 | **Ankunft der Luft** (~0,1 % der Planetenmasse): **natives Xenon** – Grünhafen entsteht aus Material, das Xenon (≥ 200 × solar je Gestein, ~0,3 % des Silikats) und andere Flüchtige (Kohlenstoff, Wasser) reichlich enthält; das Xenon gast aus dem Inneren aus | 5 | 5 | 25 | **D** (Setzung, Folgen B) | F9, U3 | A1, L9, L4 | **Spieler, 12. Dezember 2026**, nach 5.22 blind: Einschläge können das Xenon nicht liefern (~175 × zu viel für solares Gestein), die Geschwindigkeit war nicht das Problem. **Folge (5.16): Es gibt keine warme Form, die das Xenon im Gestein hält – es gast in den ersten ~10 Mio a nach der Entstehung aus, und ohne aktive Phase des Sterns bleibt es.** Die Luft ist damit nicht von Natur aus jung (A1). Mit dem Xenon ist Material mit viel Kohlenstoff und Wasser (1,5 % der Planetenmasse) mitgesetzt |
-| A1 | **Die dichte Luft ist so alt wie der Planet** (~1 Mrd a); sie entstand mit dem frühen Ausgasen des nativen Xenons (F10) | 5 | 5 | 25 | D (Folgen B) | F8, F10, L9 | L9, L4, P2, Meer, Leben, Erzählung | **Spieler, 12. Dezember 2026** (vorher ≤ ~300 Mio a, 11. Dezember). Grund: Xenon hält ohne Korona (F6), es gibt keine aktive Phase, und das native Xenon gast früh aus (5.16); eine junge Luft bräuchte eine zweite Setzung. **Grenzen:** Kohlenstoff für CO₂ und O₂ (100–600 Mio a beim bisherigen Vorrat, ~1 Mrd a bei 1,5–4,7 % des Silikats, L9), das Meer (schwindet, L4) und eine Exobase unter ~230–240 K (5.21). **Folgen für die Erzählung:** Die Funde „Grünhafen war einmal ohne Luft“ und „die Kruste ist älter als das Meer“ fallen; dafür „früher viel mehr Wasser“ und „Mondschutt im Gestein“ (Rest eines Mondes aus der Zeit von Kiesel; ein kleiner Mond innerhalb der Synchronbahn fällt in 0,04–60 Mio a bis zur Roche-Grenze, F7 – das Gestein stammt also aus jungen oder wiederkehrenden Zeiten, nicht aus der Entstehung des Planeten). **Zu prüfen: P2** – der 4–6-h-Tag hält nur ein flaches Meer von ~100–300 m; schwindet das Meer, wandert der Tag (5.23: früher ~1–3 h, später länger). **5.23 (eigen und blind): Für 1 Mrd a braucht es oxidierten Kohlenstoff (Karbonat 14–30 % des Silikats) und mehr Wasser; tragbar ist nur ein O₂-Verlust ≲ 5·10⁶ kg/a, der Verlustweg gibt 6·10⁷–4·10⁸. A1 steht, trägt aber nur mit mehr Wasser und Karbonat oder wird zu einer jüngeren Luft (≲ 300 Mio a); Entscheidung des Spielers offen** **Festgeschrieben 12. Dezember 2026 (Spieler), nach 5.23 und 5.24:** Die Luft trägt über ~1 Mrd a **nur mit drei Dingen zugleich:** (1) **Vorrat im Planeten:** oxidierter Kohlenstoff (Karbonat oder CO₂-reiches Gestein) von **mindestens 1 Gew.-% der Gesteinsschale** (≥ 2,7·10¹⁶ kg C), mit Rückweg durch Entgasung im Wärmefluss (CaCO₃ + SiO₂ → CaSiO₃ + CO₂, Tiefe ~4–6 km); (2) **die Geschichte des Sauerstoffs:** O₂ niedrig (~0,1 %, 1 kPa) bis vor ~300 Mio a, dann Anstieg auf 1 % bis vor ~100 Mio a; der Verlust ist linear im O₂-Anteil, der Kohlenstoffbedarf sinkt damit auf 5·10¹⁵–3,5·10¹⁶ kg (statt 2·10¹⁶–1,2·10¹⁷), das Wasser auf 3·10¹⁵–1,2·10¹⁷ kg; (3) **mehr Wasser früher** (9·10¹⁶ kg gesetzt, Meer schwindet bis heute, L4). **Nicht getragen:** ein Dauerstrom von außen (5.24: 10²⁰–10²¹ kg Gürtel, Resonanzen speisen nicht). **Möglicher Einmalschub:** Der kleine Mond fällt, wird Ring und Schutt und regnet auf Grünhafen (0,04–60 Mio a lang, nicht 1 Mrd a); als Fund „Mondschutt im Gestein“ und als Anschub des Anstiegs. **Folge:** Tiere mit Vogellungen (B7, ≥ 7–8 kPa) gibt es erst seit ~100–300 Mio a; Meer und einfaches Leben sind älter (B9, zu prüfen). **Noch zu prüfen:** ob der Bedarf (bis 3,5·10¹⁶ kg C) in die Schale passt (1 Gew.-% = 2,7·10¹⁶ kg), die Riesenmassen (e Grünhafens bis 0,067 bei 10⁻³), die Xenon-Exobase (≲ 270 K) |
+| F10 | **Ankunft der Luft** (~0,1 % der Planetenmasse): **natives Xenon** – Grünhafen entsteht aus Material, das Xenon (≥ 200 × solar je Gestein, ~0,3 % des Silikats) und andere Flüchtige (Kohlenstoff, Wasser) reichlich enthält; das Xenon gast aus dem Inneren aus | 5 | 5 | 25 | **D** (Setzung, Folgen B) | F9, U3 | A1, L9, L4 | **Spieler, 12. Dezember 2026**, nach 5.22 blind: Einschläge können das Xenon nicht liefern (~175 × zu viel für solares Gestein), die Geschwindigkeit war nicht das Problem. **Folge (5.16): Es gibt keine warme Form, die das Xenon im Gestein hält – es gast in den ersten ~10 Mio a nach der Entstehung aus, und ohne aktive Phase des Sterns bleibt es.** Die Luft ist damit nicht von Natur aus jung (A1). Mit dem Xenon ist Material mit viel Kohlenstoff (≥ 1 Gew.-% der Schale) und Wasser (1,5 % der Planetenmasse) mitgesetzt |
+| A1 | **Die dichte Luft ist so alt wie der Planet** (~1 Mrd a); sie entstand mit dem frühen Ausgasen des nativen Xenons (F10) | 5 | 5 | 25 | D (Folgen B) | F8, F10, L9 | L9, L4, P2, Meer, Leben, Erzählung | **Spieler, 12. Dezember 2026** (vorher ≤ ~300 Mio a, 11. Dezember). Grund: Xenon hält ohne Korona (F6), es gibt keine aktive Phase, und das native Xenon gast früh aus (5.16); eine junge Luft bräuchte eine zweite Setzung. **Grenzen:** Kohlenstoff für CO₂ und O₂ (100–600 Mio a beim bisherigen Vorrat, ~1 Mrd a bei 1,2–3,3 % des Silikats (5.23 korrigiert), L9), das Meer (schwindet, L4) und eine Exobase unter ~230–240 K (5.21). **Folgen für die Erzählung:** Die Funde „Grünhafen war einmal ohne Luft“ und „die Kruste ist älter als das Meer“ fallen; dafür „früher viel mehr Wasser“ und „Mondschutt im Gestein“ (Rest eines Mondes aus der Zeit von Kiesel; ein kleiner Mond innerhalb der Synchronbahn fällt in 0,04–60 Mio a bis zur Roche-Grenze, F7 – das Gestein stammt also aus jungen oder wiederkehrenden Zeiten, nicht aus der Entstehung des Planeten). **Zu prüfen: P2** – der 4–6-h-Tag hält nur ein flaches Meer von ~180–400 m (A2 korrigiert, Frage 79); schwindet das Meer, wandert der Tag (5.23: früher ~1–3 h, später länger). **5.23 (eigen und blind; O₂-Inventar im Nachtrag A1 korrigiert): Für 1 Mrd a braucht es oxidierten Kohlenstoff (1–3 % des Silikats) und Wasser; der O₂-Verlust liegt bei ~1–1,8·10⁸ kg/a, ohne Vorrat tragbar nur ≲ 5·10⁶ kg/a. A1 steht, trägt aber nur mit mehr Wasser und Karbonat oder wird zu einer jüngeren Luft (≲ 300 Mio a); Entscheidung des Spielers offen** **Festgeschrieben 12. Dezember 2026 (Spieler), nach 5.23 und 5.24:** Die Luft trägt über ~1 Mrd a **nur mit drei Dingen zugleich:** (1) **Vorrat im Planeten:** oxidierter Kohlenstoff (Karbonat oder CO₂-reiches Gestein) von **mindestens 1 Gew.-% der Gesteinsschale** (≥ 2,7·10¹⁶ kg C), mit Rückweg durch Entgasung im Wärmefluss (CaCO₃ + SiO₂ → CaSiO₃ + CO₂, Tiefe ~4–6 km); (2) **die Geschichte des Sauerstoffs:** O₂ niedrig (~0,1 %, 1 kPa) bis vor ~300 Mio a, dann Anstieg auf 1 % bis vor ~100 Mio a; der Verlust ist linear im O₂-Anteil, der Kohlenstoffbedarf sinkt damit auf 5·10¹⁵–3,5·10¹⁶ kg (statt 2·10¹⁶–1,2·10¹⁷), das Wasser auf 3·10¹⁵–1,2·10¹⁷ kg; (3) **mehr Wasser früher** (9·10¹⁶ kg gesetzt, Meer schwindet bis heute, L4). **Nicht getragen:** ein Dauerstrom von außen (5.24: 10²⁰–10²¹ kg Gürtel, Resonanzen speisen nicht). **Möglicher Einmalschub:** Der kleine Mond fällt, wird Ring und Schutt und regnet auf Grünhafen (0,04–60 Mio a lang, nicht 1 Mrd a); als Fund „Mondschutt im Gestein“ und als Anschub des Anstiegs. **Folge:** Tiere mit Vogellungen (B7, ≥ 7–8 kPa) gibt es erst seit ~100–300 Mio a; Meer und einfaches Leben sind älter (B9, zu prüfen). **Noch zu prüfen:** ob der Bedarf (konstant 1 %: 2,5–6,8·10¹⁶ kg C; O₂-Geschichte bis 3,5·10¹⁶) in die Schale passt (1 Gew.-% = 2,7·10¹⁶ kg; Frage 75), die Riesenmassen (e Grünhafens bis 0,067 bei 10⁻³), die Xenon-Exobase (≲ 270 K) |
 
 **Luft und Klima (Grünhafen)**
 
 | ID | Wert | E | R | P | Stufe | hängt an | wirkt auf | Quelle, Bemerkung |
 |---|---|---|---|---|---|---|---|---|
 | L0 | ~10 bar, 99 % Hauptgas, 1 % O₂ (10 kPa), **CO₂ 0,1–1 %** | – | 5 | – | D | F9 | L1–L9, S1, T1 | Frage 62; CO₂-Spanne aus 5.17 Punkt 3 (noch nicht entschieden) |
-| L1 | **Halten des Xenons**: Oberschicht muss ≲ 280 K (± 20) bleiben | 5 | 5 | 25 | D (über F6) | F6, L0 | ob es die Luft gibt | 5.18 eigen, **5.19 blind: ohne Dehnung hebt die Oberschicht schon ab XUV ~0,002–0,003 W/m² ab** (10 % fort in 0,6 Mio a bei 0,004; 2–50 Tsd. a bei 0,03–0,2). Mit F6 (≲ 5·10⁻⁴) hält sie durch Wärmeleitung kühl. Ionenabtrag dann ≲ Budget (Xe⁺-Bildung 0,016–0,05 kg/s gegen 0,055 kg/s). Ein Magnetfeld ist nicht nötig |
+| L1 | **Halten des Xenons**: Oberschicht muss ≲ 280 K (± 20) bleiben | 5 | 5 | 25 | D (über F6) | F6, L0 | ob es die Luft gibt | 5.18 eigen, **5.19 blind: ohne Dehnung hebt die Oberschicht schon ab XUV ~0,002–0,003 W/m² ab** (10 % fort in 0,6 Mio a bei 0,004; 2–50 Tsd. a bei 0,03–0,2). Mit F6 (≲ 4·10⁻⁴) hält sie durch Wärmeleitung kühl. Ionenabtrag dann ≲ Budget (Xe⁺-Bildung 0,016–0,05 kg/s gegen 0,055 kg/s). Ein Magnetfeld ist nicht nötig |
 | L2 | Gas Xenon 10 bar: 58 kg/m³, Schall ~170 m/s, Skalenhöhe 1,86 km, trocken 61–65 K/km, feucht 35–40 K/km, Troposphäre ~2–2,5 km (**Dichte, Schall und Skalenhöhe gelten für ~270–285 K; bei 305–320 K sind es ~50 kg/m³, ~180 m/s, ~2,0 km – neu zu rechnen**) | 4 | 5 | 20 | B | L0, F9 | L3, S1, P2 | 5.13 (Stufe C), 5.17 Punkt 3 (line-by-line). Der Code hat noch 1 bar / 184 u (Stufe A für den alten Stand) |
 | L3 | Wetter und Höhe: einige hundert m Gelände = ~10 K kälter, Xenonwolken an der Tropopause | 4 | 4 | 16 | C | L2, L5 | Gelände, Biome, Karte | 5.13, 5.15; Schneegrenze für 305–320 K neu zu rechnen; die Radon-Werte (Wolken ab 120 m) gelten nicht mehr |
 | L5 | **Klima**: Mittel 305–320 K, Albedo 0,45–0,58 bei 0,1–1 % CO₂ (A ≈ 0,47 + 0,035·log₂(CO₂/0,1 %)); CO₂-Hebel +45–65 K; Runaway ab ~330 W/m² absorbiert; Tag–Nacht 2–5 K | 4 | 5 | 20 | B | F4, L0, P2 | L3, L8, B1 | 5.15 blind, 5.17 Punkt 3. Die Oberschicht braucht kein CO₂ mehr (F6), unten darf es wenig sein. Mit 4–6-h-Tag ist der Tag–Nacht-Unterschied noch kleiner als gerechnet |
 | L8 | Hydrat: Gleichgewicht **291,5 K bei 10 bar** (Meerwasser ~290,3 K), +1 K/km Tiefe | 3 | 5 | 15 | **A** (Kurve) / B (Folgen) | L0, L5 | L0, Klima | 5.17 Punkt 1, Messdaten. Kälteste Meeresfläche ≳ 290 K – bei L5 erfüllt. Der Radonsee (Frage 62) legt den Druck nicht fest (5.13) |
 | L9 | **Spurengase**: CO₂ 1,2–2,1·10⁵ a, O₂ 0,7–1,3·10⁵ a, zusammen ~10 kg/s Verlust; Nachschub aus der Provinz (P3) und vom Leben; **Kohlenstoff reicht ~100–600 Mio a beim bisherigen Vorrat; für ~1 Mrd a mit ≥ 1 Gew.-% C in der Schale und der O₂-Geschichte (A1, 5.23)** | 5 | 5 | 25 | B | P1, P3, A1 | L4, L5 | 5.16 blind, 5.17 Punkt 2, 5.19 bestätigt (~10 kg/s, O₂ ~80 Tsd. a, CO₂ ~130 Tsd. a). Mit der schwachen Korona entweichen sie vermutlich langsamer (nicht gerechnet) |
-| L4 | O₂ und Wasser: O₂ aus Fotosynthese spaltet Wasser; entweicht O, ist **das Meer in 0,4–1,2 Mrd a verbraucht**; bezahlt CO₂ den O₂, wächst der Kohlenstoffbedarf | 4 | 4 | 16 | B | L9, A1 | B7, Meer | 5.17 Punkt 2. Bei Luft von ~1 Mrd a (A1, 12. Dezember 2026) **schwindet das Meer** über die Zeit: früher viel mehr Wasser (9·10¹⁶ kg ≈ 1,8 km global), heute das flache Meer (~1,5·10¹⁵–10¹⁶ kg, M1); das Wasser selbst entweicht nicht (≥ 10¹⁰ a). Rate und Restzeit: 5.23 (blind bestätigt): bei L = 10⁸ kg O₂/a ist das heutige Meer in 30–470 Mio a leer, 1 Mrd a Luft trägt nur mit L ≲ 5·10⁶ oder mehr Wasser; **B7 verlangt ≥ 7–8 kPa O₂, ein niedrigerer O₂-Anteil scheidet aus** |
+| L4 | O₂ und Wasser: O₂ aus Fotosynthese spaltet Wasser; entweicht O, ist **das Meer in 30–260 Mio a verbraucht** (5.23, korrigiert); bezahlt CO₂ den O₂, wächst der Kohlenstoffbedarf | 4 | 4 | 16 | B | L9, A1 | B7, Meer | 5.17 Punkt 2. Bei Luft von ~1 Mrd a (A1, 12. Dezember 2026) **schwindet das Meer** über die Zeit: früher viel mehr Wasser (9·10¹⁶ kg ≈ 1,8 km global), heute das flache Meer (~2,7·10¹⁵–1,4·10¹⁶ kg, M1); das Wasser selbst entweicht nicht (≥ 10¹⁰ a). Rate und Restzeit: 5.23 (blind bestätigt): bei L = 10⁸ kg O₂/a ist das heutige Meer in 30–470 Mio a leer, 1 Mrd a Luft trägt nur mit L ≲ 5·10⁶ oder mehr Wasser; **B7 verlangt ≥ 7–8 kPa O₂, ein niedrigerer O₂-Anteil scheidet aus** |
 | L6 | Pol–Äquator, Tag–Nacht: 2–5 K | 2 | 3 | 6 | B | L5, P2 | Eiskappen, Biome | 5.17 Punkt 3 |
 | L7 | Regen, Wasser in der Luft | 3 | 3 | 9 | zu prüfen | L2, L5 | Wälder, Erosion | für Xenon nicht gerechnet |
-| M1 | **Meer: flach** – Becken auf 30–70 % der Fläche, mittlere Tiefe ~100–300 m (langsamste Eigenschwingung ~2–3 h) | 4 | 5 | 20 | D (Folgen B) | P2, L5 | Tag, Riffe, Gelände, Code | **Spieler, 11. Dezember 2026**, als Bedingung für den 4–6-h-Tag (5.20 blind). Genaue Fläche, Beckenform und Inseln offen (Frage 68) |
+| M1 | **Meer: flach** – Becken auf 30–70 % der Fläche, mittlere Tiefe ~180–400 m (Tag 4–6 h, Frage 79; langsamste Eigenschwingung ~2–3 h) | 4 | 5 | 20 | D (Folgen B) | P2, L5 | Tag, Riffe, Gelände, Code | **Spieler, 11. Dezember 2026**, als Bedingung für den 4–6-h-Tag (5.20 blind). Genaue Fläche, Beckenform und Inseln offen (Frage 68) |
 
 **Das Innere und die Drehung**
 
@@ -147,7 +147,7 @@ E = Enge, R = Reichweite, P = E × R. Stufe nach 1.2. „zu prüfen“ heißt: h
 | P0 | **Bau**: Kern Fe-Ni mit 10–30 % Platinmetallen, 61–68 % der Masse; Gesteinsschale 15–20 km; 25–45 ppm U, Th/U ≈ 4 | 4 | 4 | 16 | B + D | F2, U3 | P1, P5, P6 | 5.16 blind; **entschieden:** Platinmetalle im Kern. Die Dichte verlangt einen Merkur-Kern |
 | P1 | Wärme: Mittel 0,25–0,4 W/m²; Provinz 0,7–1,3; Hochland 0,05–0,15 | 4 | 3 | 12 | B | P0 | P3, L9 | 5.16 blind; Fenster 0,15–0,4 W/m² (unter ~0,1 schmilzt nichts, über ~0,5 frisst Lava den O₂) |
 | P3 | Vulkanismus: **Provinz im Meeresbecken** (15–30 %, nass), **altes Hochland** mit 3–6 km 800 Mio a alter Kruste | 3 | 4 | 12 | B + D | P1, F8 | L9, Gelände, Wissenschaft | 5.16; **entschieden:** Provinz im Meeresbecken. Offen: wie die Provinz entsteht und am Ort bleibt |
-| P2 | **Drehung: eigene, 4–6 h Sonnentag**, festgehalten von einem **flachen Meer** (Richtung offen); **5.23: der Tag folgt dem Meer (4,6 h bei 300 m, 7,9 h bei 100 m); unter ~25 % Meeresfläche bricht das Gleichgewicht** | 5 | 5 | 25 | D (Folgen B) | F4, L2, M1, A1 | Tag, Klima, Meerestiefe, alles Zeitliche | **Spieler, 11. Dezember 2026**, ersetzt 3:2. **5.20 blind:** Die Felsgezeit schadet nicht, aber die **thermische Flut der 10-bar-Luft beschleunigt** die Drehung in ≤ 300 Mio a auf ~1 h (Endpunkt Lamb-Resonanz 30–40 min). Ein 4–6-h-Tag hält nur als **Gleichgewicht mit einem flachen Meer**, dessen langsamste Eigenschwingung ~2–3 h hat: mittlere Tiefe ~100–300 m (Becken auf 30–70 % der Fläche) oder ~30–60 m (fast überall Meer) |
+| P2 | **Drehung: eigene, 4–6 h Sonnentag**, festgehalten von einem **flachen Meer** (Richtung offen); **5.23: der Tag folgt dem Meer (4,6 h bei 300 m, 7,9 h bei 100 m); unter ~25 % Meeresfläche bricht das Gleichgewicht** | 5 | 5 | 25 | D (Folgen B) | F4, L2, M1, A1 | Tag, Klima, Meerestiefe, alles Zeitliche | **Spieler, 11. Dezember 2026**, ersetzt 3:2. **5.20 blind:** Die Felsgezeit schadet nicht, aber die **thermische Flut der 10-bar-Luft beschleunigt** die Drehung in ≤ 300 Mio a auf ~1 h (Endpunkt Lamb-Resonanz 30–40 min). Ein 4–6-h-Tag hält nur als **Gleichgewicht mit einem flachen Meer**, dessen langsamste Eigenschwingung ~2–3 h hat: mittlere Tiefe ~180–400 m (Becken auf 30–70 % der Fläche; Frage 79) oder ~30–60 m (fast überall Meer) |
 | P6 | **Magnetfeld** aus dem großen Metallkern? | 3 | 2 | 6 | X | P0, P1 | Strahlung | mit F6 für die Luft nicht mehr nötig (5.19: wirkt nur auf Ionen, Dynamo in 63 km unplausibel); nur noch für Strahlung und Aussehen (Polarlichter) |
 | P4 | Sonnenflut ~2–8 mm (Gleichgewichtsflut beim Leuchtkörper mit Jahr 25 d; die 0,1–0,3 m aus 5.12 galten für den Fusionsstern) | 3 | 2 | 6 | B (5.20 blind) | F4, P2 | Küsten | 5.20; Küstenwirkung (Watt, Riffe) neu zu prüfen |
 | P5 | Strahlendosis am Boden: grob ~7–15× Erde aus 25–45 ppm U und ~100–180 ppm Th (Erdkruste ~3 und ~10 ppm; Kalium wie auf der Erde); 10 bar Luft schirmen die kosmische Strahlung ab | 3 | 3 | 9 | C | P0 | Leben | Schätzung 11. Dezember 2026; nicht gerechnet |
@@ -250,20 +250,21 @@ E = Enge, R = Reichweite, P = E × R. Stufe nach 1.2. „Quelle“ nennt, wo der
 
 ## 3. Die Rangliste: was bombenfest stehen muss
 
-Sortiert nach Priorität, bei Gleichstand nach Reichweite, dann nach dem, was anderes freigibt. „Nächster Schritt“ ist ein Vorschlag. **Neu geordnet am 11. Dezember 2026** nach den Spielentscheidungen und der Blindprüfung 5.19.
+Sortiert nach Priorität, bei Gleichstand nach Reichweite, dann nach dem, was anderes freigibt. „Nächster Schritt“ ist ein Vorschlag. **Neu geordnet am 11. Dezember 2026** nach den Spielentscheidungen und der Blindprüfung 5.19; am 13. Dezember angepasst (Riesen, Kohlenstoff, Nachtrag 6).
 
 | Rang | ID | Thema | P | Stufe heute | Nächster Schritt |
 |---|---|---|---|---|---|
-| 1 | F7 + G1 | **Das System um den Leuchtkörper und der Ballonstart** | 25 | B | ausgelegt und blind geprüft (5.21); Riesen als Probeeinstellung gesetzt (5.25, 13. Dezember 2026: 4,4 und 8,5 a₀); offen: kleiner Mond, Wasser der kalten Schwester, Luft der heißen Schwester; dann N-Körper-Rechnung über 1 Mrd a |
+| 1 | F7 + G1 | **Das System um den Leuchtkörper und der Ballonstart** | 25 | B | ausgelegt und blind geprüft (5.21); Riesen als Probeeinstellung gesetzt (5.25, 13. Dezember 2026: 4,4 und 8,5 a₀), kalte Schwester in 5.27 geprüft; offen: kleiner Mond, Wasser der kalten Schwester, Luft der heißen Schwester, Kältefalle (Frage 76), Radius des äußeren Riesen (Frage 77); dann N-Körper-Rechnung über 1 Mrd a |
 | 2 | F10 | **Ankunft des Xenons: natives Xenon (gesetzt 12. Dezember 2026)** | 25 | D | Folgen rechnen: Ausgasen der ersten ~10 Mio a, Menge an Kohlenstoff und Wasser im selben Material (Weltblatt); Alter der Luft entscheiden (A1, Rang 4) |
 | 3 | B9 | **Zeit und Stickstoff für das Leben** | 16 | X | Reicht bis ~1 Mrd a (statt ≤ 300 Mio a) für Aliens mit Kultur (Panspermie reicht nicht)? Woher kommt Stickstoff? Das berührt die Erzählung, darum zuerst als Frage an den Spieler |
-| 4 | L9 + A1 | **Kohlenstoff, O₂- und CO₂-Nachschub** | 25 | B | Bilanz für ~1 Mrd a festhalten (Weltblatt): Kohlenstoff 1,5–4,7 % des Silikats, schwindendes Meer; prüfen, ob die fehlende Korona den Verlust der Spurengase senkt |
-| 5 | F4 + P2 | **Leuchtkörper und Drehung ins Weltblatt** | 25 | D / B | Punkt gewählt (7 km/s, 25 d, 2,96 Erdmassen; 5.21), Drehung blind geprüft (5.20); beides ins Weltblatt |
+| 4 | L9 + A1 | **Kohlenstoff, O₂- und CO₂-Nachschub** | 25 | B | Bilanz für ~1 Mrd a festhalten (Weltblatt): Kohlenstoff-Vorrat 1–3 % der Schale (Frage 75, Inventar korrigiert), Meer 30–260 Mio a; prüfen, ob die fehlende Korona den Verlust der Spurengase senkt |
+| 5 | F4 + P2 | **Leuchtkörper und Drehung ins Weltblatt** | 25 | D / B | Punkt gewählt (7 km/s, 25 d, 2,96 Erdmassen; 5.21), Drehung blind geprüft (5.20); beides ins Weltblatt; Meerestiefe für 4–6 h neu: ~180–400 m (Frage 79) |
 | 6 | L5 | **Klima** | 20 | B | CO₂ niedrig (0,1–0,3 %) festlegen, da die Oberschicht es nicht mehr braucht; Albedo begründen |
 | 7 | L2 + S1 | **Code auf 1:100, 10 bar Xenon, ohne Feuer, Tag 4–6 h, Zeitraffer** | 20 | X | Xenon-Stoffdaten belegen (Stufe A), `sound.ts`; dann Maßstab, Flugmodell, Fahrzeuge (T1, T2) |
 | 8 | L3 | **Wetter und Höhe für Xenon** | 16 | C | Schneegrenze und Wolken bei 305–320 K rechnen, mit dem Gelände abgleichen |
-| 9 | P0 | **Bau des Planeten** | 16 | B + D | im Weltblatt festhalten |
+| 9 | P0 | **Bau des Planeten** | 16 | B + D | im Weltblatt festhalten; U+Th 125–225 ppm (korrigiert); Wärmefenster neu rechnen (Frage 82) |
 | 10 | L8 | **Hydrat** | 15 | A / B | erledigt bis auf das Weltblatt |
+| 11 | Fragen 78, 80, 81 | **Zahlen aus der Durchsicht (Nachtrag 6)** | 12 | C | Einfangfläche des XUV-Eintrags (5.18, 150× oder 600×), Spalte „Ab Ballon gesamt“ (5.21), Pfeil F2 → F4 (Karte) jeweils nachrechnen, dann blind prüfen |
 | – | L1, T1, P6 | ~~Halten des Xenons, Feuer, Magnetfeld~~ | – | D | entschieden oder über F4/F6 getragen (11. Dezember 2026); P6 nur noch für Strahlung |
 | – | F11, P1 alt, F5, „UV-arm“ alt, Radonsee | ~~Thorium, Sonnenenergie, ruhiger Stern, Druck über den Radonsee~~ | – | erledigt, aufgegangen oder widerlegt | siehe „Erledigt“ in 2.2 |
 
@@ -902,7 +903,7 @@ Erdmeer ≈ 2,7 km. Die Lebensdauer des O₂ bleibt kurz (25 Tsd. bis ~1 Mio a) 
 | Magmaozean | ab einigen W/m² | **keiner bis 1 W/m²** (die Schmelze steigt auf) |
 | Kohlenstoff | „~1,3 % als CO₂ je Mrd a“ | 0,35 % **C** je Mrd a bei 2,4 kg/s; mit O₂-Ersatz und Vulkan-Senken ~1,5 % je Mrd a; **1–2,5 % C (bis 4 %)** |
 
-- **Kalium geht nicht:** 100–600× wären 3–17 % K, das hält kein Gestein. Die Wärme muss aus **Uran und Thorium** kommen: 30–85 ppm U+Th (1–5× Granit, chemisch möglich). **Das passt zur Herkunft:** Der r-Prozess macht Aktinide, kein Kalium. Thoriumreich ist auch günstig für die Dauer: Nach 3 Mrd a bleiben 86 % der Wärme (Erdmischung 63 %).
+- **Kalium geht nicht:** 100–600× wären 3–17 % K, das hält kein Gestein. Die Wärme muss aus **Uran und Thorium** kommen: 125–225 ppm U+Th (25–45 ppm U, Th/U ≈ 4; etwa 5–10× Granit, chemisch möglich). **Das passt zur Herkunft:** Der r-Prozess macht Aktinide, kein Kalium. Thoriumreich ist auch günstig für die Dauer: Nach 3 Mrd a bleiben 86 % der Wärme (Erdmischung 63 %).
 - **Ausstoß:** Bei 0,2–0,5 W/m² brechen 0,02–0,12 km³/a Magma aus, die Oberfläche erneuert sich um 0,35–2,4 mm/a. Für 2,4–4,8 kg/s CO₂ reichen dann 0,06–0,4 % CO₂ in der Schmelze. Je Fläche ist das 2–5× irdischer Ausstoß bei 2–4× irdischem Wärmefluss – **plausibel. Nicht die Rate ist das Problem, sondern der Vorrat.**
 - **Vorrat:** Der Mantel wird je Mrd a 90–700-mal umgeschmolzen; der Kohlenstoff reicht nur, wenn alte Kruste immer wieder versinkt und neu schmilzt (das tut eine Wärmeröhre von selbst). Ein Eisenkern nähme 50–90 % des Kohlenstoffs; **ein kleiner oder kein Kern hilft**. Vorbild: kohlige Chondrite CM/CI (2–3,5 % C), ~50× Erde.
 - **Neu: Lava frisst O₂.** Frische Lava oxidiert (Eisen), 0,02–0,09 mol O₂ je kg Schmelze; bei 0,3 W/m² sind das 3–14 kg/s O₂, so viel wie das Entweichen oder mehr. **Über ~0,2 W/m² entscheidet der Vulkanismus über den O₂-Haushalt**, nicht das All. Die Schmelze braucht dafür ≥ 0,5–1 % CO₂, oxidiertes, schwefelarmes Gestein hilft. Das Leben muss je Fläche 3–10× so viel vergraben wie auf der Erde – erreichbar.
@@ -911,7 +912,7 @@ Erdmeer ≈ 2,7 km. Die Lebensdauer des O₂ bleibt kurz (25 Tsd. bis ~1 Mio a) 
 - **Strahlung tragbar:** Gamma 0,6–3 mGy/a aus dem Gestein (Kruste 10× angereichert: 7–30 mGy/a; Erde ~2,4 mSv/a, Hochgebiete bis 260). Radon über Land 2–75× Erde; Helium und Ar-40 kein Problem.
 - **Widerspruch in meinen Vorgaben:** Mit O₂-Lebensdauer 10⁴ a bräuchte der Ersatz 55 kg/s CO₂ – unmöglich. Mit dem Wert aus dem O-Fluss (0,7–3·10⁵ a) sind es 2–7 kg/s, zusammen mit dem CO₂ selbst ~4–10 kg/s. Das deckt sich mit der Prüfung (~10 kg/s mit Vulkan-Senken).
 
-**Urteil der Prüfung (Prüfstufe B, mittlere Sicherheit):** **Ein Fenster gibt es, enger als vorgeschlagen:** Wärmefluss **0,15–0,4 W/m²** zu Beginn der Zeit mit dichter Luft (am besten 0,2–0,3), also ~250–700× irdische Radioaktivität je kg, als 30–85 ppm U+Th, **thoriumreich**, Kalium wie auf der Erde, 10–35 % Vorrat für den Zerfall. **Kohlenstoff 1–2,5 %** (bis 4 %), wenig im Kern, oxidierter Mantel. 1 Mrd a ist sicher, 3 Mrd a brauchen ~2 % C und vor allem Thorium. Unter 0,10–0,13 W/m² schmilzt nichts; über 0,5 W/m² wird es Io und die Lava frisst den O₂. Offen: ob die U/Th-reiche Kruste wieder eingeschmolzen wird, wie viel Kohlenstoff in den Kern geht, wie stark Lava oxidiert.
+**Urteil der Prüfung (Prüfstufe B, mittlere Sicherheit):** **Ein Fenster gibt es, enger als vorgeschlagen:** Wärmefluss **0,15–0,4 W/m²** zu Beginn der Zeit mit dichter Luft (am besten 0,2–0,3), also ~250–700× irdische Radioaktivität je kg, als 125–225 ppm U+Th, **thoriumreich**, Kalium wie auf der Erde, 10–35 % Vorrat für den Zerfall. **Kohlenstoff 1–2,5 %** (bis 4 %), wenig im Kern, oxidierter Mantel. 1 Mrd a ist sicher, 3 Mrd a brauchen ~2 % C und vor allem Thorium. Unter 0,10–0,13 W/m² schmilzt nichts; über 0,5 W/m² wird es Io und die Lava frisst den O₂. Offen: ob die U/Th-reiche Kruste wieder eingeschmolzen wird, wie viel Kohlenstoff in den Kern geht, wie stark Lava oxidiert.
 
 **Vorgaben des Spielers (11. Dezember 2026):** Ein großer Kern ist in Ordnung. Mehr geologische Aktivität ist grundsätzlich besser (mehr Prozesse). **Aber das Spiel soll Wissenschaft erlauben, auch an der frühen Kruste: Es muss einige uralte Überreste geben, ~800 Mio a alt** (der Planet ist ~1 Mrd a alt, wenn nichts anderes geändert wird).
 
@@ -954,7 +955,7 @@ Erdmeer ≈ 2,7 km. Die Lebensdauer des O₂ bleibt kurz (25 Tsd. bis ~1 Mio a) 
 
 | | eigene Rechnung | Prüfung |
 |---|---|---|
-| Gesteinsdichte | 5 526 (ohne Meer) | **~5 850 kg/m³**: das Meer (1,2 % der Masse, 6,6 % des Volumens) zählt mit |
+| Gesteinsdichte | 5 526 (mit Meer, mittlere Dichte des Planeten) | **~5 850 kg/m³ ohne Meer** (das Meer, 1,2 % der Masse und 6,6 % des Volumens, senkt die Dichte) |
 | Kern / Gesteinsschale | 54–76 %, 10–23 km | **61–84 %, 7–20 km**; Fe-S-Kern nur < 7 km (unplausibel), Fe-Ni 10–11 km, mit 10–30 % Platinmetallen 15–20 km |
 | Schmelzen ab (trocken) | 0,25–0,63 W/m² | 0,32 (20 km) bis 0,93 W/m² (7 km); nass wenig besser (geringer Druck) |
 | Konvektion | kaum | keine; Leitung und Wärmeröhre |
@@ -990,11 +991,11 @@ Erdmeer ≈ 2,7 km. Die Lebensdauer des O₂ bleibt kurz (25 Tsd. bis ~1 Mio a) 
 | Wanderzeit (Typ I) | 3–9·10⁷ a bei einer leichten Scheibe; **0,6–9 Mio a erst bei einer 10–50× schwereren Scheibe** (Gasscheiben leben wenige Mio a) |
 | Halt der Wanderung | Am Innenrand der Scheibe bleiben Planeten liegen; der liegt dort, wo die Scheibe so schnell umläuft, wie der junge Stern sich dreht (Tage). **Das gäbe von selbst ein Jahr von einigen Tagen.** |
 | Xenon im Inneren | Xenon-Eis und -Clathrat halten nur unter ~90 K. Weit draußen ist das nur bis 0,5–1,4 km Tiefe so, innen auf der heutigen Bahn nirgends (Oberfläche ohne Luft ~287 K, 1 km tief 320–390 K). Die Gesteinsschale gleicht ihre Wärme in 7–13 Mio a aus. |
-| Bedarf je Silikat (32–39 % der Masse) | Xenon 0,26–0,31 %, Wasser 3–4 %, Kohlenstoff 1,5–4,7 % (für 1 Mrd a) – wie kohlige Chondrite, nur Xenon viel mehr |
+| Bedarf je Silikat (32–39 % der Masse) | Xenon 0,26–0,31 %, Wasser 3–4 %, Kohlenstoff 1,2–3,3 % (für 1 Mrd a, korrigiert in 5.23) – wie kohlige Chondrite, nur Xenon viel mehr |
 
 - **Für Kohlenstoff und Wasser trägt der Weg.** Karbonat, Graphit und wasserhaltige Minerale (Serpentin, Ton) halten bis ~700–900 K. Sie werden erst frei, wenn die Provinz sie begräbt und aufheizt – das passt zur Provinz im Meeresbecken. Damit der Kern den Kohlenstoff nicht schluckt, muss das flüchtige Material **nach der Kernbildung** dazukommen (eine letzte, kalte Schicht).
 - **Für Xenon trägt er nicht.** Es gibt keine warme Form, in der 0,3 % des Silikats Xenon gebunden bleiben (Löslichkeit in Gestein bei so geringem Druck viel zu klein; Xenon-Eisen-Verbindungen erst bei > 100 GPa). Xenon gast in den ersten ~10 Mio a nach der Ankunft aus – **mitten in der aktiven Phase des Sterns**, die es in Mio a wegbläst (5.13).
-- **Spur, die alles verbinden könnte – *blind widerlegt (5.17 Punkt 4): der Stern hat eine Konvektionshülle und eine Korona; alt 4–100× zu viel XUV*:** 5.12 fand, dass die kleinen Sterne bei G = 100× **heiß und radiativ** sind. Sterne ohne äußere Konvektionszone haben keinen Konvektions-Dynamo und kaum eine Korona (wie A-Sterne, L_X/L ≲ 10⁻⁷). **5.12 hat das XUV aber wie bei einem K-Zwerg mit Korona angesetzt (L_X/L 10⁻⁶–10⁻⁵) – ein Widerspruch in 5.12 selbst.** Ist der Stern radiativ, dann (1) gibt es keine aktive Phase, Xenon darf früh ausgasen und bleiben; (2) ist das XUV von selbst so klein, wie 5.16 es verlangt (XUV/L ≲ 5·10⁻⁷); (3) ist auch der Sternwind schwach (weniger Ionen-Abtrag). **Dann trägt der Weg von innen ganz**, und die Luft wäre so alt wie der Planet nach seiner Ankunft. Der Kohlenstoff muss dann für die ganze Zeit reichen (1,5–4,7 % des Silikats bei 1 Mrd a), oder die Luft wird später durch die Vulkane erst dicht.
+- **Spur, die alles verbinden könnte – *blind widerlegt (5.17 Punkt 4): der Stern hat eine Konvektionshülle und eine Korona; alt 4–100× zu viel XUV*:** 5.12 fand, dass die kleinen Sterne bei G = 100× **heiß und radiativ** sind. Sterne ohne äußere Konvektionszone haben keinen Konvektions-Dynamo und kaum eine Korona (wie A-Sterne, L_X/L ≲ 10⁻⁷). **5.12 hat das XUV aber wie bei einem K-Zwerg mit Korona angesetzt (L_X/L 10⁻⁶–10⁻⁵) – ein Widerspruch in 5.12 selbst.** Ist der Stern radiativ, dann (1) gibt es keine aktive Phase, Xenon darf früh ausgasen und bleiben; (2) ist das XUV von selbst so klein, wie 5.16 es verlangt (XUV/L ≲ 5·10⁻⁷); (3) ist auch der Sternwind schwach (weniger Ionen-Abtrag). **Dann trägt der Weg von innen ganz**, und die Luft wäre so alt wie der Planet nach seiner Ankunft. Der Kohlenstoff muss dann für die ganze Zeit reichen (1,2–3,3 % des Silikats bei 1 Mrd a, korrigiert), oder die Luft wird später durch die Vulkane erst dicht.
 - **Blind geprüft (5.17 Punkt 4):** Ja, eine Konvektionszone wie bei der Sonne; aktive Phase 5–300 Mio a, danach XUV 4–100× über dem Ziel. Offen: Ausgasen von innen (spät und langsam), Kohlenstoffvorrat, Wanderung.
 
 ### 5.17 Nachprüfungen alter Zahlen – 11. Dezember 2026
@@ -1085,7 +1086,7 @@ Auf Wunsch des Spielers prüfen weitere Blind-Agenten wichtige ältere Zahlen na
 
 Das bestätigt 5.13 und 5.17 (≲ 235–290 K); die Luftzeit von 300 statt 1–3 000 Mio a verschiebt die Schwelle nur um ~20 K.
 
-**3. Wird die Oberschicht wärmer, bremst nur noch die Energie – und die reicht bei weitem.** Die Bindung ist schwach: GM/R = 6,2·10⁵ J/kg (Erde 6,3·10⁷). Das XUV, das der Planet in 300 Mio a abfängt, ist ~400× die Bindungsenergie der ganzen Luft. Energiebegrenzt geht die **ganze Luft in 0,06–23 Mio a** (7–2 500 kg/s, 130–46 000× Budget).
+**3. Wird die Oberschicht wärmer, bremst nur noch die Energie – und die reicht bei weitem.** Die Bindung ist schwach: GM/R = 6,2·10⁵ J/kg (Erde 6,3·10⁷). Das XUV, das der Planet in 300 Mio a abfängt, ist ~150× (Scheibe πR²) bis ~600× (volle Kugel 4πR²) die Bindungsenergie der ganzen Luft (Frage 78). Energiebegrenzt geht die **ganze Luft in 0,06–23 Mio a** (Faktor offen) (7–2 500 kg/s, 130–46 000× Budget).
 
 **4. Und die Oberschicht wird warm.** Das XUV wird bei n ~ 10¹⁷ m⁻³ geschluckt, wo das Xenon noch ~93 % stellt (CO₂ ~7 % durch die Entmischung). Xenon ist ein Atom und strahlt im Infrarot nicht; kühlen kann nur CO₂ bei 15 µm, angeregt durch Stöße:
 
@@ -1160,7 +1161,7 @@ Wärmeleitung nach unten trägt nur 0,2–3 mW/m² (Heizung 0,6–36 mW/m²). Gl
 
 1. **Spielrahmen (G0):** kleine, selbst gebaute Raketen sollen weit kommen, 2–3 km/s (am 12. Dezember 2026 auf 3–4, spät 4–5 km/s angehoben, s. G0), keine riesigen Raketen. Eigene Rechnung dazu (Hohmann bei 45 km/s Bahngeschwindigkeit um den Stern): Nachbarbahnen 5 / 7 / 10 / 20 % auseinander kosten 1,1 / 1,5 / 2,1 / 3,9 km/s (Abflug + Ankunft), Startfenster alle 14 / 10 / 7,5 / 4 Grünhafen-Jahre (ein Jahr 3–7 d, also alle 1–3 Monate), Flug ~0,5 Jahre (1,5–4 d). Vom Boden bis „unterwegs“ bei 7 %: 0,9 km/s (12,7 km), 1,35 km/s (63,5 km), 1,75 km/s (127 km). **Der Hebel für das Δv ist der Bau des Systems, nicht die Größe der Heimat.**
 2. **Größe (F2): 63,5 km, vorerst.** Fest wird sie, wenn der Rest passt.
-3. **Luft (F6, L1): Dehnung „schwache Korona“** statt Ringmond, Wasserregen oder kurzlebiger Luft. Gewählt ist XUV alt ≲ 5·10⁻⁴ W/m², ~10× unter dem ruhigsten echten alten Stern, weil dort schon die Wärmeleitung reiner Xenonluft die Oberschicht kühl hält (Prüfer: bis 4,3·10⁻⁴). Damit braucht die Oberschicht kein CO₂ mehr, und der Ionenabtrag fällt unter das Budget.
+3. **Luft (F6, L1): Dehnung „schwache Korona“** statt Ringmond, Wasserregen oder kurzlebiger Luft. Gewählt ist XUV alt ≲ 4·10⁻⁴ W/m² (korrigiert: vorher 5·10⁻⁴, über der Grenze 4,3·10⁻⁴ der Wärmeleitung nach 5.19-Prüfung), ~10× unter dem ruhigsten echten alten Stern, weil dort schon die Wärmeleitung reiner Xenonluft die Oberschicht kühl hält. Damit braucht die Oberschicht kein CO₂ mehr, und der Ionenabtrag fällt unter das Budget.
 4. **Drehung (P2): 3:2**, Sonnentag 7–12 d; Zeit läuft echt mit Zeitraffer (Z1).
 5. **Feuer (T1): keines an offener Luft.** Mehr O₂ wurde verworfen (Wasserhaushalt).
 
@@ -1223,9 +1224,9 @@ Am Himmel ist der Leuchtkörper ~0,75° groß (Sonne 0,53°). Ein Fusionsstern b
 | Abplattung, Präzession | – | 0,5–1,2·10⁻³ (Äquatorwulst 30–75 m), Präzession 4 000–13 000 a; Gezeiten treiben die Achse Richtung 0° oder 180° |
 | Klima | Tag–Nacht 2–5 K | freie Luft < 1 K, Land einige K; Rossby-Zahl 0,2–0,3, 1–2 Zellen je Halbkugel |
 
-**Urteil der Prüfung:** Ein 4–6-h-Tag hält nicht einfach so; die Luft würde ihn in ≤ 300 Mio a auf ~1 h treiben. **Er hält als Gleichgewicht, wenn das Meer flach ist:** ~100–300 m im Mittel bei Becken auf 30–70 % der Fläche, ~30–60 m bei fast globalem Meer. Tiefe Meere (≥ 0,5 km) halten ihn nicht. Andere Wege (thermische Flut 20× schwächer, dichte Luft jünger als 10–50 Mio a) sind unwahrscheinlich. Vor- und rückwärts sind beide möglich, vorwärts etwas natürlicher. **Der Tag wird damit eine Folge der Meeresform** – er wandert mit Meeresspiegel und Beckenform (ein Spielthema: alte Tageslängen im Gestein).
+**Urteil der Prüfung:** Ein 4–6-h-Tag hält nicht einfach so; die Luft würde ihn in ≤ 300 Mio a auf ~1 h treiben. **Er hält als Gleichgewicht, wenn das Meer flach ist:** ~180–400 m im Mittel bei Becken auf 30–70 % der Fläche, ~30–60 m bei fast globalem Meer. Tiefe Meere (≥ 0,5 km) halten ihn nicht. Andere Wege (thermische Flut 20× schwächer, dichte Luft jünger als 10–50 Mio a) sind unwahrscheinlich. Vor- und rückwärts sind beide möglich, vorwärts etwas natürlicher. **Der Tag wird damit eine Folge der Meeresform** – er wandert mit Meeresspiegel und Beckenform (ein Spielthema: alte Tageslängen im Gestein).
 
-**Entscheidung des Spielers (11. Dezember 2026):** Das Meer wird flach (Becken auf 30–70 % der Fläche, ~100–300 m im Mittel, Knoten M1); es hält den 4–6-h-Tag.
+**Entscheidung des Spielers (11. Dezember 2026):** Das Meer wird flach (Becken auf 30–70 % der Fläche, ~180–400 m im Mittel, Knoten M1; korrigiert in 6); es hält den 4–6-h-Tag.
 
 ### 5.21 Das System um den Leuchtkörper – und der Ballonstart – 11. Dezember 2026
 
@@ -1279,16 +1280,16 @@ Ohne Ballon frisst schon der Weg in die Bahn den Spielrahmen G0. Ein Ballon in X
 | Ballon für 2 t auf 8 km | „wie ein Heißluftballon“ | 2 600–3 600 m³ H₂ (Ø 17–19 m), N₂ 3 300–4 500 m³, heißes Xenon 7 000–16 000 m³; H₂ brennt in 1 % O₂ nicht (+230 K, wenn alles O₂ reagiert) | – |
 | Reisen ab Bahn | Schwestern 0,48–0,72 + Landung in der Luft; Glutstein ~3,5 | heiße Schwester ~0,6, kalte ~0,85, Gürtel ~2,2, Glutstein ~3,5 (2,8–3,2 mit Vorbeiflug an der heißen Schwester), Monde 0,13–0,26 | Schwestern, Gürtel, Glutstein bestätigt; **Monde weichen ab** (eigene 0,35 – Prüfer niedriger, Grund offen) |
 | Riesen | „Bremsen in der Luft“ | **Eintritt mit 12–22 km/s, für kleine Raketen unmöglich**; stattdessen Zünden in der Periapsis: Einfang 0,07–0,14 km/s, zum Mond 0,5–1,4 → Riese 1 ~2,1–2,6, Riese 2 ~2,5–3,0 ab Bahn | Wärmelast nicht bedacht |
-| Masse der Riesen | 0,2–0,6 %, dann „vermutlich zu eng“ | **≤ 0,1 %** (≤ 1,8·10²² kg), bis 0,3 % mit Vorbehalt; kalte Mini-Neptune, R 1 200–1 500 km, 55–85 m/s², Flucht 11–16 km/s; H₂ halten sie leicht (Exobase 80–120 K) | bestätigt die Korrektur |
+| Masse der Riesen | 0,2–0,6 %, dann „vermutlich zu eng“ | **≤ 0,1 %** (≤ 1,77·10²² kg), bis 0,3 % mit Vorbehalt; kalte Mini-Neptune, R 900–1 350 km, 44–65 m/s², Flucht 9–13 km/s (5.25/5.26 korrigiert); H₂ halten sie leicht (Exobase 80–120 K) | bestätigt die Korrektur |
 | Resonanzen | nicht gerechnet | **Riese 1 bei 4 a₀: kalte Schwester genau auf 3:1 (1,92 a₀), Gürtel auf 2:1 (2,52 a₀).** Riese 1 nach ~4,5 a₀, Riese 2 nach ~8 a₀ (Periodenverhältnis 2,37) – oder kalte Schwester nach 1,8 und Gürtel nach 2,3 | neu |
 | kleiner Mond innerhalb der Synchronbahn | „fällt langsam“ | **fällt in 0,04–60 Mio a bis zur Roche-Grenze**; über 1 Mrd a nur, wenn er jung ist oder kleiner als ~1 km | neu |
-| kalte Schwester | ~210 K, Xenonregen, Seen | Boden ~205–255 K; Xenon kondensiert bei 10 bar unter 218 K; **die kalten Stellen setzen den Druck: ~2–8 bar, typisch 3–5**; Wolken, Regen und Seen an Pol und Nachtseite, wie Titan; Eis schwimmt. **Hydrat:** schon ~80 m Wasser (globale Schicht) binden die ganzen 10 bar Xenon; Hydrat ist dort ab 0,005–0,1 bar stabil (Sicherheit gering) | neu: Druck und Hydrat |
+| kalte Schwester | ~210 K, Xenonregen, Seen | Boden ~205–255 K; Xenon kondensiert bei 10 bar unter ~220 K; **die kalten Stellen setzen den Druck: ~2–8 bar, typisch 3–5 (das gilt bei 187–200 K; bei 205 K sind es ~6 bar, Frage 76)**; Wolken, Regen und Seen an Pol und Nachtseite, wie Titan; Eis schwimmt. **Hydrat:** schon ~80 m Wasser (globale Schicht) binden die ganzen 10 bar Xenon; Hydrat ist dort ab 0,005–0,1 bar stabil (Sicherheit gering) | neu: Druck und Hydrat |
 | heiße Schwester | trockene Xenonwüste 350–380 K, Tag 30–40 min | Runaway bestätigt (337–786 W/m² absorbiert, außer Albedo ≥ 0,7); Meer entweicht in 0,25–8 Mio a; Boden 350–450 K; Tag ~0,5–2 h in ~Mio a. **Aber: Hauttemperatur 265–290 K – liegt die Exobase nahe daran, verliert sie das Xenon in ≪ 1 Mrd a** | neu: Xenonverlust |
 | Glutstein | Blei- und Zinnseen, ~650 K | gebunden in 3 Mio–0,8 Mrd a (wahrscheinlich); Gestein ~700 K, Metallseen 800–1 000 K (Metall strahlt im IR schlecht). **Blei verdampft (~830 km je Mrd a bei 700 K) und schlägt sich als Bleifrost auf der Nachtseite nieder; stabil sind Seen aus Zinn (flüssig auf 37 % der Fläche), Gallium, Indium** | neu |
 
 **Der dünnste Faden – auch für Grünhafen:** Der Jeans-Verlust von Xenon hängt extrem an der Temperatur der Exobase: 0,005 % je Mrd a bei 200 K, 0,3 % bei 220 K, 9 % bei 240 K, bei ≥ 260 K ist die ganze Luft weg. Grünhafens Hauttemperatur liegt bei Albedo 0,5 um 222 K; ohne Röntgen- und EUV-Licht ist eine Exobase unter ~230–240 K plausibel, aber nicht gerechnet (vgl. 5.16, 5.18, 5.19). **Nebenbefund:** 1 % O₂ entweicht in ~10⁵ a (bestätigt L9); Wasser hält die Kältefalle.
 
-**Urteil:** Ballonstart und Reisen tragen den Spielrahmen (damals 2–3 km/s, heute 3–4); Grünhafens Weg in die Bahn liegt ab Ballon bei 1,1–1,2 km/s, danach kosten Monde und Schwestern je unter 1 km/s, die Riesen samt Mond 2–3 km/s. Zu entscheiden: Lage der Riesen, der kleine Mond, das Wasser der kalten Schwester, die Luft der heißen Schwester.
+**Urteil:** Ballonstart und Reisen tragen den Spielrahmen (damals 2–3 km/s, heute 3–4); Grünhafens Weg in die Bahn liegt ab Ballon bei 1,1–1,2 km/s, danach kosten Monde und Schwestern je unter 1 km/s, die Riesen samt Mond 2,3–3,5 km/s (korrigiert in 5.26). Zu entscheiden: Lage der Riesen, der kleine Mond, das Wasser der kalten Schwester, die Luft der heißen Schwester.
 
 ### 5.22 Einschlaggeschwindigkeiten beim Leuchtkörper – 12. Dezember 2026
 
@@ -1311,7 +1312,7 @@ Statt **36–57** mal die Fluchtgeschwindigkeit sind es meist **1–6**; nur sel
 - **Große Körper** (über ~100 m) schlagen mit 3–7 km/s auf: Eis verdampft dabei großenteils (Schwelle ~2–3 km/s), Silikat teilweise. Ob das Luft abträgt oder dazugibt, hängt an Größe und Menge; mit 3–6 v_esc ist es nicht mehr eindeutig Verlust wie bei 40 v_esc. **Das ist nicht gerechnet.**
 - **Nicht gelöst:** Die Herkunft ändert sich nicht – Xenon müsste im Körper stecken (5.19: Xe/Wasser ~2,5·10⁵× kosmisch bei einem Hydrat-Mond), und Xenon-Eis hält nur unter ~90–140 K. Bei 3–7 km/s Aufschlag wird es freigesetzt, ob es bleibt, hängt an der Exobase (5.21: 222 K bei Albedo 0,5, „dünnster Faden“). Die nötige Luftmasse ist ~5·10¹⁵ kg (0,09 % des Planeten), die Entweichenergie ~3·10²¹ J.
 
-**Folgen für die Karte:** F10 bleibt X (Quelle des Xenons offen), aber der Grund „Einschläge sind zu schnell“ entfällt; Weg „von innen“ ist nicht mehr der einzige. B9: Lithopanspermie wieder offen.
+**Folgen für die Karte:** F10 war X (Quelle des Xenons offen; seit 12. Dezember D), aber der Grund „Einschläge sind zu schnell“ entfällt; Weg „von innen“ ist nicht mehr der einzige. B9: Lithopanspermie wieder offen.
 
 **Blind geprüft** (eigener Agent, nur Setzungen und fünf offene Fragen, Repository nicht gelesen; Skripte, Ausgaben und Bericht `pruefung/r3/blind-5.22/`; Stoffdaten teils aus dem Gedächtnis; eigener N-Körper-Code in C, 5 Planeten, ~800 Testkörper je Quelle, 10⁵ a, Schritt 1 d, Energiefehler nicht geprüft; Prüfstufe B. Im Skript 08 steht eine Zeile „gelöst im Ozean“ mit Einheitenfehler; der Bericht nennt den richtigen Wert, ~5·10¹⁴ kg Xenon, ~10 % der Luft. Die sehr großen Rohläufe `nb_m*_s*.out` liegen nur zum Teil im Ordner.)
 
@@ -1332,39 +1333,39 @@ Statt **36–57** mal die Fluchtgeschwindigkeit sind es meist **1–6**; nur sel
 
 **Urteil der Prüfung:** Die Geschwindigkeiten sind nicht mehr das Problem, **die Menge ist es:** 5·10¹⁵ kg Xenon sind rund 175-mal so viel, wie solares Gestein enthält. Lieferung durch Einschläge bräuchte Körper mit ≳ 2 % Xenon, reale Körper haben 10⁻¹¹ bis ~3·10⁻⁶. Auswege nach Rang (Prüfer): (1) **natives Xenon durch Setzung** (Material ≥ 200 × solar je Gestein), die einzige konsistente Erklärung; (2) **ein einzelner Körper aus Xenon-Hydrat oder -Eis** von 9–15 km Radius bei 1,3–2 km/s, als Ankunft konsistent, seine Herkunft erfunden; (3) Kometenregen aus dem Eisgürtel nach einer Riesen-Instabilität, erklärt das späte Alter, bräuchte ≳ 2 % Xenon im Eis; (4) Übertragung der Schwesteratmosphäre, Nebelgas-Einfang oder Zerfall: ausgeschlossen. Wasser (9·10¹⁶ kg = 1,5 % der Planetenmasse) ist nativ plausibel, per Komet nur im äußersten Fall.
 
-**Folgen:** F10 bleibt X und wird zur **Setzungsfrage** (Herkunft des Xenons, gehört zu U3 und F9; Entscheidung des Spielers). B9: Meterbrocken von den Nachbarplaneten kommen kühl an. F7: Die Resonanzen sind bestätigt, die Vorschläge 4,5 und 8 a₀ gewinnen, oder leichtere Riesen. Einschläge über ~1 km tragen netto Luft ab; ein ruhiges System braucht wenige davon.
+**Folgen:** F10 war X und wurde zur **Setzungsfrage** (seit 12. Dezember D) (Herkunft des Xenons, gehört zu U3 und F9; Entscheidung des Spielers). B9: Meterbrocken von den Nachbarplaneten kommen kühl an. F7: Die Resonanzen sind bestätigt, die Vorschläge 4,5 und 8 a₀ gewinnen, oder leichtere Riesen. Einschläge über ~1 km tragen netto Luft ab; ein ruhiges System braucht wenige davon.
 
 ### 5.23 Das schwindende Meer bei Luft von ~1 Mrd a – 12. Dezember 2026
 
 **Frage:** Mit A1 (Luft so alt wie der Planet) verbraucht der Sauerstoffverlust Wasser. Wie viel bleibt nach 1 Mrd a, und was wird aus dem 4–6-h-Tag, den ein flaches Meer hält? **Eigene Rechnung, Stufe C, nicht blind geprüft;** Skript und Ausgabe `pruefung/r3/meer-5.23/`.
 
-**Annahmen:** A = 5,07·10¹⁰ m², g 9,81; O₂ 1 % bei 10 bar = 5,2·10¹³ kg, Verweilzeit 0,7–1,3·10⁵ a (L9); O₂ wird nachgeliefert, indem Kohlenstoff vergraben wird (CO₂ + x H₂O → organischer Kohlenstoff + O₂, x = 0,5–1 mol Wasser je mol O₂, mit Wasserstoffverlust bis 2); Gesamtwasser W₀ = 9·10¹⁶ kg (1,5 % der Planetenmasse, global 1 780 m, 5.22); heutiges Meer nach M1 (30–70 % der Fläche, 100–300 m) = 1,5·10¹⁵–1,1·10¹⁶ kg; Tag = 2 × Beckenperiode des Meeres aus 5.20. Die Rate wird als konstant angesetzt.
+**Annahmen:** A = 5,07·10¹⁰ m², g 9,81; O₂ 1 % bei 10 bar = 1,26·10¹³ kg (korrigiert, Nachtrag A1; vorher 5,2·10¹³), Verweilzeit 0,7–1,3·10⁵ a (L9, passt zu diesem Inventar); O₂ wird nachgeliefert, indem Kohlenstoff vergraben wird (CO₂ + x H₂O → organischer Kohlenstoff + O₂, x = 0,5–1 mol Wasser je mol O₂, mit Wasserstoffverlust bis 2); Gesamtwasser W₀ = 9·10¹⁶ kg (1,5 % der Planetenmasse, global 1 780 m, 5.22); heutiges Meer nach M1 (30–70 % der Fläche, 180–400 m) = 2,7·10¹⁵–1,4·10¹⁶ kg; Tag = 2 × Beckenperiode des Meeres aus 5.20. Die Rate wird als konstant angesetzt.
 
 **Befunde:**
-1. **Der O₂-Verlust ist größer als in L9.** Aus dem Inventar folgen 12–24 kg/s für O₂ allein (L9 nennt ~10 kg/s zusammen mit CO₂). Das ist ein Widerspruch in den Zahlen, für den ich den Grund nicht kenne; er gehört in die blinde Prüfung.
-2. **Kohlenstoff:** Für 1 Mrd a werden bei 10–24 kg/s **2–4,8 % der Planetenmasse** vergraben, das sind **5,7–13,7 % des Silikats** – **2–3 × mehr, als A1 und 5.16 verlangen (1,5–4,7 %)**. Das native Material muss deutlich kohlenstoffreicher sein, als gesetzt.
-3. **Wasser:** Bei O₂-Verlust 10–24 kg/s und 0,5–1 mol Wasser je mol O₂ wäre W₀ in 0,1–1 Mrd a verbraucht (Tabelle im Skript). Das heutige flache Meer verlangt nur **2,5–2,8 kg/s** Wasserverbrauch, das entspricht 0,1–0,25 kg Wasser je kg O₂ (x ≈ 0,2–0,45), also weniger als meine Spanne. Zusammen heißt das: Entweder verlieren die Lebenden weniger O₂, oder der Kohlenstoff wird mit sehr wenig Wasserstoff vergraben (graphitartig), oder das Wasser wird aus dem Inneren nachgeliefert, oder es gab mehr Wasser als 9·10¹⁶ kg.
-4. **Verlauf bei konstanter Rate:** Das Meer ist früher ~3,5 km tief (Becken auf 50 % der Fläche), nach 0,5 Mrd a ~1,8 km, heute 100–300 m und **in 0–250 Mio a trocken**. Die Gegenwart liegt dann in der **Spätzeit des Meeres**. Das ist die Folge der Setzung A1 plus M1, nicht eine Annahme.
+1. **Der O₂-Verlust passt zu L9.** Mit dem richtigen Inventar (1,26·10¹³ kg) folgen 3,1–5,7 kg/s für O₂ (L9: ~10 kg/s zusammen mit CO₂). Mein erster Wert (12–24 kg/s) hatte das Inventar um Faktor 4,1 zu groß angesetzt; der Widerspruch war ein Rechenfehler.
+2. **Kohlenstoff:** Für 1 Mrd a werden bei 3,1–5,7 kg/s O₂ (0,25–0,375 kg C je kg O₂) **2,5–6,8·10¹⁶ kg Kohlenstoff** vergraben, das sind **0,4–1,1 % der Planetenmasse** bzw. **1,2–3,3 % des Silikats**. Das passt zu A1 (1,2–3,3 %, korrigiert) und verlangt, dass der Vorrat oxidiert vorliegt (Frage 75).
+3. **Wasser:** Bei 3,1–5,7 kg/s O₂ und 0,5–1 mol Wasser je mol O₂ (0,28–0,56 kg je kg O₂) reicht W₀ = 9·10¹⁶ kg **0,9–3,3 Mrd a**. Meine erste Angabe (0,1–1 Mrd a) war mit dem falschen Inventar gerechnet. Das Wasser ist damit kein harter Engpass mehr; das heutige Meer dagegen schon (Befund 4).
+4. **Verlauf bei konstanter Rate:** Das Meer ist früher ~3,5 km tief (Becken auf 50 % der Fläche), nach 0,5 Mrd a ~1,8 km, heute 180–400 m und **in 30–260 Mio a trocken** (Standard ~100 Mio a). Der Verlauf davor war mit der alten, viermal zu hohen Rate gerechnet. Die Gegenwart liegt dann in der **Spätzeit des Meeres**. Das ist die Folge der Setzung A1 plus M1, nicht eine Annahme.
 5. **Der Tag wandert mit dem Meer** (5.20: Tag = 2 × Beckenperiode): bei 4 km Tiefe ~1 h, bei 1 km 1,6–2,8 h, bei 300 m 3–5 h, bei 100 m 5–9 h, bei 30 m ~10–16 h. Der Tag war früher kürzer und wird länger; ob die Drehung dem Meer folgen kann (Bremszeit des Meeres gegen die Tiefenänderung), ist nicht gerechnet. **Alte Tageslängen im Gestein** sind damit ein Fund; 4–6 h gilt für heute (M1).
 
-**Was daraus folgt (Stufe C, ungeprüft):** A1 trägt nicht allein; es braucht eine Antwort auf Kohlenstoff (5,7–13,7 % statt 1,5–4,7 %) und auf das Wasser. Möglichkeiten für den Spieler: (a) **das Meer stirbt**: Grünhafen ist am Ende seiner Wasserzeit (Zivilisation der Spätzeit, Meer bald trocken); (b) **mehr Wasser und Kohlenstoff gesetzt** (flüchtigenreicheres Material, das Wasser sitzt im Inneren und kommt über die Provinz nach); (c) **weniger O₂-Verlust** – zu rechnen, ob die fehlende Korona ihn senkt (L9). **Nächster Schritt:** blinde Zweitrechnung (nur Setzungen: Luft, O₂-Verweilzeit, Biosphäre, Meer, Wasserinventar; Fragen: Wasser- und Kohlenstoffbilanz, Verlauf, Tag).
+**Was daraus folgt (Stufe C, ungeprüft):** Mit dem korrigierten Inventar trägt A1 knapper, als 5.23 zuerst zeigte (siehe Urteil). Möglichkeiten für den Spieler: (a) **das Meer stirbt**: Grünhafen ist am Ende des flachen Meeres (Zivilisation der Spätzeit, Meer bald trocken); (b) **oxidierter Kohlenstoff und mehr Wasser gesetzt** (Frage 75); (c) **weniger O₂-Verlust** – zu rechnen, ob die fehlende Korona ihn senkt (L9). **Nächster Schritt:** die Zweitrechnung mit dem neuen Inventar (Frage 75).
 
 **Blind geprüft** (eigener Agent, nur Setzungen und fünf offene Fragen, Repository nicht gelesen; Skripte, Ausgaben und Bericht `pruefung/r3/blind-5.23/`; Stoffdaten aus dem Gedächtnis, keine Quellen nachgeschlagen; Prüfstufe B).
 
 | | eigene Rechnung (Stufe C) | Prüfer | Grund der Abweichung |
 |---|---|---|---|
-| O₂-Verlust | 12–24 kg/s aus Vorrat und Verweilzeit 0,7–1,3·10⁵ a | Verlustmodell (Jeans + Diffusion durch Xenon, Hunten-Grenze): **6·10⁷–4·10⁸ kg O₂/a (2–13 kg/s)**, Verweilzeit 1,3–9·10⁵ a, kaum abhängig von T_exo und Kzz, **linear im O₂-Anteil**; nichtthermisch nur 1–2·10⁶ kg/a | **Der Widerspruch zu L9 ist gelöst:** L9 (~10 kg/s) liegt in der Spanne des Prüfers; mein Wert war oben, weil ich die kürzeste Verweilzeit nahm. Ein zweiter Weg (Vorrat, erdähnliche Senken) gibt 10⁶–10⁷ kg/a – Faktor 30–300 weniger, nicht vereinbar |
-| Kohlenstoff in 1 Mrd a | 5,7–13,7 % des Silikats | 0,25–0,375 kg C je kg O₂; bei 6·10⁷–6·10⁸ kg/a **1–13 % des Silikats** (0,3–3,8 % der Planetenmasse) | bestätigt; Stöchiometrie genauer (Graphit 0 Wasser, Kerogen CH 0,225, CH₂O 0,56, H₂-Verlust 1,125 kg Wasser je kg O₂) |
-| **Neu: Oxidationszustand** | – | **Der Kohlenstoff muss als oxidierter Vorrat (CO₂/Karbonat) vorliegen**, sonst liefert das Vergraben keinen O₂. Bei 10⁸ kg O₂/a wären das 14 % des Silikats als Karbonat, bei 6·10⁸ 100 %. **Tragbar über 1 Mrd a ist nur L ≲ 5·10⁶ kg O₂/a**; Rückführung durch Vulkanismus ist wegen der Planetengröße klein | neu, entscheidend |
+| O₂-Verlust | 3,1–5,7 kg/s (korrigiert; vorher 12–24) aus Vorrat und Verweilzeit 0,7–1,3·10⁵ a | Verlustmodell (Jeans + Diffusion durch Xenon, Hunten-Grenze): **6·10⁷–4·10⁸ kg O₂/a (2–13 kg/s)**, Verweilzeit 1,3–9·10⁵ a, kaum abhängig von T_exo und Kzz, **linear im O₂-Anteil**; nichtthermisch nur 1–2·10⁶ kg/a | **Der Widerspruch zu L9 ist gelöst** (Nachtrag A1: der Prüfer rechnet mit demselben Inventar, Rate × Verweilzeit = 5,2–5,4·10¹³ kg; seine Bestätigung zu L9 ist deshalb nicht unabhängig): L9 (~10 kg/s) liegt in der Spanne des Prüfers; mein Wert war oben, weil ich die kürzeste Verweilzeit nahm. Ein zweiter Weg (Vorrat, erdähnliche Senken) gibt 10⁶–10⁷ kg/a – Faktor 30–300 weniger, nicht vereinbar |
+| Kohlenstoff in 1 Mrd a | 5,7–13,7 % des Silikats | 0,25–0,375 kg C je kg O₂; bei 6·10⁷–6·10⁸ kg/a **1–13 % des Silikats** (0,3–3,8 % der Planetenmasse) | bestätigt; Stöchiometrie genauer (Graphit 0 Wasser, Kerogen CH 0,225, CH₂O 0,56, H₂-Verlust 1,125 kg Wasser je kg O₂); mit 1,26·10¹³ kg sinkt der Anteil um Faktor 4,1 (Nachtrag A1) |
+| **Neu: Oxidationszustand** | – | **Der Kohlenstoff muss als oxidierter Vorrat (CO₂/Karbonat) vorliegen**, sonst liefert das Vergraben keinen O₂. Bei 10⁸ kg O₂/a wären das 1,2–1,8 % des Silikats als Karbonat (korrigiert; vorher 14 %, nicht reproduzierbar), bei 6·10⁸ rund 7–11 %. **Tragbar über 1 Mrd a ist nur L ≲ 5·10⁶ kg O₂/a**; Rückführung durch Vulkanismus ist wegen der Planetengröße klein | neu, entscheidend |
 | Wasser | 0,1–1 Mrd a bis W₀ verbraucht | bei c_w = 0,56 und L = 1,6·10⁸ kg/a in 1 Mrd a aufgezehrt; **Obergrenze der mittleren Rate ~1–1,5·10⁸ kg O₂/a** | bestätigt |
-| Meer | in 0–250 Mio a trocken | heutiges Meer 1,5·10¹⁵–1,1·10¹⁶ kg ist bei L = 10⁸ in 30–470 Mio a leer (Standard ~110 Mio a), mit Rückkopplung 10–30 % länger; bei L ≤ 3·10⁷ konsistent mit dem Inventar | bestätigt, Spanne breiter |
+| Meer | in 30–260 Mio a trocken (korrigiert) | heutiges Meer 1,5·10¹⁵–1,1·10¹⁶ kg ist bei L = 10⁸ in 30–470 Mio a leer (Standard ~110 Mio a), mit Rückkopplung 10–30 % länger; bei L ≤ 3·10⁷ konsistent mit dem Inventar | bestätigt, Spanne breiter |
 | Wasser im Gestein | – | Poren und Hydrate fassen 10¹⁶–10¹⁷ kg; das Gesamtwasser kann ganz im Gestein liegen, das Meer wäre nur 2–12 % davon; Rückkehr nur über Vulkanismus (≤ 10⁵–5·10⁷ kg/a) | neu |
 | Tageslänge | Tag = 2 × Beckenperiode, wandert mit der Tiefe | Eigenperioden bestätigt (±10 %); Gleichgewichtstag bei 300 m 4,6 h, 200 m 5,6 h, 100 m 7,9 h, 30 m 14,5 h (D ∝ h^−½); **die Drehung folgt dem Meer** (Relaxation 7·10⁴–1,3·10⁶ a); **fällt die Meeresfläche unter ~25 % der Planetenfläche, bricht das Gleichgewicht, und die Luft beschleunigt die Drehung**; mit L₀ = 3·10⁷ war der Tag vor 1 Mrd a 3,2 h, vor 0,5 Mrd a 4,4 h, in 250 Mio a kein Gleichgewicht mehr | bestätigt, neu: Bruch bei zu kleiner Fläche |
 | Xenon-Rückhalt | Exobase < 230–240 K | hält 1 Mrd a nur bei T_exo ≲ 270 K (Lebensdauer 280 K: 3,7·10⁸ a, 300 K: 10⁸ a) | strenger als „≲ 280 K“ |
 
 **Fehler des Prüfers (hier gestellt, nicht gefunden):** Er meldet „2,96 Erdmassen, 7 km/s und 25 d passen nicht zusammen“, „Zentraldruck 17 MPa“ und „der Körper ist innen so kalt wie die Oberfläche“. **Alle drei folgen daraus, dass er G echt statt 100 × rechnete** (mit G = 100 × gilt v² = G·M/a, 1,77·10²⁵ kg bei 2,41·10⁹ m ergeben genau 7 km/s und 25 d; der Zentraldruck ist 1,7 GPa; die Gleichgewichtsflut ~5 mm ist von G unabhängig und richtig, sein Fall B mit 0,35 m entfällt). **Mein Fehler im Auftrag:** Ich gab Uran und Thorium (25–45 ppm U, Th/U ≈ 4) nicht mit; er nahm erdähnliche Radioaktivität, daher „Provinz braucht eigene Wärmequelle“ – das gilt nicht, die Setzung P0/P1 deckt sie. Seine Aussagen zu Wärme, Druck und Hydrat im Inneren sind deshalb nicht zu übernehmen.
 
-**Urteil:** Die Luft von ~1 Mrd a mit 1 % O₂ ist mit den gesetzten Größen **nicht tragbar**: Der Verlust (6·10⁷–4·10⁸ kg/a) liegt 12–80 × über der Grenze, die Kohlenstoff (als Karbonat) und Wasser über 1 Mrd a zulassen (≲ 5·10⁶ kg/a). Das Meer reicht in diesen Fällen nur 30–470 Mio a. Die O₂-Menge zu senken (Verlust ∝ O₂-Anteil, 0,1–0,3 % = 1–3 kPa) widerspricht B7 (Atmung der Vogellungen braucht ≥ 7–8 kPa). Möglichkeiten nach Rang (Prüfer, ergänzt): (1) **die Luft jünger** (≲ 300 Mio a): der Aufwand schrumpft im selben Maß; (2) **mehr Wasser und oxidierter Kohlenstoff gesetzt** (Karbonat 14–30 % des Silikats, hohe Kosten); (3) O₂-Anteil senken (kollidiert mit B7); (4) stärkere innere Wärmequelle (nicht nötig, P0/P1 gesetzt); (5) leichteres Hintergrundgas statt Xenon (gibt die Xenon-Setzung auf). **Folge für A1:** Die Entscheidung „Luft so alt wie der Planet“ (12. Dezember 2026) steht, trägt aber nur mit (2) oder wird zu (1) zurückgenommen. **Zu prüfen bleibt:** ob die Diffusionsgrenze (unabhängig von T_exo und Kzz) hält, die Eintrittsrechnung zeigt ebenfalls die isotherme Näherung; die Xenon-Exobase.
+**Urteil:** Die Luft von ~1 Mrd a mit 1 % O₂ ist mit dem korrigierten Inventar **knapp tragbar**, wenn der Planet einen oxidierten Kohlenstoff-Vorrat von **etwa 1–3 % der Schale** hat (Frage 75). Ohne Vorrat wäre der O₂-Verlust (9,8·10⁷–1,8·10⁸ kg/a, über 1 Mrd a 1–1,8·10¹⁷ kg) nicht zu decken; er liegt 20–36× über der Grenze ≲ 5·10⁶ kg/a, die ein reiner Eigenvorrat zuließe. Das Meer reicht nur 30–260 Mio a. Möglichkeiten nach Rang (Prüfer, ergänzt): (1) **die Luft jünger** (≲ 300 Mio a): der Aufwand schrumpft im selben Maß; (2) **oxidierter Kohlenstoff und Wasser gesetzt** (Vorrat 1–3 % der Schale, Frage 75); (3) O₂-Anteil senken (kollidiert mit B7); (4) stärkere innere Wärmequelle (nicht nötig, P0/P1 gesetzt); (5) leichteres Hintergrundgas statt Xenon (gibt die Xenon-Setzung auf). **Folge für A1:** Die Entscheidung „Luft so alt wie der Planet“ (12. Dezember 2026) steht und trägt mit (2). **Zu prüfen bleibt:** die Zahlen der O₂-Geschichte (Frage 75), ob die Diffusionsgrenze hält, die Eintrittsrechnung, die Xenon-Exobase.
 
 ### 5.24 Stetiger Eintrag von Kohlenstoff und Wasser von außen – 12. Dezember 2026
 
@@ -1378,7 +1379,7 @@ Statt **36–57** mal die Fluchtgeschwindigkeit sind es meist **1–6**; nur sel
 | Einschlagswahrscheinlichkeit je kreuzendem Körper | Gürtel (a 2,6, e 0,65–0,85): 1,3·10⁻⁸–3,4·10⁻⁹ je Jahr, v_imp 3,1–7,0 km/s; Streubahnen der Riesen (4,5): 2,8·10⁻⁹–9·10⁻¹⁰; (8): 5,6·10⁻¹⁰. Unabhängig von der Masse des Körpers |
 | Treffer je Körper in seiner Kreuzerzeit | 10⁻⁴ (Lebensdauer 10⁵ a) bis 5·10⁻² (10⁷ a) |
 | **Verbrauchtes Reservoir in 1 Mrd a** | **1,7·10¹⁸ kg** (günstigster Fall: 6·10⁷ kg O₂/a, Kreuzerzeit 10⁷ a) bis **> 10²⁰ kg** (Kreuzerzeit 10⁵ a), bei 4·10⁸ kg O₂/a ×7 |
-| Vergleich | Erd-Hauptgürtel auf diese Welt skaliert (G^−3/2) ~2,4·10¹⁸ kg; Grünhafen selbst 5,9·10¹⁸ kg; Karbonat im Planeten (5.23): 14–30 % des Silikats = 3·10¹⁷–6·10¹⁷ kg |
+| Vergleich | Erd-Hauptgürtel auf diese Welt skaliert (G^−3/2) ~2,4·10¹⁸ kg; Grünhafen selbst 5,9·10¹⁸ kg; Karbonat im Planeten (5.23, korrigiert): 1–3 % des Silikats = 2·10¹⁶–6·10¹⁶ kg |
 | Eintritt, 1 m | Endgeschwindigkeit Stein 25 m/s, Wassereis 15, CO₂-Eis 18, poröses Eis 10. **Eis zerbricht** (Staudruck = Festigkeit) in 10–16 km Höhe, **Stein** in ~5 km; Ablation je nach Wärmeanteil (1–30 %): Wassereis 1–33 %, CO₂-Eis 5–100 % der Masse; Stein landet |
 
 **Befunde:**
@@ -1398,17 +1399,17 @@ Statt **36–57** mal die Fluchtgeschwindigkeit sind es meist **1–6**; nur sel
 | Lebensdauer unter den Riesen | angenommen 10⁵–10⁷ a | riesengekoppelt (Aphel > 3,5 a₀): Median ~10⁴ a, 82 % ausgeworfen, 12 % vom Zentralkörper verschluckt; innere Kreuzer (Aphel < 3 a₀) ≥ 10⁶ a, 33 % nach 1,5 Mio a noch da; mit leichten Riesen (10⁻⁴) 47 % nach 0,5 Mio a | **meine Annahme 10⁵–10⁷ a gilt nur für innere Bahnen**; zweigipflig |
 | Treffer je Startkörper | 10⁻⁴–5·10⁻² | 3,5·10⁻⁴ (schwere Riesen, 0,3 Mio a), 2,5·10⁻³ (leichte), 1,6·10⁻² (innere, 1,5 Mio a) | bestätigt |
 | Kreuzermasse ständig | 1,7·10¹⁶–2,9·10¹⁶ kg | 2,6·10¹⁵–6,4·10¹⁶ kg | bestätigt |
-| **Quellmasse in 1 Mrd a** | 1,7·10¹⁸ – > 10²⁰ kg | **Gürtel 2·10¹⁹ kg (günstigster Fall) bis 5·10²¹; plausibel 10²⁰–10²¹ kg = 2–800 Grünhafen-Massen**, Reservoir (Eis, 12–30 a₀) **10²⁶–10²⁷ kg, unmöglich** | bestätigt, schärfer: mein günstigster Wert war zu niedrig |
+| **Quellmasse in 1 Mrd a** | 1,7·10¹⁸ – > 10²⁰ kg | **Gürtel 2·10¹⁹ kg (günstigster Fall) bis 5·10²¹; plausibel 10²⁰–10²¹ kg = ~17–170 Grünhafen-Massen**, Reservoir (Eis, 12–30 a₀) **10²⁶–10²⁷ kg, unmöglich** | bestätigt, schärfer: mein günstigster Wert war zu niedrig |
 | Gürtel speist nicht | – | Kern 2,4–2,6 a₀: 0 von 93 Körpern in 1 Mio a verloren, die Ränder (≤ 2,35 und ≥ 2,68 a₀) leeren sich in 10–20 Mio a; Eisreservoir bei 12–30 a₀: 0 von 300 verloren | neu: **Resonanzen speisen nicht dauerhaft** |
 | Eintritt 1 cm–100 m | Stein bis ~5 km, Eis zerbricht in 10–16 km | alles wird bei 2,3–4,7 km/s in 0–15 km Höhe gebremst; 1 m Karbonat in 1,9 km; 30 und 100 m Luftsprengung (100 m: 7·10¹⁵ J ≈ 1,7 Mt); 9–27 % Ablation (bei c_H 0,5 mehr); Rest Splitt und Staub; Energie 0,7–7 ppm der Einstrahlung | bestätigt; neu: **die Masse trägt der größte Körper, Luftsprengungen alle 2–20 a bei 100 m** |
 | Chemie | CO₂-Eis sauber, Karbonat lässt Kalzium zurück | **Karbonat liefert nur mit Entgasung** (CaCO₃ + SiO₂ → CaSiO₃ + CO₂, Tiefe ~900 K bei 3,7–5,9 km, 10⁷ a Verzögerung), sonst 4,67 kg CaO je kg C; Rest als Gestein 1,4–14 % der Planetenmasse; CO₂-Eis nicht lieferbar (Sublimation 0,2–5 m/a) | bestätigt, schärfer |
 | Wasser je kg O₂ | 0,2–1,1 | 0,38–0,56 (1,1 ist Obergrenze) | enger |
 
-**Eintrag der Fehler:** Dieses Mal waren G = 100 × und U/Th im Auftrag; keine Kennzeichnung eines Prüfer-Fehlers nötig. Zu prüfen bleibt: Seine Läufe mit schweren Riesen (μ = 10⁻³, 1,8·10²² kg) lassen die Exzentrizität Grünhafens bis **0,067** (Lage 4,25/7,5 a₀) bzw. 0,026 (4/8 a₀) und die der kalten Schwester bis 0,06 steigen (nur 0,3 Mio a). Das widerspricht „nahezu kreisförmig“ und ist ein Hinweis, die Riesen **leichter** zu setzen (Frage 64, offene Punkte der Systemauslegung). Sein Satz „g ändert sich um > 10 %“ gilt nur, wenn die Karbonatmasse zum Planeten **dazukommt**; als Zusammensetzung im Planeten (ohne zusätzliche Masse) gilt er nicht.
+**Eintrag der Fehler:** Dieses Mal waren G = 100 × und U/Th im Auftrag; keine Kennzeichnung eines Prüfer-Fehlers nötig. Zu prüfen bleibt: Seine Läufe mit schweren Riesen (μ = 10⁻³, 1,77·10²² kg) lassen die Exzentrizität Grünhafens bis **0,067** (Lage 4,25/7,5 a₀) bzw. 0,026 (4/8 a₀) und die der kalten Schwester bis 0,06 steigen (nur 0,3 Mio a). Das widerspricht „nahezu kreisförmig“ und ist ein Hinweis, die Riesen **leichter** zu setzen (Frage 64, offene Punkte der Systemauslegung). Sein Satz „g ändert sich um > 10 %“ gilt nur, wenn die Karbonatmasse zum Planeten **dazukommt**; als Zusammensetzung im Planeten (ohne zusätzliche Masse) gilt er nicht.
 
 **Rang der Auswege (Prüfer, ergänzt):** (1) **größerer Vorrat im Planeten**, ≥ 1 Gew.-% C in der Gesteinsschale (Karbonat oder organisch), Rückweg durch Entgasung im Wärmefluss; keine zusätzliche gesetzte Masse; (2) **geringerer Verlust** (kältere Exosphäre; Verlust ∝ O₂-Anteil); (3) kleiner Mond oder Ring als **Einmalschub** für eine junge Biosphäre (Dauer 0,04–60 Mio a, nicht 1 Mrd a); (4) Gürtel nur als Zusatz, ≥ 10²⁰ kg; (5) Staub (µm) als Nebenzufluss (Poynting-Robertson-Zeit 8·10³ a für 1 µm); (6) Komet und CO₂-Eis verwerfen.
 
-**Urteil (Stufe B):** Ein **stetiger Eintrag von außen trägt in dieser Anordnung nicht**: Er braucht 2–800 Grünhafen-Massen an Karbonat im Gürtel (plausibel 10²⁰–10²¹ kg), und die Gesteinsmenge, die dabei am Boden bleibt, ist derselbe Karbonatvorrat, den man auch gleich in den Planeten setzen kann. **Er ist 6–600 × teurer als der Vorrat im Planeten (meine Rechnung) und bleibt es nach der blinden Prüfung** (Quellmasse eher höher). Damit sprechen für A1 (Luft ~1 Mrd a) der Vorrat im Planeten, die Geschichte des Sauerstoffs (5.23, Vorschlag vom 12. Dezember 2026: O₂ niedrig bis vor ~300 Mio a, dann Anstieg) und ein **Einmalschub** durch einen fallenden kleinen Mond; ein Dauerstrom von außen nicht. **Zu prüfen bleibt:** die Riesenmassen und -lagen (Exzentrizität Grünhafens), der Zweiwege-Streit des O₂-Verlusts (5.23), die Xenon-Exobase.
+**Urteil (Stufe B):** Ein **stetiger Eintrag von außen trägt in dieser Anordnung nicht**: Er braucht ~17–170 Grünhafen-Massen an Karbonat im Gürtel (plausibel 10²⁰–10²¹ kg), und die Gesteinsmenge, die dabei am Boden bleibt, ist derselbe Karbonatvorrat, den man auch gleich in den Planeten setzen kann. **Er ist 6–600 × teurer als der Vorrat im Planeten (meine Rechnung) und bleibt es nach der blinden Prüfung** (Quellmasse eher höher). Damit sprechen für A1 (Luft ~1 Mrd a) der Vorrat im Planeten, die Geschichte des Sauerstoffs (5.23, Vorschlag vom 12. Dezember 2026: O₂ niedrig bis vor ~300 Mio a, dann Anstieg) und ein **Einmalschub** durch einen fallenden kleinen Mond; ein Dauerstrom von außen nicht. **Zu prüfen bleibt:** die Riesenmassen und -lagen (Exzentrizität Grünhafens), der Zweiwege-Streit des O₂-Verlusts (5.23), die Xenon-Exobase.
 
 ### 5.25 Riesenmassen, Riesenlagen und die Exzentrizität Grünhafens – 12. Dezember 2026
 
@@ -1425,7 +1426,7 @@ Statt **36–57** mal die Fluchtgeschwindigkeit sind es meist **1–6**; nur sel
 6. **Schwere Riesen (10⁻³) stören einander:** Die Halbachse des äußeren Riesen schwankt in 3 Mio a um 0,7 % (7,997–8,056). Leichtere Riesen (≤ 3·10⁻⁴) lassen sie auf 0,02 % stehen.
 7. **Klima:** Bei e = 0,01 schwankt die Einstrahlung um ~4 % (~3 K im Gleichgewicht), bei 0,067 um 27 % (~18 K). Erstes ist für ein 25-Tage-Jahr harmlos.
 
-**Vorschlag (noch nicht gesetzt):** Riesen **4,5 / 8 a₀** (statt 4 oder 4,25: 4 a₀ steht in 3:1 zur kalten Schwester), **μ ≤ 3·10⁻⁴** (≤ 5,3·10²¹ kg; ruhigere Riesen, e(Grünhafen) 0,006), **Exzentrizität der Riesen ≤ 0,01–0,02**. Meine Riesen-R (1 200–1 500 km) und die 5.24-Gürtelrechnung bleiben (Gürtel bei 2,6 a₀ liegt zwischen 5:2 bei 2,43 und 2:1 bei 2,83; das ist zu prüfen). Gefahr: Die Masse eines Mini-Neptuns von 5·10²¹ kg ist 0,03 % der Zentralmasse, das heißt 900 Grünhafen-Massen; ob das noch ein „Mini-Neptun“ ist, hängt an seiner Dichte (R 1 200–1 500 km passt zu ~1 600–3 000 kg/m³).
+**Vorschlag (noch nicht gesetzt):** Riesen **4,5 / 8 a₀** (statt 4 oder 4,25: 4 a₀ steht in 3:1 zur kalten Schwester), **μ ≤ 3·10⁻⁴** (≤ 5,3·10²¹ kg; ruhigere Riesen, e(Grünhafen) 0,006), **Exzentrizität der Riesen ≤ 0,01–0,02**. Meine Riesen-R (innen 1 350 km, außen 900 km nach Nachtrag A3) und die 5.24-Gürtelrechnung bleiben (Gürtel bei 2,6 a₀ liegt zwischen 5:2 bei 2,43 und 2:1 bei 2,83; das ist zu prüfen). Gefahr: Die Masse eines Mini-Neptuns von 5·10²¹ kg ist 0,03 % der Zentralmasse, das heißt 900 Grünhafen-Massen; ob das noch ein „Mini-Neptun“ ist, hängt an seiner Dichte (innen R 1 120–1 380 km für 1 600–3 000 kg/m³; Nachtrag A3).
 
 **Urteil (Stufe C):** Die Befürchtung „Grünhafen endet chaotisch“ ist bei den vorgeschlagenen Werten nicht belegt, aber auch nicht widerlegt (3 Mio a, ein Zustand). **Nächster Schritt:** blinde Zweitrechnung (Säkulartheorie, Resonanzen mittlerer Bewegung, N-Körper über möglichst lange Zeit, mehrere Anfangszustände, Gürtel- und Reservoir-Stabilität mit den neuen Lagen).
 
@@ -1442,20 +1443,20 @@ Statt **36–57** mal die Fluchtgeschwindigkeit sind es meist **1–6**; nur sel
 | **Die Riesen selbst** | „Mini-Neptune ≤ 0,1 %“ (5.21) | **Ein „Gasriese“ im Jupiter-Sinn ist bei G = 100 × nicht möglich:** Ein Körper der Masse M′ ist strukturgleich zu einem echten Planeten mit 1000·M′ und 10 × Radius (gleiche Dichte, Druck, Fluchtgeschwindigkeit); μ = 10⁻³ entspricht 3,0, μ = 3·10⁻³ entspricht 8,9 Erdmassen, ein echter Jupiter wäre μ ≈ 0,11. Die Riesen sind Mini-Neptune mit H₂/He-Hülle ≲ 1–3 % (bei 3·10⁻³ bis ~20 %), Radien ~1 200–4 000 km; Fluchtgeschwindigkeit 5–7 km/s (10⁻⁴), 11–13,5 (10⁻³), 17–19 (3·10⁻³); die Hülle hält 10⁹ a, solange die Exobasis unter ~5–10 T_eq bleibt | neu: der Wunsch „näher an Jupiter-Saturn“ gilt für Massenverhältnis und Lage, nicht für die Größe |
 
 **Rang (Prüfer):**
-1. **Jupiter-Saturn-artig, trägt noch:** innen μ₁ = 10⁻³ bei **4,4 a₀**, außen μ₂ = 3·10⁻⁴ bei **8,5 a₀** (Massenverhältnis 3,3 wie Jupiter/Saturn 3,34, Bahnverhältnis 1,93, Periodenverhältnis 2,69, Hill-Reserve 8,4 R_H); Riesen-e ≤ 0,05 (besser 0,03), Perihele **gegenüber** (ϖ₂ − ϖ₁ = 180°), Neigungen 0,3° und 0,9°. Ergebnis: **e₃,max = 0,014 (e_R = 0,03) bzw. 0,021 (e_R = 0,05)**, kalte Schwester e₄ ≤ 0,09 und i₄ ≤ 1,9°; der 10⁶-a-Lauf ist quasiperiodisch; Kern des Gürtels unberührt; Eisgürtel: 18 % der Körper bei 12–15 a₀ angeregt.
+1. **Jupiter-Saturn-artig, trägt noch:** innen μ₁ = 10⁻³ bei **4,4 a₀**, außen μ₂ = 3·10⁻⁴ bei **8,5 a₀** (Massenverhältnis 3,3 wie Jupiter/Saturn 3,34, Bahnverhältnis 1,93, Periodenverhältnis 2,69, Hill-Reserve 8,4 R_H); Riesen-e ≤ 0,05 (besser 0,03), Perihele **gegenüber** (ϖ₂ − ϖ₁ = 180°), Neigungen 0,3° und 0,9°. Ergebnis: **e₃,max = 0,014–0,019 (e_R = 0,03; 5.27) bzw. 0,021 (e_R = 0,05)**, kalte Schwester e₄ ≤ 0,072 und i₄ ≤ 2,0° (5.27); der 10⁶-a-Lauf ist quasiperiodisch; Kern des Gürtels unberührt; Eisgürtel: 18 % der Körper bei 12–15 a₀ angeregt.
 2. (d) Gasriese innen, Eisriese außen: 10⁻³/10⁻⁴ bei 4,7/9,0 (e_R ≲ 0,036, e₃ = 0,0165 bei e_R = 0,03); 3·10⁻³/10⁻⁴ bei 4,5/8,0 (4 Mio a regelmäßig).
 3. (e) leicht: 10⁻⁴/10⁻⁴ bei 5,4/8,0 (stabilste Lösung, nicht Jupiter-artig).
 4. (c) außen schwerer und (b) 10⁻³/10⁻³: nur mit weiterer Prüfung.
 
 **Was kippen könnte:** nur 1–3 Anfangswinkel je Anordnung (die kalte Schwester reagiert empfindlich; **nachgeholt in 5.27**, 20 Winkel, siehe dort); 10⁹ a bleibt Extrapolation; nicht gerechnet: Monde, Gezeiten, Schiefe, Gürtel über 10⁹ a; Säkulartheorie linear. Der Prüfer fand die Saturn-Umlaufzeit in seiner Sonnensystem-Gegenprobe 0,7 % daneben (Jupiter 0,04 %), Ursache ungeklärt (vermutlich Startwerte).
 
-**Urteil (Stufe B):** Die Anordnung **μ₁ = 10⁻³ bei 4,4 a₀, μ₂ = 3·10⁻⁴ bei 8,5 a₀, Riesen-e 0,03 mit gegenüberliegenden Perihelen** trägt in 4 Mio a und gibt dem Spieler sein Jupiter-Saturn-Bild (Masse 1,8·10²² und 5,3·10²¹ kg). **Meine Anordnung aus dem ersten Teil (4,5/8, μ ≤ 3·10⁻⁴) ist damit ersetzt:** 4,5/8 mit schwerem inneren Riesen wirft die kalte Schwester aus. Setzung als Probeeinstellung getroffen (13. Dezember 2026); der Test der kalten Schwester mit 20 Anfangswinkeln ist in **5.27** bestanden. Offen: Langzeitstabilität (10⁹ a), Eisgürtel bei 12–15 a₀.
+**Urteil (Stufe B):** Die Anordnung **μ₁ = 10⁻³ bei 4,4 a₀, μ₂ = 3·10⁻⁴ bei 8,5 a₀, Riesen-e 0,03 mit gegenüberliegenden Perihelen** trägt in 4 Mio a und gibt dem Spieler sein Jupiter-Saturn-Bild (Masse 1,77·10²² und 5,3·10²¹ kg). **Meine Anordnung aus dem ersten Teil (4,5/8, μ ≤ 3·10⁻⁴) ist damit ersetzt:** 4,5/8 mit schwerem inneren Riesen wirft die kalte Schwester aus. Setzung als Probeeinstellung getroffen (13. Dezember 2026); der Test der kalten Schwester mit 20 Anfangswinkeln ist in **5.27** bestanden. Offen: Langzeitstabilität (10⁹ a), Eisgürtel bei 12–15 a₀.
 
 ### 5.26 Reisekosten zu den Riesen in der Probeeinstellung (4,4 und 8,5 a₀) – 13. Dezember 2026
 
 **Frage (Spieler):** Was kosten Reisen zu den Riesen in der Probeeinstellung? **Eigene Rechnung, Stufe C, nicht blind geprüft;** Skript und Ausgabe `pruefung/r3/reisen-5.26/` (`reisen.py`, `reisen.out`).
 
-**Annahmen:** Hohmann-Übergang in der Ebene (Neigungen ≤ 1°, ohne Ebenenwechsel), kreisförmige Planetenbahnen; Start aus der Kreisbahn in 90 km Höhe (508 m/s, Flucht von dort 718 m/s); Ankunft durch Zünden im Periapsis bei 1,2 Radien der Riesen (kein Bremsen in der Luft) in eine gestreckte Ellipse mit Apoapsis bei 0,1 Hill-Radius (73 500 km beim inneren, 95 000 km beim äußeren Riesen); Massen 1,77·10²² und 5,3·10²¹ kg, Radius 1 350 km. **Gegenprobe:** derselbe Code gibt für die Erde nach Mars 2,946 und 2,650 km/s und 259 d (bekannt 2,94, 2,65, 259).
+**Annahmen:** Hohmann-Übergang in der Ebene (Neigungen ≤ 1°, ohne Ebenenwechsel), kreisförmige Planetenbahnen; Start aus der Kreisbahn in 90 km Höhe (508 m/s, Flucht von dort 718 m/s); Ankunft durch Zünden im Periapsis bei 1,2 Radien der Riesen (kein Bremsen in der Luft) in eine gestreckte Ellipse mit Apoapsis bei 0,1 Hill-Radius (73 500 km beim inneren, 95 000 km beim äußeren Riesen); Massen 1,77·10²² und 5,3·10²¹ kg, Radien 1 350 km (innen) und 900 km (außen, gleiche Dichte; Nachtrag A3). **Gegenprobe:** derselbe Code gibt für die Erde nach Mars 2,946 und 2,650 km/s und 259 d (bekannt 2,94, 2,65, 259).
 
 | Ziel | a₀ | Abflug | Einfang | Summe ab Bahn | Flug | Fenster (synodisch) |
 |---|---|---|---|---|---|---|
@@ -1465,12 +1466,12 @@ Statt **36–57** mal die Fluchtgeschwindigkeit sind es meist **1–6**; nur sel
 | Riese 1 (alt, 4,0) | 4,0 | 1,48 | 0,21 | 1,69 | 49 d | 29 d |
 | **Riese 1 (neu, 4,4)** | 4,4 | **1,56** | **0,20** | **1,76** | **56 d** | 28 d |
 | Riese 2 (alt, 7,5) | 7,5 | 1,90 | 0,15 | 2,05 | 110 d | 26 d |
-| **Riese 2 (neu, 8,5)** | 8,5 | **1,96** | **0,18** | **2,15** | **130 d** | 26 d |
+| **Riese 2 (neu, 8,5; R 900 km)** | 8,5 | **1,96** | **0,15** | **2,11** | **130 d** | 26 d |
 | Glutstein | 0,4 | 1,35 | 2,06 | 3,41 | 7 d | 8 d |
 
 **Befunde:**
-1. **Die Lagen ändern wenig:** Riese 1 kostet 0,07 km/s mehr (1,76 statt 1,69), Riese 2 0,10 mehr (2,15 statt 2,05); die Flugzeiten wachsen von 49 auf 56 d und von 110 auf 130 d. **Zum Mond kommen weiter 0,5–1,4 km/s (5.21):** ab Bahn **Riese 1 samt Mond ~2,3–3,2, Riese 2 ~2,6–3,5 km/s**, im Spielrahmen 3–4 km/s (spät 4–5). Die Angabe „2–3“ im Plan war zu niedrig (5.21 nannte 2,1–2,6 und 2,5–3,0).
-2. **Der leichtere äußere Riese** (5,3·10²¹ kg) hat Flucht 7,2 km/s und g ≈ 19 m/s² an den Wolken (R 1 350 km), der Einfang kostet 0,03 mehr, weil sein Hill-Radius kleiner ist (950 000 gegen 1,25 Mio km bei 7,5 a₀ mit 1,77·10²² kg).
+1. **Die Lagen ändern wenig:** Riese 1 kostet 0,07 km/s mehr (1,76 statt 1,69), Riese 2 0,06 mehr (2,11 statt 2,05); die Flugzeiten wachsen von 49 auf 56 d und von 110 auf 130 d. **Zum Mond kommen weiter 0,5–1,4 km/s (5.21):** ab Bahn **Riese 1 samt Mond ~2,3–3,2, Riese 2 ~2,6–3,5 km/s**, mit dem Ballonstart 3,4–4,7 km/s, also in der späten Stufe (4–5). Die Angabe „2–3“ im Plan war zu niedrig (5.21 nannte 2,1–2,6 und 2,5–3,0).
+2. **Der leichtere äußere Riese** (5,3·10²¹ kg, R 900 km) hat Flucht 8,9 km/s und g ≈ 44 m/s² an den Wolken; sein Einfang kostet 0,15 km/s (Hill-Radius 950 000 km). Die frühere Rechnung mit R 1 350 km (7,2 km/s, 19 m/s²) war falsch (Nachtrag A3).
 3. **Fenster zu den Riesen alle 26–28 d**, zu den Schwestern 35–40 d, zum Gürtel 33 d. Bei 56 und 130 d Flug ist der Zeitraffer nötig (Z1).
 4. **Glutstein bleibt Meisterziel (3,4 km/s)**, der Einfang in eine Ellipse ist dort das Teuerste (2,1 km/s).
 5. **Nicht gerechnet:** Exzentrizität der Riesen (0,03 verschiebt Abflug um ~±50 m/s), Ebenenwechsel (≤ 1°, ~0,1 km/s), Gravitationsschleudern (Hohmann ist nur die Obergrenze für einfache Reisen), die Kosten zu den Monden der Riesen (aus 5.21 übernommen), Gezeiten des Zentralkörpers, die Photonendruck-Bahnen.
@@ -1481,7 +1482,7 @@ Statt **36–57** mal die Fluchtgeschwindigkeit sind es meist **1–6**; nur sel
 
 **Frage:** Trägt die Probeeinstellung aus 5.25 über viele Anfangswinkel, besonders für die kalte Schwester, die im blinden Lauf die empfindlichste war? **Eigene Rechnung, Stufe C, nicht blind geprüft;** Skripte und Ausgaben `pruefung/r3/riesen-5.25/` (`planets3.c`, `run3.sh`, `auswertung3.py`, `auswertung3.out`, `out3/`).
 
-**Annahmen:** wie 5.25 (N-Körper, Democratic-Heliocentric, G = 100 ×), ohne Glutstein (3 % Masse, nur für den Schritt); Riesen 1,8·10²² kg bei 4,4 a₀ und 5,3·10²¹ kg bei 8,5 a₀, e 0,03 mit gegenüberliegenden Perihelen, Neigungen 0,3° und 0,9°; 20 Anfangswinkel je 4 Mio a (Schritt 0,04 Jahre-Einheit); Kontrolle: 10 Läufe bei 4,5/8,0 (im blinden Lauf 5.25 wurde die kalte Schwester dort in 2 von 3 Fällen ausgeworfen); Schrittweitenprobe 0,3 Mio a mit halbem Schritt.
+**Annahmen:** wie 5.25 (N-Körper, Democratic-Heliocentric, G = 100 ×), ohne Glutstein (3 % Masse, nur für den Schritt); Riesen 1,77·10²² kg bei 4,4 a₀ und 5,3·10²¹ kg bei 8,5 a₀, e 0,03 mit gegenüberliegenden Perihelen, Neigungen 0,3° und 0,9°; 20 Anfangswinkel je 4 Mio a (Schritt 0,04 Jahre-Einheit); Kontrolle: 10 Läufe bei 4,5/8,0 (im blinden Lauf 5.25 wurde die kalte Schwester dort in 2 von 3 Fällen ausgeworfen); Schrittweitenprobe 0,3 Mio a mit halbem Schritt.
 
 | | Probe 4,4/8,5 (20 Läufe) | Kontrolle 4,5/8,0 (10 Läufe) |
 |---|---|---|
@@ -1500,4 +1501,239 @@ Statt **36–57** mal die Fluchtgeschwindigkeit sind es meist **1–6**; nur sel
 2. **Die Kontrolle bestätigt den blinden Befund:** bei 4,5/8,0 wirft die kalte Schwester in 6 von 10 Läufen aus. Das Ergebnis ist also nicht Zufall der Anfangswinkel, sondern die Lage 4,5/8,0 selbst.
 3. **Meine Zahlen aus 5.25 und dem Plan waren zu knapp:** Ich hatte e der kalten Schwester ≤ 0,09 und i ≤ 1,9° angegeben. Über 20 Winkel liegt das Maximum bei e 0,072 und i 2,0°. Grünhafens e reicht bis 0,019 statt 0,014. Die Werte sind richtiggestellt.
 
-**Urteil (Stufe C):** Die Probeeinstellung 4,4 a₀ (1,8·10²² kg) und 8,5 a₀ (5,3·10²¹ kg), Riesen-e 0,03 mit gegenüberliegenden Perihelen, trägt über 20 Anfangswinkel für 4 Mio a. Die kalte Schwester ist damit nicht mehr offen, **über 1 Mrd a bleibt Extrapolation.**
+**Urteil (Stufe C):** Die Probeeinstellung 4,4 a₀ (1,77·10²² kg) und 8,5 a₀ (5,3·10²¹ kg), Riesen-e 0,03 mit gegenüberliegenden Perihelen, trägt über 20 Anfangswinkel für 4 Mio a. Die kalte Schwester ist damit nicht mehr offen, **über 1 Mrd a bleibt Extrapolation.**
+
+---
+
+## 6. Nachtrag: Durchsicht auf Fehler und Uneinigkeiten – 13. Dezember 2026
+
+Dieser Nachtrag hält fest, was eine Durchsicht der Karte am 13. Dezember 2026 an Fehlern und Uneinigkeiten gefunden hat. **Die bestätigten Korrekturen sind eingearbeitet** (Abschnitt E zeigt, wo); was offen blieb, steht als Fragen 75–82 in [plan.md](plan.md). Jede Zeile nennt die Stelle (Abschnitt und Zeile im Stand vor diesem Nachtrag), den Befund, die Nachrechnung und den Korrekturvorschlag. Zeilenangaben beziehen sich auf die Datei vor dem Anhängen dieses Abschnitts (1 503 Zeilen).
+
+**Übersicht nach Dringlichkeit**
+
+| # | Stelle | Kurz | Art | Auswirkung |
+|---|---|---|---|---|
+| A1 | 5.23 Annahmen (Z. 1 341), Folgen (Z. 1 344–1 348), A1 (Z. 125) | O₂-Inventar 5,2·10¹³ statt 1,26·10¹³ kg | Rechenfehler (Faktor 4,1) | O₂-Verlust, Kohlenstoff, Wasser, A1-Status |
+| A2 | M1 (Z. 141), P2 (Z. 150), 5.20 (Z. 1 222), 5.23 (Z. 1 348, 1 362) | „100–300 m hält 4–6 h“; 100 m gibt 7,9–8,0 h | innerer Widerspruch | Tag, Synchronbahn, Meerestiefe |
+| A3 | 5.25 (Z. 1 428, 1 442), 5.26 (Z. 1 458), F7 (Z. 121) | äußerer Riese bei R 1 350 km nur ~515 kg/m³ | Zahlenfehler | Dichte, g, v_esc, Einfangkosten |
+| A4 | 5.21 blind (Z. 1 285), weltenbau (Z. 93) | 3–5 bar Xe verlangt 187–200 K, nicht 205–255 K | innerer Widerspruch | Druck/Temperatur der kalten Schwester |
+| A5 | 5.16 (Z. 905 gegen Z. 963), P0 (Z. 147), P5 (Z. 153) | 30–85 ppm U+Th gegen 125–225 ppm | Zahlenfehler | Wärmequelle, P0/P1/P5 |
+| A6 | 5.24 (Z. 1 401, 1 411) | 10²⁰–10²¹ kg = 2–800 Grünhafen-Massen | Rechenfehler | nur Einordnung |
+| A7 | F7 (Z. 121) | Massenverhältnis 3,3, aber 1,8/0,53 = 3,4 | Rundung | kosmetisch |
+| A8 | A1 (Z. 125), L9 (Z. 137), 5.23 (Z. 1 345, 1 357), 5.24 (Z. 1 409) | mehrere Kohlenstoff-Bezüge ohne klare Trennung | Unstimmigkeit | A1/L9 |
+| B1 | Kopf (Z. 3), 2.2 (Z. 105), Rangliste (Z. 253) | „Stand 11. Dezember“ bei Inhalt bis 13. Dezember | veralteter Status | Orientierung |
+| B2 | Diagramm 2.1 (Z. 59–101), Text (Z. 103) | F7 und F10 als „open“, F7 ist B, F10 ist D; Pfeil F2→F4 | veralteter Status | Karte |
+| B3 | 5.22 (Z. 1 314, 1 335) | „F10 bleibt X“ gegen F10 = D | veralteter Status | F10 |
+| B4 | G0 (Z. 113), Z1 (Z. 168), 5.26 (Z. 1 472), weltenbau (Z. 102) | Δv-Rahmen 2–3 / 3–4 / 3,5–4,7 km/s | Unstimmigkeit | Spielrahmen |
+| B5 | G0 (Z. 113), G1 (Z. 114), 5.21 (Z. 1 277) | Bodenstart 2,5–3,3 gegen 2,2–2,4 (10 t) | Unstimmigkeit | Δv-Rahmen |
+| B6 | 5.21 (Z. 1 256–1 264) | Spalte „Ab Ballon gesamt“ nicht einheitlich | Unstimmigkeit | Reisekosten |
+| B7 | F6 (Z. 120), 5.19 (Z. 1 163) | XUV 5·10⁻⁴ gegen Grenze 4,3·10⁻⁴ | Unstimmigkeit | L1/F6 |
+| B8 | F7 (Z. 121), 5.25 (Z. 1 442) | Flucht 11–16 gegen 11–13,5 km/s | Unstimmigkeit | Riesen |
+| B9 | 5.16 (Z. 957) | „5 526 (ohne Meer)“ ist die Dichte mit Meer | Label | P0 |
+| B10 | F10 (Z. 124), 5.22 (Z. 1 332) | Kohlenstoff+Wasser 1,5 % gegen Wasser allein 1,5 % | Unstimmigkeit | F10/A1 |
+| B11 | 5.18 (Z. 1 088) | „~400×“ gegen ~600× | Zahlenfehler klein | 5.18 |
+| B12 | F7 (Z. 121), 5.25 (Z. 1 452), 5.27 (Z. 1 480) | 5.27 korrigiert e/i, F7/5.25-Urteil noch alt | veralteter Status | F7 |
+| C | — | geprüfte, aber konsistente Punkte | kein Fehler | — |
+| D | — | empfohlene Reihenfolge | — | — |
+
+---
+
+### A. Rechenfehler und echte Widersprüche
+
+#### A1. O₂-Inventar in 5.23 um Faktor 4,1 zu groß – und die Folgen
+
+**Stelle:** 5.23 Annahmen (Z. 1 341: „O₂ 1 % bei 10 bar = 5,2·10¹³ kg“); Befunde (Z. 1 344–1 348); A1 (Z. 125).
+
+**Befund:** In einer gut durchmischten 10-bar-Xenon-Luft ist die O₂-Säule nicht `p_O₂/g`, sondern `(p_O₂/g)·(M_O₂/M̄)` mit M̄ ≈ 131 g/mol:
+
+```
+m_O2 = (10⁴/9,81) · (32/131) = 249 kg/m²
+× A = 5,07·10¹⁰ m²  ⇒  1,26·10¹³ kg
+```
+
+5,2·10¹³ kg entsteht nur, wenn man O₂ so behandelt, als hätte es die Xenon-Skalenhöhe und die volle Säule. Der Fehler ist **Faktor 4,1**.
+
+**Nachrechnung der Folgen:**
+
+| Größe | 5.23 (falsch) | korrekt | passt zu |
+|---|---|---|---|
+| O₂-Verlust bei 0,7–1,3·10⁵ a | 12–24 kg/s | **3,1–5,7 kg/s** | 5.17 („3,2–5,5 kg/s O₂“) |
+| O₂ + CO₂ zusammen | – | **~6–10 kg/s** | L9 („~10 kg/s“) |
+| Kohlenstoff für 1 Mrd a (konstant 1 %) | 5,7–13,7 % des Silikats | **~1,5–3 %** | A1 („1,5–4,7 %“) |
+| Wasserzehrzeit W₀ | 0,1–1 Mrd a | **~0,4–1,7 Mrd a** | A1/L4 plausibler |
+
+Der in 5.23 gemeldete „Widerspruch in den Zahlen“ („O₂-Verlust größer als in L9“) ist ein **Artefakt dieses Rechenfehlers**. L9 (~10 kg/s) und 5.17 (3,2–5,5 kg/s) sind richtig; 5.23 ist der Ausreißer. Auch der blinde Prüfer (2–13 kg/s, Verweilzeit 1,3–9·10⁵ a) hat offenbar dieselbe 5,2·10¹³-kg-Annahme benutzt; seine „Bestätigung“ ist hier **nicht unabhängig**.
+
+**Korrekturvorschlag:** 5,2·10¹³ → **1,26·10¹³ kg**; daraus O₂-Verlust 3,1–5,7 kg/s, Karbonatbedarf ~1,5–3 % des Silikats (bzw. mit O₂-Geschichte A1s 5·10¹⁵–3,5·10¹⁶ kg C), Wasser- und Meeresschlüsse entspannen. Die Aussagen „A1 trägt nicht“, „5,7–13,7 %“ und „Meer in 0–250 Mio a trocken“ sind in dieser Schärfe nicht haltbar.
+
+#### A2. „100–300 m hält den 4–6-h-Tag“ – 100 m ergibt 7,9–8,0 h
+
+**Stelle:** M1 (Z. 141), P2 (Z. 150), 5.20 blind (Z. 1 222), 5.23 (Z. 1 348, 1 362).
+
+**Befund:** Die Karte benutzt selbst `Tag = 2 × Beckenperiode` mit den Eigenperioden aus 5.20. Nachgerechnet:
+
+| Mittlere Tiefe | Tag |
+|---|---|
+| 300 m | 4,6 h |
+| 200 m | 5,6 h |
+| 100 m | 7,9–8,0 h |
+| 30 m | 14,5 h |
+
+**4–6 h entspricht ~150–300 m**, nicht 100–300 m. M1 sagt aber „100–300 m“, und P2 nennt im selben Satz „7,9 h bei 100 m“. **Korrektur:** M1 auf „~200–300 m“ verengen (oder P2 auf „4–8 h“ erweitern); dann passt auch F7 (Synchronbahn 590–780 km) wieder. Der Tag hängt über 5.23 zusätzlich am Wasser (siehe A1).
+
+
+#### A3. Äußerer Riese: R 1 350 km ergibt ~515 kg/m³, nicht „1 600–3 000“
+
+**Stelle:** 5.25 (Z. 1 428: „R 1 200–1 500 km passt zu ~1 600–3 000 kg/m³“; Z. 1 442 blind), 5.26 Annahmen (Z. 1 458: „Massen 1,77·10²² und 5,3·10²¹ kg, Radius 1 350 km“), F7 (Z. 121).
+
+**Rechnung** (ρ = M/(4/3·πR³), G = 100 × real):
+
+| Masse | R | Dichte | g | v_esc |
+|---|---|---|---|---|
+| 1,77·10²² kg (innen) | 1 350 km | 1 718 kg/m³ | 64,8 m/s² | 13,2 km/s |
+| **5,3·10²¹ kg (außen)** | **1 350 km** | **514 kg/m³** | **19,4 m/s²** | **7,2 km/s** |
+| 5,3·10²¹ kg | 1 200 km | 732 kg/m³ | 24,6 m/s² | 7,7 km/s |
+| 5,3·10²¹ kg | 900 km | 1 736 kg/m³ | 43,7 m/s² | 8,9 km/s |
+
+Der Satz in 5.25 stimmt nur für den **inneren** Riesen (dort R ≈ 1 120–1 350 km für 1 600–3 000 kg/m³). Für den **äußeren** ergibt R = 1 350 km nur ~515 kg/m³ – leichter als Saturn (687) und unvereinbar mit „H₂/He-Hülle ≲ 1–3 %“. Für 1 600–3 000 kg/m³ müsste der äußere R ≈ **670–840 km** haben, für einen plausiblen Mini-Neptun R ≈ **900–1 000 km**. **Korrektur:** Satz in 5.25 auf den inneren Riesen beziehen, äußeren R anpassen und 5.26 (g ≈ 19, v_esc 7,2, Einfang 0,18 km/s) neu rechnen.
+
+#### A4. Kalte Schwester: 3–5 bar Xenon passen nicht zu 205–255 K
+
+**Stelle:** 5.21 blind (Z. 1 285), weltenbau (Z. 93).
+
+**Rechnung** (Clausius-Clapeyron wie 5.21, Tb 165 K, ΔH 12,6 kJ/mol):
+
+| p_sat | T |
+|---|---|
+| 2 bar | 178,5 K |
+| 3 bar | 187,4 K |
+| 5 bar | 200,0 K |
+| 10 bar | 220,1 K |
+
+Bei 205 K ist p_sat ≈ **6 bar**. „Typisch 3–5 bar“ verlangt eine Kältefalle bei **~187–200 K**. **Korrektur:** Kältefalle auf 190–200 K setzen oder den Druck auf ~6 bar anheben; die Temperaturspanne „205–255 K“ und den Druck getrennt prüfen.
+
+#### A5. U+Th in 5.16: 30–85 ppm gegen 125–225 ppm
+
+**Stelle:** 5.16 (Z. 905) gegen 5.16 blind (Z. 963), P0 (Z. 147), P5 (Z. 153).
+
+**Befund:** P0/P5 und das blinde Urteil benutzen 25–45 ppm U, Th/U ≈ 4 → 100–180 ppm Th → **125–225 ppm U+Th**. Die Zeile „30–85 ppm U+Th“ ist um Faktor 2–3 zu niedrig (vermutlich „U“ statt „U+Th“ oder eine alte Schätzung). **Korrektur:** auf 25–45 ppm U bzw. 125–225 ppm U+Th vereinheitlichen.
+
+#### A6. 5.24: „10²⁰–10²¹ kg = 2–800 Grünhafen-Massen“
+
+**Stelle:** 5.24 (Z. 1 401, 1 411). Mit M_Grünhafen = 5,93·10¹⁸ kg ist 10²⁰ kg = **17** und 10²¹ kg = **169** Grünhafen-Massen. „2–800“ gehört zum vollen Bereich 2·10¹⁹–5·10²¹ (3,4–843). **Korrektur:** „~17–170“.
+
+#### A7. Massenverhältnis 3,3 gegen 3,4
+
+**Stelle:** F7 (Z. 121). 1,8·10²²/5,3·10²¹ = **3,40**; mit 1,77·10²² (5.26) = 3,34. **Korrektur:** 1,77·10²² schreiben oder „3,3–3,4“.
+
+#### A8. A1: mehrere Kohlenstoff-Bezüge ohne klare Trennung
+
+**Stelle:** A1 (Z. 125), L9 (Z. 137), 5.23 (Z. 1 345, 1 357), 5.24 (Z. 1 409).
+
+**Befund:** In A1 stehen „1,5–4,7 % des Silikats“ (konstant 1 % O₂), „Karbonat 14–30 %“ (hoher Verlust), „mindestens 1 Gew.-% (2,7·10¹⁶ kg)“ und „Bedarf 5·10¹⁵–3,5·10¹⁶ kg“ (O₂-Geschichte) nebeneinander; 5.23 nennt „5,7–13,7 %“. Mit dem korrigierten O₂-Inventar (A1) ist der konstante 1-%-Fall **~1,5–3 %** des Silikats; die 5,7–13,7 % sind um ~2–4× zu hoch. **Korrektur:** die drei Szenarien (konstant 1 %, O₂-Geschichte, hoher Verlust) explizit trennen und die 5.23-Zahlen an A1 anpassen.
+
+
+---
+
+### B. Status- und Querverweis-Inkonsistenzen (im aktuellen Dokument)
+
+#### B1. Kopfzeilen auf dem Stand vom 11., Inhalt bis 13. Dezember
+Z. 3 „Stand: 11. Dezember 2026“ (im selben Satz „am 12. Dezember“), Z. 105 „Stand 11. Dezember 2026 … 5.19“, Z. 253 „Neu geordnet am 11. Dezember 2026“; die Datei enthält 5.26/5.27 vom 13. Dezember und F7 „Probeeinstellung … 13. Dezember 2026“. **Korrektur:** Kopf auf 13. Dezember ziehen (5.26, 5.27).
+
+#### B2. Diagramm 2.1 und Text danach nicht auf 2.2/5.25/5.27 nachgezogen
+Z. 67 `F7 … :::open`, Z. 73 `F10 … :::open`, Z. 103 „Offen bleiben vor allem das System selbst (F7), die Ankunft des Xenons (F10)“. Im Knoten 2.2 ist F7 = **B** (Z. 121) und F10 = **D** (Z. 124). Außerdem zeigt Z. 65 `F2 --> F4` (Grünhafen → Leuchtkörper), sachlich verkehrt. **Korrektur:** F7/F10 aus „open“ nehmen, Satz anpassen, Pfeilrichtung prüfen.
+
+#### B3. 5.22 sagt „F10 bleibt X“, F10 ist D
+Z. 1 314/1 335 „F10 bleibt X und wird zur Setzungsfrage“; F10 (Z. 124) ist seit 12. Dezember **D** (natives Xenon). **Korrektur:** 5.22 als überholt markieren oder den F10-Verweis aktualisieren.
+
+#### B4. G0-Δv-Rahmen gegen 5.26 und weltenbau
+G0 (Z. 113): 3–4 km/s für „die Riesen samt Mond“, spät 4–5 für Glutstein/ferne Ziele. 5.26 (Z. 1 472): Riese 1 samt Mond 2,3–3,2, Riese 2 2,6–3,5 ab Bahn; plus Ballonaufstieg 1,1–1,2 ⇒ **3,7–4,7**. weltenbau (Z. 102): „2–3 km/s“. **Korrektur:** den äußeren Riesen samt Mond in die späte Stufe (4–5) verschieben oder den Ballonaufstieg ausdrücklich zum Rahmen addieren; weltenbau auf 2,3–3,5 korrigieren.
+
+#### B5. Bodenstart 2,5–3,3 gegen 2,2–2,4 (10 t)
+G0 (Z. 113), G1 (Z. 114) nennen 2,5–3,3; 5.21 blind (Z. 1 277) für 10 t 2,2–2,4. **Korrektur:** „2,2–3,3 km/s“.
+
+#### B6. 5.21: Spalte „Ab Ballon gesamt“ nicht einheitlich
+Z. 1 256–1 264. Für Glutstein passt sie zu Abflug+Einfang+Ballon (≈ 4,4), für die Schwestern/Gürtel eher ohne Ballon, für die Riesen zu keinem (Riese 1: 1,41+0,2+1,1 ≈ 2,7 gegen 2,3; 5.26: 1,76 ab Bahn ⇒ 2,9 ab Ballon). **Korrektur:** Spalte definieren und mit 5.26 abgleichen.
+
+#### B7. F6/5.19: XUV 5·10⁻⁴ gegen 4,3·10⁻⁴
+F6 (Z. 120), 5.19 (Z. 1 163): gewählt ≲ 5·10⁻⁴, als Grenze der Wärmeleitung aber 4,3·10⁻⁴. **Korrektur:** auf ≲ 4·10⁻⁴ senken oder den Satz entschärfen.
+
+#### B8. F7: Flucht 11–16 gegen 11–13,5 km/s
+F7 (Z. 121) gegen 5.25 blind (Z. 1 442) für μ = 10⁻³. Bei R 1 200–1 500 km sind es 12,5–14,1 km/s; 16 verlangt R ≈ 1 000 km. **Korrektur:** „11–14 km/s“.
+
+#### B9. 5.16: „5 526 (ohne Meer)“ ist die Dichte mit Meer
+Z. 957. 5 526 kg/m³ ist die Gesamtdichte; ohne Meer ~5 850 (so sagt es die rechte Spalte selbst). **Korrektur:** „5 526 (mit Meer) / 5 850 (ohne Meer)“.
+
+#### B10. F10: Kohlenstoff+Wasser 1,5 % gegen Wasser allein 1,5 %
+F10 (Z. 124): „Kohlenstoff und Wasser (1,5 % der Planetenmasse)“; 5.22 (Z. 1 332): Wasser allein 9·10¹⁶ kg = 1,5 %. **Korrektur:** in F10 „Wasser“ präzisieren oder 1,5 % auf Wasser plus die ≥ 1 Gew.-% C aufteilen.
+
+#### B11. 5.18: „~400×“ gegen ~600×
+Z. 1 088. Mit 0,004 W/m², 300 Mio a und 3,2·10²¹ J Bindungsenergie sind es ~600×. **Korrektur:** „~600×“ (die übrigen Zahlen der Zeile stimmen).
+
+#### B12. 5.27 korrigiert e/i, F7 und 5.25-Urteil sind noch alt
+5.27 (Z. 1 480 ff.) sagt: kalte Schwester e ≤ 0,072, i ≤ 2,0°, Grünhafen e bis 0,019; „die Werte sind richtiggestellt“. F7 (Z. 121) nennt aber weiter e ≤ 0,014 und kalte Schwester e ≤ 0,09 / i ≤ 1,9°; 5.25-Urteil (Z. 1 452) nennt e₃,max = 0,014. **Korrektur:** F7 und 5.25-Urteil auf 0,019 / 0,072 / 2,0° nachziehen (5.27 ist Stufe C, nicht blind).
+
+
+---
+
+### C. Geprüft und bewusst nicht als Fehler gelistet
+
+- **5.20-Hill-Radien 157 R / 206 R:** korrekt, weil der Leuchtkörper in den drei Fällen 1,5 / 2,96 / 5,3 Erdmassen hat; mit μ = 3,35·10⁻⁷ und a = 1,65 bzw. 3,3·10⁹ m kommen 9 970 km (157 R) und 13 090 km (206 R); für 7 km/s / 2,96 Erdmassen 11 600 km (183 R).
+- **5.21 „Hauttemperatur 222 K bei Albedo 0,5“:** korrekt als Skin-Temperatur einer Grau-Atmosphäre (T_skin = T_eff/2^¼; T_eff = 264 K).
+- **5.21-Tabelle T_eq (287 / 345 / 210 / 180 / 145 / 105 K):** mit A = 0,3 und S = L/(4πa²) nachgerechnet, stimmig.
+- **5.26 Hohmann-Δv, Flugzeiten, synodische Fenster:** stichprobenartig konsistent (heiße 0,81 / 10 d / 35 d; kalte 1,16 / 22 / 40; Gürtel 2,18 / 30 / 33; Riese 1 1,76 / 56 / 28; Riese 2 2,11 / 130 / 26; Glutstein 3,41 / 7 / 8), inkl. Erd-Mars-Gegenprobe.
+- **2,96 Erdmassen / 7 km/s / 25 d / a = 2,41·10⁹ m / L = 1,6·10²³ W / R ≈ 15 700 km / 0,75° / 0,3 % Ruheenergie je Mrd a:** konsistent.
+- **Synchronbahn 687 km bei 5 h und 590–780 km bei 4–6 h:** korrekt (a ∝ T^{2/3}).
+- **5.18-Budget 55 g/s und 0,06–23 Mio a:** korrekt.
+- **5.26 „Riese 1 samt Mond 2,3–3,2 / Riese 2 2,6–3,5“:** die Addition stimmt; das Problem ist nur die Einordnung in G0 (B4).
+
+---
+
+### D. Empfohlene Reihenfolge der Korrektur
+
+1. **A1 (O₂-Inventar in 5.23)** – der einzige Fund, der den „A1 steht / steht nicht“-Status wirklich umdreht; danach A8.
+2. **A2 (M1/P2-Tiefe)** und die Synchronbahn in F7.
+3. **A3 (Riesen außen: R/Dichte)** und 5.26-Einfang.
+4. **A4 (kalte Schwester: 3–5 bar ↔ 190–200 K).**
+5. **A5 (U+Th in 5.16).**
+6. **B1/B2/B12 (Status und 5.27-Nachzug in F7).**
+7. **B4–B11, A6, A7** (Rahmen, Tabellen, Labels).
+
+**Hinweis:** Dieser Nachtrag ist eine Durchsicht, keine Änderung. Die Fundstellen oben bleiben unverändert; die Korrekturen werden erst nach Freigabe in den Text eingearbeitet. 5.27 (nach der ersten Durchsicht entstanden) ist bereits berücksichtigt (B12).
+
+---
+
+### E. Einarbeitung (13. Dezember 2026)
+
+Was die Nachrechnung bestätigt hat, ist in den Text eingearbeitet; was nur teilweise oder gar nicht hält, ist als Frage gestellt (Plan, Fragen 75–82) und in der Rangliste (Rang 1, 4, 5, 9, 11) vermerkt.
+
+| # | Stand | Wo eingearbeitet bzw. offene Frage |
+|---|---|---|
+| A1 | eingearbeitet, Rest Frage 75 | 5.23 (Annahmen, Befunde 1–4, Urteil, „Was daraus folgt“), A1-Zeile, Rang 4. Inventar 1,26·10¹³ kg; die Verweilzeit 0,7–1,3·10⁵ a aus L9 passt zu diesem Inventar (Gegenprobe) |
+| A2 | eingearbeitet (Beckenskala), Faktor offen: Frage 79 | M1, P2, A1-Zeile, Meer (5.20, 5.23, weltenbau 5, Plan): 180–400 m statt 100–300 m; daraus Meer 2,7·10¹⁵–1,4·10¹⁶ kg und 30–260 Mio a |
+| A3 | eingearbeitet, Radius: Frage 77 | F7, 5.21-Tabelle, 5.25, 5.26 (Riese 2: R 900 km, Einfang 0,15 km/s, Flucht 8,9 km/s, 44 m/s²), weltenbau 5 |
+| A4 | Siedepunkt 220 K eingearbeitet; Widerspruch Frage 76 | 5.21-Tabelle, weltenbau 5 (kalte Schwester) |
+| A5 | eingearbeitet, Wärmefenster Frage 82 | 5.16 (U+Th 125–225 ppm, zwei Stellen), Rang 9 |
+| A6 | eingearbeitet | 5.24, zwei Stellen: ~17–170 Grünhafen-Massen |
+| A7 | eingearbeitet | überall 1,77·10²² kg, Massenverhältnis 3,3 |
+| A8 | eingearbeitet | 5.23 und A1 mit getrennten Szenarien (konstant 1 %: 1,2–3,3 %; O₂-Geschichte offen, Frage 75) |
+| B1 | eingearbeitet | Kopf, 2.1, 2.2, Rangliste |
+| B2 | eingearbeitet, Pfeil Frage 81 | Diagramm (F7, F10 auf „gesetzt“; F6 auf 4·10⁻⁴), Text 2.1 |
+| B3 | eingearbeitet | 5.22 zu F10 (war X, seit 12. Dezember D) |
+| B4 | eingearbeitet | G0, weltenbau 5, 5.26 (Riesen samt Mond 3,4–4,7 vom Ballon aus, späte Stufe) |
+| B5 | eingearbeitet | G0, weltenbau 5, Plan (Bodenstart 2,2–3,3 km/s) |
+| B6 | Frage 80 | 5.21, Spalte „Ab Ballon gesamt“ |
+| B7 | eingearbeitet | F6, Diagramm, weltenbau 2, 5.19: XUV ≲ 4·10⁻⁴ W/m² |
+| B8 | eingearbeitet | F7, 5.21-Tabelle, weltenbau 5: Flucht innen 13, außen 9 km/s |
+| B9 | eingearbeitet | 5.16: 5 526 mit Meer, 5 850 ohne |
+| B10 | eingearbeitet | F10: Kohlenstoff ≥ 1 Gew.-% der Schale, Wasser 1,5 % |
+| B11 | Frage 78 | 5.18: ~150× (πR²) oder ~600× (4πR²) statt ~400×; die Verlustzeit neu |
+| B12 | eingearbeitet | F7, 5.25 (e₃ 0,014–0,019; e₄ ≤ 0,072; i₄ ≤ 2,0°) |
+| C | unverändert | – |
+
+**Nachprüfung der Durchsicht selbst.** Beim Gegenrechnen waren drei Angaben im Nachtrag falsch; sie sind hier richtiggestellt:
+1. **A3:** Für 1 600–3 000 kg/m³ bei 5,3·10²¹ kg ergibt sich R = 750–925 km, nicht 670–840 km.
+2. **A1 (Wasser):** Die Wasserdauer W₀ = 9·10¹⁶ kg reicht bei 3,1–5,7 kg/s O₂ und 0,28–0,56 kg Wasser je kg O₂ rund **0,9–3,3 Mrd a**, nicht 0,4–1,7 Mrd a.
+3. **B11:** Der Nachtrag rechnet mit 4πR². Für die mittlere Absorption eines Planeten ist πR² die passende Fläche; das ergibt rund 150×, nicht 600×. Welche Fläche gilt, ist Frage 78.
+
+Außerdem zeigt die Nachrechnung: Die blinde Prüfung 5.23 benutzt dasselbe falsche O₂-Inventar (Rate × Verweilzeit ergibt 5,2–5,4·10¹³ kg). Ihre Bestätigung zu L9 war deshalb nicht unabhängig. Die Karbonat-Zahl „14–30 %“ aus 5.23 lässt sich mit den Angaben nicht reproduzieren (eigene Rechnung: 1,2–1,8 % pro Gyr bei 10⁸ kg O₂/a).

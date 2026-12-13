@@ -7,8 +7,8 @@ Guertel 2,6           2.60      1077       1106    2183      30       33  1413/1
 Riese 1 ALT 4,0       4.00      1481        212    1693      49       29  1855/1287  668400 km  13.2 km/s, g 65 m/s2
 Riese 1 NEU 4,4       4.40      1557        201    1759      56       28  1936/1306  735240 km  13.2 km/s, g 65 m/s2
 Riese 1 4,5           4.50      1575        199    1774      57       28  1955/1310  751950 km  13.2 km/s, g 65 m/s2
-Riese 2 ALT 7,5       7.50      1901        149    2050     110       26  2299/1316  1253251 km  13.2 km/s, g 65 m/s2
-Riese 2 NEU 8,5       8.50      1963        182    2146     130       26  2364/1300  950232 km  7.2 km/s, g 19 m/s2
+Riese 2 ALT 7,5 (R 1350)  7.50      1901        149    2050     110       26  2299/1316  1253251 km  13.2 km/s, g 65 m/s2
+Riese 2 NEU 8,5 (R 900 km)  8.50      1963        149    2113     130       26  2364/1300  950232 km  8.9 km/s, g 44 m/s2
 
 Einfang in 0,1 Hill-Radius, danach bis zu den Monden/Ringen: zusaetzlich 0,1-1,4 km/s je nach Mond (Weltkarte 5.21: 0,5-1,4 zum Mond)
 Mit Oberth-Zuendung im Periapsis 1,2 R; ohne Bremsen in der Luft (Eintritt waere v_inf,Ankunft + Flucht).

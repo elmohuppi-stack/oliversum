@@ -18,7 +18,7 @@ def capture(vinf, GM, rp, hill, frac=0.1):
 ziele = [("Glutstein", 0.4, 0.03*5.93e18, 30e3, None), ("heisse Schwester", 0.7, 5.93e18, 63.5e3, None), ("kalte Schwester", 1.9, 5.93e18, 63.5e3, None),
          ("Guertel 2,6", 2.6, None, None, None),
          ("Riese 1 ALT 4,0", 4.0, 1.77e22, 1.35e6, 1.2), ("Riese 1 NEU 4,4", 4.4, 1.77e22, 1.35e6, 1.2), ("Riese 1 4,5", 4.5, 1.77e22, 1.35e6, 1.2),
-         ("Riese 2 ALT 7,5", 7.5, 1.77e22, 1.35e6, 1.2), ("Riese 2 NEU 8,5", 8.5, 5.3e21, 1.35e6, 1.2)]
+         ("Riese 2 ALT 7,5 (R 1350)", 7.5, 1.77e22, 1.35e6, 1.2), ("Riese 2 NEU 8,5 (R 900 km)", 8.5, 5.3e21, 0.9e6, 1.2)]
 print(f"{'Ziel':20s} {'a':>5s} {'dv Abflug':>9s} {'dv Einfang':>10s} {'Summe':>7s} {'Flug d':>7s} {'synod d':>8s}  v_inf Abflug/Ankunft  Hill-Radius  Flucht Riese")
 for n, a, M, R, f in ziele:
     dv1, dv2, T = hohmann(a0, a*a0)
