@@ -1,0 +1,8 @@
+./nbody belt/d2_L1.in belt/d2_L1 2> belt/d2_L1.err
+./nbody belt/a_L2.in belt/a_L2 2> belt/a_L2.err
+./nbody belt/e_L1.in belt/e_L1 2> belt/e_L1.err
+./nbody belt/d1_L1.in belt/d1_L1 2> belt/d1_L1.err
+./nbody belt/long_a_L1.in belt/long_a_L1 2> belt/long_a_L1.err
+./nbody belt/long_d2_L1.in belt/long_d2_L1 2> belt/long_d2_L1.err
+./nbody belt/long_b1_L1.in belt/long_b1_L1 2> belt/long_b1_L1.err
+./nbody belt/long_a_L2.in belt/long_a_L2 2> belt/long_a_L2.err

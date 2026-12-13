@@ -1,0 +1,10 @@
+./nbody exp/F_a_best_e0.03_pi.in exp/F_a_best_e0.03_pi 2> exp/F_a_best_e0.03_pi.err
+./nbody exp/F_a_best_e0.03_0.in exp/F_a_best_e0.03_0 2> exp/F_a_best_e0.03_0.err
+./nbody exp/F_b1_best_e0.03_pi.in exp/F_b1_best_e0.03_pi 2> exp/F_b1_best_e0.03_pi.err
+./nbody exp/F_b2_best_e0.03_pi.in exp/F_b2_best_e0.03_pi 2> exp/F_b2_best_e0.03_pi.err
+./nbody exp/F_c_best_e0.03_pi.in exp/F_c_best_e0.03_pi 2> exp/F_c_best_e0.03_pi.err
+./nbody exp/F_d1_best_e0.03_pi.in exp/F_d1_best_e0.03_pi 2> exp/F_d1_best_e0.03_pi.err
+./nbody exp/F_d2_best_e0.03_pi.in exp/F_d2_best_e0.03_pi 2> exp/F_d2_best_e0.03_pi.err
+./nbody exp/F_d2_best_e0.03_0.in exp/F_d2_best_e0.03_0 2> exp/F_d2_best_e0.03_0.err
+./nbody exp/F_e_best_e0.03_pi.in exp/F_e_best_e0.03_pi 2> exp/F_e_best_e0.03_pi.err
+./nbody exp/F_e_best_e0.03_0.in exp/F_e_best_e0.03_0 2> exp/F_e_best_e0.03_0.err

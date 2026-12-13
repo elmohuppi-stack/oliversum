@@ -1,0 +1,14 @@
+./nbody exp/H_a50_e0.05_pi.in exp/H_a50_e0.05_pi 2> exp/H_a50_e0.05_pi.err
+./nbody exp/H_d2_e0.05_pi.in exp/H_d2_e0.05_pi 2> exp/H_d2_e0.05_pi.err
+./nbody exp/N1_a_e0.03_pi.in exp/N1_a_e0.03_pi 2> exp/N1_a_e0.03_pi.err
+./nbody exp/N1_a_e0.05_pi.in exp/N1_a_e0.05_pi 2> exp/N1_a_e0.05_pi.err
+./nbody exp/N1_a_e0.03_0.in exp/N1_a_e0.03_0 2> exp/N1_a_e0.03_0.err
+./nbody exp/N2_d2_e0.03_pi.in exp/N2_d2_e0.03_pi 2> exp/N2_d2_e0.03_pi.err
+./nbody exp/N2_d2_e0.05_pi.in exp/N2_d2_e0.05_pi 2> exp/N2_d2_e0.05_pi.err
+./nbody exp/N3_d1_e0.03_pi.in exp/N3_d1_e0.03_pi 2> exp/N3_d1_e0.03_pi.err
+./nbody exp/N3_d1_e0.05_pi.in exp/N3_d1_e0.05_pi 2> exp/N3_d1_e0.05_pi.err
+./nbody belt/N_N1.in belt/N_N1 2> belt/N_N1.err
+./nbody belt/N_N2.in belt/N_N2 2> belt/N_N2.err
+./nbody belt/N_N3.in belt/N_N3 2> belt/N_N3.err
+./nbody exp/G_N1_long.in exp/G_N1_long 2> exp/G_N1_long.err
+./nbody belt/NL_N1.in belt/NL_N1 2> belt/NL_N1.err

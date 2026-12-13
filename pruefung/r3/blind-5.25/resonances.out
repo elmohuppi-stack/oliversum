@@ -1,0 +1,162 @@
+== a L1 a1=4.5 a2=8.0 mu=(0.001,0.0003); P/P0 giants: 9.55 22.63; giant ratio P2/P1=2.370
+  G2:G1 nahe Resonanzen (p:q, Ordnung, rel. Abst.): [('12:5', 7, '0.0123'), ('7:3', 4, '0.0159')]
+  Delta/R_H,mutual = 7.4  (Hill-stabil > 3.46); Wisdom-Chaoszone 1.3 mu^(2/7): G1: 0.181 a1 (innen bis 3.69, aussen bis 5.31); G2: 0.128
+   Glut-G1: P ratio 37.734; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Glut-G2: P ratio 89.443; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Heiss-G1: P ratio 16.299; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Heiss-G2: P ratio 38.636; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Gruen-G1: P ratio 9.546; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Gruen-G2: P ratio 22.627; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Kalt-G1: P ratio 3.645; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): [('4:1', 3, 'd=0.089', 'w=1.6e-03'), ('7:2', 5, 'd=0.041', 'w=8.6e-05')]
+   Kalt-G2: P ratio 8.640; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+== b1 L1 a1=4.5 a2=8.0 mu=(0.001,0.001); P/P0 giants: 9.55 22.63; giant ratio P2/P1=2.370
+  G2:G1 nahe Resonanzen (p:q, Ordnung, rel. Abst.): [('12:5', 7, '0.0123'), ('7:3', 4, '0.0159')]
+  Delta/R_H,mutual = 6.4  (Hill-stabil > 3.46); Wisdom-Chaoszone 1.3 mu^(2/7): G1: 0.181 a1 (innen bis 3.69, aussen bis 5.31); G2: 0.181
+   Glut-G1: P ratio 37.734; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Glut-G2: P ratio 89.443; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Heiss-G1: P ratio 16.299; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Heiss-G2: P ratio 38.636; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Gruen-G1: P ratio 9.546; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Gruen-G2: P ratio 22.627; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Kalt-G1: P ratio 3.645; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): [('4:1', 3, 'd=0.089', 'w=1.6e-03'), ('7:2', 5, 'd=0.041', 'w=8.6e-05')]
+   Kalt-G2: P ratio 8.640; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+== b2 L1 a1=4.5 a2=8.0 mu=(0.003,0.003); P/P0 giants: 9.55 22.63; giant ratio P2/P1=2.370
+  G2:G1 nahe Resonanzen (p:q, Ordnung, rel. Abst.): [('12:5', 7, '0.0123'), ('7:3', 4, '0.0159')]
+  Delta/R_H,mutual = 4.4  (Hill-stabil > 3.46); Wisdom-Chaoszone 1.3 mu^(2/7): G1: 0.247 a1 (innen bis 3.39, aussen bis 5.61); G2: 0.247
+   Glut-G1: P ratio 37.734; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Glut-G2: P ratio 89.443; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Heiss-G1: P ratio 16.299; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Heiss-G2: P ratio 38.636; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Gruen-G1: P ratio 9.546; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Gruen-G2: P ratio 22.627; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Kalt-G1: P ratio 3.645; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): [('4:1', 3, 'd=0.089', 'w=2.8e-03'), ('7:2', 5, 'd=0.041', 'w=1.5e-04')]
+   Kalt-G2: P ratio 8.640; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+== c L1 a1=4.5 a2=8.0 mu=(0.0003,0.001); P/P0 giants: 9.55 22.63; giant ratio P2/P1=2.370
+  G2:G1 nahe Resonanzen (p:q, Ordnung, rel. Abst.): [('12:5', 7, '0.0123'), ('7:3', 4, '0.0159')]
+  Delta/R_H,mutual = 7.4  (Hill-stabil > 3.46); Wisdom-Chaoszone 1.3 mu^(2/7): G1: 0.128 a1 (innen bis 3.92, aussen bis 5.08); G2: 0.181
+   Glut-G1: P ratio 37.734; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Glut-G2: P ratio 89.443; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Heiss-G1: P ratio 16.299; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Heiss-G2: P ratio 38.636; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Gruen-G1: P ratio 9.546; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Gruen-G2: P ratio 22.627; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Kalt-G1: P ratio 3.645; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): [('4:1', 3, 'd=0.089', 'w=8.9e-04'), ('7:2', 5, 'd=0.041', 'w=4.7e-05')]
+   Kalt-G2: P ratio 8.640; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+== d1 L1 a1=4.5 a2=8.0 mu=(0.001,0.0001); P/P0 giants: 9.55 22.63; giant ratio P2/P1=2.370
+  G2:G1 nahe Resonanzen (p:q, Ordnung, rel. Abst.): [('12:5', 7, '0.0123'), ('7:3', 4, '0.0159')]
+  Delta/R_H,mutual = 7.8  (Hill-stabil > 3.46); Wisdom-Chaoszone 1.3 mu^(2/7): G1: 0.181 a1 (innen bis 3.69, aussen bis 5.31); G2: 0.094
+   Glut-G1: P ratio 37.734; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Glut-G2: P ratio 89.443; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Heiss-G1: P ratio 16.299; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Heiss-G2: P ratio 38.636; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Gruen-G1: P ratio 9.546; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Gruen-G2: P ratio 22.627; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Kalt-G1: P ratio 3.645; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): [('4:1', 3, 'd=0.089', 'w=1.6e-03'), ('7:2', 5, 'd=0.041', 'w=8.6e-05')]
+   Kalt-G2: P ratio 8.640; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+== d2 L1 a1=4.5 a2=8.0 mu=(0.003,0.0001); P/P0 giants: 9.55 22.63; giant ratio P2/P1=2.370
+  G2:G1 nahe Resonanzen (p:q, Ordnung, rel. Abst.): [('12:5', 7, '0.0123'), ('7:3', 4, '0.0159')]
+  Delta/R_H,mutual = 5.5  (Hill-stabil > 3.46); Wisdom-Chaoszone 1.3 mu^(2/7): G1: 0.247 a1 (innen bis 3.39, aussen bis 5.61); G2: 0.094
+   Glut-G1: P ratio 37.734; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Glut-G2: P ratio 89.443; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Heiss-G1: P ratio 16.299; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Heiss-G2: P ratio 38.636; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Gruen-G1: P ratio 9.546; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Gruen-G2: P ratio 22.627; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Kalt-G1: P ratio 3.645; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): [('4:1', 3, 'd=0.089', 'w=2.8e-03'), ('7:2', 5, 'd=0.041', 'w=1.5e-04')]
+   Kalt-G2: P ratio 8.640; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+== e L1 a1=4.5 a2=8.0 mu=(0.0001,0.0001); P/P0 giants: 9.55 22.63; giant ratio P2/P1=2.370
+  G2:G1 nahe Resonanzen (p:q, Ordnung, rel. Abst.): [('12:5', 7, '0.0123'), ('7:3', 4, '0.0159')]
+  Delta/R_H,mutual = 13.8  (Hill-stabil > 3.46); Wisdom-Chaoszone 1.3 mu^(2/7): G1: 0.094 a1 (innen bis 4.08, aussen bis 4.92); G2: 0.094
+   Glut-G1: P ratio 37.734; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Glut-G2: P ratio 89.443; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Heiss-G1: P ratio 16.299; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Heiss-G2: P ratio 38.636; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Gruen-G1: P ratio 9.546; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Gruen-G2: P ratio 22.627; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Kalt-G1: P ratio 3.645; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): [('4:1', 3, 'd=0.089', 'w=5.2e-04'), ('7:2', 5, 'd=0.041', 'w=2.7e-05')]
+   Kalt-G2: P ratio 8.640; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+== a L2 a1=5.2 a2=9.0 mu=(0.001,0.0003); P/P0 giants: 11.86 27.00; giant ratio P2/P1=2.277
+  G2:G1 nahe Resonanzen (p:q, Ordnung, rel. Abst.): [('9:4', 5, '0.0120')]
+  Delta/R_H,mutual = 7.1  (Hill-stabil > 3.46); Wisdom-Chaoszone 1.3 mu^(2/7): G1: 0.181 a1 (innen bis 4.26, aussen bis 6.14); G2: 0.128
+   Glut-G1: P ratio 46.872; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Glut-G2: P ratio 106.727; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Heiss-G1: P ratio 20.247; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Heiss-G2: P ratio 46.102; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Gruen-G1: P ratio 11.858; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Gruen-G2: P ratio 27.000; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Kalt-G1: P ratio 4.528; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): [('5:1', 4, 'd=0.094', 'w=3.4e-04')]
+   Kalt-G2: P ratio 10.309; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+== b1 L2 a1=5.2 a2=9.0 mu=(0.001,0.001); P/P0 giants: 11.86 27.00; giant ratio P2/P1=2.277
+  G2:G1 nahe Resonanzen (p:q, Ordnung, rel. Abst.): [('9:4', 5, '0.0120')]
+  Delta/R_H,mutual = 6.1  (Hill-stabil > 3.46); Wisdom-Chaoszone 1.3 mu^(2/7): G1: 0.181 a1 (innen bis 4.26, aussen bis 6.14); G2: 0.181
+   Glut-G1: P ratio 46.872; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Glut-G2: P ratio 106.727; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Heiss-G1: P ratio 20.247; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Heiss-G2: P ratio 46.102; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Gruen-G1: P ratio 11.858; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Gruen-G2: P ratio 27.000; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Kalt-G1: P ratio 4.528; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): [('5:1', 4, 'd=0.094', 'w=3.4e-04')]
+   Kalt-G2: P ratio 10.309; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+== b2 L2 a1=5.2 a2=9.0 mu=(0.003,0.003); P/P0 giants: 11.86 27.00; giant ratio P2/P1=2.277
+  G2:G1 nahe Resonanzen (p:q, Ordnung, rel. Abst.): [('9:4', 5, '0.0120')]
+  Delta/R_H,mutual = 4.2  (Hill-stabil > 3.46); Wisdom-Chaoszone 1.3 mu^(2/7): G1: 0.247 a1 (innen bis 3.91, aussen bis 6.49); G2: 0.247
+   Glut-G1: P ratio 46.872; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Glut-G2: P ratio 106.727; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Heiss-G1: P ratio 20.247; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Heiss-G2: P ratio 46.102; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Gruen-G1: P ratio 11.858; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Gruen-G2: P ratio 27.000; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Kalt-G1: P ratio 4.528; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): [('5:1', 4, 'd=0.094', 'w=5.9e-04')]
+   Kalt-G2: P ratio 10.309; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+== c L2 a1=5.2 a2=9.0 mu=(0.0003,0.001); P/P0 giants: 11.86 27.00; giant ratio P2/P1=2.277
+  G2:G1 nahe Resonanzen (p:q, Ordnung, rel. Abst.): [('9:4', 5, '0.0120')]
+  Delta/R_H,mutual = 7.1  (Hill-stabil > 3.46); Wisdom-Chaoszone 1.3 mu^(2/7): G1: 0.128 a1 (innen bis 4.53, aussen bis 5.87); G2: 0.181
+   Glut-G1: P ratio 46.872; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Glut-G2: P ratio 106.727; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Heiss-G1: P ratio 20.247; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Heiss-G2: P ratio 46.102; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Gruen-G1: P ratio 11.858; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Gruen-G2: P ratio 27.000; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Kalt-G1: P ratio 4.528; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): [('5:1', 4, 'd=0.094', 'w=1.9e-04')]
+   Kalt-G2: P ratio 10.309; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+== d1 L2 a1=5.2 a2=9.0 mu=(0.001,0.0001); P/P0 giants: 11.86 27.00; giant ratio P2/P1=2.277
+  G2:G1 nahe Resonanzen (p:q, Ordnung, rel. Abst.): [('9:4', 5, '0.0120')]
+  Delta/R_H,mutual = 7.5  (Hill-stabil > 3.46); Wisdom-Chaoszone 1.3 mu^(2/7): G1: 0.181 a1 (innen bis 4.26, aussen bis 6.14); G2: 0.094
+   Glut-G1: P ratio 46.872; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Glut-G2: P ratio 106.727; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Heiss-G1: P ratio 20.247; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Heiss-G2: P ratio 46.102; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Gruen-G1: P ratio 11.858; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Gruen-G2: P ratio 27.000; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Kalt-G1: P ratio 4.528; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): [('5:1', 4, 'd=0.094', 'w=3.4e-04')]
+   Kalt-G2: P ratio 10.309; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+== d2 L2 a1=5.2 a2=9.0 mu=(0.003,0.0001); P/P0 giants: 11.86 27.00; giant ratio P2/P1=2.277
+  G2:G1 nahe Resonanzen (p:q, Ordnung, rel. Abst.): [('9:4', 5, '0.0120')]
+  Delta/R_H,mutual = 5.3  (Hill-stabil > 3.46); Wisdom-Chaoszone 1.3 mu^(2/7): G1: 0.247 a1 (innen bis 3.91, aussen bis 6.49); G2: 0.094
+   Glut-G1: P ratio 46.872; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Glut-G2: P ratio 106.727; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Heiss-G1: P ratio 20.247; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Heiss-G2: P ratio 46.102; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Gruen-G1: P ratio 11.858; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Gruen-G2: P ratio 27.000; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Kalt-G1: P ratio 4.528; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): [('5:1', 4, 'd=0.094', 'w=5.9e-04')]
+   Kalt-G2: P ratio 10.309; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+== e L2 a1=5.2 a2=9.0 mu=(0.0001,0.0001); P/P0 giants: 11.86 27.00; giant ratio P2/P1=2.277
+  G2:G1 nahe Resonanzen (p:q, Ordnung, rel. Abst.): [('9:4', 5, '0.0120')]
+  Delta/R_H,mutual = 13.2  (Hill-stabil > 3.46); Wisdom-Chaoszone 1.3 mu^(2/7): G1: 0.094 a1 (innen bis 4.71, aussen bis 5.69); G2: 0.094
+   Glut-G1: P ratio 46.872; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Glut-G2: P ratio 106.727; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Heiss-G1: P ratio 20.247; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Heiss-G2: P ratio 46.102; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Gruen-G1: P ratio 11.858; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Gruen-G2: P ratio 27.000; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+   Kalt-G1: P ratio 4.528; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): [('5:1', 4, 'd=0.094', 'w=1.1e-04')]
+   Kalt-G2: P ratio 10.309; naechste Resonanzen (Ordnung<=6, p<=30; Abst/Breite): keine mit Ordnung<=6 innerhalb 10%
+
+Planet-Planet innen (Massen 3e-7: Breiten ~ sqrt(3e-7 e^k) < 1e-4):
+  Glut Heiss P-Verhaeltnis 2.315
+  Glut Gruen P-Verhaeltnis 3.953
+  Glut Kalt P-Verhaeltnis 10.352
+  Heiss Gruen P-Verhaeltnis 1.707
+  Heiss Kalt P-Verhaeltnis 4.472
+  Gruen Kalt P-Verhaeltnis 2.619

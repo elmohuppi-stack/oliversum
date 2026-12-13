@@ -1,0 +1,38 @@
+B_a50            a1=5.00 a2=10.00 mu=(1e-03,3e-04) T=50000yr | Gürtel: weg 0.00, instabil(weg|e>0.3) 0.02, Kern 2.4-2.6: weg 0.00, instabil 0.07 | Eis: weg 0.05, instabil 0.07
+    Gürtel instabil je 0.1-Bin ab 2.2: 0.00 0.00 0.11 0.00 0.00 0.00 0.00 0.00
+    MMR-Lagen mit G1: 3:1 2.40 7:2 2.17 5:2 2.71 7:3 2.84 2:1 3.15 | mit G2: 3:1 4.81 5:2 5.43 2:1 6.30
+    Eis instabil 12-15,15-18..: 0.41 0.00 0.00 0.00 0.00 0.00 ; MMR G2 ext.: 3:2 13.1 2:1 15.9 5:2 18.4 3:1 20.8
+    Entfernungszeit (Gürtel+Eis) median 13377 yr, min 9212
+B_a55            a1=5.50 a2=9.75 mu=(1e-03,3e-04) T=50000yr | Gürtel: weg 0.00, instabil(weg|e>0.3) 0.12, Kern 2.4-2.6: weg 0.00, instabil 0.02 | Eis: weg 0.06, instabil 0.07
+    Gürtel instabil je 0.1-Bin ab 2.2: 0.50 0.27 0.04 0.00 0.09 0.00 0.00 0.00
+    MMR-Lagen mit G1: 3:1 2.64 7:2 2.39 5:2 2.99 7:3 3.13 2:1 3.46 | mit G2: 3:1 4.69 5:2 5.29 2:1 6.14
+    Eis instabil 12-15,15-18..: 0.41 0.00 0.00 0.00 0.00 0.00 ; MMR G2 ext.: 3:2 12.8 2:1 15.5 5:2 18.0 3:1 20.3
+    Entfernungszeit (Gürtel+Eis) median 9508 yr, min 5143
+B_d2             a1=5.50 a2=9.50 mu=(3e-03,1e-04) T=50000yr | Gürtel: weg 0.03, instabil(weg|e>0.3) 0.06, Kern 2.4-2.6: weg 0.00, instabil 0.00 | Eis: weg 0.02, instabil 0.03
+    Gürtel instabil je 0.1-Bin ab 2.2: 0.00 0.00 0.00 0.00 0.36 0.00 0.00 0.08
+    MMR-Lagen mit G1: 3:1 2.64 7:2 2.39 5:2 2.99 7:3 3.13 2:1 3.46 | mit G2: 3:1 4.57 5:2 5.16 2:1 5.98
+    Eis instabil 12-15,15-18..: 0.18 0.00 0.00 0.00 0.00 0.00 ; MMR G2 ext.: 3:2 12.4 2:1 15.1 5:2 17.5 3:1 19.8
+    Entfernungszeit (Gürtel+Eis) median 13310 yr, min 2306
+B_e              a1=5.40 a2=8.00 mu=(1e-04,1e-04) T=50000yr | Gürtel: weg 0.00, instabil(weg|e>0.3) 0.00, Kern 2.4-2.6: weg 0.00, instabil 0.00 | Eis: weg 0.00, instabil 0.00
+    Gürtel instabil je 0.1-Bin ab 2.2: 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00
+    MMR-Lagen mit G1: 3:1 2.60 7:2 2.34 5:2 2.93 7:3 3.07 2:1 3.40 | mit G2: 3:1 3.85 5:2 4.34 2:1 5.04
+    Eis instabil 12-15,15-18..: 0.00 0.00 0.00 0.00 0.00 0.00 ; MMR G2 ext.: 3:2 10.5 2:1 12.7 5:2 14.7 3:1 16.6
+a_L1             a1=4.50 a2=8.00 mu=(1e-03,3e-04) T=50000yr | Gürtel: weg 0.01, instabil(weg|e>0.3) 0.03, Kern 2.4-2.6: weg 0.00, instabil 0.02 | Eis: weg 0.00, instabil 0.01
+    Gürtel instabil je 0.1-Bin ab 2.2: 0.00 0.00 0.04 0.00 0.00 0.00 0.18 0.00
+    MMR-Lagen mit G1: 3:1 2.16 7:2 1.95 5:2 2.44 7:3 2.56 2:1 2.83 | mit G2: 3:1 3.85 5:2 4.34 2:1 5.04
+    Eis instabil 12-15,15-18..: 0.06 0.00 0.00 0.00 0.00 0.00 ; MMR G2 ext.: 3:2 10.5 2:1 12.7 5:2 14.7 3:1 16.6
+    Entfernungszeit (Gürtel+Eis) median 28718 yr, min 28718
+b1_L1            a1=4.50 a2=8.00 mu=(1e-03,1e-03) T=50000yr | Gürtel: weg 0.01, instabil(weg|e>0.3) 0.04, Kern 2.4-2.6: weg 0.00, instabil 0.02 | Eis: weg 0.00, instabil 0.00
+    Gürtel instabil je 0.1-Bin ab 2.2: 0.05 0.00 0.04 0.00 0.00 0.00 0.24 0.00
+    MMR-Lagen mit G1: 3:1 2.16 7:2 1.95 5:2 2.44 7:3 2.56 2:1 2.83 | mit G2: 3:1 3.85 5:2 4.34 2:1 5.04
+    Eis instabil 12-15,15-18..: 0.00 0.00 0.00 0.00 0.00 0.00 ; MMR G2 ext.: 3:2 10.5 2:1 12.7 5:2 14.7 3:1 16.6
+    Entfernungszeit (Gürtel+Eis) median 26355 yr, min 16405
+c_L1             a1=4.50 a2=8.00 mu=(3e-04,1e-03) T=50000yr | Gürtel: weg 0.00, instabil(weg|e>0.3) 0.01, Kern 2.4-2.6: weg 0.00, instabil 0.00 | Eis: weg 0.00, instabil 0.01
+    Gürtel instabil je 0.1-Bin ab 2.2: 0.00 0.00 0.00 0.00 0.09 0.00 0.00 0.00
+    MMR-Lagen mit G1: 3:1 2.16 7:2 1.95 5:2 2.44 7:3 2.56 2:1 2.83 | mit G2: 3:1 3.85 5:2 4.34 2:1 5.04
+    Eis instabil 12-15,15-18..: 0.00 0.08 0.00 0.00 0.00 0.00 ; MMR G2 ext.: 3:2 10.5 2:1 12.7 5:2 14.7 3:1 16.6
+b2_L1            a1=4.50 a2=8.00 mu=(3e-03,3e-03) T=50000yr | Gürtel: weg 0.13, instabil(weg|e>0.3) 0.39, Kern 2.4-2.6: weg 0.07, instabil 0.15 | Eis: weg 0.08, instabil 0.08
+    Gürtel instabil je 0.1-Bin ab 2.2: 0.86 0.73 0.25 0.00 0.00 0.00 0.71 0.77
+    MMR-Lagen mit G1: 3:1 2.16 7:2 1.95 5:2 2.44 7:3 2.56 2:1 2.83 | mit G2: 3:1 3.85 5:2 4.34 2:1 5.04
+    Eis instabil 12-15,15-18..: 0.47 0.00 0.00 0.00 0.00 0.00 ; MMR G2 ext.: 3:2 10.5 2:1 12.7 5:2 14.7 3:1 16.6
+    Entfernungszeit (Gürtel+Eis) median 24672 yr, min 3884

@@ -1,0 +1,25 @@
+Saekulare Resonanzen (nu5/nu6-Analoga) des Gürtels fuer Gruppe a (mu=1e-3,3e-4), a2=1.9*a1 und fuer d2/d1
+ a a1=4.2 a2=7.98: keine in 1.9-3.2
+ a a1=4.4 a2=8.36: keine in 1.9-3.2
+ a a1=4.6 a2=8.74: keine in 1.9-3.2
+ a a1=4.8 a2=9.12: keine in 1.9-3.2
+ a a1=5.0 a2=9.50: keine in 1.9-3.2
+ a a1=5.2 a2=9.88: keine in 1.9-3.2
+ a a1=5.4 a2=10.00: s0@2.01
+ a a1=5.5 a2=10.00: g1@1.99; s0@2.13
+ d1 a1=4.2 a2=8.50: keine in 1.9-3.2
+ d1 a1=4.4 a2=8.50: keine in 1.9-3.2
+ d1 a1=4.6 a2=8.50: keine in 1.9-3.2
+ d1 a1=4.8 a2=8.50: keine in 1.9-3.2
+ d1 a1=5.0 a2=9.50: keine in 1.9-3.2
+ d1 a1=5.2 a2=9.50: keine in 1.9-3.2
+ d1 a1=5.4 a2=9.50: g1@2.02; s0@2.08
+ d1 a1=5.5 a2=9.50: g1@2.15; s0@2.21
+ d2 a1=4.2 a2=8.50: keine in 1.9-3.2
+ d2 a1=4.4 a2=8.50: keine in 1.9-3.2
+ d2 a1=4.6 a2=8.50: keine in 1.9-3.2
+ d2 a1=4.8 a2=8.50: keine in 1.9-3.2
+ d2 a1=5.0 a2=9.50: keine in 1.9-3.2
+ d2 a1=5.2 a2=9.50: keine in 1.9-3.2
+ d2 a1=5.4 a2=9.50: g1@1.99; s0@2.01
+ d2 a1=5.5 a2=9.50: g1@2.12; s0@2.14
