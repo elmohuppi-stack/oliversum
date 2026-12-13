@@ -75,7 +75,7 @@ Neu geschrieben am 11. Dezember 2026, nach den Spielentscheidungen und den Prüf
 **Die Anomalie** (entschieden 11. Dezember 2026, wie die Sonne in KSP): Das Licht dieses Systems kommt von einem Körper, der für einen Stern viel zu leicht ist – **2,96 Erdmassen**, wo ein Fusionsstern bei G = 100× mindestens 25–35 Erdmassen bräuchte.
 
 - **Er leuchtet sonnenartig** (~5 500 K), hat einen Radius von ~15 700 km und steht ~0,75° am Himmel.
-- **Er hat keine Korona:** kaum Röntgen- und Extrem-UV-Licht (≲ 4·10⁻⁴ W/m² am Planeten), kaum Wind, keine aktive Jugend. Darum hält die Xenonluft (L1) – sofern nicht andere Heizungen die Oberschicht wärmen: fernes UV im eigenen Sauerstoff und brechende Wellen der Luftflut sind noch nicht gezählt (Frage 83).
+- **Er hat keine Korona:** kaum Röntgen-, Extrem- und fernes UV-Licht (unter ~145 nm ≲ 4·10⁻⁴ W/m² am Planeten), kaum Wind, keine aktive Jugend. Darum hält die Xenonluft (L1) – gezählt sind auch das fernere UV (es spaltet den Sauerstoff, und der atomare Sauerstoff kühlt) und die Wellen der Luftflut (sie müssen weit unten brechen: gesetzt, Frage 83).
 - **Grünhafen** läuft in 2,41 Mio km Abstand mit **7 km/s** um ihn; ein Jahr dauert **25 Tage** (gewählt 11. Dezember 2026, Weltkarte 5.21).
 - **Seine Energie:** In 1 Mrd a strahlt er ~0,3 % seiner Ruheenergie ab. Der Vorrat reicht, der Weg ist ein Rätsel (F5) – und damit ein großes Ziel der Forschung im Spiel: Wer seine Masse misst, merkt, dass er nicht sein dürfte.
 - **Warum diese Anomalie:** Ein echter Fusionsstern ließe Grünhafen mit 40–46 km/s laufen. Reisen zwischen den Planeten kosteten dann mehrere km/s, und seine Korona bliese die Luft fort (Weltkarte 5.19, 5.20). Die alte Rechnung für den Fusionsstern steht in Weltkarte 5.12 und 5.17.

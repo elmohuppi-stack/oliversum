@@ -282,3 +282,66 @@ export function tideWaveFlux(dpPa: number, T = 300) {
   const a = air(T);
   return (0.5 * dpPa * dpPa) / (a.rho * a.sound);
 }
+
+/** luminous body's black-body temperature, K. [mem] 5500 K as in 5.19; the real spectrum below 145 nm is open (chromosphere excess, F6). */
+export const T_STAR = 5500;
+
+/** photon-energy flux at the planet between two wavelengths (nm) from a black body of T_STAR, W/m² (no atmosphere). Abschätzung A. */
+export function planetBandFlux(nm1: number, nm2: number, T = T_STAR) {
+  const h = 6.626e-34, c = 2.998e8, kB = 1.381e-23;
+  const N = 2000;
+  let sum = 0;
+  for (let i = 0; i < N; i++) {
+    const l = (nm1 + ((i + 0.5) / N) * (nm2 - nm1)) * 1e-9;
+    sum += (2 * h * c * c) / l ** 5 / (Math.exp((h * c) / (l * kB * T)) - 1);
+  }
+  const B = (sum * (nm2 - nm1) * 1e-9) / N;
+  return Math.PI * B * (SET.Rs / SET.a0) ** 2;
+}
+
+/**
+ * Greatest extra heating of the upper layer (global mean, after efficiency) that keeps the exobase ≤ 270 K and the air
+ * bound, W/m², by the density n (m⁻³) where it is deposited. 5.19 thermosphere model with an added Gaussian heating
+ * (pruefung/r3/heizung-A, scanA2/scanA3). Basis: XUV 4·10⁻⁴ W/m² (F6), O₂ 1 %, 1 % atomic O. `inf` = no limit up to 0.3 W/m².
+ * Rows: CO₂ 0.1 %, 0.3 %. Columns: n = 10¹⁶, 10¹⁷, 10¹⁸, 10¹⁹, 6·10¹⁹.
+ */
+export const HEAT_TOLERANCE = {
+  n: [1e16, 1e17, 1e18, 1e19, 6e19],
+  co2: [0.001, 0.003],
+  atomicO1pc: [
+    [2.5e-5, 6.7e-5, 3.4e-4, 4.3e-2, Infinity],
+    [3.5e-5, 1.3e-4, 8.9e-4, 1.1e-1, Infinity],
+  ],
+  /** same with only 0.01 % atomic O (CO₂ 0.1 %): 10–300× less */
+  atomicO001pc: [3.6e-6, 7.0e-6, 1.8e-5, 1.3e-4, 2.3e-3],
+};
+
+/** tolerated extra heating at density n for CO₂ row `iCo2` (0: 0.1 %, 1: 0.3 %), log-log interpolation between the scanned densities */
+export function heatTolerance(n: number, iCo2 = 1) {
+  const ns = HEAT_TOLERANCE.n, f = HEAT_TOLERANCE.atomicO1pc[iCo2];
+  if (n <= ns[0]) return f[0];
+  for (let i = 1; i < ns.length; i++) {
+    if (n <= ns[i]) {
+      if (!isFinite(f[i])) return Infinity;
+      const t = Math.log(n / ns[i - 1]) / Math.log(ns[i] / ns[i - 1]);
+      return Math.exp(Math.log(f[i - 1]) * (1 - t) + Math.log(f[i]) * t);
+    }
+  }
+  return Infinity;
+}
+
+/**
+ * Atomic oxygen of the upper layer (mixing ratio) when the far-UV (130–200 nm) splits the O₂ and recombination is slow:
+ * O + O + Xe(M) → O₂ takes ~8 days at 6·10¹⁹ m⁻³ with the N₂ rate and still ~18 h at 10× that; the day is 4–6 h, so the layer
+ * stays split: x(O) ≈ 2·x(O₂). At 60× the rate (3 h) the night would recombine about half: then x(O) ≈ x(O₂), still the 1 % row. Ozone and HOx cycles are NOT included. (Abschätzung A, own calculation.)
+ */
+export function atomicOxygen(xO2: number) {
+  return 2 * xO2;
+}
+
+/** time to recombine split O (s): 1 / (2 k [M] [O]) with k = 4.7e-33 (300/T)² cm⁶/s × `rateFactor` (xenon as third body is unknown) */
+export function oRecombinationTime(nM_m3: number, xO: number, T = 200, rateFactor = 1) {
+  const nM = nM_m3 * 1e-6; // cm⁻³
+  const k = 4.7e-33 * (300 / T) ** 2 * rateFactor;
+  return 1 / (2 * k * nM * (xO * nM));
+}
