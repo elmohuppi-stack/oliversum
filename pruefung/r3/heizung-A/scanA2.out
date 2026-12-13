@@ -1,0 +1,5 @@
+/Users/elmarhepp/workspace/oliversum/pruefung/r3/heizung-A/thermo.py:127: RuntimeWarning: divide by zero encountered in scalar divide
+  Lesc=np.zeros(n); j0=max(ie-20,1); Lesc[j0:ie+1]=Pesc/((ie+1-j0)*dz)
+CO2=0.001 O=0.01  Fcrit at n=1e16,1e17,1e18,1e19,6e19: 2.5e-05  6.7e-05  3.4e-04  4.3e-02  inf
+CO2=0.001 O=0.0001  Fcrit at n=1e16,1e17,1e18,1e19,6e19: 3.6e-06  7.0e-06  1.8e-05  1.3e-04  2.3e-03
+CO2=0.003 O=0.01  Fcrit at n=1e16,1e17,1e18,1e19,6e19: 3.5e-05  1.3e-04  8.9e-04  1.1e-01  inf

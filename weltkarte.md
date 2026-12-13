@@ -1836,4 +1836,4 @@ Neue Befunde landen **nur hier**, eine Zeile je Befund: Datum · Befund · Enge 
 
 | Datum | Befund | E | R | Stelle |
 |---|---|---|---|---|
-| – | (leer) | | | |
+| 13.12.2026 | Abschätzung A (Heizung der Oberschicht) abgebrochen und später fortzusetzen: Zwischenstand und Anleitung in `pruefung/r3/heizung-A/README.md`; Nachtrag 7 A (FUV-Schätzung 10⁻⁴–10⁻³ W/m²) ist zu ersetzen (richtig ~0,04 W/m² im Mittel, tragbar); offener Hebel: Menge an atomarem O (Frage 83) | 5 | 5 | L1, F6 |
