@@ -392,3 +392,40 @@ export function xenonFrostHeight(T0: number, p0Bar = 10, lapse?: number) {
   }
   return NaN;
 }
+
+// ---------- carbon budget of the air (map A1, L9; Abschätzung B) ----------
+/**
+ * Oxygen (kg/s, as mass of O atoms and O₂) that escapes from the upper layer, for mixing ratios of O₂ and atomic O at its
+ * base. Fit to the 5.19 thermosphere model with XUV 4·10⁻⁴ W/m², CO₂ 0.3 %, no extra heating (pruefung/r3/heizung-A,
+ * 13.12.2026): 3.5 kg/s per 1 % O, 3.7 kg/s per 1 % O₂; fit error ≲ 3 % for O₂ ≤ 1 %, O ≤ 1.8 %. The far UV splits the O₂
+ * (x(O) ≈ 2·x(O₂), `atomicOxygen`), so the loss at "1 % O₂" is the O₂-and-O sum below: 6.6 kg/s, not 3.7.
+ */
+export function oxygenEscape(xO2: number, xO: number) {
+  return 370 * xO2 + 350 * xO;
+}
+
+/** total oxygen loss at a given O₂-equivalent mixing ratio when the far UV has split the O₂ (A: x(O) ≈ 2 x(O₂), keeps 10 % as O₂) */
+export function oxygenEscapeSplit(xO2eq: number) {
+  return oxygenEscape(0.1 * xO2eq, 1.8 * xO2eq);
+}
+
+/** carbon needed (kg) for constant sinks over `years`, as `carbonNeed` but as one number and share of the silicate shell */
+export function carbonShare(lossKgS: number, lavaKgS: number, years: number) {
+  return carbonNeed(lossKgS, lavaKgS, years).map((r) => r.shareC);
+}
+
+/** longest age (years) of the air that a silicate shell with carbon share `cShare` carries at constant sinks */
+export function maxAge(cShare: number, lossKgS: number, lavaKgS: number, coreIndex = 0) {
+  const shellMass = shell()[coreIndex].mass;
+  return (cShare * shellMass) / ((lossKgS + lavaKgS) * (12 / 32) * YEAR);
+}
+
+/** carbon share of benchmark material, mass fraction [mem]: CI chondrite ~3.5 %, CM ~2 %, ordinary chondrites ~0.1–0.5 %, bulk silicate Earth ~0.01–0.02 % */
+export const CARBON_BENCH = { ci: 0.035, cm: 0.02, ordinary: [0.001, 0.005], earth: [1e-4, 2e-4] };
+
+/** carbon share of the silicate shell for an O₂ history: segments of [years, O₂-equivalent mixing ratio], constant lava sink (kg/s) */
+export function carbonShareHistory(segments: [number, number][], lavaKgS: number) {
+  const o2 = segments.reduce((s, [yrs, x]) => s + (oxygenEscapeSplit(x) + lavaKgS) * yrs * YEAR, 0);
+  const C = o2 * (12 / 32);
+  return shell().map((s) => C / s.mass);
+}

@@ -239,3 +239,32 @@ describe('hydrate on land and the height of mountains (Abschätzung C, Frage 85)
     expect(S.xenonSaturation(165.05)).toBeCloseTo(1.013, 3);
   });
 });
+
+describe('carbon budget of the air (Abschätzung B, Frage 84)', () => {
+  it('oxygen escape: 3.5 kg/s per 1 % O, 3.7 per 1 % O₂; split air at 1 % O₂-equivalent loses 6.7 kg/s (not 3.7)', () => {
+    within(S.oxygenEscape(0, 0.01), 3.4, 3.6);
+    within(S.oxygenEscape(0.01, 0), 3.6, 3.8);
+    within(S.oxygenEscapeSplit(0.01), 6.5, 6.8);
+    within(S.oxygenEscapeSplit(0.001), 0.6, 0.7);
+  });
+  it('1 Gyr at constant 1 % O₂: 3.6–7.9 % carbon of the silicate (lava 0.3–6 kg/s), i.e. at or above a CI chondrite (3.5 %)', () => {
+    const lo = S.carbonShare(S.oxygenEscapeSplit(0.01), 0.3, 1e9);
+    const hi = S.carbonShare(S.oxygenEscapeSplit(0.01), 6, 1e9);
+    within(Math.min(...lo), 0.035, 0.037);
+    within(Math.max(...hi), 0.077, 0.081);
+    expect(Math.min(...lo)).toBeGreaterThan(S.CARBON_BENCH.ci);
+  });
+  it('with the O₂ history (0.1 % for 700 Myr, then 1 % for 300 Myr) 1 Gyr needs 1.4–5.3 %, CI-carbon carries it up to lava ≲ 3 kg/s', () => {
+    const h = (lava: number) => S.carbonShareHistory([[7e8, 0.001], [3e8, 0.01]], lava);
+    within(Math.min(...h(0.3)), 0.013, 0.016);
+    within(Math.max(...h(6)), 0.05, 0.055);
+    expect(Math.max(...h(3))).toBeLessThan(0.036);
+    expect(Math.max(...h(6))).toBeGreaterThan(S.CARBON_BENCH.ci);
+  });
+  it('at CI carbon the constant 1 % air is 540–990 Myr old (0.61 core), 445–810 Myr (0.68 core); at Earth-like 0.02 % C only ~3–6 Myr', () => {
+    within(S.maxAge(0.035, 6.67, 0.3) / 1e6, 980, 1000);
+    within(S.maxAge(0.035, 6.67, 6) / 1e6, 535, 545);
+    within(S.maxAge(0.035, 6.67, 0.3, 1) / 1e6, 800, 825);
+    within(S.maxAge(0.0002, 6.67, 0.3) / 1e6, 5, 7);
+  });
+});

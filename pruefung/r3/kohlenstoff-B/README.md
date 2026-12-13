@@ -1,0 +1,2 @@
+# Abschätzung B: Kohlenstoff der Luft (13. Dezember 2026)
+Rechnung im Weltblatt 2 (`oxygenEscape`, `oxygenEscapeSplit`, `carbonShare`, `carbonShareHistory`, `maxAge`, `CARBON_BENCH`), Tests in `sheet2.test.ts`. `escape.py` liefert den O-Verlust aus der Oberschicht (Modell 5.19 mit O-Stützpunkten aus Abschätzung A); Ergebnis: 3,5 kg/s je 1 % O, 3,7 je 1 % O₂ am Boden. Stand: gerechnet; blinde Prüfung offen; Entscheidung des Spielers offen.
