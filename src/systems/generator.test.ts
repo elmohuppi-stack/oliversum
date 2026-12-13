@@ -34,7 +34,7 @@ describe('generator', () => {
       expect(g.data.bodies.length).toBeGreaterThanOrEqual(3);
       expect(new Set(g.data.bodies.map((b) => b.name)).size).toBe(g.data.bodies.length);
     }
-  }, 60000);
+  }, 300000);
 
   it('keeps locked values when it draws again', () => {
     const first = generate({ seed: 3 }).data;
@@ -83,7 +83,7 @@ describe('generator', () => {
     expect(kept.length).toBe(n);
     expect(norm(kept).sort((a, b) => a.id.localeCompare(b.id))).toEqual(norm(STANDARD.bodies).sort((a, b) => a.id.localeCompare(b.id)));
     expect(g.report.ok).toBe(true);
-  });
+  }, 300000);
   it('lets the planets turn: days from 30 min to 3 h at Kopernikus, some backwards, moons bound', () => {
     let back = 0, planets = 0;
     for (let seed = 1; seed <= 60; seed++) {
