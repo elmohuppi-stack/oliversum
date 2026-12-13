@@ -503,6 +503,8 @@ src/
 Jede Stufe bekommt vor dem Bauen einen eigenen, kurzen Plan.
 
 <a id="reihenfolge"></a>
+**Die aktuelle Roadmap steht in [ROADMAP.md](ROADMAP.md)** (Stand 13. Dezember 2026, mit Phasen, Schritten und Fertig-Kriterien). Die folgende Liste ist der Stand vom 11. Dezember und wird dort fortgeschrieben.
+
 **Reihenfolge der Arbeit** (entschieden 11. Dezember 2026, Wunsch des Spielers; ersetzt alle früheren Reihenfolgen und die Regel „Universum zuerst, alles andere pausiert“):
 
 1. ✅ **Das System auslegen** (ausgelegt 11. Dezember 2026, Weltkarte 5.21, blind geprüft, vier Punkte offen; Frage 64 im [Weltenbau](weltenbau.md#fragen-welt); Weltkarte F7 und G0, Rang 1): welche Körper um den Leuchtkörper, wo, welche Monde um Grünhafen, welcher Kniff je Körper; Reisekosten siehe [3](#massstab). Die heutigen Körper sind Kandidaten ([3](#massstab)).

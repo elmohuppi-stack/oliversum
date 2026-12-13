@@ -6,7 +6,7 @@ Ein kleines Sonnensystem zum Erkunden, in 3D im Browser (Vite, TypeScript, Three
 
 - **Code: Version 0.6.71**, noch im **alten Maßstab** (G = 1000×, Grünhafen in der Standardgröße „Kopernikus“, 1 bar Schwerluft). Gebaut sind unter anderem der Falke (VTOL-Raumflugzeug), Karte mit Manöverknoten, Flughilfen, Treibstoff, Astronaut zu Fuß, mehrere Planeten und Monde mit Gelände, Tag und Nacht, Wind, Klang, Spielstände, Touch-Steuerung und erste Testversionen von Auto, Ballon und Frühflugzeug.
 - **Welt: am 11. Dezember 2026 neu entschieden.** Maßstab 1:100 (G = 100×, Grünhafen R 63,5 km), ein anomaler Leuchtkörper als Stern, 10 bar Xenonluft, kein Feuer an offener Luft, Tag 4–6 h. Die Zahlen stehen in [weltkarte.md](weltkarte.md), die Erzählung in [weltenbau.md](weltenbau.md).
-- **Als Nächstes** ([Reihenfolge der Arbeit](plan.md#reihenfolge)): das System auslegen → Code-Umbau auf die neue Welt → Erkundungs-Test → langsame Zeit → Hüpfer → Stufe 7.
+- **Als Nächstes** steht in der [Roadmap](ROADMAP.md): erst die offenen Setzungen entscheiden (Phase 0), dann Dokumente aufräumen (1), Code-Umbau auf die neue Welt (2), Erkundungs-Test (3), langsame Zeit (4), Hüpfer (5), Stufe 7 (6). Die Reihenfolge der Arbeit in [plan.md](plan.md#reihenfolge) verweist darauf.
 
 ## Starten, bauen, testen
 

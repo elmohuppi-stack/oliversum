@@ -191,4 +191,6 @@ Die Nummern laufen weiter; beantwortete und überholte Fragen 1–62 stehen in [
 <a id="fahrplan"></a>
 ## 11. Fahrplan
 
+Der aktuelle Fahrplan mit Phasen und Fertig-Kriterien steht in [ROADMAP.md](ROADMAP.md). Der Text unten ist der Stand vom 11. Dezember 2026.
+
 Die Reihenfolge folgt der [Rangliste der Weltkarte](weltkarte.md). **Zuerst** (Nachtrag 7, 13. Dezember 2026) drei Abschätzungen, die tragende Setzungen kippen können – Heizung der Oberschicht, Kohlenstoff mit Lava-Senke, Hydrat an Land (Fragen 83–85) – und das Weltblatt der neuen Welt in Code. Bisher: das System um den Leuchtkörper (64) ist ausgelegt und blind geprüft, vier Punkte sind offen; dann die Ankunft des Xenons (65) und die Zeit für das Leben (66), dann Luftalter (70), Kohlenstoff, Leuchtkörper und Klima als Zahlen ins Weltblatt. Gesellschaft, Technik und der Anfang werden neu geschrieben, wenn System und Leben stehen. Jede Antwort mit Zahlen kommt in die Weltkarte und ins Weltblatt; jede Dehnung in [Abschnitt 2](#dehnungen).
