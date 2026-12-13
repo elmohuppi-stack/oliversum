@@ -291,6 +291,22 @@ export function tideWaveFlux(dpPa: number, T = 300) {
 /** luminous body's black-body temperature, K. [mem] 5500 K as in 5.19; the real spectrum below 145 nm is open (chromosphere excess, F6). */
 export const T_STAR = 5500;
 
+/**
+ * Spektrum-Setzung Option A (Spieler, 13.12.2026): ohne Chromosphäre liegt das Ultraviolett unter einer kühleren
+ * Schicht. Proxy: ein Planck-Verlauf mit T_UV für die Wellenlängen unter 200 nm, dazu T_STAR im Sichtbaren.
+ * T_UV = 4 500 K ist ein Vorschlag, vom Spieler noch zu bestätigen (Stand 0.1, Phase 0). Die echte Form braucht
+ * eine Quelle (Stufe A: gemessenes Sonnenspektrum, z. B. SORCE/SOLSTICE, auf den Leuchtkörper skaliert).
+ */
+export const T_UV = 4500;
+
+/** Band flux at the planet under Option A: Planck T_UV below 200 nm, T_STAR above, W/m² (no atmosphere). */
+export function planetBandFluxA(nm1: number, nm2: number) {
+  const lo = Math.max(nm1, 0), hi = Math.min(nm2, 200);
+  const uv = hi > lo ? planetBandFlux(lo, hi, T_UV) : 0;
+  const vis = nm2 > 200 ? planetBandFlux(Math.max(nm1, 200), nm2, T_STAR) : 0;
+  return uv + vis;
+}
+
 /** photon-energy flux at the planet between two wavelengths (nm) from a black body of T_STAR, W/m² (no atmosphere). Abschätzung A. */
 export function planetBandFlux(nm1: number, nm2: number, T = T_STAR) {
   const h = 6.626e-34, c = 2.998e8, kB = 1.381e-23;

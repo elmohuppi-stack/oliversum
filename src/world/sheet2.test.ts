@@ -182,6 +182,10 @@ describe('sheet2: heating of the upper atmosphere (Nachtrag 7 A) – order of ma
 describe('heating of the upper layer (Abschätzung A, Frage 83)', () => {
   it('far UV 130–175 nm: 0.44 W/m² at the planet, 175–200 nm: 1.55, 100–130 nm: ~0.006', () => {
     within(S.planetBandFlux(130, 175), 0.42, 0.46);
+    // Option A (Spieler 13.12.2026, T_UV 4500 K proxy): F6 holds by itself, the far UV drops ~35×
+    within(S.planetBandFluxA(10, 145) / 4, 0.8e-4, 2e-4);
+    within(S.planetBandFluxA(130, 175), 0.011, 0.015);
+    within(S.planetBandFluxA(130, 175) / S.planetBandFlux(130, 175), 0.02, 0.04);
     within(S.planetBandFlux(175, 200), 1.5, 1.6);
     within(S.planetBandFlux(100, 130), 0.004, 0.009);
   });
