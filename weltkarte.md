@@ -283,7 +283,13 @@ Sortiert nach Priorität, bei Gleichstand nach Reichweite, dann nach dem, was an
 
 ## 4. Pflege
 
-**Regeln seit 13. Dezember 2026:** siehe [plan.md, Reihenfolge der Arbeit](plan.md#reihenfolge) (Eine Wahrheit im Weltblatt `sheet2.ts`; ersetzen statt anhängen; eine offene Rechnung zur Zeit; jede Rechnung endet mit einer Entscheidung; Eingangsliste unten).
+**Regeln seit 13. Dezember 2026** (Wortlaut und Ablauf: [plan.md, Reihenfolge der Arbeit](plan.md#reihenfolge)):
+1. **Eine Wahrheit:** Zahlen stehen im Weltblatt `src/world/sheet2.ts` (Tests `sheet2.test.ts`); die Karte nennt Stand und Abhängigkeiten.
+2. **Ersetzen statt anhängen;** keine Nachträge auf Nachträge.
+3. **Eine offene Rechnung zur Zeit;** neue Befunde nur als Zeile in die Eingangsliste (Abschnitt 8: Datum, E, R, Stelle).
+4. **Ablauf je Abschätzung:** Eingangsliste → Skript in `pruefung/r3/<name>/` mit `README.md` (abbrechbar, fortsetzbar) → Zahlen und Tests ins Weltblatt → Dokumente ersetzend nachziehen, alte Zahlen mit `grep` suchen → **eine Entscheidung** für den Spieler (bis zu seinem Ja nur „Vorschlag“) → blinde Zweitprüfung (bis dahin „blinde Prüfung offen“) → Commit nach grünen Tests, `git pull --rebase` vor dem Push.
+5. **Gerechnet wird nur,** was der Spieler sieht oder misst oder eine Setzung mit Reichweite 5 kippt.
+6. **Stand der Reihenfolge:** A (Heizung, Frage 83) und C (Hydrat an Land, Frage 85) gerechnet und entschieden, blinde Prüfung beider offen; **B (Kohlenstoff, Lava, Kalk, Frage 84) ist als Nächstes dran**; danach Weltkarte aufräumen, Rest durch Entscheiden, dann Code-Umbau.
 
 - Neue Themen bekommen eine Zeile in 2.2 mit E, R, Stufe, Abhängigkeiten und Quelle, bevor sie im Plan ausgebaut werden.
 - Ändert sich ein Knoten, werden alle Knoten in seiner Spalte „wirkt auf“ in der Spalte Stufe mit „zu prüfen“ markiert, bis sie neu bestätigt sind.
