@@ -1,12 +1,14 @@
+import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 import numpy as np, itertools
+from fortschritt import schritte
 mp=5.93e18/1.77e25
 groups={"a":(1e-3,3e-4),"b1":(1e-3,1e-3),"b2":(3e-3,3e-3),"c":(3e-4,1e-3),"d1":(1e-3,1e-4),"d2":(3e-3,1e-4),"e":(1e-4,1e-4)}
 lags={"L1":(4.5,8.0),"L2":(5.2,9.0)}
 names=["Glut","Heiss","Gruen","Kalt","G1","G2"]
 def width(mu_pert,e,k,j,jk):  # half-width in a/a (pendulum, C~1) ; j:(j-k) with j=p, order k
     return (4/3)*np.sqrt(3*mu_pert*e**k)*j/max(jk,1)
-for l,(a1,a2) in lags.items():
-  for g,(m1,m2) in groups.items():
+combos=[(l,a1,a2,g,m1,m2) for l,(a1,a2) in lags.items() for g,(m1,m2) in groups.items()]
+for l,a1,a2,g,m1,m2 in schritte(combos, label=lambda c: f"{c[3]} {c[0]}"):
     a=np.array([0.4,0.7,1.0,1.9,a1,a2]); mu=np.array([0.03*mp,mp,mp,mp,m1,m2])
     P=a**1.5
     print(f"== {g} {l} a1={a1} a2={a2} mu=({m1:g},{m2:g}); P/P0 giants: {P[4]:.2f} {P[5]:.2f}; giant ratio P2/P1={P[5]/P[4]:.3f}")

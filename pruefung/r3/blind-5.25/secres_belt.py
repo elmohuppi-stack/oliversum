@@ -1,4 +1,6 @@
+import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 import numpy as np, seclib
+from fortschritt import schritte
 yr=365.25
 def test_particle_freqs(a,a1,a2,m1,m2):
     # A_pp(a) and B_pp(a) from both giants (rad/day), test particle at a [a0]
@@ -29,6 +31,6 @@ def locate(a1,a2,m1,m2,lo=1.9,hi=3.2):
     return res
 if __name__=="__main__":
     cfgs=[("a L1",4.5,8.0,1e-3,3e-4),("a L2",5.2,9.0,1e-3,3e-4),("a C1",4.4,8.5,1e-3,3e-4),("a best",5.0,10.0,1e-3,3e-4),("d2 L1",4.5,8.0,3e-3,1e-4),("d2 N2",4.9,8.75,3e-3,1e-4),("d1 N3",4.7,9.0,1e-3,1e-4),("b1 L1",4.5,8.0,1e-3,1e-3),("b2 L1",4.5,8.0,3e-3,3e-3),("c L1",4.5,8.0,3e-4,1e-3),("e L1",4.5,8.0,1e-4,1e-4)]
-    for nm,a1,a2,m1,m2 in cfgs:
+    for nm,a1,a2,m1,m2 in schritte(cfgs, label=lambda c: c[0]):
         r=locate(a1,a2,m1,m2)
         print(f"{nm:7s} a1={a1} a2={a2}: saekulare Resonanzen im Gebiet 1.9-3.2 a0 (Typ, Mode, a [a0], Periode yr): "+"; ".join(f"{t}{k}@{a:.2f} (P={P:.0f}yr)" for t,k,a,P in r))
