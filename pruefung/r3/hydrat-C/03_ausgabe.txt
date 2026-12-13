@@ -1,0 +1,54 @@
+Xe-Massenanteil im Hydrat X = 0.5590; rho_Xe(a=12.0 A) = 1009.4 kg/m^3
+Xe-Vorrat (10 bar, Kugel) = 5165 Gt; 1 km^3 Hydrat = 1.009 Gt Xe
+
+=== Frage 3/4: Luftbudget (zentral: T0=312.5 K, P_ref=0.45 MPa, b=6000 K) ===
+trocken  H=   100 m hs= 150 m T0=312.5 G=62.00  p_f= 9.851 bar (-  1.5 %), z*= 0.531 km, Flaeche= 1.451 % der Kugel, V_Hydrat=    73.54 km^3, M_Xe=    74.23 Gt (  1.5 % des Vorrats)
+trocken  H=   300 m hs= 150 m T0=312.5 G=62.00  p_f= 9.573 bar (-  4.3 %), z*= 0.538 km, Flaeche= 1.387 % der Kugel, V_Hydrat=   210.84 km^3, M_Xe=   212.82 Gt (  4.3 % des Vorrats)
+trocken  H=  1000 m hs= 150 m T0=312.5 G=62.00  p_f= 8.761 bar (- 12.4 %), z*= 0.559 km, Flaeche= 1.207 % der Kugel, V_Hydrat=   611.41 km^3, M_Xe=   617.15 Gt ( 12.4 % des Vorrats)
+trocken  H=  2000 m hs= 150 m T0=312.5 G=62.00  p_f= 7.893 bar (- 21.1 %), z*= 0.583 km, Flaeche= 1.026 % der Kugel, V_Hydrat=  1039.66 km^3, M_Xe=  1049.43 Gt ( 21.1 % des Vorrats)
+trocken  H=   100 m hs= 300 m T0=312.5 G=62.00  p_f= 9.146 bar (-  8.5 %), z*= 0.549 km, Flaeche= 8.034 % der Kugel, V_Hydrat=   407.09 km^3, M_Xe=   410.91 Gt (  8.5 % des Vorrats)
+trocken  H=   300 m hs= 300 m T0=312.5 G=62.00  p_f= 7.750 bar (- 22.5 %), z*= 0.587 km, Flaeche= 7.061 % der Kugel, V_Hydrat=  1073.36 km^3, M_Xe=  1083.44 Gt ( 22.5 % des Vorrats)
+trocken  H=  1000 m hs= 300 m T0=312.5 G=62.00  p_f= 4.782 bar (- 52.2 %), z*= 0.696 km, Flaeche= 4.912 % der Kugel, V_Hydrat=  2488.87 km^3, M_Xe=  2512.24 Gt ( 52.2 % des Vorrats)
+trocken  H=  2000 m hs= 300 m T0=312.5 G=62.00  p_f= 2.825 bar (- 71.7 %), z*= 0.809 km, Flaeche= 3.377 % der Kugel, V_Hydrat=  3422.10 km^3, M_Xe=  3454.24 Gt ( 71.7 % des Vorrats)
+trocken  H=   100 m hs= 600 m T0=312.5 G=62.00  p_f= 7.864 bar (- 21.4 %), z*= 0.584 km, Flaeche=18.897 % der Kugel, V_Hydrat=   957.50 km^3, M_Xe=   966.50 Gt ( 21.4 % des Vorrats)
+trocken  H=   300 m hs= 600 m T0=312.5 G=62.00  p_f= 4.714 bar (- 52.9 %), z*= 0.699 km, Flaeche=15.590 % der Kugel, V_Hydrat=  2369.84 km^3, M_Xe=  2392.09 Gt ( 52.9 % des Vorrats)
+trocken  H=  1000 m hs= 600 m T0=312.5 G=62.00  p_f= 0.688 bar (- 93.1 %), z*= 1.082 km, Flaeche= 8.239 % der Kugel, V_Hydrat=  4174.73 km^3, M_Xe=  4213.95 Gt ( 93.1 % des Vorrats)
+trocken  H=  2000 m hs= 600 m T0=312.5 G=62.00  p_f= 0.067 bar (- 99.3 %), z*= 1.459 km, Flaeche= 4.394 % der Kugel, V_Hydrat=  4453.04 km^3, M_Xe=  4494.86 Gt ( 99.3 % des Vorrats)
+
+feucht   H=   100 m hs= 150 m T0=312.5 G=37.50  p_f= 9.991 bar (-  0.1 %), z*= 0.949 km, Flaeche= 0.089 % der Kugel, V_Hydrat=     4.53 km^3, M_Xe=     4.57 Gt (  0.1 % des Vorrats)
+feucht   H=   300 m hs= 150 m T0=312.5 G=37.50  p_f= 9.973 bar (-  0.3 %), z*= 0.950 km, Flaeche= 0.089 % der Kugel, V_Hydrat=    13.51 km^3, M_Xe=    13.63 Gt (  0.3 % des Vorrats)
+feucht   H=  1000 m hs= 150 m T0=312.5 G=37.50  p_f= 9.910 bar (-  0.9 %), z*= 0.953 km, Flaeche= 0.087 % der Kugel, V_Hydrat=    44.24 km^3, M_Xe=    44.66 Gt (  0.9 % des Vorrats)
+feucht   H=  2000 m hs= 150 m T0=312.5 G=37.50  p_f= 9.825 bar (-  1.7 %), z*= 0.956 km, Flaeche= 0.085 % der Kugel, V_Hydrat=    86.37 km^3, M_Xe=    87.18 Gt (  1.7 % des Vorrats)
+feucht   H=   100 m hs= 300 m T0=312.5 G=37.50  p_f= 9.782 bar (-  2.2 %), z*= 0.958 km, Flaeche= 2.052 % der Kugel, V_Hydrat=   103.96 km^3, M_Xe=   104.94 Gt (  2.2 % des Vorrats)
+feucht   H=   300 m hs= 300 m T0=312.5 G=37.50  p_f= 9.384 bar (-  6.2 %), z*= 0.975 km, Flaeche= 1.936 % der Kugel, V_Hydrat=   294.29 km^3, M_Xe=   297.05 Gt (  6.2 % des Vorrats)
+feucht   H=  1000 m hs= 300 m T0=312.5 G=37.50  p_f= 8.274 bar (- 17.3 %), z*= 1.028 km, Flaeche= 1.627 % der Kugel, V_Hydrat=   824.40 km^3, M_Xe=   832.14 Gt ( 17.3 % des Vorrats)
+feucht   H=  2000 m hs= 300 m T0=312.5 G=37.50  p_f= 7.162 bar (- 28.4 %), z*= 1.086 km, Flaeche= 1.337 % der Kugel, V_Hydrat=  1355.38 km^3, M_Xe=  1368.11 Gt ( 28.4 % des Vorrats)
+feucht   H=   100 m hs= 600 m T0=312.5 G=37.50  p_f= 8.930 bar (- 10.7 %), z*= 0.996 km, Flaeche= 9.506 % der Kugel, V_Hydrat=   481.68 km^3, M_Xe=   486.21 Gt ( 10.7 % des Vorrats)
+feucht   H=   300 m hs= 600 m T0=312.5 G=37.50  p_f= 7.224 bar (- 27.8 %), z*= 1.083 km, Flaeche= 8.225 % der Kugel, V_Hydrat=  1250.26 km^3, M_Xe=  1262.00 Gt ( 27.8 % des Vorrats)
+feucht   H=  1000 m hs= 600 m T0=312.5 G=37.50  p_f= 3.848 bar (- 61.5 %), z*= 1.328 km, Flaeche= 5.467 % der Kugel, V_Hydrat=  2770.42 km^3, M_Xe=  2796.44 Gt ( 61.5 % des Vorrats)
+feucht   H=  2000 m hs= 600 m T0=312.5 G=37.50  p_f= 1.911 bar (- 80.9 %), z*= 1.580 km, Flaeche= 3.595 % der Kugel, V_Hydrat=  3642.76 km^3, M_Xe=  3676.97 Gt ( 80.9 % des Vorrats)
+
+=== Empfindlichkeit: Gleichgewichts-Restdruck, trocken, hs=300 m, H=1 km ===
+trocken  H=  1000 m hs= 300 m T0=312.5 G=62.00  p_f= 3.054 bar (- 69.5 %), z*= 0.610 km, Flaeche= 6.538 % der Kugel, V_Hydrat=  3313.05 km^3, M_Xe=  3344.16 Gt ( 69.5 % des Vorrats)
+trocken  H=  1000 m hs= 300 m T0=312.5 G=62.00  p_f= 4.782 bar (- 52.2 %), z*= 0.696 km, Flaeche= 4.912 % der Kugel, V_Hydrat=  2488.87 km^3, M_Xe=  2512.24 Gt ( 52.2 % des Vorrats)
+trocken  H=  1000 m hs= 300 m T0=312.5 G=62.00  p_f= 5.752 bar (- 42.5 %), z*= 0.758 km, Flaeche= 3.998 % der Kugel, V_Hydrat=  2026.04 km^3, M_Xe=  2045.07 Gt ( 42.5 % des Vorrats)
+trocken  H=  1000 m hs= 300 m T0=305.0 G=62.00  p_f= 3.490 bar (- 65.1 %), z*= 0.630 km, Flaeche= 6.118 % der Kugel, V_Hydrat=  3100.01 km^3, M_Xe=  3129.13 Gt ( 65.1 % des Vorrats)
+trocken  H=  1000 m hs= 300 m T0=320.0 G=62.00  p_f= 6.040 bar (- 39.6 %), z*= 0.778 km, Flaeche= 3.733 % der Kugel, V_Hydrat=  1891.66 km^3, M_Xe=  1909.43 Gt ( 39.6 % des Vorrats)
+
+=== Schwelle: Hydratdicke H, bei der der Restdruck um 10 % faellt ===
+trocken  hs= 150 m: H(10 % Druckverlust) =    773.9 m
+trocken  hs= 300 m: H(10 % Druckverlust) =    118.7 m
+trocken  hs= 600 m: H(10 % Druckverlust) =     44.4 m
+feucht   hs= 150 m: H(10 % Druckverlust) =  14597.7 m
+feucht   hs= 300 m: H(10 % Druckverlust) =    516.0 m
+feucht   hs= 600 m: H(10 % Druckverlust) =     93.0 m
+
+=== Frage 6: Landhoehe, bei der der Luftdruck am Land um Delta gefallen ist (ohne Hydrat) ===
+Druckverlust Delta gegenueber Meeresdruck: p(h)/p0 = (1 - h/z_top)^e, z_top = T0/Gamma
+trocken  e=2.50 Delta=  10 %: h_max =  0.208 km
+trocken  e=2.50 Delta=  25 %: h_max =  0.548 km
+trocken  e=2.50 Delta=  50 %: h_max =  1.221 km
+feucht   e=4.13 Delta=  10 %: h_max =  0.210 km
+feucht   e=4.13 Delta=  25 %: h_max =  0.561 km
+feucht   e=4.13 Delta=  50 %: h_max =  1.287 km
+Kaeltefalle (aus 02): trocken 2.06-2.44 km (fluessig/fest), feucht 3.8-4.6 km (fest).

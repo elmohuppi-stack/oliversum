@@ -121,15 +121,15 @@ describe('sheet2: oxygen and carbon (L9, A1, 5.23, Frage 75/84)', () => {
 });
 
 describe('sheet2: hydrate and snow line (L8, Nachtrag 7 C)', () => {
-  it('hydrate curve through the two anchors', () => {
-    expect(S.hydrateTemp(10)).toBeCloseTo(291.5, 1);
-    expect(S.hydrateTemp(1.5)).toBeCloseTo(273.15, 1);
-    expect(S.hydrateTemp(6)).toBeCloseTo(286.3, 0);
+  it('hydrate curve = Sugahara 2016 eq. (1) (ln p/p0 = −29.204 + 0.10004 T, p0 = 1 MPa)', () => {
+    expect(S.hydrateTemp(10)).toBeCloseTo(291.9, 1);
+    expect(S.hydrateTemp(1.5)).toBeCloseTo(272.96, 1);
+    expect(S.hydrateTemp(6)).toBeCloseTo(286.8, 1);
   });
   it('heights for a ground temperature of 305–320 K', () => {
     const h = [305, 310, 320].map((T) => S.lineHeights(T));
-    within(h[0].hydrate, 0.23, 0.26); // 0,24 km
-    within(h[2].hydrate, 0.49, 0.52); // 0,50 km
+    within(h[0].hydrate, 0.22, 0.24); // 0,23 km
+    within(h[2].hydrate, 0.48, 0.51); // 0,50 km
     within(h[0].snowDry, 0.5, 0.53);
     within(h[2].snowMoist, 1.2, 1.3);
   });

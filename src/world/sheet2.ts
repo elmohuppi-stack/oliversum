@@ -190,10 +190,15 @@ export function lavaSink(meltRate: number, molPerKg: number) {
 }
 
 // ---------- hydrate and snow line (map L8, weltkarte Nachtrag 7 C) ----------
-/** Xe hydrate dissociation: ln p linear in 1/T through 1.5 bar at 273.15 K and 10 bar at 291.5 K [mem; second point is L8] */
+/**
+ * Xe hydrate (sI, three-phase H+Lw+G) dissociation temperature (K) at pressure pBar.
+ * Source: Sugahara, J. Chem. Eng. Data 2016, 61(12), 4057–4060, doi:10.1021/acs.jced.6b00541, eq. (1):
+ * ln(p/p0) = a + bT, p0 = 1 MPa, a = −29.204, b = 0.10004 K⁻¹ (r = 0.99993). Replaces the earlier
+ * memory-based curve (1.5 bar at 273.15 K), which was too low by a factor of about 3 at 273 K.
+ */
 export function hydrateTemp(pBar: number) {
-  const B = Math.log(10 / 1.5) / (1 / 273.15 - 1 / 291.5);
-  return 1 / (1 / 291.5 + Math.log(10 / pBar) / B);
+  const a = -29.204, b = 0.10004; // eq. (1), p in MPa
+  return (Math.log(pBar / 10) - a) / b; // pBar/10 = p in MPa
 }
 
 /** height (km) where the dry adiabat reaches the hydrate curve, and where it reaches 273.15 K (dry and 37 K/km moist) */
@@ -361,6 +366,9 @@ export function hydrateHeld(lineKm: number, hs: number, landFraction: number, th
 /**
  * Steady surface pressure (bar) when hydrate glaciers take xenon from the air and the pressure (∝ xenon mass) moves the
  * hydrate line (T0, K at the sea): fixed point by bisection. Same hypsometry as `hydrateHeld`.
+ * OFFEN (13.12.2026): Der Gletscher-Abschluss ist nicht entschieden. Hier ist die Dicke H frei (nur Massenbilanz).
+ * Der Blindtest Lauf 2 verlangt zusätzlich, dass die Oberseite im Gleichgewicht liegt (H* wird dann berechnet).
+ * Siehe weltkarte.md, Nachtrag 7 C, „Offene Modellfrage“, und plan.md, Abschnitt 11. Keine Zahl daraus ohne Angabe des Modells.
  */
 export function steadyPressure(T0: number, hs: number, landFraction: number, thickness: number) {
   let lo = 0.5, hi = 10;

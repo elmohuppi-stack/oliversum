@@ -1,0 +1,122 @@
+## Schranken
+Trockene Adiabate aus g/cp: 61.97 K/km (Setzung 62 K/km: konsistent)
+Exponent p ~ T^n: dry n = cp/Rs = 2.500; mit 62 K/km: 2.499
+  feucht 35 K/km: n = 4.426
+  feucht 40 K/km: n = 3.873
+Skalenhoehe Xe-Gas bei 310 K: RT/(M g) = 2001 m
+Fluchtgeschwindigkeit 1116 m/s, thermische Geschw. Xe bei 310 K 243 m/s
+Jeans-Parameter (m g R/kT) fuer Xe bei 310 K: 31.7  (> ~6 heisst: Atmosphaere haelt)
+Planetenmasse aus G = 100 G_real: 5.927e+18 kg
+Oberflaeche 5.067e+10 m^2 (50671 km^2), Landflaeche 2.534e+10 m^2
+Xe-Masse der Atmosphaere (10 bar): 5.165e+15 kg = 5.165e+06 Mt
+Gleichgewicht bei 10 bar: T = (ln(1)+29,204)/0,10004 = 291.92 K
+Oberflaechentemperatur 305-320 K liegt ueber dieser Gleichgewichtstemperatur: Hydrat am Boden nicht stabil
+Xe-kritische Temperatur 289.73 K: Oberflaechenluft (305-320 K) ist ueberkritisch; Gleichgewichtsdruck bei 290 K liegt bei 0.825 MPa (< Pc 5.84 MPa)
+Tripelpunkt Xe 161.4 K, 0.82 bar: Eis erst unter ca. 161 K
+
+## Hydrat
+Massenanteil Xe im Xe*5,75 H2O: 55.9 % (Setzung 56 %: konsistent)
+  sI Gitterkonstante 1.19 nm: rho = 1.852 g/cm^3
+  sI Gitterkonstante 1.2 nm: rho = 1.806 g/cm^3
+  sI Gitterkonstante 1.21 nm: rho = 1.761 g/cm^3
+
+## Frage 1 und 2: Hydratgrenze z* und Landanteil oberhalb
+Stabil (Hydrat moeglich) fuer z > z*: p(z)/peq(T(z)) waechst mit z.
+  trocken 62 K/km  Ts=305.0 K: z* =   230.2 m (T(z*) = 290.73 K, p = 8.871 bar)
+  trocken 62 K/km  Ts=312.5 K: z* =   361.9 m (T(z*) = 290.06 K, p = 8.301 bar)
+  trocken 62 K/km  Ts=320.0 K: z* =   493.3 m (T(z*) = 289.41 K, p = 7.780 bar)
+  feucht 35 K/km   Ts=305.0 K: z* =   439.0 m (T(z*) = 289.64 K, p = 7.955 bar)
+  feucht 35 K/km   Ts=312.5 K: z* =   689.5 m (T(z*) = 288.37 K, p = 7.007 bar)
+  feucht 35 K/km   Ts=320.0 K: z* =   939.2 m (T(z*) = 287.13 K, p = 6.189 bar)
+  feucht 40 K/km   Ts=305.0 K: z* =   375.8 m (T(z*) = 289.97 K, p = 8.222 bar)
+  feucht 40 K/km   Ts=312.5 K: z* =   590.5 m (T(z*) = 288.88 K, p = 7.376 bar)
+  feucht 40 K/km   Ts=320.0 K: z* =   804.5 m (T(z*) = 287.82 K, p = 6.633 bar)
+
+Landanteil der Kugeloberflaeche oberhalb z*: 0,5 exp(-z*/hs)
+  trocken 62 K/km  Ts=305.0 z*=   230 m: hs=150:  10.77 %  hs=300:  23.21 %  hs=600:  34.07 %
+  trocken 62 K/km  Ts=312.5 z*=   362 m: hs=150:   4.48 %  hs=300:  14.96 %  hs=600:  27.35 %
+  trocken 62 K/km  Ts=320.0 z*=   493 m: hs=150:   1.86 %  hs=300:   9.66 %  hs=600:  21.97 %
+  feucht 35 K/km   Ts=305.0 z*=   439 m: hs=150:   2.68 %  hs=300:  11.57 %  hs=600:  24.06 %
+  feucht 35 K/km   Ts=312.5 z*=   690 m: hs=150:   0.50 %  hs=300:   5.02 %  hs=600:  15.84 %
+  feucht 35 K/km   Ts=320.0 z*=   939 m: hs=150:   0.10 %  hs=300:   2.18 %  hs=600:  10.45 %
+  feucht 40 K/km   Ts=305.0 z*=   376 m: hs=150:   4.08 %  hs=300:  14.29 %  hs=600:  26.73 %
+  feucht 40 K/km   Ts=312.5 z*=   590 m: hs=150:   0.98 %  hs=300:   6.98 %  hs=600:  18.69 %
+  feucht 40 K/km   Ts=320.0 z*=   804 m: hs=150:   0.23 %  hs=300:   3.42 %  hs=600:  13.08 %
+
+## Frage 3 und 4: Gletscherschicht, Gleichgewichtsdicke, Restdruck, Xe-Menge
+Modell: Schicht uniform ueber dem Land oberhalb z0 (= z*), Flaechenanteil F = 0,5 exp(-z0/hs).
+Oberseite z0+H im Gleichgewicht: ps' = peq(T(z0+H)) / f(z0+H).
+Massenbilanz: Druckverlust p0 - ps' = g rho w H F.  Gleichgewichtsdicke H* = Nullstelle.
+
+  trocken 62 K/km  Ts=305.0 hs= 150: z0= 230.2 m F=10.77 %  H*=  932.1 m  ps'= 0.0537 bar  Verlust= 99.46 %  Xe=5.137e+15 kg  Hydrat=   5088.9 km^3
+  trocken 62 K/km  Ts=305.0 hs= 300: z0= 230.2 m F=23.21 %  H*=  385.8 m  ps'= 1.1325 bar  Verlust= 88.68 %  Xe=4.580e+15 kg  Hydrat=   4537.0 km^3
+  trocken 62 K/km  Ts=305.0 hs= 600: z0= 230.2 m F=34.07 %  H*=  201.7 m  ps'= 3.1937 bar  Verlust= 68.06 %  Xe=3.516e+15 kg  Hydrat=   3482.3 km^3
+  trocken 62 K/km  Ts=312.5 hs= 150: z0= 361.9 m F= 4.48 %  kein Gleichgewicht (Phi > 0 bis Grenze)
+  trocken 62 K/km  Ts=312.5 hs= 300: z0= 361.9 m F=14.96 %  H*=  658.1 m  ps'= 0.2465 bar  Verlust= 97.54 %  Xe=5.038e+15 kg  Hydrat=   4990.3 km^3
+  trocken 62 K/km  Ts=312.5 hs= 600: z0= 361.9 m F=27.35 %  H*=  302.2 m  ps'= 1.8130 bar  Verlust= 81.87 %  Xe=4.229e+15 kg  Hydrat=   4188.8 km^3
+  trocken 62 K/km  Ts=320.0 hs= 150: z0= 493.3 m F= 1.86 %  kein Gleichgewicht (Phi > 0 bis Grenze)
+  trocken 62 K/km  Ts=320.0 hs= 300: z0= 493.3 m F= 9.66 %  H*= 1042.6 m  ps'= 0.0292 bar  Verlust= 99.71 %  Xe=5.150e+15 kg  Hydrat=   5101.4 km^3
+  trocken 62 K/km  Ts=320.0 hs= 600: z0= 493.3 m F=21.97 %  H*=  415.4 m  ps'= 0.9596 bar  Verlust= 90.40 %  Xe=4.670e+15 kg  Hydrat=   4625.4 km^3
+  feucht 35 K/km   Ts=305.0 hs= 150: z0= 439.0 m F= 2.68 %  kein Gleichgewicht (Phi > 0 bis Grenze)
+  feucht 35 K/km   Ts=305.0 hs= 300: z0= 439.0 m F=11.57 %  H*=  785.7 m  ps'= 0.9930 bar  Verlust= 90.07 %  Xe=4.652e+15 kg  Hydrat=   4608.3 km^3
+  feucht 35 K/km   Ts=305.0 hs= 600: z0= 439.0 m F=24.06 %  H*=  152.7 m  ps'= 6.3628 bar  Verlust= 36.37 %  Xe=1.879e+15 kg  Hydrat=   1860.9 km^3
+  feucht 35 K/km   Ts=312.5 hs= 150: z0= 689.5 m F= 0.50 %  kein Gleichgewicht (Phi > 0 bis Grenze)
+  feucht 35 K/km   Ts=312.5 hs= 300: z0= 689.5 m F= 5.02 %  H*= 2004.7 m  ps'= 0.0307 bar  Verlust= 99.69 %  Xe=5.149e+15 kg  Hydrat=   5100.7 km^3
+  feucht 35 K/km   Ts=312.5 hs= 600: z0= 689.5 m F=15.84 %  H*=  484.5 m  ps'= 2.3977 bar  Verlust= 76.02 %  Xe=3.927e+15 kg  Hydrat=   3889.6 km^3
+  feucht 35 K/km   Ts=320.0 hs= 150: z0= 939.2 m F= 0.10 %  kein Gleichgewicht (Phi > 0 bis Grenze)
+  feucht 35 K/km   Ts=320.0 hs= 300: z0= 939.2 m F= 2.18 %  kein Gleichgewicht (Phi > 0 bis Grenze)
+  feucht 35 K/km   Ts=320.0 hs= 600: z0= 939.2 m F=10.45 %  H*=  896.3 m  ps'= 0.7236 bar  Verlust= 92.76 %  Xe=4.791e+15 kg  Hydrat=   4746.2 km^3
+  feucht 40 K/km   Ts=305.0 hs= 150: z0= 375.8 m F= 4.08 %  H*= 2473.4 m  ps'= 0.0025 bar  Verlust= 99.97 %  Xe=5.164e+15 kg  Hydrat=   5115.1 km^3
+  feucht 40 K/km   Ts=305.0 hs= 300: z0= 375.8 m F=14.29 %  H*=  624.5 m  ps'= 1.1647 bar  Verlust= 88.35 %  Xe=4.564e+15 kg  Hydrat=   4520.5 km^3
+  feucht 40 K/km   Ts=305.0 hs= 600: z0= 375.8 m F=26.73 %  H*=  162.6 m  ps'= 5.6956 bar  Verlust= 43.04 %  Xe=2.223e+15 kg  Hydrat=   2202.3 km^3
+  feucht 40 K/km   Ts=312.5 hs= 150: z0= 590.5 m F= 0.98 %  kein Gleichgewicht (Phi > 0 bis Grenze)
+  feucht 40 K/km   Ts=312.5 hs= 300: z0= 590.5 m F= 6.98 %  H*= 1434.7 m  ps'= 0.0757 bar  Verlust= 99.24 %  Xe=5.126e+15 kg  Hydrat=   5077.6 km^3
+  feucht 40 K/km   Ts=312.5 hs= 600: z0= 590.5 m F=18.69 %  H*=  408.1 m  ps'= 2.4468 bar  Verlust= 75.53 %  Xe=3.901e+15 kg  Hydrat=   3864.5 km^3
+  feucht 40 K/km   Ts=320.0 hs= 150: z0= 804.5 m F= 0.23 %  kein Gleichgewicht (Phi > 0 bis Grenze)
+  feucht 40 K/km   Ts=320.0 hs= 300: z0= 804.5 m F= 3.42 %  H*= 2950.1 m  ps'= 0.0006 bar  Verlust= 99.99 %  Xe=5.165e+15 kg  Hydrat=   5116.1 km^3
+  feucht 40 K/km   Ts=320.0 hs= 600: z0= 804.5 m F=13.08 %  H*=  702.9 m  ps'= 0.8941 bar  Verlust= 91.06 %  Xe=4.703e+15 kg  Hydrat=   4658.9 km^3
+
+Gleichgewicht nur mit Oberseite oberhalb 161,4 K; sonst Kaeltefalle (Frost) statt Hydrat.
+Feste Dicken H (100 m, 300 m, 1 km, 2 km) bei Referenz Ts=312,5 K, hs=300 m:
+  trocken 62 K/km  H=   100 m: ps'=  5.6764 bar (Oberseite T=283.86 K, p_top=  4.4645 bar), Verlust  43.24 %, Bilanz verlangt F =   43.66 % (vorhanden 14.96 %)
+  trocken 62 K/km  H=   300 m: ps'=  1.8357 bar (Oberseite T=271.46 K, p_top=  1.2913 bar), Verlust  81.64 %, Bilanz verlangt F =   27.48 % (vorhanden 14.96 %)
+  trocken 62 K/km  H=  1000 m: ps'=  0.0369 bar (Oberseite T=228.06 K, p_top=  0.0168 bar), Verlust  99.63 %, Bilanz verlangt F =   10.06 % (vorhanden 14.96 %)
+  trocken 62 K/km  H=  2000 m: ps'=  0.0002 bar (Oberseite T=166.06 K, p_top=  0.0000 bar), Verlust 100.00 %, Bilanz verlangt F =    5.05 % (vorhanden 14.96 %)
+  feucht 35 K/km   H=   100 m: ps'=  7.4372 bar (Oberseite T=284.87 K, p_top=  4.9368 bar), Verlust  25.63 %, Bilanz verlangt F =   25.88 % (vorhanden  5.02 %)
+  feucht 35 K/km   H=   300 m: ps'=  4.1220 bar (Oberseite T=277.87 K, p_top=  2.4508 bar), Verlust  58.78 %, Bilanz verlangt F =   19.78 % (vorhanden  5.02 %)
+  feucht 35 K/km   H=  1000 m: ps'=  0.5347 bar (Oberseite T=253.37 K, p_top=  0.2113 bar), Verlust  94.65 %, Bilanz verlangt F =    9.56 % (vorhanden  5.02 %)
+  feucht 35 K/km   H=  2000 m: ps'=  0.0311 bar (Oberseite T=218.37 K, p_top=  0.0064 bar), Verlust  99.69 %, Bilanz verlangt F =    5.03 % (vorhanden  5.02 %)
+  feucht 40 K/km   H=   100 m: ps'=  7.0740 bar (Oberseite T=284.88 K, p_top=  4.9434 bar), Verlust  29.26 %, Bilanz verlangt F =   29.54 % (vorhanden  6.98 %)
+  feucht 40 K/km   H=   300 m: ps'=  3.5481 bar (Oberseite T=276.88 K, p_top=  2.2205 bar), Verlust  64.52 %, Bilanz verlangt F =   21.72 % (vorhanden  6.98 %)
+  feucht 40 K/km   H=  1000 m: ps'=  0.3257 bar (Oberseite T=248.88 K, p_top=  0.1349 bar), Verlust  96.74 %, Bilanz verlangt F =    9.77 % (vorhanden  6.98 %)
+  feucht 40 K/km   H=  2000 m: ps'=  0.0117 bar (Oberseite T=208.88 K, p_top=  0.0025 bar), Verlust  99.88 %, Bilanz verlangt F =    5.04 % (vorhanden  6.98 %)
+
+Dichte-Spanne (trocken, Ts=312,5 K, hs=300 m): H* fuer rho 1763 / 1806 / 1851 kg/m^3
+  rho=  1763: H*=  675.8 m, ps'=0.2233 bar
+  rho=  1806: H*=  658.1 m, ps'=0.2465 bar
+  rho=  1851: H*=  640.4 m, ps'=0.2720 bar
+
+## Frage 5: Kaeltefalle (Xe ohne Hydrat)
+Dampfdruck Xe grob: p_vap(T) = exp(9,438 - 1556/T) bar (Naeherung aus Tripelpunkt und kritischem Punkt).
+Kondensation (fluessig) bei T = T_cond(p):  1 bar: 164.9 K, 5 bar: 198.8 K, 10 bar: 218.1 K
+Festes Xe (Frost) unter etwa 161-163 K, unabhaengig von p im Bereich 1-10 bar.
+  trocken 62 K/km  Ts=305.0: fluessig ab z =    1922 m, fest ab z =    2316 m (jeweils ohne Hydrat, Druck aus Adiabate mit 10 bar am Boden)
+  trocken 62 K/km  Ts=320.0: fluessig ab z =    2224 m, fest ab z =    2558 m (jeweils ohne Hydrat, Druck aus Adiabate mit 10 bar am Boden)
+  feucht 35 K/km   Ts=305.0: fluessig ab z =     --  m, fest ab z =    4306 m (jeweils ohne Hydrat, Druck aus Adiabate mit 10 bar am Boden)
+  feucht 35 K/km   Ts=320.0: fluessig ab z =     --  m, fest ab z =     --  m (jeweils ohne Hydrat, Druck aus Adiabate mit 10 bar am Boden)
+  feucht 40 K/km   Ts=305.0: fluessig ab z =    3562 m, fest ab z =    3590 m (jeweils ohne Hydrat, Druck aus Adiabate mit 10 bar am Boden)
+  feucht 40 K/km   Ts=320.0: fluessig ab z =     --  m, fest ab z =    4045 m (jeweils ohne Hydrat, Druck aus Adiabate mit 10 bar am Boden)
+Hydrat-Grenze z* liegt weit unter der Kondensation (Hydrat ~290 K, Kondensation ~210-230 K).
+
+## Frage 6: Obergrenze der Landhoehe (hs) bei erlaubtem Druckverlust
+Kriterium: Druckverlust durch Hydrat hoechstens eps; hs_max = groesste Hoehenskala mit Verlust <= eps.
+  trocken 62 K/km  eps=   1 %: keine Aussage (kein Gleichgewicht)
+  trocken 62 K/km  eps=  10 %: keine Aussage (kein Gleichgewicht)
+  trocken 62 K/km  eps=  50 %: keine Aussage (kein Gleichgewicht)
+  feucht 35 K/km   eps=   1 %: keine Aussage (kein Gleichgewicht)
+  feucht 35 K/km   eps=  10 %: keine Aussage (kein Gleichgewicht)
+  feucht 35 K/km   eps=  50 %: keine Aussage (kein Gleichgewicht)
+  feucht 40 K/km   eps=   1 %: keine Aussage (kein Gleichgewicht)
+  feucht 40 K/km   eps=  10 %: keine Aussage (kein Gleichgewicht)
+  feucht 40 K/km   eps=  50 %: keine Aussage (kein Gleichgewicht)
+

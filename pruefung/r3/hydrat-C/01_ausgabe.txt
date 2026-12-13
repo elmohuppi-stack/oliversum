@@ -1,0 +1,58 @@
+=== 1 Planet ===
+Planetenmasse M = g R^2 / G = 5.927e+18 kg (mit G = 100 G_real)
+Oberflaeche A = 5.0671e+10 m^2
+Luftsaeule bei 10 bar: 1.0194e+05 kg/m^2
+Xe gesamt (gleichmaessig 10 bar auf der Kugel): 5.1652e+15 kg = 5165 Gt
+
+=== 2 Adiabaten ===
+trocken: g/cp = 61.97 K/km (Auftrag: 62 K/km) -> Schranke erfuellt
+Gamma =  62.0 K/km: Druckexponent e = g/(Rs Gamma) = 2.499; T=0 bei z = T0/Gamma = 5.04 km (T0=312.5 K)
+Gamma =  40.0 K/km: Druckexponent e = g/(Rs Gamma) = 3.873; T=0 bei z = T0/Gamma = 7.81 km (T0=312.5 K)
+Gamma =  37.5 K/km: Druckexponent e = g/(Rs Gamma) = 4.131; T=0 bei z = T0/Gamma = 8.33 km (T0=312.5 K)
+Gamma =  35.0 K/km: Druckexponent e = g/(Rs Gamma) = 4.426; T=0 bei z = T0/Gamma = 8.93 km (T0=312.5 K)
+Hinweis: trocken gilt p ~ T^(5/2) (e = cp/Rs = 2.5, exakt fuer einatomiges Gas).
+
+Saettigungs-Lapse (reines Xe, Clapeyron/Emanuel-Form mit q=1), Schranke fuer 'feucht':
+  L =   80 kJ/kg, T =   190 K: Gamma_sat =  25.4 K/km
+  L =   80 kJ/kg, T =   220 K: Gamma_sat =  29.4 K/km
+  L =   80 kJ/kg, T =   250 K: Gamma_sat =  33.4 K/km
+  L =   96 kJ/kg, T =   190 K: Gamma_sat =  21.0 K/km
+  L =   96 kJ/kg, T =   220 K: Gamma_sat =  24.5 K/km
+  L =   96 kJ/kg, T =   250 K: Gamma_sat =  27.9 K/km
+  -> Die Auftragswerte 35-40 K/km liegen oberhalb dieser Saettigungswerte (~20-30 K/km);
+     nach dieser Rechnung ist 'feucht' ab Oberflaeche nicht konsistent (siehe Bericht).
+
+=== 3 Xe-Phasengrenzen (Clausius-Clapeyron aus Tripel-/Siedepunkt) ===
+  T =  150.0 K: Psat_fl =    0.0404 MPa, Psub =    0.0351 MPa
+  T =  161.4 K: Psat_fl =    0.0825 MPa, Psub =    0.0816 MPa
+  T =  185.0 K: Psat_fl =    0.2734 MPa, Psub =    0.3364 MPa
+  T =  200.0 K: Psat_fl =    0.5054 MPa, Psub =    0.6956 MPa
+  T =  250.0 K: Psat_fl =    2.3003 MPa, Psub =    4.1747 MPa
+  T =  276.0 K: Psat_fl =    4.0717 MPa, Psub =    8.2015 MPa
+  Hinweis: Clausius-Naeherung, Unsicherheit ca. +-20 % (Gedaechtnis).
+
+=== 4 Xe-Hydrat: Dichte und Xe-Anteil ===
+M(Xe.5.75H2O) = 234.89 g/mol; Massenanteil Xe = 0.5590
+Dichte aus sI-Gitterkonstante a (Gitter aus dem Gedaechtnis, a ca. 11.9-12.4 A, mittel-gering):
+  a = 11.90 A: rho_hyd =  1851.7 kg/m^3, Xe in Hydrat =  1035.1 kg/m^3 = 1.035 t/m^3
+  a = 12.00 A: rho_hyd =  1805.7 kg/m^3, Xe in Hydrat =  1009.4 kg/m^3 = 1.009 t/m^3
+  a = 12.20 A: rho_hyd =  1718.4 kg/m^3, Xe in Hydrat =   960.6 kg/m^3 = 0.961 t/m^3
+  a = 12.40 A: rho_hyd =  1636.6 kg/m^3, Xe in Hydrat =   914.8 kg/m^3 = 0.915 t/m^3
+  Zentralwert a = 12.0 A: rho_hyd ca. 1806 kg/m^3 (Ergebnis dieser Rechnung, Sicherheit mittel-gering).
+  1 km^3 Hydrat enthaelt ca. 1.01 Gt Xe (bei 1806 kg/m^3).
+
+=== 5 Schranke: Oberflaechen-Gleichgewicht Hydrat am Meer ===
+  T = 305.0 K: P_eq(Hydrat, zentral) =   4.46 MPa, Luftdruck 10 bar = 1 MPa -> Verhaeltnis p/P_eq = 0.224
+  T = 312.5 K: P_eq(Hydrat, zentral) =   7.15 MPa, Luftdruck 10 bar = 1 MPa -> Verhaeltnis p/P_eq = 0.140
+  T = 320.0 K: P_eq(Hydrat, zentral) =  11.22 MPa, Luftdruck 10 bar = 1 MPa -> Verhaeltnis p/P_eq = 0.089
+  -> Am Meeresspiegel ist Hydrat nicht stabil (P_eq um Faktor 4-20 hoeher als 1 MPa).
+
+=== 6 Schranke: Entweichen (Jeans-Parameter) ===
+v_esc = 1116 m/s, v_mp(Xe, 310 K) = 198 m/s, Jeans-lambda = 31.7
+  -> lambda >> 6: Xe wird praktisch gehalten (Entweichen vernachlaessigbar, Gedaechtnis-Formel).
+
+=== 7 Schranke: Hydrat-Kapazitaet gegen Luftmasse ===
+Xe pro m Hydratschicht je m^2: 1010 kg/m^2 (1 m)
+Luftsaeule 10 bar: 1.019e+05 kg/m^2 = 101.0 m Hydrat ueber die ganze Flaeche
+1 m Hydrat ueber 50 % der Kugel: 0.50 % des Xe-Vorrats
+Druckverlust je m Hydrat (ganze Kugel): 9904 Pa/m = 0.99 % von 10 bar
