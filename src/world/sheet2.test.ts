@@ -1,0 +1,180 @@
+// Tests of world sheet 2: every number below is quoted in weltkarte.md / weltenbau.md / plan.md. If a setting in
+// sheet2.ts changes, this file says which document numbers move. Read it: npx vitest run src/world/sheet2.test.ts
+// Ranges are the documents' ranges; a failing test means the DOCUMENT is wrong (or the setting changed).
+import { describe, expect, it } from 'vitest';
+import * as S from './sheet2';
+
+const within = (x: number, lo: number, hi: number) => {
+  expect(x).toBeGreaterThanOrEqual(lo);
+  expect(x).toBeLessThanOrEqual(hi);
+};
+const km = 1e3;
+
+describe('sheet2: planet and star (F1, F2, F4)', () => {
+  it('Grünhafen', () => {
+    const p = S.planet();
+    expect(p.rho).toBeCloseTo(5526, -1);
+    expect(p.vOrb).toBeCloseTo(789, -1);
+    expect(p.vEsc).toBeCloseTo(1116, -1);
+    expect(p.M / 1e18).toBeCloseTo(5.93, 1);
+    expect(p.pCentre / 1e9).toBeCloseTo(1.7, 1); // 1,7 GPa
+    expect(p.A / 1e6).toBeCloseTo(50700, -2); // km²
+  });
+  it('the luminous body', () => {
+    const s = S.star();
+    expect(s.v).toBeCloseTo(7000, -2);
+    expect(s.yearDays).toBeCloseTo(25, 0);
+    expect(s.earthMasses).toBeCloseTo(2.96, 1);
+    within(s.T, 5400, 5600);
+    expect(s.angularDeg).toBeCloseTo(0.75, 1);
+    expect(s.restShare * 100).toBeCloseTo(0.3, 1); // % of rest energy per Gyr
+    expect(s.tKH).toBeLessThan(1e5); // gravity alone pays the light for ~26 000 a: the anomaly
+  });
+  it('Hill radius of Grünhafen and the synchronous orbit (day 4–6 h)', () => {
+    expect(S.hillRadius(S.planet().M, 1) / S.SET.R).toBeCloseTo(183, 0);
+    expect(S.synchronousRadius(5) / km).toBeCloseTo(687, 0);
+    within(S.synchronousRadius(4) / km, 590, 595);
+    within(S.synchronousRadius(6) / km, 775, 780);
+  });
+  it('equilibrium temperatures (position only)', () => {
+    expect(S.tEq(1)).toBeCloseTo(287, 0);
+    expect(S.tEq(0.7)).toBeCloseTo(343, 0);
+    expect(S.tEq(1.9)).toBeCloseTo(208, 0);
+    expect(S.tEq(2.6)).toBeCloseTo(178, 0);
+  });
+});
+
+describe('sheet2: giants (F7, 5.25, Frage 77)', () => {
+  it('inner and outer', () => {
+    const a = S.giant(0), b = S.giant(1);
+    expect(a.rho).toBeCloseTo(1717, -1);
+    expect(b.rho).toBeCloseTo(1736, -1); // R 900 km gives the same density as the inner one
+    expect(a.vEsc / km).toBeCloseTo(13.2, 1);
+    expect(b.vEsc / km).toBeCloseTo(8.9, 1);
+    expect(b.g).toBeCloseTo(43.7, 0);
+    expect(a.M / b.M).toBeCloseTo(3.34, 1);
+    expect(a.mu).toBeCloseTo(1e-3, 4);
+    expect(b.mu).toBeCloseTo(3e-4, 5);
+  });
+});
+
+describe('sheet2: air (L0, L2)', () => {
+  it('density, sound, scale height', () => {
+    within(S.air(270).rho, 58, 59); // "58 kg/m³" holds near 270 K, not 285 K (55)
+    expect(S.air(285).rho).toBeCloseTo(55.4, 0);
+    within(S.air(310).rho, 50, 52);
+    within(S.air(270).sound, 168, 170);
+    within(S.air(310).sound, 180, 182);
+    within(S.air(285).H / km, 1.8, 1.9);
+    expect(S.air(300).dryLapse).toBeCloseTo(62, 0); // K/km
+  });
+  it('inventories', () => {
+    expect(S.o2Inventory() / 1e13).toBeCloseTo(1.26, 1);
+    expect(S.xenonInventory() / 1e15).toBeCloseTo(5.15, 1);
+  });
+});
+
+describe('sheet2: inside (P0, P1)', () => {
+  it('shell mass, 1 wt-%', () => {
+    const [a, b] = S.shell();
+    expect(a.onePercent / 1e16).toBeCloseTo(2.3, 1);
+    expect(b.onePercent / 1e16).toBeCloseTo(1.9, 1); // not 2,7·10¹⁶
+  });
+  it('heat flux of 25–45 ppm U with Th/U 4: 0,19–0,42 W/m² (P1 window 0,15–0,4)', () => {
+    const f = [S.heatFlux(25, 0.68), S.heatFlux(45, 0.61)];
+    expect(f[0]).toBeCloseTo(0.19, 2);
+    expect(f[1]).toBeCloseTo(0.42, 2);
+  });
+  it('enrichments over CI (U3): one factor does not fit', () => {
+    const lo = S.enrichment(0.1, 0.61, 35), hi = S.enrichment(0.3, 0.68, 35);
+    within(lo.u, 1000, 2000); within(hi.u, 1000, 2000);
+    within(lo.pge, 1.8e4, 2e4); within(hi.pge, 6e4, 6.3e4);
+    expect(hi.pge / lo.u).toBeGreaterThan(10); // PGE and U are enriched by factors a decade apart
+  });
+});
+
+describe('sheet2: oxygen and carbon (L9, A1, 5.23, Frage 75/84)', () => {
+  it('O2 loss from the residence time 0,7–1,3·10⁵ a: 3,1–5,7 kg/s', () => {
+    expect(S.o2LossFromResidence(1.3e5)).toBeCloseTo(3.09, 1);
+    expect(S.o2LossFromResidence(0.7e5)).toBeCloseTo(5.74, 1);
+  });
+  it('lava sink 0,3–6 kg/s', () => {
+    expect(S.lavaSink(500, 0.02)).toBeCloseTo(0.32, 2);
+    expect(S.lavaSink(2000, 0.09)).toBeCloseTo(5.76, 1);
+  });
+  it('carbon for 1 Gyr at constant 1 % O2', () => {
+    const escOnly = [...S.carbonNeed(3.1, 0), ...S.carbonNeed(5.7, 0)];
+    within(Math.min(...escOnly.map((x) => x.shareC)), 0.015, 0.017); // 1,6 % C
+    within(Math.max(...escOnly.map((x) => x.shareC)), 0.035, 0.037); // 3,6 % C
+    const withLava = S.carbonNeed(5.7, 6);
+    within(Math.max(...withLava.map((x) => x.shareC)), 0.07, 0.075); // 7,3 % C
+    within(Math.max(...withLava.map((x) => x.shareCaCO3)), 0.6, 0.62); // 61 % CaCO3
+    // 1,8 % C is 15 % CaCO3 (Nachtrag 6 mixed the two masses up)
+    expect(S.carbonNeed(3.1, 0.3)[0].shareCaCO3 / S.carbonNeed(3.1, 0.3)[0].shareC).toBeCloseTo(100 / 12, 3);
+  });
+  it('the day follows the sea depth (A2): 4–6 h means 150–300 m', () => {
+    expect(S.dayFromDepth(300)).toBeCloseTo(4.6, 1);
+    expect(S.dayFromDepth(100)).toBeCloseTo(7.97, 1);
+    expect(S.dayFromDepth(30)).toBeCloseTo(14.5, 0);
+    within(S.dayFromDepth(200), 5.5, 5.7);
+  });
+});
+
+describe('sheet2: hydrate and snow line (L8, Nachtrag 7 C)', () => {
+  it('hydrate curve through the two anchors', () => {
+    expect(S.hydrateTemp(10)).toBeCloseTo(291.5, 1);
+    expect(S.hydrateTemp(1.5)).toBeCloseTo(273.15, 1);
+    expect(S.hydrateTemp(6)).toBeCloseTo(286.3, 0);
+  });
+  it('heights for a ground temperature of 305–320 K', () => {
+    const h = [305, 310, 320].map((T) => S.lineHeights(T));
+    within(h[0].hydrate, 0.23, 0.26); // 0,24 km
+    within(h[2].hydrate, 0.49, 0.52); // 0,50 km
+    within(h[0].snowDry, 0.5, 0.53);
+    within(h[2].snowMoist, 1.2, 1.3);
+  });
+  it('all xenon as hydrate: ~5 000 km³, 140–320 m over 30–70 % land', () => {
+    expect(S.hydrateSink(0.5).V / 1e9).toBeCloseTo(4843, -2); // km³
+    within(S.hydrateSink(0.7).depthOverLand, 130, 140);
+    within(S.hydrateSink(0.3).depthOverLand, 315, 320);
+  });
+});
+
+describe('sheet2: travel (G0, G1, F7, 5.26, Frage 87)', () => {
+  const cases: [string, number, number, number, number][] = [
+    // name, ratio, departure burn from the 90 km orbit (m/s, ± 20), flight days (± 1), synodic days (± 1)
+    ['hot sister', 0.7, 460, 10, 35],
+    ['cold sister', 1.9, 733, 22, 40],
+    ['belt', 2.6, 1077, 30, 33],
+    ['giant 1', 4.4, 1557, 56, 28],
+    ['giant 2', 8.5, 1963, 130, 26],
+    ['Glutstein', 0.4, 1346, 7, 8],
+  ];
+  for (const [name, r, dep, days, syn] of cases) {
+    it(name, () => {
+      const t = S.trip(r);
+      expect(Math.abs(t.departure - dep)).toBeLessThan(20);
+      expect(Math.abs(t.days - days)).toBeLessThan(1);
+      expect(Math.abs(t.synodicDays - syn)).toBeLessThan(1);
+    });
+  }
+  it('entry speed at home on the way back (needs a heat shield): 1,3–2,6 km/s', () => {
+    within(S.trip(0.7).entryHome, 1280, 1300);
+    within(S.trip(1.9).entryHome, 1500, 1510);
+    within(S.trip(8.5).entryHome, 2600, 2630);
+  });
+  it('round trip to the sisters (own approximation, sister as large as home)', () => {
+    within(S.roundTripSister(1.9, true), 3600, 3700); // balloon there too: ~3,6 km/s
+    within(S.roundTripSister(1.9, false), 5350, 5450); // ground start there: ~5,4
+    within(S.roundTripSister(0.7, true), 3200, 3300);
+  });
+});
+
+describe('sheet2: heating of the upper atmosphere (Nachtrag 7 A) – order of magnitude only', () => {
+  it('tide wave flux at the ground, acoustic estimate: 0,008–0,3 W/m²', () => {
+    within(S.tideWaveFlux(12), 0.007, 0.009);
+    within(S.tideWaveFlux(70), 0.25, 0.27);
+    // against the pure-xenon limit of the upper layer (~4·10⁻⁴ W/m²): 1 % of the wave already exceeds it
+    expect(S.tideWaveFlux(12) * 0.01).toBeGreaterThan(4e-4 * 0.15);
+  });
+});

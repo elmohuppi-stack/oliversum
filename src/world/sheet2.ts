@@ -1,0 +1,284 @@
+// World sheet 2 (13.12.2026): the settings of the NEW world (G = 100×, 63.5 km, luminous body, 10 bar xenon) as DATA,
+// and every derived number of weltkarte.md as a FUNCTION of them. One truth: documents quote this file, not the
+// other way round (plan.md, "Arbeitsregeln gegen das Chaos"). Pure functions, no imports from the game, so the game
+// is not touched and world 1 need not be frozen first. Tests: sheet2.test.ts.
+//
+// Data quality: constants marked [mem] come from memory (stage B at best, see weltkarte 1.2); replace by a cited
+// source before a value may count as stage A.
+
+export const YEAR = 3.156e7; // s
+export const R_GAS = 8.314; // J/(mol K)
+
+// ---------- settings (D in the map: decided, not derived) ----------
+export const SET = {
+  G: 6.674e-11 * 100, // F1
+  R: 63.5e3, // F2, "vorerst"
+  g: 9.81, // F2
+  /** the luminous body (F4): mass chosen so that Grünhafen runs with 7 km/s at a0 */
+  Ms: 1.77e25,
+  a0: 2.41e9, // Grünhafen's orbit radius
+  L: 1.6e23, // luminosity, W
+  Rs: 15.7e6, // radius of the luminous body
+  /** air (L0) */
+  p0: 10e5, // Pa
+  xe: 0.99,
+  o2: 0.01,
+  Mxe: 0.1313, // kg/mol [mem]
+  Mo2: 0.032,
+  gammaXe: 5 / 3, // monatomic
+  cpXe: 158.7, // J/(kg K) = 5/2 R / M
+  tCritXe: 289.7, // K [mem]
+  /** inner structure (P0): core share of the mass */
+  coreFrac: [0.61, 0.68] as const,
+  /** U in the shell, ppm; Th/U (P0) */
+  uPpm: [25, 45] as const,
+  thU: 4,
+  /** giants (F7, 5.25 trial setting) */
+  giants: [
+    { a: 4.4, M: 1.77e22, R: 1350e3 },
+    { a: 8.5, M: 5.3e21, R: 900e3 },
+  ],
+  /** planets of the system in units of a0 (F7) */
+  bodies: { glut: 0.4, hot: 0.7, home: 1, cold: 1.9, belt: 2.6 },
+  /** day (P2) */
+  dayH: [4, 6] as const,
+  orbitAlt: 90e3, // first durable orbit (G1)
+};
+
+// ---------- planet and star ----------
+export function planet() {
+  const { G, R, g } = SET;
+  const GM = g * R * R;
+  const M = GM / G;
+  const A = 4 * Math.PI * R * R;
+  return {
+    GM, M, A,
+    rho: M / ((4 / 3) * Math.PI * R ** 3),
+    vOrb: Math.sqrt(g * R),
+    vEsc: Math.sqrt(2 * g * R),
+    /** pressure in the centre, uniform-density estimate */
+    pCentre: (2 / 3) * Math.PI * G * (M / ((4 / 3) * Math.PI * R ** 3)) ** 2 * R * R,
+  };
+}
+
+export function star() {
+  const { G, Ms, a0, L, Rs } = SET;
+  const v = Math.sqrt((G * Ms) / a0);
+  return {
+    v,
+    yearDays: (2 * Math.PI * a0) / v / 86400,
+    earthMasses: Ms / 5.972e24,
+    rho: Ms / ((4 / 3) * Math.PI * Rs ** 3),
+    gSurface: (G * Ms) / Rs ** 2,
+    /** Kelvin-Helmholtz time: how long gravity alone could pay the light (a lower bound on "anomaly") */
+    tKH: ((G * Ms * Ms) / Rs / L) / YEAR,
+    /** share of rest energy radiated per Gyr */
+    restShare: (L * 1e9 * YEAR) / (Ms * 9e16),
+    /** surface temperature from L and Rs */
+    T: Math.pow(L / (4 * Math.PI * Rs * Rs * 5.670374e-8), 0.25),
+    angularDeg: ((2 * Rs) / a0) * (180 / Math.PI),
+    flux: L / (4 * Math.PI * a0 * a0),
+  };
+}
+
+/** equilibrium temperature of a body at ratio a/a0 for albedo A (a measure of position only) */
+export function tEq(ratio: number, albedo = 0.3) {
+  const f = SET.L / (4 * Math.PI * (ratio * SET.a0) ** 2);
+  return Math.pow((f * (1 - albedo)) / (4 * 5.670374e-8), 0.25);
+}
+
+/** Hill radius of a body of mass m at ratio a/a0 */
+export function hillRadius(m: number, ratio: number) {
+  return ratio * SET.a0 * Math.cbrt(m / (3 * SET.Ms));
+}
+
+/** synchronous orbit radius (from the centre) for a day of T hours */
+export function synchronousRadius(dayH: number) {
+  const T = dayH * 3600;
+  return Math.cbrt((planet().GM * T * T) / (4 * Math.PI * Math.PI));
+}
+
+// ---------- giants ----------
+export function giant(i: 0 | 1) {
+  const { G, giants } = SET;
+  const { M, R, a } = giants[i];
+  return {
+    M, R, a,
+    rho: M / ((4 / 3) * Math.PI * R ** 3),
+    g: (G * M) / (R * R),
+    vEsc: Math.sqrt((2 * G * M) / R),
+    mu: M / SET.Ms,
+    hill: hillRadius(M, a),
+  };
+}
+
+// ---------- the air ----------
+/** ideal-gas numbers of the xenon air at ground temperature T (the real gas deviates by ~5-8 % near T_crit) */
+export function air(T: number) {
+  const { p0, g, Mxe, gammaXe } = SET;
+  const Rs = R_GAS / Mxe;
+  const H = (Rs * T) / g;
+  return {
+    rho: (p0 * Mxe) / (R_GAS * T),
+    sound: Math.sqrt((gammaXe * Rs) * T),
+    H,
+    dryLapse: (g / SET.cpXe) * 1000, // K/km
+    /** ideal-gas pressure ratio exponent along the dry adiabat: p ∝ T^k */
+    kAdiabat: g / (Rs * (g / SET.cpXe)),
+  };
+}
+
+/** O2 inventory of the air: the column of O2 in a well-mixed air of mean molar mass */
+export function o2Inventory(o2 = SET.o2) {
+  const { p0, g } = SET;
+  const Mmean = SET.xe * SET.Mxe + o2 * SET.Mo2;
+  const A = planet().A;
+  return (((o2 * p0) / g) * (SET.Mo2 / Mmean)) * A;
+}
+
+export function xenonInventory() {
+  const { p0, g } = SET;
+  return (SET.xe * p0 / g) * (SET.Mxe / (SET.xe * SET.Mxe + SET.o2 * SET.Mo2)) * planet().A;
+}
+
+// ---------- inside: shell, heat, enrichment ----------
+export function shell() {
+  const M = planet().M;
+  return SET.coreFrac.map((c) => ({ core: c, mass: (1 - c) * M, onePercent: 0.01 * (1 - c) * M }));
+}
+
+/** radiogenic heat flux today (W/m²) for U ppm and Th/U, spread over the silicate mass only */
+export function heatFlux(uPpm: number, coreFrac: number) {
+  // heat per kg today [mem]: U (natural) 9.8e-5 W/kg, Th 2.64e-5 W/kg
+  const u = uPpm * 1e-6, th = u * SET.thU;
+  const per = u * 9.8e-5 + th * 2.64e-5; // W per kg of silicate
+  const P = per * (1 - coreFrac) * planet().M;
+  return P / planet().A;
+}
+
+/** enrichment over CI chondrites; CI: U 8 ppb, platinum metals ~3.3 ppm [mem] */
+export function enrichment(pgeShareOfCore: number, coreFrac: number, uPpm: number) {
+  const uBulk = uPpm * 1e-6 * (1 - coreFrac);
+  const pgeBulk = pgeShareOfCore * coreFrac;
+  return { u: uBulk / 8e-9, pge: pgeBulk / 3.3e-6 };
+}
+
+// ---------- oxygen, carbon, water ----------
+/** O2 loss in kg/s from a mean residence time (years) */
+export function o2LossFromResidence(years: number, o2 = SET.o2) {
+  return o2Inventory(o2) / (years * YEAR);
+}
+
+/**
+ * Carbon needed for `years` of air at constant `lossO2` + `lava` O2 sinks (kg/s each); C per O2: 12/32 (burying one
+ * mole of C releases one mole of O2). Returns kg C, share of silicate (C), and as CaCO3.
+ */
+export function carbonNeed(lossO2: number, lavaO2: number, years = 1e9) {
+  const O2 = (lossO2 + lavaO2) * years * YEAR;
+  const C = O2 * (12 / 32);
+  return shell().map((s) => ({
+    core: s.core,
+    C,
+    shareC: C / s.mass,
+    shareCaCO3: (C * (100 / 12)) / s.mass,
+  }));
+}
+
+/** lava O2 sink in kg/s: melt rate (kg/s) × mol O2 per kg melt × 32 g/mol */
+export function lavaSink(meltRate: number, molPerKg: number) {
+  return meltRate * molPerKg * 0.032;
+}
+
+// ---------- hydrate and snow line (map L8, weltkarte Nachtrag 7 C) ----------
+/** Xe hydrate dissociation: ln p linear in 1/T through 1.5 bar at 273.15 K and 10 bar at 291.5 K [mem; second point is L8] */
+export function hydrateTemp(pBar: number) {
+  const B = Math.log(10 / 1.5) / (1 / 273.15 - 1 / 291.5);
+  return 1 / (1 / 291.5 + Math.log(10 / pBar) / B);
+}
+
+/** height (km) where the dry adiabat reaches the hydrate curve, and where it reaches 273.15 K (dry and 37 K/km moist) */
+export function lineHeights(T0: number) {
+  const a = air(T0);
+  const Gam = a.dryLapse; // K/km
+  let hydrate = NaN;
+  for (let z = 0; z < 6; z += 0.001) {
+    const T = T0 - Gam * z;
+    if (T <= 0) break;
+    const p = 10 * Math.pow(T / T0, a.kAdiabat);
+    if (T <= hydrateTemp(p)) { hydrate = z; break; }
+  }
+  return {
+    hydrate,
+    snowDry: (T0 - 273.15) / Gam,
+    snowMoist: (T0 - 273.15) / 37,
+  };
+}
+
+/** volume of hydrate that holds all xenon of the air (hydrate: 56 % Xe by mass, density ~1.9e3 kg/m³ [mem]), and its depth over `landFraction` of the surface */
+export function hydrateSink(landFraction: number) {
+  const mHyd = xenonInventory() / 0.56;
+  const V = mHyd / 1900;
+  return { mHyd, V, depthOverLand: V / (landFraction * planet().A) };
+}
+
+// ---------- orbits and travel (all Hohmann, circular, coplanar) ----------
+export function hohmann(ratio1: number, ratio2: number) {
+  const mu = SET.G * SET.Ms;
+  const a1 = ratio1 * SET.a0, a2 = ratio2 * SET.a0;
+  const v1 = Math.sqrt(mu / a1), v2 = Math.sqrt(mu / a2);
+  const at = (a1 + a2) / 2;
+  const dep = Math.abs(v1 * (Math.sqrt((2 * a2) / (a1 + a2)) - 1)); // v_inf at the start body
+  const arr = Math.abs(v2 * (1 - Math.sqrt((2 * a1) / (a1 + a2)))); // v_inf at the target body
+  return { vInfDep: dep, vInfArr: arr, days: (Math.PI * Math.sqrt((at ** 3) / mu)) / 86400 };
+}
+
+/** burn from a circular orbit at altitude `alt` to leave with excess speed vInf from a body with GM */
+export function departureBurn(vInf: number, GM = planet().GM, R = SET.R, alt = SET.orbitAlt) {
+  const r = R + alt;
+  const vc = Math.sqrt(GM / r);
+  return Math.sqrt(vInf * vInf + (2 * GM) / r) - vc;
+}
+
+/** speed at which a returning ship meets the surface/atmosphere edge of a Grünhafen-sized planet (no braking burn) */
+export function entrySpeed(vInf: number) {
+  return Math.sqrt(vInf * vInf + planet().vEsc ** 2);
+}
+
+/** one-way departure cost from Grünhafen's orbit to a body at ratio r, entry speed on the way home */
+export function trip(ratio: number) {
+  const h = hohmann(1, ratio);
+  return {
+    ...h,
+    departure: departureBurn(h.vInfDep),
+    entryHome: entrySpeed(h.vInfDep),
+    synodicDays: 1 / Math.abs(1 / (yearDaysAt(1)) - 1 / yearDaysAt(ratio)),
+  };
+}
+
+export function yearDaysAt(ratio: number) {
+  const a = ratio * SET.a0;
+  return (2 * Math.PI * Math.sqrt((a ** 3) / (SET.G * SET.Ms))) / 86400;
+}
+
+/**
+ * Round trip to a Grünhafen-sized body with air (the sisters), in km/s units of m/s: balloon start at home, then
+ * orbit there either with a balloon (`balloonThere`) or from the ground (`groundStart`, the middle of 2.5–3.3).
+ * Own approximation: the sister is taken to be as large as Grünhafen. Aerobraking on arrival and on return: no burn.
+ */
+export function roundTripSister(ratio: number, balloonThere: boolean, balloonToOrbit = 1150, groundStart = 2900) {
+  const h = hohmann(1, ratio);
+  const out = departureBurn(h.vInfDep);
+  const back = departureBurn(h.vInfArr);
+  return balloonToOrbit + out + (balloonThere ? balloonToOrbit : groundStart) + back;
+}
+
+/** days for a flat ocean basin: the day follows 2 × basin period ∝ 1/sqrt(depth); reference 4.6 h at 300 m (5.20/5.23, A2) */
+export function dayFromDepth(depth: number) {
+  return 4.6 * Math.sqrt(300 / depth);
+}
+
+/** acoustic-type energy flux of a pressure wave dp at the ground, W/m²: ½ dp² / (ρ c). Order of magnitude only (weltkarte Nachtrag 7 A); how much of it breaks above the homopause is NOT computed. */
+export function tideWaveFlux(dpPa: number, T = 300) {
+  const a = air(T);
+  return (0.5 * dpPa * dpPa) / (a.rho * a.sound);
+}
