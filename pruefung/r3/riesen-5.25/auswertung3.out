@@ -1,0 +1,19 @@
+== Probeeinstellung 4,4/8,5: 20 Läufe, längster t = 4.00 Mio a, kürzester 4.00
+   kalte Schwester: e max Median 0.048 (Spanne 0.042-0.072), i max Median 1.5° (Spanne 1.0-2.0), |Δa| max 0.001
+   ausgeworfen oder e>0,5: 0 von 20; Zeiten: []
+   Grünhafen e max Median 0.015 (max 0.019); heisse Schwester e max Median 0.015 (max 0.020)
+   Trend kalte Schwester: e max erste Hälfte/zweite Hälfte im Median 0.048/0.046, i 1.5/1.5°
+== Kontrolle 4,5/8,0: 10 Läufe, längster t = 4.00 Mio a, kürzester 4.00
+   kalte Schwester: e max Median 22.754 (Spanne 0.126-2904.408), i max Median 124.0° (Spanne 3.9-179.2), |Δa| max 930549.251
+   ausgeworfen oder e>0,5: 6 von 10; Zeiten: [np.float64(0.06), np.float64(0.14), np.float64(0.67), np.float64(0.77), np.float64(0.26), np.float64(0.14)]
+   Grünhafen e max Median 0.030 (max 0.088); heisse Schwester e max Median 0.040 (max 0.107)
+   Trend kalte Schwester: e max erste Hälfte/zweite Hälfte im Median 0.904/22.749, i 80.1/124.0°
+   auffällig: ctl_201 e4 max 0.151 i4 max 4.9 ausgeworfen bei nan
+   auffällig: ctl_202 e4 max 1.000 i4 max 152.6 ausgeworfen bei 0.06
+   auffällig: ctl_203 e4 max 2828.527 i4 max 179.2 ausgeworfen bei 0.14
+   auffällig: ctl_205 e4 max 44.508 i4 max 149.3 ausgeworfen bei 0.67
+   auffällig: ctl_206 e4 max 1485.724 i4 max 129.6 ausgeworfen bei 0.77
+   auffällig: ctl_208 e4 max 108.360 i4 max 141.3 ausgeworfen bei 0.26
+   auffällig: ctl_209 e4 max 2904.408 i4 max 118.4 ausgeworfen bei 0.14
+conv_dt02.txt e4 max 0.0455 i4 max 1.47 e3 max 0.0158 a4 1.8997-1.9008
+conv_dt04.txt e4 max 0.0460 i4 max 1.47 e3 max 0.0158 a4 1.8997-1.9008

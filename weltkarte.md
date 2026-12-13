@@ -1447,9 +1447,9 @@ Statt **36–57** mal die Fluchtgeschwindigkeit sind es meist **1–6**; nur sel
 3. (e) leicht: 10⁻⁴/10⁻⁴ bei 5,4/8,0 (stabilste Lösung, nicht Jupiter-artig).
 4. (c) außen schwerer und (b) 10⁻³/10⁻³: nur mit weiterer Prüfung.
 
-**Was kippen könnte:** nur 1–3 Anfangswinkel je Anordnung (die kalte Schwester reagiert empfindlich, ein Test mit 10–20 Winkeln fehlt); 10⁹ a bleibt Extrapolation; nicht gerechnet: Monde, Gezeiten, Schiefe, Gürtel über 10⁹ a; Säkulartheorie linear. Der Prüfer fand die Saturn-Umlaufzeit in seiner Sonnensystem-Gegenprobe 0,7 % daneben (Jupiter 0,04 %), Ursache ungeklärt (vermutlich Startwerte).
+**Was kippen könnte:** nur 1–3 Anfangswinkel je Anordnung (die kalte Schwester reagiert empfindlich; **nachgeholt in 5.27**, 20 Winkel, siehe dort); 10⁹ a bleibt Extrapolation; nicht gerechnet: Monde, Gezeiten, Schiefe, Gürtel über 10⁹ a; Säkulartheorie linear. Der Prüfer fand die Saturn-Umlaufzeit in seiner Sonnensystem-Gegenprobe 0,7 % daneben (Jupiter 0,04 %), Ursache ungeklärt (vermutlich Startwerte).
 
-**Urteil (Stufe B):** Die Anordnung **μ₁ = 10⁻³ bei 4,4 a₀, μ₂ = 3·10⁻⁴ bei 8,5 a₀, Riesen-e 0,03 mit gegenüberliegenden Perihelen** trägt in 4 Mio a und gibt dem Spieler sein Jupiter-Saturn-Bild (Masse 1,8·10²² und 5,3·10²¹ kg). **Meine Anordnung aus dem ersten Teil (4,5/8, μ ≤ 3·10⁻⁴) ist damit ersetzt:** 4,5/8 mit schwerem inneren Riesen wirft die kalte Schwester aus. Setzung steht noch aus; offen: ein Test der kalten Schwester mit 10–20 Anfangswinkeln, Langzeitstabilität (10⁹ a), Eisgürtel bei 12–15 a₀.
+**Urteil (Stufe B):** Die Anordnung **μ₁ = 10⁻³ bei 4,4 a₀, μ₂ = 3·10⁻⁴ bei 8,5 a₀, Riesen-e 0,03 mit gegenüberliegenden Perihelen** trägt in 4 Mio a und gibt dem Spieler sein Jupiter-Saturn-Bild (Masse 1,8·10²² und 5,3·10²¹ kg). **Meine Anordnung aus dem ersten Teil (4,5/8, μ ≤ 3·10⁻⁴) ist damit ersetzt:** 4,5/8 mit schwerem inneren Riesen wirft die kalte Schwester aus. Setzung als Probeeinstellung getroffen (13. Dezember 2026); der Test der kalten Schwester mit 20 Anfangswinkeln ist in **5.27** bestanden. Offen: Langzeitstabilität (10⁹ a), Eisgürtel bei 12–15 a₀.
 
 ### 5.26 Reisekosten zu den Riesen in der Probeeinstellung (4,4 und 8,5 a₀) – 13. Dezember 2026
 
@@ -1476,3 +1476,28 @@ Statt **36–57** mal die Fluchtgeschwindigkeit sind es meist **1–6**; nur sel
 5. **Nicht gerechnet:** Exzentrizität der Riesen (0,03 verschiebt Abflug um ~±50 m/s), Ebenenwechsel (≤ 1°, ~0,1 km/s), Gravitationsschleudern (Hohmann ist nur die Obergrenze für einfache Reisen), die Kosten zu den Monden der Riesen (aus 5.21 übernommen), Gezeiten des Zentralkörpers, die Photonendruck-Bahnen.
 
 **Urteil (Stufe C):** Die Probeeinstellung ändert die Reisekosten kaum. Alle Ziele bleiben im Rahmen von 3–4 km/s; der äußere Riese samt Mond liegt mit bis 3,5 km/s an dessen oberer Kante (spät 4–5 km/s reichen).
+
+### 5.27 Test der kalten Schwester mit 20 Anfangswinkeln (Probeeinstellung 4,4/8,5) – 13. Dezember 2026
+
+**Frage:** Trägt die Probeeinstellung aus 5.25 über viele Anfangswinkel, besonders für die kalte Schwester, die im blinden Lauf die empfindlichste war? **Eigene Rechnung, Stufe C, nicht blind geprüft;** Skripte und Ausgaben `pruefung/r3/riesen-5.25/` (`planets3.c`, `run3.sh`, `auswertung3.py`, `auswertung3.out`, `out3/`).
+
+**Annahmen:** wie 5.25 (N-Körper, Democratic-Heliocentric, G = 100 ×), ohne Glutstein (3 % Masse, nur für den Schritt); Riesen 1,8·10²² kg bei 4,4 a₀ und 5,3·10²¹ kg bei 8,5 a₀, e 0,03 mit gegenüberliegenden Perihelen, Neigungen 0,3° und 0,9°; 20 Anfangswinkel je 4 Mio a (Schritt 0,04 Jahre-Einheit); Kontrolle: 10 Läufe bei 4,5/8,0 (im blinden Lauf 5.25 wurde die kalte Schwester dort in 2 von 3 Fällen ausgeworfen); Schrittweitenprobe 0,3 Mio a mit halbem Schritt.
+
+| | Probe 4,4/8,5 (20 Läufe) | Kontrolle 4,5/8,0 (10 Läufe) |
+|---|---|---|
+| Auswürfe der kalten Schwester | **0 von 20** | **6 von 10** (nach 0,06–0,77 Mio a) |
+| kalte Schwester e max (Median, Spanne) | **0,048** (0,042–0,072) | nach Auswurf unbrauchbar |
+| kalte Schwester i max (Median, Spanne) | **1,5°** (1,0–2,0) | nach Auswurf unbrauchbar |
+| kalte Schwester Halbachse | 1,8997–1,9008 (keine Drift) | – |
+| Grünhafen e max (Median, max) | **0,015** (max 0,019) | 0,030 (max 0,088) |
+| heiße Schwester e max (Median, max) | 0,015 (max 0,020) | 0,040 (max 0,107) |
+| Trend erste/zweite Hälfte | keiner (0,048 / 0,046) | – |
+
+**Schrittweitenprobe:** kalte Schwester e max 0,0455 (Schritt 0,02) gegen 0,0460 (Schritt 0,04), Grünhafen 0,0158 in beiden. Der Schritt ist nicht der Grund.
+
+**Befunde:**
+1. **Die Probeeinstellung trägt über 20 Anfangswinkel:** keine Auswürfe, kein Trend, keine Drift der Halbachse. Die kalte Schwester bleibt bei e ≤ 0,072 und i ≤ 2,0°.
+2. **Die Kontrolle bestätigt den blinden Befund:** bei 4,5/8,0 wirft die kalte Schwester in 6 von 10 Läufen aus. Das Ergebnis ist also nicht Zufall der Anfangswinkel, sondern die Lage 4,5/8,0 selbst.
+3. **Meine Zahlen aus 5.25 und dem Plan waren zu knapp:** Ich hatte e der kalten Schwester ≤ 0,09 und i ≤ 1,9° angegeben. Über 20 Winkel liegt das Maximum bei e 0,072 und i 2,0°. Grünhafens e reicht bis 0,019 statt 0,014. Die Werte sind richtiggestellt.
+
+**Urteil (Stufe C):** Die Probeeinstellung 4,4 a₀ (1,8·10²² kg) und 8,5 a₀ (5,3·10²¹ kg), Riesen-e 0,03 mit gegenüberliegenden Perihelen, trägt über 20 Anfangswinkel für 4 Mio a. Die kalte Schwester ist damit nicht mehr offen, **über 1 Mrd a bleibt Extrapolation.**
