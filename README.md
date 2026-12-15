@@ -28,13 +28,7 @@ Die vollständige Beschreibung von Bedienung, Touch-Steuerung und Werkstatt-Para
 
 ## Veröffentlichen
 
-Oliversum läuft online in der Spielesammlung unter `games.elmarhepp.de/games/oliversum/`. Die Sammlung (`../games`) hat keinen Build-Schritt und liefert eine fertig gebaute Kopie aus:
-
-```bash
-npm run to-games     # baut und kopiert dist/ nach ../games/games/oliversum/
-```
-
-Danach in `../games` committen, pushen und dort `./deploy.sh main elmarhepp` ausführen. Vor jedem `npm run to-games` die Version in `package.json` erhöhen; sie erscheint im Menü und unten rechts, mit Commit und Baudatum (ein `+` am Commit heißt: mit nicht committeten Änderungen gebaut). Das Startmenü verlinkt relativ auf `../../index.html` und `../../datenschutz.html`; lokal führen diese Links ins Leere.
+Oliversum läuft online unter `https://games.elmarhepp.de/games/oliversum/` (Spielesammlung, Adresse unverändert, damit die Spielstände im Browser bleiben). Es wird auf dem Server in einem eigenen Container gebaut: ein Push auf `master` rollt aus (GitHub Actions, Workflow `deploy`), zurück geht es über *Actions → deploy → Run workflow* mit einem älteren Commit. Kein Kopieren in `../games` mehr. Vor jedem Ausrollen die Version in `package.json` erhöhen; sie erscheint im Menü und unten rechts, mit Commit und Baudatum (auf dem Server fehlt `.git` im Build, dort steht der Commit leer). Das Startmenü verlinkt relativ auf `../../index.html` und `../../datenschutz.html`; lokal führen diese Links ins Leere.
 
 ## Wo was steht
 
@@ -47,7 +41,7 @@ Danach in `../games` committen, pushen und dort `./deploy.sh main elmarhepp` aus
 | [stufen/](stufen/) | Protokolle der gebauten Stufen 2–6 (alter Maßstab) und der Plan für den Erkundungs-Test ([erkundung.md](stufen/erkundung.md)) |
 | [pruefung/](pruefung/) | Prüfskripte und Ausgaben je Runde; [auftrag.md](pruefung/auftrag.md) ist die Vorlage für blinde Zweitprüfungen |
 | `src/` | das Spiel: `orbit/`, `physics/`, `ship/`, `astro/`, `systems/` (System als Daten), `world/` (Gelände, Himmel, Weltblatt `sheet.test.ts`), `ui/`, `view/`, `input/`, `audio/` |
-| `scripts/`, `messungen/` | Werkstatt-Fotos, Leistungsmessung, `to-games`; Messergebnisse je Version |
+| `scripts/`, `messungen/` | Werkstatt-Fotos, Leistungsmessung; Messergebnisse je Version |
 | `mockups/` | Stil-Mockups: `mockups/index.html` per Doppelklick öffnen, ohne Server; nur zum Anschauen (Stil C ist gewählt) |
 
 ## Lizenzen
