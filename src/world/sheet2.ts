@@ -388,17 +388,51 @@ export function xenonSaturation(T: number) {
   return 0.8168 * Math.exp(-(15800 / R) * (1 / T - 1 / 161.4));
 }
 
-/** height (km) at which the dry adiabat (or a lapse rate `lapse` K/km) reaches xenon saturation: above it xenon freezes out of the air (cold trap) */
+/**
+ * height (km) at which the dry adiabat (or a constant lapse rate `lapse` K/km) reaches xenon saturation (cold trap).
+ * At the crossing T ≈ 176–186 K, above the triple point (161.4 K): xenon condenses as LIQUID (dew, rain, fog), not frost.
+ * The pressure follows the hydrostatic law for the given lapse, p ∝ T^(g/(R_s·Γ)); for the dry adiabat that is T^(c_p/R_s).
+ * (Fixed 13.12.2026, Durchsicht 8: the constant-lapse branch used the dry exponent; 37 K/km gave 3.2–3.7 km, correct
+ * hydrostatics gives 4.0–4.5 km. A constant moist lapse up to 4 km is unrealistic anyway: use `xenonCondensationMoist`.)
+ * Caveat: the infinite adiabat ignores the tropopause; if the air above ~2 km is radiative at ~210–230 K, xenon never
+ * condenses (weltkarte, Eingangsliste).
+ */
 export function xenonFrostHeight(T0: number, p0Bar = 10, lapse?: number) {
   const a = air(T0);
   const L = lapse ?? a.dryLapse;
+  const k = SET.g / ((R_GAS / SET.Mxe) * (L / 1000));
   for (let z = 0; z < 8; z += 0.001) {
     const T = T0 - L * z;
     if (T <= 20) break;
-    const p = p0Bar * Math.pow(T / T0, a.kAdiabat);
+    const p = p0Bar * Math.pow(T / T0, k);
     if (p >= 0.0 && xenonSaturation(T) <= p * SET.xe) return z;
   }
   return NaN;
+}
+
+/** water saturation pressure over liquid, Pa (Bolton 1980 form) [mem] */
+export function waterSaturation(T: number) {
+  const c = T - 273.15;
+  return 611.2 * Math.exp((17.67 * c) / (c + 243.5));
+}
+
+/**
+ * Xenon condensation height (km) along a pseudo-adiabat that is saturated with water at the ground and dries out with
+ * height (the lapse rate rises from ~34–43 K/km at the sea towards the dry 62 K/km). Hydrostatic in 1 m steps, ideal gas,
+ * latent heat of water 2.5 MJ/kg [mem]. Same caveat as `xenonFrostHeight` (tropopause). Durchsicht 8, 13.12.2026.
+ */
+export function xenonCondensationMoist(T0: number, p0Bar = 10) {
+  const Rs = R_GAS / SET.Mxe, cp = SET.cpXe, g = SET.g, Lv = 2.5e6, eps = 0.018 / SET.Mxe;
+  let T = T0, p = p0Bar * 1e5;
+  for (let z = 0; z < 8000; z += 1) {
+    const e = waterSaturation(T);
+    const r = (eps * e) / (p - e);
+    const lapse = (g / cp) * (1 + (Lv * r) / (Rs * T)) / (1 + (Lv * Lv * r) / (cp * 461.5 * T * T));
+    T -= lapse;
+    p *= Math.exp(-g / (Rs * T));
+    if (xenonSaturation(T) * 1e5 <= p * SET.xe) return { km: (z + 1) / 1000, T, pBar: p / 1e5 };
+  }
+  return { km: NaN, T, pBar: p / 1e5 };
 }
 
 // ---------- carbon budget of the air (map A1, L9; Abschätzung B) ----------

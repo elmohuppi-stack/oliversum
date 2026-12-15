@@ -231,11 +231,16 @@ describe('hydrate on land and the height of mountains (Abschätzung C, Frage 85)
     within(S.steadyPressure(312, 150, 0.5, 300), 8.4, 9.2);
     within(S.steadyPressure(312, 300, 0.5, 1000), 2, 3.4);
   });
-  it('xenon freezes out of the air at 1.9–2.2 km (dry adiabat) or 3.2–3.7 km (37 K/km): a cold trap above', () => {
+  it('xenon condenses (liquid, above the triple point) at 1.9–2.2 km (dry adiabat), 2.1–2.7 km (moist pseudo-adiabat); constant 37 K/km would give 4.0–4.5 km', () => {
     within(S.xenonFrostHeight(305), 1.8, 2.0);
     within(S.xenonFrostHeight(320), 2.1, 2.3);
-    within(S.xenonFrostHeight(305, 10, 37), 3.1, 3.3);
-    within(S.xenonFrostHeight(320, 10, 37), 3.6, 3.8);
+    within(S.xenonFrostHeight(305, 10, 37), 3.9, 4.1);
+    within(S.xenonFrostHeight(320, 10, 37), 4.4, 4.6);
+    const m305 = S.xenonCondensationMoist(305), m320 = S.xenonCondensationMoist(320);
+    within(m305.km, 2.0, 2.3);
+    within(m320.km, 2.6, 2.8);
+    // the crossing lies above the triple point (161.4 K): liquid xenon, not frost
+    expect(m320.T).toBeGreaterThan(161.4);
     expect(S.xenonSaturation(165.05)).toBeCloseTo(1.013, 3);
   });
 });

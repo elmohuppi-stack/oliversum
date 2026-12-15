@@ -48,7 +48,7 @@ Neu geschrieben am 11. Dezember 2026, nach den Spielentscheidungen und den Prüf
 | Klima | Mittel 305–320 K, kaum Tag–Nacht-Unterschied | L5 |
 | Meer | **flach**: Becken auf 30–70 % der Fläche, ~180–400 m tief; es hält den Tag | M1 |
 | Inneres | Merkur-artig: großer Metallkern mit Platinmetallen, dünne Gesteinsschale, U+Th-reich | P0, P1 |
-| Alter | Planet ~1 Mrd a, alte Kruste ~800 Mio a; **dichte Luft so alt wie der Planet** (~1 Mrd a; entschieden 12. Dezember 2026); der Sauerstoff war bis vor ~300 Mio a niedrig (~0,1 %) und stieg dann auf 1 %, der Kohlenstoff liegt als oxidierter Vorrat im Gestein (≥ 1 Gew.-% der Schale; zählt man die Lava, die Sauerstoff frisst, eher 3–8 %, also eine Schale mit viel Kalkstein – offen, Frage 84); ein fallender kleiner Mond kann den Anstieg angestoßen haben | F8, A1 |
+| Alter | Planet ~1 Mrd a, alte Kruste ~800 Mio a; **dichte Luft so alt wie der Planet** (~1 Mrd a; entschieden 12. Dezember 2026); der Sauerstoff war bis vor ~300 Mio a niedrig (~0,1 %) und stieg dann auf 1 %, der Kohlenstoff liegt als oxidierter Vorrat im Gestein (**gesetzt 13. Dezember 2026: ~3,5 % der Schale, CI-Niveau, nach dem Kern geliefert**, dazu Lava ≲ 3 kg/s; als Karbonat wären das ~29 % Kalkstein; Frage 84); ein fallender kleiner Mond kann den Anstieg angestoßen haben | F8, A1 |
 | Bewohner | Aliens mit Vogellungen, zwei Beine, zwei Arme, aufrecht | B7 |
 
 <a id="dehnungen"></a>
@@ -117,7 +117,7 @@ Die alten Körper (Glutstein, Dünenkamm, Frostkern, Salzlauf, Ringfels, Kiesel)
 
 **Luft.** ~10 bar, 99 % Xenon, 1 % O₂ (10 kPa), wenig CO₂ (L0). Xenon ist ein Edelgas: schwer (58 kg/m³ am Boden), träge, im Infraroten durchsichtig. Der Schall läuft ~170 m/s, die Skalenhöhe ist ~1,9 km, die Troposphäre nur ~2–2,5 km dick (L2). Gelände einige hundert Meter hoch ist schon zehn Grad kälter; an der Tropopause können **Xenonwolken** stehen (L3, noch zu rechnen). O₂ und CO₂ sind keine Vorräte, sondern **Flüsse**: Jedes Molekül bleibt nur ~10⁵ a, dann ist es ins All entwichen; Leben und Provinz liefern laufend nach (L9).
 
-**Berge.** Über ~0,3–0,5 km (Hydratgrenze) werden Regen und Schnee zu Xenon-Hydrat: Hochland trägt Hydratgletscher, die sich unten wieder auflösen; höher als ~2 km (feucht ~3,5 km) gefriert Xenon aus der Luft, Gipfel tragen Xenonreif. Damit die Luft bei 10 bar bleibt, liegt nur ein kleiner Teil der Kugel (~3 %) über der Grenze (Frage 85).
+**Berge.** Über ~0,3–0,5 km (Hydratgrenze) werden Regen und Schnee zu Xenon-Hydrat: Hochland trägt Hydratgletscher, die sich unten wieder auflösen; höher als ~2 km (feucht ~2,1–2,7 km) kondensiert Xenon aus der Luft – **flüssig**, denn dort ist es noch 176–186 K, über dem Tripelpunkt von 161 K: Gipfel stehen in Xenonnebel und tragen Xenontau (sofern die Luft dort so kalt wird; das hängt an der Tropopause, noch nicht gerechnet). Damit die Luft bei 10 bar bleibt, liegt nur ein kleiner Teil der Kugel (~3 %) über der Grenze (Frage 85).
 
 **Klima.** Warm: im Mittel 305–320 K (L5). Die dichte Luft verteilt die Wärme in Stunden, Tag und Nacht unterscheiden sich nur um 2–5 K. **Kälter darf es nicht werden:** Unter ~290 K an der Meeresoberfläche bildet sich **Xenon-Hydrat**, ein Eis aus Wasser und Xenon, das schwerer als Wasser ist, absinkt und die Luft aus dem Himmel zieht (L8, gemessen). Hochland über ~0,3–0,5 km liegt schon unter der Hydratgrenze und kann zur Senke werden (Hydratgletscher); die ganze Luft passt in 140–320 m Hydrat über dem Land (30–70 % der Fläche). Wie hoch Berge sein dürfen, ist darum offen (Frage 85).
 
@@ -190,5 +190,7 @@ Die Nummern laufen weiter; beantwortete und überholte Fragen 1–62 stehen in [
 
 <a id="fahrplan"></a>
 ## 11. Fahrplan
+
+Der aktuelle Fahrplan mit Phasen und Fertig-Kriterien steht in [ROADMAP.md](ROADMAP.md). Der Text unten ist der Stand vom 11. Dezember 2026.
 
 Die Reihenfolge folgt der [Rangliste der Weltkarte](weltkarte.md). **Zuerst** (Nachtrag 7, 13. Dezember 2026) drei Abschätzungen, die tragende Setzungen kippen können – Heizung der Oberschicht, Kohlenstoff mit Lava-Senke, Hydrat an Land (Fragen 83–85) – und das Weltblatt der neuen Welt in Code. Bisher: das System um den Leuchtkörper (64) ist ausgelegt und blind geprüft, vier Punkte sind offen; dann die Ankunft des Xenons (65) und die Zeit für das Leben (66), dann Luftalter (70), Kohlenstoff, Leuchtkörper und Klima als Zahlen ins Weltblatt. Gesellschaft, Technik und der Anfang werden neu geschrieben, wenn System und Leben stehen. Jede Antwort mit Zahlen kommt in die Weltkarte und ins Weltblatt; jede Dehnung in [Abschnitt 2](#dehnungen).
