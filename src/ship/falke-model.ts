@@ -74,7 +74,9 @@ function mirrorX(g: BufferGeometry): BufferGeometry {
   return m;
 }
 
-interface Thruster { pivot: Group; glow: Mesh; flame: Mesh; len: number; level: number }
+/** a ducted electric fan in the intake of an engine (for air without oxygen): blades that turn, a blur disc when fast */
+interface Rotor { group: Group; blades: Group; blur: Mesh; plain: Mesh; angle: number; speed: number }
+interface Thruster { pivot: Group; glow: Mesh; flame: Mesh; len: number; level: number; rotor: Rotor }
 /** a small manoeuvring thruster at p (ship frame) that pushes the ship along f; torque: unit p × f */
 interface Puff { flame: Mesh; f: Vector3; torque: Vector3; level: number }
 
@@ -185,7 +187,20 @@ function buildShip(style: Style): ShipView {
     const body = new CylinderGeometry(r, r * 0.83, len, seg); body.rotateX(Math.PI / 2);
     add(body, mMain, pivot);
     add(new TorusGeometry(r, 0.13, 6, seg), mAcc, pivot).position.z = len / 2;
-    add(new CircleGeometry(r * 0.86, seg), mDark, pivot).position.z = len / 2 - 0.02;
+    const plain = add(new CircleGeometry(r * 0.86, seg), mDark, pivot);
+    plain.position.z = len / 2 - 0.02;
+    // the electric fan behind the intake ring: hub, seven pitched blades, and a pale disc when they turn too fast to see
+    const rg = new Group(); rg.position.z = len / 2 + 0.03; rg.visible = false; pivot.add(rg);
+    const blades = new Group(); rg.add(blades);
+    const hub = new Mesh(new ConeGeometry(r * 0.16, 0.5, 16), mAcc); hub.rotation.x = Math.PI / 2; hub.position.z = 0.2; hub.userData.noCollide = true; blades.add(hub);
+    const bladeGeo = new BoxGeometry(r * 0.72, 0.3, 0.035);
+    for (let i = 0; i < 7; i++) {
+      const arm = new Group(); arm.rotation.z = (i / 7) * Math.PI * 2; blades.add(arm);
+      const bl = new Mesh(bladeGeo, mDark); bl.position.x = r * 0.5; bl.rotation.x = 0.45; bl.material = mPearl; bl.userData.noCollide = true; arm.add(bl);
+    }
+    const blur = new Mesh(new CircleGeometry(r * 0.84, seg), new MeshBasicMaterial({ color: 0xcfe8ff, transparent: true, opacity: 0, depthWrite: false, side: DoubleSide }));
+    blur.position.z = 0.02; rg.add(blur);
+    const rotor: Rotor = { group: rg, blades, blur, plain, angle: 0, speed: 0 };
     const noz = new CylinderGeometry(r * 0.83, r * 0.66, 0.7, seg, 1, true); noz.rotateX(Math.PI / 2);
     add(noz, mDark, pivot).position.z = -len / 2 - 0.3;
     const fr = r * 0.6, fz = -len / 2 - 0.4;
@@ -194,7 +209,7 @@ function buildShip(style: Style): ShipView {
     const fl = new ConeGeometry(fr * 0.95, 1, seg, 1, true); fl.rotateX(-Math.PI / 2); fl.translate(0, 0, -0.5);
     const flame = new Mesh(fl, new MeshBasicMaterial({ color: rocketCol, transparent: true, opacity: 0.75, blending: AdditiveBlending, depthWrite: false }));
     flame.position.z = fz; pivot.add(flame);
-    thrusters.push({ pivot, glow, flame, len: flameLen, level: 0 });
+    thrusters.push({ pivot, glow, flame, len: flameLen, level: 0, rotor });
     return pivot;
   };
 
@@ -343,6 +358,18 @@ function buildShip(style: Style): ShipView {
         const lit = o.noFire ? 1 - airMix : 1;
         t.flame.scale.set(1, 1, Math.max(0.001, t.level * t.len * flick * lit));
         t.flame.visible = t.level > 0.02 && lit > 0.03;
+        // without oxygen the intake shows the electric fan: slowly turning at rest, fast with thrust in the air, then a blur
+        const ro = t.rotor;
+        ro.group.visible = !!o.noFire;
+        if (o.noFire) {
+          const want = 4 + (o.air ?? 0) * t.level * 140;
+          ro.speed += (want - ro.speed) * Math.min(1, dt * 2.5);
+          ro.angle += ro.speed * dt;
+          ro.blades.rotation.z = ro.angle;
+          ro.blades.visible = ro.speed < 90;
+          (ro.blur.material as MeshBasicMaterial).opacity = Math.min(0.4, Math.max(0, (ro.speed - 25) / 120));
+          ro.blur.visible = ro.speed > 25;
+        }
         const fm = t.flame.material as MeshBasicMaterial;
         fm.color.copy(rocketCol).lerp(airCol, airMix);
         fm.opacity = 0.75 - 0.45 * airMix; // in the air almost clear, like a jet
@@ -381,7 +408,7 @@ export function collisionOf(view: ShipView = buildFalke()): { fixed: Float32Arra
   root.updateMatrixWorld(true);
   const v = new Vector3();
   root.traverse((o) => {
-    if (!(o instanceof Mesh) || o.material instanceof MeshBasicMaterial) return;
+    if (!(o instanceof Mesh) || o.material instanceof MeshBasicMaterial || o.userData.noCollide) return;
     // under an engine pivot: turns with the engines
     let turns = false;
     for (let p = o.parent; p && p !== root; p = p.parent) if (p.userData.swivel) turns = true;

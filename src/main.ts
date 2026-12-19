@@ -2001,7 +2001,9 @@ async function start() {
   const boomAt = new Vector3(), listenPos = new Vector3();
   /** noise of other craft, rebuilt every frame (13.11) */
   const remoteVoices: { gain: number; muffle: number; pan: number }[] = [];
-  const camRight = new Vector3(), remoteDir = new Vector3(), windTmp = new Vector3(), windNose = new Vector3();
+  const camRight = new Vector3(), remoteDir = new Vector3(), windTmp = new Vector3(), windNose = new Vector3(), airTmp = new Vector3(), airTmp2 = new Vector3();
+  /** the speed through the air, m/s: over the turning ground, minus the wind (ShipState.airVel is vs the world frame) */
+  const airSpeedOf = (p: Body['def'], s: ShipState) => surfaceVel(p, s.pos, s.vel, airTmp).sub(airTmp2.copy(s.vel).sub(s.airVel)).length();
   const targetInfo: TargetInfo = { name: '', rel: new Vector3(), dist: 0, closing: 0, side: 0, relVel: new Vector3(), approach: '' };
   const navVel = new Vector3();
   const overGround = new Vector3(), northV = new Vector3();
@@ -2362,7 +2364,7 @@ async function start() {
         ? {
             engine,
             rcs: curSpec().rcsAccel > 0 ? Math.abs(c.x) / curSpec().controlAccel.x + Math.abs(c.y) / curSpec().controlAccel.y + Math.abs(c.z) / curSpec().controlAccel.z + ship.rcs.length() / curSpec().rcsAccel : 0,
-            airSpeed: ship.airVel.length(),
+            airSpeed: airSpeedOf(planet, ship),
             air: airDensity(planet, seaAlt),
             scrape: ship.scrape,
           }
@@ -2465,7 +2467,7 @@ async function start() {
       windText = `Wind ${windSpeed.toFixed(0)} m/s · ${head >= 0 ? 'Gegenwind' : 'Rückenwind'} ${Math.abs(head).toFixed(0)} · seitlich ${side.toFixed(0)}`;
     }
     const rhoKg = planet.atmosphere?.p0 ? seaDensity(planet) * airDensity(planet, ship.pos.length() - planet.radius - (planet.seaLevel ?? 0)) : 0;
-    const qPa = 0.5 * rhoKg * ship.airVel.lengthSq();
+    const qPa = 0.5 * rhoKg * airSpeedOf(planet, ship) ** 2;
     const airText = !astro && rhoKg > 0.05 ? `Luft ${rhoKg < 10 ? rhoKg.toFixed(1) : rhoKg.toFixed(0)} kg/m³${qPa > 200 ? ` · Staudruck ${(qPa / 1000).toFixed(1)} kPa` : ''}` : '';
     // the temperature of the air the ship is in (9.12.2026, plan 13.12)
     const shipAlt = ship.pos.length() - planet.radius - (planet.seaLevel ?? 0);
@@ -2512,7 +2514,7 @@ async function start() {
     listenPos.copy(astro ? astro.pos : ship.pos).add(curBody.position);
     for (const c of fleet) {
       const alt = c.s.pos.length() - c.frame.def.radius - (c.frame.def.seaLevel ?? 0);
-      const mach = machOf(c.frame.def, alt, c.s.airVel.length());
+      const mach = machOf(c.frame.def, alt, airSpeedOf(c.frame.def, c.s));
       const before = lastMach.get(c.name) ?? 0;
       lastMach.set(c.name, mach);
       if (mach <= 1.02 || before > 1.02) continue;

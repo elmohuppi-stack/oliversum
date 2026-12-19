@@ -1,6 +1,6 @@
 // Die Luft von Newton (Roadmap 2.2, 19.12.2026): 10 bar Xenon mit 1 % Sauerstoff. Dichte, Schall, Druck und Skalenhöhe im
 // Spiel stimmen mit dem Weltblatt überein (sheet2.ts: air(), gameAir()), und die Luft endet dünn.
-import { Mesh, MeshBasicMaterial, Quaternion, Vector3 } from 'three';
+import { Mesh, MeshBasicMaterial, Object3D, Quaternion, Vector3 } from 'three';
 import { describe, expect, it } from 'vitest';
 import { aero, newAeroResult } from '../ship/aero';
 import { buildFalke } from '../ship/falke-model';
@@ -52,6 +52,27 @@ describe('Newtons Luft gegen das Weltblatt', () => {
     expect(level(FALKE)).toBeLessThan(100);
     expect(level(HYPERFALKE)).toBeGreaterThan(level(FALKE));
     expect(level(HYPERFALKE)).toBeLessThan(140);
+  });
+
+  it('ohne Sauerstoff zeigt der Einlass den elektrischen Propeller, der mit Schub schneller dreht; mit Sauerstoff die dunkle Scheibe', () => {
+    const view = buildFalke();
+    const fans: { visible: boolean; z: number }[] = [];
+    view.group.traverse((o) => { if (o.userData.swivel) o.children.forEach((ch) => { if (ch.children.length === 2 && ch.children[0].children.length === 8) fans.push({ visible: false, z: 0 }); }); });
+    expect(fans.length).toBe(2);
+    const fan = () => { const out: { group: Object3D; blades: Object3D }[] = []; view.group.traverse((o) => { if (o.userData.swivel) o.children.forEach((ch) => { if (ch.children.length === 2 && ch.children[0].children.length === 8) out.push({ group: ch, blades: ch.children[0] }); }); }); return out; };
+    for (let i = 0; i < 20; i++) view.update(0.05, i * 0.05, { nacelle: 0, level: 0, gear: false, air: 0, noFire: true });
+    expect(fan().every((f) => f.group.visible)).toBe(true);
+    const a0 = fan()[0].blades.rotation.z;
+    for (let i = 0; i < 40; i++) view.update(0.05, 1 + i * 0.05, { nacelle: 0, level: 1, gear: false, air: 1, noFire: true });
+    const a1 = fan()[0].blades.rotation.z;
+    // with thrust it turns much faster than at rest (rad per second, over the same 2 s)
+    const slow = (() => { const v = buildFalke(); for (let i = 0; i < 40; i++) v.update(0.05, i * 0.05, { nacelle: 0, level: 0, gear: false, air: 0, noFire: true }); let r = 0; v.group.traverse((o) => { if (o.userData.swivel && !r) o.children.forEach((ch) => { if (ch.children.length === 2 && ch.children[0].children.length === 8 && !r) r = ch.children[0].rotation.z; }); }); return r; })();
+    expect(a1 - a0).toBeGreaterThan(slow * 5);
+    const plain = buildFalke();
+    plain.update(0.05, 0, { nacelle: 0, level: 1, gear: false, air: 1 });
+    let anyFan = false;
+    plain.group.traverse((o) => { if (o.userData.swivel) o.children.forEach((ch) => { if (ch.children.length === 2 && ch.children[0].children.length === 8 && ch.visible) anyFan = true; }); });
+    expect(anyFan).toBe(false);
   });
 
   it('in der Luft ohne Sauerstoff brennt nichts: die Triebwerke zeigen mit Luftschub keine Flamme, mit Rakete schon', () => {

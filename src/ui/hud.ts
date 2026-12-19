@@ -264,7 +264,7 @@ export class Hud {
     }
     this.vs.textContent = `${vUp >= 0 ? '↑' : '↓'} ${Math.abs(vUp).toFixed(1)} m/s`;
     // the air of this world is slow (a third of Earth's, plan 13.6): say how fast one is, compared to the sound
-    const mach = p.atmosphere && !foot ? machOf(p, pos.length() - p.radius - (p.seaLevel ?? 0), s.airVel.length(), lat) : 0;
+    const mach = p.atmosphere && !foot ? machOf(p, pos.length() - p.radius - (p.seaLevel ?? 0), (ground ?? s.vel).length(), lat) : 0;
     this.spd.textContent = `${speed.toFixed(1)} m/s${mach >= 0.9 ? ` · Mach ${mach.toFixed(1)}` : ''}`;
     this.hs.textContent = `${vH.toFixed(1)} m/s`;
     const sea = p.radius + (p.seaLevel ?? 0);

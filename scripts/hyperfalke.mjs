@@ -20,5 +20,9 @@ try {
   await page.waitForTimeout(4000);
   await page.screenshot({ path: `${out}/hyper-1.png` });
   await page.keyboard.press('c'); await page.waitForTimeout(1500); await page.screenshot({ path: `${out}/hyper-2.png` });
+  // look at the intakes from the side and from above: drag to turn the view, the wheel to come closer
+  await page.mouse.move(640, 300); await page.mouse.down(); await page.mouse.move(500, 200, { steps: 8 }); await page.mouse.up();
+  for (let i = 0; i < 6; i++) await page.mouse.wheel(0, -300);
+  await page.waitForTimeout(1500); await page.screenshot({ path: `${out}/hyper-3.png` });
   console.log('Fehler:', JSON.stringify(errors.slice(0, 5)));
 } finally { await browser.close(); server.httpServer.close(); }
