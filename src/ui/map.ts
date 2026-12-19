@@ -616,7 +616,16 @@ export class MapView {
   }
 
   zoom(steps: number) {
-    this.distance = clamp(this.distance * Math.pow(1.15, steps), 30, 3e6);
+    // out as far as the whole system: twice the orbit of the outermost planet (at Kopernikus that is more than the old 3 000 km);
+    // 19.12.2026: with the moons of Newton out to 6 000 km and the planets millions of km away, 3 000 km was too near
+    this.distance = clamp(this.distance * Math.pow(1.15, steps), 30, this.maxDistance());
+  }
+
+  /** how far the map may zoom out: the farthest orbit of a planet or a comet, twice, but not less than the old 3 000 km */
+  private maxDistance() {
+    let a = 0;
+    for (const b of this.sys.bodies) if (b.parent === this.sys.sun && b.orbit) a = Math.max(a, b.orbit.a * (1 + (b.orbit.e ?? 0)));
+    return Math.max(3e6, 2 * a);
   }
 
   resize() {
@@ -903,9 +912,12 @@ export class MapView {
       const p = s.body.def;
       const air = p.atmosphere ? p.radius + (p.seaLevel ?? 0) + p.atmosphere.top : 0;
       const base = new Color((f.leg === 0 ? SEG_COLOR : PLAN_COLOR)[f.index % 4]);
+      // the points stay relative to their body and the line itself sits at the body (a double on the CPU): a heliocentric
+      // sum in 32 bit has a step of 256 m at 2.4 million km, which made a 90 km orbit shimmer (19.12.2026)
+      line.position.copy(anchor);
       for (let k = 0; k < n; k++) {
         const q = s.points[k];
-        attr.setXYZ(k, q.x + anchor.x, q.y + anchor.y, q.z + anchor.z);
+        attr.setXYZ(k, q.x, q.y, q.z);
         this.col.copy(q.length() < air ? AIR_COLOR : base);
         colors.setXYZ(k, this.col.r, this.col.g, this.col.b);
       }
@@ -937,9 +949,10 @@ export class MapView {
       const attr = line.geometry.attributes.position as BufferAttribute;
       const colors = line.geometry.attributes.color as BufferAttribute;
       const n = Math.min(pts.length, CRAFT_POINTS);
+      line.position.copy(anchor);
       for (let k = 0; k < n; k++) {
         const q = pts[k];
-        attr.setXYZ(k, q.x + anchor.x, q.y + anchor.y, q.z + anchor.z);
+        attr.setXYZ(k, q.x, q.y, q.z);
         this.col.copy(Math.hypot(q.x, q.y, q.z) < air ? AIR_COLOR : base);
         colors.setXYZ(k, this.col.r, this.col.g, this.col.b);
       }

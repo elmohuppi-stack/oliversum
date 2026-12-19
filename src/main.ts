@@ -29,11 +29,11 @@ import { FIRST_CREW, FIRST_PILOT, kindOf, loadStore, makeSave, parseSave, restor
 import { loadSettings, saveSettings, type Graphics } from './settings';
 import { Autopilot, type AutopilotPhase, type AutopilotView } from './ship/autopilot';
 import { CourseHold } from './ship/hold';
-import { buildFalke, collisionOf, type ShipView } from './ship/falke-model';
+import { buildFalke, buildHyperfalke, collisionOf, type ShipView } from './ship/falke-model';
 import { basisQuat, HULL_MAX, landedOn, noControls, spawnAt, spawnOnPad, step, tangent, type FlyMode, type Obstacle, type ShipEvent, type ShipState } from './ship/flight';
 import { shipContacts, shipSolid } from './ship/contacts';
 import { lightness } from './ship/fuel';
-import { FALKE, specOf, VEHICLES, type ShipSpec, type VehicleKind } from './ship/spec';
+import { FALKE, HYPERFALKE, isFalkeClass, specOf, VEHICLES, type ShipSpec, type VehicleKind } from './ship/spec';
 import { buildVehicle } from './ship/vehicle-models';
 import { ARCHETYPES, paramsOf } from './systems/archetypes';
 import { cometGlow } from './world/comet';
@@ -361,6 +361,7 @@ async function start() {
 
   // the Falke's triangles for the astronaut's contacts, from a model of its own
   FALKE.collision ??= collisionOf();
+  HYPERFALKE.collision ??= collisionOf(buildHyperfalke());
   const view = buildFalke();
   scene.add(view.group);
   const boom = new Explosion();
@@ -446,8 +447,11 @@ async function start() {
   const addCraft = (s: ShipState, frame: Body, name: string, crew: SavedCrew[], lastFly: FlyMode = 'hover', site?: Site): Craft => {
     const spec = specOf(s.kind);
     let v: ShipView;
-    if (spec.kind && spec.kind !== 'falke') {
-      v = buildVehicle(spec.kind);
+    if (spec.kind === 'hyperfalke') {
+      v = buildHyperfalke();
+      scene.add(v.group);
+    } else if (!isFalkeClass(spec.kind)) {
+      v = buildVehicle(spec.kind as 'auto' | 'ballon' | 'flieger');
       scene.add(v.group);
     } else {
       v = spareView ?? buildFalke();
@@ -1573,7 +1577,7 @@ async function start() {
     turnView.copy(s.rcsTurn).divide(spec.controlAccel);
     const alt = s.pos.length() - p.radius - (p.seaLevel ?? 0);
     // the slow vehicles: how fast the wheels turn (forward over the ground) and where the front wheels point
-    const speed = spec.kind && spec.kind !== 'falke' && s.touching
+    const speed = !isFalkeClass(spec.kind) && s.touching
       ? surfaceVel(p, s.pos, s.vel, viewVel).dot(viewFwd.set(0, 0, 1).applyQuaternion(s.rot)) : 0;
     return {
       nacelle: s.nacelle, level: engineLevel(s), gear: s.gearDown || s.mode === 'landed', rcs: rcsView, turn: turnView, flaps: s.flaps,
@@ -1716,7 +1720,7 @@ async function start() {
    *  the balloon on its field, the early plane on the runway; without those sites the pad */
   const sitesOf = (kind: VehicleKind): Site[] => {
     const p = home.body.def;
-    const want: Site[] = kind === 'falke' ? ['pad', 'runway'] : kind === 'auto' ? ['parking', 'runway'] : kind === 'ballon' ? ['balloon'] : ['runway'];
+    const want: Site[] = isFalkeClass(kind) ? ['pad', 'runway'] : kind === 'auto' ? ['parking', 'runway'] : kind === 'ballon' ? ['balloon'] : ['runway'];
     const ok = want.filter((x) => (x === 'runway' ? !!p.runway : x === 'parking' || x === 'balloon' ? !!p.fields : true));
     return ok.length ? ok : ['pad'];
   };

@@ -106,11 +106,51 @@ export interface ShipView {
 
 const COL = { main: 0xb8231f, accent: 0xd8b02a, dark: 0x1b1f24, glass: 0x10202e, flame: 0x9fd2ff, rocket: 0xffcf96 };
 
+/** colours and extras of a variant: the Hyper-Falke is white and gold with pearl blue (19.12.2026) */
+interface Style {
+  col: typeof COL;
+  /** the colour of the parts that are pearl blue in the variant (the Falke: the dark of its other parts) */
+  pearl?: number;
+  scale: number;
+  extras?: (k: { ship: Group; add: (g: BufferGeometry, m: Material, parent?: Group) => Mesh; mMain: Material; mAcc: Material; mDark: Material; mPearl: Material }) => void;
+}
+const FALKE_STYLE: Style = { col: COL, scale: 1 };
+const HYPER_COL = { main: 0xf3f0e8, accent: 0xd9ac3a, dark: 0x1c2a3a, glass: 0x0b2a40, flame: 0xb8e4ff, rocket: 0xcfe8ff };
+
 export function buildFalke(): ShipView {
+  return buildShip(FALKE_STYLE);
+}
+
+/** the Hyper-Falke: the Falke's rig (nacelles, flaps, thrusters) in white and gold with pearl blue, 1.25 times as big, with tank pods */
+export function buildHyperfalke(): ShipView {
+  return buildShip({
+    col: HYPER_COL, pearl: 0x7fb4d6, scale: 1.25,
+    extras: ({ add, mMain, mAcc, mDark, mPearl }) => {
+      // two long tank pods under the inner wings with gold bands: the fuel for 7 km/s
+      [-1, 1].forEach((s) => {
+        const tank = new CapsuleGeometry(0.62, 6.2, 6, 16); tank.rotateX(Math.PI / 2);
+        add(tank, mPearl).position.set(s * 2.05, -0.95, -1.2);
+        [-2.2, 0.4].forEach((z) => { const band = new CylinderGeometry(0.66, 0.66, 0.2, 18); band.rotateX(Math.PI / 2); add(band, mAcc).position.set(s * 2.05, -0.95, z); });
+        const pylon = new BoxGeometry(0.12, 0.7, 3.4); add(pylon, mMain).position.set(s * 2.05, -0.55, -1.2);
+        const tip = new ConeGeometry(0.5, 0.9, 14); tip.rotateX(Math.PI / 2); add(tip, mAcc).position.set(s * 2.05, -0.95, 2.4);
+      });
+      // a gold spike on the nose and a dorsal fin, a pearl stripe along each side of the fuselage
+      const spike = new ConeGeometry(0.07, 2.6, 8); spike.rotateX(Math.PI / 2); add(spike, mAcc).position.set(0, -0.05, 8.7);
+      const dorsal = plate([[0, 0.2], [1.2, -1.9], [1.2, -3.2], [0, -3.2]], 0.1); dorsal.rotateZ(Math.PI / 2);
+      add(dorsal, mAcc).position.set(0, 1.15, -3.2);
+      [-1, 1].forEach((s) => { const st = new BoxGeometry(0.05, 0.14, 9); add(st, mDark).position.set(s * 1.33, 0.55, 0.2); });
+    },
+  });
+}
+
+function buildShip(style: Style): ShipView {
+  const COL = style.col;
   const std = (color: number, rough: number, metal: number) => glossy(new MeshStandardMaterial({ color, roughness: rough, metalness: metal, flatShading: true }));
   const mMain = std(COL.main, 0.55, 0.35);
   const mAcc = std(COL.accent, 0.5, 0.18);
   const mDark = std(COL.dark, 0.6, 0.2);
+  // pearl blue: a lustre that changes with the angle (only the variant; the Falke's pearl is its dark)
+  const mPearl = style.pearl === undefined ? mDark : glossy(new MeshPhysicalMaterial({ color: style.pearl, roughness: 0.3, metalness: 0.55, clearcoat: 0.8, iridescence: 0.7, iridescenceIOR: 1.6, flatShading: true }));
   const mGlass = glossy(new MeshPhysicalMaterial({ color: COL.glass, roughness: 0.15, metalness: 0.2, clearcoat: 0.6, emissive: 0x0a1a28 }));
   const seg = 28;
   /** the flame of the engines: pale blue while they breathe air, orange-white with the rocket (8.12.2026) */
@@ -173,7 +213,7 @@ export function buildFalke(): ShipView {
   const can = new SphereGeometry(1, seg, 16, 0, Math.PI * 2, 0, Math.PI / 2); can.scale(0.68, 0.62, 2.3);
   add(can, mGlass).position.set(0, 0.72, 3.3);
   add(new BoxGeometry(0.7, 0.5, 5.5), mMain).position.set(0, 0.95, -2.2);
-  both((s) => { const ib = add(new BoxGeometry(0.5, 0.7, 2.2), mDark); ib.position.set(s * 1.25, 0.25, 1.4); ib.rotation.y = s * 0.12; });
+  both((s) => { const ib = add(new BoxGeometry(0.5, 0.7, 2.2), mPearl); ib.position.set(s * 1.25, 0.25, 1.4); ib.rotation.y = s * 0.12; });
   // inner delta wing up to the engines (the outer wings swivel with them, below), canards
   plateLR([[1.0, 1.4], [2.6, 0.16], [2.6, -4.91], [1.0, -5.4]], 0.22, mMain, -0.15, 0, 0.04);
   plateLR([[1.0, 4.4], [2.3, 3.4], [2.3, 2.9], [1.0, 3.2]], 0.12, mMain, 0.15);
@@ -193,7 +233,7 @@ export function buildFalke(): ShipView {
     add(into(outerWing), mMain, pv);
     add(into(outerTip), mAcc, pv);
     const pod = new CapsuleGeometry(0.28, 2.2, 4, 12); pod.rotateX(Math.PI / 2);
-    add(pod, mDark, pv).position.set(s * 1.2, -0.65, 0.5);
+    add(pod, mPearl, pv).position.set(s * 1.2, -0.65, 0.5);
     // axle into the inner wing
     const ax = new CylinderGeometry(0.24, 0.24, 0.5, 12); ax.rotateZ(Math.PI / 2);
     add(ax, mDark).position.set(s * 2.62, 0.1, -2.7);
@@ -262,6 +302,8 @@ export function buildFalke(): ShipView {
     flap(fg as Group, [0, 0.35, -2.55], [0, 2.35, -2.95], 0.55, 0.2, [0, 0, -1], [1, 0, 0], [0, 1, 0]);
   });
 
+  style.extras?.({ ship, add, mMain, mAcc, mDark, mPearl });
+  ship.scale.setScalar(style.scale);
   let tilt = -Math.PI / 2;
   let gearOut = 1;
   /** 0 = rocket, 1 = breathing air: the flame glides from orange-white to pale blue */
@@ -328,6 +370,7 @@ export function buildFalke(): ShipView {
 export function collisionOf(view: ShipView = buildFalke()): { fixed: Float32Array; swivel: Float32Array } {
   const fixed: number[] = [], swivel: number[] = [];
   const root = view.group;
+  const size = root.scale.x; // the variants are bigger: the triangles are given at their size
   root.position.set(0, 0, 0);
   root.quaternion.identity();
   root.scale.set(1, 1, 1);
@@ -342,7 +385,7 @@ export function collisionOf(view: ShipView = buildFalke()): { fixed: Float32Arra
     const out = turns ? swivel : fixed;
     const n = idx ? idx.count : pos.count;
     for (let i = 0; i < n; i++) {
-      v.fromBufferAttribute(pos, idx ? idx.getX(i) : i).applyMatrix4(o.matrixWorld);
+      v.fromBufferAttribute(pos, idx ? idx.getX(i) : i).applyMatrix4(o.matrixWorld).multiplyScalar(size);
       out.push(v.x, v.y, v.z);
     }
   });

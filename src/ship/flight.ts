@@ -10,7 +10,7 @@ import { airThrust, burn, lightness } from './fuel';
 import { groundNormal, groundRadius, seaRadius, surfaceRadius } from '../physics/ground';
 import { clamp, rng } from '../world/noise';
 import type { PlanetDef } from '../world/types';
-import type { ShipSpec, VehicleKind } from './spec';
+import { isFalkeClass, type ShipSpec, type VehicleKind } from './spec';
 import type { MeshHit } from '../physics/trimesh';
 import { meshOf, shapeOf } from './shape';
 import { intoBody, outOfBody, pseudoForces, spinAhead, toBody, turning } from '../physics/spin';
@@ -748,7 +748,7 @@ function collide(s: ShipState, p: PlanetDef, spec: ShipSpec, ev: ShipEvent[], dt
   let steer = rolling ? (c.turn.y * spec.steerAngle) / (1 + s.vel.length() / 25) : 0;
   // the slow vehicles (11.12.2026): no sharper than a sideways pull of ~4 m/s², so the car does not throw
   // itself over in a turn (bicycle model: a = v² tan(steer) / wheelbase)
-  if (steer !== 0 && spec.kind && spec.kind !== 'falke') {
+  if (steer !== 0 && !isFalkeClass(spec.kind)) {
     let zMin = Infinity, zMax = -Infinity;
     for (const g of spec.gearPoints) {
       zMin = Math.min(zMin, g.z);

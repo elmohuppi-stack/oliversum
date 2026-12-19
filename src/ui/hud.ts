@@ -5,7 +5,7 @@ import { machOf } from '../physics/sound';
 import { airPressure } from '../physics/gravity';
 import { orbitFromState } from '../orbit/kepler';
 import { HULL_MAX, type Mode, type ShipState } from '../ship/flight';
-import type { ShipSpec } from '../ship/spec';
+import { isFalkeClass, type ShipSpec } from '../ship/spec';
 import type { PlanetDef } from '../world/types';
 import { VERSION } from '../version';
 
@@ -288,13 +288,13 @@ export class Hud {
     // the balloon has no engine to push: the bar shows its burner
     this.thrust.style.width = `${Math.min(100, (maxA > 0 ? s.thrust.length() / maxA : s.engine) * 100)}%`;
     const pushing = s.thrust.lengthSq() > 0.01;
-    this.air.textContent = spec.kind && spec.kind !== 'falke' ? '' : pushing ? (s.airShare > 0.995 ? '· Luft' : s.airShare > 0.005 ? `· Luft ${Math.round(s.airShare * 100)} %` : '· Rakete') : '';
+    this.air.textContent = !isFalkeClass(spec.kind) ? '' : pushing ? (s.airShare > 0.995 ? '· Luft' : s.airShare > 0.005 ? `· Luft ${Math.round(s.airShare * 100)} %` : '· Rakete') : '';
     const share = s.fuel / spec.fuelMass;
     this.fuelBar.style.width = `${Math.max(0, Math.min(100, share * 100))}%`;
     this.fuelBar.parentElement!.classList.toggle('low', share < 0.15);
     // the slow vehicles use so little that a delta-v means nothing; what drives them is open (at 1 % O₂ nothing
     // burns in the open air, weltenbau Frage 62)
-    this.fuelK.textContent = spec.kind && spec.kind !== 'falke' ? 'Vorrat · reicht lange' : `Treibstoff · Δv ${deltaV(spec, s.fuel).toFixed(0)} m/s`;
+    this.fuelK.textContent = !isFalkeClass(spec.kind) ? 'Vorrat · reicht lange' : `Treibstoff · Δv ${deltaV(spec, s.fuel).toFixed(0)} m/s`;
     if (this.hull.length !== HULL_MAX) console.warn('HUD hull segments do not match HULL_MAX');
   }
 }

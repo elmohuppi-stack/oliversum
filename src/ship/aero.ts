@@ -45,11 +45,26 @@ export interface AeroResult {
 const u = new Vector3(), liftDir = new Vector3(), yUp = new Vector3(), vHat = new Vector3(), q = new Quaternion();
 const oUp = new Vector3();
 
-/** lift coefficient at an angle of attack; forward = the air comes mostly from ahead */
-export function liftCoefficient(a: AeroSpec, alpha: number, forward: boolean): number {
-  if (forward && Math.abs(alpha) < a.stall) return a.liftSlope * alpha;
-  // stalled or backwards: a flat plate
-  return Math.sin(2 * alpha) * (forward ? 0.9 : 0.5);
+/**
+ * How much of the subsonic lift slope is left at Mach m (19.12.2026: the Falke felt 5 g at a few degrees in a thin
+ * heavy gas at Mach 5; until then the lift slope did not depend on the speed). Prandtl–Glauert raises it a little below
+ * Mach 1 (capped), Ackeret's linear theory gives 4/√(M²−1) per radian above it (against 2π subsonic): 0.57 at Mach 1.5,
+ * 0.37 at 2, 0.13 at 5; a floor of 0.1 stands for the hypersonic limit (Newtonian flow: lift ∝ sin²α). m = 0: no effect.
+ */
+export function machLift(m: number): number {
+  if (!(m > 0.8)) return 1;
+  if (m < 1) return 1 + 1.5 * (m - 0.8); // 1.3 at Mach 1
+  if (m < 1.5) return 1.3 - 1.46 * (m - 1); // 0.57 at Mach 1.5
+  return Math.max(0.1, 4 / Math.sqrt(m * m - 1) / (2 * Math.PI));
+}
+
+/** lift coefficient at an angle of attack; forward = the air comes mostly from ahead; mach: speed over the speed of sound */
+export function liftCoefficient(a: AeroSpec, alpha: number, forward: boolean, mach = 0): number {
+  const f = machLift(mach);
+  if (forward && Math.abs(alpha) < a.stall) return a.liftSlope * f * alpha;
+  // stalled or backwards: a flat plate; at speed less than the plate's subsonic lift (hypersonic: ~ sin α)
+  const plate = Math.sin(2 * alpha) * (forward ? 0.9 : 0.5);
+  return forward && f < 1 ? plate * Math.max(f, Math.abs(Math.sin(alpha))) : plate;
 }
 
 /**
@@ -85,13 +100,14 @@ export function aero(a: AeroSpec, vel: Vector3, rot: Quaternion, spin: Vector3, 
   const forward = u.z > 0;
   const fo = a.outerLift ?? 0, bo = a.outerBelly ?? 0;
   const inc = a.incidence ?? 0;
-  const cl = liftCoefficient(a, alpha + inc, forward);
+  const mach = sound > 0 ? speed / sound : 0;
+  const cl = liftCoefficient(a, alpha + inc, forward, mach);
   out.alpha = alpha;
   out.stalled = !forward || Math.abs(alpha + inc) >= a.stall;
   // the outer wings, turned by −swivel about x: the air as they see it
   const cs = Math.cos(swivel), ss = Math.sin(swivel);
   const uy = u.y * cs - u.z * ss, uz = u.y * ss + u.z * cs;
-  const clo = fo > 0 ? liftCoefficient(a, Math.asin(Math.max(-1, Math.min(1, -uy))), uz > 0) : 0;
+  const clo = fo > 0 ? liftCoefficient(a, Math.asin(Math.max(-1, Math.min(1, -uy))), uz > 0, mach) : 0;
 
   // lift: across the flow, in the plane of the flow and the wing normal (ship up)
   yUp.set(0, 1, 0).applyQuaternion(rot);

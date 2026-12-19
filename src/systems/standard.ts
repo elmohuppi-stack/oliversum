@@ -15,13 +15,13 @@ export type PlanetSize = 'kleiner' | 'klein' | 'mittel' | 'gross' | 'kopernikus'
  * "Kopernikus" (called "Test" until 0.6.17; the standard for new games): Grünhafen 12.7 km across, the size of
  * the Earth in a world with about 1000 times the gravitational constant. The functions below still default to
  * "Groß", because the physics tests are pinned there.
- * "welt2" (19.12.2026, roadmap slice 1): Grünhafen with R 63.5 km at 9.81 m/s², the size of the new world (G = 100×,
+ * "welt2", shown as "Newton" (19.12.2026, roadmap slice 1; the star system there is "Aletheia"): Grünhafen with R 63.71 km at 9.807 m/s², the size of the new world (G = 100×,
  * circular orbit 0.79 km/s). Only a probe so far: the whole system scales, the air and the sun are still the old ones.
  */
 export const SIZE_SCALE: Record<PlanetSize, number> = { kleiner: 0.025, klein: 0.1, mittel: 0.35, gross: 1, kopernikus: 6350 / 2600, groesser: 10, welt2: SET.R / 2600 };
 /** in the order of the menu: the standard first */
 export const SIZE_NAME: Record<PlanetSize, string> = {
-  kopernikus: 'Kopernikus (Standard, Grünhafen 12,7 km breit)', welt2: 'Welt 2 (Probe, Grünhafen 127 km breit)', kleiner: 'Ein kleines bisschen kleiner', klein: 'Klein', mittel: 'Mittel', gross: 'Groß', groesser: 'Ein kleines bisschen größer',
+  kopernikus: 'Kopernikus (Standard, Grünhafen 12,7 km breit)', welt2: 'Newton (Grünhafen 127 km breit)', kleiner: 'Ein kleines bisschen kleiner', klein: 'Klein', mittel: 'Mittel', gross: 'Groß', groesser: 'Ein kleines bisschen größer',
 };
 
 /** orbital phase of Grünhafen; fixes where the sun stands */
@@ -274,9 +274,23 @@ export function standardData(size: PlanetSize = 'gross'): SystemData {
  */
 function applyWorld2(d: SystemData) {
   const k = d.scale;
+  d.name = 'Aletheia';
   d.star = { name: d.star.name, radius: SET.Rs / k, g: (SET.G * SET.Ms) / SET.Rs ** 2 };
   const home = d.bodies.find((b) => b.id === 'home')!;
   home.g = SET.g;
+  // The heights of the air do not grow with the planet: the scale height H = kT/(m·g) depends on the gas, the
+  // temperature and g, and g is 9.8 m/s² here as at every size (Kopernikus: 1.35 km for the 184 u gas at 293 K). Scaled
+  // with the radius like the old sizes it was 13.5 km. So the heights stay as they are at Kopernikus (in metres), and
+  // the air ends where it is thin: at 10 scale heights (p/p0 = 5·10⁻⁵).
+  const keep = SIZE_SCALE.kopernikus / k;
+  for (const b of d.bodies) {
+    const a = b.atmosphere;
+    if (!a) continue;
+    a.scaleHeight *= keep;
+    a.top = Math.max(a.top * keep, 10 * a.scaleHeight);
+    if (a.deck !== undefined) a.deck *= keep;
+    if (a.deckLow !== undefined) a.deckLow *= keep;
+  }
   const f = SET.a0 / k / home.orbit.a;
   for (const b of d.bodies) if (!b.parent) b.orbit.a *= f;
   const set = (id: string, key: 'kiesel' | 'gross' | 'klein', more: Partial<BodyData>) => {

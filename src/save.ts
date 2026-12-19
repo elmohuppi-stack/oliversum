@@ -229,7 +229,7 @@ export function restoreShip(g: SaveGame, s: ShipState, spin: Spin | null = null,
 }
 
 const MODES = ['landed', 'hover', 'flight', 'full'];
-const KINDS: VehicleKind[] = ['falke', 'auto', 'ballon', 'flieger'];
+const KINDS: VehicleKind[] = ['falke', 'hyperfalke', 'auto', 'ballon', 'flieger'];
 /** the kind of a saved ship (missing or unknown: the Falke) */
 export const kindOf = (w: SavedShipState | undefined): VehicleKind => (w?.kind && KINDS.includes(w.kind) ? w.kind : 'falke');
 const isNum = (x: unknown): x is number => typeof x === 'number' && Number.isFinite(x);

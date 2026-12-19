@@ -1,6 +1,6 @@
 import { Quaternion, Vector3 } from 'three';
 import { describe, expect, it } from 'vitest';
-import { aero, machDrag, newAeroResult } from './aero';
+import { aero, machDrag, machLift, newAeroResult } from './aero';
 import { FALKE } from './spec';
 
 const A = FALKE.aero;
@@ -49,6 +49,22 @@ describe('aerodynamics', () => {
     expect(machDrag(1)).toBeGreaterThan(machDrag(0.95));
     expect(machDrag(1)).toBeGreaterThan(machDrag(1.1));
     expect(machDrag(0.5)).toBe(1);
+  });
+
+  it('faster than sound the wings lift less per degree: at Mach 5 a fraction, not the subsonic slope', () => {
+    // the same dynamic pressure and the same 5° at Mach 0.3 and at Mach 5 (the speed of sound is chosen, the density follows)
+    const lift = (speed: number, sound: number, rho: number) => aero(A, flow(speed, (5 * Math.PI) / 180), level, new Vector3(), rho, newAeroResult(), 0, sound).lift;
+    const sub = lift(100, 330, 1), hyper = lift(100, 20, 1);
+    expect(hyper / sub).toBeCloseTo(machLift(5), 2);
+    expect(machLift(5)).toBeLessThan(0.2);
+    // without Mach numbers (sound 0, as in the tests) nothing changes
+    expect(lift(100, 0, 1)).toBeCloseTo(sub, 6);
+    // the curve: a little more just below Mach 1, then falling, never below the floor
+    expect(machLift(0.5)).toBe(1);
+    expect(machLift(0.95)).toBeGreaterThan(1);
+    expect(machLift(1.5)).toBeLessThan(machLift(1));
+    expect(machLift(3)).toBeLessThan(machLift(1.5));
+    expect(machLift(50)).toBeGreaterThanOrEqual(0.1);
   });
 
   it('turns the nose into the wind and damps the spin', () => {
