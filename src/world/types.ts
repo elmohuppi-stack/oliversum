@@ -50,8 +50,10 @@ export interface Atmosphere {
   molecule?: number;
   /** c_p/R of the air; missing: 2.5 (monatomic ASR). Grünhafen with 20 % O₂: 2.71 */
   cpR?: number;
-  /** share of radon in the air, 0..1 (it condenses into the radon deck); missing: 1 */
+  /** share of the condensing main gas in the air, 0..1 (it condenses into the deck); missing: 1. The field is called radon from the old air */
   radon?: number;
+  /** which main gas condenses on the deck: radon (missing) or xenon (Newton, 19.12.2026) */
+  gas?: 'radon' | 'xenon';
   /** relative humidity of the air at sea level, 0..1 (water clouds, moist adiabat); missing: 0, dry */
   humidity?: number;
   /** wind at the ground, m/s (8.12.2026, plan 13.11); missing or 0: the air stands still */

@@ -32,7 +32,7 @@ const L_WATER = 45050, L_ICE = 51060;
 /** the gas of a body: mean molecule mass (u), c_p/R, the share of radon (it can condense), humidity at the sea */
 export const gasOf = (p: PlanetDef) => {
   const a = p.atmosphere;
-  return { molecule: a?.molecule ?? RADON, cpR: a?.cpR ?? CP_R_MONO, radon: a?.radon ?? 1, humidity: a?.humidity ?? 0 };
+  return { molecule: a?.molecule ?? RADON, cpR: a?.cpR ?? CP_R_MONO, radon: a?.radon ?? 1, humidity: a?.humidity ?? 0, xenon: a?.gas === 'xenon' };
 };
 /** ratio of the specific heats: 5/3 for pure ASR, 1.59 for Grünhafen's mix with oxygen */
 export const gammaOf = (p: PlanetDef) => {
@@ -60,6 +60,16 @@ const waterSat = (T: number) =>
   T >= 273.15 ? 611.2 * Math.exp((17.67 * (T - 273.15)) / (T - 29.65)) : 611.2 * Math.exp((22.46 * (T - 273.15)) / (T - 0.53));
 /** the temperature at which radon of this partial pressure condenses, K */
 const radonDew = (pRn: number) => RN_C + RN_B / (RN_A - Math.log10(pRn / 1e5));
+/**
+ * the temperature at which xenon of this partial pressure condenses, K: ideal-gas Clausius–Clapeyron from the normal boiling
+ * point (165.02 K at 1.013 bar, NIST WebBook; 12.64 kJ/mol), below the triple point (161.38 K, 0.816 bar) from there with the
+ * heat of sublimation (15.8 kJ/mol): the same curve as xenonSaturation in world/sheet2.ts
+ */
+const xenonDew = (pXe: number) => {
+  const bar = pXe / 1e5;
+  if (bar >= 0.816) return 1 / (1 / 165.02 - (R_GAS / 12640) * Math.log(bar / 1.013));
+  return 1 / (1 / 161.38 - (R_GAS / 15800) * Math.log(bar / 0.816));
+};
 
 /** the profile of a body's air: temperature every STEP metres over sea level, from its own ground temperature */
 const STEP = 5;
@@ -77,24 +87,25 @@ function profile(p: PlanetDef, Ts: number): Profile {
   const hit = byT.get(key);
   if (hit) return hit;
   const a = p.atmosphere!;
-  const { molecule, cpR, radon, humidity } = gasOf(p);
+  const { molecule, cpR, radon, humidity, xenon } = gasOf(p);
+  const dew = xenon ? xenonDew : radonDew;
   const M = molecule * 1e-3, cp = cpR * R_GAS;
   const n = Math.ceil(a.top / STEP) + 2;
   const T = new Float32Array(n);
   let t = Ts, pr = a.p0 ?? 0;
   let w = pr > 0 ? (humidity * waterSat(Ts)) / pr : 0; // mole fraction of water vapour
   // radon only condenses if the ground itself is warmer than its dew point (on Dämmer, dust, nothing happens)
-  const radonCan = radon > 0 && pr > 0 && Ts > radonDew(radon * pr);
+  const radonCan = radon > 0 && pr > 0 && Ts > dew(radon * pr);
   let cloudBase = Infinity, frost = Ts < 273.15 ? 0 : Infinity, deck = Infinity;
   for (let i = 0; i < n; i++) {
     const z = i * STEP;
     T[i] = Math.max(T_LID, t);
     const g = p.g * (p.radius / (p.radius + z)) ** 2;
     let dTdz = (-g * M) / cp;
-    if (radonCan && pr > 0 && t <= radonDew(radon * pr)) {
+    if (radonCan && pr > 0 && t <= dew(radon * pr)) {
       // on the radon deck and above: the temperature is the dew point of the radon at this pressure
       if (deck === Infinity) deck = z;
-      const tNext = radonDew(radon * pr * Math.exp((-M * g * STEP) / (R_GAS * Math.max(t, T_LID))));
+      const tNext = dew(radon * pr * Math.exp((-M * g * STEP) / (R_GAS * Math.max(t, T_LID))));
       pr *= Math.exp((-M * g * STEP) / (R_GAS * Math.max(t, T_LID)));
       t = tNext;
       if (t < 273.15 && frost === Infinity) frost = z;

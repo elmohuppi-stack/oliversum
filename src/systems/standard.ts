@@ -1,7 +1,8 @@
 // The "Standard" system: the sun, four planets and the moon Kiesel, written as data (see data.ts) and built like any
 // other system. The six planet sizes are the same system at six scales.
 import type { PlanetDef } from '../world/types';
-import { MOONS, moon, SET } from '../world/sheet2';
+import { gameAir, MOONS, moon, SET } from '../world/sheet2';
+import { weatherHeights } from '../physics/sound';
 import { rng, type Dir } from '../world/noise';
 import { cloneSystem, type BodyData, type SystemData } from './data';
 import { buildBody, buildSystem, toStar, type StarSystem } from './system';
@@ -291,6 +292,16 @@ function applyWorld2(d: SystemData) {
     if (a.deck !== undefined) a.deck *= keep;
     if (a.deckLow !== undefined) a.deckLow *= keep;
   }
+  // Grünhafen's air from the world sheet: 10 bar xenon (99 %) with 1 % oxygen. The heights are in metres, the data in
+  // "Groß" metres (times k); the cloud deck where the xenon condenses comes from the air's own temperature profile
+  const air = gameAir(home.atmosphere!.ground ?? 293);
+  const a = home.atmosphere!;
+  Object.assign(a, { p0: air.p0, molecule: air.molecule, cpR: air.cpR, ground: air.ground, radon: air.share, gas: 'xenon' as const });
+  a.scaleHeight = air.H / k;
+  a.top = (10 * air.H) / k;
+  a.deck = undefined;
+  const wh = weatherHeights({ g: SET.g, radius: SET.R, atmosphere: { ...a, scaleHeight: air.H, top: 10 * air.H, deck: undefined, deckLow: a.deckLow === undefined ? undefined : a.deckLow * k } } as unknown as PlanetDef);
+  if (Number.isFinite(wh.deck)) a.deck = wh.deck / k;
   const f = SET.a0 / k / home.orbit.a;
   for (const b of d.bodies) if (!b.parent) b.orbit.a *= f;
   const set = (id: string, key: 'kiesel' | 'gross' | 'klein', more: Partial<BodyData>) => {

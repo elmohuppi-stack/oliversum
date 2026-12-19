@@ -174,6 +174,23 @@ export function air(T: number) {
   };
 }
 
+/**
+ * Die Luft von Newton, wie das Spiel sie braucht (19.12.2026, Roadmap 2.2): Druck, mittlere Molekülmasse (u), c_p/R, Boden-
+ * temperatur und Skalenhöhe H = R·T/(M·g) in m. Das Spiel liest sie hier, nicht aus eigenen Zahlen; der Test
+ * `world2-air.test.ts` prüft Dichte und Schall gegen `air()`.
+ */
+export function gameAir(T = 293) {
+  const M = SET.xe * SET.Mxe + SET.o2 * SET.Mo2;
+  return {
+    p0: SET.p0,
+    molecule: M * 1000,
+    cpR: SET.xe * 2.5 + SET.o2 * 3.5,
+    ground: T,
+    share: SET.xe,
+    H: (R_GAS * T) / (M * SET.g),
+  };
+}
+
 /** O2 inventory of the air: the column of O2 in a well-mixed air of mean molar mass */
 export function o2Inventory(o2 = SET.o2) {
   const { p0, g } = SET;
