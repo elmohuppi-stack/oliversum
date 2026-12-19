@@ -10,7 +10,9 @@
 // bleibt derselbe, man sieht nur, was die Einstellungen für Touch kosten.
 //
 // Zahlen: Zeit pro Bild (Mittel, 95 %, längstes), Hänger (Bilder über 50 ms), fehlende Kacheln. Sie hängen
-// vom Rechner ab: nur Messungen vom selben Rechner vergleichen (der Name steht in der Datei).
+// vom Rechner ab: nur Messungen vom selben Rechner vergleichen (der Name steht in der Datei). Darum liegen die
+// Messungen vom Mac (die ersten, bis 0.6.69) in messungen/, die von anderen Systemen in messungen/<system>/
+// (z. B. messungen/linux/); verglichen wird nur innerhalb eines Ordners.
 import { build, preview } from 'vite';
 import { chromium } from 'playwright-core';
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
@@ -24,6 +26,7 @@ const arg = (name, def) => {
 const size = arg('--size', 'kopernikus'), extra = arg('--query', ''), touch = process.argv.includes('--touch');
 const version = JSON.parse(readFileSync('package.json', 'utf8')).version;
 const file = `${version}${touch ? '-touch' : ''}`;
+const dir = platform() === 'darwin' ? 'messungen' : `messungen/${platform()}`;
 const commit = execSync('git rev-parse --short HEAD').toString().trim();
 const dirty = execSync('git status --porcelain').toString().trim() !== '';
 
@@ -119,14 +122,14 @@ try {
 }
 
 // speichern und mit der letzten früheren Messung vergleichen
-mkdirSync('messungen', { recursive: true });
+mkdirSync(dir, { recursive: true });
 // die höchste Version unter dieser; eine Messung unter Last bekommt von Hand "ausgelassen_beim_vergleich": true und einen "hinweis"
 const num = (v) => v.split('.').reduce((a, x) => a * 1000 + Number(x), 0);
-const earlier = readdirSync('messungen').filter((n) => n.endsWith('.json'))
-  .map((n) => JSON.parse(readFileSync(`messungen/${n}`, 'utf8')))
+const earlier = readdirSync(dir).filter((n) => n.endsWith('.json'))
+  .map((n) => JSON.parse(readFileSync(`${dir}/${n}`, 'utf8')))
   .filter((m) => m.size === size && m.query === extra && !!m.touch === touch && num(m.version) < num(version) && !m.ausgelassen_beim_vergleich)
   .sort((a, b) => num(a.version) - num(b.version)).pop();
-writeFileSync(`messungen/${file}.json`, JSON.stringify(result, null, 2) + '\n');
+writeFileSync(`${dir}/${file}.json`, JSON.stringify(result, null, 2) + '\n');
 
 const row = (name, now, was) => {
   const d = was === undefined ? '' : ` (vorher ${was}${now > was ? ', mehr' : now < was ? ', weniger' : ''})`;
@@ -141,4 +144,4 @@ for (const part of ['abstieg', 'tiefflug']) {
   for (const [k, v] of Object.entries(result[part])) row(k, v, earlier?.[part]?.[k]);
 }
 if (result.fehler.length) console.log('Fehler im Spiel:\n  ' + result.fehler.join('\n  '));
-console.log(`\nGespeichert: messungen/${file}.json`);
+console.log(`\nGespeichert: ${dir}/${file}.json`);
