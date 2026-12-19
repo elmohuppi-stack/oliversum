@@ -20,8 +20,8 @@ export const R_GAS = 8.314; // J/(mol K)
 // ---------- settings (D in the map: decided, not derived) ----------
 export const SET = {
   G: 6.674e-11 * 100, // F1
-  R: 63.5e3, // F2, "vorerst"
-  g: 9.81, // F2
+  R: 63.71e3, // F2, vom Spieler am 19.12.2026 auf 63,71 km gesetzt (vorher 63,5 „vorerst“)
+  g: 9.807, // F2, ebenso (vorher 9,81)
   /** the luminous body (F4): mass chosen so that Grünhafen runs with 7 km/s at a0 */
   Ms: 1.77e25,
   a0: 2.41e9, // Grünhafen's orbit radius
@@ -101,8 +101,8 @@ export function star() {
  */
 export const MOONS = {
   kiesel: { name: 'Kiesel', a: 500e3, R: 8e3, rho: 3000, e: 0, incDeg: 0 },
-  gross: { name: 'noch ohne Namen', a: 3.8e6, R: 20e3, rho: 3300, e: 0, incDeg: 0 },
-  klein: { name: 'noch ohne Namen', a: 7e6, R: 1e3, rho: 2000, e: 0.25, incDeg: 150 },
+  gross: { name: 'noch ohne Namen', a: 3.4e6, R: 20e3, rho: 3300, e: 0, incDeg: 0 },
+  klein: { name: 'noch ohne Namen', a: 5.2e6, R: 1e3, rho: 2000, e: 0.18, incDeg: 150 },
 };
 export type MoonKey = keyof typeof MOONS;
 
@@ -123,6 +123,9 @@ export function moon(key: MoonKey) {
     periodH: (2 * Math.PI * Math.sqrt(m.a ** 3 / planet().GM)) / 3600,
   };
 }
+
+/** Einflusssphäre (Laplace) von Grünhafen um den Leuchtkörper: r = a · (m / M)^(2/5); darin gilt seine Schwerkraft */
+export const soiHome = () => SET.a0 * Math.pow(planet().M / SET.Ms, 0.4);
 
 /** equilibrium temperature of a body at ratio a/a0 for albedo A (a measure of position only) */
 export function tEq(ratio: number, albedo = 0.3) {

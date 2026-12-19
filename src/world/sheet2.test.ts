@@ -13,12 +13,12 @@ const km = 1e3;
 describe('sheet2: planet and star (F1, F2, F4)', () => {
   it('Grünhafen', () => {
     const p = S.planet();
-    expect(p.rho).toBeCloseTo(5526, -1);
+    expect(p.rho).toBeCloseTo(5506, -1); // R 63,71 km, g 9,807 (19.12.2026; mit 63,5 km und 9,81 waren es 5 526)
     expect(p.vOrb).toBeCloseTo(789, -1);
     expect(p.vEsc).toBeCloseTo(1116, -1);
     expect(p.M / 1e18).toBeCloseTo(5.93, 1);
     expect(p.pCentre / 1e9).toBeCloseTo(1.7, 1); // 1,7 GPa
-    expect(p.A / 1e6).toBeCloseTo(50700, -2); // km²
+    expect(p.A / 1e6).toBeCloseTo(51000, -2); // km² (63,71 km)
   });
   it('the luminous body', () => {
     const s = S.star();
@@ -32,9 +32,9 @@ describe('sheet2: planet and star (F1, F2, F4)', () => {
   });
   it('Hill radius of Grünhafen and the synchronous orbit (day 4–6 h)', () => {
     expect(S.hillRadius(S.planet().M, 1) / S.SET.R).toBeCloseTo(183, 0);
-    expect(S.synchronousRadius(5) / km).toBeCloseTo(687, 0);
-    within(S.synchronousRadius(4) / km, 590, 595);
-    within(S.synchronousRadius(6) / km, 775, 780);
+    expect(S.synchronousRadius(5) / km).toBeCloseTo(689, 0);
+    within(S.synchronousRadius(4) / km, 591, 596);
+    within(S.synchronousRadius(6) / km, 777, 781);
   });
   it('equilibrium temperatures (position only)', () => {
     expect(S.tEq(1)).toBeCloseTo(287, 0);

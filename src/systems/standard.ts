@@ -1,7 +1,7 @@
 // The "Standard" system: the sun, four planets and the moon Kiesel, written as data (see data.ts) and built like any
 // other system. The six planet sizes are the same system at six scales.
 import type { PlanetDef } from '../world/types';
-import { SET } from '../world/sheet2';
+import { MOONS, moon, SET } from '../world/sheet2';
 import { rng, type Dir } from '../world/noise';
 import { cloneSystem, type BodyData, type SystemData } from './data';
 import { buildBody, buildSystem, toStar, type StarSystem } from './system';
@@ -261,7 +261,44 @@ STANDARD.bodies.push(...beltBodies());
 export function standardData(size: PlanetSize = 'gross'): SystemData {
   const d = cloneSystem(STANDARD);
   d.scale = SIZE_SCALE[size];
+  if (size === 'welt2') applyWorld2(d);
   return d;
+}
+
+/**
+ * Welt 2 (Roadmap 1.4/1.4b, 19.12.2026): Grünhafen's neighbourhood from the world sheet (sheet2.ts) instead of the old
+ * scaling. The star has the sheet's mass and radius, Grünhafen circles it at a0 (year 25 d, sphere of influence 98
+ * radii), and its moons are the sheet's MOONS. The other planets keep their ratios to Grünhafen's orbit: they are
+ * a probe, not yet the sheet's system (slice 4). Lengths in the data are "Groß" metres, so the sheet's metres are
+ * divided by the scale.
+ */
+function applyWorld2(d: SystemData) {
+  const k = d.scale;
+  d.star = { name: d.star.name, radius: SET.Rs / k, g: (SET.G * SET.Ms) / SET.Rs ** 2 };
+  const home = d.bodies.find((b) => b.id === 'home')!;
+  home.g = SET.g;
+  const f = SET.a0 / k / home.orbit.a;
+  for (const b of d.bodies) if (!b.parent) b.orbit.a *= f;
+  const set = (id: string, key: 'kiesel' | 'gross' | 'klein', more: Partial<BodyData>) => {
+    const m = moon(key), data = MOONS[key];
+    const b = d.bodies.find((x) => x.id === id);
+    const next: BodyData = {
+      ...(b ?? ({ id, type: 'krater', params: {}, base: false, seaLevel: null, atmosphere: null, day: 'locked', parent: 'home', orbit: { a: 0, phase: 0 } } as BodyData)),
+      radius: data.R / k, g: m.g,
+      orbit: { ...(b?.orbit ?? { phase: 0 }), a: data.a / k, e: data.e || undefined, i: (data.incDeg * Math.PI) / 180 },
+      ...more,
+    };
+    if (b) d.bodies[d.bodies.indexOf(b)] = next; else d.bodies.push(next);
+  };
+  // Kiesel: smaller, 500 km, runs with Grünhafen's backwards turn (i = π, as before), now with a landing station and tank
+  set('kiesel', 'kiesel', { station: true, orbit: { a: MOONS.kiesel.a / k, phase: 2 * Math.PI - 1.2, i: Math.PI } });
+  // the second, larger moon (name open): the later destination of the exploration; with the spin, like Kiesel
+  set('mond2', 'gross', { name: 'Zweiter Mond', kind: 'Mond', type: 'krater', seed: 51, orbit: { a: MOONS.gross.a / k, phase: 4.1, i: Math.PI } });
+  // the third, tiny moon (an idea, hidden on the map until one has come near): far out, eccentric, retrograde
+  set('mond3', 'klein', {
+    name: 'Dritter Mond', kind: 'Kleinstmond', type: 'brocken', seed: 52, hidden: true,
+    orbit: { a: MOONS.klein.a / k, e: MOONS.klein.e, i: (MOONS.klein.incDeg * Math.PI) / 180, node: 0.9, peri: 2.2, phase: 1.3 },
+  });
 }
 
 /** the whole system at a size; the home planet is bodies[0] */

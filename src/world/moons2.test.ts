@@ -1,7 +1,7 @@
 // Grünhafens Monde (Roadmap 1.4b): die Zahlen aus MOONS stehen zu den Entscheidungen des Spielers und zu den
 // Grenzen der Bahnen im Verhältnis zur Synchronbahn und zum Hill-Radius.
 import { describe, expect, it } from 'vitest';
-import { hillRadius, moon, planet, SET, synchronousRadius } from './sheet2';
+import { hillRadius, moon, planet, SET, soiHome, synchronousRadius } from './sheet2';
 
 describe('Grünhafens Monde', () => {
   const hill = hillRadius(planet().M, 1);
@@ -34,6 +34,10 @@ describe('Grünhafens Monde', () => {
     expect(c.incDeg).toBeGreaterThan(90);
     expect(c.apoapsis).toBeLessThan(0.9 * hill);
     expect(c.periapsis).toBeGreaterThan(g.apoapsis * 1.2);
+  });
+
+  it('alle drei Bahnen liegen innerhalb der Einflusssphäre von Grünhafen (das Spiel rechnet nur dort)', () => {
+    for (const m of [k, g, c]) expect(m.apoapsis).toBeLessThan(soiHome());
   });
 
   it('auf dem dritten Mond kommt ein Astronaut mit dem Rückstoßgerät in die Bahn (Fluchtgeschwindigkeit ≤ 15 m/s)', () => {
