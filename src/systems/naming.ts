@@ -3,6 +3,7 @@
 // kept in the browser. Named from the start (question 15, the proposal taken over): the sun, the home planet, its
 // moons, and everything that shows a disc from home (about an arcminute, what the eye resolves).
 import type { StarSystem } from './standard';
+import { worldKey } from '../world/epoch';
 
 /** what the player has given and seen; kept in the browser */
 export interface Naming {
@@ -12,7 +13,7 @@ export interface Naming {
   seen: string[];
 }
 
-export const NAMING_KEY = 'oliversum.names.v1';
+export const NAMING_KEY = worldKey('names.v1');
 
 export function loadNaming(storage: Pick<Storage, 'getItem'> = localStorage): Naming {
   try {

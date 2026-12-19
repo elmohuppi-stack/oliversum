@@ -18,6 +18,7 @@ npm run typecheck    # nur Typprüfung
 npm run build        # Typprüfung und Build nach dist/
 npm run preview      # den Build lokal ansehen
 npm run messung      # Leistungsmessung, Ergebnis nach messungen/<version>.json
+npm run welt-1       # baut den eingefrorenen Stand von Welt 1 (Tag welt-1, 0.6.71) nach ../games/games/oliversum/welt-1/
 ```
 
 Im Browser auf „Starten“ klicken. Esc öffnet das Menü mit Einstellungen (Eingabe, Grafik, Tasten, Ton) und Spielständen; H zeigt die Tastenhinweise. Wichtigste Tasten: W/S, A/D, Q/E steuern, Shift/Strg steigen und sinken oder Schubstufe, Leertaste Schweben ⇄ Flug, M Karte, T Ziel, R Autopilot, X Kamera, Komma/Punkt Zeitraffer, F5/F9 schnell speichern und laden. `?autostart` an der Adresse startet ohne Menü (für automatische Prüfungen).
@@ -34,7 +35,7 @@ Oliversum läuft online in der Spielesammlung unter `games.elmarhepp.de/games/ol
 npm run to-games     # baut und kopiert dist/ nach ../games/games/oliversum/
 ```
 
-Danach in `../games` committen, pushen und dort `./deploy.sh main elmarhepp` ausführen. Vor jedem `npm run to-games` die Version in `package.json` erhöhen; sie erscheint im Menü und unten rechts, mit Commit und Baudatum (ein `+` am Commit heißt: mit nicht committeten Änderungen gebaut). Das Startmenü verlinkt relativ auf `../../index.html` und `../../datenschutz.html`; lokal führen diese Links ins Leere.
+`to-games` lässt `welt-1/` stehen. Welt 1 selbst baut `npm run welt-1` aus dem Tag `welt-1`; es behält die alten Browser-Schlüssel `oliversum.*`, das Spiel in Welt 2 benutzt `oliversum.welt2.*` ([src/world/epoch.ts](src/world/epoch.ts)). Danach in `../games` committen, pushen und dort `./deploy.sh main elmarhepp` ausführen. Vor jedem `npm run to-games` die Version in `package.json` erhöhen; sie erscheint im Menü und unten rechts, mit Commit und Baudatum (ein `+` am Commit heißt: mit nicht committeten Änderungen gebaut). Das Startmenü verlinkt relativ auf `../../index.html` und `../../datenschutz.html`; lokal führen diese Links ins Leere.
 
 ## Wo was steht
 

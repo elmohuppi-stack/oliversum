@@ -3,7 +3,9 @@
 // Colour and normal go in as WebP (lossy, small: about 5 MB for a big planet instead of 50 MB raw; where the
 // browser cannot write WebP it writes PNG). The sea mask (the colour's alpha) is kept apart as bits: in a
 // canvas a transparent pixel loses its colour, and the sea colour must stay.
-const DB = 'oliversum-far', STORE = 'looks';
+import { worldDb } from './epoch';
+
+const DB = worldDb('far'), STORE = 'looks';
 
 export type CacheJob =
   | { op: 'get'; id: number; key: string; version: string }

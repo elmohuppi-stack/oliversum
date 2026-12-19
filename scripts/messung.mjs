@@ -39,7 +39,8 @@ try {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
-  await page.addInitScript((sz) => localStorage.setItem('oliversum.settings.v1', JSON.stringify({ music: false, sound: 'off', planetSize: sz })), size);
+  // beide Schlüssel: Welt 1 (bis 0.6.71) und Welt 2 (ab 0.6.72, src/world/epoch.ts), damit die Messung ältere Builds mitmisst
+  await page.addInitScript((sz) => { const v = JSON.stringify({ music: false, sound: 'off', planetSize: sz }); localStorage.setItem('oliversum.settings.v1', v); localStorage.setItem('oliversum.welt2.settings.v1', v); }, size);
   const ready = () => page.waitForFunction(() => window.__oliversum?.ready, null, { timeout: 120000 });
 
   // erster Start: die Fernbilder werden gebacken und im Browser behalten; danach misst jeder Start den

@@ -81,6 +81,8 @@
   #toast.warn { color: #ffcc4d; border-color: #ffcc4d; }
   #fps { position: absolute; right: 18px; bottom: 4px; font-size: 10px; opacity: .45; }
   #menuSystem { font-size: 13px; margin: 4px 0 12px; opacity: .85; }
+  #menuWorld1 { font-size: 13px; margin: 4px 0 12px; opacity: .85; }
+  #menuWorld1 a { color: inherit; }
 
   /* ---------- touch: sticks, buttons, and the HUD moved out of their way ---------- */
   body.touch, body.touch #stage canvas { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
@@ -412,6 +414,7 @@
         <p><b>Schweben</b>: das Schiff hält Höhe und Lage selbst. <b>Flug</b>: du steuerst wie ein Pilot. <b>Ganzkontrolle</b>: du drehst und schiebst das Schiff auf allen sechs Achsen selbst. Tasten und Maus stellst du in den Einstellungen ein.</p>
       </div>
       <div id="menuSystem"></div>
+      <p id="menuWorld1" class="hidden">Du hast Spielstände aus Welt 1 (alter Maßstab). Sie liegen im alten Spiel: <a href="./welt-1/">Welt 1 weiterspielen</a>.</p>
       <button class="go hidden" id="menuContinue">Fortsetzen</button>
       <div class="menuButtons"><button class="go" id="menuGo">Starten</button><button id="menuCenter">Weltraumcenter</button><button id="menuSaves">Spielstände</button><button id="menuSettings">Einstellungen</button></div>
       <div class="menuLinks"><a href="../../index.html">← Alle Spiele</a><span><a href="https://elmarhepp.de/impressum">Impressum</a> · <a href="../../datenschutz.html">Datenschutz</a></span></div>

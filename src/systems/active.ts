@@ -3,9 +3,10 @@
 import { cloneSystem, type SystemData } from './data';
 import { ARCHETYPES } from './archetypes';
 import { SIZE_SCALE, STANDARD, standardData, type PlanetSize } from './standard';
+import { worldKey } from '../world/epoch';
 
-const KEY = 'oliversum.system.v1';
-const LOCKS_KEY = 'oliversum.locks.v1';
+const KEY = worldKey('system.v1');
+const LOCKS_KEY = worldKey('locks.v1');
 
 /** a rough shape check of data from storage, a save or the clipboard; throws with a German message */
 export function checkSystemData(x: unknown): SystemData {

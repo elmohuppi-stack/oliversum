@@ -1,5 +1,6 @@
 // Oliversum: flight prototype in the Standard system (Grünhafen and three more planets).
 import { Belt, ringSpec, type BeltRock } from './world/belt';
+import { worldKey } from './world/epoch';
 import { ringDisk, type RingDisk } from './world/ring';
 import {
   ACESFilmicToneMapping, AmbientLight, Color, DirectionalLight, Fog, Group, HemisphereLight, Object3D, PCFShadowMap,
@@ -827,7 +828,7 @@ async function start() {
 
   // ---------- saved games ----------
   /** a save from another planet size is loaded after the reload that rebuilds the world */
-  const PENDING = 'oliversum.pendingLoad';
+  const PENDING = worldKey('pendingLoad');
   const store = loadStore();
   const persist = () => {
     if (!writeStore(store)) hud.toast('Speichern ging nicht: der Browser-Speicher ist voll oder gesperrt', true);

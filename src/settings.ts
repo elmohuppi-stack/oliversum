@@ -1,6 +1,7 @@
 // Player settings, kept in localStorage.
 import { DEFAULT_BINDINGS, type Bindings } from './input/bindings';
 import type { PlanetSize } from './systems/standard';
+import { worldKey } from './world/epoch';
 import { CAMERA_MODES, type CameraMode } from './view/camera';
 import type { FootView } from './view/foot-camera';
 
@@ -53,7 +54,7 @@ export interface Settings {
   naming: boolean;
 }
 
-const KEY = 'oliversum.settings.v1';
+const KEY = worldKey('settings.v1');
 
 export const defaultSettings = (): Settings => ({
   // phones and tablets start with the touch controls and medium graphics

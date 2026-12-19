@@ -1,7 +1,7 @@
 {
   "name": "oliversum",
   "private": true,
-  "version": "0.6.71",
+  "version": "0.6.72",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -10,7 +10,8 @@
     "test": "vitest run",
     "preview": "vite preview",
     "to-games": "bash scripts/to-games.sh",
-    "messung": "node scripts/messung.mjs"
+    "messung": "node scripts/messung.mjs",
+    "welt-1": "bash scripts/welt-1.sh"
   },
   "dependencies": {
     "three": "^0.187.0"

@@ -45,7 +45,7 @@ Erledigt am 19. Dezember: Regeln und Verweise angeglichen, Eingangsliste aufgel�
 
 | Schritt | Fertig, wenn |
 |---|---|
-| 0.2 **Welt 1 einfrieren** (Frage 72): Build 0.6.71 unter eigenem Pfad, eigener `localStorage`-Schlüssel, Spielstände tragen ihre Welt | `games/oliversum/welt-1/` ist spielbar, alte und neue Stände sind getrennt |
+| 0.2 **Welt 1 einfrieren** (Frage 72). ✅ Code fertig 19. Dezember (0.6.72): Tag `welt-1` auf dem Stand 0.6.71, `npm run welt-1` baut ihn nach `../games/games/oliversum/welt-1/` (`to-games` lässt den Ordner stehen); Welt 2 schreibt unter `oliversum.welt2.*` ([epoch.ts](src/world/epoch.ts)), Spielstände tragen `world`, Dateien aus Welt 1 werden mit Hinweis abgelehnt, das Menü verweist auf `./welt-1/`. Lokal geprüft: beide Builds nebeneinander, getrennte Schlüssel und IndexedDB. **Offen:** `npm run welt-1` und `npm run to-games` einmal auf dem Rechner mit `../games` laufen lassen, dort committen und deployen (Spieler) | `games.elmarhepp.de/games/oliversum/welt-1/` ist spielbar |
 
 ### Scheibe 1 – Grünhafen groß, Leistung zuerst (ca. 1 Woche)
 
