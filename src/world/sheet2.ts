@@ -3,8 +3,16 @@
 // other way round (plan.md, "Arbeitsregeln gegen das Chaos"). Pure functions, no imports from the game, so the game
 // is not touched and world 1 need not be frozen first. Tests: sheet2.test.ts.
 //
-// Data quality: constants marked [mem] come from memory (stage B at best, see weltkarte 1.2); replace by a cited
-// source before a value may count as stage A.
+// Data quality (Roadmap 1.4, 19.12.2026): belegt sind Xenon (NIST WebBook: M, Tc, Tripelpunkt, Siedepunkt, c_p) und die
+// CI-Häufigkeiten von U und der Platinmetalle (Lodders 2003, Table 6). Die übrigen [mem]-Marken bleiben, mit Grund:
+// - Wärmeproduktion U und Th (heatFlux): Standardwerte aus dem Lehrbuch, Quelle noch offen
+// - Hydratdichte 1,9·10³ kg/m³ (hydrateSink): keine Quelle gefunden; Festigkeit des Methanhydrats gegen Eis 20–40×
+//   (Durham et al. 2003, USGS) belegt nur die Richtung (dickere Gletscher), keine Zahl
+// - Verdampfungs- und Sublimationsenthalpie des Xenons, Wasser-Sättigung (Bolton 1980), Verdampfungswärme des Wassers:
+//   Richtwerte, Quelle noch offen
+// - Kohlenstoff im CI und Benchmark-Werte (CARBON_BENCH): Literaturbereiche, Quelle noch offen
+// - 5 500 K des Leuchtkörpers: Setzung, kein Messwert
+// Ein Wert mit [mem] zählt nicht als Stufe A.
 
 export const YEAR = 3.156e7; // s
 export const R_GAS = 8.314; // J/(mol K)
@@ -23,11 +31,11 @@ export const SET = {
   p0: 10e5, // Pa
   xe: 0.99,
   o2: 0.01,
-  Mxe: 0.1313, // kg/mol [mem]
+  Mxe: 0.131293, // kg/mol, NIST WebBook („Molecular weight“ 131.293; belegt 19.12.2026)
   Mo2: 0.032,
   gammaXe: 5 / 3, // monatomic
-  cpXe: 158.7, // J/(kg K) = 5/2 R / M
-  tCritXe: 289.7, // K [mem]
+  cpXe: 158.3, // J/(kg K) = c_p(ideal gas) / M = 20.786 / 0.131293; NIST Shomate (JANAF), belegt 19.12.2026
+  tCritXe: 289.74, // K, NIST WebBook (Theeuwes & Bearman 1970), belegt 19.12.2026
   /** inner structure (P0): core share of the mass */
   coreFrac: [0.61, 0.68] as const,
   /** U in the shell, ppm; Th/U (P0) */
@@ -156,11 +164,11 @@ export function heatFlux(uPpm: number, coreFrac: number) {
   return P / planet().A;
 }
 
-/** enrichment over CI chondrites; CI: U 8 ppb, platinum metals ~3.3 ppm [mem] */
+/** enrichment over CI chondrites. CI (Lodders 2003, Table 6, Si = 10⁶): U 9.306·10⁻³ atoms → 8.4 ppb by mass; Pt-group (Ru, Rh, Pd, Os, Ir, Pt) 9.0·10² µg per 10⁶ Si → 3.4 ppm by mass (belegt 19.12.2026, Rh 0.3708 aus derselben Tabelle) */
 export function enrichment(pgeShareOfCore: number, coreFrac: number, uPpm: number) {
   const uBulk = uPpm * 1e-6 * (1 - coreFrac);
   const pgeBulk = pgeShareOfCore * coreFrac;
-  return { u: uBulk / 8e-9, pge: pgeBulk / 3.3e-6 };
+  return { u: uBulk / 8.4e-9, pge: pgeBulk / 3.4e-6 };
 }
 
 // ---------- oxygen, carbon, water ----------
@@ -397,11 +405,11 @@ export function steadyPressure(T0: number, hs: number, landFraction: number, thi
   return (lo + hi) / 2;
 }
 
-/** Xe saturation pressure (bar), ideal-gas Clausius–Clapeyron [mem]: vapour from the normal boiling point (165.05 K, 1.013 bar, 12.64 kJ/mol), solid below the triple point (161.4 K, 0.817 bar, 15.8 kJ/mol) */
+/** Xe saturation pressure (bar), ideal-gas Clausius–Clapeyron: vapour from the normal boiling point (165.02 K, 1.013 bar, NIST WebBook; Verdampfungsenthalpie 12.64 kJ/mol [mem]), solid below the triple point (161.38 K, 0.816 bar, NIST, belegt 19.12.2026; Sublimationsenthalpie 15.8 kJ/mol [mem]) */
 export function xenonSaturation(T: number) {
   const R = 8.314;
-  if (T >= 161.4) return 1.013 * Math.exp(-(12640 / R) * (1 / T - 1 / 165.05));
-  return 0.8168 * Math.exp(-(15800 / R) * (1 / T - 1 / 161.4));
+  if (T >= 161.38) return 1.013 * Math.exp(-(12640 / R) * (1 / T - 1 / 165.02));
+  return 0.816 * Math.exp(-(15800 / R) * (1 / T - 1 / 161.38));
 }
 
 /**
