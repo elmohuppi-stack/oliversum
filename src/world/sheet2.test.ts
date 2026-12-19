@@ -298,3 +298,44 @@ describe('redox balance of the air (Frage 84, 19.12.2026)', () => {
     within(S.redoxAge(0, 6.6, 0.3) / 1e6, 350, 390);
   });
 });
+
+// ---------- Schrankentests (Roadmap 1.5, 19.12.2026) ----------
+// Schranke 1: the closed form p ∝ T^(c_p/R_s) of the dry adiabat must equal a direct numerical integration of
+// hydrostatics dp/dz = −ρg with ρ = pM/(RT) and T(z) = T0 − Γz, Γ = g/c_p. Schranke 2: the phase at ground
+// temperature is set by the triple point (161.38 K): vapour above, solid below, and the two branches must meet there.
+describe('Schranken (Roadmap 1.5): hydrostatics and phase', () => {
+  it('dry adiabat: closed form p ∝ T^(c_p/R_s) equals the hydrostatic integration to 0.1 % over 0–4 km (0.1 m steps)', () => {
+    const T0 = 300, p0 = 10e5; // Pa, L0 air at the ground
+    const a = S.air(T0);
+    const gamma = a.dryLapse / 1000; // K/m
+    const g = S.SET.g; // 9,81 m/s² (F2)
+    const Mxe = 0.131293, R = 8.314, cp = 158.3;
+    const Rs = R / Mxe;
+    // constant-gradient closed form
+    const expo = g / (Rs * gamma);
+    expect(expo).toBeCloseTo(cp / Rs, 2); // Γ = g/c_p makes the exponent c_p/R_s (= 2.5 for a monatomic gas)
+    // hydrostatic integration, 1 m steps
+    let p = p0, T = T0;
+    const dz = 0.1; // m; Euler error is O(dz) (1 m steps gave 0.18 %)
+    for (let z = 0; z < 4000 - 1e-9; z += dz) {
+      const rho = (p * Mxe) / (R * T);
+      p -= rho * g * dz;
+      T -= gamma * dz;
+    }
+    const closed = p0 * Math.pow(T / T0, expo);
+    expect(Math.abs(p - closed) / closed).toBeLessThan(1e-3);
+  });
+
+  it('phase: vapour branch above, solid branch below the triple point 161,38 K; both branches meet within 1 % there (actual 0,85 %)', () => {
+    const vap = S.xenonSaturation(161.38);
+    const sol = 0.816; // bar, NIST triple-point pressure
+    expect(S.xenonSaturation(161.37)).toBeCloseTo(0.816, 2);
+    expect(S.xenonSaturation(170)).toBeGreaterThan(S.xenonSaturation(165));
+    // the vapour branch (normal boiling point, ΔH 12.64 kJ/mol) reaches the triple point at ~0.823 bar: a 0.85 % mismatch
+    // is the honest size of the two-point Clausius–Clapeyron approximation, and it is allowed here
+    expect(Math.abs(vap - sol) / sol).toBeLessThan(0.01);
+    // monotonic on both sides
+    expect(S.xenonSaturation(200)).toBeGreaterThan(S.xenonSaturation(180));
+    expect(S.xenonSaturation(150)).toBeGreaterThan(S.xenonSaturation(140));
+  });
+});
