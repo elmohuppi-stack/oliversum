@@ -282,8 +282,11 @@ function applyWorld2(d: SystemData) {
   // the space centre lies low, near the shore (19.12.2026): the air there is almost as thick as at the sea (8.9 bar, not 4.9)
   home.padMin = 0.8;
   home.padTarget = 1;
-  // the day of the world sheet: its own turn of 4–6 h (the mean, 5 h), backwards as before; the data is in "Groß" seconds
-  home.turn = -(((SET.dayH[0] + SET.dayH[1]) / 2) * 3600) / Math.sqrt(k);
+  // the day of the world sheet: its own turn of 4–6 h (the mean, 5 h), now FORWARD, with its orbit (20.12.2026: the star
+  // is the one anomaly; the old backwards turn came from the old world's solar tides); the axis nearly upright (5°: the
+  // tides drive it towards 0°, weltenbau.md). The data is in "Groß" seconds
+  home.turn = (((SET.dayH[0] + SET.dayH[1]) / 2) * 3600) / Math.sqrt(k);
+  home.tilt = 5 * DEG;
   // The heights of the air do not grow with the planet: the scale height H = kT/(m·g) depends on the gas, the
   // temperature and g, and g is 9.8 m/s² here as at every size (Kopernikus: 1.35 km for the 184 u gas at 293 K). Scaled
   // with the radius like the old sizes it was 13.5 km. So the heights stay as they are at Kopernikus (in metres), and
@@ -324,10 +327,10 @@ function applyWorld2(d: SystemData) {
     };
     if (b) d.bodies[d.bodies.indexOf(b)] = next; else d.bodies.push(next);
   };
-  // Kiesel: smaller, 500 km, runs with Grünhafen's backwards turn (i = π, as before), now with a landing station and tank
-  set('kiesel', 'kiesel', { station: true, orbit: { a: MOONS.kiesel.a / k, phase: 2 * Math.PI - 1.2, i: Math.PI } });
+  // Kiesel: smaller, 500 km, runs with Grünhafen's turn (forward since 20.12.2026, i = 0), with a landing station and tank
+  set('kiesel', 'kiesel', { station: true, orbit: { a: MOONS.kiesel.a / k, phase: 2 * Math.PI - 1.2, i: 0 } });
   // the second, larger moon (name open): the later destination of the exploration; with the spin, like Kiesel
-  set('mond2', 'gross', { name: 'Schönheit', kind: 'Mond', type: 'krater', seed: 51, orbit: { a: MOONS.gross.a / k, phase: 4.1, i: Math.PI } });
+  set('mond2', 'gross', { name: 'Schönheit', kind: 'Mond', type: 'krater', seed: 51, orbit: { a: MOONS.gross.a / k, phase: 4.1, i: 0 } });
   // the third, tiny moon, Krümel (visible since 19.12.2026, so that it can be visited): far out, eccentric, retrograde
   set('mond3', 'klein', {
     name: 'Krümel', kind: 'Kleinstmond', type: 'brocken', seed: 52,

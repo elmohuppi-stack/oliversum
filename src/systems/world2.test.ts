@@ -86,6 +86,15 @@ describe('Welt 2 im Spiel gegen das Weltblatt', () => {
       expect(days).toBeLessThan(150);
     });
 
+    it('Grünhafen dreht vorwärts (mit seiner Bahn, nach Norden −y) und die Achse steht fast aufrecht (5°); Kiesel und Schönheit laufen mit, Krümel gegen die Drehung', () => {
+      const w = h.def.spin!.w.clone().normalize();
+      expect(w.y).toBeLessThan(0);
+      expect((Math.acos(-w.y) * 180) / Math.PI).toBeCloseTo(5, 0);
+      expect((get('kiesel').orbit as { i: number }).i).toBe(0);
+      expect((get('mond2').orbit as { i: number }).i).toBe(0);
+      expect((get('mond3').orbit as { i: number }).i).toBeGreaterThan(Math.PI / 2);
+    });
+
     it('der Leuchtkörper ist am Himmel 0,75° groß (star().angularDeg)', () => {
       const deg = 2 * Math.atan(sys.sun.def.radius / a) * (180 / Math.PI);
       expect(deg / star().angularDeg).toBeGreaterThan(0.95);
