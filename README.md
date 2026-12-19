@@ -6,7 +6,7 @@ Ein kleines Sonnensystem zum Erkunden, in 3D im Browser (Vite, TypeScript, Three
 
 - **Code: Version 0.6.71**, noch im **alten Maßstab** (G = 1000×, Grünhafen in der Standardgröße „Kopernikus“, 1 bar Schwerluft). Gebaut sind unter anderem der Falke (VTOL-Raumflugzeug), Karte mit Manöverknoten, Flughilfen, Treibstoff, Astronaut zu Fuß, mehrere Planeten und Monde mit Gelände, Tag und Nacht, Wind, Klang, Spielstände, Touch-Steuerung und erste Testversionen von Auto, Ballon und Frühflugzeug.
 - **Welt: am 11. Dezember 2026 neu entschieden.** Maßstab 1:100 (G = 100×, Grünhafen R 63,5 km), ein anomaler Leuchtkörper als Stern, 10 bar Xenonluft, kein Feuer an offener Luft, Tag 4–6 h. Die Zahlen stehen in [weltkarte.md](weltkarte.md), die Erzählung in [weltenbau.md](weltenbau.md).
-- **Als Nächstes** steht in der [Roadmap](ROADMAP.md): erst die offenen Setzungen entscheiden (Phase 0), dann Dokumente aufräumen (1), Code-Umbau auf die neue Welt (2), Erkundungs-Test (3), langsame Zeit (4), Hüpfer (5), Stufe 7 (6). Die Reihenfolge der Arbeit in [plan.md](plan.md#reihenfolge) verweist darauf.
+- **Als Nächstes** steht in der [Roadmap](ROADMAP.md) (19. Dezember 2026): Die Welt ist als Welt 1.0 eingefroren; jetzt folgen Scheiben, die jeweils spielbar enden: Aufräumen und Welt 1 einfrieren (0), Grünhafen groß mit Leistungsmessung (1), neue Luft (2), Notizbuch (3), System (4), danach langsame Zeit, Hüpfer, Stufe 7.
 
 ## Starten, bauen, testen
 
@@ -42,11 +42,12 @@ Danach in `../games` committen, pushen und dort `./deploy.sh main elmarhepp` aus
 |---|---|
 | [plan.md](plan.md) | das Spiel: Seele, Entscheidungen, Architektur, Ausbaustufen, Reihenfolge, offene Fragen zum Spiel |
 | [weltenbau.md](weltenbau.md) | die Erzählung der Welt: was gilt, warum, was daraus folgt |
-| [weltkarte.md](weltkarte.md) | die tragenden Zahlen mit Prüfstand, Rangliste, Prüfprotokolle |
+| [ROADMAP.md](ROADMAP.md) | was als Nächstes kommt, Regeln für Rechnungen, Rätselbank |
+| [weltkarte.md](weltkarte.md) | Stand, Abhängigkeit und Quelle der tragenden Zahlen, Prüfprotokolle (die Zahlen selbst stehen im Weltblatt) |
 | [plan-archiv.md](plan-archiv.md), [weltenbau-archiv-2.md](weltenbau-archiv-2.md), [weltenbau-archiv.md](weltenbau-archiv.md) | ältere Fassungen und die alte Welt (G = 1000×), wörtlich; nichts davon gilt |
 | [stufen/](stufen/) | Protokolle der gebauten Stufen 2–6 (alter Maßstab) und der Plan für den Erkundungs-Test ([erkundung.md](stufen/erkundung.md)) |
 | [pruefung/](pruefung/) | Prüfskripte und Ausgaben je Runde; [auftrag.md](pruefung/auftrag.md) ist die Vorlage für blinde Zweitprüfungen |
-| `src/` | das Spiel: `orbit/`, `physics/`, `ship/`, `astro/`, `systems/` (System als Daten), `world/` (Gelände, Himmel, Weltblatt `sheet.test.ts`), `ui/`, `view/`, `input/`, `audio/` |
+| `src/` | das Spiel: `orbit/`, `physics/`, `ship/`, `astro/`, `systems/` (System als Daten), `world/` (Gelände, Himmel, Weltblatt der neuen Welt `sheet2.ts` mit `sheet2.test.ts`; `sheet.test.ts` rechnet noch die alte Welt), `ui/`, `view/`, `input/`, `audio/` |
 | `scripts/`, `messungen/` | Werkstatt-Fotos, Leistungsmessung, `to-games`; Messergebnisse je Version |
 | `mockups/` | Stil-Mockups: `mockups/index.html` per Doppelklick öffnen, ohne Server; nur zum Anschauen (Stil C ist gewählt) |
 

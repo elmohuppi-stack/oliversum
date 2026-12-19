@@ -1,3 +1,4 @@
 - Vor `npm run to-games` die Version in `package.json` erhöhen.
-- Archivdateien nicht als gültig behandeln; gültige Zahlen stehen in `weltkarte.md`.
+- Archivdateien nicht als gültig behandeln; gültige Zahlen stehen im Weltblatt `src/world/sheet2.ts` (die Weltkarte nennt Stand und Quelle).
+- Reihenfolge und Regeln für Rechnungen stehen nur in `ROADMAP.md`: gerechnet wird nur, was der Spieler sieht oder misst.
 - Bei jeder Version `npm run messung` laufen lassen; Ergebnis nach `messungen/<version>.json`.

@@ -1,12 +1,12 @@
 # Weltkarte: was trägt, was daran hängt, wie sicher es ist
 
-Stand: 13. Dezember 2026 (zuletzt: **kritische Durchsicht, Nachtrag 7** – Heizung der Oberschicht, Lava-Senke des O₂, Hydrat an Land, U3, Δv mit Rückweg, Methode; davor **Riesen als Probeeinstellung** (5.25–5.27), Reisekosten (5.26) und die Einarbeitung der Durchsicht aus Abschnitt 6; davor **System um den Leuchtkörper ausgelegt**, 5.21; Karte und Rangliste **dreimal** neu geordnet: nach Frage 62, Maßstab 1:100; nach den Prüfungen 5.13–5.17; und **nach den Spielentscheidungen und den Blindprüfungen 5.19–5.21** – 63,5 km vorerst, Δv-Rahmen 2–3 km/s (am 12. Dezember auf 3–4, spät 4–5 angehoben), Stern als Leuchtkörper (Anomalie), eigene Drehung von 4–6 h mit flachem Meer, kein Feuer an offener Luft); erstellt am 10. Dezember 2026, nach Version 0.6.66. Wunsch des Spielers: Nach dem Fehler mit der Perfluorkohlenstoff-Luft (c_p = 4k angenommen statt nachgeschlagen; die Luft war nicht einmal gebunden, Anhang O.8–O.10) soll so etwas nicht wieder passieren. Dieses Dokument hat drei Hauptteile (dazu Pflege und die Prüfprotokolle in Abschnitt 5):
+Stand: 19. Dezember 2026: **Welt 1.0 eingefroren**; Reihenfolge und Regeln für Rechnungen stehen nur in [ROADMAP.md](ROADMAP.md). Erstellt am 10. Dezember 2026, nach Version 0.6.66. Wunsch des Spielers: Nach dem Fehler mit der Perfluorkohlenstoff-Luft (c_p = 4k angenommen statt nachgeschlagen; die Luft war nicht einmal gebunden, Anhang O.8–O.10) soll so etwas nicht wieder passieren. Dieses Dokument hat drei Hauptteile (dazu Pflege und die Prüfprotokolle in Abschnitt 5):
 
 1. **Die Arbeitsweise und der Prüfstandard** – wie ein Wert bestätigt wird und wer prüft.
 2. **Die Karte** – die Hauptthemen des Weltenbaus, ihre Abhängigkeiten, ihre Enge und Reichweite, ihr Prüfstand.
-3. **Die Rangliste** – was bombenfest stehen muss, wie weit es heute ist und was als Nächstes zu tun ist.
+3. **Pflege und Eingangsliste** – wie die Karte aktuell bleibt (die Rangliste ist seit 19. Dezember 2026 durch die [Roadmap](ROADMAP.md) ersetzt).
 
-Der Weltenbau ([weltenbau.md](weltenbau.md), seit 11. Dezember 2026 aus plan.md ausgelagert) bleibt die Erzählung und das Protokoll der Entscheidungen; [plan.md](plan.md) beschreibt nur noch das Spiel. **Diese Karte ist die Stelle, an der die tragenden Werte stehen**, mit Status und Quelle.
+Der Weltenbau ([weltenbau.md](weltenbau.md), seit 11. Dezember 2026 aus plan.md ausgelagert) bleibt die Erzählung und das Protokoll der Entscheidungen; [plan.md](plan.md) beschreibt nur noch das Spiel. **Die tragenden Werte selbst stehen im Weltblatt** (`src/world/sheet2.ts`, Tests `sheet2.test.ts`); diese Karte nennt Stand, Abhängigkeit und Quelle.
 
 ---
 
@@ -14,11 +14,13 @@ Der Weltenbau ([weltenbau.md](weltenbau.md), seit 11. Dezember 2026 aus plan.md 
 
 ### 1.1 Die Heuristik: Enge und Reichweite
 
+**Seit 19. Dezember 2026 bestimmt sie nicht mehr, was gerechnet wird** ([ROADMAP, Regeln](ROADMAP.md#regeln)): gerechnet wird nur, was der Spieler sieht oder misst. E und R bleiben in der Knoten-Tabelle als Beschreibung, wie viel an einem Wert hängt.
+
 Die Regel der Enge ([weltenbau.md, Abschnitt 0](weltenbau.md#universum)) gilt, mit der Schärfung vom 10. Dezember 2026:
 
 - **Enge (E, 1–5):** Wie wenige Erklärungen lässt die Physik zu? „Die Sonne hat nicht genug Energie in sich“ ist enger als „Sie hat genug, aber der Umwandlungsweg ist unklar“. „Das System fliegt in kurzer Zeit auseinander“ ist enger als „ein Mond kann nicht so entstanden sein“.
 - **Reichweite (R, 1–5):** Wie viel anderes im Spiel und im Universum hängt daran? **Die Reichweite zählt mehr als die Enge.** Ein Fehler in einem weit reichenden Wert zieht alles nach sich, auch wenn er auf den ersten Blick locker aussieht.
-- **Priorität = E × R.** Bei gleicher Priorität geht die größere Reichweite vor. **Jeder Wert mit R = 5 braucht Prüfstufe A, egal wie eng er ist.**
+- **Priorität = E × R** (bis 19. Dezember 2026). Die Folge „R = 5 braucht Stufe A“ gilt nicht mehr (siehe 1.2).
 - Eine enge Stelle wird nicht entschärft, indem man sie in eine lockere umformuliert.
 
 ### 1.2 Die Prüfstufen
@@ -27,13 +29,13 @@ Jeder tragende Wert in der Karte trägt eine Stufe:
 
 | Stufe | Name | Was erfüllt sein muss |
 |---|---|---|
-| **A** | bestätigt | (1) Stoffdaten und Konstanten aus einer **genannten Quelle** (Tabellenwerk, Datenbank, Fachartikel), nicht aus dem Gedächtnis; (2) ein **Skript** in `pruefung/` mit Ausgabe; (3) eine **zweite, unabhängige Herleitung** (anderer Weg oder blinder Prüfer, siehe 1.3), die übereinstimmt; (4) ein **Test im Weltblatt** (`src/world/sheet.test.ts`), der den Wert festhält |
+| **A** | bestätigt | (1) Stoffdaten und Konstanten aus einer **genannten Quelle** (Tabellenwerk, Datenbank, Fachartikel), nicht aus dem Gedächtnis; (2) ein **Skript** in `pruefung/` mit Ausgabe; (3) eine **zweite, unabhängige Herleitung** (anderer Weg oder blinder Prüfer, siehe 1.3), die übereinstimmt; (4) ein **Test im Weltblatt** (`src/world/sheet2.test.ts`), der den Wert festhält |
 | **B** | gerechnet | Skript und Test, aber eine der Bedingungen von A fehlt (Daten aus dem Gedächtnis, nur ein Weg) |
 | **C** | geschätzt | eine Größenordnung, mit ehrlicher Spanne |
 | **D** | gesetzt | eine Entscheidung oder Anomalie; sie wird nicht hergeleitet, aber ihre **Folgen** müssen A oder B sein |
 | **X** | offen oder widerlegt | ein Befund ohne Lösung; er darf im Plan nicht als Tatsache stehen |
 
-**Regel:** Ein Wert mit E × R ≥ 16 oder R = 5 darf erst als „steht“ gelten, wenn er Stufe A hat (oder D mit Folgen auf A).
+**Regel** (seit 19. Dezember 2026): **Stufe A brauchen nur die Zahlen, die der Spieler misst** ([ROADMAP 5](ROADMAP.md#messbar)). Für sie entfällt die blinde Zweitprüfung, wenn Quelle, Skript und Test stehen; Bedingung (3) ist dann eine zweite Quelle. Alle anderen Werte dürfen auf B oder C stehen; Setzungen (D) brauchen keine Folgen auf A.
 
 ### 1.3 Wie geprüft wird – und warum ein KI-Agent nicht sich selbst prüft
 
@@ -42,8 +44,8 @@ Die Texte des Plans haben KI-Agenten geschrieben, und auch die Korrekturen stamm
 1. **Annahmen zuerst ausschreiben.** Jede Rechnung beginnt mit einer Liste: Welche Stoffdaten, welche Näherungen (ideales Gas, isotherm, eingefroren), welche Zahlen kommen woher? Der PFC-Fehler war eine nicht ausgeschriebene Annahme (c_p = 4k).
 2. **Stoffdaten nachschlagen, nicht erinnern.** Daten aus dem Gedächtnis werden als solche markiert und bleiben Stufe B, bis sie belegt sind.
 3. **Schranken vor Modellen.** Vor jedem Modell werden die groben Schranken geprüft: Energieerhaltung, Bindung (Enthalpie gegen Schwerkraft), Zeitskalen gegen das Systemalter, Freiheitsgrade und echte Stoffdaten. Fällt eine Schranke, braucht es kein Modell.
-4. **Blinde Zweitprüfung** für alles mit E × R ≥ 16: Ein unabhängiger Prüfer (ein zweiter Agent oder ein Mensch) bekommt **nur die Eingaben und die Frage**, nicht das Ergebnis und nicht die Herleitung. Er rechnet selbst. Weichen die Ergebnisse ab, wird der Grund gesucht, bevor irgendetwas in den Plan kommt.
-5. **Eine Zahl, ein Ort.** Tragende Werte stehen in dieser Karte und im Weltblatt. Der Plan nennt sie, verweist aber auf die Karte. Die vielen Widersprüche im Anhang (A–N) kamen daher, dass dieselbe Zahl an zehn Stellen stand und nur an dreien korrigiert wurde.
+4. **Blinde Zweitprüfung** nur bei einem echten Widerspruch zwischen zwei Wegen (seit 19. Dezember 2026; vorher für alles mit E × R ≥ 16): Ein unabhängiger Prüfer (ein zweiter Agent oder ein Mensch) bekommt **nur die Eingaben und die Frage**, nicht das Ergebnis und nicht die Herleitung. Er rechnet selbst. Weichen die Ergebnisse ab, wird der Grund gesucht, bevor irgendetwas in den Plan kommt.
+5. **Eine Zahl, ein Ort.** Tragende Werte stehen im Weltblatt (`sheet2.ts`); diese Karte nennt Stand und Quelle, die Dokumente verweisen auf den Knoten. Die vielen Widersprüche im Anhang (A–N) kamen daher, dass dieselbe Zahl an zehn Stellen stand und nur an dreien korrigiert wurde.
 6. **Änderungen laufen die Pfeile entlang.** Ändert sich ein Wert, werden alle Knoten, die an ihm hängen (Spalte „wirkt auf“), auf „zu prüfen“ gesetzt, bis sie neu bestätigt sind. Erst dann gilt die Änderung als fertig.
 7. **Ehrlich melden.** Im Plan steht bei jedem Ergebnis die Stufe. „Gerechnet mit Daten aus dem Gedächtnis“ ist eine gute Aussage, „bestätigt“ ohne Beleg ist eine schlechte.
 8. **Energiebilanz an einer Stelle** (aus dem alten Anhang, O.0 Punkt 3): Treibhaus, Albedo und Temperaturen werden an *einem* Ort gerechnet; alle anderen Stellen verweisen dorthin. Der Befund, der zu dieser Regel führte: **Energiebilanz und Treibhaus (13.7, 13.23, 13.35, Weltblatt).** Grünhafens 288 K sind genau die Gleichgewichtstemperatur ohne Treibhaus (2 229 W/m², A 0,3). Gleichzeitig: Weltblatt τ_IR = 31–61, 13.23 „τ ≈ 127 schon bei 0,3–1 bar“ (Salzlauf +194 K), 13.7 „10–20 K Treibhaus“ (entspräche τ ≈ 0,3), 13.35 rechnet 195 W/m² Verdunstung bei null Treibhaus. Das passt nicht zusammen; mit τ ≫ 1 läge Grünhafen bei 350–550 K *(mit der echten Adiabate: 318–358 K bei τ 31–61, und τ₀ ≈ 0,5–1 gibt 292–302 K – siehe O.9)*. Einzelne Banden bei 7–12 µm erlauben außerdem keinen grauen τ von 127. Der Breitenterm (0.6.65) hebt das globale Mittel um 2,2 K auf 290,2 K statt es zu halten.
@@ -170,7 +172,7 @@ E = Enge, R = Reichweite, P = E × R. Stufe nach 1.2. „zu prüfen“ heißt: h
 
 | ID | Wert | E | R | P | Stufe | hängt an | wirkt auf | Stand und Quelle |
 |---|---|---|---|---|---|---|---|---|
-| S1 | Code: Maßstab 1:100, 10 bar Xenon (58 kg/m³, Bahn 789 m/s), **ohne Feuer**, **Tag 4–6 h, Jahr 25 d, Zeitraffer** | 4 | 4 | 16 | **X** | L2, F9, T1, Z1 | Spielgefühl | Code-Umbau offen (Phase 2) |
+| S1 | Code: Maßstab 1:100, 10 bar Xenon (58 kg/m³, Bahn 789 m/s), **ohne Feuer**, **Tag 4–6 h, Jahr 25 d, Zeitraffer** | 4 | 4 | 16 | **X** | L2, F9, T1, Z1 | Spielgefühl | Code-Umbau offen ([ROADMAP](ROADMAP.md), Scheiben 1–2) |
 | T1 | **Kein Feuer an offener Luft**: bei 1 % O₂ erwärmt eine Flamme das Gemisch nur um ~200 K (nötig ~1 500 K) | 3 | 4 | 12 | D (Folgen C) | L0 | Fahrzeugantrieb, Metallurgie, Gesellschaft, S1 | Spieler 11.12.2026; Rechnung ~4 kJ je mol Luft |
 | T2 | Ballon in 10 bar Xenon: Sonnen- oder Gasballon (kein Brenner, T1); ein CO₂-Gasballon trägt ~38 kg/m³ | 2 | 2 | 4 | C | L2, T1 | Fahrzeuge | eigene Überschlagsrechnung |
 | Z1 | **Zeit: Echtzeit mit Zeitraffer** (wie KSP) | – | 4 | – | D | P2, F7 | S1, Spielablauf | Spielentscheidung; Flüge 5.26 |
@@ -188,44 +190,22 @@ E = Enge, R = Reichweite, P = E × R. Stufe nach 1.2. „zu prüfen“ heißt: h
 
 Die Knoten des Stands vom 10. Dezember 2026 (G = 1000×) sind überholt. Der vollständige Text steht im [Archiv, alte Karte](weltenbau-archiv.md#alte-karte-der-weltkarte-abschnitt-23-g--1000×-stand-10-dezember-2026-vollständig).
 
-## 3. Die Rangliste: was als Nächstes eng ist
+## 3. Die Rangliste (entfallen)
 
-Stand 19. Dezember 2026, nach Phase 0. Sortiert nach Priorität (E × R), dann nach dem, was anderes freigibt. Die Vollfassung mit allen Zwischenständen steht im [Archiv](weltenbau-archiv.md#rangliste-der-weltkarte-abschnitt-3-vollständig-stand-13-dezember-2026).
-
-| Rang | ID | Thema | P | Stufe heute | Nächster Schritt |
-|---|---|---|---|---|---|
-| 1 | F7 + G1 | **System um den Leuchtkörper und Ballonstart** | 25 | B | Ausgelegt, blind geprüft; Probeeinstellung Riesen (4,4 und 8,5 a₀), kalte Schwester trocken, heiße mit Schweif (19.12.). Offen: kleiner Mond, Langzeit-N-Körper über 1 Mrd a, Kältefalle (Frage 76), Radius des äußeren Riesen (Frage 77), Wasser der kalten Schwester nicht gerechnet |
-| 2 | F10 | **Natives Xenon, Anomalie** | 25 | D | Gesetzt (19.12.). Folgen rechnen: Ausgasen der ersten ~10 Mio a; Kohlenstoff und Wasser im Material mit Redox-Bilanz abgleichen |
-| 3 | L9 + A1 | **Luft ≥ 0,5 Mrd a, Vorrat an Oxidationskraft** | 25 | B | Redox-Bilanz gerechnet (19.12.): 1 Gyr bei 1 % O₂ braucht 2,2 % C; Wasser gesetzt (19.12.). Zu prüfen: P2 und der schwindende Tag, B9 |
-| 4 | F4 + P2 | **Leuchtkörper und Drehung** | 25 | B | Spektrum 4 500 K unter 200 nm bestätigt (19.12.); Meerestiefe für 4–6 h ~180–400 m (Frage 79); Drehung blind geprüft (5.20) |
-| 5 | L1, A1, L8 | **Heizung, Gletscher, Luftalter** | 25 | B | Heizung bei 10¹⁸ m⁻³ belastbar, ab 10¹⁹ offen (Eingangsliste); Gletscher ~300 m gesetzt (19.12.). Blinde Prüfung der neuen Fassungen offen (Phase 1.6) |
-| 6 | B9 | **Zeit und Stickstoff für das Leben** | 16 | X | Reicht die Zeit für Aliens mit Kultur (≥ 0,5 Mrd a jetzt gesetzt)? Woher kommt Stickstoff? Frage 66, zuerst an den Spieler |
-| 7 | L5 | **Klima** | 20 | B | CO₂ nicht unter 0,3 % (gesetzt, 13.12.); Albedo begründen |
-| 8 | L2 + S1 | **Code auf 1:100, 10 bar Xenon** | 20 | X | Phase 2: Xenon-Stoffdaten belegen (Phase 1.4), dann Code |
-| 9 | L3 | **Wetter und Höhe für Xenon** | 16 | C | Schneegrenze und Wolken bei 305–320 K rechnen |
-| 10 | P0 | **Bau des Planeten** | 16 | B + D | U+Th 125–225 ppm, Wärmefenster 0,19–0,42 W/m²; U3 je Element (Frage 86) |
-| 11 | Fragen 78, 80, 81 | **Zahlen aus der Durchsicht (Nachtrag 6)** | 12 | C | Einfangfläche des XUV-Eintrags, Spalte „Ab Ballon gesamt“, Pfeil F2 → F4 nachrechnen |
-
-Erledigt oder entschieden: Abschätzungen A, B und C (gerechnet, Stufe A offen bis Phase 1.6); Frage 84 (Redox, 19.12.); Frage 85 (Flächenregel, 13.12.); Frage 87 (Hinweg, 19.12.); Frage 88 (kalte Schwester trocken, heiße mit Schweif, 19.12.); Heizung und Magnetfeld (L1, P6, über F4/F6 getragen).
-
-**Was die Rangliste sagt:** Die Setzungen von Phase 0 stehen. Die engsten offenen Stellen sind jetzt die **Folgen** des Systems (Rang 1) und des natives Xenons (Rang 2) sowie die Prüfung der neuen Fassungen durch Stufe A (Phase 1.6). Der Code (Rang 8) wartet auf Phase 1 und 2.
+Seit dem 19. Dezember 2026 gibt es keine Rangliste mehr: Die Welt ist als Welt 1.0 eingefroren, und was als Nächstes kommt, steht in [ROADMAP.md](ROADMAP.md). Die letzte Fassung steht in Git (`git show 950003a:weltkarte.md`), die Vollfassung vom 13. Dezember im [Archiv](weltenbau-archiv.md#rangliste-der-weltkarte-abschnitt-3-vollständig-stand-13-dezember-2026).
 
 ---
 
 ## 4. Pflege
 
-**Regeln seit 13. Dezember 2026** (Wortlaut und Ablauf: [plan.md, Reihenfolge der Arbeit](plan.md#reihenfolge)):
-1. **Eine Wahrheit:** Zahlen stehen im Weltblatt `src/world/sheet2.ts` (Tests `sheet2.test.ts`); die Karte nennt Stand und Abhängigkeiten.
-2. **Ersetzen statt anhängen;** keine Nachträge auf Nachträge.
-3. **Eine offene Rechnung zur Zeit;** neue Befunde nur als Zeile in die Eingangsliste (Abschnitt 8: Datum, E, R, Stelle).
-4. **Ablauf je Abschätzung:** Eingangsliste → Skript in `pruefung/r3/<name>/` mit `README.md` (abbrechbar, fortsetzbar) → Zahlen und Tests ins Weltblatt → Dokumente ersetzend nachziehen, alte Zahlen mit `grep` suchen → **eine Entscheidung** für den Spieler (bis zu seinem Ja nur „Vorschlag“) → blinde Zweitprüfung (bis dahin „blinde Prüfung offen“) → Commit nach grünen Tests, `git pull --rebase` vor dem Push.
-5. **Gerechnet wird nur,** was der Spieler sieht oder misst oder eine Setzung mit Reichweite 5 kippt.
-6. **Stand der Reihenfolge:** A (Heizung, Frage 83) und C (Hydrat an Land, Frage 85) gerechnet und entschieden, blinde Prüfung beider offen; **B (Kohlenstoff, Lava, Kalk, Frage 84) ist gerechnet und entschieden** (blinde Prüfung offen); danach Weltkarte aufräumen, Rest durch Entscheiden, dann Code-Umbau.
+Die Regeln für Rechnungen stehen in [ROADMAP.md, Regeln](ROADMAP.md#regeln). Für diese Karte gilt:
 
-- Neue Themen bekommen eine Zeile in 2.2 mit E, R, Stufe, Abhängigkeiten und Quelle, bevor sie im Plan ausgebaut werden.
-- Ändert sich ein Knoten, werden alle Knoten in seiner Spalte „wirkt auf“ in der Spalte Stufe mit „zu prüfen“ markiert, bis sie neu bestätigt sind.
-- Die Einstufungen E und R sind ein Vorschlag (Stand 11. Dezember 2026). Der Spieler entscheidet, wo sie anders liegen.
-- Steht eine Rechnung, deren Ergebnis eine Wahl ist, bekommt der Knoten die Stufe **Entscheidung** (blau in der Karte), bis der Spieler gewählt hat.
+1. **Eine Wahrheit:** Zahlen stehen im Weltblatt `src/world/sheet2.ts` (Tests `sheet2.test.ts`); die Karte nennt Stand, Abhängigkeit und Quelle.
+2. **Ersetzen statt anhängen;** keine Nachträge auf Nachträge.
+3. **Neue Befunde** kommen als Zeile in die Eingangsliste (Abschnitt 8), aber nur, wenn sie eine Zahl betreffen, die der Spieler sieht oder misst. Alles andere geht als Kandidat in die [Rätselbank](ROADMAP.md#raetselbank).
+4. **Eine Rechnung** liegt in `pruefung/r3/<name>/` mit `README.md`, hat höchstens eine Sitzung und endet mit einer Zahl im Weltblatt oder einer Setzung.
+5. Ändert sich ein Knoten, werden die Knoten in seiner Spalte „wirkt auf“ mit „zu prüfen“ markiert, aber nur nachgerechnet, wenn sie messbar sind.
+6. Steht eine Rechnung, deren Ergebnis eine Wahl ist, bekommt der Knoten die Stufe **Entscheidung**, bis der Spieler gewählt hat. Die Frage an ihn ist eine Spielfrage mit Vorschlag.
 
 ---
 
@@ -1453,41 +1433,19 @@ Statt **36–57** mal die Fluchtgeschwindigkeit sind es meist **1–6**; nur sel
 
 ## 6. Nachträge 6 und 7 (aufgegangen)
 
-Die Befunde der Durchsichten 6 und 7 (13. Dezember 2026) stehen nicht mehr als eigene Abschnitte, sondern sind in die Knoten, die Rangliste und die Eingangsliste (Abschnitt 8) eingegangen. Die Vollfassung steht im [Archiv](weltenbau-archiv.md#nachträge-6-und-7-der-weltkarte-vollständig-13-dezember-2026). Was offen ist, steht als Zeile in Abschnitt 8.
+Die Befunde der Durchsichten 6 und 7 (13. Dezember 2026) stehen nicht mehr als eigene Abschnitte, sondern sind in die Knoten und die Eingangsliste (Abschnitt 8) eingegangen. Die Vollfassung steht im [Archiv](weltenbau-archiv.md#nachträge-6-und-7-der-weltkarte-vollständig-13-dezember-2026). Was offen ist, steht als Zeile in Abschnitt 8.
 
 ---
 
 ## 8. Eingangsliste
 
-Neue Befunde landen **nur hier**, eine Zeile je Befund: Datum · Befund · Enge · Reichweite · Stelle. Sie wandern erst nach einer Prüfung in Knoten und Weltblatt, und der Eintrag wird dann gestrichen. Nichts hier gilt als Tatsache.
+Neue Befunde landen **nur hier**, eine Zeile je Befund, und nur, wenn sie eine Zahl betreffen, die der Spieler sieht oder misst ([ROADMAP, Regeln](ROADMAP.md#regeln)). Die Spalte „Stelle“ nennt die Scheibe der Roadmap, die den Befund braucht; vorher wird er nicht gerechnet. Nichts hier gilt als Tatsache.
+
+Am 19. Dezember 2026 aufgelöst: 24 Zeilen sind erledigt, gesetzt oder ruhen (Wortlaut im [Archiv](weltenbau-archiv.md#eingangsliste-der-weltkarte-aufgelöst-19-dezember-2026), Zuordnung in [ROADMAP 6](ROADMAP.md#raetselbank)). Übrig sind die vier, die eine Scheibe braucht.
 
 | Datum | Befund | E | R | Stelle |
 |---|---|---|---|---|
-| 13.12.2026 | Abschätzung A: blinde Zweitprüfung mit Eingaben aus `HEAT_TOLERANCE` fehlt; Zeilen CO₂ 1 % im Scan; Ozon/Hartley (200–310 nm) heizt die Stratosphäre, nicht gerechnet (L2) | 4 | 4 | L1, L2 |
-| 13.12.2026 | Abschätzung C: Dicke der Hydratgletscher (100 m–2 km) und Landhöhenverteilung (hs) sind Annahmen; **blinde Zweitprüfung (Lauf 2, mit Sugahara-Kurve) 13.12.2026:** stimmt überein bei Grenzhöhe (trocken 230/362/493 m), Landanteil, Xe-Menge (~4 990 km³), Kältefalle flüssig (1,9–2,2 km). **Abweichung:** Der Prüfer verlangt, dass die Oberseite der Gletscher im Gleichgewicht mit der Luft darüber ist; damit wird die Dicke eine Folge (H* trocken 658 m, Restdruck 0,25 bar), statt eine Annahme zu sein. Das Weltblatt setzt H frei und rechnet nur die Massenbilanz. Dazu: feuchte Hydratgrenze fehlt im Weltblatt (Prüfer 439–939 m); feste Kältefalle 2,3–2,6 km fehlt. **Entscheidung des Spielers offen** (Gletscher-Abschluss, betrifft die Flächenregel aus Frage 85); Xenon-Sättigung ideal gerechnet (T_krit 289,7 K, Realgas); die Kurve L8 (291,9 K bei 10 bar, Sugahara 2016) steht gegen 294,5 K (Süßwasser, 5.13): die Grenze läge ~0,05 km tiefer (nachgerechnet über die Adiabate), die Flächenregel eher enger. Die frühere Blindprüfung (Lauf 1) rechnete mit einer eigenen Kurve (4,5 bar bei 273 K) und lag deshalb um ~0,15 km daneben; ihr Ergebnis ist verworfen, nicht die Flächenregel | 4 | 5 | L8, L0, Generator |
-| 13.12.2026 | Abschätzung B: Kohlenstoff-Maßstäbe (CI 3,5 % usw.) aus dem Gedächtnis `[mem]`; Lava-Senke 0,3–6 kg/s ist Faktor 20 breit; Karbonat- gegen Reduziert-Form und Kern-Aufnahme nicht gerechnet; blinde Prüfung fehlt | 5 | 5 | A1, L9, P0 |
-| 13.12.2026 | Blindprüfung A, Lauf 1 (`pruefung/r3/blind-A`): Auftrag fragte nach der Heizung, die die Exobase „bei 270 K hält“ (mehrdeutig); der Prüfer rechnete die Mindestheizung, nicht die Obergrenze. Fragen 2 und 5 sind damit nicht mit `HEAT_TOLERANCE` vergleichbar; Lauf 2 mit „höchstens“ läuft | 4 | 4 | L1 (Prüfung) |
-| 13.12.2026 | Blindprüfung A, Lauf 2 (`pruefung/r3/blind-A/lauf2`): Obergrenzen stimmen in der Größenordnung mit `HEAT_TOLERANCE` überein (Faktor 2–10). Heizung gegen Grenze: für n ≤ 10¹⁸ m⁻³ übersteigt die Wellenheizung die Grenze, weil `tideWaveFlux` den akustischen statt den Schwerewellen-Fluss nimmt (Periode 4–6 h ≪ N, also Schwerewelle; Faktor 10–30 kleiner) und das Band nicht tiefenaufgelöst ist. **Annahme W trägt damit für n ≤ 10¹⁸ nicht ohne Weiteres** | 4 | 5 | A (Annahme W), `tideWaveFlux`, L1 |
-| 13.12.2026 | Schwarzkörper 5 500 K gibt unter 145 nm im Mittel 8,6·10⁻³ W/m², die Schranke F6 erlaubt 4·10⁻⁴ (22-fach): F6 setzt ein unterdrücktes UV unter 145 nm voraus, das nirgends begründet ist | 4 | 5 | F6, L1 |
-| 19.12.2026 | Feuerfenster: Eine Flamme brennt bei 1 % O₂ nicht (~200 K), erst ab ~6–7 % O₂; mit B7 (≥ 0,7–0,8 % O₂) liegt O₂ im Fenster ~0,7–6 %. Die Grenzen hängen an L9, L4 und A1 (Nachtrag 7 G) | 3 | 4 | T1, B7, L9 |
-| 19.12.2026 | Xenon ist bei 10 bar nicht ideal: kritische Temperatur 289,7 K liegt im Klima, Dichte und c_p weichen um 5–8 % ab (Kompressibilität ~0,93–0,95). Betrifft L2, Temperatur mit der Höhe und den Code (Nachtrag 7 G) | 4 | 3 | L2, S1 |
-| 19.12.2026 | Xenon betäubt: bei 10 bar etwa 15× über der Schwelle für irdisches Leben (Durchsicht 8, Kleinigkeiten). Die Bewohner müssen dagegen gebaut sein, das ist ein Fund | 2 | 3 | B7, B1 |
-| 19.12.2026 | Rekuperatoröfen und das Ausfrieren von Xenon bei ~220 K (O₂ bleibt gasförmig, Luft reicher an O₂) als Wege zu hoher Temperatur ohne Feuer; passt zu Frage 69 (Durchsicht 8, Kleinigkeiten) | 2 | 2 | T1 |
-| 19.12.2026 | Fragen 78, 80, 81 (Nachtrag 6, Rang 11): Einfangfläche des XUV-Eintrags (5.18, 150× oder 600×), Spalte „Ab Ballon gesamt“ (5.21), Pfeil F2 → F4 in der Karte: jeweils nachrechnen, dann blind prüfen | 3 | 2 | F7, G1, F2 |
-| 19.12.2026 | Methode (Nachtrag 7 H): **Liste der Fenster** einführen. Jeder gesetzte Wert mit Unter- und Obergrenze und dem Knoten, der die Grenze liefert; die engsten Stellen liegen zwischen gesetzten Werten (O₂ zwischen B7, T1, L9, A1; Meerestiefe zwischen P2, M1, L4, A1). Vorschlag, noch nicht entschieden | 3 | 4 | Pflege, alle |
-| 19.12.2026 | **F6 auf 5·10⁻⁴ W/m² angehoben** (Spieler; Planck 4 500 K ergibt 5,0·10⁻⁴). Escape-Verlust neu gerechnet: +4 % (`kohlenstoff-B`). **Offen:** die Heizungsgrenzen (`HEAT_TOLERANCE`, `heizung-A/scan*.py`) laufen noch mit 4·10⁻⁴ und sind neu zu rechnen | 4 | 5 | F6, L1, A1 |
-| 19.12.2026 | **Heizungsgrenzen mit F6 = 5·10⁻⁴ neu gerechnet** (`pruefung/r3/heizung-F6-5e-4`): bei 10¹⁸ halbiert sich die tragbare Zusatzheizung (3,4·10⁻⁴ → 1,8·10⁻⁴ bei CO₂ 0,1 %). Bei 0,01 % O und CO₂ 0,1 % liegt die Oberschicht schon ohne Heizung über 270 K: L1 ist dort nicht erfüllt. `HEAT_TOLERANCE` noch nicht ersetzt (Spieler entscheidet über L1) | 5 | 5 | L1, W, B7 |
-| 19.12.2026 | **`HEAT_TOLERANCE` übernommen** (F6 = 5·10⁻⁴): 10¹⁸ m⁻³ jetzt 1,8·10⁻⁴ (CO₂ 0,1 %) und 6,4·10⁻⁴ (0,3 %); Zeile 0,01 % O ersetzt; 0,1 % CO₂ mit 0,01 % O hat keine Toleranz. Die Tests zu den Bereichen wurden an die neuen Werte angepasst. Die Angabe „η·F/4 = 2·10⁻⁵“ ist jetzt 5·10⁻⁵ | 5 | 5 | L1, W, B7 |
-| 19.12.2026 | **F6 gegen Option A geprüft** (`pruefung/r3/f6-pruefung`): Planck 4 500 K liefert unter 145 nm am Planeten **5,0·10⁻⁴ W/m²**, F6 erlaubt 4·10⁻⁴ (+25 %). Die Zahl 1,2·10⁻⁴ aus ROADMAP 0.1 und `escape_A.py` lässt sich aus keiner Bande reproduzieren. Die Weltkarte nennt 8,6·10⁻³ für 5 500 K, die Funktion 3,5·10⁻² (Faktor 4, ungeklärt). Entscheidung F6 neu nötig (Spieler) | 4 | 5 | F6, L1, 0.1, escape_A |
-| 13.12.2026 | Atomarer O: Xenon-Abschirmung (σ_Xe unbekannt, 10⁻²³…10⁻²² m²) lässt O bei 10¹⁹ m⁻³ auf ~0,04 % und bei 6·10¹⁹ auf ~0 fallen; `atomicOxygen` = 2·x(O₂) gilt nur ohne Abschirmung | 4 | 5 | L1, O (L0) |
-| 13.12.2026 | Blindprüfung A, Lauf 3 (`pruefung/r3/blind-A/lauf3`, Setzung W neu gefasst): Heizungsobergrenze im Faktor 2–10 mit Lauf 2 und `HEAT_TOLERANCE` verträglich. **Setzung W nennt keinen Anteil**, der die Oberschicht erreicht; ohne Zahl bleibt Frage 4 offen. Die Wellenheizung schwankt zwischen Lauf 2, Lauf 3 und Weltblatt um 10² bis 10³ | 4 | 5 | W (Zahl fehlt), `tideWaveFlux`, L1 |
-| 13.12.2026 | Sauerstoff: Lauf 3 hält O bei 10¹⁹ m⁻³ auch bei σ_Xe = 10⁻²² m² bei ~2 %, Lauf 2 findet dort fast null; Ergebnis hängt an der Massenbilanz und der Verweilzeit, nicht geklärt | 4 | 4 | O (L0), L1 |
-| 13.12.2026 | Die Obergrenze gilt für eine Schicht bei Dichte n, nicht für die Exobase (Exobase bei n ≈ 8–9·10¹⁴ m⁻³ in Lauf 2 und 3); das Weltblatt nennt sie „Exobase ≤ 270 K“ | 4 | 4 | L1, Weltblatt (`HEAT_TOLERANCE`) |
-| 13.12.2026 | Durchsicht 8 (`pruefung/r3/durchsicht-8`): **Spektrum zweimal verschieden.** F6 braucht unter 145 nm ≲ 0,05 × Planck(5 500 K); Abschätzung A nimmt für 130–175 nm Planck(5 500 K) = 0,44 W/m². Mit dem kühlen Temperaturminimum (~4 400–4 600 K), das F6 natürlich begründet, sind es 0,008–0,02 W/m²: weniger O-Spaltung, also x(O) ≈ 1 % unsicher (A: Kühlung) und weniger Entweichen (B). Spektrum als eine Setzung ins Weltblatt, A und B damit neu | 5 | 5 | F4, F6, L1, A1 |
-| 13.12.2026 | Durchsicht 8: **Kältefalle gegen Tropopause.** Skin-Temperatur ~212–227 K; dort kondensiert Xenon erst ab 7,6–12 bar, an der Tropopause sind ~3–4 bar: wahrscheinlich keine Xenonkondensation, „Gipfel bis ~2 km“ nicht erzwungen. Säule aus Strahlung und Konvektion nötig (L3). `xenonFrostHeight` feucht korrigiert, neu `xenonCondensationMoist` (2,1–2,7 km) | 4 | 4 | L3, Generator |
-| 13.12.2026 | Durchsicht 8: **Hydratgrenze trocken gerechnet** (0,23–0,49 km); feucht 0,33–0,81 km, Flächenregel damit vorsichtig. Gletscher-Abschluss: (b) ist der Grenzfall ohne Fließen; Hydrat fließt zäher als Eis [mem], also eher (b). Vorschlag: entscheiden statt rechnen | 4 | 5 | L8, Frage 85 |
-| 13.12.2026 | Durchsicht 8: **Kohlenstoff ist eine Redox-Frage.** CI-Kohlenstoff ist überwiegend organisch [mem], also eine O₂-Senke; zählen dürfen nur Karbonat und Wasser (3,5 % C als Karbonat = ~29 % Kalk). CI-Schale brächte ~3,7·10¹⁷ kg Wasser (~7 km Meer, 4× die Setzung). Folge als Fund: ~8·10¹⁶ kg begrabener organischer C in 1 Mrd a (Schwarzschiefer, Graphit) | 4 | 5 | A1, L9, L4, P0 |
-| 13.12.2026 | Durchsicht 8: **F10 ist eine Anomalie des Festhaltens**, nicht der Häufigkeit (120–460× solar je Gestein; auch U3 mit ×10³ verlangte 10–50 % Einfang aus dem Nebel). Vorschlag: F10 in Weltenbau 2 als Anomalie führen, Xenon aus U3 nehmen | 3 | 5 | F10, U3, Frage 86 |
-| 13.12.2026 | Durchsicht 8, Methode: Die Setzungen W, x(O), C 3,5 %, Lava, O₂-Geschichte, Flächenregel und „kalte Schwester trocken“ fehlen in Weltenbau 2 (Regel 6). Vorschlag: aufnehmen; A1 auf „≥ 0,5 Mrd a“ lockern prüfen | 3 | 5 | Weltenbau 2, A1 |
-| 15.12.2026 | **Sauerstoff aus dem lokalen Photolyse-Gleichgewicht** (Option A, T_UV 4 500 K; O₂-Querschnitt Yoshino 2005 130–175 nm und SR-Banden 179–203 nm, CfA; `pruefung/r3/sauerstoff`, `pruefung/r3/heizung-A/README_O.md`). Box-Gleichgewicht mit k₃ (N₂-Rate): x(O) ≈ 2 % bis 10¹⁷ m⁻³, 0,17 % bei 10¹⁸, 0,017 % bei 10¹⁹, 0,003 % bei 6·10¹⁹; Band 175–203 nm trägt nur ~1 % bei. Tragbare Heizung (rf 1): 6,4·10⁻⁴ (10¹⁸, alt 8,9·10⁻⁴), 0,031 (10¹⁹, alt 0,11), 0,023 W/m² (6·10¹⁹, alt unbegrenzt). **Spanne rf 0,1–10 (bisektiert, ±2,5 %, `pruefung/r3/heizung-A/README_O.md`):** **Nachprüfung 16.12. (Bracket-Status je Punkt):** 10¹⁸ gültig: rf 10 → 3,31·10⁻⁴, rf 0,1 → 1,13·10⁻³ W/m². Bei 10¹⁹ und 6·10¹⁹ wird die 270-K-Grenze im geprüften Bereich nicht erreicht; frühere Werte dort (6·10⁻³, 0,024, 0,015, 8,4·10⁻³) waren Löserabbrüche und sind zurückgenommen. **Anderson-Scan 17.12. (10¹⁹):** rf 0,1 ohne Schwelle bis 0,1 W/m² (206 K); rf 10 bei 2,6–3,0·10⁻² W/m² (264 K, Löserabbruch), Grenze nicht sicher bestimmt, `README_O.md`. **Korrektur (Feingitter, Blindprüfung):** Die Grenzen ab 10¹⁹ sind Löser- bzw. Abflussgrenzen (noconv, hydro), keine 270-K-Übergänge; die Nichtmonotonie ist daher nicht belegt, siehe `README_O.md`, Korrektur. Gültig nur 10¹⁸ (rf 0,1 und 10) und tiefere Dichten. **Folge für W:** nur für 10¹⁸ belastbar: höchstens 0,13–0,43 % der Wellenenergie (bis 0,26 W/m²) als Wärme; 10¹⁹ und 6·10¹⁹ offen. **Offen:** Tag–Nacht-Mittel, Transport | 4 | 5 | L1, L0 (O), W, L9, A1 |
-| 19.12.2026 | **Phase 0 entschieden** (Spieler, [Entscheidungsblatt](pruefung/r3/phase-0-entscheidungen/README.md)): Spektrum 4 500 K unter 200 nm bestätigt (F6); Heizungsrechnung auf dem Stand vom 17.12. abgeschlossen (L1); F10 als Anomalie, U3 ohne Xenon; Luft ≥ 0,5 Mrd a (A1); Vorrat als Redox-Bilanz, Material trockener als CI; Gletscher H ≈ 300 m (L8); Δv-Rahmen = Hinweg (G0); kalte Schwester trocken, heiße Schwester mit Xenon-Schweif (F7). **Offen daraus:** (1) ~~Redox-Bilanz als Zahl im Weltblatt~~ **erledigt 19.12.:** `redoxCarbonNeed`, `redoxAge` (ersetzt die Rechnung mit `carbonShareHistory` für den Vorrat; Annahme Wasser s. A1, zu bestätigen); (2) ~~Abschätzung B mit dem Spektrum 4 500 K~~ **nachgerechnet 19.12.:** Verlust 6,9 statt 6,7 kg/s bei 1 % O₂ + 1 % O (`pruefung/r3/kohlenstoff-B/escape_A.py`); Zahlen von B bleiben; (3) **Setzung W bei 10¹⁹–6·10¹⁹ m⁻³**: Heizgrenze dort offen, nur rechnen, wenn ein sichtbares Ergebnis daran hängt | 4 | 5 | F6, L1, F10, U3, A1, L8, G0, F7 |
+| 19.12.2026 | Xenon ist bei 10 bar nicht ideal: T_krit 289,7 K liegt im Klima, Dichte und c_p weichen um 5–8 % ab (Kompressibilität ~0,93–0,95). Betrifft Dichte, Schall und Temperatur mit der Höhe | 4 | 3 | L2, S1 · **Scheibe 2.1** |
+| 13.12.2026 | Hydratgrenze feucht fehlt im Weltblatt: trocken 0,23–0,49 km, feucht 0,33–0,81 km (Durchsicht 8; Blindprüfer C: 439–939 m) | 3 | 3 | L8 · **Scheibe 2.1** |
+| 13.12.2026 | Kältefalle gegen Tropopause: Skin-Temperatur ~212–227 K, dort kondensiert Xenon erst ab 7,6–12 bar, an der Tropopause sind ~3–4 bar. Wahrscheinlich kein Xenonnebel an Gipfeln; `xenonCondensationMoist` gibt 2,1–2,7 km. Säule aus Strahlung und Konvektion (L3) oder Setzung | 4 | 4 | L3, Generator · **Scheibe 3.3** |
+| 19.12.2026 | Frage 80: Spalte „Ab Ballon gesamt“ (5.21) nachrechnen | 3 | 2 | G1 · **Scheibe 6** (Hüpfer) |

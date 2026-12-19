@@ -108,7 +108,7 @@ Festgehalten am 8. Dezember 2026 (Wunsch des Spielers), weil drei eigene Projekt
 - Das ist die eigentliche Outer-Wilds-Arbeit: **derselbe Planet, aber groß, langsam und messbar.** Die erste Messung braucht dann kein Raumschiff – ein Berg, ein Thermometer, ein Heft.
 - Es ist auch **mehr Arbeit** als ein Raumschiff: Auto (Räder, Federung, Reibung, Hänge), Boot (Verdrängung, Wellen, Küste), Ballon (Auftrieb, Wind, Drift), Frühflugzeug (langsam, empfindlich, kein VTOL). Dazu Zeitraffer für lange Wege (Frage 33).
 - **Ohne Feuer** fahren und fliegen sie elektrisch oder mit Federkraft; der Ballon trägt mit Sonnenwärme oder leichtem Gas ([Weltkarte T1, T2](weltkarte.md), [Weltenbau 8](weltenbau.md#gesellschaft)).
-- **Reihenfolge** (entschieden 11. Dezember 2026, [10](#reihenfolge)): erst das System und der Code-Umbau, dann der Erkundungs-Test mit dem Falken, dann die langsame Zeit, dann der Hüpfer. Solange bleibt der Falke das Startfahrzeug.
+- **Reihenfolge** ([ROADMAP.md](ROADMAP.md)): erst Grünhafen im neuen Maßstab und die neue Luft, dann das Notizbuch mit dem Falken, dann das System, dann die langsame Zeit, dann der Hüpfer. Solange bleibt der Falke das Startfahrzeug.
 
 <a id="frontier"></a>
 Daraus folgt die Grenze, die am leichtesten verwischt: **Oliversums Wissen ist Physik, nicht Katalog.** Frontier sammelt Arten, Kristalle und Baupläne; Oliversum misst Gesetze – wie schwer die Luft ist, warum nichts brennt, warum der Stern leuchtet, obwohl er zu leicht dafür ist, warum der Sauerstoff nicht bleibt ([Weltenbau 9](weltenbau.md#anfang)). Funde schalten hier keine Macht frei, sondern **bessere Instrumente** ([stufen/erkundung.md](stufen/erkundung.md)); was gebaut wird, entscheiden Rohstoffe und Handwerk (Stufe 8). Sonst wäre Oliversum „Frontier mit Bahnen“, und Frontier ist das Spiel, das dafür entworfen ist.
@@ -164,7 +164,7 @@ Daraus folgt die Grenze, die am leichtesten verwischt: **Oliversums Wissen ist P
 | Schiff | Der **Falke** ist provisorisch und vorerst das Startfahrzeug. **Am Ende fast keine vorgebauten Fahrzeuge im Forschungs-Spiel** (Frage 74 (f)). Das Schiff ist immer starr, nichts wankt; Biegen und Brechen unter Last vielleicht später. **Der Spieler baut seine Fluggeräte selbst, wie in KSP** (8. Dezember 2026, Frage 31), klein und ohne Kolonien und Wirtschaft. **Der Anfang ist langsam** (Frage 33): Auto, Boot, Ballon, Frühflugzeug, dann erst Raketen (Frage 32); die Kapsel „Hüpfer“ ist der letzte Schritt dieser Zeit | [5](#schiff) |
 | Reisen zwischen Sternen | **nur langsamer als das Licht**, kein Warp, kein Sprungtor | [1a](#seele) |
 | Sprache des Codes | **TypeScript** für das Spiel. Die Mockups bleiben JavaScript. | [9](#architektur) |
-| Reihenfolge der Arbeit | System auslegen → Code-Umbau → Erkundungs-Test → langsame Zeit → Hüpfer → Stufe 7 (11. Dezember 2026) | [10](#reihenfolge) |
+| Reihenfolge der Arbeit | Scheiben, jede spielbar: Grünhafen groß → neue Luft → Notizbuch → System → langsame Zeit → Hüpfer → Stufe 7 (19. Dezember 2026) | [ROADMAP.md](ROADMAP.md) |
 | System und Start | Leuchtkörper bei 7 km/s, Jahr 25 d; sieben Körper samt Gürtel, heiße Schwester und zweiter Riese als **Probekörper**; **Ballonstart** als Weg ins All (11. Dezember 2026) | [3](#massstab), Weltkarte 5.21 |
 | Alte Spielstände | **Welt-Epochen:** Vor jedem Weltumbau wird die letzte Version eingefroren und bleibt spielbar (eigener Pfad, eigener Speicherbereich); Spielstände tragen ihre Welt und bleiben auf ihr. Innerhalb einer Welt werden Spielstände weiter umgewandelt wie bisher (11. Dezember 2026) | [10](#reihenfolge), Frage 72 |
 
@@ -503,44 +503,7 @@ src/
 Jede Stufe bekommt vor dem Bauen einen eigenen, kurzen Plan.
 
 <a id="reihenfolge"></a>
-**Die aktuelle Roadmap steht in [ROADMAP.md](ROADMAP.md)** (Stand 13. Dezember 2026, mit Phasen, Schritten und Fertig-Kriterien). Die folgende Liste ist der Stand vom 11. Dezember und wird dort fortgeschrieben.
-
-**Reihenfolge der Arbeit** (entschieden 11. Dezember 2026, Wunsch des Spielers; ersetzt alle früheren Reihenfolgen und die Regel „Universum zuerst, alles andere pausiert“):
-
-1. ✅ **Das System auslegen** (ausgelegt 11. Dezember 2026, Weltkarte 5.21, blind geprüft, vier Punkte offen; Frage 64 im [Weltenbau](weltenbau.md#fragen-welt); Weltkarte F7 und G0, Rang 1): welche Körper um den Leuchtkörper, wo, welche Monde um Grünhafen, welcher Kniff je Körper; Reisekosten siehe [3](#massstab). Die heutigen Körper sind Kandidaten ([3](#massstab)).
-2. **Code-Umbau auf die neue Welt** (Weltkarte S1 und L2, Rang 7):
-   - **Davor: Welt 1 einfrieren** (Welt-Epochen, entschieden 11. Dezember 2026, Frage 72): die letzte Version im alten Maßstab (heute 0.6.71) bleibt als eigener Build unter eigenem Pfad spielbar, mit eigenem Speicherbereich im `localStorage`; Spielstände tragen ihre Welt, und die neue Version bietet für einen Stand aus Welt 1 an, ihn dort weiterzuspielen.
-   - **Vorher drei Abschätzungen** (Weltkarte Nachtrag 7, Rang 0): Heizung der Oberschicht (Frage 83), Kohlenstoff mit Lava-Senke (Frage 84), **Hydrat an Land und die erlaubte Berghöhe** (Frage 85) – die letzte bestimmt den Gelände-Generator. Langzeit-N-Körper, Riesenradien und Kältefalle blockieren den Umbau nicht.
-   - **Zuerst eine Datenquelle für alle Weltwerte** (Weltblatt, „System als Daten“, [9](#architektur)): G, Größen, Luft, Tag, Jahr, Stern und System kommen aus Daten, damit spätere Zahlenänderungen nur Daten ändern. **Das Weltblatt der neuen Welt ist angelegt** (`src/world/sheet2.ts`, Tests `sheet2.test.ts`; das alte `sheet.test.ts` rechnet weiter mit G = 1000×); es soll alle abgeleiteten Zahlen der Weltkarte als Rechnung mit Tests halten – die Fehler aus Nachtrag 6 und 7 hätte es gefangen.
-   - **Maßstab 1:100:** G = 100×, Grünhafen R 63,5 km (zehnmal so groß wie heute bei Kopernikus), Kreisbahn 0,79 km/s; das System aus Schritt 1. Gelände, Fernbilder und Leistung neu messen ([6](#oberflaechen), [9](#grenzen)).
-   - **Luft 10 bar Xenon:** Xenon ist bei 10 bar nahe seiner kritischen Temperatur (289,7 K) nicht ideal (Dichte und c_p ~5–8 % daneben). Dichte und Schall zuerst für die Bodentemperatur 305–320 K neu rechnen (58 kg/m³ und 170 m/s gelten für ~270 K; bei 285 K sind es 55 und 173, Weltkarte L2, `sheet2.ts`). Zuerst die Xenon-Stoffdaten belegen (Stufe A), dann `sound.ts`, Flugmodell, Wind, Wolken und HUD.
-   - **Ohne Feuer** (T1): keine Luftatmung beim Falken, der Propeller-Modus wird elektrisch ([5](#schiff)); die blasse Flamme „Luft atmen“ entfällt; Rumpler und Libelle elektrisch oder mit Feder, der Ballon mit Sonnenwärme oder leichtem Gas (T2).
-   - **Zeit und Himmel:** eigene Drehung mit Tag 4–6 h, Jahr 25 d, Zeitraffer für Flüge von Wochen bis Monaten (Z1); die Sonne wird der Leuchtkörper; das Meer flach (M1).
-   - **Fähigkeiten-Schicht** (Frage 73, Grundsatz vom 12. Dezember 2026): Was die Oberfläche zeigt (Karte, Navball, Messungen, Ziel, Bahnrechnung, Weitwinkel), hängt an einer Menge von **Fähigkeiten** im Spielstand, nicht fest am Code. Das ist billig, solange es **vor** weiteren Anzeigen kommt, und teuer danach. Das Multiversum und Entwicklerstände schalten alle an.
-3. **Erkundungs-Test** ([stufen/erkundung.md](stufen/erkundung.md), Frage 27): das Notizbuch als erstes Instrument, erprobt mit dem Falken. Die Seele des Spiels ist die Neugier ([1a](#seele)); bis heute zieht wenig den Spieler irgendwohin. Der Namensgeber-Modus (0.6.46) ist der erste Schritt.
-4. **Die langsame Zeit** ([5](#schiff), [1b](#ist)): erste Testversionen von Auto, Ballon und Frühflugzeug gibt es seit 0.6.68. Es fehlen **Hafen und Boot**, die Antriebe ohne Feuer, der Feinschliff und ein **Zeitraffer für Wege** (Frage 33).
-5. **Der Hüpfer** ([5](#huepfer), Frage 28): Kapsel, Feuerwerk, Notizbuch – der erste Raketenschritt.
-6. **Stufe 7: Module und Schiffbau** (Frage 31): erst Teile am Falken, dann der Hangar, in dem der Spieler seine Fluggeräte selbst baut – klein, keine riesigen Raketen (G0). Kein Kolonisieren. Raketen und Raketensessel erst hier (Frage 32).
-
-**Arbeitsregeln gegen das Chaos** (entschieden 13. Dezember 2026, Wunsch des Spielers; gelten für alle Welt-Dokumente):
-
-1. **Eine Wahrheit:** Zahlen stehen nur im Weltblatt (`src/world/sheet2.ts`, Tests `sheet2.test.ts`). Die Karte nennt Stand und Abhängigkeiten, die Protokolle sind Geschichte.
-2. **Ersetzen statt anhängen:** Eine Korrektur ändert die Stelle; das Alte wandert ins Archiv. Keine Nachträge auf Nachträge.
-3. **Höchstens eine offene Rechnung zur Zeit.** Neue Befunde kommen in die **Eingangsliste** (Abschnitt unten in der Weltkarte: Enge, Reichweite, eine Zeile), nicht gleich in die Dokumente.
-4. **Jede Rechnung endet mit einer Entscheidung**, die der Spieler trifft oder ablehnt – nicht mit neuen Fragen.
-5. **Gerechnet wird nur,** was der Spieler sieht oder misst oder was eine Setzung mit Reichweite 5 kippt.
-6. **Vor jedem Commit** sind die Tests des Weltblatts grün und alte Zahlen gesucht (`grep`).
-
-**Ablauf je Abschätzung und je neuem Befund** (festgehalten 13. Dezember 2026, so wurden A und C gemacht; wer eine Welt-Zahl ändert, folgt dem):
-1. **Befund → Eingangsliste** (Weltkarte, Abschnitt 8): eine Zeile mit Datum, Enge E, Reichweite R, Stelle. Nichts anderes ändern, bis er an der Reihe ist. Priorität E×R; R = 5 braucht Prüfstufe A.
-2. **Eine Abschätzung zur Zeit**, in der Reihenfolge A → C → B (A und C stehen, B als Nächstes). Skripte und Ausgaben in `pruefung/r3/<name>/` mit einer `README.md` (Stand, wie man weiterrechnet); lange Läufe im Hintergrund und **abbrechbar**: Zwischenstand und Anleitung festhalten, später fortsetzen.
-3. **Zahlen in das Weltblatt** (`src/world/sheet2.ts`) als Funktion oder Tabelle, mit Quelle oder `[mem]` bei Zahlen aus dem Gedächtnis (Stufe B); dazu **Tests** in `sheet2.test.ts` (Bereiche wie im Dokument). `npx vitest run src/world/sheet2.test.ts` und `npx tsc --noEmit` müssen grün sein.
-4. **Dokumente ersetzend nachziehen:** die Stelle in Weltkarte (Nachtrag 7, Knoten, Rangliste, Eingangsliste), `plan.md` (Frage) und, wo sichtbar, `weltenbau.md` ändern; **alte Zahlen mit `grep` suchen**. Falsche frühere Zahlen offen als korrigiert benennen (A: FUV war 100× zu klein geschätzt).
-5. **Eine Entscheidung für den Spieler** formulieren (Annahme oder Regel, ein Satz, mit Folgen). Erst nach seinem Ja steht sie als „gesetzt“; vorher „Vorschlag“.
-6. **Blinde Zweitprüfung** mit Eingaben aus dem Weltblatt (Auftrag ohne Ergebnis; Schwäche: gleiche Modellfamilie, deshalb Stufe nicht über B anheben, solange sie fehlt). Bis dahin steht „blinde Prüfung offen“ im Dokument.
-7. **Commit** erst nach Tests grün, mit `git pull --rebase` vor dem Push (andere Commits auf dem Remote kommen vor). Reine Dokumentänderung: kein Deploy, keine Versionserhöhung.
-
-**Behebung der Durchsicht** (Reihenfolge, entschieden 13. Dezember 2026): (1) **Weltblatt 2 als Code**, noch ohne das Spiel anzufassen (Welt 1 muss dafür nicht eingefroren sein); liefert die Liste der Abweichungen der Dokumente. (2) **Die drei Abschätzungen**, eine nach der anderen: **A** Heizung der Oberschicht (Frage 83; gerechnet 13. Dezember, blinde Prüfung offen), dann **C** Hydrat an Land und Berghöhe (Frage 85; gerechnet 13. Dezember, Flächenregel),  zuletzt **B** Kohlenstoff, Lava, Kalk (Frage 84; entschieden 13. Dezember, blinde Prüfung offen; läuft parallel zum Umbau, betrifft Alter und Erzählung, nicht den Code). Jede: Skript, Zahlen ins Weltblatt, blinde Prüfung mit Eingaben aus dem Weltblatt, **eine Entscheidung**. (3) **Weltkarte aufräumen:** 2.2 nur noch Stand mit kurzen Zellen, Protokolle 5.x und Nachträge 6–7 in `weltkarte-protokolle.md`, Weltfragen 75–88 in den Weltenbau. (4) **Rest durch Entscheiden:** 77 (900 km), 78 (streichen, F6 gesetzt), 80 (ersetzt durch die Tabelle hin und zurück), 81 (Pfeil richtigstellen), 86 (je Element im Weltblatt), 87 (Spielfrage), 88 (nach den Probekörpern); 1-Mrd-a-N-Körper und 76 warten auf den Erkundungs-Test. (5) Dann der Code-Umbau.
+**Reihenfolge und Arbeitsregeln stehen nur in [ROADMAP.md](ROADMAP.md)** (Scheiben 0–4, danach langsame Zeit, Hüpfer, Stufe 7; Regeln für Rechnungen und Welt-Dokumente). Die früheren Fassungen (Reihenfolge vom 11. Dezember, „Arbeitsregeln gegen das Chaos“ und „Ablauf je Abschätzung“ vom 13. Dezember) sind am 19. Dezember 2026 dadurch ersetzt; Wortlaut in Git (`git show 950003a:plan.md`).
 
 **Nebenbei, wenn nötig:**
 - **Mobil abschließen:** die letzte Prüfung am Telefon (Grafik Mittel gegen Hoch im schnellen Tiefflug), siehe [Wunschliste](#wunschliste) B.

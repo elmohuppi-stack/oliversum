@@ -26,9 +26,9 @@ Neu geschrieben am 11. Dezember 2026, nach den Spielentscheidungen und den Prüf
 
 1. **Erst wissen, in welchem Universum wir sind, dann Forschung dafür bauen** (Wunsch des Spielers, 8. Dezember 2026). Der Outer-Wilds-Teil hängt an der Funktionsweise der Welt. *Wie weit das andere Arbeit pausieren lässt, regelt [plan.md](plan.md).*
 2. **Spielentscheidungen vor Physik** (11. Dezember 2026). Größe, Tageslänge, Kosten der Raumfahrt und Feuer sind Fragen an das Spiel. Sie werden zuerst entschieden; die Physik rechnet darauf, statt sie still festzulegen.
-3. **Eine Zahl, ein Ort.** Tragende Werte stehen in der Weltkarte und im Weltblatt (`src/world/sheet.test.ts`). Hier wird verwiesen, nicht wiederholt.
-4. **Regel der Enge.** Gerechnet wird, wo es eng ist und weit reicht (Priorität = Enge × Reichweite, [Weltkarte 1.1](weltkarte.md)). Eine enge Stelle wird nicht dadurch entschärft, dass man sie locker umformuliert.
-5. **Prüfstandard.** Alles mit Enge × Reichweite ≥ 16 oder Reichweite 5 braucht Stufe A (Quelle, Skript, blinde Zweitprüfung, Weltblatt-Test), bevor es „steht“ ([Weltkarte 1.2–1.3](weltkarte.md)).
+3. **Eine Zahl, ein Ort.** Tragende Werte stehen im Weltblatt (`src/world/sheet2.ts`, Tests `sheet2.test.ts`); die Weltkarte nennt Stand, Abhängigkeit und Quelle. Hier wird verwiesen, nicht wiederholt.
+4. **Gerechnet wird, was der Spieler sieht oder misst** (seit 19. Dezember 2026, [ROADMAP, Regeln](ROADMAP.md#regeln); ersetzt die Regel der Enge): und nur, wenn das Ergebnis eine solche Zahl um mehr als ~10 % verschiebt. Was die Physik nicht festlegt, wird gesetzt oder ein Rätsel im Spiel ([Rätselbank](ROADMAP.md#raetselbank)).
+5. **Prüfstandard.** Stufe A (Quelle, Skript, Weltblatt-Test) brauchen nur die Zahlen, die der Spieler misst ([ROADMAP 5](ROADMAP.md#messbar)); alles andere darf auf Stufe B oder C stehen ([Weltkarte 1.2](weltkarte.md)). Blinde Zweitprüfung nur bei echtem Widerspruch.
 6. **Dehnungen statt Flicken** (11. Dezember 2026). Wo die echte Physik das Spiel nicht trägt, darf sie gedehnt werden – aber **benannt, an genau einer Stelle, mit ihren Folgen**, und in [Abschnitt 2](#dehnungen) gelistet. Eine Dehnung, die man der Welt ansieht, heißt **Anomalie**. Eine Kette von Hilfsannahmen, die eine enge Stelle verdeckt, ist schlechter als eine ehrliche Dehnung. Dehnungen bleiben selten.
 7. **Keine Menschen.** Das Universum kennt nur seine eigenen Wesen. Anforderungen kommen aus ihrer Biologie, nicht aus unserer.
 
@@ -202,6 +202,4 @@ Die Nummern laufen weiter; beantwortete und überholte Fragen 1–62 stehen in [
 <a id="fahrplan"></a>
 ## 11. Fahrplan
 
-Der aktuelle Fahrplan mit Phasen und Fertig-Kriterien steht in [ROADMAP.md](ROADMAP.md). Der Text unten ist der Stand vom 11. Dezember 2026.
-
-Die Reihenfolge folgt der [Rangliste der Weltkarte](weltkarte.md). **Zuerst** (Nachtrag 7, 13. Dezember 2026) drei Abschätzungen, die tragende Setzungen kippen können – Heizung der Oberschicht, Kohlenstoff mit Lava-Senke, Hydrat an Land (Fragen 83–85) – und das Weltblatt der neuen Welt in Code. Bisher: das System um den Leuchtkörper (64) ist ausgelegt und blind geprüft, vier Punkte sind offen; dann die Ankunft des Xenons (65) und die Zeit für das Leben (66), dann Luftalter (70), Kohlenstoff, Leuchtkörper und Klima als Zahlen ins Weltblatt. Gesellschaft, Technik und der Anfang werden neu geschrieben, wenn System und Leben stehen. Jede Antwort mit Zahlen kommt in die Weltkarte und ins Weltblatt; jede Dehnung in [Abschnitt 2](#dehnungen).
+Der Fahrplan steht nur in [ROADMAP.md](ROADMAP.md). Seit dem 19. Dezember 2026 ist die Welt als **Welt 1.0 eingefroren**: Die Setzungen in [Abschnitt 2](#dehnungen) gelten; gerechnet wird nur noch, was eine Scheibe der Roadmap für das Spiel braucht.

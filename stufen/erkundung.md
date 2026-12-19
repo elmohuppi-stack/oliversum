@@ -1,6 +1,6 @@
 # Erkundung und Wissenschaft – Konzept (Entwurf)
 
-Stand: 11. Dezember 2026, auf die neue Welt gebracht (Konzept vom 7. und 8. Dezember 2026). Noch nichts davon ist gebaut. Das ist der Plan für **Schritt 3 der [Reihenfolge der Arbeit](../plan.md#reihenfolge)**, den Erkundungs-Test mit dem Falken; er kommt nach dem Code-Umbau auf die neue Welt. Die Welt beschreibt [weltenbau.md](../weltenbau.md), ihre Zahlen stehen in [weltkarte.md](../weltkarte.md); dieses Papier nennt Zahlen nur mit ihrem Knoten (L2, L3 …). Was vor dem Bauen noch zu klären ist, steht am Ende unter [Vor Schritt 3 zu klären](#klaeren).
+Stand: 11. Dezember 2026, auf die neue Welt gebracht (Konzept vom 7. und 8. Dezember 2026). Noch nichts davon ist gebaut. Das ist der Plan für **Scheibe 3 der [Roadmap](../ROADMAP.md)**, den Erkundungs-Test mit dem Falken; er kommt nach Grünhafen im neuen Maßstab und der neuen Luft (Scheiben 1 und 2). Die Welt beschreibt [weltenbau.md](../weltenbau.md), ihre Zahlen stehen in [weltkarte.md](../weltkarte.md); dieses Papier nennt Zahlen nur mit ihrem Knoten (L2, L3 …). Was vor dem Bauen noch zu klären ist, steht am Ende unter [Vor Schritt 3 zu klären](#klaeren).
 
 ## Entschieden
 
@@ -169,17 +169,17 @@ So bleibt **Können** der Weg und **Wissen** der Lohn.
 
 ## Reihenfolge
 
-Die Reihenfolge der ganzen Arbeit steht in [plan.md](../plan.md#reihenfolge). Für die Erkundung heißt sie:
+Die Reihenfolge der ganzen Arbeit steht in der [Roadmap](../ROADMAP.md). Für die Erkundung heißt sie:
 
-1. **Vorher:** das System auslegen (Schritt 1) und den Code auf die neue Welt umbauen (Schritt 2). Die Messkette braucht die Xenonluft im Code und das neue Gelände von Grünhafen.
-2. **Der Erkundungs-Test (Schritt 3):** Das **Notizbuch des Astronauten** als einziges Instrument – kein Modul, keine Punkte, kein Freischalten – und **eine einzige Kette** auf Grünhafen, in der Sprache der Welt ([Weltenbau 9](../weltenbau.md#anfang)), erprobt mit dem Falken. Der Namensgeber-Modus (0.6.46) ist der erste Schritt dazu. Prüfen: Macht das Spaß?
-3. **Die langsame Zeit (Schritt 4):** Auto, Boot, Ballon und Frühflugzeug ([plan.md Abschnitt 5](../plan.md#schiff)). Hierher gehört die erste Messkette ohne Raumschiff: mit dem Auto auf den Berg, mit dem Ballon über das Meer.
-4. **Der Hüpfer (Schritt 5):** Kapsel, Feuerwerk, Notizbuch – der erste Raketenschritt ([plan.md](../plan.md#huepfer)).
-5. **Stufe 7, Module und Schiffbau (Schritt 6):** erst Teile am Falken (Tanks, Triebwerke, Sitze, Instrumente), dann der Hangar, in dem der Spieler seine Fluggeräte selbst baut ([plan.md Frage 31](../plan.md#fragen)). Kein Kolonisieren.
+1. **Vorher:** Grünhafen im Maßstab 1:100 (Scheibe 1) und die Xenonluft im Code (Scheibe 2). Die Messkette braucht die Luft und einen Berg; das übrige System kommt erst danach (Scheibe 4).
+2. **Der Erkundungs-Test (Scheibe 3):** Das **Notizbuch des Astronauten** als einziges Instrument – kein Modul, keine Punkte, kein Freischalten – und **eine einzige Kette** auf Grünhafen, in der Sprache der Welt ([Weltenbau 9](../weltenbau.md#anfang)), erprobt mit dem Falken. Der Namensgeber-Modus (0.6.46) ist der erste Schritt dazu. Prüfen: Macht das Spaß?
+3. **Die langsame Zeit (nach Scheibe 4):** Auto, Boot, Ballon und Frühflugzeug ([plan.md Abschnitt 5](../plan.md#schiff)). Hierher gehört die erste Messkette ohne Raumschiff: mit dem Auto auf den Berg, mit dem Ballon über das Meer.
+4. **Der Hüpfer:** Kapsel, Feuerwerk, Notizbuch – der erste Raketenschritt ([plan.md](../plan.md#huepfer)).
+5. **Stufe 7, Module und Schiffbau:** erst Teile am Falken (Tanks, Triebwerke, Sitze, Instrumente), dann der Hangar, in dem der Spieler seine Fluggeräte selbst baut ([plan.md Frage 31](../plan.md#fragen)). Kein Kolonisieren.
 6. **Danach Wissenschaft voll:** Fachgebiete, Freischalten von Instrumenten, Logbuch, Funde im Generator.
 
 <a id="klaeren"></a>
-## Vor Schritt 3 zu klären
+## Vor Scheibe 3 zu klären
 
 Werte der alten Welt sind hier bewusst weggelassen; diese Punkte brauchen eine Zahl oder eine Entscheidung, bevor die erste Kette gebaut wird.
 
