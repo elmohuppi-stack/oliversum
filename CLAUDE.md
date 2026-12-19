@@ -1,0 +1,3 @@
+- Vor `npm run to-games` die Version in `package.json` erhöhen.
+- Archivdateien nicht als gültig behandeln; gültige Zahlen stehen in `weltkarte.md`.
+- Bei jeder Version `npm run messung` laufen lassen; Ergebnis nach `messungen/<version>.json`.

@@ -294,7 +294,7 @@ export const T_STAR = 5500;
 /**
  * Spektrum-Setzung Option A (Spieler, 13.12.2026): ohne Chromosphäre liegt das Ultraviolett unter einer kühleren
  * Schicht. Proxy: ein Planck-Verlauf mit T_UV für die Wellenlängen unter 200 nm, dazu T_STAR im Sichtbaren.
- * T_UV = 4 500 K ist ein Vorschlag, vom Spieler noch zu bestätigen (Stand 0.1, Phase 0). Die echte Form braucht
+ * T_UV = 4 500 K ist vom Spieler bestätigt (19.12.2026, Phase 0, Schritt 0.1). Die echte Form braucht
  * eine Quelle (Stufe A: gemessenes Sonnenspektrum, z. B. SORCE/SOLSTICE, auf den Leuchtkörper skaliert).
  */
 export const T_UV = 4500;

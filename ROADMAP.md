@@ -1,6 +1,6 @@
 # Oliversum – Roadmap
 
-Stand: 13. Dezember 2026, nach der Durchsicht 8 ([pruefung/r3/durchsicht-8](pruefung/r3/durchsicht-8/README.md)). Code: Version 0.6.71, alter Maßstab.
+Stand: 19. Dezember 2026 (Durchsicht der Roadmap; davor 13. Dezember, nach der Durchsicht 8, [pruefung/r3/durchsicht-8](pruefung/r3/durchsicht-8/README.md)). Code: Version 0.6.71, alter Maßstab.
 
 Diese Datei ist der **Fahrplan**: Was als Nächstes kommt, in welcher Reihenfolge, und woran man erkennt, dass ein Schritt fertig ist. Die Begründungen stehen in den verlinkten Dokumenten. Die Regeln für Welt-Dokumente stehen in [plan.md, Arbeitsregeln](plan.md#reihenfolge).
 
@@ -8,10 +8,11 @@ Diese Datei ist der **Fahrplan**: Was als Nächstes kommt, in welcher Reihenfolg
 
 | Bereich | Stand |
 |---|---|
-| Spiel (Code) | 0.6.71 im alten Maßstab (G = 1000×, 1 bar, Tag 20 min). Gebaut: Falke, Karte, Flughilfen, Treibstoff, Astronaut, Planeten und Monde, Auto, Boot, Ballon und Frühflugzeug als Testversionen |
-| Welt (Zahlen) | Entschieden am 11.–13. Dezember: G = 100×, R 63,5 km, Leuchtkörper 2,96 Erdmassen, 10 bar Xenon, kein Feuer, Tag 4–6 h, System ausgelegt |
-| Weltblatt | [src/world/sheet2.ts](src/world/sheet2.ts) mit 40 Tests (`npx vitest run src/world/sheet2.test.ts`). Noch nicht im Code benutzt |
-| Offene Setzungen | Spektrum des Leuchtkörpers, Gletscher-Abschluss, Redox des Kohlenstoffs, Anomalie F10, Hin- und Rückweg (siehe Phase 0) |
+| Spiel (Code) | 0.6.71 im alten Maßstab (G = 1000×, 1 bar, Tag 20 min). Gebaut: Falke, Karte, Flughilfen, Treibstoff, Astronaut, Planeten und Monde, Auto (Rumpler), Ballon und Frühflugzeug (Libelle) als Testversionen; **Boot und Hafen fehlen noch** (Phase 4.1). Messungen liegen bis 0.6.69 vor; `messungen/0.6.70.json` und `0.6.71.json` fehlen |
+| Welt (Zahlen) | Entschieden am 11.–13. Dezember: G = 100×, R 63,5 km, Leuchtkörper 2,96 Erdmassen, 10 bar Xenon, kein Feuer, Tag 4–6 h, System ausgelegt; Flächenregel für den Gelände-Generator (Frage 85). **Phase 0 am 19. Dezember entschieden** ([Entscheidungsblatt](pruefung/r3/phase-0-entscheidungen/README.md)): Spektrum 4 500 K, F10 als Anomalie, Luft ≥ 0,5 Mrd a, Redox-Bilanz, Gletscher ~300 m, Δv-Rahmen = Hinweg, kalte Schwester trocken, heiße Schwester mit Xenon-Schweif |
+| Weltblatt | [src/world/sheet2.ts](src/world/sheet2.ts) mit 40 Tests (`npx vitest run src/world/sheet2.test.ts`), mit dem Spektrum 4 500 K unter 200 nm (`planetBandFluxA`, bestätigt 19. Dezember). Noch nicht im Code benutzt |
+| Letzte Rechnung | **Sauerstoff und Heizung der Oberschicht** (15.–17. Dezember, `pruefung/r3/sauerstoff`, [heizung-A/README_O.md](pruefung/r3/heizung-A/README_O.md)), am 19. Dezember auf diesem Stand abgeschlossen: belastbar nur bei 10¹⁸ m⁻³ (3,3·10⁻⁴ bis 1,1·10⁻³ W/m² für rf 10 bis 0,1), ab 10¹⁹ offen (Eingangsliste). **Noch nicht committet** |
+| Offen aus Phase 0 | zwei Rechnungen: Redox-Bilanz als Zahl (0.3) und Abschätzung B mit dem neuen Spektrum (0.1); dazu Commit von `heizung-A` und `sauerstoff` (0.1a) |
 
 ## Grundregeln für alle Phasen
 
@@ -27,14 +28,17 @@ Diese Datei ist der **Fahrplan**: Was als Nächstes kommt, in welcher Reihenfolg
 
 Ziel: Die Welt hat eine Liste fester Setzungen, die sich nicht mehr gegenseitig untergraben. Danach beginnt der Code-Umbau.
 
+**Entscheidungsblatt** (19. Dezember 2026): alle offenen Punkte mit Optionen, Folgen und Empfehlung in [pruefung/r3/phase-0-entscheidungen](pruefung/r3/phase-0-entscheidungen/README.md).
+
 | # | Schritt | Wer | Fertig, wenn |
 |---|---|---|---|
-| 0.1 | **Spektrum des Leuchtkörpers festlegen** (Befund 3.1): ein Planck-Verlauf mit Temperaturminimum, der F6 begründet. Danach Abschätzung A und B mit demselben Spektrum neu rechnen | Spieler (Entscheidung), dann Rechnung | Eine Funktion im Weltblatt, A und B in der Karte mit der neuen Zahl |
-| 0.2 | **Gletscher-Abschluss entscheiden** (Frage 85): Modell (a) „H ≈ 300 m“ oder (b) „Gleichgewicht der Oberseite“ | Spieler | Entscheidung in Frage 85; Flächenregel bestätigt oder neu gesetzt |
-| 0.3 | **Kohlenstoff als Redox-Bilanz** statt „% C“: Karbonat und Wasser zählen, organischer Kohlenstoff ist eine Senke (Befund 3.4). Frage 84 entsprechend umformulieren | Spieler (Setzung), dann Rechnung | Redox-Bilanz im Weltblatt, Frage 84 aktualisiert |
-| 0.4 | **Luftalter** prüfen: genügt „≥ 0,5 Mrd a“ (Befund zu A1, Durchsicht 8, Abschnitt 4.1)? | Spieler | Entscheidung zu A1 in der Karte |
-| 0.5 | **F10 als Anomalie** führen, Xenon aus U3 herausnehmen (Befund 3.5, Frage 86) | Spieler | F10 in Weltenbau 2 als Anomalie, U3 nur Platinmetalle und U+Th |
-| 0.6 | **Frage 87** (Δv für Hin- oder Hin- und Rückweg) und **Frage 85** (Gelände-Generator) entscheiden | Spieler | Beide Fragen mit „entschieden“ und Datum |
+| 0.1 | **Spektrum des Leuchtkörpers festlegen** (Befund 3.1). ✅ **Entschieden 19. Dezember:** Planck 4 500 K unter 200 nm, 5 500 K darüber; Licht unter 145 nm 1,2·10⁻⁴ W/m², F6 folgt daraus. A ist mit dichteabhängigem O neu gerechnet (0.1a). **Offen:** B mit demselben Spektrum neu rechnen | Rechnung | A und B in der Karte mit der neuen Zahl |
+| 0.1a | **Heizungsrechnung auf dem heutigen Stand abschließen.** ✅ **Entschieden 19. Dezember:** Ergebnis festgehalten in L1 und Eingangsliste (belastbar bei 10¹⁸, offen ab 10¹⁹); Setzung W bleibt. **Offen:** Skripte und Ausgaben in `heizung-A` und `sauerstoff` aufräumen und committen | Agent | `heizung-A` und `sauerstoff` committet |
+| 0.2 | **Gletscher-Abschluss** (Frage 85). ✅ **Entschieden 19. Dezember:** Modell (a), Hydrat fließt wie Eis, H ≈ 300 m, als Setzung; Flächenregel bleibt | – | erledigt |
+| 0.3 | **Kohlenstoff als Redox-Bilanz** (Befund 3.4). ✅ **Entschieden 19. Dezember:** Oxidationskraft aus Karbonat und Wasser, minus Lava und begrabenem organischem C; Material trockener als CI; Frage 84 umformuliert. **Offen:** die Rechnung | Rechnung | Redox-Bilanz im Weltblatt statt `carbonShareHistory`, mit Tests |
+| 0.4 | **Luftalter.** ✅ **Entschieden 19. Dezember:** mindestens 0,5 Mrd a, höchstens so alt wie der Planet; Sauerstoff-Geschichte erlaubt, nicht nötig (A1) | – | erledigt |
+| 0.5 | **F10 als Anomalie** (Befund 3.5). ✅ **Entschieden 19. Dezember:** F10 in Weltenbau 2 als Anomalie, U3 nur noch Platinmetalle und U+Th (Frage 86 bleibt offen, aber kleiner) | – | erledigt |
+| 0.6 | **Frage 87.** ✅ **Entschieden 19. Dezember:** Der Δv-Rahmen gilt für den Hinweg; der Rückweg ist eine eigene Bauaufgabe. Dazu Frage 88: kalte Schwester trocken, heiße Schwester mit Xenon-Schweif | – | erledigt |
 | 0.7 | **Kältefalle und Tropopause** nur als Eingangszeile lassen; **nicht** rechnen, bis Phase 2 sie braucht | – | Nur die Eingangsliste zeigt sie |
 
 **Ende von Phase 0:** Alle Setzungen mit Reichweite 5 sind Entscheidungen (Stufe D mit Folgen auf A oder B). Die Zahlen im Weltblatt stimmen mit der Karte überein.
@@ -45,7 +49,7 @@ Ziel: Dokumente, die man anderen zeigen kann. Heute gibt es drei Fassungen derse
 
 | # | Schritt | Fertig, wenn |
 |---|---|---|
-| 1.1 | **Setzungen in [weltenbau.md, Abschnitt 2](weltenbau.md#dehnungen) vollständig aufnehmen** (W, x(O), C, Lava, O₂-Geschichte, Flächenregel, trockene kalte Schwester, F10). Die Kette wird sichtbar | Alle acht Setzungen stehen mit Knoten-ID und Grenze |
+| 1.1 | ✅ **Setzungen in [weltenbau.md, Abschnitt 2](weltenbau.md#dehnungen) vollständig aufnehmen** (W, x(O), C, Lava, O₂-Geschichte, Flächenregel, trockene kalte Schwester, F10). Erledigt 19. Dezember: zwei Anomalien und neun Setzungen in einer Tabelle | Alle acht Setzungen stehen mit Knoten-ID und Grenze |
 | 1.2 | **Weltkarte entschlacken:** Die Knoten-Tabelle bekommt nur Stand und Quelle. Die Geschichte jeder Zelle (A1 mit drei Fassungen) wandert ins [Archiv](weltenbau-archiv.md) | Keine Zelle mit mehr als einem Stand; `grep` nach „festgeschrieben“ und „Entscheidung offen“ findet je eine Stelle |
 | 1.3 | **Nachträge zusammenführen:** Nachtrag 6 und 7 in den Knoten aufgehen lassen, Kommentare entfernen | Nachtragsabschnitte sind weg oder nur noch Verweise |
 | 1.4 | **Stoffdaten belegen** (Stufe A): NIST Webbook für Xenon (T_krit, p_krit, ΔH, c_p), Asplund 2009 oder Lodders 2003 für Häufigkeiten, eine Quelle für Methanhydrat-Zähigkeit | Jede [mem]-Markierung im Weltblatt ist ersetzt oder bleibt mit Begründung |
@@ -98,6 +102,18 @@ Kapsel, Feuerwerk, Notizbuch. Der erste Raketenschritt, mit Salpeter als Oxidato
 Teile am Falken, dann der Hangar. Raketen klein: 3–4 km/s, spät 4–5. Kein Kolonisieren.
 
 **Fertig, wenn:** Der Spieler baut ein Fluggerät aus Teilen, das in die Bahn kommt und einen Mond erreicht.
+
+---
+
+## Vorschläge zur Reihenfolge (19. Dezember 2026, noch nicht entschieden)
+
+Aus der Durchsicht der Roadmap. Bis zum Ja des Spielers gilt die Reihenfolge oben.
+
+1. **Phase 0 als ein Entscheidungsblatt:** die offenen Punkte 0.1–0.6 auf einer Seite, je mit Optionen, Folgen und Empfehlung, damit sie in einer Sitzung entschieden werden können. Am meisten wirkt 0.4: Mit „Luft ≥ 0,5 Mrd a“ ist die O₂-Geschichte nicht mehr nötig, und der Kohlenstoff (0.3) wird weniger eng.
+2. **Phase 1 teilen:** 1.1 (Setzungen in Weltenbau 2) und 1.4 (Stoffdaten belegen) vor Phase 2; 1.2/1.3 (Weltkarte entschlacken, Nachträge zusammenführen) parallel zu Phase 2, weil sie keine Zahl im Spiel ändern.
+3. **Leistung bei 63,5 km früh messen:** vor 2.2 Gelände und Fernbilder in der Werkstatt mit dem neuen Radius messen. Bei 26 km ruckelte es schon („Ein kleines bisschen größer“, [plan.md 3](plan.md#innen-aussen)).
+4. **Messungen nachholen:** `npm run messung` für 0.6.71, damit Phase 2 eine Grundlage für den Vergleich hat.
+5. **Offen (Spieler):** Ein Notizbuch-Prototyp für die erste Messung (Temperatur und Druck mit der Höhe) schon im alten Maßstab, um früh zu prüfen, ob Neugier trägt. Das widerspricht der Reihenfolge vom 11. Dezember (Code-Umbau vor dem Erkundungs-Test).
 
 ---
 
