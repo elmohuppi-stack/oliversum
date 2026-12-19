@@ -45,6 +45,14 @@ try {
   const self = new Map();
   const dt = profile.timeDeltas; let total = 0;
   profile.samples.forEach((id, i) => { const n = byId.get(id); const k = `${n.callFrame.functionName || '(anon)'} ${n.callFrame.url.split('/').pop()}:${n.callFrame.lineNumber}`; self.set(k, (self.get(k) ?? 0) + dt[i]); total += dt[i]; });
+  // inklusive Zeit: jede Funktion, in der eine Probe gerade steckt (auch weiter oben im Aufrufbaum), einmal je Probe
+  const parent = new Map(); for (const n of profile.nodes) for (const c of n.children ?? []) parent.set(c, n.id);
+  const incl = new Map();
+  profile.samples.forEach((id, i) => {
+    const seen = new Set(); for (let x = id; x !== undefined; x = parent.get(x)) { const n = byId.get(x); const k = `${n.callFrame.functionName || '(anon)'} ${n.callFrame.url.split('/').pop()}:${n.callFrame.lineNumber}`; if (!seen.has(k)) { seen.add(k); incl.set(k, (incl.get(k) ?? 0) + dt[i]); } }
+  });
+  console.log('--- inklusive Zeit ---');
+  for (const [k, v] of [...incl].sort((a, b) => b[1] - a[1]).slice(0, 40)) console.log(`${(v / 1000).toFixed(0).padStart(7)} ms  ${(100 * v / total).toFixed(1).padStart(5)} %  ${k}`);
   const top = [...self].sort((a, b) => b[1] - a[1]).slice(0, 25);
   console.log(`Summe ${(total / 1000).toFixed(0)} ms`);
   for (const [k, v] of top) console.log(`${(v / 1000).toFixed(0).padStart(7)} ms  ${(100 * v / total).toFixed(1).padStart(5)} %  ${k}`);
