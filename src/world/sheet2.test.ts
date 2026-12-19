@@ -277,3 +277,24 @@ describe('carbon budget of the air (Abschätzung B, Frage 84)', () => {
     within(S.maxAge(0.0002, 6.67, 0.3) / 1e6, 5, 7);
   });
 });
+
+describe('redox balance of the air (Frage 84, 19.12.2026)', () => {
+  it('water gives 0.889 kg O₂ per kg H₂O (½ O₂, H escapes)', () => {
+    within(S.WATER_O2_PER_KG, 0.888, 0.890);
+  });
+  it('9·10¹⁶ kg water carries 8·10¹⁶ kg O₂', () => {
+    within(S.redoxCarbonNeed(0, 0, 1)[0].waterO2, 7.9e16, 8.1e16);
+  });
+  it('1 Gyr at 1 % O₂ (loss 6.6 kg/s) with lava 0.3 kg/s: 2.2 % C of the shell, 19 % CaCO₃', () => {
+    const r = S.redoxCarbonNeed(6.6, 0.3, 1e9)[0];
+    within(r.shareC, 0.021, 0.023);
+    within(r.shareCaCO3, 0.18, 0.20);
+  });
+  it('0.5 Gyr with lava 3 kg/s needs 1.2 % C, a third of CI (the setting “≥ 0.5 Gyr” has room)', () => {
+    within(S.redoxCarbonNeed(6.6, 3, 5e8)[0].shareC, 0.011, 0.012);
+  });
+  it('CI-level carbon (3.5 %) plus water carries the 1 % air for ~1.3–1.4 Gyr at lava 0.3 kg/s, water alone ~370 Myr', () => {
+    within(S.redoxAge(0.035, 6.6, 0.3) / 1e9, 1.3, 1.4);
+    within(S.redoxAge(0, 6.6, 0.3) / 1e6, 350, 390);
+  });
+});

@@ -487,3 +487,44 @@ export function carbonShareHistory(segments: [number, number][], lavaKgS: number
   const C = o2 * (12 / 32);
   return shell().map((s) => C / s.mass);
 }
+
+// ---------- redox balance of the air (map A1, Frage 84; Durchsicht 8, 3.4; 19. Dezember 2026) ----------
+/**
+ * Oxidationskraft: Jedes O₂, das ins All entweicht, muss ein oxidierter Stoff bezahlen. Zwei Quellen liefern es:
+ * - Karbonat-Kohlenstoff: CO₂ wird per Photosynthese reduziert und begraben, dabei bleibt ½ … 1 O₂ je C in der Luft.
+ *   Je kg C 32/12 kg O₂ (1 mol C → 1 mol O₂).
+ * - Wasser: H₂O → ½ O₂ + H₂, der Wasserstoff entweicht. Je kg H₂O 0,5·32/18 = 0,889 kg O₂ (das ist der Meeresverlust, L4).
+ * Senken: die Lava (kg O₂/s, L9/P1) und reduzierter Kohlenstoff, der oxidiert wird (hier 0, siehe Parameter).
+ * Nicht enthalten: Fe³⁺ und Sulfat im Gestein (würden die Bilanz weiter entlasten, nicht gerechnet).
+ */
+export const WATER_O2_PER_KG = (0.5 * 32) / 18;
+
+/** Wasser im Material, kg (Setzung „früher mehr Wasser“, 9·10¹⁶ kg, Weltkarte L4 / A1; trockener als CI-Chondrit) */
+export const WATER_SHELL_KG = 9e16;
+
+/**
+ * Karbonat-Kohlenstoff der Schale, der für den O₂-Verlust gebraucht wird, nach Abzug des Wassers.
+ * `lossKgS` und `lavaKgS` in kg O₂/s, `years` in a, `waterKg` in kg H₂O. Rückgabe je Kern: Masse C (kg), Anteil an der Schale
+ * und Anteil als CaCO₃ (Kalk, Karst).
+ */
+export function redoxCarbonNeed(lossKgS: number, lavaKgS: number, years: number, waterKg = WATER_SHELL_KG) {
+  const demandO2 = (lossKgS + lavaKgS) * years * YEAR;
+  const waterO2 = waterKg * WATER_O2_PER_KG;
+  const restO2 = Math.max(0, demandO2 - waterO2);
+  const C = restO2 * (12 / 32);
+  return shell().map((s) => ({
+    core: s.core,
+    demandO2,
+    waterO2,
+    C,
+    shareC: C / s.mass,
+    shareCaCO3: (C * (100 / 12)) / s.mass,
+  }));
+}
+
+/** Zeit (a), die die Luft mit Karbonat-C-Anteil `shareC` und Wasser `waterKg` bei konstanten Senken trägt */
+export function redoxAge(shareC: number, lossKgS: number, lavaKgS: number, coreIndex = 0, waterKg = WATER_SHELL_KG) {
+  const C = shareC * shell()[coreIndex].mass;
+  const o2Total = C * (32 / 12) + waterKg * WATER_O2_PER_KG;
+  return o2Total / ((lossKgS + lavaKgS) * YEAR);
+}
