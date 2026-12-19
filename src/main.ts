@@ -533,6 +533,59 @@ async function start() {
   const nodes: ManeuverNode[] = [];
   /** Enter: the ship turns to the next node's burn and holds it */
   let aligning = false;
+  /** the buttons beside the navball: the ship's automatic attitude (null: the pilot steers, the control stabilises) */
+  type Att = 'prograde' | 'retrograde' | 'normal' | 'antinormal' | 'radialIn' | 'radialOut' | 'target' | 'antitarget';
+  let attMode: Att | null = null;
+  const attDir = new Vector3(), attTmp = new Vector3();
+  const ATT_NAME: Record<Att | 'stab' | 'maneuver', string> = {
+    stab: 'Stabilisieren', prograde: 'Prograde', retrograde: 'Retrograde', normal: 'Normal', antinormal: 'Antinormal',
+    radialIn: 'Radial ein', radialOut: 'Radial aus', target: 'Ziel', antitarget: 'Gegen das Ziel', maneuver: 'Manöver',
+  };
+  /** the direction for an attitude mode (in the body frame), or false when it cannot be worked out now */
+  const attitude = (mode: Att, out: Vector3): boolean => {
+    const r = ship.pos, v = ship.vel;
+    if (mode === 'target' || mode === 'antitarget') {
+      if (!target) return false;
+      out.copy(target.position).sub(curBody.position).sub(r);
+      if (out.lengthSq() < 1e-6) return false;
+      out.normalize();
+      if (mode === 'antitarget') out.negate();
+      return true;
+    }
+    if (v.lengthSq() < 1e-6) return false;
+    const n = attTmp.crossVectors(r, v);
+    if (n.lengthSq() < 1e-9) return false;
+    n.normalize();
+    switch (mode) {
+      case 'prograde': out.copy(v).normalize(); break;
+      case 'retrograde': out.copy(v).normalize().negate(); break;
+      case 'normal': out.copy(n); break;
+      case 'antinormal': out.copy(n).negate(); break;
+      // radial out: the direction of the normal × prograde (away from the body for a circular orbit)
+      case 'radialOut': out.crossVectors(v, n).normalize().negate(); break;
+      default: out.crossVectors(v, n).normalize(); break;
+    }
+    return true;
+  };
+  const setAttitude = (mode: Att | 'stab' | 'maneuver') => {
+    if (astro) return hud.toast('Zu Fuß: erst einsteigen', true);
+    if (ship.mode === 'landed' || ship.mode === 'hover') return hud.toast('Ausrichten: nur im Flug oder in Ganzkontrolle', true);
+    if (mode === 'maneuver' && !nodes.length) return hud.toast('Manöver: erst in der Karte einen Manöverknoten setzen', true);
+    if ((mode === 'target' || mode === 'antitarget') && !target) return hud.toast('Ziel: erst ein Ziel wählen', true);
+    apStop();
+    aligning = mode === 'maneuver';
+    attMode = mode === 'stab' || mode === 'maneuver' ? null : mode;
+    hud.toast(`Automatik: ${ATT_NAME[mode]}`);
+    refreshAtt();
+  };
+  const refreshAtt = () => {
+    document.querySelectorAll<HTMLButtonElement>('#attBtns button').forEach((bt) => {
+      const m = bt.dataset.att!;
+      bt.classList.toggle('on', m === 'maneuver' ? aligning : m === 'stab' ? !aligning && !attMode : attMode === m);
+    });
+  };
+  document.querySelectorAll<HTMLButtonElement>('#attBtns button').forEach((bt) =>
+    bt.addEventListener('click', () => { bt.blur(); setAttitude(bt.dataset.att as Att | 'stab' | 'maneuver'); }));
   const nodeLeft = new Vector3(), nodeDir = new Vector3();
   const map = new MapView(system, (b) => setTarget(b), renderer.domElement, {
     nodes: () => nodes,
@@ -986,6 +1039,7 @@ async function start() {
       if (nb) nodes.push({ t: n.t, body: nb, vPost: new Vector3().fromArray(n.vPost), dv: new Vector3().fromArray(n.dv) });
     }
     aligning = false;
+    attMode = null;
     pred = null;
     acc = 0;
     autoTimer = 30;
@@ -1085,6 +1139,7 @@ async function start() {
     stopWarp();
     nodes.length = 0;
     aligning = false;
+    attMode = null;
     input.centerStick();
     input.releaseLatch();
     if (settings.autoRetry) return retry(crew, site, msg, kind);
@@ -1382,6 +1437,7 @@ async function start() {
     apStop();
     stopWarp();
     aligning = false;
+    attMode = null;
     input.releaseLatch();
     pred = null;
     predTimer = 0;
@@ -1478,6 +1534,7 @@ async function start() {
     apStop();
     stopWarp();
     aligning = false;
+    attMode = null;
     input.releaseLatch();
     sound.beep('mode');
     hud.toast(`${m.name} ausgestiegen · ${keyName(b.board)} am Schiff steigt wieder ein`);
@@ -2037,11 +2094,13 @@ async function start() {
         if (astro) hud.toast('Zu Fuß: erst einsteigen', true);
         else if (aligning) {
           aligning = false;
+          attMode = null;
           hud.toast('Ausrichten aus');
         } else if (!nodes.length) hud.toast('Ausrichten: erst in der Karte einen Manöverknoten setzen (Klick auf die Bahn, dann „Manöverknoten erstellen“)', true);
         else if (ship.mode === 'landed' || ship.mode === 'hover') hud.toast('Ausrichten: nur im Flug oder in Ganzkontrolle', true);
         else {
           apStop();
+          attMode = null;
           aligning = true;
           hud.toast('Ausrichten aufs Manöver · Schub gibst du selbst');
         }
@@ -2151,8 +2210,16 @@ async function start() {
         if (aligning) {
           if (controls.turn.lengthSq() > 0 || !nodes.length || ship.mode === 'hover' || ship.mode === 'landed') {
             aligning = false;
+            attMode = null;
             hud.toast('Ausrichten aus');
           } else if (nodeLeft.lengthSq() > 1e-4) controls.aim = nodeDir;
+        }
+        if (attMode) {
+          if (controls.turn.lengthSq() > 0 || ship.mode === 'hover' || ship.mode === 'landed' || !(attMode === 'target' || attMode === 'antitarget' ? target : true)) {
+            attMode = null;
+            refreshAtt();
+            hud.toast('Automatik aus');
+          } else if (attitude(attMode, attDir)) controls.aim = attDir;
         }
         if ((ap || hold) && (pilotInput() || controls.turn.lengthSq() > 0 || controls.request))
           apStop(`${ap ? 'Autopilot' : 'Kurs halten'} aus · Steuerung übernommen`);
@@ -2350,6 +2417,7 @@ async function start() {
         if (nx.dv.length() > 0.1 && dvl < 0.15 && t > nx.t - burnT - 30) {
           nodes.shift();
           aligning = false;
+          attMode = null;
           predTimer = 0;
           hud.toast(`Manöver ausgeführt${nodes.length ? ` · nächstes in ${fmtTime(nodes[0].t - t)}` : ''}`);
         }
@@ -2412,6 +2480,7 @@ async function start() {
         thrust: astro.thrust.length() / ASTRONAUT.jetAccel, jet: astro.jet, jetMax: ASTRONAUT.jetDv,
       };
     }
+    refreshAtt();
     hud.update(ship, planet, curSpec(), camera, dt, hint, stick, tInfo, navVel, footHud, turning(planet, fPos) ? surfaceVel(planet, fPos, fVel, overGround) : null);
     // the path changes with every burn: recompute a few times a second (it costs a few milliseconds).
     // Also needed in the time warp, which stops at the closest approach.

@@ -269,7 +269,8 @@ export class MapView {
     addEventListener('pointermove', (e) => {
       if (this.pull) {
         const h = this.pull, sc = this.handleScreen[h.h];
-        h.px = Math.max(0, (e.clientX - h.x0) * sc.x + (e.clientY - h.y0) * sc.y);
+        // outward (positive) pulls the burn on in this direction; back towards the node (negative) pushes it back, weaker
+        h.px = Math.max(-60, (e.clientX - h.x0) * sc.x + (e.clientY - h.y0) * sc.y);
       } else if (this.dragNode >= 0) this.moveNode(this.dragNode, e.clientX, e.clientY);
     });
     addEventListener('pointerup', () => {
@@ -280,7 +281,7 @@ export class MapView {
       const el = document.createElement('div');
       el.className = `mh ${cls}`;
       el.textContent = glyph;
-      el.title = `${title} · ziehen: je weiter, desto schneller`;
+      el.title = `${title} · ziehen: je weiter, desto schneller · zurückschieben: schwächer in die Gegenrichtung`;
       el.style.display = 'none';
       el.addEventListener('pointerdown', (e) => {
         e.preventDefault();
@@ -553,15 +554,17 @@ export class MapView {
       const reach = 28 + 40 * Math.min(1, l / 30);
       sc.x = sx / l;
       sc.y = sy / l;
-      const pulled = this.pull?.h === h ? Math.min(this.pull.px, 120) : 0;
+      const pulled = this.pull?.h === h ? clamp(this.pull.px, -(reach - 14), 120) : 0;
       el.style.display = 'block';
       el.style.transform = `translate(${cx + sc.x * (reach + pulled)}px, ${cy + sc.y * (reach + pulled)}px)`;
       el.classList.toggle('on', pulled > 0);
+      el.classList.toggle('back', pulled < 0);
     });
     // a pulled handle changes the burn, faster the further it is pulled
-    if (this.pull && this.pull.px > 2) {
+    if (this.pull && Math.abs(this.pull.px) > 2) {
       const [axis, sign] = HANDLES[this.pull.h];
-      const rate = Math.min(300, 40 * (this.pull.px / 60) ** 2);
+      // pushed back it works against this direction, a quarter as strongly: for the small correction after overshooting
+      const rate = Math.min(300, 40 * (Math.abs(this.pull.px) / 60) ** 2) * (this.pull.px > 0 ? 1 : -0.25);
       const dv = info.dv.clone();
       dv.setComponent(axis, dv.getComponent(axis) + sign * rate * dt);
       setBurn(info.node, info, dv);
@@ -576,6 +579,20 @@ export class MapView {
     this.fields.forEach((f, a) => {
       if (document.activeElement !== f) f.value = info.dv.getComponent(a).toFixed(1);
     });
+  }
+
+  /**
+   * where a segment of the path is drawn (helio): around a body at where it is at the start of the segment, except
+   * around the body the ship circles now (and its moons): there relative to where that body is now. Otherwise the
+   * orbit set up with a maneuver would be drawn at the far place where the planet will be by then (19.12.2026).
+   */
+  private anchorOf(seg: Segment, frame: Body | null): Vector3 {
+    const t0 = seg.times[0];
+    const at = positionAt(seg.body, t0, new Vector3());
+    if (!frame || frame === this.sys.sun) return at;
+    if (seg.body === frame) return frame.position.clone();
+    if (seg.body.parent === frame) return at.sub(positionAt(frame, t0, new Vector3())).add(frame.position);
+    return at;
   }
 
   /** where a node is drawn, relative to the sun (its leg's segment anchor) */
@@ -884,6 +901,9 @@ export class MapView {
       Math.cos(this.pitch) * Math.cos(this.yaw) * this.distance,
     );
     this.camera.lookAt(0, 0, 0);
+    // the labels are projected below, before the renderer would update the camera's matrices: without this they
+    // follow the picture one frame late and shake while the camera moves (19.12.2026)
+    this.camera.updateMatrixWorld();
     this.camera.near = Math.max(0.5, this.distance / 2000);
     this.camera.far = this.distance * 100 + 3e5;
     this.camera.updateProjectionMatrix();
@@ -892,11 +912,14 @@ export class MapView {
     // of the segment (so an encounter is drawn around the planet as it will be then), else around the sun
     this.plan = plan;
     this.flat = [];
+    // the body the ship circles now: paths around it (also after a maneuver) stay around where it is now, so that a
+    // new orbit can be set up in front of the planet and not where the planet will be
+    const frame = plan?.legs[0]?.segments[0]?.body ?? null;
     plan?.legs.forEach((leg, l) =>
       leg.segments.forEach((seg, index) => {
         if (this.flat.length >= MAX_LINES) return;
         const first = l === 0 && index === 0;
-        this.flat.push({ seg, leg: l, index, anchor: first ? seg.body.position.clone() : positionAt(seg.body, seg.times[0], new Vector3()) });
+        this.flat.push({ seg, leg: l, index, anchor: first ? seg.body.position.clone() : this.anchorOf(seg, frame) });
       }),
     );
     const segs = this.flat.map((f) => f.seg);
@@ -1005,6 +1028,22 @@ export class MapView {
       const s = segs[i];
       mark(`pe${i}`, i, s ? s.peri : -1, 'Pe');
       mark(`ap${i}`, i, s ? s.apo : -1, 'Ap');
+      // where the path crosses the reference plane (y = 0): rising = ascending node (AN), falling = descending (DN)
+      let an = -1, dn = -1;
+      if (s) {
+        for (let k = 1; k < s.points.length && (an < 0 || dn < 0); k++) {
+          const y0 = s.points[k - 1].y, y1 = s.points[k].y;
+          if (y0 < 0 && y1 >= 0 && an < 0) an = k;
+          else if (y0 > 0 && y1 <= 0 && dn < 0) dn = k;
+        }
+      }
+      const nodeAt = (key: string, idx: number, text: string) => {
+        if (!s || idx < 0) return this.put(key, 'mark nodeMark', null);
+        const f = s.points[idx - 1], g = s.points[idx], u = f.y / (f.y - g.y || 1);
+        this.put(key, 'mark nodeMark ' + (text === 'AN' ? 'an' : 'dn'), this.v2.copy(f).lerp(g, u).add(this.flat[i].anchor), text === 'AN' ? 'AN' : 'DN');
+      };
+      nodeAt(`an${i}`, an, 'AN');
+      nodeAt(`dn${i}`, dn, 'DN');
       const endText = s && { exit: `verlässt ${s.body.def.name}`, enter: segs[i + 1] ? `erreicht ${segs[i + 1].body.def.name}` : '', impact: 'Aufprall', horizon: '', node: '' }[s.end];
       if (s && endText) {
         const anchor = this.flat[i].anchor;
@@ -1022,15 +1061,18 @@ export class MapView {
     if (target && a) {
       // a body is shown where it will be; a craft or station near the body it belongs to, which the map
       // draws where it is now (the paths around it are drawn relative to it as well)
-      const around = target.body ? null : target.around();
+      const frameBody = this.plan?.legs[0]?.segments[0]?.body ?? null;
+      const around = target.body ? (frameBody && frameBody !== this.sys.sun && target.body.parent === frameBody ? frameBody : null) : target.around();
       const shown = (v: Vector3) => (around ? v.clone().sub(positionAt(around, a.t)).add(around.position) : v);
       const at = shown(a.target);
       this.ghost.visible = !!target.body;
       this.ghost.position.copy(at);
       if (target.body) this.ghost.scale.setScalar(target.body.def.soi);
       this.put('ghost', 'mark ghost', at, `${target.name} bei Annäherung`);
-      this.put('closest', 'mark event', shown(a.ship), `nächste Annäherung ${fmtDist(Math.max(0, a.dist - target.radius))} · in ${fmtTime(a.t - t)}`);
+      this.put('closest', 'mark event arrow ship', shown(a.ship), `Schiff · nächste Annäherung ${fmtDist(Math.max(0, a.dist - target.radius))} · in ${fmtTime(a.t - t)}`);
+      this.put('closestTarget', 'mark event arrow tgt', at, target.name);
     } else {
+      this.put('closestTarget', 'mark', null);
       this.ghost.visible = false;
       this.put('ghost', 'mark', null);
       this.put('closest', 'mark', null);

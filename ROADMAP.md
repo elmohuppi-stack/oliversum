@@ -164,3 +164,7 @@ Unverändert aus der alten Fassung, nicht vor Scheibe 4:
 3. Rechnungen nur nach [Regel 1 und 2](#regeln), in `pruefung/r3/<name>/` mit `README.md`.
 4. Fragen an den Spieler als Spielfragen mit Vorschlag (Regel 5).
 5. Am Ende: erledigte Zeile hier streichen, Commit.
+
+## Nachtrag 0.6.80 (19.12.2026): Karte und Automatik
+
+Vom Spieler gemeldet und umgesetzt: (1) Bahnstücke um den Körper, den das Schiff gerade umkreist (und um dessen Monde), werden relativ zu dessen **jetziger** Lage gezeichnet, nicht mehr dort, wo der Planet beim Manöver sein wird; (2) Beschriftungen zitterten, weil die Kameramatrix erst nach dem Projizieren aktualisiert wurde (`updateMatrixWorld` vorher); (3) auf- und absteigender Knoten (AN grün, DN rot, Bezugsebene y = 0); (4) Pfeile für Schiff und Ziel bei der nächsten Annäherung; (5) Manövergriffe lassen sich auch zurückschieben (wirkt ein Viertel so stark gegen die Richtung); (6) zehn Knöpfe neben der Navball: Stabilisieren, Prograde, Retrograde, Normal, Antinormal, Radial aus/ein, Ziel, Gegen das Ziel, Manöver. **Nicht im Spiel geprüft:** das Verhalten der Bahn nach einem Manöver (1), das Zittern (2), die Pfeile und Knoten (3, 4) und das Ausrichten im Flug; geprüft sind nur Typen, Tests und ein Rauchtest (`scripts/karte.mjs`: Knöpfe da, Prograde schaltet, keine Konsolenfehler). Die Ebene für AN/DN ist die Systemebene, nicht die Äquatorebene des Planeten. `npm run messung` für 0.6.80 nicht gelaufen.
