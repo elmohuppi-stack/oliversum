@@ -63,7 +63,7 @@ graph TD
   F1[G = 100×]:::set --> F2[Grünhafen R 63,5 km vorerst, g 9,81]:::set
   F1 --> F4[Anomalie: Leuchtkörper 2,96 Erdmassen, Lauf 7 km/s, Jahr 25 d]:::stretch
   F2 --> F4
-  F4 --> F6[keine Korona: Licht < 145 nm ≲ 4·10⁻⁴ W/m²]:::set
+  F4 --> F6[keine Korona: Licht < 145 nm ≲ 5·10⁻⁴ W/m²]:::set
   F4 --> F7[Bahnen: normal verteilt, Monde um Grünhafen, Riesen als Probe]:::set
   F4 --> P2[eigene Drehung, Tag 4–6 h]:::set
   P2 --> Z1[Echtzeit mit Zeitraffer]:::set
@@ -125,7 +125,7 @@ E = Enge, R = Reichweite, P = E × R. Stufe nach 1.2. „zu prüfen“ heißt: h
 | F3 | c = 3·10⁸ m/s (echt) | 1 | 5 | 5 | D | – | Funk, Sternwind | Frage 55 |
 | F4 | **Anomalie: Leuchtkörper**, 2,96 Erdmassen, sonnenartig (~5 500 K), R ~15 700 km, ~0,75° am Himmel; **7 km/s, Jahr 25 d** (Bahn 2,41·10⁹ m) | – | 5 | – | D (Anomalie) | F1, G0 | F5, F6, F7, P2, alle Temperaturen | Spieler 11.12.2026 (Anomalie); blind 5.21 |
 | F5 | Energie des Leuchtkörpers: ~0,3 % seiner Ruheenergie je Mrd a | 1 | 3 | 3 | D / bewusst offen | F4 | – | eigene Rechnung 11.12.2026; Forschungsziel |
-| F6 | **XUV und Wind**: Der Leuchtkörper hat keine Korona – Licht unter ~145 nm (XUV und fernes UV bis 145 nm) am Planeten ≲ 4·10⁻⁴ W/m², kaum Wind, keine aktive Phase | 4 | 5 | 20 | D (Teil von F4; folgt seit 19. Dezember 2026 aus dem Spektrum) | F4 | L1, L4, F10, B4 | Spieler 11.12.; Spektrum 4 500 K bestätigt 19.12.2026 |
+| F6 | **XUV und Wind**: Der Leuchtkörper hat keine Korona – Licht unter ~145 nm (XUV und fernes UV bis 145 nm) am Planeten ≲ 5·10⁻⁴ W/m² (angehoben 19.12.2026 von 4·10⁻⁴, folgt aus Planck 4 500 K), kaum Wind, keine aktive Phase | 4 | 5 | 20 | D (Teil von F4; folgt seit 19. Dezember 2026 aus dem Spektrum) | F4 | L1, L4, F10, B4 | Spieler 11.12.; Spektrum 4 500 K bestätigt 19.12.2026 |
 | F7 | **System**: Glutstein 0,4 a₀ · heiße Schwester 0,7 a₀ (Probe, **Xenon-Schweif**) · Grünhafen 1 a₀ mit zwei Monden · **kalte Schwester 1,9 a₀ (trocken)** · Gürtel 2,6 a₀ · erster Riese 4,4 a₀ · zweiter Riese 8,5 a₀ (Probe) | 5 | 5 | 25 | **B** (Riesen: Probeeinstellung, 13. Dezember 2026; offen: kleiner Mond) | F1, F4, G0 | Ziele, Ringe, Code | Spieler 11.12.; blind 5.21; Riesen Probe 13.12.; Schwestern 19.12. (Frage 88) |
 | F8 | Alter: Planet ~1 Mrd a, Galaxis alt (Panspermie); **alte Kruste ~800 Mio a muss erhalten sein** | 2 | 4 | 8 | D | – | A1, P3, L9 | Spieler 11.12.2026 |
 | F9 | Hauptgas: **Xenon** (echt stabil, aus dem r-Prozess-Gipfel, milderes Wetter, friert erst unter 219 K); **entschieden 11. Dezember 2026**, Radon bleibt formal Alternative | 5 | 5 | 25 | D | U3 | alles an der Luft, Code | 5.13 blind; Spielentscheidung 11.12.2026 |
@@ -1107,7 +1107,7 @@ Wärmeleitung nach unten trägt nur 0,2–3 mW/m² (Heizung 0,6–36 mW/m²). Gl
 
 1. **Spielrahmen (G0):** kleine, selbst gebaute Raketen sollen weit kommen, 2–3 km/s (am 12. Dezember 2026 auf 3–4, spät 4–5 km/s angehoben, s. G0), keine riesigen Raketen. Eigene Rechnung dazu (Hohmann bei 45 km/s Bahngeschwindigkeit um den Stern): Nachbarbahnen 5 / 7 / 10 / 20 % auseinander kosten 1,1 / 1,5 / 2,1 / 3,9 km/s (Abflug + Ankunft), Startfenster alle 14 / 10 / 7,5 / 4 Grünhafen-Jahre (ein Jahr 3–7 d, also alle 1–3 Monate), Flug ~0,5 Jahre (1,5–4 d). Vom Boden bis „unterwegs“ bei 7 %: 0,9 km/s (12,7 km), 1,35 km/s (63,5 km), 1,75 km/s (127 km). **Der Hebel für das Δv ist der Bau des Systems, nicht die Größe der Heimat.**
 2. **Größe (F2): 63,5 km, vorerst.** Fest wird sie, wenn der Rest passt.
-3. **Luft (F6, L1): Dehnung „schwache Korona“** statt Ringmond, Wasserregen oder kurzlebiger Luft. Gewählt ist XUV alt ≲ 4·10⁻⁴ W/m² (korrigiert: vorher 5·10⁻⁴, über der Grenze 4,3·10⁻⁴ der Wärmeleitung nach 5.19-Prüfung), ~10× unter dem ruhigsten echten alten Stern, weil dort schon die Wärmeleitung reiner Xenonluft die Oberschicht kühl hält. Damit braucht die Oberschicht kein CO₂ mehr, und der Ionenabtrag fällt unter das Budget.
+3. **Luft (F6, L1): Dehnung „schwache Korona“** statt Ringmond, Wasserregen oder kurzlebiger Luft. Gewählt ist XUV ≲ 5·10⁻⁴ W/m² (seit 19.12.2026; vorher 4·10⁻⁴, Bezug bis zur Heizungsneurechnung) (korrigiert: vorher 5·10⁻⁴, über der Grenze 4,3·10⁻⁴ der Wärmeleitung nach 5.19-Prüfung), ~10× unter dem ruhigsten echten alten Stern, weil dort schon die Wärmeleitung reiner Xenonluft die Oberschicht kühl hält. Damit braucht die Oberschicht kein CO₂ mehr, und der Ionenabtrag fällt unter das Budget.
 4. **Drehung (P2): 3:2**, Sonnentag 7–12 d; Zeit läuft echt mit Zeitraffer (Z1).
 5. **Feuer (T1): keines an offener Luft.** Mehr O₂ wurde verworfen (Wasserhaushalt).
 
@@ -1475,6 +1475,7 @@ Neue Befunde landen **nur hier**, eine Zeile je Befund: Datum · Befund · Enge 
 | 19.12.2026 | Rekuperatoröfen und das Ausfrieren von Xenon bei ~220 K (O₂ bleibt gasförmig, Luft reicher an O₂) als Wege zu hoher Temperatur ohne Feuer; passt zu Frage 69 (Durchsicht 8, Kleinigkeiten) | 2 | 2 | T1 |
 | 19.12.2026 | Fragen 78, 80, 81 (Nachtrag 6, Rang 11): Einfangfläche des XUV-Eintrags (5.18, 150× oder 600×), Spalte „Ab Ballon gesamt“ (5.21), Pfeil F2 → F4 in der Karte: jeweils nachrechnen, dann blind prüfen | 3 | 2 | F7, G1, F2 |
 | 19.12.2026 | Methode (Nachtrag 7 H): **Liste der Fenster** einführen. Jeder gesetzte Wert mit Unter- und Obergrenze und dem Knoten, der die Grenze liefert; die engsten Stellen liegen zwischen gesetzten Werten (O₂ zwischen B7, T1, L9, A1; Meerestiefe zwischen P2, M1, L4, A1). Vorschlag, noch nicht entschieden | 3 | 4 | Pflege, alle |
+| 19.12.2026 | **F6 auf 5·10⁻⁴ W/m² angehoben** (Spieler; Planck 4 500 K ergibt 5,0·10⁻⁴). Escape-Verlust neu gerechnet: +4 % (`kohlenstoff-B`). **Offen:** die Heizungsgrenzen (`HEAT_TOLERANCE`, `heizung-A/scan*.py`) laufen noch mit 4·10⁻⁴ und sind neu zu rechnen | 4 | 5 | F6, L1, A1 |
 | 19.12.2026 | **F6 gegen Option A geprüft** (`pruefung/r3/f6-pruefung`): Planck 4 500 K liefert unter 145 nm am Planeten **5,0·10⁻⁴ W/m²**, F6 erlaubt 4·10⁻⁴ (+25 %). Die Zahl 1,2·10⁻⁴ aus ROADMAP 0.1 und `escape_A.py` lässt sich aus keiner Bande reproduzieren. Die Weltkarte nennt 8,6·10⁻³ für 5 500 K, die Funktion 3,5·10⁻² (Faktor 4, ungeklärt). Entscheidung F6 neu nötig (Spieler) | 4 | 5 | F6, L1, 0.1, escape_A |
 | 13.12.2026 | Atomarer O: Xenon-Abschirmung (σ_Xe unbekannt, 10⁻²³…10⁻²² m²) lässt O bei 10¹⁹ m⁻³ auf ~0,04 % und bei 6·10¹⁹ auf ~0 fallen; `atomicOxygen` = 2·x(O₂) gilt nur ohne Abschirmung | 4 | 5 | L1, O (L0) |
 | 13.12.2026 | Blindprüfung A, Lauf 3 (`pruefung/r3/blind-A/lauf3`, Setzung W neu gefasst): Heizungsobergrenze im Faktor 2–10 mit Lauf 2 und `HEAT_TOLERANCE` verträglich. **Setzung W nennt keinen Anteil**, der die Oberschicht erreicht; ohne Zahl bleibt Frage 4 offen. Die Wellenheizung schwankt zwischen Lauf 2, Lauf 3 und Weltblatt um 10² bis 10³ | 4 | 5 | W (Zahl fehlt), `tideWaveFlux`, L1 |

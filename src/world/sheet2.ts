@@ -331,7 +331,7 @@ export function planetBandFlux(nm1: number, nm2: number, T = T_STAR) {
 /**
  * Greatest extra heating of the upper layer (global mean, after efficiency) that keeps the exobase ≤ 270 K and the air
  * bound, W/m², by the density n (m⁻³) where it is deposited. 5.19 thermosphere model with an added Gaussian heating
- * (pruefung/r3/heizung-A, scanA2/scanA3). Basis: XUV 4·10⁻⁴ W/m² (F6), O₂ 1 %, 1 % atomic O. `inf` = no limit up to 0.3 W/m².
+ * (pruefung/r3/heizung-A, scanA2/scanA3). Basis: XUV 4·10⁻⁴ W/m² (F6 alt). **F6 ist seit 19.12.2026 5·10⁻⁴; diese Tabelle ist noch nicht neu gerechnet.**  O₂ 1 %, 1 % atomic O. `inf` = no limit up to 0.3 W/m².
  * Rows: CO₂ 0.1 %, 0.3 %. Columns: n = 10¹⁶, 10¹⁷, 10¹⁸, 10¹⁹, 6·10¹⁹.
  */
 export const HEAT_TOLERANCE = {
