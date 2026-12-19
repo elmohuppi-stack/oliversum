@@ -7,7 +7,8 @@ import { buildFalke } from '../ship/falke-model';
 import { FALKE, HYPERFALKE } from '../ship/spec';
 import { airDensity, airPressure } from '../physics/gravity';
 import { airFactorSea, airTemperature, seaDensity, soundSpeed, weatherHeights } from '../physics/sound';
-import { air, gameAir, SET, xenonCondensationMoist } from '../world/sheet2';
+import { windAt } from '../physics/wind';
+import { air, gameAir, SET, thermalWind, xenonCondensationMoist } from '../world/sheet2';
 import { standardSystem } from './standard';
 
 describe('Newtons Luft gegen das Weltblatt', () => {
@@ -79,5 +80,25 @@ describe('Newtons Luft gegen das Weltblatt', () => {
     const sheet = xenonCondensationMoist(293).km * 1000;
     expect(weatherHeights(home).deck / sheet).toBeGreaterThan(0.9);
     expect(weatherHeights(home).deck / sheet).toBeLessThan(1.1);
+  });
+
+  it('Wind aus dem Thermischen-Wind-Gleichgewicht: etwa 14 m/s im Strahlstrom, stärkster Wind in etwa 3,8 km, nirgends über 30 m/s', () => {
+    expect(thermalWind()).toBeGreaterThan(12);
+    expect(thermalWind()).toBeLessThan(17);
+    expect(a.wind).toBe(Math.round(thermalWind()));
+    expect(a.jetHeight).toBeCloseTo(2 * a.scaleHeight, 3);
+    const at = (alt: number, lat: number, lon: number, t: number) => {
+      const r = home.radius + (home.seaLevel ?? 0) + alt;
+      return windAt(home, new Vector3(Math.cos(lat) * Math.cos(lon), Math.sin(lat), Math.cos(lat) * Math.sin(lon)).multiplyScalar(r), t).length();
+    };
+    let max = 0, atJet = 0, atGround = 0, n = 0;
+    for (let lat = -1.3; lat <= 1.3; lat += 0.1) for (let lon = 0; lon < 6.2; lon += 0.7) for (let t = 0; t < 600; t += 150) {
+      max = Math.max(max, at(a.jetHeight!, lat, lon, t), at(500, lat, lon, t));
+      atJet += at(a.jetHeight!, lat, lon, t); atGround += at(30, lat, lon, t); n++;
+    }
+    expect(max).toBeLessThan(30);
+    expect(atJet / n).toBeGreaterThan(atGround / n);
+    expect(max).toBeGreaterThan(8);
+    expect(at(a.top + 100, 0.3, 1, 0)).toBe(0);
   });
 });

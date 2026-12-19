@@ -22,7 +22,7 @@ import { coast } from './orbit/warp';
 import { burnLeft, plan, type ManeuverNode, type Plan } from './orbit/maneuver';
 import { bodyTarget, craftTarget, stationTarget, type Target } from './orbit/target';
 import { airDensity } from './physics/gravity';
-import { airTemperature, machOf, SOUND_GROUND, soundSpeed } from './physics/sound';
+import { airTemperature, machOf, seaDensity, SOUND_GROUND, soundSpeed } from './physics/sound';
 import { groundRadius, seaRadius, surfaceRadius } from './physics/ground';
 import { carry, northOf, surfaceVel, toBody, toFixed, turning } from './physics/spin';
 import { FIRST_CREW, FIRST_PILOT, kindOf, loadStore, makeSave, parseSave, restoreShip, restoreWalker, writeStore, type SaveGame, type SavedCrew } from './save';
@@ -1773,11 +1773,11 @@ async function start() {
     }
     return spawnOnPad(p, spec);
   };
-  /** where each vehicle may start (11.12.2026): the Falke on the pad or the runway, the car on the parking lot,
+  /** where each vehicle may start (11.12.2026): the Falke on the runway (the default for aircraft, 19.12.2026) or the pad, the car on the parking lot,
    *  the balloon on its field, the early plane on the runway; without those sites the pad */
   const sitesOf = (kind: VehicleKind): Site[] => {
     const p = home.body.def;
-    const want: Site[] = isFalkeClass(kind) ? ['pad', 'runway'] : kind === 'auto' ? ['parking', 'runway'] : kind === 'ballon' ? ['balloon'] : ['runway'];
+    const want: Site[] = isFalkeClass(kind) ? ['runway', 'pad'] : kind === 'auto' ? ['parking', 'runway'] : kind === 'ballon' ? ['balloon'] : ['runway'];
     const ok = want.filter((x) => (x === 'runway' ? !!p.runway : x === 'parking' || x === 'balloon' ? !!p.fields : true));
     return ok.length ? ok : ['pad'];
   };
@@ -2001,7 +2001,7 @@ async function start() {
   const boomAt = new Vector3(), listenPos = new Vector3();
   /** noise of other craft, rebuilt every frame (13.11) */
   const remoteVoices: { gain: number; muffle: number; pan: number }[] = [];
-  const camRight = new Vector3(), remoteDir = new Vector3(), windTmp = new Vector3();
+  const camRight = new Vector3(), remoteDir = new Vector3(), windTmp = new Vector3(), windNose = new Vector3();
   const targetInfo: TargetInfo = { name: '', rel: new Vector3(), dist: 0, closing: 0, side: 0, relVel: new Vector3(), approach: '' };
   const navVel = new Vector3();
   const overGround = new Vector3(), northV = new Vector3();
@@ -2457,6 +2457,16 @@ async function start() {
     const stall = ship.stalled && air > 0.05 && ship.mode === 'flight' && !ship.touching && surfaceVel(planet, ship.pos, ship.vel, overGround).length() > 15;
     // the wind the ship feels (13.11): the speed over the ground is vel, the speed through the air airVel
     const windSpeed = windTmp.copy(ship.vel).sub(ship.airVel).length();
+    // where it blows from, seen from the nose (headwind, from the side), and how thick the air is and how hard it presses
+    let windText = '';
+    if (!astro && windSpeed > 0.5) {
+      const fwd = windNose.set(0, 0, 1).applyQuaternion(ship.rot);
+      const head = -windTmp.dot(fwd), side = windTmp.clone().addScaledVector(fwd, -windTmp.dot(fwd)).length();
+      windText = `Wind ${windSpeed.toFixed(0)} m/s · ${head >= 0 ? 'Gegenwind' : 'Rückenwind'} ${Math.abs(head).toFixed(0)} · seitlich ${side.toFixed(0)}`;
+    }
+    const rhoKg = planet.atmosphere?.p0 ? seaDensity(planet) * airDensity(planet, ship.pos.length() - planet.radius - (planet.seaLevel ?? 0)) : 0;
+    const qPa = 0.5 * rhoKg * ship.airVel.lengthSq();
+    const airText = !astro && rhoKg > 0.05 ? `Luft ${rhoKg < 10 ? rhoKg.toFixed(1) : rhoKg.toFixed(0)} kg/m³${qPa > 200 ? ` · Staudruck ${(qPa / 1000).toFixed(1)} kPa` : ''}` : '';
     // the temperature of the air the ship is in (9.12.2026, plan 13.12)
     const shipAlt = ship.pos.length() - planet.radius - (planet.seaLevel ?? 0);
     const airT = planet.atmosphere && shipAlt <= planet.atmosphere.top ? airTemperature(planet, Math.max(0, shipAlt), (Math.asin(Math.max(-1, Math.min(1, ship.pos.clone().normalize().y))) * 180) / Math.PI) : null;
@@ -2467,7 +2477,8 @@ async function start() {
       hold ? 'Kurs halten' : '',
       warp ? `Zeitraffer ${WARP[warp]}×` : phys > 1 ? `Zeitraffer ${phys}× · Physik` : '',
       stall ? 'Strömungsabriss' : '',
-      !astro && windSpeed > 0.5 ? `Wind ${windSpeed.toFixed(0)} m/s` : '',
+      windText,
+      airText,
       !astro && airT !== null ? `${(airT - 273.15).toFixed(0)} °C` : '',
       aligning ? 'Ausrichten aufs Manöver' : '',
       nodeMsg,

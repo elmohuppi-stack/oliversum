@@ -76,7 +76,7 @@ export function windAt(p: PlanetDef, pos: Vector3, time: number, out = new Vecto
   const lat = Math.asin(sinLat);
   // alternating jets, wandering a little so no band is a perfect ring
   const band = 0.15 + 0.85 * Math.cos(BANDS * 2 * lat + 0.3 * f.a(up.x * 1.7, up.y * 1.7, up.z * 1.7));
-  const speed = a.wind * heightFactor(alt, a.top) * (1 + 0.3 * f.g(time * 0.05, alt * 0.0015, 2.1));
+  const speed = a.wind * heightFactor(alt, a.jetHeight ? a.jetHeight / JET : a.top) * (1 + 0.3 * f.g(time * 0.05, alt * 0.0015, 2.1));
   const drift = 0.14 * f.a(up.z * 2.3 + time * 0.01, up.x * 2.3, up.y * 2.3);
   return out.copy(zonal).multiplyScalar(band * speed).addScaledVector(mer, drift * speed);
 }

@@ -61,6 +61,8 @@ export interface Atmosphere {
   humidity?: number;
   /** wind at the ground, m/s (8.12.2026, plan 13.11); missing or 0: the air stands still */
   wind?: number;
+  /** height of the jet stream's core, m; missing: 45 % of `top` (the thin Grünhafen air of the old worlds) */
+  jetHeight?: number;
   /** temperature at the ground, K (8.12.2026, plan 13.12); missing: 288 K */
   ground?: number;
   /** sky seen from the ground: zenith, horizon, haze */

@@ -52,8 +52,10 @@ describe('Welt 2 im Spiel gegen das Weltblatt', () => {
     for (const id of ['kiesel', 'mond2', 'mond3']) expect(get(id).def.soi).toBeLessThan(home.soi);
   });
 
-  it('der dritte Mond ist verborgen, bis man ihm nahe war', () => {
-    expect(get('mond3').def.hidden).toBe(true);
-    expect(sys.unseen.has(get('mond3'))).toBe(true);
+  it('Schönheit und Krümel heißen so, und Krümel ist sichtbar (man soll ihn besuchen können)', () => {
+    expect(get('mond2').def.name).toBe('Schönheit');
+    expect(get('mond3').def.name).toBe('Krümel');
+    expect(get('mond3').def.hidden).toBeFalsy();
+    expect(sys.unseen.has(get('mond3'))).toBe(false);
   });
 });

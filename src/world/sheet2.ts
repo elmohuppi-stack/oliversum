@@ -191,6 +191,18 @@ export function gameAir(T = 293) {
   };
 }
 
+/**
+ * Wind der Luft aus dem Thermischen-Wind-Gleichgewicht (19.12.2026): u = R_spez · ΔT · Δln p / (2 Ω L) mit
+ * L = Planetenradius (die Bänder reichen von Pol zu Pol), Δln p = 2 (der Strahlstrom liegt zwei Skalenhöhen hoch),
+ * Ω aus dem mittleren Tag (5 h). Der Temperaturunterschied zwischen Äquator und Pol ist eine ANNAHME: 5 K – die
+ * dichte, schwere Luft gleicht ihn in langer Zeit aus. Das ergibt etwa 14 m/s im Strahlstrom, Mach 0,08.
+ */
+export function thermalWind(dT = 5) {
+  const M = SET.xe * SET.Mxe + SET.o2 * SET.Mo2;
+  const omega = (2 * Math.PI) / (((SET.dayH[0] + SET.dayH[1]) / 2) * 3600);
+  return ((R_GAS / M) * dT * 2) / (2 * omega * SET.R);
+}
+
 /** O2 inventory of the air: the column of O2 in a well-mixed air of mean molar mass */
 export function o2Inventory(o2 = SET.o2) {
   const { p0, g } = SET;

@@ -147,6 +147,7 @@ export function buildBody(b: BodyData, k: number, sunDir: Dir = toStarFrom(b.orb
     ...b.atmosphere, scaleHeight: b.atmosphere.scaleHeight * k, top: b.atmosphere.top * k,
     deck: b.atmosphere.deck === undefined ? undefined : b.atmosphere.deck * k,
     deckLow: b.atmosphere.deckLow === undefined ? undefined : b.atmosphere.deckLow * k,
+    jetHeight: b.atmosphere.jetHeight === undefined ? undefined : b.atmosphere.jetHeight * k,
   };
   return {
     id: b.id,

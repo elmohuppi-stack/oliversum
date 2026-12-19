@@ -69,6 +69,7 @@ const fmtHours = (h: number) => {
 
 export class Center {
   private site: Site = 'pad';
+  private siteFor: VehicleKind | null = null;
   private kind: VehicleKind = 'falke';
   /** the crew chosen for the next ship (names at the base) */
   private crew: string[] = [];
@@ -109,7 +110,9 @@ export class Center {
     if (!this.chosenOnce && !this.crew.length && base.length) this.crew = [base[0]];
     const vehicle = api.vehicles.find((v) => v.kind === this.kind) ?? api.vehicles[0];
     this.kind = vehicle.kind;
-    if (!vehicle.sites.includes(this.site)) this.site = vehicle.sites[0];
+    // a vehicle starts on its first site (for aircraft the runway) until the player chooses another
+    if (this.siteFor !== vehicle.kind || !vehicle.sites.includes(this.site)) this.site = vehicle.sites[0];
+    this.siteFor = vehicle.kind;
     const seats = vehicle.seats;
     this.crew = this.crew.slice(0, seats);
     const busy = api.busy();

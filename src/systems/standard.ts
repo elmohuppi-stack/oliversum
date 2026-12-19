@@ -1,7 +1,7 @@
 // The "Standard" system: the sun, four planets and the moon Kiesel, written as data (see data.ts) and built like any
 // other system. The six planet sizes are the same system at six scales.
 import type { PlanetDef } from '../world/types';
-import { gameAir, MOONS, moon, SET } from '../world/sheet2';
+import { gameAir, MOONS, moon, SET, thermalWind } from '../world/sheet2';
 import { weatherHeights } from '../physics/sound';
 import { rng, type Dir } from '../world/noise';
 import { cloneSystem, type BodyData, type SystemData } from './data';
@@ -299,6 +299,9 @@ function applyWorld2(d: SystemData) {
   Object.assign(a, { p0: air.p0, molecule: air.molecule, cpR: air.cpR, ground: air.ground, radon: air.share, gas: 'xenon' as const });
   a.design = 34; // the wings are tuned for 34 kg/m³: level flight at ~80 m/s at the sea (Roadmap 2.4)
   a.scaleHeight = air.H / k;
+  // the wind from the thermal-wind balance (sheet2.ts), the jet two scale heights up
+  a.wind = Math.round(thermalWind());
+  a.jetHeight = 2 * a.scaleHeight;
   a.top = (10 * air.H) / k;
   a.deck = undefined;
   const wh = weatherHeights({ g: SET.g, radius: SET.R, atmosphere: { ...a, scaleHeight: air.H, top: 10 * air.H, deck: undefined, deckLow: a.deckLow === undefined ? undefined : a.deckLow * k } } as unknown as PlanetDef);
@@ -319,10 +322,10 @@ function applyWorld2(d: SystemData) {
   // Kiesel: smaller, 500 km, runs with Grünhafen's backwards turn (i = π, as before), now with a landing station and tank
   set('kiesel', 'kiesel', { station: true, orbit: { a: MOONS.kiesel.a / k, phase: 2 * Math.PI - 1.2, i: Math.PI } });
   // the second, larger moon (name open): the later destination of the exploration; with the spin, like Kiesel
-  set('mond2', 'gross', { name: 'Zweiter Mond', kind: 'Mond', type: 'krater', seed: 51, orbit: { a: MOONS.gross.a / k, phase: 4.1, i: Math.PI } });
-  // the third, tiny moon (an idea, hidden on the map until one has come near): far out, eccentric, retrograde
+  set('mond2', 'gross', { name: 'Schönheit', kind: 'Mond', type: 'krater', seed: 51, orbit: { a: MOONS.gross.a / k, phase: 4.1, i: Math.PI } });
+  // the third, tiny moon, Krümel (visible since 19.12.2026, so that it can be visited): far out, eccentric, retrograde
   set('mond3', 'klein', {
-    name: 'Dritter Mond', kind: 'Kleinstmond', type: 'brocken', seed: 52, hidden: true,
+    name: 'Krümel', kind: 'Kleinstmond', type: 'brocken', seed: 52,
     orbit: { a: MOONS.klein.a / k, e: MOONS.klein.e, i: (MOONS.klein.incDeg * Math.PI) / 180, node: 0.9, peri: 2.2, phase: 1.3 },
   });
 }

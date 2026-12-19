@@ -25,5 +25,5 @@ try {
   await page.screenshot({ path: `${out}/1-navball.png` });
   await page.keyboard.press('m'); await page.waitForTimeout(3000);
   await page.screenshot({ path: `${out}/2-karte.png` });
-  console.log(JSON.stringify({ nBtn, on }), 'Fehler:', JSON.stringify(errors.slice(0, 5)));
+  const status = await page.evaluate(() => document.querySelector("#status, .status, #hudStatus")?.textContent ?? document.body.innerText.match(/Luft [^\n]*/)?.[0] ?? ""); console.log(JSON.stringify({ nBtn, on, status }), 'Fehler:', JSON.stringify(errors.slice(0, 5)));
 } finally { await browser.close(); server.httpServer.close(); }
