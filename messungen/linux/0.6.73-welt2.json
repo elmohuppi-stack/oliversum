@@ -94,5 +94,6 @@
     "kacheln_fehlend_danach_max": 339,
     "fertig_nach_s": 9.2
   },
-  "fehler": []
+  "fehler": [],
+  "hinweis": "Zurückgenommener Versuch (finestLevel 11 statt 12). Die Zählung der Kacheln zeigt, dass Stufe 12 in diesem Flug nie erreicht wird; der Unterschied zu 0.6.72-welt2 ist nicht durch den Code erklärt, wahrscheinlich Rauschen. Nicht als Fortschritt lesen."
 }

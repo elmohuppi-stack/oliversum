@@ -17,15 +17,11 @@ import type { PlanetDef } from './types';
 /** with workers: how many chunks one terrain may have asked for and not yet got */
 const MAX_ASKED = 12;
 /**
- * The finest level of a planet: about 1 m between vertices (the log2 rounded), but never finer than one level
- * below 1.55 m. The big planet of the new world (R 63.5 km) would otherwise round up to 0.77 m, about 1.6 times
- * as many chunks over a horizon three times as far (measured 19.12.2026, roadmap slice 1); every planet up to
- * R 26 km keeps its level.
+ * The finest level of a planet: about 1 m between vertices (the log2 rounded; level 7 on the big Grünhafen). A cap that
+ * stopped at ~1.5 m on the 63.5 km planet (0.6.73) was taken back in 0.6.74: counting the chunks showed that at 120 m
+ * above the ground the finest level is never reached, so the cap changed nothing there but the look near the ground.
  */
-export const finestLevel = (radius: number) => {
-  const cells = (radius * Math.PI) / 2 / N;
-  return Math.max(2, Math.min(Math.round(Math.log2(cells)), Math.ceil(Math.log2(cells / 1.55))));
-};
+export const finestLevel = (radius: number) => Math.max(2, Math.round(Math.log2((radius * Math.PI) / 2 / N)));
 
 /** a chunk splits when the camera is closer than SPLIT × its edge length, and merges again beyond MERGE × */
 const SPLIT = 2.0;
