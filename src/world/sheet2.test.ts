@@ -98,6 +98,19 @@ describe('sheet2: xenon as a real gas (NIST, Roadmap 2.1)', () => {
       within(row.cp / 20.786, 1.12, 1.22);
     }
   });
+  it('the virial fit Z(T, p) reproduces the NIST density within 1 % at 200–320 K and 1–10 bar', () => {
+    for (const [T, pb, rho] of S.NIST_XE_POINTS) {
+      const model = (pb * 1e5 * S.SET.Mxe) / (S.R_GAS * T * S.xenonZ(T, pb * 1e5));
+      expect(Math.abs(model / rho - 1), `${T} K, ${pb} bar`).toBeLessThan(0.01);
+    }
+  });
+  it('the fit of the speed of sound is within 0.7 % at 200–320 K and 1–10 bar (it is 2–5 % off the ideal gas in the cold)', () => {
+    for (const [T, pb, , c] of S.NIST_XE_POINTS) {
+      const ideal = Math.sqrt((S.SET.gammaXe * S.R_GAS * T) / S.SET.Mxe);
+      const model = ideal * (1 - S.xenonSoundDev(T, pb * 1e5));
+      expect(Math.abs(model / c - 1), `${T} K, ${pb} bar`).toBeLessThan(0.007);
+    }
+  });
   it('between the points it is smooth and stays within the table', () => {
     within(S.xenonReal(299).rho, 54.52, 57.16);
     within(S.xenonReal(312).rho, 51.585, 54.522);

@@ -73,7 +73,7 @@ const xenonDew = (pXe: number) => {
 
 /** the profile of a body's air: temperature every STEP metres over sea level, from its own ground temperature */
 const STEP = 5;
-interface Profile { T: Float32Array; cloudBase: number; frost: number; deck: number }
+interface Profile { T: Float32Array; /** pressure Pa and density kg/m³ along the height (hydrostatic, with the real gas where the body has one) */ P: Float32Array; D: Float32Array; cloudBase: number; frost: number; deck: number }
 const cache = new WeakMap<PlanetDef, Map<number, Profile>>();
 
 /**
@@ -91,7 +91,10 @@ function profile(p: PlanetDef, Ts: number): Profile {
   const dew = xenon ? xenonDew : radonDew;
   const M = molecule * 1e-3, cp = cpR * R_GAS;
   const n = Math.ceil(a.top / STEP) + 2;
-  const T = new Float32Array(n);
+  const T = new Float32Array(n), P = new Float32Array(n), D = new Float32Array(n);
+  // compressibility of a real gas (xenon): Z = 1 + B(T)·p/(R·T); 1 for the ideal gas of the old worlds
+  const rg = a.real;
+  const zOf = (Tk: number, pk: number) => (rg ? 1 + (rg.b * (rg.t0 / Tk) ** rg.n * pk) / (R_GAS * Tk) : 1);
   let t = Ts, pr = a.p0 ?? 0;
   let w = pr > 0 ? (humidity * waterSat(Ts)) / pr : 0; // mole fraction of water vapour
   // radon only condenses if the ground itself is warmer than its dew point (on Dämmer, dust, nothing happens)
@@ -100,13 +103,16 @@ function profile(p: PlanetDef, Ts: number): Profile {
   for (let i = 0; i < n; i++) {
     const z = i * STEP;
     T[i] = Math.max(T_LID, t);
+    const zf = zOf(Math.max(t, T_LID), pr);
+    P[i] = pr;
+    D[i] = (pr * M) / (zf * R_GAS * Math.max(t, T_LID));
     const g = p.g * (p.radius / (p.radius + z)) ** 2;
     let dTdz = (-g * M) / cp;
     if (radonCan && pr > 0 && t <= dew(radon * pr)) {
       // on the radon deck and above: the temperature is the dew point of the radon at this pressure
       if (deck === Infinity) deck = z;
-      const tNext = dew(radon * pr * Math.exp((-M * g * STEP) / (R_GAS * Math.max(t, T_LID))));
-      pr *= Math.exp((-M * g * STEP) / (R_GAS * Math.max(t, T_LID)));
+      const tNext = dew(radon * pr * Math.exp((-M * g * STEP) / (R_GAS * Math.max(t, T_LID) * zf)));
+      pr *= Math.exp((-M * g * STEP) / (R_GAS * Math.max(t, T_LID) * zf));
       t = tNext;
       if (t < 273.15 && frost === Infinity) frost = z;
       continue;
@@ -119,10 +125,10 @@ function profile(p: PlanetDef, Ts: number): Profile {
       dTdz = (-g * M * (1 + (L * w) / (R_GAS * t))) / (cp + (L * L * w) / (R_GAS * t * t));
     }
     if (t < 273.15 && frost === Infinity) frost = z;
-    pr *= Math.exp((-M * g * STEP) / (R_GAS * Math.max(t, T_LID)));
+    pr *= Math.exp((-M * g * STEP) / (R_GAS * Math.max(t, T_LID) * zf));
     t = Math.max(T_LID, t + dTdz * STEP);
   }
-  const out = { T, cloudBase, frost, deck };
+  const out = { T, P, D, cloudBase, frost, deck };
   byT.set(key, out);
   return out;
 }
@@ -148,6 +154,26 @@ export function airTemperature(p: PlanetDef, altitude: number, latDeg = 45): num
   return T[i] + (T[i + 1] - T[i]) * (x - i);
 }
 
+/** a value of a profile array at a height over sea level (linear between the steps; the last one above) */
+const along = (arr: Float32Array, altitude: number) => {
+  const x = Math.max(0, altitude) / STEP, i = Math.floor(x);
+  return i >= arr.length - 1 ? arr[arr.length - 1] : arr[i] + (arr[i + 1] - arr[i]) * (x - i);
+};
+/** a body whose air is a real gas: pressure and density follow the temperature profile, not exp(−h/H) */
+export const isRealAir = (p: PlanetDef) => !!p.atmosphere?.real && !!p.atmosphere.p0;
+/** the pressure of a real-gas air at a height, Pa (0 above the air) */
+export function realPressure(p: PlanetDef, altitude: number): number {
+  const a = p.atmosphere!;
+  if (altitude > a.top) return 0;
+  return along(profile(p, groundTemperature(p)).P, altitude);
+}
+/** the density of a real-gas air at a height, kg/m³ (0 above the air) */
+export function realDensity(p: PlanetDef, altitude: number): number {
+  const a = p.atmosphere!;
+  if (altitude > a.top) return 0;
+  return along(profile(p, groundTemperature(p)).D, altitude);
+}
+
 /** the speed of sound at the ground of a body (its mean temperature), m/s: 144 on Grünhafen */
 export const soundAtGround = (p: PlanetDef) => {
   const { molecule } = gasOf(p);
@@ -163,7 +189,12 @@ export function soundSpeed(p: PlanetDef, altitude: number, latDeg = 45): number 
   const { molecule } = gasOf(p);
   const ideal = Math.sqrt((gammaOf(p) * K_B * airTemperature(p, altitude, latDeg)) / (molecule * U));
   // the real gas: the deviation fades with the pressure
-  return a.soundDev ? ideal * (1 - a.soundDev * Math.exp(-Math.max(0, altitude) / a.scaleHeight)) : ideal;
+  // the real gas: the deviation grows with the pressure and the cold (fits of the NIST isotherms)
+  if (a.real && a.p0) {
+    const T = airTemperature(p, altitude, latDeg);
+    return ideal * (1 - a.real.d * (a.real.t0 / T) ** a.real.m * (realPressure(p, altitude) / 1e5));
+  }
+  return ideal;
 }
 
 /** the Mach number of a speed in that air; 0 where there is no air */
@@ -176,7 +207,8 @@ export const machOf = (p: PlanetDef, altitude: number, speed: number, latDeg = 4
 export const seaDensity = (p: PlanetDef) => {
   const a = p.atmosphere;
   if (!a || !a.p0) return 0;
-  return (a.p0 * gasOf(p).molecule * 1e-3) / (R_GAS * groundTemperature(p) * (a.z ?? 1));
+  if (a.real) return realDensity(p, 0);
+  return (a.p0 * gasOf(p).molecule * 1e-3) / (R_GAS * groundTemperature(p));
 };
 
 /**

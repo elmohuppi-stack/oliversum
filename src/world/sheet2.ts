@@ -170,6 +170,47 @@ export const NIST_XE_10BAR = [
   { T: 320, rho: 51.585, sound: 180.9, cp: 25.14 },
 ] as const;
 
+/**
+ * the second virial coefficient B(T) = b·(t0/T)^n of xenon, fitted to the NIST isotherms at 200, 240, 270, 293, 305 and 320 K
+ * (0.5–12 bar, 20.12.2026): B = −282, −197, −157, −134, −124, −112 cm³/mol (p → 0). The sound: 1 − c/c_ideal per bar of pressure
+ * d·(t0/T)^m, 0.0024 per bar at 293 K, 0.0052 at 240 K, 0.0096 at 200 K.
+ */
+export const XE_REAL = { b: -133.5e-6, t0: 293, n: 1.95, d: 0.0024, m: 3.6 };
+/** compressibility of xenon at T (K) and p (Pa): Z = 1 + B(T)·p/(R·T) */
+export const xenonZ = (T: number, p: number) => 1 + (XE_REAL.b * (XE_REAL.t0 / T) ** XE_REAL.n * p) / (R_GAS * T);
+/** 1 − c_real/c_ideal of xenon at T (K) and p (Pa) */
+export const xenonSoundDev = (T: number, p: number) => XE_REAL.d * (XE_REAL.t0 / T) ** XE_REAL.m * (p / 1e5);
+
+/** more NIST points, gas phase: [T in K, p in bar, density kg/m³, speed of sound m/s] (same source and day) */
+export const NIST_XE_POINTS: readonly (readonly [number, number, number, number])[] = [
+  [200, 1.0, 8.0318, 143.95],
+  [200, 2.0, 16.356, 142.54],
+  [200, 5.0, 43.484, 137.54],
+  [240, 1.0, 6.6451, 158.4],
+  [240, 2.0, 13.426, 157.62],
+  [240, 5.0, 34.673, 155.18],
+  [240, 8.0, 57.498, 152.52],
+  [270, 1.0, 5.8896, 168.29],
+  [270, 2.0, 11.864, 167.76],
+  [270, 5.0, 30.327, 166.15],
+  [270, 8.0, 49.686, 164.46],
+  [293, 1.0, 5.4192, 175.46],
+  [293, 2.0, 10.899, 175.06],
+  [293, 5.0, 27.722, 173.86],
+  [293, 8.0, 45.161, 172.62],
+  [293, 10.0, 57.16, 171.78],
+  [305, 1.0, 5.2027, 179.08],
+  [305, 2.0, 10.457, 178.73],
+  [305, 5.0, 26.543, 177.7],
+  [305, 8.0, 43.146, 176.64],
+  [305, 10.0, 54.522, 175.93],
+  [320, 1.0, 4.9556, 183.49],
+  [320, 2.0, 9.9537, 183.21],
+  [320, 5.0, 25.212, 182.34],
+  [320, 8.0, 40.888, 181.48],
+  [320, 10.0, 51.585, 180.9],
+];
+
 /** the real xenon at 10 bar and ground temperature T (K, valid 293–320 K): linear between the NIST points */
 export function xenonReal(T: number) {
   const t = NIST_XE_10BAR, i = Math.min(1, Math.max(0, T < t[1].T ? 0 : 1));
@@ -209,9 +250,8 @@ export function gameAir(T = 293) {
     ground: T,
     share: SET.xe,
     H: (R_GAS * T) / (M * SET.g),
-    /** the real gas of NIST (xenonReal): compressibility and the deviation of the sound at the ground; both fade with the pressure */
-    z: xenonReal(T).z,
-    soundDev: xenonReal(T).soundDev,
+    /** the real gas, fitted to the NIST isotherms 200–320 K up to 10 bar (xenonZ, xenonSoundDev) */
+    real: XE_REAL,
   };
 }
 

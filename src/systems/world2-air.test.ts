@@ -8,7 +8,7 @@ import { FALKE, HYPERFALKE } from '../ship/spec';
 import { airDensity, airPressure } from '../physics/gravity';
 import { airFactorSea, airTemperature, seaDensity, soundSpeed, weatherHeights } from '../physics/sound';
 import { windAt } from '../physics/wind';
-import { air, gameAir, SET, thermalWind, xenonCondensationMoist, xenonReal } from '../world/sheet2';
+import { air, gameAir, R_GAS, SET, thermalWind, xenonCondensationMoist, xenonReal, xenonZ } from '../world/sheet2';
 import { standardSystem } from './standard';
 
 describe('Newtons Luft gegen das Weltblatt', () => {
@@ -19,7 +19,7 @@ describe('Newtons Luft gegen das Weltblatt', () => {
   it('Boden: 10 bar, Dichte und Schall wie das echte Xenon von NIST (1 % Sauerstoff beigemischt), nicht wie das ideale Gas', () => {
     const real = xenonReal(293);
     expect(a.p0).toBe(SET.p0);
-    expect(a.z).toBeCloseTo(real.z, 6);
+    expect(a.real).toBeDefined();
     expect(seaDensity(home) / real.rho).toBeGreaterThan(0.985);
     expect(seaDensity(home) / real.rho).toBeLessThan(1.005);
     expect(soundSpeed(home, 0) / real.sound).toBeGreaterThan(0.98);
@@ -28,13 +28,32 @@ describe('Newtons Luft gegen das Weltblatt', () => {
     expect(seaDensity(home) / w.rho).toBeGreaterThan(1.03);
   });
 
-  it('das Realgas verschwindet mit dem Druck: in 8 km Höhe ist die Dichte wie die des idealen Gases', () => {
-    const e = Math.exp(-8000 / a.scaleHeight);
-    const ideal = seaDensity(home) * a.z!; // the density the ideal gas would have at the sea
-    expect((airDensity(home, 8000) * seaDensity(home)) / (ideal * e)).toBeGreaterThan(0.999);
-    expect((airDensity(home, 8000) * seaDensity(home)) / (ideal * e)).toBeLessThan(1.001);
+  it('die Luft folgt dem Profil mit Temperatur und Realgas: Druck und Dichte passen zusammen, oben wie unten (±1 %)', () => {
+    expect(airPressure(home, 0)).toBeCloseTo(a.p0!, 0);
     expect(airDensity(home, 0)).toBeCloseTo(1, 9);
-    expect((airDensity(home, 1000) * seaDensity(home)) / (ideal * Math.exp(-1000 / a.scaleHeight))).toBeGreaterThan(1.02);
+    for (const alt of [500, 1500, 3000, 8000]) {
+      const T = airTemperature(home, alt), pr = airPressure(home, alt);
+      const rho = airDensity(home, alt) * seaDensity(home);
+      const model = (pr * SET.Mxe) / (R_GAS * T * xenonZ(T, pr));
+      // the 1 % oxygen makes the mixture 0.7 % lighter than pure xenon
+      expect(Math.abs(rho / model - 1), `${alt} m`).toBeLessThan(0.012);
+    }
+  });
+
+  it('die Kälte hält Z unten fest: bis 2 km bleibt es bei 0,93–0,95 (Kälte macht das Gas unidealer, der Druck fällt), erst oben wird es ideal', () => {
+    for (const alt of [0, 1000, 2000]) {
+      const T = airTemperature(home, alt), pr = airPressure(home, alt);
+      expect(xenonZ(T, pr)).toBeLessThan(0.95);
+      expect(xenonZ(T, pr)).toBeGreaterThan(0.93);
+    }
+    expect(xenonZ(airTemperature(home, 8000), airPressure(home, 8000))).toBeGreaterThan(0.995);
+  });
+
+  it('die Luft nach dem Profil ist in 2 km Höhe dichter als im alten Modell (exp), in 5 km halb so dicht, in 8 km siebenmal dünner', () => {
+    const old = (h: number) => Math.exp(-h / a.scaleHeight);
+    expect(airDensity(home, 2000) / old(2000)).toBeGreaterThan(1.1);
+    expect(airDensity(home, 5000) / old(5000)).toBeLessThan(0.6);
+    expect(airDensity(home, 8000) / old(8000)).toBeLessThan(0.2);
   });
 
   it('Skalenhöhe in Metern, unabhängig von der Größe: 1,9 km; die Luft endet bei zehn Skalenhöhen', () => {
@@ -42,7 +61,10 @@ describe('Newtons Luft gegen das Weltblatt', () => {
     expect(a.scaleHeight).toBeGreaterThan(1800);
     expect(a.scaleHeight).toBeLessThan(2000);
     expect(a.top).toBeCloseTo(10 * a.scaleHeight, 3);
-    expect(airPressure(home, a.scaleHeight) / a.p0!).toBeCloseTo(Math.exp(-1), 6);
+    // the pressure no longer follows exp(−h/H) of 293 K: the air cools with height (293 K → 183 K at 2 km), so it thins faster
+    expect(airPressure(home, a.scaleHeight) / a.p0!).toBeLessThan(Math.exp(-1));
+    expect(airPressure(home, a.scaleHeight) / a.p0!).toBeGreaterThan(0.25);
+    expect(airPressure(home, 8000) / a.p0!).toBeLessThan(0.5 * Math.exp(-8000 / a.scaleHeight));
     expect(airDensity(home, a.top + 1)).toBe(0);
   });
 
