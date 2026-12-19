@@ -89,6 +89,41 @@ export function star() {
   };
 }
 
+// ---------- Grünhafens Monde (Roadmap 1.4b, entschieden 19.12.2026) ----------
+/**
+ * Drei Monde. Entscheidungen des Spielers: der große Mond höchstens halb so groß wie der Planet im Radius (sonst
+ * Pluto–Charon, 0,51), hier 20 km; Kiesel kleiner als bisher; ein dritter, winziger Mond weit außen, exzentrisch und
+ * geneigt (eine Idee, die im fertigen Spiel nicht sein muss). Die Dichten sind Setzungen (Gestein gemischt mit Eis):
+ * die Schwerkraft folgt aus Radius und Dichte, g = 4/3·π·G·ρ·R. Bahnradien vom Mittelpunkt, m.
+ * Der Kleine Mond (Kiesel) liegt innerhalb der Synchronbahn (weltenbau.md F7: er fällt, in 0,04–60 Mio a), der große
+ * bei 3–4,6 Mio m; der dritte rückläufig (bis etwa 0,9 Hill-Radien stabil gegenüber 0,5 bei rechtläufigen,
+ * Hamilton & Burns 1991, aus dem Gedächtnis [mem], N-Körper-Lauf steht aus).
+ */
+export const MOONS = {
+  kiesel: { name: 'Kiesel', a: 500e3, R: 8e3, rho: 3000, e: 0, incDeg: 0 },
+  gross: { name: 'noch ohne Namen', a: 3.8e6, R: 20e3, rho: 3300, e: 0, incDeg: 0 },
+  klein: { name: 'noch ohne Namen', a: 7e6, R: 1e3, rho: 2000, e: 0.25, incDeg: 150 },
+};
+export type MoonKey = keyof typeof MOONS;
+
+export function moon(key: MoonKey) {
+  const m = MOONS[key];
+  const mass = (4 / 3) * Math.PI * m.R ** 3 * m.rho;
+  const g = (4 / 3) * Math.PI * SET.G * m.rho * m.R;
+  const hill = m.a * Math.cbrt(mass / (3 * planet().M));
+  return {
+    ...m, mass, g, hill,
+    vEsc: Math.sqrt(2 * g * m.R),
+    vOrbSurface: Math.sqrt(g * m.R),
+    /** Verhältnis der Radien zum Planeten (Pluto–Charon 0,51; Erde–Mond 0,27) */
+    radiusRatio: m.R / SET.R,
+    massRatio: mass / planet().M,
+    periapsis: m.a * (1 - m.e),
+    apoapsis: m.a * (1 + m.e),
+    periodH: (2 * Math.PI * Math.sqrt(m.a ** 3 / planet().GM)) / 3600,
+  };
+}
+
 /** equilibrium temperature of a body at ratio a/a0 for albedo A (a measure of position only) */
 export function tEq(ratio: number, albedo = 0.3) {
   const f = SET.L / (4 * Math.PI * (ratio * SET.a0) ** 2);
