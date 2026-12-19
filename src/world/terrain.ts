@@ -12,6 +12,7 @@ import {
 import { SRGB_TO_LINEAR, type FarMaps } from './bakePool';
 import { chunkData, dirAt, FACES, N, type ChunkArrays, type ChunkSpec } from './chunkData';
 import type { ChunkSource } from './terrainPool';
+import { randDir, rng } from './noise';
 import type { PlanetDef } from './types';
 
 /** with workers: how many chunks one terrain may have asked for and not yet got */
@@ -201,6 +202,8 @@ interface Chunk {
   /** largest distance a vertex slides between the parent's shape and its own, metres */
   err: number;
   mesh: Mesh | null;
+  /** behind the horizon: the mesh stays (it is not merged away) but is not drawn (cullHorizon) */
+  hidden: boolean;
   children: Chunk[] | null;
   /** with workers: being built there; dropped (merged away) */
   asked: boolean;
@@ -333,12 +336,13 @@ export class Terrain {
    * geomorphing (its largest slide, seen from the distance where it appears).
    */
   stats(focalPx = 0) {
-    let meshes = 0, finest = 0, visible = 0, popPx = 0;
+    let meshes = 0, finest = 0, visible = 0, popPx = 0, drawn = 0;
     const walk = (c: Chunk) => {
       if (c.mesh) {
         meshes++;
         if (c.mesh.visible) {
           visible++;
+          if (!c.hidden) drawn++;
           finest = Math.max(finest, c.level);
           if (c.morphAt > 0) popPx = Math.max(popPx, (c.err / c.morphAt) * focalPx);
         }
@@ -346,7 +350,7 @@ export class Terrain {
       c.children?.forEach(walk);
     };
     this.roots.forEach(walk);
-    return { meshes, visible, finest, queued: this.queue.size + this.asked, popPx };
+    return { meshes, visible, drawn, finest, queued: this.queue.size + this.asked, popPx };
   }
 
   /** call every frame with the camera position in the planet frame; builds chunks for at most budgetMs */
@@ -355,7 +359,57 @@ export class Terrain {
     // the detail's origin: near the camera, on the 384 m grid that every turned octave repeats on
     this.far.uDetailO.value.set(Math.round(cam.x / 384) * 384, Math.round(cam.y / 384) * 384, Math.round(cam.z / 384) * 384);
     for (const r of this.roots) this.resolve(r);
+    this.cullHorizon();
     this.build(budgetMs);
+  }
+
+  private minRadius: number | null = null;
+  /**
+   * The radius of a sphere that lies under the ground (and the sea) everywhere: what is behind it, seen over its
+   * curve, cannot be seen. With sea it is the sea (drawn as a sphere, main.ts); without, the lowest height of a few
+   * thousand samples, lowered by a quarter of the range.
+   */
+  private occluderRadius(): number {
+    if (this.minRadius !== null) return this.minRadius;
+    const p = this.p;
+    if (p.seaLevel !== null) return (this.minRadius = p.radius + p.seaLevel);
+    const r = rng(7);
+    let lo = Infinity, hi = -Infinity;
+    for (let i = 0; i < 1500; i++) {
+      const h = p.height(randDir(r));
+      lo = Math.min(lo, h);
+      hi = Math.max(hi, h);
+    }
+    return (this.minRadius = p.radius + lo - 0.25 * (hi - lo) - 1);
+  }
+
+  /**
+   * Chunks entirely behind the horizon are not drawn. A point at radius r is seen from the camera over a sphere of
+   * radius Ro exactly when its angle to the camera, seen from the centre, is at most acos(Ro/|cam|) + acos(Ro/r);
+   * a chunk is hidden when even the nearest point of its bounding sphere is further out than that. Hidden chunks
+   * go to a layer the camera does not draw (the shadow pass skips them too); the logic of splitting and merging
+   * still sees them as visible.
+   */
+  private cullHorizon() {
+    const camLen = this.cam.length(), Ro = this.occluderRadius();
+    const above = camLen > Ro * 1.000001;
+    const thetaCam = above ? Math.acos(Ro / camLen) : Math.PI;
+    const ux = this.cam.x / camLen, uy = this.cam.y / camLen, uz = this.cam.z / camLen;
+    const walk = (c: Chunk) => {
+      if (c.mesh?.visible) {
+        const bs = c.mesh.geometry.boundingSphere!;
+        const x = c.center.x + bs.center.x, y = c.center.y + bs.center.y, z = c.center.z + bs.center.z;
+        const cl = Math.hypot(x, y, z), rho = bs.radius;
+        const theta = Math.acos(Math.max(-1, Math.min(1, (x * ux + y * uy + z * uz) / cl)));
+        const alpha = rho >= cl ? Math.PI : Math.asin(rho / cl);
+        const rmax = cl + rho;
+        const limit = thetaCam + (rmax > Ro ? Math.acos(Ro / rmax) : 0);
+        c.hidden = above && theta - alpha > limit;
+        c.mesh.layers.mask = c.hidden ? 2 : 1;
+      }
+      c.children?.forEach(walk);
+    };
+    this.roots.forEach(walk);
   }
 
   /** builds everything needed around cam at once, for the start */
@@ -381,6 +435,7 @@ export class Terrain {
       morphAt: parent ? parent.edge * splitAt(parent.level) : 0,
       err: 0,
       mesh: null,
+      hidden: false,
       children: null,
       asked: false,
       gone: false,

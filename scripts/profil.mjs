@@ -2,23 +2,25 @@
 // bleibt die Zeit pro Bild? Misst dazu die Anzahl der Kachel-Meshes. Für die Suche nach dem Engpass, nicht
 // als Messung (das Profil bremst selbst: Bildzeiten sind höher als bei `npm run messung`).
 //
-//   npx vite build --minify false && node scripts/profil.mjs welt2     (oder kopernikus)
+//   npx vite build --minify false && node scripts/profil.mjs welt2 [breite] [ohne-profil]     (oder kopernikus)
+//   Mit ohne-profil und zwei Breiten (1440, 480) zeigt sich, ob die Bildzeit an der Pixelzahl hängt (Füllrate).
 import { preview } from 'vite';
 import { chromium } from 'playwright-core';
 const size = process.argv[2] ?? 'welt2';
+const width = Number(process.argv[3] ?? 1440), height = Math.round((width * 9) / 16), noProfile = process.argv[4] === 'ohne-profil';
 const server = await preview({ logLevel: 'error', preview: { port: 0 } });
 const url = server.resolvedUrls.local[0] + '?autostart';
 const browser = await chromium.launch({ channel: 'chrome', headless: false, args: ['--window-size=1470,920', '--disable-gpu-vsync', '--disable-frame-rate-limit'] });
 try {
-  const ctx = await browser.newContext({ viewport: { width: 1440, height: 810 } });
+  const ctx = await browser.newContext({ viewport: { width, height } });
   const page = await ctx.newPage();
-  await page.addInitScript((sz) => { const v = JSON.stringify({ music: false, sound: 'off', planetSize: sz }); localStorage.setItem('oliversum.welt2.settings.v1', v); }, size);
+  await page.addInitScript((g) => { window.__g = g; }, process.argv[5] || '');
+  await page.addInitScript((sz) => { const v = JSON.stringify({ music: false, sound: 'off', planetSize: sz, ...(window.__g ? { graphics: window.__g } : {}) }); localStorage.setItem('oliversum.welt2.settings.v1', v); }, size);
   const ready = () => page.waitForFunction(() => window.__oliversum?.ready, null, { timeout: 120000 });
   await page.goto(url); await ready(); await page.waitForTimeout(40000);
   await page.goto(url); await ready(); await page.waitForTimeout(6000);
   const cdp = await ctx.newCDPSession(page);
-  await cdp.send('Profiler.enable'); await cdp.send('Profiler.setSamplingInterval', { interval: 500 });
-  await cdp.send('Profiler.start');
+  if (!noProfile) { await cdp.send('Profiler.enable'); await cdp.send('Profiler.setSamplingInterval', { interval: 500 }); await cdp.send('Profiler.start'); }
   const r = await page.evaluate(() => new Promise((done) => {
     const o = window.__oliversum, p = o.system.bodies[0].def, s = o.ship();
     const V = s.pos.constructor;
@@ -36,8 +38,9 @@ try {
     };
     requestAnimationFrame(tick);
   }));
+  console.log(`${width}×${height}`, JSON.stringify(r));
+  if (noProfile) { await browser.close(); server.httpServer.close(); process.exit(0); }
   const { profile } = await cdp.send('Profiler.stop');
-  console.log(JSON.stringify(r));
   const byId = new Map(profile.nodes.map((n) => [n.id, n]));
   const self = new Map();
   const dt = profile.timeDeltas; let total = 0;
