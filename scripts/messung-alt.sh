@@ -1,8 +1,8 @@
 #!/bin/bash
 # Misst ältere Versionen auf diesem Rechner, damit sie sich mit dem heutigen Stand vergleichen lassen.
 # Je Version: den Commit finden, der sie in package.json einführt, einen Worktree bauen, dessen eigenes
-# scripts/messung.mjs laufen lassen (so wie damals gemessen) und das Ergebnis nach messungen/<system>/
-# kopieren. Dauer: gut 2 Minuten je Version, mit sichtbarem Chrome-Fenster; den Rechner dabei in Ruhe lassen.
+# das heutige scripts/messung.mjs laufen lassen (drei Läufe, Median; mit ALT_SKRIPT=1 das damalige) und das
+# Ergebnis nach messungen/<system>/ kopieren. Dauer: gut 3 Minuten je Version, mit sichtbarem Chrome-Fenster; den Rechner dabei in Ruhe lassen.
 #
 #   bash scripts/messung-alt.sh 0.6.26 0.6.47 0.6.69
 set -uo pipefail
@@ -21,6 +21,8 @@ for V in "$@"; do
   git worktree add --detach "$WT" "$C" >/dev/null 2>&1 || { echo "   Worktree ging nicht" >&2; continue; }
   ln -s "$ROOT/node_modules" "$WT/node_modules"
   rm -rf "$WT/messungen"
+  # das heutige Messskript (drei Läufe, Median), damit alle Versionen gleich gemessen sind; mit ALT_SKRIPT=1 das damalige
+  [ -n "${ALT_SKRIPT:-}" ] || cp "$ROOT/scripts/messung.mjs" "$WT/scripts/messung.mjs"
   ( cd "$WT" && node scripts/messung.mjs 2>&1 | tail -22 )
   # die Datei liegt im Worktree unter messungen/ (Mac-Ordner) oder messungen/<system>/
   F="$(ls "$WT"/messungen/"$V".json "$WT"/messungen/*/"$V".json 2>/dev/null | head -1)"
