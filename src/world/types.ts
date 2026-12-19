@@ -52,6 +52,9 @@ export interface Atmosphere {
   cpR?: number;
   /** share of the condensing main gas in the air, 0..1 (it condenses into the deck); missing: 1. The field is called radon from the old air */
   radon?: number;
+  /** the air density the ships' wings are tuned for, kg/m³ (factor 1 of `airFactorSea`); missing: 2.78, the old design air.
+   *  Newton: 34, so that the Falke flies level at ~80 m/s at the sea (19.12.2026) */
+  design?: number;
   /** which main gas condenses on the deck: radon (missing) or xenon (Newton, 19.12.2026) */
   gas?: 'radon' | 'xenon';
   /** relative humidity of the air at sea level, 0..1 (water clouds, moist adiabat); missing: 0, dry */

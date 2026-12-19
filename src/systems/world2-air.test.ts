@@ -1,6 +1,10 @@
 // Die Luft von Newton (Roadmap 2.2, 19.12.2026): 10 bar Xenon mit 1 % Sauerstoff. Dichte, Schall, Druck und Skalenhöhe im
 // Spiel stimmen mit dem Weltblatt überein (sheet2.ts: air(), gameAir()), und die Luft endet dünn.
+import { Mesh, MeshBasicMaterial, Quaternion, Vector3 } from 'three';
 import { describe, expect, it } from 'vitest';
+import { aero, newAeroResult } from '../ship/aero';
+import { buildFalke } from '../ship/falke-model';
+import { FALKE, HYPERFALKE } from '../ship/spec';
 import { airDensity, airPressure } from '../physics/gravity';
 import { airFactorSea, airTemperature, seaDensity, soundSpeed, weatherHeights } from '../physics/sound';
 import { air, gameAir, SET, xenonCondensationMoist } from '../world/sheet2';
@@ -24,13 +28,39 @@ describe('Newtons Luft gegen das Weltblatt', () => {
     expect(a.scaleHeight).toBeGreaterThan(1800);
     expect(a.scaleHeight).toBeLessThan(2000);
     expect(a.top).toBeCloseTo(10 * a.scaleHeight, 3);
-    expect(airPressure(home, a.scaleHeight) / a.p0).toBeCloseTo(Math.exp(-1), 6);
+    expect(airPressure(home, a.scaleHeight) / a.p0!).toBeCloseTo(Math.exp(-1), 6);
     expect(airDensity(home, a.top + 1)).toBe(0);
   });
 
-  it('der Falke spürt am Boden fast das Zwanzigfache der Dichte, für die er gebaut wurde', () => {
-    expect(airFactorSea(home)).toBeGreaterThan(18);
-    expect(airFactorSea(home)).toBeLessThan(21);
+  it('die Flügel sind auf 34 kg/m³ abgestimmt: am Boden das 1,6-Fache der Entwurfsdichte', () => {
+    expect(a.design).toBe(34);
+    expect(airFactorSea(home)).toBeGreaterThan(1.4);
+    expect(airFactorSea(home)).toBeLessThan(1.8);
+  });
+
+  it('der Falke fliegt am Boden bei etwa 80 m/s waagerecht (Auftrieb gleich g bei 5°), der Hyper-Falke etwas schneller', () => {
+    const rho = airFactorSea(home), c = soundSpeed(home, 0);
+    const level = (s: typeof FALKE) => {
+      for (let v = 10; v < 400; v += 1) {
+        const r = aero(s.aero, new Vector3(0, -Math.sin(0.0873) * v, Math.cos(0.0873) * v), new Quaternion(), new Vector3(), rho, newAeroResult(), 0, c);
+        if (r.lift >= SET.g) return v;
+      }
+      return Infinity;
+    };
+    expect(level(FALKE)).toBeGreaterThan(65);
+    expect(level(FALKE)).toBeLessThan(100);
+    expect(level(HYPERFALKE)).toBeGreaterThan(level(FALKE));
+    expect(level(HYPERFALKE)).toBeLessThan(140);
+  });
+
+  it('in der Luft ohne Sauerstoff brennt nichts: die Triebwerke zeigen mit Luftschub keine Flamme, mit Rakete schon', () => {
+    const view = buildFalke();
+    const flames = () => { const out: boolean[] = []; view.group.traverse((o) => { if (o.userData.swivel) o.children.forEach((ch) => { if (ch instanceof Mesh && ch.material instanceof MeshBasicMaterial && ch.material.transparent) out.push(ch.visible); }); }); return out; };
+    for (let i = 0; i < 60; i++) view.update(0.05, i * 0.05, { nacelle: -Math.PI / 2, level: 1, gear: false, air: 1, noFire: true });
+    expect(flames().length).toBe(2);
+    expect(flames().some(Boolean)).toBe(false);
+    for (let i = 0; i < 60; i++) view.update(0.05, 3 + i * 0.05, { nacelle: -Math.PI / 2, level: 1, gear: false, air: 0, noFire: true });
+    expect(flames().every(Boolean)).toBe(true);
   });
 
   it('das Xenon kondensiert auf einer Decke, die Luft darüber bleibt kalt', () => {

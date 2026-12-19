@@ -288,7 +288,9 @@ export class Hud {
     // the balloon has no engine to push: the bar shows its burner
     this.thrust.style.width = `${Math.min(100, (maxA > 0 ? s.thrust.length() / maxA : s.engine) * 100)}%`;
     const pushing = s.thrust.lengthSq() > 0.01;
-    this.air.textContent = !isFalkeClass(spec.kind) ? '' : pushing ? (s.airShare > 0.995 ? '· Luft' : s.airShare > 0.005 ? `· Luft ${Math.round(s.airShare * 100)} %` : '· Rakete') : '';
+    // in air without oxygen nothing burns: the engines push with electric propellers
+    const air = p.atmosphere?.gas === 'xenon' ? 'Propeller' : 'Luft';
+    this.air.textContent = !isFalkeClass(spec.kind) ? '' : pushing ? (s.airShare > 0.995 ? `· ${air}` : s.airShare > 0.005 ? `· ${air} ${Math.round(s.airShare * 100)} %` : '· Rakete') : '';
     const share = s.fuel / spec.fuelMass;
     this.fuelBar.style.width = `${Math.max(0, Math.min(100, share * 100))}%`;
     this.fuelBar.parentElement!.classList.toggle('low', share < 0.15);

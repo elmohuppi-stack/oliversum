@@ -297,6 +297,7 @@ function applyWorld2(d: SystemData) {
   const air = gameAir(home.atmosphere!.ground ?? 293);
   const a = home.atmosphere!;
   Object.assign(a, { p0: air.p0, molecule: air.molecule, cpR: air.cpR, ground: air.ground, radon: air.share, gas: 'xenon' as const });
+  a.design = 34; // the wings are tuned for 34 kg/m³: level flight at ~80 m/s at the sea (Roadmap 2.4)
   a.scaleHeight = air.H / k;
   a.top = (10 * air.H) / k;
   a.deck = undefined;

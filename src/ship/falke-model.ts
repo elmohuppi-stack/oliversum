@@ -97,6 +97,8 @@ export interface ShipViewInput {
   air?: number;
   /** the speed over the speed of sound at the ship's height: over 1 the shock cone shows (0 without air) */
   mach?: number;
+  /** air without oxygen (Newton): nothing burns in it, the engines push with electric propellers there and show no flame */
+  noFire?: boolean;
 }
 
 export interface ShipView {
@@ -337,12 +339,14 @@ function buildShip(style: Style): ShipView {
         t.pivot.rotation.x = tilt;
         t.level += (o.level - t.level) * Math.min(1, dt * 6);
         const flick = 1 + Math.sin(time * 40 + i * 2) * 0.06 + Math.sin(time * 23 + i) * 0.05;
-        t.flame.scale.set(1, 1, Math.max(0.001, t.level * t.len * flick));
-        t.flame.visible = t.level > 0.02;
+        // without oxygen the part of the thrust that comes from the air has no flame (the rocket part does)
+        const lit = o.noFire ? 1 - airMix : 1;
+        t.flame.scale.set(1, 1, Math.max(0.001, t.level * t.len * flick * lit));
+        t.flame.visible = t.level > 0.02 && lit > 0.03;
         const fm = t.flame.material as MeshBasicMaterial;
         fm.color.copy(rocketCol).lerp(airCol, airMix);
         fm.opacity = 0.75 - 0.45 * airMix; // in the air almost clear, like a jet
-        (t.glow.material as MeshBasicMaterial).color.copy(fm.color).multiplyScalar(0.2 + t.level * 0.8);
+        (t.glow.material as MeshBasicMaterial).color.copy(fm.color).multiplyScalar((0.2 + t.level * 0.8) * (o.noFire ? 0.15 + 0.85 * lit : 1));
       });
       flaps.forEach((f) => {
         const want = o.flaps ? Math.max(-1, Math.min(1, f.mix.dot(o.flaps))) * 0.45 : 0;

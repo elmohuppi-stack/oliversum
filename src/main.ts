@@ -1581,7 +1581,7 @@ async function start() {
       ? surfaceVel(p, s.pos, s.vel, viewVel).dot(viewFwd.set(0, 0, 1).applyQuaternion(s.rot)) : 0;
     return {
       nacelle: s.nacelle, level: engineLevel(s), gear: s.gearDown || s.mode === 'landed', rcs: rcsView, turn: turnView, flaps: s.flaps,
-      air: s.airShare, mach: machOf(p, alt, s.vel.length()), speed, steer,
+      air: s.airShare, mach: machOf(p, alt, s.vel.length()), noFire: p.atmosphere?.gas === 'xenon', speed, steer,
     };
   };
   /** what happens to a ship nobody flies (or the one the astronaut left) */

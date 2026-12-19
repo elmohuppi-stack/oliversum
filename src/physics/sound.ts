@@ -185,5 +185,5 @@ export const seaDensity = (p: PlanetDef) => {
 export const airFactorSea = (p: PlanetDef) => {
   const a = p.atmosphere;
   if (!a) return 0;
-  return a.p0 ? seaDensity(p) / RHO_DESIGN : a.drag / 0.06;
+  return a.p0 ? seaDensity(p) / (a.design ?? RHO_DESIGN) : a.drag / 0.06;
 };
