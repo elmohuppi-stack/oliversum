@@ -1,0 +1,30 @@
+Fx=2.0000e-03 status=ok Texo=202.5
+Fx=2.2888e-03 status=ok Texo=206.2
+Fx=2.6194e-03 status=ok Texo=210.0
+Fx=2.9977e-03 status=ok Texo=211.7
+Fx=3.4306e-03 status=ok Texo=215.4
+Fx=3.9261e-03 status=ok Texo=219.3
+Fx=4.4930e-03 status=ok Texo=220.7
+Fx=5.1419e-03 status=ok Texo=224.5
+Fx=5.8845e-03 status=ok Texo=228.4
+Fx=6.7344e-03 status=ok Texo=229.5
+Fx=7.7069e-03 status=ok Texo=233.5
+Fx=8.8200e-03 status=ok Texo=237.7
+Fx=1.0094e-02 status=ok Texo=238.6
+Fx=1.1551e-02 status=ok Texo=243.1
+Fx=1.3220e-02 status=ok Texo=244.1
+Fx=1.5129e-02 status=ok Texo=249.3
+Fx=1.7314e-02 status=ok Texo=250.7
+Fx=1.9814e-02 status=ok Texo=252.7
+Fx=2.2676e-02 status=ok Texo=260.4
+Fx=2.5951e-02 status=noconv Texo=123.7
+Fx=2.9698e-02 status=ok Texo=270.4  <-- 270-K-Übergang
+Fx=3.3987e-02 status=hydro Texo=50.0  <-- 270-K-Übergang
+Fx=3.8896e-02 status=hydro Texo=188.8
+Fx=4.4513e-02 status=hydro Texo=185.4
+Fx=5.0942e-02 status=hydro Texo=50.0
+Fx=5.8299e-02 status=hydro Texo=50.0
+Fx=6.6718e-02 status=hydro Texo=319.2  <-- 270-K-Übergang
+Fx=7.6354e-02 status=hydro Texo=395.7
+Fx=8.7381e-02 status=hydro Texo=378.4
+Fx=1.0000e-01 status=hydro Texo=181.2  <-- 270-K-Übergang

@@ -1,0 +1,13 @@
+Fx=2.5951e-02 status=noconv Texo=259.7
+  nicht konvergiert/hydro, Punkt verworfen
+Fx=2.4258e-02 status=ok Texo=259.4
+Fx=2.5090e-02 status=ok Texo=261.8
+Fx=2.5517e-02 status=ok Texo=263.1
+Fx=2.5733e-02 status=ok Texo=263.7
+Fx=2.5841e-02 status=ok Texo=264.0
+Fx=2.5896e-02 status=ok Texo=264.3
+Fx=2.5923e-02 status=noconv Texo=113.9
+  nicht konvergiert/hydro, Punkt verworfen
+Fx=2.5910e-02 status=noconv Texo=112.7
+  nicht konvergiert/hydro, Punkt verworfen
+ERGEBNIS rf10 1e19 (Anderson): Grenze in [2.5896e-02, 2.5910e-02]

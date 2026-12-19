@@ -7,7 +7,10 @@ import type { AeroSpec } from './aero';
 
 /** what a vehicle is: the Falke flies and hovers; the car only rolls; the balloon rises on warm air and drifts
  *  with the wind; the early plane rolls and flies on its wings, no hover (plan 5, the slow time) */
-export type VehicleKind = 'falke' | 'auto' | 'ballon' | 'flieger';
+export type VehicleKind = 'falke' | 'hyperfalke' | 'auto' | 'ballon' | 'flieger';
+
+/** the Falke and its bigger sister fly and hover the same way; the others are the slow vehicles */
+export const isFalkeClass = (kind?: VehicleKind): boolean => !kind || kind === 'falke' || kind === 'hyperfalke';
 
 export interface ShipSpec {
   /** the kind of vehicle; missing: the Falke */
@@ -337,6 +340,46 @@ export const FLIEGER: ShipSpec = {
   steerAngle: 0.4,
 };
 
-export const VEHICLES: Record<VehicleKind, ShipSpec> = { falke: FALKE, auto: AUTO, ballon: BALLON, flieger: FLIEGER };
+/**
+ * The Hyper-Falke (19.12.2026, the player's wish: the Falke has too little Δv for Newton): 7 km/s with the rocket,
+ * 1.25 times as long and wide, white and gold with pearl blue. The rocket is a better engine (isp 900 s, 7 012 m/s =
+ * 900 s · g0 · ln(39 790 / 18 000)); the wings are the same shape on a heavier ship, so it lands and flies faster.
+ * Geometry is the Falke's times S, per unit mass the inertia grows with S² and the attitude control is a little slower.
+ */
+const S = 1.25;
+const sv = (v: Vector3) => v.clone().multiplyScalar(S);
+const sbox = (b: Box): Box => ({ center: sv(b.center), half: sv(b.half) });
+const HYPER_DRY = 18000, HYPER_FUEL = 21790;
+export const HYPERFALKE: ShipSpec = {
+  ...FALKE,
+  kind: 'hyperfalke',
+  name: 'Hyper-Falke',
+  seats: 4,
+  dryMass: HYPER_DRY,
+  fuelMass: HYPER_FUEL,
+  isp: 900,
+  ispAir: 9000,
+  hoverAccel: 24,
+  mainAccel: 22,
+  rcsArm: FALKE.rcsArm * S,
+  inertia: FALKE.inertia.clone().multiplyScalar(S * S),
+  controlAccel: FALKE.controlAccel.clone().multiplyScalar(0.85),
+  maxRate: FALKE.maxRate.clone().multiplyScalar(0.9),
+  gearAltitude: FALKE.gearAltitude * S,
+  groundOffset: FALKE.groundOffset * S,
+  gearPoints: FALKE.gearPoints.map(sv),
+  hullPoints: FALKE.hullPoints.map(sv),
+  boxes: FALKE.boxes.map(sbox),
+  collision: undefined,
+  swivel: { pivot: sv(FALKE.swivel.pivot), hullPoints: FALKE.swivel.hullPoints.map(sv), boxes: FALKE.swivel.boxes.map(sbox), spread: FALKE.swivel.spread },
+  // wing area S², mass 2.7 times: k = 0.0045 · S² · 14 660 / 39 790; the rest of the drag cube as the Falke's
+  aero: { ...FALKE.aero, k: (FALKE.aero.k * S * S * (FALKE.dryMass + FALKE.fuelMass)) / (HYPER_DRY + HYPER_FUEL) },
+  flapAccel: FALKE.flapAccel.clone().multiplyScalar(0.85),
+  destroySpeed: 36,
+  safeGearSpeed: 12,
+  safeHullSpeed: 9,
+};
+
+export const VEHICLES: Record<VehicleKind, ShipSpec> = { falke: FALKE, hyperfalke: HYPERFALKE, auto: AUTO, ballon: BALLON, flieger: FLIEGER };
 /** the spec of a kind (missing: the Falke) */
 export const specOf = (kind?: VehicleKind): ShipSpec => VEHICLES[kind ?? 'falke'];

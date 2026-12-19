@@ -1,4 +1,5 @@
 // Start and pause menu with the settings (input, key bindings, sound and music) and the saved games.
+import { hasWorld1Saves } from '../world/epoch';
 import { DEFAULT_BINDINGS, GROUPS, clashes, keyName, labelOf, type Action } from '../input/bindings';
 import type { Input } from '../input/input';
 import { fileName, parseSave, type SaveGame, type SaveStore } from '../save';
@@ -86,6 +87,8 @@ export class Menu {
     this.go.textContent = kind === 'start' ? 'Neues Spiel' : 'Weiter';
     const auto = kind === 'start' ? this.saves.store().auto : null;
     this.continueBtn.classList.toggle('hidden', !auto);
+    // saves of world 1 stay where they were made: point to the frozen build instead of loading them here
+    document.getElementById('menuWorld1')?.classList.toggle('hidden', kind !== 'start' || !hasWorld1Saves());
     if (auto) this.continueBtn.textContent = `Fortsetzen · ${auto.system ? `eigenes System „${auto.system.name}“ · ` : ''}${auto.where} · ${fmtDate(auto.savedAt)}`;
     const sys = this.saves.system();
     if (sys.own && sys.missing) {

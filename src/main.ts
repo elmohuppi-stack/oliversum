@@ -1,5 +1,6 @@
 // Oliversum: flight prototype in the Standard system (Grünhafen and three more planets).
 import { Belt, ringSpec, type BeltRock } from './world/belt';
+import { worldKey } from './world/epoch';
 import { ringDisk, type RingDisk } from './world/ring';
 import {
   ACESFilmicToneMapping, AmbientLight, Color, DirectionalLight, Fog, Group, HemisphereLight, Object3D, PCFShadowMap,
@@ -28,11 +29,11 @@ import { FIRST_CREW, FIRST_PILOT, kindOf, loadStore, makeSave, parseSave, restor
 import { loadSettings, saveSettings, type Graphics } from './settings';
 import { Autopilot, type AutopilotPhase, type AutopilotView } from './ship/autopilot';
 import { CourseHold } from './ship/hold';
-import { buildFalke, collisionOf, type ShipView } from './ship/falke-model';
+import { buildFalke, buildHyperfalke, collisionOf, type ShipView } from './ship/falke-model';
 import { basisQuat, HULL_MAX, landedOn, noControls, spawnAt, spawnOnPad, step, tangent, type FlyMode, type Obstacle, type ShipEvent, type ShipState } from './ship/flight';
 import { shipContacts, shipSolid } from './ship/contacts';
 import { lightness } from './ship/fuel';
-import { FALKE, specOf, VEHICLES, type ShipSpec, type VehicleKind } from './ship/spec';
+import { FALKE, HYPERFALKE, isFalkeClass, specOf, VEHICLES, type ShipSpec, type VehicleKind } from './ship/spec';
 import { buildVehicle } from './ship/vehicle-models';
 import { ARCHETYPES, paramsOf } from './systems/archetypes';
 import { cometGlow } from './world/comet';
@@ -360,6 +361,7 @@ async function start() {
 
   // the Falke's triangles for the astronaut's contacts, from a model of its own
   FALKE.collision ??= collisionOf();
+  HYPERFALKE.collision ??= collisionOf(buildHyperfalke());
   const view = buildFalke();
   scene.add(view.group);
   const boom = new Explosion();
@@ -445,8 +447,11 @@ async function start() {
   const addCraft = (s: ShipState, frame: Body, name: string, crew: SavedCrew[], lastFly: FlyMode = 'hover', site?: Site): Craft => {
     const spec = specOf(s.kind);
     let v: ShipView;
-    if (spec.kind && spec.kind !== 'falke') {
-      v = buildVehicle(spec.kind);
+    if (spec.kind === 'hyperfalke') {
+      v = buildHyperfalke();
+      scene.add(v.group);
+    } else if (!isFalkeClass(spec.kind)) {
+      v = buildVehicle(spec.kind as 'auto' | 'ballon' | 'flieger');
       scene.add(v.group);
     } else {
       v = spareView ?? buildFalke();
@@ -528,6 +533,59 @@ async function start() {
   const nodes: ManeuverNode[] = [];
   /** Enter: the ship turns to the next node's burn and holds it */
   let aligning = false;
+  /** the buttons beside the navball: the ship's automatic attitude (null: the pilot steers, the control stabilises) */
+  type Att = 'prograde' | 'retrograde' | 'normal' | 'antinormal' | 'radialIn' | 'radialOut' | 'target' | 'antitarget';
+  let attMode: Att | null = null;
+  const attDir = new Vector3(), attTmp = new Vector3();
+  const ATT_NAME: Record<Att | 'stab' | 'maneuver', string> = {
+    stab: 'Stabilisieren', prograde: 'Prograde', retrograde: 'Retrograde', normal: 'Normal', antinormal: 'Antinormal',
+    radialIn: 'Radial ein', radialOut: 'Radial aus', target: 'Ziel', antitarget: 'Gegen das Ziel', maneuver: 'Manöver',
+  };
+  /** the direction for an attitude mode (in the body frame), or false when it cannot be worked out now */
+  const attitude = (mode: Att, out: Vector3): boolean => {
+    const r = ship.pos, v = ship.vel;
+    if (mode === 'target' || mode === 'antitarget') {
+      if (!target) return false;
+      out.copy(target.position).sub(curBody.position).sub(r);
+      if (out.lengthSq() < 1e-6) return false;
+      out.normalize();
+      if (mode === 'antitarget') out.negate();
+      return true;
+    }
+    if (v.lengthSq() < 1e-6) return false;
+    const n = attTmp.crossVectors(r, v);
+    if (n.lengthSq() < 1e-9) return false;
+    n.normalize();
+    switch (mode) {
+      case 'prograde': out.copy(v).normalize(); break;
+      case 'retrograde': out.copy(v).normalize().negate(); break;
+      case 'normal': out.copy(n); break;
+      case 'antinormal': out.copy(n).negate(); break;
+      // radial out: the direction of the normal × prograde (away from the body for a circular orbit)
+      case 'radialOut': out.crossVectors(v, n).normalize().negate(); break;
+      default: out.crossVectors(v, n).normalize(); break;
+    }
+    return true;
+  };
+  const setAttitude = (mode: Att | 'stab' | 'maneuver') => {
+    if (astro) return hud.toast('Zu Fuß: erst einsteigen', true);
+    if (ship.mode === 'landed' || ship.mode === 'hover') return hud.toast('Ausrichten: nur im Flug oder in Ganzkontrolle', true);
+    if (mode === 'maneuver' && !nodes.length) return hud.toast('Manöver: erst in der Karte einen Manöverknoten setzen', true);
+    if ((mode === 'target' || mode === 'antitarget') && !target) return hud.toast('Ziel: erst ein Ziel wählen', true);
+    apStop();
+    aligning = mode === 'maneuver';
+    attMode = mode === 'stab' || mode === 'maneuver' ? null : mode;
+    hud.toast(`Automatik: ${ATT_NAME[mode]}`);
+    refreshAtt();
+  };
+  const refreshAtt = () => {
+    document.querySelectorAll<HTMLButtonElement>('#attBtns button').forEach((bt) => {
+      const m = bt.dataset.att!;
+      bt.classList.toggle('on', m === 'maneuver' ? aligning : m === 'stab' ? !aligning && !attMode : attMode === m);
+    });
+  };
+  document.querySelectorAll<HTMLButtonElement>('#attBtns button').forEach((bt) =>
+    bt.addEventListener('click', () => { bt.blur(); setAttitude(bt.dataset.att as Att | 'stab' | 'maneuver'); }));
   const nodeLeft = new Vector3(), nodeDir = new Vector3();
   const map = new MapView(system, (b) => setTarget(b), renderer.domElement, {
     nodes: () => nodes,
@@ -827,7 +885,7 @@ async function start() {
 
   // ---------- saved games ----------
   /** a save from another planet size is loaded after the reload that rebuilds the world */
-  const PENDING = 'oliversum.pendingLoad';
+  const PENDING = worldKey('pendingLoad');
   const store = loadStore();
   const persist = () => {
     if (!writeStore(store)) hud.toast('Speichern ging nicht: der Browser-Speicher ist voll oder gesperrt', true);
@@ -981,6 +1039,7 @@ async function start() {
       if (nb) nodes.push({ t: n.t, body: nb, vPost: new Vector3().fromArray(n.vPost), dv: new Vector3().fromArray(n.dv) });
     }
     aligning = false;
+    attMode = null;
     pred = null;
     acc = 0;
     autoTimer = 30;
@@ -1080,6 +1139,7 @@ async function start() {
     stopWarp();
     nodes.length = 0;
     aligning = false;
+    attMode = null;
     input.centerStick();
     input.releaseLatch();
     if (settings.autoRetry) return retry(crew, site, msg, kind);
@@ -1377,6 +1437,7 @@ async function start() {
     apStop();
     stopWarp();
     aligning = false;
+    attMode = null;
     input.releaseLatch();
     pred = null;
     predTimer = 0;
@@ -1473,6 +1534,7 @@ async function start() {
     apStop();
     stopWarp();
     aligning = false;
+    attMode = null;
     input.releaseLatch();
     sound.beep('mode');
     hud.toast(`${m.name} ausgestiegen · ${keyName(b.board)} am Schiff steigt wieder ein`);
@@ -1572,11 +1634,11 @@ async function start() {
     turnView.copy(s.rcsTurn).divide(spec.controlAccel);
     const alt = s.pos.length() - p.radius - (p.seaLevel ?? 0);
     // the slow vehicles: how fast the wheels turn (forward over the ground) and where the front wheels point
-    const speed = spec.kind && spec.kind !== 'falke' && s.touching
+    const speed = !isFalkeClass(spec.kind) && s.touching
       ? surfaceVel(p, s.pos, s.vel, viewVel).dot(viewFwd.set(0, 0, 1).applyQuaternion(s.rot)) : 0;
     return {
       nacelle: s.nacelle, level: engineLevel(s), gear: s.gearDown || s.mode === 'landed', rcs: rcsView, turn: turnView, flaps: s.flaps,
-      air: s.airShare, mach: machOf(p, alt, s.vel.length()), speed, steer,
+      air: s.airShare, mach: machOf(p, alt, s.vel.length()), noFire: p.atmosphere?.gas === 'xenon', speed, steer,
     };
   };
   /** what happens to a ship nobody flies (or the one the astronaut left) */
@@ -1715,7 +1777,7 @@ async function start() {
    *  the balloon on its field, the early plane on the runway; without those sites the pad */
   const sitesOf = (kind: VehicleKind): Site[] => {
     const p = home.body.def;
-    const want: Site[] = kind === 'falke' ? ['pad', 'runway'] : kind === 'auto' ? ['parking', 'runway'] : kind === 'ballon' ? ['balloon'] : ['runway'];
+    const want: Site[] = isFalkeClass(kind) ? ['pad', 'runway'] : kind === 'auto' ? ['parking', 'runway'] : kind === 'ballon' ? ['balloon'] : ['runway'];
     const ok = want.filter((x) => (x === 'runway' ? !!p.runway : x === 'parking' || x === 'balloon' ? !!p.fields : true));
     return ok.length ? ok : ['pad'];
   };
@@ -2032,11 +2094,13 @@ async function start() {
         if (astro) hud.toast('Zu Fuß: erst einsteigen', true);
         else if (aligning) {
           aligning = false;
+          attMode = null;
           hud.toast('Ausrichten aus');
         } else if (!nodes.length) hud.toast('Ausrichten: erst in der Karte einen Manöverknoten setzen (Klick auf die Bahn, dann „Manöverknoten erstellen“)', true);
         else if (ship.mode === 'landed' || ship.mode === 'hover') hud.toast('Ausrichten: nur im Flug oder in Ganzkontrolle', true);
         else {
           apStop();
+          attMode = null;
           aligning = true;
           hud.toast('Ausrichten aufs Manöver · Schub gibst du selbst');
         }
@@ -2146,8 +2210,16 @@ async function start() {
         if (aligning) {
           if (controls.turn.lengthSq() > 0 || !nodes.length || ship.mode === 'hover' || ship.mode === 'landed') {
             aligning = false;
+            attMode = null;
             hud.toast('Ausrichten aus');
           } else if (nodeLeft.lengthSq() > 1e-4) controls.aim = nodeDir;
+        }
+        if (attMode) {
+          if (controls.turn.lengthSq() > 0 || ship.mode === 'hover' || ship.mode === 'landed' || !(attMode === 'target' || attMode === 'antitarget' ? target : true)) {
+            attMode = null;
+            refreshAtt();
+            hud.toast('Automatik aus');
+          } else if (attitude(attMode, attDir)) controls.aim = attDir;
         }
         if ((ap || hold) && (pilotInput() || controls.turn.lengthSq() > 0 || controls.request))
           apStop(`${ap ? 'Autopilot' : 'Kurs halten'} aus · Steuerung übernommen`);
@@ -2345,6 +2417,7 @@ async function start() {
         if (nx.dv.length() > 0.1 && dvl < 0.15 && t > nx.t - burnT - 30) {
           nodes.shift();
           aligning = false;
+          attMode = null;
           predTimer = 0;
           hud.toast(`Manöver ausgeführt${nodes.length ? ` · nächstes in ${fmtTime(nodes[0].t - t)}` : ''}`);
         }
@@ -2407,6 +2480,7 @@ async function start() {
         thrust: astro.thrust.length() / ASTRONAUT.jetAccel, jet: astro.jet, jetMax: ASTRONAUT.jetDv,
       };
     }
+    refreshAtt();
     hud.update(ship, planet, curSpec(), camera, dt, hint, stick, tInfo, navVel, footHud, turning(planet, fPos) ? surfaceVel(planet, fPos, fVel, overGround) : null);
     // the path changes with every burn: recompute a few times a second (it costs a few milliseconds).
     // Also needed in the time warp, which stops at the closest approach.

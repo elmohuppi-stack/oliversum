@@ -13,12 +13,12 @@ const km = 1e3;
 describe('sheet2: planet and star (F1, F2, F4)', () => {
   it('Grünhafen', () => {
     const p = S.planet();
-    expect(p.rho).toBeCloseTo(5526, -1);
+    expect(p.rho).toBeCloseTo(5506, -1); // R 63,71 km, g 9,807 (19.12.2026; mit 63,5 km und 9,81 waren es 5 526)
     expect(p.vOrb).toBeCloseTo(789, -1);
     expect(p.vEsc).toBeCloseTo(1116, -1);
     expect(p.M / 1e18).toBeCloseTo(5.93, 1);
     expect(p.pCentre / 1e9).toBeCloseTo(1.7, 1); // 1,7 GPa
-    expect(p.A / 1e6).toBeCloseTo(50700, -2); // km²
+    expect(p.A / 1e6).toBeCloseTo(51000, -2); // km² (63,71 km)
   });
   it('the luminous body', () => {
     const s = S.star();
@@ -32,9 +32,9 @@ describe('sheet2: planet and star (F1, F2, F4)', () => {
   });
   it('Hill radius of Grünhafen and the synchronous orbit (day 4–6 h)', () => {
     expect(S.hillRadius(S.planet().M, 1) / S.SET.R).toBeCloseTo(183, 0);
-    expect(S.synchronousRadius(5) / km).toBeCloseTo(687, 0);
-    within(S.synchronousRadius(4) / km, 590, 595);
-    within(S.synchronousRadius(6) / km, 775, 780);
+    expect(S.synchronousRadius(5) / km).toBeCloseTo(689, 0);
+    within(S.synchronousRadius(4) / km, 591, 596);
+    within(S.synchronousRadius(6) / km, 777, 781);
   });
   it('equilibrium temperatures (position only)', () => {
     expect(S.tEq(1)).toBeCloseTo(287, 0);
@@ -88,7 +88,7 @@ describe('sheet2: inside (P0, P1)', () => {
   it('enrichments over CI (U3): one factor does not fit', () => {
     const lo = S.enrichment(0.1, 0.61, 35), hi = S.enrichment(0.3, 0.68, 35);
     within(lo.u, 1000, 2000); within(hi.u, 1000, 2000);
-    within(lo.pge, 1.8e4, 2e4); within(hi.pge, 6e4, 6.3e4);
+    within(lo.pge, 1.7e4, 2e4); within(hi.pge, 5.7e4, 6.3e4); // CI Pt-group 3.4 ppm (Lodders 2003)
     expect(hi.pge / lo.u).toBeGreaterThan(10); // PGE and U are enriched by factors a decade apart
   });
 });
@@ -182,6 +182,10 @@ describe('sheet2: heating of the upper atmosphere (Nachtrag 7 A) – order of ma
 describe('heating of the upper layer (Abschätzung A, Frage 83)', () => {
   it('far UV 130–175 nm: 0.44 W/m² at the planet, 175–200 nm: 1.55, 100–130 nm: ~0.006', () => {
     within(S.planetBandFlux(130, 175), 0.42, 0.46);
+    // Option A (Spieler 13.12.2026, T_UV 4500 K proxy): F6 holds by itself, the far UV drops ~35×
+    within(S.planetBandFluxA(10, 145) / 4, 0.8e-4, 2e-4);
+    within(S.planetBandFluxA(130, 175), 0.011, 0.015);
+    within(S.planetBandFluxA(130, 175) / S.planetBandFlux(130, 175), 0.02, 0.04);
     within(S.planetBandFlux(175, 200), 1.5, 1.6);
     within(S.planetBandFlux(100, 130), 0.004, 0.009);
   });
@@ -192,19 +196,20 @@ describe('heating of the upper layer (Abschätzung A, Frage 83)', () => {
     within(S.heatTolerance(1e19, 1) / heat, 2, 3);
   });
   it('the layers above n = 10¹⁷ m⁻³ bear ≲ 10⁻⁴ … 10⁻³ W/m²; the XUV limit of F6 (η·F/4 = 2·10⁻⁵) lies 3–7× below', () => {
-    within(S.heatTolerance(1e17, 1), 1e-4, 1.5e-4);
-    within(S.heatTolerance(1e18, 1), 8e-4, 1e-3);
-    within(S.heatTolerance(1e17, 1) / 2e-5, 3, 7);
+    // F6 = 5·10⁻⁴ (19.12.2026): η·F/4 = 0,4·5·10⁻⁴/4 = 5·10⁻⁵ W/m²
+    within(S.heatTolerance(1e17, 1), 9e-5, 1e-4);
+    within(S.heatTolerance(1e18, 1), 6e-4, 7e-4);
+    within(S.heatTolerance(1e17, 1) / 5e-5, 1.5, 2.5);
   });
   it('waves: of the flux at the ground (0.008–0.26 W/m²) only ~1 % (10¹⁷) to ~10 % (10¹⁸) may be absorbed there: they must break below 10¹⁸', () => {
     const lo = S.tideWaveFlux(12), hi = S.tideWaveFlux(70);
     within(S.heatTolerance(1e17, 1) / lo, 0.01, 0.02);
-    within(S.heatTolerance(1e18, 1) / lo, 0.1, 0.12);
-    within(S.heatTolerance(1e18, 1) / hi, 0.003, 0.005);
+    within(S.heatTolerance(1e18, 1) / lo, 0.08, 0.09);
+    within(S.heatTolerance(1e18, 1) / hi, 0.0024, 0.0026);
   });
-  it('without atomic O the layer bears 10–300× less', () => {
-    within(S.HEAT_TOLERANCE.atomicO1pc[0][3] / S.HEAT_TOLERANCE.atomicO001pc[3], 300, 350);
-    within(S.HEAT_TOLERANCE.atomicO1pc[0][1] / S.HEAT_TOLERANCE.atomicO001pc[1], 9, 10);
+  it('without atomic O the layer bears 10–40× less (CO₂ 0.3 %, 10¹⁷–10¹⁸)', () => {
+    within(S.HEAT_TOLERANCE.atomicO1pc[1][2] / S.HEAT_TOLERANCE.atomicO001pc[2], 30, 40);
+    within(S.HEAT_TOLERANCE.atomicO1pc[1][1] / S.HEAT_TOLERANCE.atomicO001pc[1], 12, 14);
   });
   it('O stays split: recombination takes ~8 days (N₂ rate), ~18 h at 10×, ~3 h only at 60× (then about the night length)', () => {
     expect(S.atomicOxygen(0.01)).toBeCloseTo(0.02, 5);
@@ -231,12 +236,17 @@ describe('hydrate on land and the height of mountains (Abschätzung C, Frage 85)
     within(S.steadyPressure(312, 150, 0.5, 300), 8.4, 9.2);
     within(S.steadyPressure(312, 300, 0.5, 1000), 2, 3.4);
   });
-  it('xenon freezes out of the air at 1.9–2.2 km (dry adiabat) or 3.2–3.7 km (37 K/km): a cold trap above', () => {
+  it('xenon condenses (liquid, above the triple point) at 1.9–2.2 km (dry adiabat), 2.1–2.7 km (moist pseudo-adiabat); constant 37 K/km would give 4.0–4.5 km', () => {
     within(S.xenonFrostHeight(305), 1.8, 2.0);
     within(S.xenonFrostHeight(320), 2.1, 2.3);
-    within(S.xenonFrostHeight(305, 10, 37), 3.1, 3.3);
-    within(S.xenonFrostHeight(320, 10, 37), 3.6, 3.8);
-    expect(S.xenonSaturation(165.05)).toBeCloseTo(1.013, 3);
+    within(S.xenonFrostHeight(305, 10, 37), 3.9, 4.1);
+    within(S.xenonFrostHeight(320, 10, 37), 4.4, 4.6);
+    const m305 = S.xenonCondensationMoist(305), m320 = S.xenonCondensationMoist(320);
+    within(m305.km, 2.0, 2.3);
+    within(m320.km, 2.6, 2.8);
+    // the crossing lies above the triple point (161.4 K): liquid xenon, not frost
+    expect(m320.T).toBeGreaterThan(161.4);
+    expect(S.xenonSaturation(165.02)).toBeCloseTo(1.013, 3); // NIST normal boiling point
   });
 });
 
@@ -266,5 +276,67 @@ describe('carbon budget of the air (Abschätzung B, Frage 84)', () => {
     within(S.maxAge(0.035, 6.67, 6) / 1e6, 535, 545);
     within(S.maxAge(0.035, 6.67, 0.3, 1) / 1e6, 800, 825);
     within(S.maxAge(0.0002, 6.67, 0.3) / 1e6, 5, 7);
+  });
+});
+
+describe('redox balance of the air (Frage 84, 19.12.2026)', () => {
+  it('water gives 0.889 kg O₂ per kg H₂O (½ O₂, H escapes)', () => {
+    within(S.WATER_O2_PER_KG, 0.888, 0.890);
+  });
+  it('9·10¹⁶ kg water carries 8·10¹⁶ kg O₂', () => {
+    within(S.redoxCarbonNeed(0, 0, 1)[0].waterO2, 7.9e16, 8.1e16);
+  });
+  it('1 Gyr at 1 % O₂ (loss 6.6 kg/s) with lava 0.3 kg/s: 2.2 % C of the shell, 19 % CaCO₃', () => {
+    const r = S.redoxCarbonNeed(6.6, 0.3, 1e9)[0];
+    within(r.shareC, 0.021, 0.023);
+    within(r.shareCaCO3, 0.18, 0.20);
+  });
+  it('0.5 Gyr with lava 3 kg/s needs 1.2 % C, a third of CI (the setting “≥ 0.5 Gyr” has room)', () => {
+    within(S.redoxCarbonNeed(6.6, 3, 5e8)[0].shareC, 0.011, 0.012);
+  });
+  it('CI-level carbon (3.5 %) plus water carries the 1 % air for ~1.3–1.4 Gyr at lava 0.3 kg/s, water alone ~370 Myr', () => {
+    within(S.redoxAge(0.035, 6.6, 0.3) / 1e9, 1.3, 1.4);
+    within(S.redoxAge(0, 6.6, 0.3) / 1e6, 350, 390);
+  });
+});
+
+// ---------- Schrankentests (Roadmap 1.5, 19.12.2026) ----------
+// Schranke 1: the closed form p ∝ T^(c_p/R_s) of the dry adiabat must equal a direct numerical integration of
+// hydrostatics dp/dz = −ρg with ρ = pM/(RT) and T(z) = T0 − Γz, Γ = g/c_p. Schranke 2: the phase at ground
+// temperature is set by the triple point (161.38 K): vapour above, solid below, and the two branches must meet there.
+describe('Schranken (Roadmap 1.5): hydrostatics and phase', () => {
+  it('dry adiabat: closed form p ∝ T^(c_p/R_s) equals the hydrostatic integration to 0.1 % over 0–4 km (0.1 m steps)', () => {
+    const T0 = 300, p0 = 10e5; // Pa, L0 air at the ground
+    const a = S.air(T0);
+    const gamma = a.dryLapse / 1000; // K/m
+    const g = S.SET.g; // 9,81 m/s² (F2)
+    const Mxe = 0.131293, R = 8.314, cp = 158.3;
+    const Rs = R / Mxe;
+    // constant-gradient closed form
+    const expo = g / (Rs * gamma);
+    expect(expo).toBeCloseTo(cp / Rs, 2); // Γ = g/c_p makes the exponent c_p/R_s (= 2.5 for a monatomic gas)
+    // hydrostatic integration, 1 m steps
+    let p = p0, T = T0;
+    const dz = 0.1; // m; Euler error is O(dz) (1 m steps gave 0.18 %)
+    for (let z = 0; z < 4000 - 1e-9; z += dz) {
+      const rho = (p * Mxe) / (R * T);
+      p -= rho * g * dz;
+      T -= gamma * dz;
+    }
+    const closed = p0 * Math.pow(T / T0, expo);
+    expect(Math.abs(p - closed) / closed).toBeLessThan(1e-3);
+  });
+
+  it('phase: vapour branch above, solid branch below the triple point 161,38 K; both branches meet within 1 % there (actual 0,85 %)', () => {
+    const vap = S.xenonSaturation(161.38);
+    const sol = 0.816; // bar, NIST triple-point pressure
+    expect(S.xenonSaturation(161.37)).toBeCloseTo(0.816, 2);
+    expect(S.xenonSaturation(170)).toBeGreaterThan(S.xenonSaturation(165));
+    // the vapour branch (normal boiling point, ΔH 12.64 kJ/mol) reaches the triple point at ~0.823 bar: a 0.85 % mismatch
+    // is the honest size of the two-point Clausius–Clapeyron approximation, and it is allowed here
+    expect(Math.abs(vap - sol) / sol).toBeLessThan(0.01);
+    // monotonic on both sides
+    expect(S.xenonSaturation(200)).toBeGreaterThan(S.xenonSaturation(180));
+    expect(S.xenonSaturation(150)).toBeGreaterThan(S.xenonSaturation(140));
   });
 });

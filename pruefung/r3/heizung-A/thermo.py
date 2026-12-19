@@ -42,7 +42,7 @@ def lower_atm(Ts=312., Tt=190., pb=1.0):
 
 def run(F, eta=0.2, x0=None, K=100., Tb=190., kO=3e-18, kXe=2e-21, kCO2=5e-21, kO2=5e-21,
         N0=1e21, Tup=200., N0O=3e21, dz=100., H=300e3, mu=0.5, Tt=190., Ts=312., T0=None,
-        it_max=4000, Fx=0.0, ndep=1e18, wdep=1.0, hydro_lam=2.5, h2o_cool=True, PW300=3e-21, N0w=3e19, KW=1e-16, extra_esc_heat=True, quiet=True):
+        it_max=4000, Fx=0.0, ndep=1e18, wdep=1.0, hydro_lam=2.5, h2o_cool=True, PW300=3e-21, N0w=3e19, KW=1e-16, extra_esc_heat=True, quiet=True, oxy=None, anderson=0):
     if x0 is None: x0={'CO2':0.01,'O2':0.005,'O':0.01,'H2O':1e-7}
     xb=np.array([0.0]+[x0.get(s,0.0) for s in SP[1:]]); xb[0]=1-xb[1:].sum()
     pb=1.0
@@ -53,6 +53,7 @@ def run(F, eta=0.2, x0=None, K=100., Tb=190., kO=3e-18, kXe=2e-21, kCO2=5e-21, k
     nsp=np.zeros((5,n)); Phi=np.zeros(5)
     ntot=ntot_b*np.exp(-np.cumsum(M[0]*g/(k*Tb))*dz)
     status='ok'
+    hX=[]; hG=[]   # Anderson-Historie (anderson>0)
     for it in range(it_max):
         Tm=T
         # --- species structure (linear ODE per species, given ntot, mbar from previous) ---
@@ -89,6 +90,14 @@ def run(F, eta=0.2, x0=None, K=100., Tb=190., kO=3e-18, kXe=2e-21, kCO2=5e-21, k
                     Phi[i]=cc*nsp[i][ie]/(1+cc*yp[ie])
                     nsp[i]=np.maximum(nsp[i]-Phi[i]*yp,1e-30*nsp[i])
                 ntot=nsp.sum(0)
+        # --- Sauerstoff aus lokalem Photolyse-Gleichgewicht (Option A, 15.12.2026; oxy=None: alt, fest) ---
+        if oxy is not None:
+            col=np.cumsum(nsp[2][::-1])[::-1]*dz                 # O2-Säule oberhalb jeder Höhe, m⁻²
+            Jr=oxy['J0']*oxy['day']*np.exp(-oxy['sig']*col)       # Photolyserate, gedämpft durch O2 darüber
+            k3=4.7e-39*(300.0/T)**2*oxy['rf']                     # m⁶/s, O+O+M, M = Hauptgas
+            nO=np.sqrt(np.maximum(Jr*nsp[2],0.0)/(k3*ntot))       # n_O² = J·n_O2/(k3·n_M)
+            nsp[3]=np.minimum(nO,2*xb[2]*ntot)                    # Deckel: Sauerstoffbilanz am Basis-Mischungsverhältnis (nicht lokal, O2 wird oben nicht nachgeliefert)
+            ntot=nsp.sum(0)
         # --- heating ---
         Q=np.zeros(n)
         for fr,sg in BANDS:
@@ -135,7 +144,22 @@ def run(F, eta=0.2, x0=None, K=100., Tb=190., kO=3e-18, kXe=2e-21, kCO2=5e-21, k
         rhs=cap*T+vol*(Q-L-Lesc+dL*T)
         ab[1,0]=1; ab[0,1]=0; rhs[0]=Tb
         Tn=np.clip(solve_banded((1,1),ab,rhs),50,2e4)
-        ch=np.max(np.abs(Tn-T)/T); T=(1-RELAX)*T+RELAX*Tn
+        ch=np.max(np.abs(Tn-T)/T)
+        if anderson>0:
+            # Anderson-Beschleunigung der Fixpunktiteration T = Φ(T) (Typ II, Mischung RELAX).
+            # Hilft gegen Oszillationen; bei harter O-Kappe ohne stetigen Fixpunkt kann sie nicht helfen.
+            hX.append(T.copy()); hG.append(Tn-T)
+            if len(hX)>anderson+1: hX.pop(0); hG.pop(0)
+            if len(hX)==1:
+                T=T+RELAX*(Tn-T)
+            else:
+                dG=np.array([hG[i+1]-hG[i] for i in range(len(hG)-1)]).T
+                dX=np.array([hX[i+1]-hX[i] for i in range(len(hX)-1)]).T
+                gam=np.linalg.lstsq(dG,-hG[-1],rcond=None)[0]
+                T=T+RELAX*hG[-1]+(dX+RELAX*dG)@gam
+            T=np.clip(T,50,2e4)
+        else:
+            T=(1-RELAX)*T+RELAX*Tn
         ix=int(np.argmax(nsp[0]<0.5*ntot)) if np.any(nsp[0]<0.5*ntot) else n-1
         lamXe=GM*M[0]/(k*T[ix]*r[ix])
         if lamXe<hydro_lam or T.max()>1.5e4: status='hydro'; break

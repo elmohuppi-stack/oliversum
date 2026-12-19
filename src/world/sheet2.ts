@@ -3,8 +3,16 @@
 // other way round (plan.md, "Arbeitsregeln gegen das Chaos"). Pure functions, no imports from the game, so the game
 // is not touched and world 1 need not be frozen first. Tests: sheet2.test.ts.
 //
-// Data quality: constants marked [mem] come from memory (stage B at best, see weltkarte 1.2); replace by a cited
-// source before a value may count as stage A.
+// Data quality (Roadmap 1.4, 19.12.2026): belegt sind Xenon (NIST WebBook: M, Tc, Tripelpunkt, Siedepunkt, c_p) und die
+// CI-Häufigkeiten von U und der Platinmetalle (Lodders 2003, Table 6). Die übrigen [mem]-Marken bleiben, mit Grund:
+// - Wärmeproduktion U und Th (heatFlux): Standardwerte aus dem Lehrbuch, Quelle noch offen
+// - Hydratdichte 1,9·10³ kg/m³ (hydrateSink): keine Quelle gefunden; Festigkeit des Methanhydrats gegen Eis 20–40×
+//   (Durham et al. 2003, USGS) belegt nur die Richtung (dickere Gletscher), keine Zahl
+// - Verdampfungs- und Sublimationsenthalpie des Xenons, Wasser-Sättigung (Bolton 1980), Verdampfungswärme des Wassers:
+//   Richtwerte, Quelle noch offen
+// - Kohlenstoff im CI und Benchmark-Werte (CARBON_BENCH): Literaturbereiche, Quelle noch offen
+// - 5 500 K des Leuchtkörpers: Setzung, kein Messwert
+// Ein Wert mit [mem] zählt nicht als Stufe A.
 
 export const YEAR = 3.156e7; // s
 export const R_GAS = 8.314; // J/(mol K)
@@ -12,8 +20,8 @@ export const R_GAS = 8.314; // J/(mol K)
 // ---------- settings (D in the map: decided, not derived) ----------
 export const SET = {
   G: 6.674e-11 * 100, // F1
-  R: 63.5e3, // F2, "vorerst"
-  g: 9.81, // F2
+  R: 63.71e3, // F2, vom Spieler am 19.12.2026 auf 63,71 km gesetzt (vorher 63,5 „vorerst“)
+  g: 9.807, // F2, ebenso (vorher 9,81)
   /** the luminous body (F4): mass chosen so that Grünhafen runs with 7 km/s at a0 */
   Ms: 1.77e25,
   a0: 2.41e9, // Grünhafen's orbit radius
@@ -23,11 +31,11 @@ export const SET = {
   p0: 10e5, // Pa
   xe: 0.99,
   o2: 0.01,
-  Mxe: 0.1313, // kg/mol [mem]
+  Mxe: 0.131293, // kg/mol, NIST WebBook („Molecular weight“ 131.293; belegt 19.12.2026)
   Mo2: 0.032,
   gammaXe: 5 / 3, // monatomic
-  cpXe: 158.7, // J/(kg K) = 5/2 R / M
-  tCritXe: 289.7, // K [mem]
+  cpXe: 158.3, // J/(kg K) = c_p(ideal gas) / M = 20.786 / 0.131293; NIST Shomate (JANAF), belegt 19.12.2026
+  tCritXe: 289.74, // K, NIST WebBook (Theeuwes & Bearman 1970), belegt 19.12.2026
   /** inner structure (P0): core share of the mass */
   coreFrac: [0.61, 0.68] as const,
   /** U in the shell, ppm; Th/U (P0) */
@@ -81,6 +89,44 @@ export function star() {
   };
 }
 
+// ---------- Grünhafens Monde (Roadmap 1.4b, entschieden 19.12.2026) ----------
+/**
+ * Drei Monde. Entscheidungen des Spielers: der große Mond höchstens halb so groß wie der Planet im Radius (sonst
+ * Pluto–Charon, 0,51), hier 20 km; Kiesel kleiner als bisher; ein dritter, winziger Mond weit außen, exzentrisch und
+ * geneigt (eine Idee, die im fertigen Spiel nicht sein muss). Die Dichten sind Setzungen (Gestein gemischt mit Eis):
+ * die Schwerkraft folgt aus Radius und Dichte, g = 4/3·π·G·ρ·R. Bahnradien vom Mittelpunkt, m.
+ * Der Kleine Mond (Kiesel) liegt innerhalb der Synchronbahn (weltenbau.md F7: er fällt, in 0,04–60 Mio a), der große
+ * bei 3–4,6 Mio m; der dritte rückläufig (bis etwa 0,9 Hill-Radien stabil gegenüber 0,5 bei rechtläufigen,
+ * Hamilton & Burns 1991, aus dem Gedächtnis [mem], N-Körper-Lauf steht aus).
+ */
+export const MOONS = {
+  kiesel: { name: 'Kiesel', a: 500e3, R: 8e3, rho: 3000, e: 0, incDeg: 0 },
+  gross: { name: 'noch ohne Namen', a: 3.4e6, R: 20e3, rho: 3300, e: 0, incDeg: 0 },
+  klein: { name: 'noch ohne Namen', a: 5.2e6, R: 1e3, rho: 2000, e: 0.18, incDeg: 150 },
+};
+export type MoonKey = keyof typeof MOONS;
+
+export function moon(key: MoonKey) {
+  const m = MOONS[key];
+  const mass = (4 / 3) * Math.PI * m.R ** 3 * m.rho;
+  const g = (4 / 3) * Math.PI * SET.G * m.rho * m.R;
+  const hill = m.a * Math.cbrt(mass / (3 * planet().M));
+  return {
+    ...m, mass, g, hill,
+    vEsc: Math.sqrt(2 * g * m.R),
+    vOrbSurface: Math.sqrt(g * m.R),
+    /** Verhältnis der Radien zum Planeten (Pluto–Charon 0,51; Erde–Mond 0,27) */
+    radiusRatio: m.R / SET.R,
+    massRatio: mass / planet().M,
+    periapsis: m.a * (1 - m.e),
+    apoapsis: m.a * (1 + m.e),
+    periodH: (2 * Math.PI * Math.sqrt(m.a ** 3 / planet().GM)) / 3600,
+  };
+}
+
+/** Einflusssphäre (Laplace) von Grünhafen um den Leuchtkörper: r = a · (m / M)^(2/5); darin gilt seine Schwerkraft */
+export const soiHome = () => SET.a0 * Math.pow(planet().M / SET.Ms, 0.4);
+
 /** equilibrium temperature of a body at ratio a/a0 for albedo A (a measure of position only) */
 export function tEq(ratio: number, albedo = 0.3) {
   const f = SET.L / (4 * Math.PI * (ratio * SET.a0) ** 2);
@@ -128,6 +174,23 @@ export function air(T: number) {
   };
 }
 
+/**
+ * Die Luft von Newton, wie das Spiel sie braucht (19.12.2026, Roadmap 2.2): Druck, mittlere Molekülmasse (u), c_p/R, Boden-
+ * temperatur und Skalenhöhe H = R·T/(M·g) in m. Das Spiel liest sie hier, nicht aus eigenen Zahlen; der Test
+ * `world2-air.test.ts` prüft Dichte und Schall gegen `air()`.
+ */
+export function gameAir(T = 293) {
+  const M = SET.xe * SET.Mxe + SET.o2 * SET.Mo2;
+  return {
+    p0: SET.p0,
+    molecule: M * 1000,
+    cpR: SET.xe * 2.5 + SET.o2 * 3.5,
+    ground: T,
+    share: SET.xe,
+    H: (R_GAS * T) / (M * SET.g),
+  };
+}
+
 /** O2 inventory of the air: the column of O2 in a well-mixed air of mean molar mass */
 export function o2Inventory(o2 = SET.o2) {
   const { p0, g } = SET;
@@ -156,11 +219,11 @@ export function heatFlux(uPpm: number, coreFrac: number) {
   return P / planet().A;
 }
 
-/** enrichment over CI chondrites; CI: U 8 ppb, platinum metals ~3.3 ppm [mem] */
+/** enrichment over CI chondrites. CI (Lodders 2003, Table 6, Si = 10⁶): U 9.306·10⁻³ atoms → 8.4 ppb by mass; Pt-group (Ru, Rh, Pd, Os, Ir, Pt) 9.0·10² µg per 10⁶ Si → 3.4 ppm by mass (belegt 19.12.2026, Rh 0.3708 aus derselben Tabelle) */
 export function enrichment(pgeShareOfCore: number, coreFrac: number, uPpm: number) {
   const uBulk = uPpm * 1e-6 * (1 - coreFrac);
   const pgeBulk = pgeShareOfCore * coreFrac;
-  return { u: uBulk / 8e-9, pge: pgeBulk / 3.3e-6 };
+  return { u: uBulk / 8.4e-9, pge: pgeBulk / 3.4e-6 };
 }
 
 // ---------- oxygen, carbon, water ----------
@@ -291,6 +354,22 @@ export function tideWaveFlux(dpPa: number, T = 300) {
 /** luminous body's black-body temperature, K. [mem] 5500 K as in 5.19; the real spectrum below 145 nm is open (chromosphere excess, F6). */
 export const T_STAR = 5500;
 
+/**
+ * Spektrum-Setzung Option A (Spieler, 13.12.2026): ohne Chromosphäre liegt das Ultraviolett unter einer kühleren
+ * Schicht. Proxy: ein Planck-Verlauf mit T_UV für die Wellenlängen unter 200 nm, dazu T_STAR im Sichtbaren.
+ * T_UV = 4 500 K ist vom Spieler bestätigt (19.12.2026, Phase 0, Schritt 0.1). Die echte Form braucht
+ * eine Quelle (Stufe A: gemessenes Sonnenspektrum, z. B. SORCE/SOLSTICE, auf den Leuchtkörper skaliert).
+ */
+export const T_UV = 4500;
+
+/** Band flux at the planet under Option A: Planck T_UV below 200 nm, T_STAR above, W/m² (no atmosphere). */
+export function planetBandFluxA(nm1: number, nm2: number) {
+  const lo = Math.max(nm1, 0), hi = Math.min(nm2, 200);
+  const uv = hi > lo ? planetBandFlux(lo, hi, T_UV) : 0;
+  const vis = nm2 > 200 ? planetBandFlux(Math.max(nm1, 200), nm2, T_STAR) : 0;
+  return uv + vis;
+}
+
 /** photon-energy flux at the planet between two wavelengths (nm) from a black body of T_STAR, W/m² (no atmosphere). Abschätzung A. */
 export function planetBandFlux(nm1: number, nm2: number, T = T_STAR) {
   const h = 6.626e-34, c = 2.998e8, kB = 1.381e-23;
@@ -307,18 +386,19 @@ export function planetBandFlux(nm1: number, nm2: number, T = T_STAR) {
 /**
  * Greatest extra heating of the upper layer (global mean, after efficiency) that keeps the exobase ≤ 270 K and the air
  * bound, W/m², by the density n (m⁻³) where it is deposited. 5.19 thermosphere model with an added Gaussian heating
- * (pruefung/r3/heizung-A, scanA2/scanA3). Basis: XUV 4·10⁻⁴ W/m² (F6), O₂ 1 %, 1 % atomic O. `inf` = no limit up to 0.3 W/m².
+ * (pruefung/r3/heizung-A, scanA2/scanA3). Basis: XUV 4·10⁻⁴ W/m² (F6 alt). **F6 ist seit 19.12.2026 5·10⁻⁴; diese Tabelle ist noch nicht neu gerechnet.**  O₂ 1 %, 1 % atomic O. `inf` = no limit up to 0.3 W/m².
  * Rows: CO₂ 0.1 %, 0.3 %. Columns: n = 10¹⁶, 10¹⁷, 10¹⁸, 10¹⁹, 6·10¹⁹.
+ * Updated 19.12.2026 to F6 = 5·10⁻⁴ (pruefung/r3/heizung-F6-5e-4); the earlier values were for 4·10⁻⁴.
  */
 export const HEAT_TOLERANCE = {
   n: [1e16, 1e17, 1e18, 1e19, 6e19],
   co2: [0.001, 0.003],
   atomicO1pc: [
-    [2.5e-5, 6.7e-5, 3.4e-4, 4.3e-2, Infinity],
-    [3.5e-5, 1.3e-4, 8.9e-4, 1.1e-1, Infinity],
+    [2.5e-5, 6.7e-5, 1.8e-4, 4.3e-2, Infinity],
+    [3.5e-5, 9.3e-5, 6.4e-4, 1.1e-1, Infinity],
   ],
-  /** same with only 0.01 % atomic O (CO₂ 0.1 %): 10–300× less */
-  atomicO001pc: [3.6e-6, 7.0e-6, 1.8e-5, 1.3e-4, 2.3e-3],
+  /** same with only 0.01 % atomic O, CO₂ 0.3 %: 30–600× less. CO₂ 0.1 % with 0.01 % O is already above 270 K with no extra heating (tolerance 0). */
+  atomicO001pc: [3.6e-6, 7.0e-6, 1.8e-5, 1.8e-4, 8.6e-3],
 };
 
 /** tolerated extra heating at density n for CO₂ row `iCo2` (0: 0.1 %, 1: 0.3 %), log-log interpolation between the scanned densities */
@@ -381,24 +461,58 @@ export function steadyPressure(T0: number, hs: number, landFraction: number, thi
   return (lo + hi) / 2;
 }
 
-/** Xe saturation pressure (bar), ideal-gas Clausius–Clapeyron [mem]: vapour from the normal boiling point (165.05 K, 1.013 bar, 12.64 kJ/mol), solid below the triple point (161.4 K, 0.817 bar, 15.8 kJ/mol) */
+/** Xe saturation pressure (bar), ideal-gas Clausius–Clapeyron: vapour from the normal boiling point (165.02 K, 1.013 bar, NIST WebBook; Verdampfungsenthalpie 12.64 kJ/mol [mem]), solid below the triple point (161.38 K, 0.816 bar, NIST, belegt 19.12.2026; Sublimationsenthalpie 15.8 kJ/mol [mem]) */
 export function xenonSaturation(T: number) {
   const R = 8.314;
-  if (T >= 161.4) return 1.013 * Math.exp(-(12640 / R) * (1 / T - 1 / 165.05));
-  return 0.8168 * Math.exp(-(15800 / R) * (1 / T - 1 / 161.4));
+  if (T >= 161.38) return 1.013 * Math.exp(-(12640 / R) * (1 / T - 1 / 165.02));
+  return 0.816 * Math.exp(-(15800 / R) * (1 / T - 1 / 161.38));
 }
 
-/** height (km) at which the dry adiabat (or a lapse rate `lapse` K/km) reaches xenon saturation: above it xenon freezes out of the air (cold trap) */
+/**
+ * height (km) at which the dry adiabat (or a constant lapse rate `lapse` K/km) reaches xenon saturation (cold trap).
+ * At the crossing T ≈ 176–186 K, above the triple point (161.4 K): xenon condenses as LIQUID (dew, rain, fog), not frost.
+ * The pressure follows the hydrostatic law for the given lapse, p ∝ T^(g/(R_s·Γ)); for the dry adiabat that is T^(c_p/R_s).
+ * (Fixed 13.12.2026, Durchsicht 8: the constant-lapse branch used the dry exponent; 37 K/km gave 3.2–3.7 km, correct
+ * hydrostatics gives 4.0–4.5 km. A constant moist lapse up to 4 km is unrealistic anyway: use `xenonCondensationMoist`.)
+ * Caveat: the infinite adiabat ignores the tropopause; if the air above ~2 km is radiative at ~210–230 K, xenon never
+ * condenses (weltkarte, Eingangsliste).
+ */
 export function xenonFrostHeight(T0: number, p0Bar = 10, lapse?: number) {
   const a = air(T0);
   const L = lapse ?? a.dryLapse;
+  const k = SET.g / ((R_GAS / SET.Mxe) * (L / 1000));
   for (let z = 0; z < 8; z += 0.001) {
     const T = T0 - L * z;
     if (T <= 20) break;
-    const p = p0Bar * Math.pow(T / T0, a.kAdiabat);
+    const p = p0Bar * Math.pow(T / T0, k);
     if (p >= 0.0 && xenonSaturation(T) <= p * SET.xe) return z;
   }
   return NaN;
+}
+
+/** water saturation pressure over liquid, Pa (Bolton 1980 form) [mem] */
+export function waterSaturation(T: number) {
+  const c = T - 273.15;
+  return 611.2 * Math.exp((17.67 * c) / (c + 243.5));
+}
+
+/**
+ * Xenon condensation height (km) along a pseudo-adiabat that is saturated with water at the ground and dries out with
+ * height (the lapse rate rises from ~34–43 K/km at the sea towards the dry 62 K/km). Hydrostatic in 1 m steps, ideal gas,
+ * latent heat of water 2.5 MJ/kg [mem]. Same caveat as `xenonFrostHeight` (tropopause). Durchsicht 8, 13.12.2026.
+ */
+export function xenonCondensationMoist(T0: number, p0Bar = 10) {
+  const Rs = R_GAS / SET.Mxe, cp = SET.cpXe, g = SET.g, Lv = 2.5e6, eps = 0.018 / SET.Mxe;
+  let T = T0, p = p0Bar * 1e5;
+  for (let z = 0; z < 8000; z += 1) {
+    const e = waterSaturation(T);
+    const r = (eps * e) / (p - e);
+    const lapse = (g / cp) * (1 + (Lv * r) / (Rs * T)) / (1 + (Lv * Lv * r) / (cp * 461.5 * T * T));
+    T -= lapse;
+    p *= Math.exp(-g / (Rs * T));
+    if (xenonSaturation(T) * 1e5 <= p * SET.xe) return { km: (z + 1) / 1000, T, pBar: p / 1e5 };
+  }
+  return { km: NaN, T, pBar: p / 1e5 };
 }
 
 // ---------- carbon budget of the air (map A1, L9; Abschätzung B) ----------
@@ -436,4 +550,45 @@ export function carbonShareHistory(segments: [number, number][], lavaKgS: number
   const o2 = segments.reduce((s, [yrs, x]) => s + (oxygenEscapeSplit(x) + lavaKgS) * yrs * YEAR, 0);
   const C = o2 * (12 / 32);
   return shell().map((s) => C / s.mass);
+}
+
+// ---------- redox balance of the air (map A1, Frage 84; Durchsicht 8, 3.4; 19. Dezember 2026) ----------
+/**
+ * Oxidationskraft: Jedes O₂, das ins All entweicht, muss ein oxidierter Stoff bezahlen. Zwei Quellen liefern es:
+ * - Karbonat-Kohlenstoff: CO₂ wird per Photosynthese reduziert und begraben, dabei bleibt ½ … 1 O₂ je C in der Luft.
+ *   Je kg C 32/12 kg O₂ (1 mol C → 1 mol O₂).
+ * - Wasser: H₂O → ½ O₂ + H₂, der Wasserstoff entweicht. Je kg H₂O 0,5·32/18 = 0,889 kg O₂ (das ist der Meeresverlust, L4).
+ * Senken: die Lava (kg O₂/s, L9/P1) und reduzierter Kohlenstoff, der oxidiert wird (hier 0, siehe Parameter).
+ * Nicht enthalten: Fe³⁺ und Sulfat im Gestein (würden die Bilanz weiter entlasten, nicht gerechnet).
+ */
+export const WATER_O2_PER_KG = (0.5 * 32) / 18;
+
+/** Wasser im Material, kg (Setzung „früher mehr Wasser“, 9·10¹⁶ kg, Weltkarte L4 / A1; trockener als CI-Chondrit) */
+export const WATER_SHELL_KG = 9e16;
+
+/**
+ * Karbonat-Kohlenstoff der Schale, der für den O₂-Verlust gebraucht wird, nach Abzug des Wassers.
+ * `lossKgS` und `lavaKgS` in kg O₂/s, `years` in a, `waterKg` in kg H₂O. Rückgabe je Kern: Masse C (kg), Anteil an der Schale
+ * und Anteil als CaCO₃ (Kalk, Karst).
+ */
+export function redoxCarbonNeed(lossKgS: number, lavaKgS: number, years: number, waterKg = WATER_SHELL_KG) {
+  const demandO2 = (lossKgS + lavaKgS) * years * YEAR;
+  const waterO2 = waterKg * WATER_O2_PER_KG;
+  const restO2 = Math.max(0, demandO2 - waterO2);
+  const C = restO2 * (12 / 32);
+  return shell().map((s) => ({
+    core: s.core,
+    demandO2,
+    waterO2,
+    C,
+    shareC: C / s.mass,
+    shareCaCO3: (C * (100 / 12)) / s.mass,
+  }));
+}
+
+/** Zeit (a), die die Luft mit Karbonat-C-Anteil `shareC` und Wasser `waterKg` bei konstanten Senken trägt */
+export function redoxAge(shareC: number, lossKgS: number, lavaKgS: number, coreIndex = 0, waterKg = WATER_SHELL_KG) {
+  const C = shareC * shell()[coreIndex].mass;
+  const o2Total = C * (32 / 12) + waterKg * WATER_O2_PER_KG;
+  return o2Total / ((lossKgS + lavaKgS) * YEAR);
 }

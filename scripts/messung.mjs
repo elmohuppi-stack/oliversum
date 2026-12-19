@@ -1,16 +1,23 @@
 // Leistungsmessung: baut das Spiel, startet es im Chrome (mit Fenster, ohne 60-Hz-Bremse) und misst bei
-// Kopernikus den Start, einen Abstieg und einen Tiefflug über Grünhafen. Das Ergebnis kommt nach
-// messungen/<version>.json und wird mit der letzten früheren Messung verglichen. Bei jeder Version laufen
-// lassen: ein Rückschritt fällt dann sofort auf.
+// Kopernikus den Start, einen Abstieg und einen Tiefflug über Grünhafen. Abstieg und Tiefflug laufen je
+// dreimal (jeweils nach einem frischen Laden der Seite); gespeichert wird der **Median** jeder Zahl, dazu
+// alle Läufe unter `laeufe`. Einzelläufe streuen stark (derselbe Code gab im Abstieg p95 37 bis 104 ms).
+// Das Ergebnis kommt nach messungen/<version>.json und wird mit der letzten früheren Messung verglichen.
+// Bei jeder Version laufen lassen: ein Rückschritt fällt dann sofort auf.
 //
-//   npm run messung                 (oder: node scripts/messung.mjs [--size kopernikus] [--query "&terrain=main"] [--touch])
+//   npm run messung                 (oder: node scripts/messung.mjs [--size kopernikus] [--query "&terrain=main"] [--touch] [--laeufe 3])
+//   npm run messung -- --size welt2 (Grünhafen mit R 63,5 km; Datei <version>-welt2.json; der Tiefflug fliegt auf jeder Größe 250 m/s)
+//
+// Beim Messen keine anderen Fenster offen lassen, vor allem keine zweite Spielseite.
 //
 // --touch: als Touch-Gerät (grober Zeiger, also Grafik Mittel und weniger Arbeiter fürs Gelände), gespeichert
 // als messungen/<version>-touch.json und nur mit solchen verglichen. Ein Telefon ist es nicht: Der Rechner
 // bleibt derselbe, man sieht nur, was die Einstellungen für Touch kosten.
 //
 // Zahlen: Zeit pro Bild (Mittel, 95 %, längstes), Hänger (Bilder über 50 ms), fehlende Kacheln. Sie hängen
-// vom Rechner ab: nur Messungen vom selben Rechner vergleichen (der Name steht in der Datei).
+// vom Rechner ab: nur Messungen vom selben Rechner vergleichen (der Name steht in der Datei). Darum liegen die
+// Messungen vom Mac (die ersten, bis 0.6.69) in messungen/, die von anderen Systemen in messungen/<system>/
+// (z. B. messungen/linux/); verglichen wird nur innerhalb eines Ordners.
 import { build, preview } from 'vite';
 import { chromium } from 'playwright-core';
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
@@ -22,8 +29,10 @@ const arg = (name, def) => {
   return i >= 0 ? process.argv[i + 1] : def;
 };
 const size = arg('--size', 'kopernikus'), extra = arg('--query', ''), touch = process.argv.includes('--touch');
+const runs = Math.max(1, Number(arg('--laeufe', '3')) || 3);
 const version = JSON.parse(readFileSync('package.json', 'utf8')).version;
-const file = `${version}${touch ? '-touch' : ''}`;
+const file = `${version}${size !== 'kopernikus' ? `-${size}` : ''}${touch ? '-touch' : ''}`;
+const dir = platform() === 'darwin' ? 'messungen' : `messungen/${platform()}`;
 const commit = execSync('git rev-parse --short HEAD').toString().trim();
 const dirty = execSync('git status --porcelain').toString().trim() !== '';
 
@@ -39,7 +48,8 @@ try {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
-  await page.addInitScript((sz) => localStorage.setItem('oliversum.settings.v1', JSON.stringify({ music: false, sound: 'off', planetSize: sz })), size);
+  // beide Schlüssel: Welt 1 (bis 0.6.71) und Welt 2 (ab 0.6.72, src/world/epoch.ts), damit die Messung ältere Builds mitmisst
+  await page.addInitScript((sz) => { const v = JSON.stringify({ music: false, sound: 'off', planetSize: sz }); localStorage.setItem('oliversum.settings.v1', v); localStorage.setItem('oliversum.welt2.settings.v1', v); }, size);
   const ready = () => page.waitForFunction(() => window.__oliversum?.ready, null, { timeout: 120000 });
 
   // erster Start: die Fernbilder werden gebacken und im Browser behalten; danach misst jeder Start den
@@ -57,7 +67,6 @@ try {
   loads.sort((a, b) => a - b);
   result.start = { median_s: +(loads[1] / 1000).toFixed(2), all_s: loads.map((x) => +(x / 1000).toFixed(2)) };
   console.log(`Start bis spielbereit: ${result.start.median_s} s`);
-  await page.waitForTimeout(6000);
 
   // ein Weg über Grünhafen: f(t) → [Winkel vom Landeplatz, Höhe über Grund]; die Seite setzt das Schiff
   // jedes Bild dorthin und zählt
@@ -66,7 +75,7 @@ try {
     const V = s.pos.constructor;
     const pad = new V(p.pad.x, p.pad.y, p.pad.z).applyQuaternion(p.spin.q);
     const side = new V(0, 1, 0).cross(pad).normalize();
-    const f = new Function('t', 'return ' + path);
+    const f = (t) => new Function('t', 'R', 'return ' + path)(t, p.radius);
     const ground = (d) => p.radius + Math.max(p.height(d.clone().applyQuaternion(p.spin.qi)), p.seaLevel ?? -1e9);
     const at = (t) => { const [ang, alt] = f(t); const d = pad.clone().applyAxisAngle(side, ang).normalize(); return d.multiplyScalar(ground(d) + alt); };
     const frames = [], queue = [];
@@ -107,10 +116,22 @@ try {
       fertig_nach_s: +r.settle.toFixed(1),
     };
   };
-  console.log('Abstieg 15 km → 150 m in 15 s …');
-  result.abstieg = stats(await fly(15, '[0, 150 + 14850 * Math.pow(1 - t / 15, 2)]'));
-  console.log('Tiefflug 120 m über Grund, 250 m/s, 20 s …');
-  result.tiefflug = stats(await fly(20, '[0.3 + t * 250 / 6350, 120]'));
+  const median = (xs) => { const a = [...xs].sort((x, y) => x - y), n = a.length; return n % 2 ? a[(n - 1) / 2] : (a[n / 2 - 1] + a[n / 2]) / 2; };
+  const medians = (list) => Object.fromEntries(Object.keys(list[0]).map((k) => [k, +median(list.map((r) => r[k])).toFixed(1)]));
+  result.laeufe = [];
+  for (let i = 1; i <= runs; i++) {
+    // jeder Lauf mit frisch geladener Seite, damit er vom gleichen Zustand ausgeht
+    await page.goto(url);
+    await ready();
+    await page.waitForTimeout(6000);
+    console.log(`Lauf ${i} von ${runs}: Abstieg 15 km → 150 m in 15 s, Tiefflug 120 m über Grund, 250 m/s, 20 s …`);
+    const abstieg = stats(await fly(15, '[0, 150 + 14850 * Math.pow(1 - t / 15, 2)]'));
+    const tiefflug = stats(await fly(20, '[0.3 + t * 250 / R, 120]'));
+    console.log(`  Abstieg p95 ${abstieg.p95_ms} ms, Tiefflug p95 ${tiefflug.p95_ms} ms`);
+    result.laeufe.push({ abstieg, tiefflug });
+  }
+  result.abstieg = medians(result.laeufe.map((r) => r.abstieg));
+  result.tiefflug = medians(result.laeufe.map((r) => r.tiefflug));
   result.fehler = errors.slice(0, 5);
 } finally {
   await browser.close();
@@ -118,20 +139,21 @@ try {
 }
 
 // speichern und mit der letzten früheren Messung vergleichen
-mkdirSync('messungen', { recursive: true });
+mkdirSync(dir, { recursive: true });
 // die höchste Version unter dieser; eine Messung unter Last bekommt von Hand "ausgelassen_beim_vergleich": true und einen "hinweis"
 const num = (v) => v.split('.').reduce((a, x) => a * 1000 + Number(x), 0);
-const earlier = readdirSync('messungen').filter((n) => n.endsWith('.json'))
-  .map((n) => JSON.parse(readFileSync(`messungen/${n}`, 'utf8')))
+const earlier = readdirSync(dir).filter((n) => n.endsWith('.json'))
+  .map((n) => JSON.parse(readFileSync(`${dir}/${n}`, 'utf8')))
   .filter((m) => m.size === size && m.query === extra && !!m.touch === touch && num(m.version) < num(version) && !m.ausgelassen_beim_vergleich)
   .sort((a, b) => num(a.version) - num(b.version)).pop();
-writeFileSync(`messungen/${file}.json`, JSON.stringify(result, null, 2) + '\n');
+writeFileSync(`${dir}/${file}.json`, JSON.stringify(result, null, 2) + '\n');
 
 const row = (name, now, was) => {
   const d = was === undefined ? '' : ` (vorher ${was}${now > was ? ', mehr' : now < was ? ', weniger' : ''})`;
   console.log(`  ${name.padEnd(28)} ${String(now).padStart(7)}${d}`);
 };
 console.log(`\nMessung ${version} (${result.commit}) auf ${result.machine}${earlier ? `, verglichen mit ${earlier.version}` : ''}`);
+console.log(`  Median aus ${runs} Läufen; p95 je Lauf: Abstieg ${result.laeufe.map((r) => r.abstieg.p95_ms).join(' / ')}, Tiefflug ${result.laeufe.map((r) => r.tiefflug.p95_ms).join(' / ')} ms`);
 if (earlier?.hinweis) console.log(`  Hinweis zur früheren Messung: ${earlier.hinweis}`);
 if (earlier && earlier.machine !== result.machine) console.log('  Achtung: die frühere Messung kam von einem anderen Rechner.');
 row('Start bis spielbereit (s)', result.start.median_s, earlier?.start.median_s);
@@ -140,4 +162,4 @@ for (const part of ['abstieg', 'tiefflug']) {
   for (const [k, v] of Object.entries(result[part])) row(k, v, earlier?.[part]?.[k]);
 }
 if (result.fehler.length) console.log('Fehler im Spiel:\n  ' + result.fehler.join('\n  '));
-console.log(`\nGespeichert: messungen/${file}.json`);
+console.log(`\nGespeichert: ${dir}/${file}.json`);

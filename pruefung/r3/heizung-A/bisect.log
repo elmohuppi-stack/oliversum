@@ -1,0 +1,39 @@
+Traceback (most recent call last):
+  File "/home/olivekingkong2/workspaces/oliversum/pruefung/r3/heizung-A/bisect.py", line 5, in <module>
+    import math, re, time, numpy as np, thermo as t
+  File "/home/olivekingkong2/workspaces/oliversum/pruefung/r3/heizung-A/thermo.py", line 7, in <module>
+    from scipy.linalg import solve_banded
+  File "/tmp/claude-1002/s/671466400801/scratchpad/np/scipy/linalg/__init__.py", line 201, in <module>
+    from ._misc import *
+  File "/tmp/claude-1002/s/671466400801/scratchpad/np/scipy/linalg/_misc.py", line 6, in <module>
+    from scipy._lib._util import _deprecate_dtypes
+  File "/tmp/claude-1002/s/671466400801/scratchpad/np/scipy/_lib/_util.py", line 16, in <module>
+    from scipy._lib._array_api import (Array, array_namespace, is_lazy_array, is_numpy,
+                                       is_marray, xp_size, xp_result_device, xp_result_type)
+  File "/tmp/claude-1002/s/671466400801/scratchpad/np/scipy/_lib/_array_api.py", line 24, in <module>
+    from scipy._external.array_api_compat import (
+    ...<17 lines>...
+    )
+  File "/tmp/claude-1002/s/671466400801/scratchpad/np/scipy/_external/array_api_compat/numpy/__init__.py", line 9, in <module>
+    __all__ = clone_module("numpy", globals())
+  File "/tmp/claude-1002/s/671466400801/scratchpad/np/scipy/_external/array_api_compat/_internal.py", line 64, in clone_module
+    exec(f"from {mod.__name__} import *", objs)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 1, in <module>
+  File "/tmp/claude-1002/s/671466400801/scratchpad/np/numpy/testing/__init__.py", line 11, in <module>
+    from ._private import extbuild
+  File "/tmp/claude-1002/s/671466400801/scratchpad/np/numpy/testing/_private/extbuild.py", line 13, in <module>
+    from .utils import run_subprocess
+  File "/tmp/claude-1002/s/671466400801/scratchpad/np/numpy/testing/_private/utils.py", line 23, in <module>
+    from tempfile import mkdtemp, mkstemp
+  File "/usr/lib/python3.14/tempfile.py", line 45, in <module>
+    from random import Random as _Random
+  File "/usr/lib/python3.14/random.py", line 61, in <module>
+    from bisect import bisect as _bisect
+  File "/home/olivekingkong2/workspaces/oliversum/pruefung/r3/heizung-A/bisect.py", line 39, in <module>
+    passed,Tm=ok(mid,n,rf)
+              ~~^^^^^^^^^^
+  File "/home/olivekingkong2/workspaces/oliversum/pruefung/r3/heizung-A/bisect.py", line 12, in ok
+    d=t.run(4e-4,Fx=Fx,ndep=n,x0=X0,it_max=1500,oxy=dict(J0=3.0e-6,day=1.0,sig=2.8e-22,rf=rf))
+      ^^^^^
+AttributeError: module 'thermo' has no attribute 'run' (consider renaming '/home/olivekingkong2/workspaces/oliversum/pruefung/r3/heizung-A/thermo.py' if it has the same name as a library you intended to import)

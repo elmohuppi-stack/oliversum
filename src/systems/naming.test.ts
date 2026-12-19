@@ -1,6 +1,6 @@
 // The namer mode: which bodies have names from the start, who may be named, and how the names come and go.
 import { describe, expect, it } from 'vitest';
-import { applyNaming, bornNamed, loadNaming, markSeen, namable, saveNaming, shownName, type Naming } from './naming';
+import { NAMING_KEY, applyNaming, bornNamed, loadNaming, markSeen, namable, saveNaming, shownName, type Naming } from './naming';
 import { standardSystem } from './standard';
 
 const empty = (): Naming => ({ given: {}, seen: [] });
@@ -77,7 +77,7 @@ describe('the namer mode', () => {
     expect(back.seen).toEqual(['knolle']);
     // nothing stored, or nonsense: empty
     expect(loadNaming(store())).toEqual({ given: {}, seen: [] });
-    st.setItem('oliversum.names.v1', 'kaputt');
+    st.setItem(NAMING_KEY, 'kaputt');
     expect(loadNaming(st)).toEqual({ given: {}, seen: [] });
   });
 });

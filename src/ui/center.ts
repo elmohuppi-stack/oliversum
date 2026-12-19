@@ -2,7 +2,7 @@
 // go to anything out there, recover what stands on Grünhafen (its crew goes back to the base), and see
 // who is at the base and who is missing.
 
-import type { VehicleKind } from '../ship/spec';
+import { isFalkeClass, type VehicleKind } from '../ship/spec';
 
 /** where a new ship starts at home: the pad, the runway, the parking lot or the balloon field (11.12.2026) */
 export type Site = 'pad' | 'runway' | 'parking' | 'balloon';
@@ -160,7 +160,7 @@ export class Center {
       el('div', { className: 'row' }, el('span', { textContent: `Mannschaft (${this.crew.length}/${seats})` }), crewSeg),
     );
     if (!base.length) p.append(el('p', { className: 'note', textContent: 'In der Basis ist gerade niemand. Wirb jemanden an, oder birg ein Schiff mit Mannschaft.' }));
-    if (vehicle.kind !== 'falke') p.append(el('p', { className: 'note', textContent: 'Erste Testversion aus der langsamen Zeit: zum Ausprobieren, noch ohne Feinschliff.' }));
+    if (!isFalkeClass(vehicle.kind)) p.append(el('p', { className: 'note', textContent: 'Erste Testversion aus der langsamen Zeit: zum Ausprobieren, noch ohne Feinschliff.' }));
     if (vehicle.needsPilot && !this.crew.length) p.append(el('p', { className: 'note', textContent: `${vehicle.name} braucht jemanden am Steuer: wähle mindestens eine Person.` }));
     if (there.length) p.append(el('p', { className: 'note', textContent: `${SITE_AT[this.site][0].toUpperCase()}${SITE_AT[this.site].slice(1)}: ${there.join(', ')} · wird beim Start geborgen` }));
     p.append(launch);

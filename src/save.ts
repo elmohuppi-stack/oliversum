@@ -11,14 +11,16 @@ import type { VehicleKind } from './ship/spec';
 import { checkSystemData } from './systems/active';
 import type { SystemData } from './systems/data';
 import { SIZE_SCALE, type PlanetSize } from './systems/standard';
+import { WORLD, worldKey } from './world/epoch';
 
-/** 6: no ship at all (noShip), or nothing controlled, in the space center (8.12.2026).
+/** 7: the save carries its world (`world`, 19.12.2026); a save without it is from world 1 and is refused here.
+ *  6: no ship at all (noShip), or nothing controlled, in the space center (8.12.2026).
  *  2: an own system travels in the save (7.12.2026). 3: the bodies turn (8.12.2026); older saves hold the
  *  ship in the body's frame of then, which restoreShip turns to where the body is now. 5: every craft, the
  *  crews and the astronauts outside, and which one is controlled (8.12.2026); older saves are one ship with
  *  one pilot */
-export const SAVE_VERSION = 6;
-const KEY = 'oliversum.saves.v1';
+export const SAVE_VERSION = 7;
+const KEY = worldKey('saves.v1');
 
 type V3 = [number, number, number];
 type Q4 = [number, number, number, number];
@@ -26,6 +28,8 @@ type Q4 = [number, number, number, number];
 export interface SaveGame {
   /** format version */
   v: number;
+  /** since 7: the world the save belongs to (world/epoch.ts) */
+  world?: string;
   name: string;
   /** when it was saved, ms since 1970 */
   savedAt: number;
@@ -162,6 +166,7 @@ export function makeSave(i: SaveInput): SaveGame {
   const s = i.ship;
   return {
     v: SAVE_VERSION,
+    world: WORLD,
     name: i.name,
     savedAt: i.now ?? Date.now(),
     size: i.size,
@@ -224,7 +229,7 @@ export function restoreShip(g: SaveGame, s: ShipState, spin: Spin | null = null,
 }
 
 const MODES = ['landed', 'hover', 'flight', 'full'];
-const KINDS: VehicleKind[] = ['falke', 'auto', 'ballon', 'flieger'];
+const KINDS: VehicleKind[] = ['falke', 'hyperfalke', 'auto', 'ballon', 'flieger'];
 /** the kind of a saved ship (missing or unknown: the Falke) */
 export const kindOf = (w: SavedShipState | undefined): VehicleKind => (w?.kind && KINDS.includes(w.kind) ? w.kind : 'falke');
 const isNum = (x: unknown): x is number => typeof x === 'number' && Number.isFinite(x);
@@ -263,6 +268,8 @@ export function parseSave(json: string): SaveGame {
 export function checkSave(g: SaveGame): void {
   if (!g || typeof g !== 'object' || typeof g.v !== 'number') throw new Error('Das ist kein Oliversum-Spielstand.');
   if (g.v > SAVE_VERSION) throw new Error('Der Spielstand ist von einer neueren Version des Spiels.');
+  // a save from before the worlds were told apart is from world 1 (G = 1000×) and does not fit this one
+  if (g.world !== WORLD) throw new Error('Dieser Spielstand ist aus Welt 1 (alter Maßstab). Er lässt sich nur im Spiel unter „welt-1“ weiterspielen.');
   // the size "Test" became "Kopernikus" (8.12.2026)
   if ((g.size as string) === 'test') g.size = 'kopernikus';
   if (!(g.size in SIZE_SCALE)) throw new Error('Unbekannte Planetengröße im Spielstand.');

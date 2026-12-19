@@ -1,5 +1,6 @@
 import { Quaternion, Vector3 } from 'three';
 import { describe, expect, it } from 'vitest';
+import { worldKey } from './world/epoch';
 import { FIRST_PILOT, SAVE_VERSION, fileName, loadStore, makeSave, parseSave, restoreShip, restoreWalker, writeStore } from './save';
 import { ASTRONAUT, newAstronaut } from './astro/astronaut';
 import { spawnOnPad } from './ship/flight';
@@ -120,6 +121,9 @@ describe('saves', () => {
     expect(() => parseSave('{"a":1}')).toThrow(/kein Oliversum/);
     const g = makeSave(input());
     expect(() => parseSave(JSON.stringify({ ...g, v: 99 }))).toThrow(/neueren/);
+    // a save without a world is from world 1 (before the worlds were told apart), another world is refused too
+    expect(() => parseSave(JSON.stringify({ ...g, world: undefined, v: 6 }))).toThrow(/Welt 1/);
+    expect(() => parseSave(JSON.stringify({ ...g, world: 'welt3' }))).toThrow(/Welt 1/);
     expect(() => parseSave(JSON.stringify({ ...g, size: 'riesig' }))).toThrow(/größe/);
     expect(() => parseSave(JSON.stringify({ ...g, ship: { ...g.ship, pos: [1, 2] } }))).toThrow(/beschädigt/);
   });
@@ -133,7 +137,7 @@ describe('saves', () => {
     const back = loadStore(st);
     expect(back.auto?.name).toBe('A');
     expect(back.slots.map((g) => g.name)).toEqual(['B']);
-    mem.set('oliversum.saves.v1', '{broken');
+    mem.set(worldKey('saves.v1'), '{broken');
     expect(loadStore(st).slots).toEqual([]);
   });
 
