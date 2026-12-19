@@ -2413,6 +2413,7 @@ async function start() {
         nodeMsg = start > 0
           ? `Manöver: Zündung in ${fmtTime(start)} · Δv ${dvl.toFixed(1)} m/s · ${burnT.toFixed(1)} s`
           : `Manöver: jetzt brennen · noch ${dvl.toFixed(1)} m/s`;
+        nodeMsg += nx.t > t ? ` · Knoten in ${fmtTime(nx.t - t)}` : '';
         // done: hardly anything left, around the node's time (a node with no burn set is just a marker)
         if (nx.dv.length() > 0.1 && dvl < 0.15 && t > nx.t - burnT - 30) {
           nodes.shift();

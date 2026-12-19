@@ -20,7 +20,7 @@ try {
     const side = new V(0, 1, 0).cross(pad).normalize(); s.vel.copy(side).multiplyScalar(Math.sqrt(p.gm / r)); s.spin.set(0, 0, 0); });
   await page.waitForTimeout(2000);
   const nBtn = await page.evaluate(() => document.querySelectorAll('#attBtns button').length);
-  await page.screenshot({ path: `${out}/0.png` }); await page.evaluate(() => document.querySelector("#attBtns button[data-att=prograde]").click()); await page.waitForTimeout(3000);
+  await page.screenshot({ path: `${out}/0.png` }); await page.click("#attBtns button[data-att=prograde]", { timeout: 5000 }); await page.waitForTimeout(3000);
   const on = await page.evaluate(() => [...document.querySelectorAll('#attBtns button.on')].map((b) => b.dataset.att));
   await page.screenshot({ path: `${out}/1-navball.png` });
   await page.keyboard.press('m'); await page.waitForTimeout(3000);

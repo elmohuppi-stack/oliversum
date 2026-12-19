@@ -153,8 +153,8 @@
   #navball .spd, #navball .head, #navSide, #nTgt { background: linear-gradient(180deg, #02060a, #07111a); border: 1px solid #03070a; border-radius: 5px;
     box-shadow: inset 0 2px 5px rgba(0,0,0,.85), 0 1px 0 rgba(255,255,255,.07); }
   #navball .spd, #navball .head { font-size: 10px; padding: 2px 10px; white-space: nowrap; position: relative; z-index: 1; }
-  #attBtns { display: grid; grid-template-columns: repeat(5, 20px); gap: 3px; margin-top: 4px; }
-  #attBtns button { width: 20px; height: 20px; padding: 0; font-size: 12px; line-height: 18px; background: #07111a; border: 1px solid #1a2a36; border-radius: 4px; cursor: pointer; opacity: .75; }
+  #attBtns { display: grid; grid-template-columns: repeat(5, 28px); gap: 4px; margin-top: 6px; pointer-events: auto; }
+  #attBtns button { position: relative; pointer-events: auto; width: 28px; height: 26px; padding: 0; font-size: 14px; line-height: 24px; background: #07111a; border: 1px solid #1a2a36; border-radius: 4px; cursor: pointer; opacity: .75; }
   #attBtns button:hover { opacity: 1; }
   #attBtns button.on { opacity: 1; background: #12303f; border-color: #4fe3ff; box-shadow: 0 0 5px rgba(79,227,255,.5); }
   #navball .spd { color: #4fe3ff; font-size: 11px; margin-bottom: -6px; }
@@ -398,12 +398,7 @@
           <button id="btnSos" title="Notruf: die Mannschaft kommt zurück in die Basis, das Schiff wird geborgen. Fragt nach."><i class="led"></i>SOS</button>
           <button id="btnRcs" class="on" title="Steuerdüsen (RCS) ein/aus. Aus: Nur die Klappen drehen das Schiff, kostenlos, aber nur in der Luft und mit Fahrt."><i class="led"></i>RCS</button>
         </div>
-      </div>
-      <div id="navball">
-        <div class="spd">Bahn · 0.0 m/s</div>
-        <div class="ballWrap"><div class="ball"><div class="nose"></div></div></div>
-        <div class="head">Kurs 000°</div>
-        <div id="attBtns">
+        <div id="attBtns" title="Automatische Ausrichtung">
           <button data-att="stab" class="on" title="Stabilisieren: die Drehung wird gedämpft, keine Ausrichtung">⏻</button>
           <button data-att="prograde" title="Prograde: in Flugrichtung" style="color:#ffd84d">▲</button>
           <button data-att="retrograde" title="Retrograde: gegen die Flugrichtung" style="color:#ffd84d">▼</button>
@@ -415,6 +410,11 @@
           <button data-att="antitarget" title="Gegen das Ziel" style="color:#c78bff">⊗</button>
           <button data-att="maneuver" title="Manöver: zur Brennrichtung des nächsten Manöverknotens (Taste Ausrichten)" style="color:#4d9fff">✦</button>
         </div>
+      </div>
+      <div id="navball">
+        <div class="spd">Bahn · 0.0 m/s</div>
+        <div class="ballWrap"><div class="ball"><div class="nose"></div></div></div>
+        <div class="head">Kurs 000°</div>
       </div>
     </div>
   </div>

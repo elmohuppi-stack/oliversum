@@ -155,6 +155,8 @@ export class MapView {
   /** the others' orbits relative to their body, worked out a few times a second: the shape hardly changes */
   private craftOrbits: { name: string; frame: Body; moving: boolean; pts: { x: number; y: number; z: number }[] }[] = [];
   private craftTimer = 0;
+  /** the orbit the burn at a node behind the ship was to give: to compare with the one actually flown */
+  private plannedLine: Line | null = null;
   // maneuver nodes
   private plan: Plan | null = null;
   private flat: FlatSeg[] = [];
@@ -361,8 +363,12 @@ export class MapView {
   }
 
   /** nearest point of the path to a screen point (within maxPx): its time, or null */
-  private pick(x: number, y: number, maxPx: number, minT = this.api.now() + 2, maxT = Infinity): number | null {
+  private pick(x: number, y: number, maxPx: number, minT = this.api.now() + 2, maxT = Infinity, near: number | null = null): number | null {
     let best: number | null = null, bestD = maxPx * maxPx;
+    // while dragging (near = the node's time): the same stretch of the path may come by several times (later
+    // revolutions, the paths after the node lie on top of it); among the points about as close to the pointer
+    // as the closest one the one nearest in time wins, so the node does not jump about (19.12.2026)
+    const cand: { t: number; d: number }[] = [];
     const w = innerWidth, h = innerHeight;
     for (const f of this.flat) {
       const { points, times } = f.seg;
@@ -372,11 +378,18 @@ export class MapView {
         if (this.v.z > 1) continue;
         const dx = ((this.v.x + 1) / 2) * w - x, dy = ((1 - this.v.y) / 2) * h - y;
         const d = dx * dx + dy * dy;
+        if (near !== null) cand.push({ t: times[k], d });
         if (d < bestD) {
           bestD = d;
           best = times[k];
         }
       }
+    }
+    if (near !== null && best !== null) {
+      const lim = (Math.sqrt(bestD) + 14) ** 2;
+      let bt = best, bdt = Infinity;
+      for (const c of cand) if (c.d <= lim && Math.abs(c.t - near) < bdt) { bdt = Math.abs(c.t - near); bt = c.t; }
+      best = bt;
     }
     return best;
   }
@@ -384,7 +397,7 @@ export class MapView {
   private moveNode(i: number, x: number, y: number) {
     const nodes = this.api.nodes(), n = nodes[i];
     if (!n) return;
-    const t = this.pick(x, y, 80, Math.max(this.api.now() + 2, nodes[i - 1]?.t ?? -Infinity), nodes[i + 1]?.t ?? Infinity);
+    const t = this.pick(x, y, 80, Math.max(this.api.now() + 2, nodes[i - 1]?.t ?? -Infinity), nodes[i + 1]?.t ?? Infinity, n.t);
     if (t === null || t === n.t) return;
     n.t = t;
     n.retime = true;
@@ -948,6 +961,27 @@ export class MapView {
       colors.needsUpdate = true;
       line.geometry.setDrawRange(0, n);
     });
+
+    // a node the ship has passed (the burn goes on past its middle): the orbit it was to give, from the node on,
+    // next to the path actually flown
+    if (!this.plannedLine) {
+      const g = new BufferGeometry();
+      g.setAttribute('position', new BufferAttribute(new Float32Array(CRAFT_POINTS * 3), 3));
+      this.plannedLine = new Line(g, new LineBasicMaterial({ color: 0x4d9fff, transparent: true, opacity: 0.85 }));
+      this.plannedLine.frustumCulled = false;
+      this.root.add(this.plannedLine);
+    }
+    const past = plan?.nodes.find((i) => i.node.t <= t && i.body === frame && frame !== this.sys.sun);
+    this.plannedLine.visible = !!past;
+    if (past && frame) {
+      const pts = orbitPoints(frame.def.gm, past.pos, past.node.vPost, CRAFT_POINTS, Math.min(frame.def.soi, 400 * frame.def.radius)).points;
+      const attr = this.plannedLine.geometry.attributes.position as BufferAttribute;
+      const n = Math.min(pts.length, CRAFT_POINTS);
+      this.plannedLine.position.copy(frame.position);
+      for (let k = 0; k < n; k++) attr.setXYZ(k, pts[k].x, pts[k].y, pts[k].z);
+      attr.needsUpdate = true;
+      this.plannedLine.geometry.setDrawRange(0, n);
+    }
 
     // the orbit of every other craft: only the one followed has a predicted path, so the others get their own
     // conic around their body (drawn where that body is now). Its shape is worked out five times a second,
