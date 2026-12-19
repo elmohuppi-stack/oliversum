@@ -4,7 +4,7 @@ Alle offenen Punkte aus [ROADMAP.md, Phase 0](../../../ROADMAP.md) auf einer Sei
 
 ## Entschieden am 19. Dezember 2026 (Spieler)
 
-**Alle Empfehlungen übernommen; 0.1 bestätigt.** Zu Frage 88: Die **kalte Schwester ist trocken** – „kalte, eisige Welten kenne ich schon; dann ist es mehr wie ein Mars, aber größer und mit mehr Luft, eine Art Planet, die ich neu finde“. Die **heiße Schwester hat ihren Xenon-Schweif**. Eingetragen in Weltenbau 2, Weltkarte (G0, F6, F7, F10, A1, L1, L8, U3, Eingangsliste), plan.md (Fragen 83–88) und ROADMAP. Offen bleiben die Rechnungen zu 0.1 (B neu) und 0.3 (Redox-Bilanz).
+**Alle Empfehlungen übernommen; 0.1 bestätigt.** Zu Frage 88: Die **kalte Schwester ist trocken** – „kalte, eisige Welten kenne ich schon; dann ist es mehr wie ein Mars, aber größer und mit mehr Luft, eine Art Planet, die ich neu finde“. Die **heiße Schwester hat ihren Xenon-Schweif**. Eingetragen in Weltenbau 2, Weltkarte (G0, F6, F7, F10, A1, L1, L8, U3, Eingangsliste), plan.md (Fragen 83–88) und ROADMAP. Danach erledigt: B mit dem Spektrum nachgerechnet (`pruefung/r3/kohlenstoff-B/escape_A.py`), Redox-Bilanz gerechnet. **Wasserannahme bestätigt (Spieler, 19. Dezember 2026):** das Wasser wird über die Zeit verbraucht wie in L4. Damit ist Phase 0 abgeschlossen.
 
 ## Auf einen Blick
 
