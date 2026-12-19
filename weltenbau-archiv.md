@@ -1872,3 +1872,113 @@ E = Enge, R = Reichweite, P = E × R. Stufe nach 1.2. „zu prüfen“ heißt: h
 
 **Erledigt oder aufgegangen seit der letzten Ordnung:** Mit F4/F6 (Leuchtkörper ohne Korona) sind L1 und die CO₂-Spannung (L5) aufgelöst; der Ringmond aus Xenon-Hydrat (F10, 5.18 Nachtrag) ist verworfen (5.19); P2 (eigene Drehung) und T1 sind entschieden. Der sonnenartige Fusionsstern (5.12, 5.17) und die 3:2-Drehung (5.14) sind durch 5.20 ersetzt; ihre Rechnungen bleiben als Begründung stehen. Davor: F11 (Thorium) und das alte P1 sind in P0/P1 aufgegangen (U+Th 25–45 ppm, thoriumreich, kein Widerspruch mehr). Die Spur „radiativer Stern ohne Korona“ ist widerlegt (5.17). Der Widerspruch beim O₂ (10⁴ gegen 10⁵ a) ist gelöst (5.17). Der Radonsee als Druckregler fällt weg (5.13).
 
+---
+
+## Alte Karte der Weltkarte, Abschnitt 2.3 (G = 1000×, Stand 10. Dezember 2026, vollständig)
+
+Wortgleich aus [weltkarte.md](weltkarte.md) übernommen, als sie noch in der Weltkarte stand (Roadmap 1.2). Gilt nicht mehr.
+
+### 2.3 Die alte Karte (G = 1000×, Stand 10. Dezember 2026) – überholt
+
+Zum Nachlesen; die Werte gelten nicht mehr. Die wichtigsten alten Befunde: Die Luft hielt bei R = 6,35 km nicht (L1 widerlegt, 5.5), die Rückwärtsdrehung scheiterte an der Meeresflut (P2, 5.2), die Luftchemie für 1 bar Radon war Stufe A (L2, L3, 5.1).
+
+#### Alte Knoten (G = 1000×)
+
+E = Enge, R = Reichweite, P = E × R. Stufe nach 1.2. „Quelle“ nennt, wo der Wert heute gerechnet steht.
+
+**Fundament**
+
+| ID | Wert | E | R | P | Stufe | hängt an | wirkt auf | Quelle, Bemerkung |
+|---|---|---|---|---|---|---|---|---|
+| F1 | G = 1000 × wirklich | – | 5 | – | D | – | alles | Anomalie 1, Plan 13.8 |
+| F2 | Grünhafen: R 6 350 m, g 9,81, ρ 5 526 kg/m³ | – | 5 | – | D | F1 | alles | Größe Kopernikus |
+| F3 | Lichtgeschwindigkeit c = 3·10⁸ m/s (echt) | 1 | 5 | 5 | D | – | F5, Funk, Sonnenwind, α | **entschieden am 10. Dezember 2026 (Frage 55).** Das echte c ist die Physik, die alles andere schon annimmt: α normal, Chemie irdisch, keine Sonderregel. Mit 300 km/s war die Sonnenenergie kategorisch unmöglich (Ruheenergie 2 000-fach zu klein) |
+| F4 | Leuchtkraft der Sonne 6,35·10¹⁵ W | 4 | 5 | 20 | B | Wunschtemperatur, Albedo 0,3 | F5, L5, P2, alle Körpertemperaturen | rückwärts aus 288 K bestimmt; Weltblatt |
+| F5 | Energie der Sonne über das Systemalter (6,0·10³² J) | 2 | 5 | 10 | B | F3, F4, F8 | Existenz des Systems | seit Frage 55: **0,13 %** der Ruheenergie in 3 Mrd a (Weltblatt `sheet.test.ts` prüft die Zahl). Spielraum Faktor ~700, darum nur noch Enge 2. Der Umwandlungsweg (Frage 56) ist Enge 1 und bleibt bewusst offen |
+| F6 | Sonnenspektrum: Linien, kaum EUV | 3 | 4 | 12 | D | – | L1, B4, Ozon | Frage 51, Frage 59 |
+| F7 | Bahnstabilität über 3 Mrd a (2,7·10¹³ Umläufe) | 5 | 5 | 25 | B | F1, F2, Bahnen | Existenz des Systems, Kiesel, Ringe | Hill-Abstände 8,5–10,5 (Regel ≳ 3,5); Simulation nur 3 000 Umläufe (Plan 13.22, 13.24) |
+| F8 | Systemalter 3 Mrd a | 3 | 4 | 12 | D | Untergrenze: Glutsteins Metallseen ~10⁹ a | F5, F7, F10 | Frage 59, 13.28 |
+| F9 | ASR: Rn-222 ist stabil | – | 5 | – | D | – | F10, L0, Uhren (U-Pb) | Anomalie 4, Frage 59; Rn-220/219 bewusst offen |
+| F10 | Uran ~1 500 ppm im Planeten, thoriumarm | 4 | 4 | 16 | B | F8, F9, L0 | P1, P5, Erze | Anhang O.12. **Annahme: das Radon gast vollständig aus.** Gast nur ein Zehntel aus, braucht es das Zehnfache an Uran und Wärme – also eigentlich E 5 |
+
+**Luft und Klima (Grünhafen)**
+
+| ID | Wert | E | R | P | Stufe | hängt an | wirkt auf | Quelle, Bemerkung |
+|---|---|---|---|---|---|---|---|---|
+| L0 | 1 bar, 80 % ASR, 20 % O₂ | – | 5 | – | D | – | L1–L4, S1 | Frage 59 |
+| L1 | Haltezeit über 3 Mrd a | 5 | 5 | 25 | **X → widerlegt** | F1 (Größe, G), L0 | ob es die Luft überhaupt gibt | **Gerechnet und blind geprüft am 11. Dezember 2026 (5.5): Bei R = 6,35 km hält keine Luft – sie ist in Stunden bis höchstens 10⁵ a fort, bei jedem Bahnabstand.** λ am Boden 4,7 (O₂: 0,8); es gibt keine Exobase, die Luft strömt als Parker-Wind ab, begrenzt nur durch die Energie (Bindungsenergie der ganzen Luft = 20 Tage Sonnenlicht). Die alte Rechnung (Exobase bei r = R, λ 16) war falsch. Ausweg nur über v_esc: ≥ 0,8 km/s für Radon, 1,4–2,4 km/s auch für O₂ |
+| L2 | Gas: 184 u, c_p/R 2,71, γ 1,59, Schall 144,9 m/s, trocken 80 K/km | 5 | 5 | 25 | **A** | L0 | L3, S1, P2, K3 | O₂-Daten aus CoolProp; Radondaten **belegt am 10. Dezember 2026** (Abschnitt 5): Code nutzt jetzt die gemessene Dampfdruckkurve (NIST/Stull, flüssig und fest); Code `sound.ts`, Tests |
+| L3 | Wetterleiter: Wolkenbasis ~55 m, 0 °C bei ~530 m, Radon-Decke ~2,87 km | 4 | 4 | 16 | **A** | L2 | Biome, Schnee im Gelände, Wolken im Spiel | O.12 und `sound.ts`, dazu die blinde Zweitrechnung vom 10. Dezember 2026 (Abschnitt 5): Abweichungen ≤ 3 % |
+| L4 | O₂ als Strom: ~5 000 a, Photosynthese ~70 g/(m²·a) | 4 | 4 | 16 | C | *(11. Dezember 2026: O₂ ist mit λ 0,8 schon am Boden ungebunden, Verlust ~5 kg/s, fort in 10³–10⁴ a – bräuchte ~7× mehr Photosynthese; hängt an L1)* | L0, L1 | B2, B3, „Atem der Lebenden“ | Diffusion O₂ in Rn geschätzt (O.12) |
+| L5 | Mitteltemperatur 293 K, Albedo, Treibhaus 5–15 K | 2 | 4 | 8 | C | F4 | L3, Biologie | die Albedo ist der freie Regler (13.35) |
+| L6 | Pol–Äquator: Luft 1–2 K, Landboden bis 12–30 K | 3 | 3 | 9 | C | L2 | Eiskappen, Biome | O.9, O.12; der Boden hat im Code keine eigene Temperatur |
+| L7 | Regen 1–2 m/a, Wasser in der Luft 4–8 mm | 3 | 3 | 9 | C | L2, L5 | Wälder, Erosion | für ASR nicht neu gerechnet |
+
+**Das Innere und die Drehung**
+
+| ID | Wert | E | R | P | Stufe | hängt an | wirkt auf | Quelle, Bemerkung |
+|---|---|---|---|---|---|---|---|---|
+| P1 | Wärmefluss 0,74 W/m² (Uran) + ? 0,23 (Sonnenflut; gerechnet: ≤ 0,03 im Gleichgewicht, 5.2) | 4 | 4 | 16 | B | F10, P2 | P3, P5, Vulkane | 13.15: ob die 0,23 dazukommen, ist offen |
+| P2 | Rückwärtsdrehung als Gleichgewicht: Sonnenflut im Fels gegen thermische Flut der Luft | 5 | 5 | 25 | **X** | F4, L2, Meer | Tag 20 min, Gezeitenwärme, Klima, alles Zeitliche | **gerechnet und blind geprüft am 10. Dezember 2026 (5.2): scheitert.** Die thermische Flut allein hielte die Drehung (Q ≈ 750), aber Meeresflut und Schwereflut der Luft bremsen 10–1 000× stärker: Drehung weg in 4–500 a. Frage 61, Entscheidung offen |
+| P3 | Kern flüssig, thermischer Dynamo, Magmaozean ab 1,5–3 km | 3 | 3 | 9 | B | P1 | Magnetfeld, Vulkane, Berge | 13.8, 13.15; Leitungsrechnung nach O.0 Punkt 4 zu prüfen |
+| P4 | Gezeiten 25,6 m alle 10 min (Sonne) | 5 | 3 | 15 | B | F1, F2, F4-Bahn | Küsten, Watt, Riffe | 13.8, `spin.test.ts` |
+| P5 | Strahlendosis | 3 | 3 | 9 | X | F10 | Leben, Menschen | mit dem stabilen Radon neu zu rechnen (keine Gammastrahler hinter Rn) |
+
+**Andere Körper**
+
+| ID | Wert | E | R | P | Stufe | hängt an | wirkt auf | Quelle, Bemerkung |
+|---|---|---|---|---|---|---|---|---|
+| K1 | Kiesel: innen, fällt, Roche in ~6·10⁴ a, Einfang < 10⁵ a | 3 | 2 | 6 | B | F7 | Himmel, Gezeitenuhr | 13.8, 13.14 |
+| K2 | Ringe jung (Ringfels, Salzlauf) | 3 | 2 | 6 | B | F7 | Aussehen | 13.34 |
+| K3 | Salzlauf: Ozean bei T_eff 81 K, 3 bar | 4 | 2 | 8 | **X** | L2, F4 | ein Planet | Radon gefriert bei 202 K; der Code behält das alte Gas |
+| K4 | Temperaturen von Glutstein, Dünenkamm, Frostkern, Ringfels | 4 | 2 | 8 | B | F4 | deren Luft, Seen, Eis | O-Prüfung Frage 49 ✓ |
+
+**Leben, Gesellschaft, Universum**
+
+| ID | Wert | E | R | P | Stufe | hängt an | wirkt auf | Quelle, Bemerkung |
+|---|---|---|---|---|---|---|---|---|
+| B1 | Biome nach Höhe und Feuchte | 2 | 3 | 6 | C | L3, T1 | Aussehen, Erkundung | 13.4 |
+| B2 | Warmblüter an Land und im Meer | – | 2 | – | D | L4 | Tierwelt | Frage 60 |
+| B3 | Feuer und Kohle | 3 | 3 | 9 | C | L4 | Technik, Gesellschaft | Frage 59, O.12 |
+| B4 | Pigmente aus dem Linienspektrum | 2 | 2 | 4 | C | F6 | Farben | 13.4 |
+| B5 | Raumfahrt ist billig (Bahn 31 kJ/kg) | 4 | 3 | 12 | B | F1, F2 | Technik, Bogen der Geschichte | 13.36 |
+| B6 | Bevölkerung ~10⁵ | 2 | 3 | 6 | C | Fläche, Nahrung | Gesellschaft | 13.36, 13.37 |
+| U1 | Leiter der Körper (Brauner Zwerg ab 1 690 km, Stern ab 33 700 km) | 4 | 3 | 12 | B | F1 | Universum, Generator | Weltblatt |
+| U2 | Schwere Luft im Universum: Uran × Zeit | 3 | 3 | 9 | C | F9, F10 | Generator | 13.10 |
+| S1 | Flugmodell: Luftfaktor 2,72, Schall, Klang | 4 | 4 | 16 | B | L2 | Spielgefühl | 0.6.66, folgt L2 |
+
+
+---
+
+---
+
+## Rangliste der Weltkarte, Abschnitt 3 (vollständig, Stand 13. Dezember 2026)
+
+Wortgleich aus [weltkarte.md](weltkarte.md) übernommen, bevor die Rangliste auf den Stand nach Phase 0 gebracht wurde (Roadmap 1.2).
+
+## 3. Die Rangliste: was bombenfest stehen muss
+
+Sortiert nach Priorität, bei Gleichstand nach Reichweite, dann nach dem, was anderes freigibt. „Nächster Schritt“ ist ein Vorschlag. **Neu geordnet am 11. Dezember 2026** nach den Spielentscheidungen und der Blindprüfung 5.19; am 13. Dezember angepasst (Riesen, Kohlenstoff, Nachtrag 6).
+
+| Rang | ID | Thema | P | Stufe heute | Nächster Schritt |
+|---|---|---|---|---|---|
+| 0 | L1, A1, L8 | **Drei Abschätzungen aus Nachtrag 7, die Setzungen mit R 5 kippen können** | 25 | X | (A) ~~Heizbilanz der Oberschicht~~ **gerechnet 13. Dezember 2026, trägt unter Setzung W (Fassung vom 13. Dezember 2026); blinde Prüfung der neuen Fassung offen** (Frage 83); (B) ~~Kohlenstoff mit Lava-Senke~~ **gerechnet und vom Spieler bestätigt 13. Dezember 2026: C auf CI-Niveau 3,5 % + O₂-Geschichte + Lava ≲ 3 kg/s; blinde Prüfung offen** (Frage 84); (C) ~~Hydrat an Land und erlaubte Berghöhe~~ **gerechnet und vom Spieler bestätigt 13. Dezember 2026: Flächenregel statt Höhenregel; blinde Prüfung offen** (Frage 85). Danach **Weltblatt 2 in Code** |
+| 1 | F7 + G1 | **Das System um den Leuchtkörper und der Ballonstart** | 25 | B | ausgelegt und blind geprüft (5.21); Riesen als Probeeinstellung gesetzt (5.25, 13. Dezember 2026: 4,4 und 8,5 a₀), kalte Schwester in 5.27 geprüft; offen: kleiner Mond, Wasser der kalten Schwester, Luft der heißen Schwester, Kältefalle (Frage 76), Radius des äußeren Riesen (Frage 77); N-Körper-Rechnung über 1 Mrd a wartet (Nachtrag 7 I); Rückweg im Δv-Rahmen (Frage 87), Wasser der kalten Schwester gegen F10 (Frage 88) |
+| 2 | F10 | **Ankunft des Xenons: natives Xenon (gesetzt 12. Dezember 2026)** | 25 | D | Folgen rechnen: Ausgasen der ersten ~10 Mio a, Menge an Kohlenstoff und Wasser im selben Material (Weltblatt); Alter der Luft entscheiden (A1, Rang 4) |
+| 3 | B9 | **Zeit und Stickstoff für das Leben** | 16 | X | Reicht bis ~1 Mrd a (statt ≤ 300 Mio a) für Aliens mit Kultur (Panspermie reicht nicht)? Woher kommt Stickstoff? Das berührt die Erzählung, darum zuerst als Frage an den Spieler |
+| 4 | L9 + A1 | **Kohlenstoff, O₂- und CO₂-Nachschub** | 25 | B | Bilanz für ~1 Mrd a festhalten (Weltblatt): Kohlenstoff-Vorrat 1,6–7,3 % C des Silikats mit Lava-Senke, also 14–61 % Kalkstein (Fragen 75, 84), Meer 30–260 Mio a; prüfen, ob die fehlende Korona den Verlust der Spurengase senkt |
+| 5 | F4 + P2 | **Leuchtkörper und Drehung ins Weltblatt** | 25 | D / B | Punkt gewählt (7 km/s, 25 d, 2,96 Erdmassen; 5.21), Drehung blind geprüft (5.20); beides ins Weltblatt; Meerestiefe für 4–6 h neu: ~180–400 m (Frage 79) |
+| 6 | L5 | **Klima** | 20 | B | **CO₂ nicht unter 0,3 % senken** (Abschätzung A: 0,1 % trägt 30–50 % weniger Oberschichtheizung; Zeilen für 1 % stehen aus); Albedo begründen |
+| 7 | L2 + S1 | **Code auf 1:100, 10 bar Xenon, ohne Feuer, Tag 4–6 h, Zeitraffer** | 20 | X | Xenon-Stoffdaten belegen (Stufe A), `sound.ts`; dann Maßstab, Flugmodell, Fahrzeuge (T1, T2) |
+| 8 | L3 | **Wetter und Höhe für Xenon** | 16 | C | Schneegrenze und Wolken bei 305–320 K rechnen, mit dem Gelände abgleichen |
+| 9 | P0 | **Bau des Planeten** | 16 | B + D | im Weltblatt festhalten; U+Th 125–225 ppm (korrigiert); Wärmefenster bestätigt: 0,19–0,42 W/m² (Nachtrag 7 G, Frage 82 erledigt); U3 je Element (Frage 86) |
+| 10 | L8 | **Hydrat** | 15 | A / B | erledigt bis auf das Weltblatt |
+| 11 | Fragen 78, 80, 81 | **Zahlen aus der Durchsicht (Nachtrag 6)** | 12 | C | Einfangfläche des XUV-Eintrags (5.18, 150× oder 600×), Spalte „Ab Ballon gesamt“ (5.21), Pfeil F2 → F4 (Karte) jeweils nachrechnen, dann blind prüfen |
+| – | L1, T1, P6 | ~~Halten des Xenons, Feuer, Magnetfeld~~ | – | D | entschieden oder über F4/F6 getragen (11. Dezember 2026); P6 nur noch für Strahlung |
+| – | F11, P1 alt, F5, „UV-arm“ alt, Radonsee | ~~Thorium, Sonnenenergie, ruhiger Stern, Druck über den Radonsee~~ | – | erledigt, aufgegangen oder widerlegt | siehe „Erledigt“ in 2.2 |
+
+**Widerspruch zur Prüfregel (festgehalten am 11. Dezember 2026):** Rang 1 (F7 + G1, Stufe B) und Rang 5 (F4 + P2, D / B) haben Priorität 25. Dasselbe gilt für Rang 4 (L9 + A1), 6 (L5), 7 (L2 + S1) und 8–9 (L3, P0), die ebenfalls unter Stufe A liegen. Nach [Abschnitt 1.2](#12-die-prüfstufen) braucht E × R ≥ 16 aber Stufe A, also Quelle, Skript, zweite unabhängige Herleitung und Weltblatt-Test. Bis dahin gelten diese Punkte nicht als „stehen“. Die Blindprüfung 5.21 (Rang 1) ist ein Schritt auf Stufe A, aber noch kein Abschluss: Sie wich in mehreren Punkten von der eigenen Rechnung ab (Bahnhöhe, Gasriesen, Druck der kalten Schwester, Xenon der heißen Schwester, Ballon), und die Gründe stehen in 5.21; offen sind Skript-Ablage, Quellenbelege und der Weltblatt-Test. Die Angabe „blind geprüft“ im Fahrplan ([weltenbau.md, Abschnitt 11](weltenbau.md#fahrplan)) und in der Rangliste meint nur die Prüfung durch einen Agenten, nicht Stufe A.
+
+**Was die Rangliste sagt:** Die Luft steht jetzt auf einer benannten Anomalie (dem Leuchtkörper) statt auf einer Kette von Flicken. Die engste offene Arbeit ist nicht mehr Physik der Luft, sondern **das System für das Spiel** (Rang 1): Es soll mit kleinen Raketen erreichbar sein und gibt dem Erkunden seine Ziele. Danach kommen die **Ankunft des Xenons** und die **Zeit für das Leben** – letztere ist eher eine Frage der Erzählung als der Rechnung.
+
+---
