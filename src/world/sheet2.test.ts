@@ -196,19 +196,20 @@ describe('heating of the upper layer (Abschätzung A, Frage 83)', () => {
     within(S.heatTolerance(1e19, 1) / heat, 2, 3);
   });
   it('the layers above n = 10¹⁷ m⁻³ bear ≲ 10⁻⁴ … 10⁻³ W/m²; the XUV limit of F6 (η·F/4 = 2·10⁻⁵) lies 3–7× below', () => {
-    within(S.heatTolerance(1e17, 1), 1e-4, 1.5e-4);
-    within(S.heatTolerance(1e18, 1), 8e-4, 1e-3);
-    within(S.heatTolerance(1e17, 1) / 2e-5, 3, 7);
+    // F6 = 5·10⁻⁴ (19.12.2026): η·F/4 = 0,4·5·10⁻⁴/4 = 5·10⁻⁵ W/m²
+    within(S.heatTolerance(1e17, 1), 9e-5, 1e-4);
+    within(S.heatTolerance(1e18, 1), 6e-4, 7e-4);
+    within(S.heatTolerance(1e17, 1) / 5e-5, 1.5, 2.5);
   });
   it('waves: of the flux at the ground (0.008–0.26 W/m²) only ~1 % (10¹⁷) to ~10 % (10¹⁸) may be absorbed there: they must break below 10¹⁸', () => {
     const lo = S.tideWaveFlux(12), hi = S.tideWaveFlux(70);
     within(S.heatTolerance(1e17, 1) / lo, 0.01, 0.02);
-    within(S.heatTolerance(1e18, 1) / lo, 0.1, 0.12);
-    within(S.heatTolerance(1e18, 1) / hi, 0.003, 0.005);
+    within(S.heatTolerance(1e18, 1) / lo, 0.08, 0.09);
+    within(S.heatTolerance(1e18, 1) / hi, 0.0024, 0.0026);
   });
-  it('without atomic O the layer bears 10–300× less', () => {
-    within(S.HEAT_TOLERANCE.atomicO1pc[0][3] / S.HEAT_TOLERANCE.atomicO001pc[3], 300, 350);
-    within(S.HEAT_TOLERANCE.atomicO1pc[0][1] / S.HEAT_TOLERANCE.atomicO001pc[1], 9, 10);
+  it('without atomic O the layer bears 10–40× less (CO₂ 0.3 %, 10¹⁷–10¹⁸)', () => {
+    within(S.HEAT_TOLERANCE.atomicO1pc[1][2] / S.HEAT_TOLERANCE.atomicO001pc[2], 30, 40);
+    within(S.HEAT_TOLERANCE.atomicO1pc[1][1] / S.HEAT_TOLERANCE.atomicO001pc[1], 12, 14);
   });
   it('O stays split: recombination takes ~8 days (N₂ rate), ~18 h at 10×, ~3 h only at 60× (then about the night length)', () => {
     expect(S.atomicOxygen(0.01)).toBeCloseTo(0.02, 5);

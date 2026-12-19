@@ -1,0 +1,2 @@
+/home/olivekingkong2/workspaces/oliversum/pruefung/r3/heizung-F6-5e-4/thermo.py:136: RuntimeWarning: divide by zero encountered in scalar divide
+  Lesc=np.zeros(n); j0=max(ie-20,1); Lesc[j0:ie+1]=Pesc/((ie+1-j0)*dz)

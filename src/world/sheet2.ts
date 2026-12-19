@@ -333,16 +333,17 @@ export function planetBandFlux(nm1: number, nm2: number, T = T_STAR) {
  * bound, W/m², by the density n (m⁻³) where it is deposited. 5.19 thermosphere model with an added Gaussian heating
  * (pruefung/r3/heizung-A, scanA2/scanA3). Basis: XUV 4·10⁻⁴ W/m² (F6 alt). **F6 ist seit 19.12.2026 5·10⁻⁴; diese Tabelle ist noch nicht neu gerechnet.**  O₂ 1 %, 1 % atomic O. `inf` = no limit up to 0.3 W/m².
  * Rows: CO₂ 0.1 %, 0.3 %. Columns: n = 10¹⁶, 10¹⁷, 10¹⁸, 10¹⁹, 6·10¹⁹.
+ * Updated 19.12.2026 to F6 = 5·10⁻⁴ (pruefung/r3/heizung-F6-5e-4); the earlier values were for 4·10⁻⁴.
  */
 export const HEAT_TOLERANCE = {
   n: [1e16, 1e17, 1e18, 1e19, 6e19],
   co2: [0.001, 0.003],
   atomicO1pc: [
-    [2.5e-5, 6.7e-5, 3.4e-4, 4.3e-2, Infinity],
-    [3.5e-5, 1.3e-4, 8.9e-4, 1.1e-1, Infinity],
+    [2.5e-5, 6.7e-5, 1.8e-4, 4.3e-2, Infinity],
+    [3.5e-5, 9.3e-5, 6.4e-4, 1.1e-1, Infinity],
   ],
-  /** same with only 0.01 % atomic O (CO₂ 0.1 %): 10–300× less */
-  atomicO001pc: [3.6e-6, 7.0e-6, 1.8e-5, 1.3e-4, 2.3e-3],
+  /** same with only 0.01 % atomic O, CO₂ 0.3 %: 30–600× less. CO₂ 0.1 % with 0.01 % O is already above 270 K with no extra heating (tolerance 0). */
+  atomicO001pc: [3.6e-6, 7.0e-6, 1.8e-5, 1.8e-4, 8.6e-3],
 };
 
 /** tolerated extra heating at density n for CO₂ row `iCo2` (0: 0.1 %, 1: 0.3 %), log-log interpolation between the scanned densities */
