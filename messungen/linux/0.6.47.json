@@ -1,0 +1,37 @@
+{
+  "version": "0.6.47",
+  "touch": false,
+  "commit": "7dad084+",
+  "date": "2026-12-19T16:35:30.530Z",
+  "machine": "11th Gen Intel(R) Core(TM) i7-1165G7 @ 2.80GHz · 8 Kerne · linux",
+  "size": "kopernikus",
+  "query": "",
+  "start": {
+    "median_s": 3.82,
+    "all_s": [
+      3.11,
+      3.82,
+      6.23
+    ]
+  },
+  "abstieg": {
+    "mittel_ms": 17.7,
+    "p95_ms": 43.1,
+    "laengstes_ms": 174,
+    "haenger_ueber_50ms": 27,
+    "kacheln_fehlend_erste_s": 0,
+    "kacheln_fehlend_danach_max": 20,
+    "fertig_nach_s": 0
+  },
+  "tiefflug": {
+    "mittel_ms": 44.2,
+    "p95_ms": 106.2,
+    "laengstes_ms": 181,
+    "haenger_ueber_50ms": 142,
+    "kacheln_fehlend_erste_s": 198,
+    "kacheln_fehlend_danach_max": 752,
+    "fertig_nach_s": 20
+  },
+  "fehler": [],
+  "hinweis": "Einzellauf, 19.12.2026, bei einer offenen Spielseite im Hintergrund und Last ~14 (Brave, Claude); nur grobe Größenordnung, nicht als Rückschritt oder Fortschritt lesen."
+}

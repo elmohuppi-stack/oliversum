@@ -1,0 +1,37 @@
+{
+  "version": "0.6.72",
+  "touch": false,
+  "commit": "73261ce+",
+  "date": "2026-12-19T16:58:13.537Z",
+  "machine": "11th Gen Intel(R) Core(TM) i7-1165G7 @ 2.80GHz · 8 Kerne · linux",
+  "size": "kopernikus",
+  "query": "",
+  "start": {
+    "median_s": 3.68,
+    "all_s": [
+      3.54,
+      3.68,
+      4.45
+    ]
+  },
+  "abstieg": {
+    "mittel_ms": 16.4,
+    "p95_ms": 37.2,
+    "laengstes_ms": 98,
+    "haenger_ueber_50ms": 15,
+    "kacheln_fehlend_erste_s": 0,
+    "kacheln_fehlend_danach_max": 18,
+    "fertig_nach_s": 0
+  },
+  "tiefflug": {
+    "mittel_ms": 56.1,
+    "p95_ms": 111,
+    "laengstes_ms": 271,
+    "haenger_ueber_50ms": 184,
+    "kacheln_fehlend_erste_s": 173,
+    "kacheln_fehlend_danach_max": 781,
+    "fertig_nach_s": 20
+  },
+  "fehler": [],
+  "hinweis": "Einzellauf von drei: Abstieg p95 39,5 / 41,1 / 99,1 ms (0.6.71) und 104 / 98,8 / 37,2 ms (0.6.72) bei gleichem Code; Tiefflug p95 51–171 ms. Die Streuung ist so groß wie jeder Unterschied zwischen Versionen: mindestens drei Läufe und den Median nehmen."
+}

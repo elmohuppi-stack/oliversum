@@ -41,7 +41,7 @@ Die Reihenfolge ist nach Risiko sortiert: Was am meisten unbekannt ist und am me
 
 ### Scheibe 0 – Aufräumen und Ausgangspunkt (1–2 Tage)
 
-Erledigt am 19. Dezember: Regeln und Verweise angeglichen, Eingangsliste aufgelöst, `messungen/0.6.71.json` gemessen. **Achtung:** Diese Messung lief auf dem Linux-Rechner (i7-1165G7), 0.6.69 und älter auf dem Mac (M2). Vergleiche in Scheibe 1 nur gegen eine Messung vom selben Rechner; auf Linux liegt 0.6.71 im Tiefflug bei p95 80 ms, auf dem Mac 0.6.69 bei 29 ms.
+Erledigt am 19. Dezember: Regeln und Verweise angeglichen, Eingangsliste aufgelöst, `messungen/0.6.71.json` gemessen. **Messen:** Die Mac-Messungen (M2, bis 0.6.69) liegen in `messungen/`, die vom Linux-Rechner (i7-1165G7) in `messungen/linux/`, dort auch zehn ältere Versionen (0.6.34–0.6.69) und 0.6.72; 0.6.26 ließ sich nicht messen, weil es das Messskript noch nicht gab. **Einzelläufe streuen stark:** derselbe Code gab im Abstieg p95 37 bis 104 ms. Vergleiche in Scheibe 1 mit mindestens drei Läufen je Stand und dem Median, auf demselben Rechner und ohne andere offene Fenster.
 
 | Schritt | Fertig, wenn |
 |---|---|
@@ -54,7 +54,7 @@ Das größte technische Risiko: R 63,5 km ist 2,4× „Ein kleines bisschen grö
 | Schritt | Fertig, wenn |
 |---|---|
 | 1.1 **Probe ohne Umbau:** eine Größe „Welt 2“ (R 63,5 km) in `SIZE_SCALE` (`src/systems/standard.ts`), nur für Grünhafen; Werkstatt-Fotos und `npm run messung` damit | Messung liegt neben 0.6.71; p95 der Bildzeit im Tiefflug bekannt |
-| 1.2 Wenn es ruckelt: Gelände-Stufen und Fernbilder nachziehen, bis Tiefflug und Abstieg so flüssig sind wie 0.6.71 auf demselben Rechner (p95 nicht mehr als ~20 % schlechter) | Messung im Vergleich grün |
+| 1.2 Wenn es ruckelt: Gelände-Stufen und Fernbilder nachziehen, bis Tiefflug und Abstieg so flüssig sind wie 0.6.71 auf demselben Rechner (Median aus drei Läufen, p95 nicht mehr als ~20 % schlechter) | Messung im Vergleich grün |
 | 1.3 **Weltdaten als Datenquelle** (alte 2.1): G, Radius, Tag, Jahr, Stern aus `sheet2.ts`, nicht aus Konstanten | Ein Test prüft, dass Spiel und Weltblatt dieselben Werte nutzen |
 | 1.4 **Maßstab 1:100 für Grünhafen und seine Monde** (G = 100×, Bahn 0,79 km/s); die übrigen Körper bleiben vorerst, wie sie sind, oder werden ausgeblendet | Falke kommt in die Bahn und zu einem Mond; Version 0.7.0-a |
 
