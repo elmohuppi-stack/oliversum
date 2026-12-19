@@ -45,3 +45,21 @@ derselbe Löserfehler wie in `heizung-A/README_O.md`. Der Wert ist nicht verwert
   daraus eine Entscheidung zu L1 folgt (Spieler).
 - L1 (Halten des Xenons) und die Setzung W müssen mit dem Fall 0,01 % O neu bewertet werden.
 - Die Bisektion (`bisekt_grenze.py`) mit 5·10⁻⁴ ist nicht gelaufen.
+
+## Bisektion bei 10¹⁸ m⁻³ mit F6 = 5·10⁻⁴ (19.12.2026, `bisekt_1e18.py`, Ausgaben `bisekt_1e18_rf*.out`)
+
+Gitter (40 Punkte) und Bisektion bis Verhältnis 1,05, je Rekombinationsrate rf. Ein Punkt zählt nur als „ok“, wenn der
+Löser konvergiert und Texo ≤ 270 K ist.
+
+| rf | Ergebnis (W/m²) | Bewertung |
+|---|---|---|
+| 10 (schnelle Rekombination) | [2,34·10⁻⁴, 2,44·10⁻⁴], Mitte 2,4·10⁻⁴ | Oberer Bracket-Punkt ist `noconv` (Texo 269,9 K). Der Übergang ist plausibel (265 K bei 2,34·10⁻⁴), aber nicht durch einen konvergierten Punkt gesichert. |
+| 1 (N₂-Rate) | [1,23·10⁻⁴, 1,28·10⁻⁴], Mitte 1,25·10⁻⁴ | **Nicht verwertbar.** Der Bracket-Punkt ist `noconv`; der letzte konvergierte Punkt liegt bei 194 K. Die 270-K-Schwelle wird nicht erreicht. |
+| 0,1 (langsame Rekombination) | [3,24·10⁻⁴, 3,37·10⁻⁴], Mitte 3,3·10⁻⁴ | **Nicht verwertbar.** Letzter konvergierter Punkt 206 K; der Fehlschlag bei 3,37·10⁻⁴ ist `noconv`. Die Grenze steht nicht fest. |
+
+Vergleich mit F6 = 4·10⁻⁴ (`heizung-A/bisect.out`): rf 0,1: 1,13·10⁻³ (gültig); rf 10: 3,31·10⁻⁴ (gültig); rf 1: noconv.
+Mit 5·10⁻⁴ ist rf 0,1 nicht mehr gültig bestimmbar, und die Grenze für rf 10 liegt etwa 28 % tiefer.
+
+Lesart: Die Löser-Abbrüche sind auch hier das Problem, das in `heizung-A/README_O.md` beschrieben ist. Eine belastbare
+Grenze bei 10¹⁸ m⁻³ mit 5·10⁻⁴ braucht einen stabileren Löser (z. B. die Behandlung der harten Kappe für O), bevor
+ein Wert ins Weltblatt geht.

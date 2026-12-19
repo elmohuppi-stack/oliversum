@@ -1,0 +1,23 @@
+  Fx=1.0000e-06 status=ok Texo=165.6 ok 2s
+  Fx=1.3818e-06 status=ok Texo=165.8 ok 4s
+  Fx=1.9093e-06 status=ok Texo=166.1 ok 5s
+  Fx=2.6383e-06 status=ok Texo=166.5 ok 7s
+  Fx=3.6455e-06 status=ok Texo=167.0 ok 9s
+  Fx=5.0373e-06 status=ok Texo=167.8 ok 11s
+  Fx=6.9604e-06 status=ok Texo=168.9 ok 13s
+  Fx=9.6177e-06 status=ok Texo=170.4 ok 15s
+  Fx=1.3290e-05 status=ok Texo=172.5 ok 16s
+  Fx=1.8363e-05 status=ok Texo=175.4 ok 18s
+  Fx=2.5374e-05 status=ok Texo=179.4 ok 19s
+  Fx=3.5061e-05 status=ok Texo=184.7 ok 22s
+  Fx=4.8447e-05 status=ok Texo=191.8 ok 24s
+  Fx=6.6943e-05 status=ok Texo=200.9 ok 27s
+  Fx=9.2501e-05 status=ok Texo=213.1 ok 30s
+  Fx=1.2782e-04 status=ok Texo=227.4 ok 33s
+  Fx=1.7661e-04 status=ok Texo=245.3 ok 36s
+  Fx=2.4404e-04 status=noconv Texo=269.9 fail 40s
+  Fx=2.0761e-04 status=ok Texo=256.1 ok 42s
+  Fx=2.2509e-04 status=ok Texo=262.1 ok 45s
+  Fx=2.3437e-04 status=ok Texo=265.2 ok 47s
+ERGEBNIS rf=10 n=1e18 F6=5e-4: Fcrit ∈ [2.3437e-04, 2.4404e-04], Mitte 2.3916e-04
+FERTIG
