@@ -196,7 +196,9 @@
   #navball .radOut, #navball .radIn { color: #5fe0ff; }
   #navball .tgt, #navball .antiTgt { color: #ff6ad5; }
   #navball .nose { position: absolute; left: 50%; top: 50%; width: 48px; height: 13px; margin: -3px 0 0 -24px; border: 2px solid #ffb020; border-top: none; z-index: 2; pointer-events: none; }
-  #navball .nose::before { content: ''; position: absolute; left: 50%; top: -6px; width: 4px; height: 4px; margin-left: -2px; background: #ffb020; border-radius: 50%; }
+  /* the nose mark: a short bullet pointing down from above and a small tip rising from the bar, aimed at each other */
+  #navball .nose::before { content: ''; position: absolute; left: 50%; top: -6px; width: 5px; height: 10px; margin-left: -2.5px; background: #ffb020; clip-path: polygon(0 0, 100% 0, 100% 75%, 50% 100%, 0 75%); }
+  #navball .nose::after { content: ''; position: absolute; left: 50%; bottom: 0; width: 5px; height: 5px; margin-left: -2.5px; background: #ffb020; clip-path: polygon(50% 0, 100% 40%, 100% 100%, 0 100%, 0 40%); }
   #tgtVel { position: absolute; left: 0; top: 0; width: 0; height: 0; display: none; color: #c78bff; font-size: 11px; white-space: nowrap; }
   #tgtVel .h, #tgtVel .v { position: absolute; background: #c78bff; box-shadow: 0 0 4px rgba(199,139,255,.7); }
   #tgtVel .h { top: -1.5px; height: 3px; }

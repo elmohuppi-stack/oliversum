@@ -172,3 +172,7 @@ Vom Spieler gemeldet und umgesetzt: (1) Bahnstücke um den Körper, den das Schi
 ## Nachtrag 0.6.82 (19.12.2026)
 
 Flugzeuge (Falke, Hyper-Falke, Libelle) starten im Raumfahrtzentrum standardmäßig auf der **Startbahn** (beim Wechsel des Fahrzeugs wird wieder der erste Startplatz gewählt). Die Monde heißen **Schönheit** (zweiter) und **Krümel** (dritter); Krümel ist nicht mehr verborgen, damit man ihn besuchen kann. Wind: siehe 2.2.
+
+## Nachtrag 0.6.83 (19.12.2026)
+
+Karte: Bahnstücke nach dem Verlassen einer Einflusssphäre (z. B. von Kiesel aus um Grünhafen) werden um den **jetzigen** Ort des Planeten gezeichnet, nicht dort, wo er dann sein wird (das ganze lokale System: Planet und seine Monde). Navball: Nasenzeichen wie im Wunschbild (Spitze von oben, kleine Spitze von der Leiste). **Nicht im Spiel geprüft:** der Austritt aus Kiesel auf der Karte; die Form des Nasenzeichens nur im Rauchtest-Bild (kleine Navball), nicht im Maßstab des Wunschbilds.

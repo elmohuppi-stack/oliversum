@@ -603,8 +603,15 @@ export class MapView {
     const t0 = seg.times[0];
     const at = positionAt(seg.body, t0, new Vector3());
     if (!frame || frame === this.sys.sun) return at;
-    if (seg.body === frame) return frame.position.clone();
-    if (seg.body.parent === frame) return at.sub(positionAt(frame, t0, new Vector3())).add(frame.position);
+    // the local system: the planet the ship is at (the frame itself for a planet, the parent for a moon). Everything of
+    // it is drawn where it is NOW, so that the orbit round the planet after leaving a moon is seen round the planet
+    // and not where the planet will be by then (as in KSP)
+    let root = frame;
+    while (root.parent && root.parent !== this.sys.sun) root = root.parent;
+    if (seg.body === root) return root.position.clone();
+    for (let b = seg.body.parent; b; b = b.parent) {
+      if (b === root) return at.sub(positionAt(root, t0, new Vector3())).add(root.position);
+    }
     return at;
   }
 
@@ -1096,7 +1103,9 @@ export class MapView {
       // a body is shown where it will be; a craft or station near the body it belongs to, which the map
       // draws where it is now (the paths around it are drawn relative to it as well)
       const frameBody = this.plan?.legs[0]?.segments[0]?.body ?? null;
-      const around = target.body ? (frameBody && frameBody !== this.sys.sun && target.body.parent === frameBody ? frameBody : null) : target.around();
+      let localRoot = frameBody;
+      while (localRoot?.parent && localRoot.parent !== this.sys.sun) localRoot = localRoot.parent;
+      const around = target.body ? (localRoot && localRoot !== this.sys.sun && target.body.parent === localRoot ? localRoot : null) : target.around();
       const shown = (v: Vector3) => (around ? v.clone().sub(positionAt(around, a.t)).add(around.position) : v);
       const at = shown(a.target);
       this.ghost.visible = !!target.body;
