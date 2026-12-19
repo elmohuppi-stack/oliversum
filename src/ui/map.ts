@@ -608,7 +608,8 @@ export class MapView {
     // and not where the planet will be by then (as in KSP)
     let root = frame;
     while (root.parent && root.parent !== this.sys.sun) root = root.parent;
-    if (seg.body === root) return root.position.clone();
+    // around the body the ship is at now (also after a maneuver): where it is now; the moon it leaves stays at the moon
+    if (seg.body === frame || seg.body === root) return seg.body.position.clone();
     for (let b = seg.body.parent; b; b = b.parent) {
       if (b === root) return at.sub(positionAt(root, t0, new Vector3())).add(root.position);
     }
