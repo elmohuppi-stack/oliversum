@@ -2,36 +2,97 @@
   "version": "0.6.71",
   "touch": false,
   "commit": "f326edf+",
-  "date": "2026-12-19T17:00:14.200Z",
+  "date": "2026-12-19T17:07:26.106Z",
   "machine": "11th Gen Intel(R) Core(TM) i7-1165G7 @ 2.80GHz · 8 Kerne · linux",
   "size": "kopernikus",
   "query": "",
   "start": {
-    "median_s": 6.46,
+    "median_s": 6.25,
     "all_s": [
-      6.43,
-      6.46,
-      7.94
+      6.11,
+      6.25,
+      7.81
     ]
   },
+  "laeufe": [
+    {
+      "abstieg": {
+        "mittel_ms": 17.4,
+        "p95_ms": 42.2,
+        "laengstes_ms": 129,
+        "haenger_ueber_50ms": 23,
+        "kacheln_fehlend_erste_s": 0,
+        "kacheln_fehlend_danach_max": 16,
+        "fertig_nach_s": 0
+      },
+      "tiefflug": {
+        "mittel_ms": 27.5,
+        "p95_ms": 52.1,
+        "laengstes_ms": 89,
+        "haenger_ueber_50ms": 49,
+        "kacheln_fehlend_erste_s": 172,
+        "kacheln_fehlend_danach_max": 349,
+        "fertig_nach_s": 9.6
+      }
+    },
+    {
+      "abstieg": {
+        "mittel_ms": 33.5,
+        "p95_ms": 92.3,
+        "laengstes_ms": 423,
+        "haenger_ueber_50ms": 88,
+        "kacheln_fehlend_erste_s": 0,
+        "kacheln_fehlend_danach_max": 102,
+        "fertig_nach_s": 4.3
+      },
+      "tiefflug": {
+        "mittel_ms": 34.2,
+        "p95_ms": 74.8,
+        "laengstes_ms": 522,
+        "haenger_ueber_50ms": 98,
+        "kacheln_fehlend_erste_s": 199,
+        "kacheln_fehlend_danach_max": 418,
+        "fertig_nach_s": 4.8
+      }
+    },
+    {
+      "abstieg": {
+        "mittel_ms": 31.3,
+        "p95_ms": 78.1,
+        "laengstes_ms": 210,
+        "haenger_ueber_50ms": 100,
+        "kacheln_fehlend_erste_s": 0,
+        "kacheln_fehlend_danach_max": 99,
+        "fertig_nach_s": 4
+      },
+      "tiefflug": {
+        "mittel_ms": 64.2,
+        "p95_ms": 122.7,
+        "laengstes_ms": 210,
+        "haenger_ueber_50ms": 198,
+        "kacheln_fehlend_erste_s": 201,
+        "kacheln_fehlend_danach_max": 747,
+        "fertig_nach_s": 13.2
+      }
+    }
+  ],
   "abstieg": {
-    "mittel_ms": 42.3,
-    "p95_ms": 99.1,
-    "laengstes_ms": 299,
-    "haenger_ueber_50ms": 100,
+    "mittel_ms": 31.3,
+    "p95_ms": 78.1,
+    "laengstes_ms": 210,
+    "haenger_ueber_50ms": 88,
     "kacheln_fehlend_erste_s": 0,
-    "kacheln_fehlend_danach_max": 88,
-    "fertig_nach_s": 2.5
+    "kacheln_fehlend_danach_max": 99,
+    "fertig_nach_s": 4
   },
   "tiefflug": {
-    "mittel_ms": 27.1,
-    "p95_ms": 51.4,
-    "laengstes_ms": 355,
-    "haenger_ueber_50ms": 45,
-    "kacheln_fehlend_erste_s": 196,
-    "kacheln_fehlend_danach_max": 299,
-    "fertig_nach_s": 4.2
+    "mittel_ms": 34.2,
+    "p95_ms": 74.8,
+    "laengstes_ms": 210,
+    "haenger_ueber_50ms": 98,
+    "kacheln_fehlend_erste_s": 199,
+    "kacheln_fehlend_danach_max": 418,
+    "fertig_nach_s": 9.6
   },
-  "fehler": [],
-  "hinweis": "Einzellauf von drei: Abstieg p95 39,5 / 41,1 / 99,1 ms (0.6.71) und 104 / 98,8 / 37,2 ms (0.6.72) bei gleichem Code; Tiefflug p95 51–171 ms. Die Streuung ist so groß wie jeder Unterschied zwischen Versionen: mindestens drei Läufe und den Median nehmen."
+  "fehler": []
 }
