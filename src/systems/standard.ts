@@ -1,6 +1,7 @@
 // The "Standard" system: the sun, four planets and the moon Kiesel, written as data (see data.ts) and built like any
 // other system. The six planet sizes are the same system at six scales.
 import type { PlanetDef } from '../world/types';
+import { SET } from '../world/sheet2';
 import { rng, type Dir } from '../world/noise';
 import { cloneSystem, type BodyData, type SystemData } from './data';
 import { buildBody, buildSystem, toStar, type StarSystem } from './system';
@@ -17,7 +18,7 @@ export type PlanetSize = 'kleiner' | 'klein' | 'mittel' | 'gross' | 'kopernikus'
  * "welt2" (19.12.2026, roadmap slice 1): Grünhafen with R 63.5 km at 9.81 m/s², the size of the new world (G = 100×,
  * circular orbit 0.79 km/s). Only a probe so far: the whole system scales, the air and the sun are still the old ones.
  */
-export const SIZE_SCALE: Record<PlanetSize, number> = { kleiner: 0.025, klein: 0.1, mittel: 0.35, gross: 1, kopernikus: 6350 / 2600, groesser: 10, welt2: 63500 / 2600 };
+export const SIZE_SCALE: Record<PlanetSize, number> = { kleiner: 0.025, klein: 0.1, mittel: 0.35, gross: 1, kopernikus: 6350 / 2600, groesser: 10, welt2: SET.R / 2600 };
 /** in the order of the menu: the standard first */
 export const SIZE_NAME: Record<PlanetSize, string> = {
   kopernikus: 'Kopernikus (Standard, Grünhafen 12,7 km breit)', welt2: 'Welt 2 (Probe, Grünhafen 127 km breit)', kleiner: 'Ein kleines bisschen kleiner', klein: 'Klein', mittel: 'Mittel', gross: 'Groß', groesser: 'Ein kleines bisschen größer',
