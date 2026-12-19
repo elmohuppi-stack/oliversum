@@ -1,7 +1,7 @@
 // Das Spiel und das Weltblatt der neuen Welt (world/sheet2.ts) sind dieselbe Welt: Die Größe „welt2“ nimmt ihren
 // Radius aus dem Weltblatt, und was das Spiel daraus macht, stimmt mit dem Weltblatt überein (Roadmap 1.3).
 import { describe, expect, it } from 'vitest';
-import { MOONS, SET, moon, planet, soiHome, synchronousRadius } from '../world/sheet2';
+import { MOONS, SET, moon, planet, soiHome, star, synchronousRadius } from '../world/sheet2';
 import { standardSystem } from './standard';
 
 describe('Welt 2 im Spiel gegen das Weltblatt', () => {
@@ -19,9 +19,7 @@ describe('Welt 2 im Spiel gegen das Weltblatt', () => {
 
   // Was das Spiel noch nicht aus dem Weltblatt nimmt (Roadmap 1.3, Rest in Scheibe 2.3 und 4): die alten Körper werden
   // nur skaliert, ihre Tage und Bahnen sind die der alten Welt.
-  it.todo('Tag von Grünhafen 4–6 h (SET.dayH), nicht die 30 Minuten der alten Welt (Scheibe 2.3)');
-  it.todo('Jahr 25 d (star().yearDays) und Bahnradius SET.a0 (Scheibe 4)');
-  it.todo('Leuchtkörper statt Sonne: Winkelgröße 0,75° (star().angularDeg) (Scheibe 2.3)');
+  // Tag, Jahr und Leuchtkörper stehen weiter unten im Block „Tag, Jahr und Leuchtkörper“.
 
   const sys = standardSystem('welt2');
   const get = (id: string) => sys.bodies.find((b) => b.def.id === id)!;
@@ -57,5 +55,41 @@ describe('Welt 2 im Spiel gegen das Weltblatt', () => {
     expect(get('mond3').def.name).toBe('Krümel');
     expect(get('mond3').def.hidden).toBeFalsy();
     expect(sys.unseen.has(get('mond3'))).toBe(false);
+  });
+
+  describe('Tag, Jahr und Leuchtkörper (Roadmap 2.3)', () => {
+    const h = get('home');
+    const a = (h.orbit as { a: number }).a;
+    const n = Math.sqrt(sys.sun.def.gm / a ** 3);
+
+    it('der Tag gegen die Sterne dauert 4–6 h (SET.dayH), nicht die 30 Minuten der alten Welt', () => {
+      const T = (2 * Math.PI) / Math.abs(h.def.spin!.rate) / 3600;
+      expect(T).toBeGreaterThanOrEqual(SET.dayH[0]);
+      expect(T).toBeLessThanOrEqual(SET.dayH[1]);
+    });
+
+    it('der Sonnentag, von Sonnenaufgang zu Sonnenaufgang, liegt auch in 4–6 h, bei Drehung vor- wie rückwärts', () => {
+      const w = h.def.spin!.rate;
+      for (const rate of [w, -w]) {
+        const T = (2 * Math.PI) / Math.abs(rate - n) / 3600;
+        expect(T).toBeGreaterThanOrEqual(SET.dayH[0]);
+        expect(T).toBeLessThanOrEqual(SET.dayH[1]);
+      }
+    });
+
+    it('das Jahr dauert 25 Tage (star().yearDays), das sind 100–150 Tage Grünhafens', () => {
+      const yearD = (2 * Math.PI) / n / 86400;
+      expect(yearD / star().yearDays).toBeGreaterThan(0.97);
+      expect(yearD / star().yearDays).toBeLessThan(1.03);
+      const days = (yearD * 24) / (((2 * Math.PI) / Math.abs(h.def.spin!.rate)) / 3600);
+      expect(days).toBeGreaterThan(100);
+      expect(days).toBeLessThan(150);
+    });
+
+    it('der Leuchtkörper ist am Himmel 0,75° groß (star().angularDeg)', () => {
+      const deg = 2 * Math.atan(sys.sun.def.radius / a) * (180 / Math.PI);
+      expect(deg / star().angularDeg).toBeGreaterThan(0.95);
+      expect(deg / star().angularDeg).toBeLessThan(1.05);
+    });
   });
 });

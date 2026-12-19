@@ -176,3 +176,9 @@ Flugzeuge (Falke, Hyper-Falke, Libelle) starten im Raumfahrtzentrum standardmä�
 ## Nachtrag 0.6.83 (19.12.2026)
 
 Karte: Bahnstücke nach dem Verlassen einer Einflusssphäre (z. B. von Kiesel aus um Grünhafen) werden um den **jetzigen** Ort des Planeten gezeichnet, nicht dort, wo er dann sein wird (das ganze lokale System: Planet und seine Monde). Navball: Nasenzeichen wie im Wunschbild (Spitze von oben, kleine Spitze von der Leiste). **Nicht im Spiel geprüft:** der Austritt aus Kiesel auf der Karte; die Form des Nasenzeichens nur im Rauchtest-Bild (kleine Navball), nicht im Maßstab des Wunschbilds.
+
+## Nachtrag 0.6.86 (20.12.2026)
+
+**2.3:** Der Tag von Newton ist jetzt der des Weltblatts: eine Drehung gegen die Sterne in 5 h (Mittel von `SET.dayH`, rückwärts wie bisher; vorher 30 Minuten der alten Welt), Sonnentag bei Vor- und Rückwärtsdrehung in 4–6 h. Jahr (25 d, 100–150 Tage Grünhafens) und Leuchtkörper (0,75°) stimmten schon und sind jetzt getestet (`world2.test.ts`, die drei `it.todo` sind weg). Die Achsneigung ist noch 22,5° der alten Welt; das Weltblatt sagt, die Gezeiten trieben sie gegen 0° oder 180° – **offen, nicht entschieden**.
+
+**Raumfahrtzentrum tief am Ufer** (Wunsch des Spielers): der Landeplatz liegt bei Newton auf ~215 m (8,9 bar statt 4,9 bar auf 1 357 m). Dafür `padMin`/`padTarget` in `BodyData` (die alten Größen bleiben unverändert); die Startbahn wurde neu gesetzt und ist da. Weitere Zentren auf Bergen (Raketenplatz, Startbahn für Raumflugzeuge über der dicken Luft) sind **zurückgestellt bis zur späteren Technik** (Auto, Ballon, mindestens zwei Zentren). **Nicht geprüft:** das Gelände rund um den neuen Platz im Detail (Wege, Wald, Kiesel-Landung), `check.test.ts` läuft bei Last in die Zeitgrenze (allein mit längerer Zeit grün).

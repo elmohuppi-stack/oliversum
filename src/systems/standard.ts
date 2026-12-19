@@ -279,6 +279,11 @@ function applyWorld2(d: SystemData) {
   d.star = { name: d.star.name, radius: SET.Rs / k, g: (SET.G * SET.Ms) / SET.Rs ** 2 };
   const home = d.bodies.find((b) => b.id === 'home')!;
   home.g = SET.g;
+  // the space centre lies low, near the shore (19.12.2026): the air there is almost as thick as at the sea (8.9 bar, not 4.9)
+  home.padMin = 0.8;
+  home.padTarget = 1;
+  // the day of the world sheet: its own turn of 4–6 h (the mean, 5 h), backwards as before; the data is in "Groß" seconds
+  home.turn = -(((SET.dayH[0] + SET.dayH[1]) / 2) * 3600) / Math.sqrt(k);
   // The heights of the air do not grow with the planet: the scale height H = kT/(m·g) depends on the gas, the
   // temperature and g, and g is 9.8 m/s² here as at every size (Kopernikus: 1.35 km for the 184 u gas at 293 K). Scaled
   // with the radius like the old sizes it was 13.5 km. So the heights stay as they are at Kopernikus (in metres), and

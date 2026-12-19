@@ -122,4 +122,11 @@ describe('Newtons Luft gegen das Weltblatt', () => {
     expect(max).toBeGreaterThan(8);
     expect(at(a.top + 100, 0.3, 1, 0)).toBe(0);
   });
+
+  it('das Raumfahrtzentrum liegt tief am Ufer: der Landeplatz unter 300 m, die Luft dort fast so dick wie am Meer (über 8 bar)', () => {
+    expect(home.padHeight).toBeGreaterThan(0);
+    expect(home.padHeight).toBeLessThan(300);
+    expect(airPressure(home, home.padHeight) / a.p0!).toBeGreaterThan(0.8);
+    expect(home.runway).not.toBeNull();
+  });
 });

@@ -168,10 +168,10 @@ const erde: Archetype = {
     return {
       raw: (d) => {
         const v = terrain(d);
-        return { h: v.h, ok: v.c >= 0.2 && v.h >= 20 + sea && v.mtn <= 60 };
+        return { h: v.h, ok: v.c >= (b.padMin === undefined ? 0.2 : 0.02) && v.h >= (b.padMin ?? 20) + sea && v.mtn <= 60 };
       },
       // solid lowland on the day side, near the terminator for warm light
-      padScore: (d, h, sun) => -Math.abs(dot(d, sun) - 0.5) * 3 - Math.abs(d.y - 0.25) - Math.abs(h - 60) * 0.005 + (terrain(d).c > 0.3 ? 0.4 : 0),
+      padScore: (d, h, sun) => -Math.abs(dot(d, sun) - 0.5) * 3 - Math.abs(d.y - 0.25) - Math.abs(h - (b.padTarget ?? 60)) * (b.padTarget === undefined ? 0.005 : 0.05) + (terrain(d).c > 0.3 ? 0.4 : 0),
       forest,
       // natural colours by height and steepness: forest and meadows below, alpine meadows over the tree
       // line, rock on steep slopes and high up, snow on the peaks but not on walls too steep to hold it

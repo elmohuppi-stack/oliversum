@@ -38,6 +38,10 @@ export interface BodyData {
    * against the flattest heading: rad, negative clockwise seen from above; missing: a quarter turn (−π/4)
    */
   spaceportTurn?: number;
+  /** the lowest the landing site may lie above the sea, Groß metres; missing: 20 (the old worlds). Newton: near the shore */
+  padMin?: number;
+  /** the height the landing site is looked for, Groß metres, with a stronger pull; missing: 60 with the old weak pull */
+  padTarget?: number;
   /** a landing station with a tank (pad and fuel, no runway, no repairs) */
   station?: boolean;
   /** shape of the surface; missing values take the archetype's defaults */
