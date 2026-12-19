@@ -1982,3 +1982,345 @@ Sortiert nach Priorität, bei Gleichstand nach Reichweite, dann nach dem, was an
 **Was die Rangliste sagt:** Die Luft steht jetzt auf einer benannten Anomalie (dem Leuchtkörper) statt auf einer Kette von Flicken. Die engste offene Arbeit ist nicht mehr Physik der Luft, sondern **das System für das Spiel** (Rang 1): Es soll mit kleinen Raketen erreichbar sein und gibt dem Erkunden seine Ziele. Danach kommen die **Ankunft des Xenons** und die **Zeit für das Leben** – letztere ist eher eine Frage der Erzählung als der Rechnung.
 
 ---
+
+---
+
+## Nachträge 6 und 7 der Weltkarte (vollständig, 13. Dezember 2026)
+
+Wortgleich aus [weltkarte.md](weltkarte.md) übernommen (Roadmap 1.3). Die Befunde sind in Knoten, Rangliste und Eingangsliste eingegangen; die offenen Punkte stehen in der Eingangsliste der Weltkarte.
+
+## 6. Nachtrag: Durchsicht auf Fehler und Uneinigkeiten – 13. Dezember 2026
+
+Dieser Nachtrag hält fest, was eine Durchsicht der Karte am 13. Dezember 2026 an Fehlern und Uneinigkeiten gefunden hat. **Die bestätigten Korrekturen sind eingearbeitet** (Abschnitt E zeigt, wo); was offen blieb, steht als Fragen 75–82 in [plan.md](plan.md). Jede Zeile nennt die Stelle (Abschnitt und Zeile im Stand vor diesem Nachtrag), den Befund, die Nachrechnung und den Korrekturvorschlag. Zeilenangaben beziehen sich auf die Datei vor dem Anhängen dieses Abschnitts (1 503 Zeilen).
+
+**Übersicht nach Dringlichkeit**
+
+| # | Stelle | Kurz | Art | Auswirkung |
+|---|---|---|---|---|
+| A1 | 5.23 Annahmen (Z. 1 341), Folgen (Z. 1 344–1 348), A1 (Z. 125) | O₂-Inventar 5,2·10¹³ statt 1,26·10¹³ kg | Rechenfehler (Faktor 4,1) | O₂-Verlust, Kohlenstoff, Wasser, A1-Status |
+| A2 | M1 (Z. 141), P2 (Z. 150), 5.20 (Z. 1 222), 5.23 (Z. 1 348, 1 362) | „100–300 m hält 4–6 h“; 100 m gibt 7,9–8,0 h | innerer Widerspruch | Tag, Synchronbahn, Meerestiefe |
+| A3 | 5.25 (Z. 1 428, 1 442), 5.26 (Z. 1 458), F7 (Z. 121) | äußerer Riese bei R 1 350 km nur ~515 kg/m³ | Zahlenfehler | Dichte, g, v_esc, Einfangkosten |
+| A4 | 5.21 blind (Z. 1 285), weltenbau (Z. 93) | 3–5 bar Xe verlangt 187–200 K, nicht 205–255 K | innerer Widerspruch | Druck/Temperatur der kalten Schwester |
+| A5 | 5.16 (Z. 905 gegen Z. 963), P0 (Z. 147), P5 (Z. 153) | 30–85 ppm U+Th gegen 125–225 ppm | Zahlenfehler | Wärmequelle, P0/P1/P5 |
+| A6 | 5.24 (Z. 1 401, 1 411) | 10²⁰–10²¹ kg = 2–800 Grünhafen-Massen | Rechenfehler | nur Einordnung |
+| A7 | F7 (Z. 121) | Massenverhältnis 3,3, aber 1,8/0,53 = 3,4 | Rundung | kosmetisch |
+| A8 | A1 (Z. 125), L9 (Z. 137), 5.23 (Z. 1 345, 1 357), 5.24 (Z. 1 409) | mehrere Kohlenstoff-Bezüge ohne klare Trennung | Unstimmigkeit | A1/L9 |
+| B1 | Kopf (Z. 3), 2.2 (Z. 105), Rangliste (Z. 253) | „Stand 11. Dezember“ bei Inhalt bis 13. Dezember | veralteter Status | Orientierung |
+| B2 | Diagramm 2.1 (Z. 59–101), Text (Z. 103) | F7 und F10 als „open“, F7 ist B, F10 ist D; Pfeil F2→F4 | veralteter Status | Karte |
+| B3 | 5.22 (Z. 1 314, 1 335) | „F10 bleibt X“ gegen F10 = D | veralteter Status | F10 |
+| B4 | G0 (Z. 113), Z1 (Z. 168), 5.26 (Z. 1 472), weltenbau (Z. 102) | Δv-Rahmen 2–3 / 3–4 / 3,5–4,7 km/s | Unstimmigkeit | Spielrahmen |
+| B5 | G0 (Z. 113), G1 (Z. 114), 5.21 (Z. 1 277) | Bodenstart 2,5–3,3 gegen 2,2–2,4 (10 t) | Unstimmigkeit | Δv-Rahmen |
+| B6 | 5.21 (Z. 1 256–1 264) | Spalte „Ab Ballon gesamt“ nicht einheitlich | Unstimmigkeit | Reisekosten |
+| B7 | F6 (Z. 120), 5.19 (Z. 1 163) | XUV 5·10⁻⁴ gegen Grenze 4,3·10⁻⁴ | Unstimmigkeit | L1/F6 |
+| B8 | F7 (Z. 121), 5.25 (Z. 1 442) | Flucht 11–16 gegen 11–13,5 km/s | Unstimmigkeit | Riesen |
+| B9 | 5.16 (Z. 957) | „5 526 (ohne Meer)“ ist die Dichte mit Meer | Label | P0 |
+| B10 | F10 (Z. 124), 5.22 (Z. 1 332) | Kohlenstoff+Wasser 1,5 % gegen Wasser allein 1,5 % | Unstimmigkeit | F10/A1 |
+| B11 | 5.18 (Z. 1 088) | „~400×“ gegen ~600× | Zahlenfehler klein | 5.18 |
+| B12 | F7 (Z. 121), 5.25 (Z. 1 452), 5.27 (Z. 1 480) | 5.27 korrigiert e/i, F7/5.25-Urteil noch alt | veralteter Status | F7 |
+| C | — | geprüfte, aber konsistente Punkte | kein Fehler | — |
+| D | — | empfohlene Reihenfolge | — | — |
+
+---
+
+### A. Rechenfehler und echte Widersprüche
+
+#### A1. O₂-Inventar in 5.23 um Faktor 4,1 zu groß – und die Folgen
+
+**Stelle:** 5.23 Annahmen (Z. 1 341: „O₂ 1 % bei 10 bar = 5,2·10¹³ kg“); Befunde (Z. 1 344–1 348); A1 (Z. 125).
+
+**Befund:** In einer gut durchmischten 10-bar-Xenon-Luft ist die O₂-Säule nicht `p_O₂/g`, sondern `(p_O₂/g)·(M_O₂/M̄)` mit M̄ ≈ 131 g/mol:
+
+```
+m_O2 = (10⁴/9,81) · (32/131) = 249 kg/m²
+× A = 5,07·10¹⁰ m²  ⇒  1,26·10¹³ kg
+```
+
+5,2·10¹³ kg entsteht nur, wenn man O₂ so behandelt, als hätte es die Xenon-Skalenhöhe und die volle Säule. Der Fehler ist **Faktor 4,1**.
+
+**Nachrechnung der Folgen:**
+
+| Größe | 5.23 (falsch) | korrekt | passt zu |
+|---|---|---|---|
+| O₂-Verlust bei 0,7–1,3·10⁵ a | 12–24 kg/s | **3,1–5,7 kg/s** | 5.17 („3,2–5,5 kg/s O₂“) |
+| O₂ + CO₂ zusammen | – | **~6–10 kg/s** | L9 („~10 kg/s“) |
+| Kohlenstoff für 1 Mrd a (konstant 1 %) | 5,7–13,7 % des Silikats | **~1,5–3 %** | A1 („1,5–4,7 %“) |
+| Wasserzehrzeit W₀ | 0,1–1 Mrd a | **~0,4–1,7 Mrd a** | A1/L4 plausibler |
+
+Der in 5.23 gemeldete „Widerspruch in den Zahlen“ („O₂-Verlust größer als in L9“) ist ein **Artefakt dieses Rechenfehlers**. L9 (~10 kg/s) und 5.17 (3,2–5,5 kg/s) sind richtig; 5.23 ist der Ausreißer. Auch der blinde Prüfer (2–13 kg/s, Verweilzeit 1,3–9·10⁵ a) hat offenbar dieselbe 5,2·10¹³-kg-Annahme benutzt; seine „Bestätigung“ ist hier **nicht unabhängig**.
+
+**Korrekturvorschlag:** 5,2·10¹³ → **1,26·10¹³ kg**; daraus O₂-Verlust 3,1–5,7 kg/s, Karbonatbedarf ~1,5–3 % des Silikats (bzw. mit O₂-Geschichte A1s 5·10¹⁵–3,5·10¹⁶ kg C), Wasser- und Meeresschlüsse entspannen. Die Aussagen „A1 trägt nicht“, „5,7–13,7 %“ und „Meer in 0–250 Mio a trocken“ sind in dieser Schärfe nicht haltbar.
+
+#### A2. „100–300 m hält den 4–6-h-Tag“ – 100 m ergibt 7,9–8,0 h
+
+**Stelle:** M1 (Z. 141), P2 (Z. 150), 5.20 blind (Z. 1 222), 5.23 (Z. 1 348, 1 362).
+
+**Befund:** Die Karte benutzt selbst `Tag = 2 × Beckenperiode` mit den Eigenperioden aus 5.20. Nachgerechnet:
+
+| Mittlere Tiefe | Tag |
+|---|---|
+| 300 m | 4,6 h |
+| 200 m | 5,6 h |
+| 100 m | 7,9–8,0 h |
+| 30 m | 14,5 h |
+
+**4–6 h entspricht ~150–300 m**, nicht 100–300 m. M1 sagt aber „100–300 m“, und P2 nennt im selben Satz „7,9 h bei 100 m“. **Korrektur:** M1 auf „~200–300 m“ verengen (oder P2 auf „4–8 h“ erweitern); dann passt auch F7 (Synchronbahn 590–780 km) wieder. Der Tag hängt über 5.23 zusätzlich am Wasser (siehe A1).
+
+
+#### A3. Äußerer Riese: R 1 350 km ergibt ~515 kg/m³, nicht „1 600–3 000“
+
+**Stelle:** 5.25 (Z. 1 428: „R 1 200–1 500 km passt zu ~1 600–3 000 kg/m³“; Z. 1 442 blind), 5.26 Annahmen (Z. 1 458: „Massen 1,77·10²² und 5,3·10²¹ kg, Radius 1 350 km“), F7 (Z. 121).
+
+**Rechnung** (ρ = M/(4/3·πR³), G = 100 × real):
+
+| Masse | R | Dichte | g | v_esc |
+|---|---|---|---|---|
+| 1,77·10²² kg (innen) | 1 350 km | 1 718 kg/m³ | 64,8 m/s² | 13,2 km/s |
+| **5,3·10²¹ kg (außen)** | **1 350 km** | **514 kg/m³** | **19,4 m/s²** | **7,2 km/s** |
+| 5,3·10²¹ kg | 1 200 km | 732 kg/m³ | 24,6 m/s² | 7,7 km/s |
+| 5,3·10²¹ kg | 900 km | 1 736 kg/m³ | 43,7 m/s² | 8,9 km/s |
+
+Der Satz in 5.25 stimmt nur für den **inneren** Riesen (dort R ≈ 1 120–1 350 km für 1 600–3 000 kg/m³). Für den **äußeren** ergibt R = 1 350 km nur ~515 kg/m³ – leichter als Saturn (687) und unvereinbar mit „H₂/He-Hülle ≲ 1–3 %“. Für 1 600–3 000 kg/m³ müsste der äußere R ≈ **670–840 km** haben, für einen plausiblen Mini-Neptun R ≈ **900–1 000 km**. **Korrektur:** Satz in 5.25 auf den inneren Riesen beziehen, äußeren R anpassen und 5.26 (g ≈ 19, v_esc 7,2, Einfang 0,18 km/s) neu rechnen.
+
+#### A4. Kalte Schwester: 3–5 bar Xenon passen nicht zu 205–255 K
+
+**Stelle:** 5.21 blind (Z. 1 285), weltenbau (Z. 93).
+
+**Rechnung** (Clausius-Clapeyron wie 5.21, Tb 165 K, ΔH 12,6 kJ/mol):
+
+| p_sat | T |
+|---|---|
+| 2 bar | 178,5 K |
+| 3 bar | 187,4 K |
+| 5 bar | 200,0 K |
+| 10 bar | 220,1 K |
+
+Bei 205 K ist p_sat ≈ **6 bar**. „Typisch 3–5 bar“ verlangt eine Kältefalle bei **~187–200 K**. **Korrektur:** Kältefalle auf 190–200 K setzen oder den Druck auf ~6 bar anheben; die Temperaturspanne „205–255 K“ und den Druck getrennt prüfen.
+
+#### A5. U+Th in 5.16: 30–85 ppm gegen 125–225 ppm
+
+**Stelle:** 5.16 (Z. 905) gegen 5.16 blind (Z. 963), P0 (Z. 147), P5 (Z. 153).
+
+**Befund:** P0/P5 und das blinde Urteil benutzen 25–45 ppm U, Th/U ≈ 4 → 100–180 ppm Th → **125–225 ppm U+Th**. Die Zeile „30–85 ppm U+Th“ ist um Faktor 2–3 zu niedrig (vermutlich „U“ statt „U+Th“ oder eine alte Schätzung). **Korrektur:** auf 25–45 ppm U bzw. 125–225 ppm U+Th vereinheitlichen.
+
+#### A6. 5.24: „10²⁰–10²¹ kg = 2–800 Grünhafen-Massen“
+
+**Stelle:** 5.24 (Z. 1 401, 1 411). Mit M_Grünhafen = 5,93·10¹⁸ kg ist 10²⁰ kg = **17** und 10²¹ kg = **169** Grünhafen-Massen. „2–800“ gehört zum vollen Bereich 2·10¹⁹–5·10²¹ (3,4–843). **Korrektur:** „~17–170“.
+
+#### A7. Massenverhältnis 3,3 gegen 3,4
+
+**Stelle:** F7 (Z. 121). 1,8·10²²/5,3·10²¹ = **3,40**; mit 1,77·10²² (5.26) = 3,34. **Korrektur:** 1,77·10²² schreiben oder „3,3–3,4“.
+
+#### A8. A1: mehrere Kohlenstoff-Bezüge ohne klare Trennung
+
+**Stelle:** A1 (Z. 125), L9 (Z. 137), 5.23 (Z. 1 345, 1 357), 5.24 (Z. 1 409).
+
+**Befund:** In A1 stehen „1,5–4,7 % des Silikats“ (konstant 1 % O₂), „Karbonat 14–30 %“ (hoher Verlust), „mindestens 1 Gew.-% (2,7·10¹⁶ kg)“ und „Bedarf 5·10¹⁵–3,5·10¹⁶ kg“ (O₂-Geschichte) nebeneinander; 5.23 nennt „5,7–13,7 %“. Mit dem korrigierten O₂-Inventar (A1) ist der konstante 1-%-Fall **~1,5–3 %** des Silikats; die 5,7–13,7 % sind um ~2–4× zu hoch. **Korrektur:** die drei Szenarien (konstant 1 %, O₂-Geschichte, hoher Verlust) explizit trennen und die 5.23-Zahlen an A1 anpassen.
+
+
+---
+
+### B. Status- und Querverweis-Inkonsistenzen (im aktuellen Dokument)
+
+#### B1. Kopfzeilen auf dem Stand vom 11., Inhalt bis 13. Dezember
+Z. 3 „Stand: 11. Dezember 2026“ (im selben Satz „am 12. Dezember“), Z. 105 „Stand 11. Dezember 2026 … 5.19“, Z. 253 „Neu geordnet am 11. Dezember 2026“; die Datei enthält 5.26/5.27 vom 13. Dezember und F7 „Probeeinstellung … 13. Dezember 2026“. **Korrektur:** Kopf auf 13. Dezember ziehen (5.26, 5.27).
+
+#### B2. Diagramm 2.1 und Text danach nicht auf 2.2/5.25/5.27 nachgezogen
+Z. 67 `F7 … :::open`, Z. 73 `F10 … :::open`, Z. 103 „Offen bleiben vor allem das System selbst (F7), die Ankunft des Xenons (F10)“. Im Knoten 2.2 ist F7 = **B** (Z. 121) und F10 = **D** (Z. 124). Außerdem zeigt Z. 65 `F2 --> F4` (Grünhafen → Leuchtkörper), sachlich verkehrt. **Korrektur:** F7/F10 aus „open“ nehmen, Satz anpassen, Pfeilrichtung prüfen.
+
+#### B3. 5.22 sagt „F10 bleibt X“, F10 ist D
+Z. 1 314/1 335 „F10 bleibt X und wird zur Setzungsfrage“; F10 (Z. 124) ist seit 12. Dezember **D** (natives Xenon). **Korrektur:** 5.22 als überholt markieren oder den F10-Verweis aktualisieren.
+
+#### B4. G0-Δv-Rahmen gegen 5.26 und weltenbau
+G0 (Z. 113): 3–4 km/s für „die Riesen samt Mond“, spät 4–5 für Glutstein/ferne Ziele. 5.26 (Z. 1 472): Riese 1 samt Mond 2,3–3,2, Riese 2 2,6–3,5 ab Bahn; plus Ballonaufstieg 1,1–1,2 ⇒ **3,7–4,7**. weltenbau (Z. 102): „2–3 km/s“. **Korrektur:** den äußeren Riesen samt Mond in die späte Stufe (4–5) verschieben oder den Ballonaufstieg ausdrücklich zum Rahmen addieren; weltenbau auf 2,3–3,5 korrigieren.
+
+#### B5. Bodenstart 2,5–3,3 gegen 2,2–2,4 (10 t)
+G0 (Z. 113), G1 (Z. 114) nennen 2,5–3,3; 5.21 blind (Z. 1 277) für 10 t 2,2–2,4. **Korrektur:** „2,2–3,3 km/s“.
+
+#### B6. 5.21: Spalte „Ab Ballon gesamt“ nicht einheitlich
+Z. 1 256–1 264. Für Glutstein passt sie zu Abflug+Einfang+Ballon (≈ 4,4), für die Schwestern/Gürtel eher ohne Ballon, für die Riesen zu keinem (Riese 1: 1,41+0,2+1,1 ≈ 2,7 gegen 2,3; 5.26: 1,76 ab Bahn ⇒ 2,9 ab Ballon). **Korrektur:** Spalte definieren und mit 5.26 abgleichen.
+
+#### B7. F6/5.19: XUV 5·10⁻⁴ gegen 4,3·10⁻⁴
+F6 (Z. 120), 5.19 (Z. 1 163): gewählt ≲ 5·10⁻⁴, als Grenze der Wärmeleitung aber 4,3·10⁻⁴. **Korrektur:** auf ≲ 4·10⁻⁴ senken oder den Satz entschärfen.
+
+#### B8. F7: Flucht 11–16 gegen 11–13,5 km/s
+F7 (Z. 121) gegen 5.25 blind (Z. 1 442) für μ = 10⁻³. Bei R 1 200–1 500 km sind es 12,5–14,1 km/s; 16 verlangt R ≈ 1 000 km. **Korrektur:** „11–14 km/s“.
+
+#### B9. 5.16: „5 526 (ohne Meer)“ ist die Dichte mit Meer
+Z. 957. 5 526 kg/m³ ist die Gesamtdichte; ohne Meer ~5 850 (so sagt es die rechte Spalte selbst). **Korrektur:** „5 526 (mit Meer) / 5 850 (ohne Meer)“.
+
+#### B10. F10: Kohlenstoff+Wasser 1,5 % gegen Wasser allein 1,5 %
+F10 (Z. 124): „Kohlenstoff und Wasser (1,5 % der Planetenmasse)“; 5.22 (Z. 1 332): Wasser allein 9·10¹⁶ kg = 1,5 %. **Korrektur:** in F10 „Wasser“ präzisieren oder 1,5 % auf Wasser plus die ≥ 1 Gew.-% C aufteilen.
+
+#### B11. 5.18: „~400×“ gegen ~600×
+Z. 1 088. Mit 0,004 W/m², 300 Mio a und 3,2·10²¹ J Bindungsenergie sind es ~600×. **Korrektur:** „~600×“ (die übrigen Zahlen der Zeile stimmen).
+
+#### B12. 5.27 korrigiert e/i, F7 und 5.25-Urteil sind noch alt
+5.27 (Z. 1 480 ff.) sagt: kalte Schwester e ≤ 0,072, i ≤ 2,0°, Grünhafen e bis 0,019; „die Werte sind richtiggestellt“. F7 (Z. 121) nennt aber weiter e ≤ 0,014 und kalte Schwester e ≤ 0,09 / i ≤ 1,9°; 5.25-Urteil (Z. 1 452) nennt e₃,max = 0,014. **Korrektur:** F7 und 5.25-Urteil auf 0,019 / 0,072 / 2,0° nachziehen (5.27 ist Stufe C, nicht blind).
+
+
+---
+
+### C. Geprüft und bewusst nicht als Fehler gelistet
+
+- **5.20-Hill-Radien 157 R / 206 R:** korrekt, weil der Leuchtkörper in den drei Fällen 1,5 / 2,96 / 5,3 Erdmassen hat; mit μ = 3,35·10⁻⁷ und a = 1,65 bzw. 3,3·10⁹ m kommen 9 970 km (157 R) und 13 090 km (206 R); für 7 km/s / 2,96 Erdmassen 11 600 km (183 R).
+- **5.21 „Hauttemperatur 222 K bei Albedo 0,5“:** korrekt als Skin-Temperatur einer Grau-Atmosphäre (T_skin = T_eff/2^¼; T_eff = 264 K).
+- **5.21-Tabelle T_eq (287 / 345 / 210 / 180 / 145 / 105 K):** mit A = 0,3 und S = L/(4πa²) nachgerechnet, stimmig.
+- **5.26 Hohmann-Δv, Flugzeiten, synodische Fenster:** stichprobenartig konsistent (heiße 0,81 / 10 d / 35 d; kalte 1,16 / 22 / 40; Gürtel 2,18 / 30 / 33; Riese 1 1,76 / 56 / 28; Riese 2 2,11 / 130 / 26; Glutstein 3,41 / 7 / 8), inkl. Erd-Mars-Gegenprobe.
+- **2,96 Erdmassen / 7 km/s / 25 d / a = 2,41·10⁹ m / L = 1,6·10²³ W / R ≈ 15 700 km / 0,75° / 0,3 % Ruheenergie je Mrd a:** konsistent.
+- **Synchronbahn 687 km bei 5 h und 590–780 km bei 4–6 h:** korrekt (a ∝ T^{2/3}).
+- **5.18-Budget 55 g/s und 0,06–23 Mio a:** korrekt.
+- **5.26 „Riese 1 samt Mond 2,3–3,2 / Riese 2 2,6–3,5“:** die Addition stimmt; das Problem ist nur die Einordnung in G0 (B4).
+
+---
+
+### D. Empfohlene Reihenfolge der Korrektur
+
+1. **A1 (O₂-Inventar in 5.23)** – der einzige Fund, der den „A1 steht / steht nicht“-Status wirklich umdreht; danach A8.
+2. **A2 (M1/P2-Tiefe)** und die Synchronbahn in F7.
+3. **A3 (Riesen außen: R/Dichte)** und 5.26-Einfang.
+4. **A4 (kalte Schwester: 3–5 bar ↔ 190–200 K).**
+5. **A5 (U+Th in 5.16).**
+6. **B1/B2/B12 (Status und 5.27-Nachzug in F7).**
+7. **B4–B11, A6, A7** (Rahmen, Tabellen, Labels).
+
+**Hinweis:** Dieser Nachtrag ist eine Durchsicht, keine Änderung. Die Fundstellen oben bleiben unverändert; die Korrekturen werden erst nach Freigabe in den Text eingearbeitet. 5.27 (nach der ersten Durchsicht entstanden) ist bereits berücksichtigt (B12).
+
+---
+
+### E. Einarbeitung (13. Dezember 2026)
+
+Was die Nachrechnung bestätigt hat, ist in den Text eingearbeitet; was nur teilweise oder gar nicht hält, ist als Frage gestellt (Plan, Fragen 75–82) und in der Rangliste (Rang 1, 4, 5, 9, 11) vermerkt.
+
+| # | Stand | Wo eingearbeitet bzw. offene Frage |
+|---|---|---|
+| A1 | eingearbeitet, Rest Frage 75 | 5.23 (Annahmen, Befunde 1–4, Urteil, „Was daraus folgt“), A1-Zeile, Rang 4. Inventar 1,26·10¹³ kg; die Verweilzeit 0,7–1,3·10⁵ a aus L9 passt zu diesem Inventar (Gegenprobe) |
+| A2 | eingearbeitet (Beckenskala), Faktor offen: Frage 79 | M1, P2, A1-Zeile, Meer (5.20, 5.23, weltenbau 5, Plan): 180–400 m statt 100–300 m; daraus Meer 2,7·10¹⁵–1,4·10¹⁶ kg und 30–260 Mio a |
+| A3 | eingearbeitet, Radius: Frage 77 | F7, 5.21-Tabelle, 5.25, 5.26 (Riese 2: R 900 km, Einfang 0,15 km/s, Flucht 8,9 km/s, 44 m/s²), weltenbau 5 |
+| A4 | Siedepunkt 220 K eingearbeitet; Widerspruch Frage 76 | 5.21-Tabelle, weltenbau 5 (kalte Schwester) |
+| A5 | eingearbeitet, Wärmefenster Frage 82 | 5.16 (U+Th 125–225 ppm, zwei Stellen), Rang 9 |
+| A6 | eingearbeitet | 5.24, zwei Stellen: ~17–170 Grünhafen-Massen |
+| A7 | eingearbeitet | überall 1,77·10²² kg, Massenverhältnis 3,3 |
+| A8 | eingearbeitet | 5.23 und A1 mit getrennten Szenarien (konstant 1 %: 1,2–3,3 %; O₂-Geschichte offen, Frage 75) |
+| B1 | eingearbeitet | Kopf, 2.1, 2.2, Rangliste |
+| B2 | eingearbeitet, Pfeil Frage 81 | Diagramm (F7, F10 auf „gesetzt“; F6 auf 4·10⁻⁴), Text 2.1 |
+| B3 | eingearbeitet | 5.22 zu F10 (war X, seit 12. Dezember D) |
+| B4 | eingearbeitet | G0, weltenbau 5, 5.26 (Riesen samt Mond 3,4–4,7 vom Ballon aus, späte Stufe) |
+| B5 | eingearbeitet | G0, weltenbau 5, Plan (Bodenstart 2,2–3,3 km/s) |
+| B6 | Frage 80 | 5.21, Spalte „Ab Ballon gesamt“ |
+| B7 | eingearbeitet | F6, Diagramm, weltenbau 2, 5.19: XUV ≲ 4·10⁻⁴ W/m² |
+| B8 | eingearbeitet | F7, 5.21-Tabelle, weltenbau 5: Flucht innen 13, außen 9 km/s |
+| B9 | eingearbeitet | 5.16: 5 526 mit Meer, 5 850 ohne |
+| B10 | eingearbeitet | F10: Kohlenstoff ≥ 1 Gew.-% der Schale, Wasser 1,5 % |
+| B11 | Frage 78 | 5.18: ~150× (πR²) oder ~600× (4πR²) statt ~400×; die Verlustzeit neu |
+| B12 | eingearbeitet | F7, 5.25 (e₃ 0,014–0,019; e₄ ≤ 0,072; i₄ ≤ 2,0°) |
+| C | unverändert | – |
+
+**Nachprüfung der Durchsicht selbst.** Beim Gegenrechnen waren drei Angaben im Nachtrag falsch; sie sind hier richtiggestellt:
+1. **A3:** Für 1 600–3 000 kg/m³ bei 5,3·10²¹ kg ergibt sich R = 750–925 km, nicht 670–840 km.
+2. **A1 (Wasser):** Die Wasserdauer W₀ = 9·10¹⁶ kg reicht bei 3,1–5,7 kg/s O₂ und 0,28–0,56 kg Wasser je kg O₂ rund **0,9–3,3 Mrd a**, nicht 0,4–1,7 Mrd a.
+3. **B11:** Der Nachtrag rechnet mit 4πR². Für die mittlere Absorption eines Planeten ist πR² die passende Fläche; das ergibt rund 150×, nicht 600×. Welche Fläche gilt, ist Frage 78.
+
+Außerdem zeigt die Nachrechnung: Die blinde Prüfung 5.23 benutzt dasselbe falsche O₂-Inventar (Rate × Verweilzeit ergibt 5,2–5,4·10¹³ kg). Ihre Bestätigung zu L9 war deshalb nicht unabhängig. Die Karbonat-Zahl „14–30 %“ aus 5.23 stimmt (Nachtrag 7 B): Sie ist die Masse des Karbonats; 1,2–1,8 % ist die Masse des Kohlenstoffs bei 10⁸ kg O₂/a (1,8 % C = 15 % CaCO₃).
+
+---
+
+## 7. Nachtrag: Kritische Durchsicht von Rechnungen, Abhängigkeiten und Methode – 13. Dezember 2026
+
+Eine zweite Durchsicht nach Nachtrag 6, auf Wunsch des Spielers: Rechnungen, Laufpfad, Abhängigkeiten nach Enge und Reichweite, Methoden. **Eigene Rechnungen, Stufe C, nicht blind geprüft; Stoffdaten aus dem Gedächtnis.** Skripte: `pruefung/r3/durchsicht-7/` (`check.py`, `ret.py`). Nachgerechnet und **bestätigt** wurden: Leuchtkörper (7 km/s, 25 d, 1,6·10²³ W, R 15 700 km, mittlere Dichte ~1 090 kg/m³, Kelvin-Helmholtz-Zeit nur ~26 000 a, also wirklich eine Anomalie), Grünhafen (5,93·10¹⁸ kg, 5 526 kg/m³, Flucht 1,116 km/s), O₂-Inventar 1,26·10¹³ kg, Synchronbahn 687 km bei 5 h, Diffusionsgrenze des O₂ durch Xenon ~6–25 kg/s (passt zu L9 und zum Prüfer in 5.23; kaum abhängig von der Exobase, weil diese bei ~2,5 R liegt und O₂ dort λ ≈ 4 hat). Die offenen Befunde stehen als Fragen 83–88 in [plan.md](plan.md#fragen).
+
+### A. Die Oberschicht hat mehr Heizquellen als XUV (Enge 5, Reichweite 5) – Frage 83
+
+F6 deckelt nur das XUV (≲ 4·10⁻⁴ W/m²). Nach 5.19 hält reine Xenonluft ihre Oberschicht nur bis ~4·10⁻⁴ W/m² Heizung kühl, mit 1 % CO₂ und atomarem O bis 1,8–2,9·10⁻³ W/m². Zwei Heizquellen waren nirgends bilanziert, jetzt gerechnet (Abschätzung A, 13. Dezember 2026; Skripte `pruefung/r3/heizung-A`):
+
+- **Fernes UV im eigenen O₂:** 130–175 nm (Schumann-Runge-Kontinuum) kommt am Planeten mit **0,44 W/m²** an (5 500-K-Körper, `planetBandFlux`; 175–200 nm: 1,55; 100–130 nm: nur 0,006, solange keine Chromosphäre da ist). Gemittelt (÷4, Wirkungsgrad ~0,4) heizt das ~**0,04 W/m²** und wird bei ~6·10¹⁹ m⁻³ (5 km über 1 Pa) absorbiert, wo die Luft ≥ 0,3 W/m² trägt. **Das ist tragbar**; die erste Schätzung (10⁻⁴–10⁻³) war um das Hundertfache zu klein, der Schluss kippt trotzdem nicht. Bei 10¹⁹ m⁻³ (10 km) trägt sie 0,04–0,11 W/m²: Abstand zur Heizung nur 2–3.
+- **Wellen der thermischen Flut:** Fluss am Boden **0,008–0,26 W/m²** (`tideWaveFlux`, 12–70 Pa, nur Größenordnung). Die Oberschicht trägt bei 10¹⁷ m⁻³ nur 1,3·10⁻⁴, bei 10¹⁸ m⁻³ 8,9·10⁻⁴ W/m² (CO₂ 0,3 %, O 1 %): bei Dichten über 10¹⁸ m⁻³ dürfen höchstens ~1 % (bei kleinem Fluss) bis 0,05 % (bei großem) der Wellenenergie ankommen, bei 10¹⁸ selbst ~10 % bzw. 0,3 %. **Setzung W (Spieler, 13. Dezember 2026):** der Großteil der Wellenenergie wird bei Dichten über 10¹⁸ m⁻³ gedämpft, also tiefer als die Oberschicht, und in Wärme gewandelt (brechen, Newtonsche Kühlung, Turbulenz). Plausibel nach dem Verlauf der Dämpfung auf der Erde, **nicht gerechnet**. **Zahl (auf Wunsch des Spielers, 13. Dezember 2026):** höchstens 0,009 % des Wellenflusses am Boden (0,26 W/m² bei 70 Pa) erreichen Dichten unter 10¹⁸ m⁻³; so liegt die Heizung bei allen gescannten Dichten unter der Obergrenze (strengster Fall 10¹⁶ m⁻³, Grenze 0,0096 bis 0,0135 %). Die frühere Fassung („unterhalb von 10¹⁸“) war mehrdeutig und ist ersetzt.
+- **Atomarer Sauerstoff als Kühler und Hebel:** Die Kühlung der Oberschicht hängt stark an O (Linien 63/147 µm, CO₂-Stöße). Mit nur 0,01 % O trägt die Luft 10–300× weniger (bei 10¹⁷: 7·10⁻⁶ statt 6,7·10⁻⁵) und die Grundlinie ist schon 218 K statt 151 K. Das ferne UV macht den O selbst: O₂ wird gespalten, die Wiederverbindung (O+O+Xe) dauert bei 6·10¹⁹ m⁻³ ~8 Tage (N₂-Rate; mit der 10fachen noch ~18 h, mit der 60fachen ~3 h ≈ Nachtlänge), der Tag ist 4–6 h. Also **x(O) ≈ 2·x(O₂) ≈ 1–2 %** (`atomicOxygen`): das ferne UV ist hier eher Helfer als Heizer. Nicht gerechnet: Ozon, HOx-Kreisläufe, Mischung nach unten.
+
+**Ergebnis (Weltblatt 2: `HEAT_TOLERANCE`, `heatTolerance`):** Tragbare Zusatzheizung der Oberschicht (Mittel, nach Wirkungsgrad) bei CO₂ 0,3 %, O 1 %: 10¹⁶ m⁻³ 3,5·10⁻⁵ · 10¹⁷ 1,3·10⁻⁴ · 10¹⁸ 8,9·10⁻⁴ · 10¹⁹ 0,11 · 6·10¹⁹ > 0,3 W/m²; bei CO₂ 0,1 % etwa 30–50 % weniger (2,5·10⁻⁵ … 4,3·10⁻² …). Die XUV-Heizung bei F6 (2·10⁻⁵) liegt 3–7× darunter. **CO₂ nicht unter 0,3 %** senken (Zeilen für 1 % CO₂ stehen noch aus, Scan in `pruefung/r3/heizung-A`). **F6 neu gefasst:** der Deckel 4·10⁻⁴ W/m² gilt für **alles Licht unter ~145 nm** (100–130 nm eingeschlossen, dort würde eine Chromosphäre ein Vielfaches des Schwarzkörpers liefern), nicht nur für „XUV“.
+
+**Folge:** Die Luft hält unter **Setzung W** (neue Fassung, noch nicht geprüft) und mit **x(O) ≈ 1 %**. Neue Pfeile bleiben: **P2 → L1, L0 → L1, L5 → L1**, dazu **F4 (Spektrum 130–175 nm) → L1** und **O₂ (L0) → O → L1**. **Offen (Eingangsliste):** blinde Zweitprüfung mit Eingaben aus dem Weltblatt; O₃/Hartley (200–310 nm) heizt die Stratosphäre (L2, nicht gerechnet).
+
+### B. Kohlenstoff-Vorrat der Luft – Frage 84 (zu Frage 75)
+
+**Rechnung (Abschätzung B, 13. Dezember 2026; Weltblatt 2: `oxygenEscape`, `carbonShareHistory`, `maxAge`):**
+1. **Das Entweichen ist größer als bisher gerechnet.** Das ferne UV spaltet den O₂ (Abschätzung A), und atomarer O entweicht leichter: 3,5 kg/s je 1 % O, 3,7 kg/s je 1 % O₂ am Boden der Oberschicht (Modell 5.19, `pruefung/r3/kohlenstoff-B`). Bei „1 % O₂“ in gespaltener Luft sind das **~6,7 kg/s statt 3,1–5,7**; bei 0,1 % O₂ 0,67 kg/s. **Kopplung A↔B:** der O kühlt (Abschätzung A), aber er entweicht; wenig O senkt den Verlust und die tragbare Heizung zugleich (0,5 % O: 1,7 kg/s).
+2. **Lava-Senke** bleibt 0,3–6 kg/s O₂ (5.16; hängt nicht am O₂-Anteil, wohl aber an der Oberflächenoxidation bei pO₂ = 0,1 bar, halb so viel wie auf der Erde); sie ist der größte Schwankungsbereich (Faktor 20).
+3. **Bedarf an Kohlenstoff** (Schale 1,9–2,3·10¹⁸ kg): **1 Mrd a bei konstant 1 % O₂: 3,6–7,9 % C**; mit der O₂-Geschichte aus A1 (0,1 % für 700 Mio a, dann 1 % für 300 Mio a): **1,4–5,3 %**; 300 Mio a bei 1 %: 1,1–2,4 %.
+4. **Maßstab:** CI-Chondrit ~3,5 % C, CM ~2 %, gewöhnliche Chondrite 0,1–0,5 %, Erdmantel 0,01–0,02 % [mem]. Die Luft von 1 Mrd a bei konstant 1 % verlangt also **mehr Kohlenstoff als der kohlenstoffreichste Meteorit**; auf Erdniveau trüge die Schale die Luft nur 3–6 Mio a. Bei CI-Kohlenstoff trägt sie konstant 1 % O₂ für **540–990 Mio a** (Kern 0,61; bei 0,68: 445–810 Mio a).
+5. **Chemie (unverändert):** Ein Merkur-Kern nimmt Kohlenstoff auf; ein CI-reiches Silikat passt nur, wenn der Kohlenstoff **nach** der Kernbildung kommt (spätes Material, F10). Nicht gerechnet: ob der Kohlenstoff als Karbonat (Ca+Mg-Kapazität ~12 % C) oder reduziert vorliegt.
+
+**Entscheidung (Spieler, 13. Dezember 2026, bestätigt):** Die Luft von ~1 Mrd a trägt nur mit **drei Dingen zugleich**: (1) **Kohlenstoff auf CI-Niveau (~3,5 % der Silikatschale)**, später als der Kern geliefert; (2) die **O₂-Geschichte** aus A1 (niedrig bis vor ~300 Mio a); (3) **Lava-Senke ≲ 3 kg/s**. Fällt eines weg, wird die Luft jünger: konstant 1 % O₂ ergibt 0,5–1 Mrd a. Die bisherige Setzung „≥ 1 Gew.-% C“ ist damit **zu klein** und wird durch „~3,5 %“ ersetzt. Neuer Pfeil: **P1/P3 → L4**, **P0 → A1**, **A (O) → B**.
+
+### C. Hydrat an Land – L8 prüft nur das Meer (Enge 4, Reichweite 5) – Frage 85
+
+Die Luft kühlt mit 62 K/km (trocken, c_p von Xenon 159 J/(kg·K)) bzw. 35–40 K/km (feucht). Bei 305–320 K am Meer und 10 bar liegt die **Hydratgrenze bei 0,23–0,50 km Höhe** (`lineHeights`), die **Schneegrenze bei ~0,5–1,3 km**. Regen und Schnee oberhalb der Hydratgrenze werden zu Xenon-Hydrat; es bleibt liegen und wächst zu **Hydratgletschern**, die sich unten an der Grenze wieder auflösen (das Xenon kehrt in die Luft zurück). Die Luft ist dadurch **nicht** zwangsläufig verloren, es stellt sich ein Gleichgewicht ein wie bei Eis auf der Erde. Die ganze Luft (5·10¹⁵ kg Xenon) steckt in ~4 800 km³ Hydrat (56 % Xe, `hydrateSink`).
+
+**Rechnung (Abschätzung C, 13. Dezember 2026, `hydrateHeld`, `steadyPressure`):** Land, dessen Fläche über der Höhe z wie exp(−z/hs) abnimmt (hs = mittlere Landhöhe; Erde ~840 m), 50 % der Kugel, Gletscherdicke H im Gleichgewicht:
+- **hs 150 m (flach):** 4 % der Kugel über der Grenze; Luft hält bei H 100 m 9,5 bar, bei 300 m 8,8, bei 1 km 6,9, bei 2 km 5,3 (312 K).
+- **hs 300 m:** 15 % über der Grenze; H 100 m: 8,5 bar, 300 m: 6,3, 1 km: 2,7, 2 km: 1,1.
+- **hs 600 m (Erdähnlich):** H 100 m: 7,4 bar, 300 m: 3,6; ab H 1 km schluckt das Land die ganze Luft.
+- Der Druck stützt sich selbst nur wenig: je bar Verlust steigt die Grenze nur um 0,02–0,03 km (die frühere Angabe 0,04–0,1 km war zu hoch).
+- **Je 1 bar (10 %) Verlust darf die Fläche über der Grenze höchstens ~9 % (H 100 m), ~3 % (300 m) oder ~1 % (1 km) der Kugel sein.** Die Zeit ist nicht der Engpass (Wasser für 4 800 km³ Hydrat ist ein kleiner Bruchteil des Meeres).
+- **Obergrenze der Höhe:** Über **1,9–2,2 km** (trockene Adiabate; feuchte Pseudoadiabate 2,1–2,7 km, `xenonCondensationMoist`) kondensiert Xenon aus der Luft (Kältefalle, `xenonFrostHeight`). **Korrigiert (Durchsicht 8, 13. Dezember 2026):** Am Schnittpunkt ist es 176–186 K, über dem Tripelpunkt (161,4 K): Xenon fällt **flüssig** aus (Tau, Nebel, Regen), nicht als Reif. Die frühere Angabe „feucht 3,2–3,7 km“ nahm den Druck aus der trockenen Adiabate; mit konstant 37 K/km wären es 4,0–4,5 km, aber so weit hinauf bleibt die Luft nicht feucht. Ob die Kältefalle überhaupt erreicht wird, hängt an der Tropopause (Eingangsliste). Höher ist also nur Gipfelfläche mit Xenonreif, nie ein Hochland.
+
+**Entscheidung (Spieler, 13. Dezember 2026, bestätigt):** Der Gelände-Generator begrenzt **die Fläche**, nicht die Gipfelhöhe: **höchstens ~3 % der Kugel (~1 500 km²) liegen über 0,35 km** (Meereshöhe 0 = Meeresspiegel), Gipfel bis ~2 km; der Rest ist Tiefland, Küste und Meer. Das gilt für H ≈ 300 m (Hydratgletscher wie Bergletscher der Erde); sind die Gletscher dicker (Eisschild 1–2 km), fällt der Wert auf ~1 %. Die Hochländer tragen dann Hydratgletscher und (über ~2 km, falls die Kältefalle erreicht wird) flüssigen Xenontau als **sichtbaren Fund** (Hydrat statt Wassereis, löst sich unten). Das trockene Hochland (P3) bleibt Option (kein Niederschlag, kein Hydrat). Neuer Pfeil: **L3/Gelände → L0**; Spalte „Reichweite“ des Generators.
+
+**Offene Modellfrage: der Gletscher-Abschluss (13. Dezember 2026, vor jeder weiteren Hydrat-Rechnung zu klären).** Die Restdrücke der Tabelle oben hängen an der Gletscherdicke H, und die ist nicht festgelegt. Zwei Modelle stehen gegeneinander:
+- **(a) Weltblatt** (`steadyPressure`, `hydrateHeld`): H ist eine Annahme (100 m bis 2 km). Der Druck folgt nur aus der Massenbilanz, Zahlen wie 9,5 bar bei hs 150 m, H 100 m.
+- **(b) Blindtest Lauf 2** (`pruefung/r3/hydrat-C/lauf2_rechnung.py`, Funktionen `ps_top`, `H_eq`): Die Oberseite der Schicht (Höhe z* + H) muss im Gleichgewicht mit der Luft darüber sein. Dann ist H eine Folge: trocken H* ≈ 658 m bei hs 300 m, Restdruck ≈ 0,25 bar; feucht 35 K/km H* ≈ 2 km. Unter (b) verlieren Hydratgletscher fast die ganze Luft, Frage 6 hat keine Obergrenze aus dem Druckverlust.
+
+**Warum das vor den nächsten Prüfungen zählt:** Die Flächenregel aus Frage 85 (≤ ~3 % der Kugel über 0,35 km) rechnet mit H ≈ 300 m, also mit (a). Unter (b) fällt die Zahl deutlich. Die Frage, ob (b) physikalisch gilt, ist offen; dazu kommt, dass die feuchte Setzung 35–40 K/km nach Lauf 1 nicht zu reinem Xenon passt (21–33 K/km).
+
+**Regel für alle folgenden Hydrat-, Frost- und Flächenprüfungen:** Jede Rechnung nennt, welches Abschlussmodell sie nutzt, und gibt (a) und (b) getrennt an. Keine Restdruck-Zahl wandert in die Weltkarte, bevor der Spieler (a), (b) oder ein drittes Modell gewählt hat. Die Flächenregel aus Frage 85 bleibt vorläufig.
+
+### D. U3 passt nicht zu den eigenen Zahlen – Frage 86
+
+Gegen CI-Chondrite: Uran (25–45 ppm in der Schale, ~35 % der Masse) **1,1–2·10³-fach**; Platinmetalle (10–30 % von 61–68 % der Masse) **1,8–6·10⁴-fach**; Xenon **~175 × solar** (je Gestein). „~10⁵ × r-Prozess“ trifft keinen davon genau, und ein einziger Faktor gibt nicht alle drei. Folgte das Uran dem Faktor der Platinmetalle, wäre die Wärme 10–50× größer – der Planet wäre geschmolzen (P1). Der Zerfall des Urans in einer alten Galaxis erklärt nur Faktor ~2–5.
+
+**Folge:** U3 als Element-für-Element-Setzung führen (Anreicherung je Element, mit Begründung), oder die Platinmetalle aus dem Kern nehmen (68 % Fe-Ni gibt die Dichte fast allein). **Reichweite von U3 auf 5**: Es ist Vorfahr von F9, F10 und P0 (alle R 4–5).
+
+### E. Der Δv-Rahmen gilt nur für den Hinweg – Frage 87
+
+Grob, ab Grünhafens Bahn, mit Ballon daheim (+1,1–1,2), Rückkehr mit Eintritt in die Luft (Hitzeschild):
+
+| Ziel | hin und zurück | Eintritt daheim |
+|---|---|---|
+| Monde | ~0,9–1,2 (Übergang 0,24–0,27 je Richtung, dazu Landung) + Ballon | – |
+| kalte Schwester, Ballon dort | ~3,6 km/s | 1,5 km/s |
+| kalte Schwester, Bodenstart dort | ~5,4 km/s | 1,5 km/s |
+| Gürtel | ~4,4 km/s | 1,8 km/s |
+| Riese samt Mond | ~4–6,5 km/s | 2,2 km/s |
+| Glutstein | ~6–7 km/s | 2,0 km/s |
+
+**Folgen:** (1) G0 muss sagen, ob der Rahmen Hin- und Rückweg meint, pro Stufe oder gesamt, und ob der Ballon zählt. (2) **Der Ballon wird zum Modul für den Rückweg** von Körpern mit Xenonluft: ein H₂-Ballon für 2 t braucht nur 40–60 kg H₂ (der Auftrieb eines Ballons mit offenem Hals hängt nicht an der Höhe: ~64 kg je kg H₂). (3) Glutstein ist auch spät ohne Tanken vor Ort kein Ziel mit Rückweg.
+
+**Monde (offen in 5.21):** Übergang ab 90-km-Bahn mit Angleichen 0,24 km/s (Mond bei 690 km) bis 0,27 km/s (3 000–4 600 km), dazu die Landung. Die 0,13 des Prüfers decken nur den Abflug; die eigenen 0,35 enthalten wohl die Landung. Erledigt.
+
+### F. Andere Körper und die eigene Setzung
+
+- **Kalte Schwester:** F10 setzt Material reich an Xenon, Kohlenstoff und Wasser. Bei 1,9 a₀ (nahe der Schneegrenze, ~2,8 a₀ bei T_eq 170 K) wäre sie eher **nasser** als Grünhafen, und ~80 m Wasser binden ihr Xenon als Hydrat. „Muss trocken sein“ widerspricht der eigenen Setzung. Neuer Pfeil: **F10 → F7**. Frage 88.
+- **Heiße Schwester:** Der F6-Deckel liegt bei 0,7 a₀ doppelt so hoch (~8·10⁻⁴ W/m²), und trocken fehlt ihr CO₂ und Wasser als Kühler. Sie verliert ihr Xenon also wahrscheinlich – ein **sichtbarer Xenon-Schweif** als Lockruf. Frage 88.
+
+### G. Schnell erledigt
+
+- **Frage 79 (Faktor 2):** Die Flut, die das Meer anregt, ist halbtägig; ihre Periode ist der halbe Tag. Also gilt Tag ≈ 2 × Beckenperiode (das Gleichgewicht knapp auf der langsamen Seite). Hergeleitet.
+- **Frage 82 (Wärmefenster):** 25–45 ppm U mit Th/U 4 (125–225 ppm U+Th) in 1,9–2,3·10¹⁸ kg Schale geben **0,19–0,42 W/m²** – das ist P1. Das Fenster 0,15–0,4 W/m² war mit den richtigen Zahlen gerechnet; falsch war nur die Beschriftung „30–85 ppm“ in 5.16. Die Kohlenstoffgrenze ändert sich dadurch nicht.
+- **Xenon bei 10 bar ist nicht ideal:** Die kritische Temperatur (289,7 K) liegt im Klima; Dichte und c_p weichen um ~5–8 % ab (Kompressibilität ~0,93–0,95). Betrifft L2, die Temperaturabnahme mit der Höhe und den Code.
+- **Feuerfenster (T1):** Bei c_p ~21 J/(mol·K) und ~4 kJ je mol Luft und % O₂ brennt eine Flamme erst ab ~6–7 % O₂. Mit B7 (≥ 0,7–0,8 %) liegt O₂ also in einem Fenster von ~0,7–6 %; L9, L4 und A1 drücken nach unten.
+
+### H. Methode
+
+1. **Das Weltblatt für die neue Welt fehlt.** `src/world/sheet.test.ts` rechnet noch mit G = 1000×. Ohne es erreicht kein Wert Stufe A, und „eine Zahl, ein Ort“ gilt nicht. Fast alle Fehler aus Nachtrag 6 und 7 (Inventar, Schalenmasse, Radius des äußeren Riesen, Einheiten C gegen CaCO₃) hätte eine Rechnung in Code gefangen. **Das Weltblatt 2 ist der größte Hebel und billig** (reine Arithmetik aus den Setzungen).
+2. **„Blind“ ist nicht unabhängig genug.** Prüfer aus derselben Modellfamilie, Auftrag vom Autor; Fehler im Auftrag laufen mit (5.23: echtes G, falsches Inventar). Blindprüfungen für Schranken und Größenordnungen; Arithmetik gehört als Test ins Weltblatt.
+3. **Enge sitzt zwischen den Knoten.** E × R bewertet Knoten; eng sind die Fenster, die mehrere Knoten gemeinsam setzen (O₂ zwischen B7, T1, L9, A1; Meerestiefe zwischen P2, M1, L4, A1). **Vorschlag: eine Liste der Fenster** – jeder gesetzte Wert mit Unter- und Obergrenze und dem Knoten, der die Grenze liefert. Gesetzte Werte bekommen heute keine Enge, obwohl gerade zwischen ihnen die engsten Stellen liegen.
+4. **Reichweite aus dem Graphen:** Ein Knoten hat mindestens die Reichweite seiner Folgeknoten (U3 → 5).
+5. **Filter der Seele:** Ändert die Antwort etwas, das der Spieler sieht oder misst? Ja: Kalk und Karst, Hydratgletscher, Xenonseen, Xenon-Schweif, ob es die Luft gibt. Nein: N-Körper über 1 Mrd a, Fläche des XUV-Eintrags (Frage 78), Pfeil F2 → F4 (Frage 81).
+
+### I. Laufpfad (Vorschlag)
+
+1. Nur drei billige Abschätzungen, die eine Setzung mit Reichweite 5 kippen können: **A** (Heizung der Oberschicht), **B** (Lava-Senke, Kern gegen Kalk), **C** (Hydrat an Land, Berghöhe).
+2. **Weltblatt 2 in Code.**
+3. Welt 1 einfrieren, Code-Umbau (braucht fast nur stehende Zahlen, dazu die Berghöhe aus C und Xenon-Stoffdaten).
+4. Langzeit-N-Körper, Radien der Riesen, Kältefalle, B9 warten, bis der Erkundungs-Test zeigt, was der Spieler misst.
+
+---
