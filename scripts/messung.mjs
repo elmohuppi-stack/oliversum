@@ -6,6 +6,7 @@
 // Bei jeder Version laufen lassen: ein Rückschritt fällt dann sofort auf.
 //
 //   npm run messung                 (oder: node scripts/messung.mjs [--size kopernikus] [--query "&terrain=main"] [--touch] [--laeufe 3])
+//   npm run messung -- --size welt2 (Grünhafen mit R 63,5 km; Datei <version>-welt2.json; der Tiefflug fliegt auf jeder Größe 250 m/s)
 //
 // Beim Messen keine anderen Fenster offen lassen, vor allem keine zweite Spielseite.
 //
@@ -30,7 +31,7 @@ const arg = (name, def) => {
 const size = arg('--size', 'kopernikus'), extra = arg('--query', ''), touch = process.argv.includes('--touch');
 const runs = Math.max(1, Number(arg('--laeufe', '3')) || 3);
 const version = JSON.parse(readFileSync('package.json', 'utf8')).version;
-const file = `${version}${touch ? '-touch' : ''}`;
+const file = `${version}${size !== 'kopernikus' ? `-${size}` : ''}${touch ? '-touch' : ''}`;
 const dir = platform() === 'darwin' ? 'messungen' : `messungen/${platform()}`;
 const commit = execSync('git rev-parse --short HEAD').toString().trim();
 const dirty = execSync('git status --porcelain').toString().trim() !== '';
@@ -74,7 +75,7 @@ try {
     const V = s.pos.constructor;
     const pad = new V(p.pad.x, p.pad.y, p.pad.z).applyQuaternion(p.spin.q);
     const side = new V(0, 1, 0).cross(pad).normalize();
-    const f = new Function('t', 'return ' + path);
+    const f = (t) => new Function('t', 'R', 'return ' + path)(t, p.radius);
     const ground = (d) => p.radius + Math.max(p.height(d.clone().applyQuaternion(p.spin.qi)), p.seaLevel ?? -1e9);
     const at = (t) => { const [ang, alt] = f(t); const d = pad.clone().applyAxisAngle(side, ang).normalize(); return d.multiplyScalar(ground(d) + alt); };
     const frames = [], queue = [];
@@ -125,7 +126,7 @@ try {
     await page.waitForTimeout(6000);
     console.log(`Lauf ${i} von ${runs}: Abstieg 15 km → 150 m in 15 s, Tiefflug 120 m über Grund, 250 m/s, 20 s …`);
     const abstieg = stats(await fly(15, '[0, 150 + 14850 * Math.pow(1 - t / 15, 2)]'));
-    const tiefflug = stats(await fly(20, '[0.3 + t * 250 / 6350, 120]'));
+    const tiefflug = stats(await fly(20, '[0.3 + t * 250 / R, 120]'));
     console.log(`  Abstieg p95 ${abstieg.p95_ms} ms, Tiefflug p95 ${tiefflug.p95_ms} ms`);
     result.laeufe.push({ abstieg, tiefflug });
   }

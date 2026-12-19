@@ -7,18 +7,20 @@ import { buildBody, buildSystem, toStar, type StarSystem } from './system';
 
 export { buildSystem, positionAt, setTime, velocityAt, type Body, type Orbit, type StarSystem } from './system';
 
-export type PlanetSize = 'kleiner' | 'klein' | 'mittel' | 'gross' | 'kopernikus' | 'groesser';
+export type PlanetSize = 'kleiner' | 'klein' | 'mittel' | 'gross' | 'kopernikus' | 'groesser' | 'welt2';
 
 /**
  * Scale factor against "Groß"; the two outer sizes are for experiments (the names are ironic on purpose).
  * "Kopernikus" (called "Test" until 0.6.17; the standard for new games): Grünhafen 12.7 km across, the size of
  * the Earth in a world with about 1000 times the gravitational constant. The functions below still default to
  * "Groß", because the physics tests are pinned there.
+ * "welt2" (19.12.2026, roadmap slice 1): Grünhafen with R 63.5 km at 9.81 m/s², the size of the new world (G = 100×,
+ * circular orbit 0.79 km/s). Only a probe so far: the whole system scales, the air and the sun are still the old ones.
  */
-export const SIZE_SCALE: Record<PlanetSize, number> = { kleiner: 0.025, klein: 0.1, mittel: 0.35, gross: 1, kopernikus: 6350 / 2600, groesser: 10 };
+export const SIZE_SCALE: Record<PlanetSize, number> = { kleiner: 0.025, klein: 0.1, mittel: 0.35, gross: 1, kopernikus: 6350 / 2600, groesser: 10, welt2: 63500 / 2600 };
 /** in the order of the menu: the standard first */
 export const SIZE_NAME: Record<PlanetSize, string> = {
-  kopernikus: 'Kopernikus (Standard, Grünhafen 12,7 km breit)', kleiner: 'Ein kleines bisschen kleiner', klein: 'Klein', mittel: 'Mittel', gross: 'Groß', groesser: 'Ein kleines bisschen größer',
+  kopernikus: 'Kopernikus (Standard, Grünhafen 12,7 km breit)', welt2: 'Welt 2 (Probe, Grünhafen 127 km breit)', kleiner: 'Ein kleines bisschen kleiner', klein: 'Klein', mittel: 'Mittel', gross: 'Groß', groesser: 'Ein kleines bisschen größer',
 };
 
 /** orbital phase of Grünhafen; fixes where the sun stands */
