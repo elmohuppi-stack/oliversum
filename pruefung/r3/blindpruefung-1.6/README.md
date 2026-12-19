@@ -46,3 +46,37 @@ Schritt (eigene Quellen, eigene Läufe), nicht Teil dieses Laufs.
 
 Ergebnis für die Karte: Die 270-K-Grenze bei 10¹⁸ m⁻³ hängt an den Erinnerungswerten (Leitfähigkeit, Diffusion,
 Querschnitte, rf), nicht an den belegten Stoffdaten aus 1.4.
+
+## Unabhängige Blindprüfung (19. Dezember 2026)
+
+Ein eigener Prüfer (Agent, ohne Lesezugriff auf das Projekt außer dem eigenen Arbeitsverzeichnis) hat die Grenze
+selbst gerechnet. Bericht: [blind-bericht.md](blind-bericht.md), Skripte `pruef_thermosphaere.py` und
+`lokale_bilanz.py`.
+
+**Ergebnis:** F_x ≈ 6,6·10⁻⁴ W/m² (lokale Schichtbilanz, Schichtdicke H, Quenching k = 10⁻¹³ cm³/s). Spanne grob
+1·10⁻⁴ bis 3·10⁻³ W/m² (Schichtdicke 0,5–2 H; Quenching 10⁻¹⁴–10⁻¹² unbelegt).
+
+**Einordnung und Grenzen:**
+- Der Wert liegt in derselben Größenordnung wie die Projektwerte bei 10¹⁸ m⁻³ (8,9·10⁻⁴ bei festem O, 3,3·10⁻⁴ bei rf 10).
+  Die Ähnlichkeit ist aber nicht die Bestätigung des Modells: Der Prüfer hat ein anderes, einfacheres Modell gerechnet.
+- Es ist eine **untere** Grenze für „Exobase > 270 K“: In diesem Modell gibt es keine Quelle oberhalb der Schicht.
+- Die volle stationäre Thermosphäre (Randwertproblem) konvergierte nicht. Ein Ergebnis aus der vollen Rechnung fehlt.
+- Die Quenching-Rate des CO₂ (01¹0) ist unbelegt; die Unsicherheit ist ungefähr Faktor 40.
+- Absorptionsprofil und Heizeffizienz wurden nicht gerechnet; die Schichtlage (n = 10¹⁸) ist übernommen.
+
+**Befund, der über die Blindprüfung hinausgeht:** Die 130–147-nm-Strahlung am Planeten (Prüfer: 0,0205 W/m²)
+liegt über der stärksten stationären Kühlung der Schicht (2,9·10⁻³ W/m² bei k = 10⁻¹³). Wird sie dort absorbiert,
+gibt es keine stationäre Lösung. Die Frage nach dem „zusätzlichen“ Eintrag setzt also voraus, dass die XUV-Basis
+woanders absorbiert wird. Das ist im Weltblatt nicht spezifiziert und muss vor einer Heizungsaussage geklärt werden.
+
+**Eingabe-Probleme, die der Prüfer gefunden hat (aus meinem Auftrag):**
+- Die Molenbrüche summieren sich auf 1,003.
+- Lichtleistung 1,6·10²³ W und Radius 15,7·10⁶ m ergeben T_eff ≈ 5 494 K, nicht 4 500 K.
+- Die Schranke „unter 145 nm ≤ 4·10⁻⁴ W/m² am Boden“ ist mit dem Planck-Spektrum (4 500 K) nicht vereinbar; die Rechnung
+  ergibt dort am Planeten 1,7·10⁻² W/m². Das betrifft die F6-Schranke und sollte im Weltblatt geprüft werden.
+- Der Auftrag an den Prüfer enthielt noch Zahlen aus früheren Läufen (0,44 W/m² im Band 130–175 nm, die Schranke
+  4·10⁻⁴ und das Kriterium 270 K). Die Prüfung ist deshalb nur teilweise blind.
+
+**Stand 1.6:** Anker-Lauf erledigt; unabhängige Blindprüfung durchgeführt, mit den oben genannten Einschränkungen.
+Ein vollständiger blinder Lauf (ohne Zahlen aus früheren Läufen, mit eindeutigem Kriterium und geklärter XUV-Basis)
+steht aus.
