@@ -161,7 +161,9 @@ export function soundSpeed(p: PlanetDef, altitude: number, latDeg = 45): number 
   const a = p.atmosphere;
   if (!a || altitude > a.top) return 0;
   const { molecule } = gasOf(p);
-  return Math.sqrt((gammaOf(p) * K_B * airTemperature(p, altitude, latDeg)) / (molecule * U));
+  const ideal = Math.sqrt((gammaOf(p) * K_B * airTemperature(p, altitude, latDeg)) / (molecule * U));
+  // the real gas: the deviation fades with the pressure
+  return a.soundDev ? ideal * (1 - a.soundDev * Math.exp(-Math.max(0, altitude) / a.scaleHeight)) : ideal;
 }
 
 /** the Mach number of a speed in that air; 0 where there is no air */
@@ -174,7 +176,7 @@ export const machOf = (p: PlanetDef, altitude: number, speed: number, latDeg = 4
 export const seaDensity = (p: PlanetDef) => {
   const a = p.atmosphere;
   if (!a || !a.p0) return 0;
-  return (a.p0 * gasOf(p).molecule * 1e-3) / (R_GAS * groundTemperature(p));
+  return (a.p0 * gasOf(p).molecule * 1e-3) / (R_GAS * groundTemperature(p) * (a.z ?? 1));
 };
 
 /**

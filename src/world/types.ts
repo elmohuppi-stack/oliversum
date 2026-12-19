@@ -55,6 +55,10 @@ export interface Atmosphere {
   /** the air density the ships' wings are tuned for, kg/m³ (factor 1 of `airFactorSea`); missing: 2.78, the old design air.
    *  Newton: 34, so that the Falke flies level at ~80 m/s at the sea (19.12.2026) */
   design?: number;
+  /** compressibility of the air at the ground (real gas: 0.94 for 10 bar xenon); missing: 1, ideal. Fades with the pressure */
+  z?: number;
+  /** 1 − c_real/c_ideal at the ground (0.023 for 10 bar xenon); missing: 0. Fades with the pressure */
+  soundDev?: number;
   /** which main gas condenses on the deck: radon (missing) or xenon (Newton, 19.12.2026) */
   gas?: 'radon' | 'xenon';
   /** relative humidity of the air at sea level, 0..1 (water clouds, moist adiabat); missing: 0, dry */

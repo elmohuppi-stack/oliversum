@@ -159,6 +159,27 @@ export function giant(i: 0 | 1) {
 }
 
 // ---------- the air ----------
+/**
+ * Xenon at 10 bar from the NIST WebBook (fluid properties, isotherms: https://webbook.nist.gov/cgi/fluid.cgi?ID=C7440633,
+ * Lemmon & Span 2006 equation of state; downloaded 20.12.2026): density kg/m³, speed of sound m/s, c_p J/(mol K).
+ * The ideal gas is 5–7 % too thin here (Z = 0.94–0.96), the speed of sound 2 % too fast, c_p 13 % too small.
+ */
+export const NIST_XE_10BAR = [
+  { T: 293, rho: 57.160, sound: 171.78, cp: 23.568 },
+  { T: 305, rho: 54.522, sound: 175.93, cp: 24.039 },
+  { T: 320, rho: 51.585, sound: 180.9, cp: 25.14 },
+] as const;
+
+/** the real xenon at 10 bar and ground temperature T (K, valid 293–320 K): linear between the NIST points */
+export function xenonReal(T: number) {
+  const t = NIST_XE_10BAR, i = Math.min(1, Math.max(0, T < t[1].T ? 0 : 1));
+  const a = t[i], b = t[i + 1], u = (T - a.T) / (b.T - a.T);
+  const mix = (x: number, y: number) => x + (y - x) * u;
+  const rho = mix(a.rho, b.rho), sound = mix(a.sound, b.sound), cp = mix(a.cp, b.cp);
+  const rhoIdeal = (SET.p0 * SET.Mxe) / (R_GAS * T), soundIdeal = Math.sqrt((SET.gammaXe * R_GAS * T) / SET.Mxe);
+  return { rho, sound, cp, /** compressibility Z = p/(ρ R_s T) */ z: rhoIdeal / rho, /** 1 − c_real/c_ideal */ soundDev: 1 - sound / soundIdeal };
+}
+
 /** ideal-gas numbers of the xenon air at ground temperature T (the real gas deviates by ~5-8 % near T_crit) */
 export function air(T: number) {
   const { p0, g, Mxe, gammaXe } = SET;
@@ -188,6 +209,9 @@ export function gameAir(T = 293) {
     ground: T,
     share: SET.xe,
     H: (R_GAS * T) / (M * SET.g),
+    /** the real gas of NIST (xenonReal): compressibility and the deviation of the sound at the ground; both fade with the pressure */
+    z: xenonReal(T).z,
+    soundDev: xenonReal(T).soundDev,
   };
 }
 

@@ -8,7 +8,7 @@ import { FALKE, HYPERFALKE } from '../ship/spec';
 import { airDensity, airPressure } from '../physics/gravity';
 import { airFactorSea, airTemperature, seaDensity, soundSpeed, weatherHeights } from '../physics/sound';
 import { windAt } from '../physics/wind';
-import { air, gameAir, SET, thermalWind, xenonCondensationMoist } from '../world/sheet2';
+import { air, gameAir, SET, thermalWind, xenonCondensationMoist, xenonReal } from '../world/sheet2';
 import { standardSystem } from './standard';
 
 describe('Newtons Luft gegen das Weltblatt', () => {
@@ -16,12 +16,25 @@ describe('Newtons Luft gegen das Weltblatt', () => {
   const a = home.atmosphere!;
   const w = air(293);
 
-  it('Boden: 10 bar, Dichte und Schallgeschwindigkeit wie im Weltblatt (1 % Mischung, ideales Gas)', () => {
+  it('Boden: 10 bar, Dichte und Schall wie das echte Xenon von NIST (1 % Sauerstoff beigemischt), nicht wie das ideale Gas', () => {
+    const real = xenonReal(293);
     expect(a.p0).toBe(SET.p0);
-    expect(seaDensity(home) / w.rho).toBeGreaterThan(0.98);
-    expect(seaDensity(home) / w.rho).toBeLessThan(1.01);
-    expect(soundSpeed(home, 0) / w.sound).toBeGreaterThan(0.99);
-    expect(soundSpeed(home, 0) / w.sound).toBeLessThan(1.01);
+    expect(a.z).toBeCloseTo(real.z, 6);
+    expect(seaDensity(home) / real.rho).toBeGreaterThan(0.985);
+    expect(seaDensity(home) / real.rho).toBeLessThan(1.005);
+    expect(soundSpeed(home, 0) / real.sound).toBeGreaterThan(0.98);
+    expect(soundSpeed(home, 0) / real.sound).toBeLessThan(1.02);
+    // the ideal gas of the sheet is 5 % too thin: the game no longer takes it
+    expect(seaDensity(home) / w.rho).toBeGreaterThan(1.03);
+  });
+
+  it('das Realgas verschwindet mit dem Druck: in 8 km Höhe ist die Dichte wie die des idealen Gases', () => {
+    const e = Math.exp(-8000 / a.scaleHeight);
+    const ideal = seaDensity(home) * a.z!; // the density the ideal gas would have at the sea
+    expect((airDensity(home, 8000) * seaDensity(home)) / (ideal * e)).toBeGreaterThan(0.999);
+    expect((airDensity(home, 8000) * seaDensity(home)) / (ideal * e)).toBeLessThan(1.001);
+    expect(airDensity(home, 0)).toBeCloseTo(1, 9);
+    expect((airDensity(home, 1000) * seaDensity(home)) / (ideal * Math.exp(-1000 / a.scaleHeight))).toBeGreaterThan(1.02);
   });
 
   it('Skalenhöhe in Metern, unabhängig von der Größe: 1,9 km; die Luft endet bei zehn Skalenhöhen', () => {

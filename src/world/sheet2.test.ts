@@ -74,6 +74,36 @@ describe('sheet2: air (L0, L2)', () => {
   });
 });
 
+describe('sheet2: xenon as a real gas (NIST, Roadmap 2.1)', () => {
+  it('the NIST points at 10 bar are reproduced and the ideal gas is 5–7 % too thin (Z 0.94–0.96)', () => {
+    for (const row of S.NIST_XE_10BAR) {
+      const r = S.xenonReal(row.T);
+      expect(r.rho).toBeCloseTo(row.rho, 6);
+      expect(r.sound).toBeCloseTo(row.sound, 6);
+      expect(r.z).toBeGreaterThan(0.94);
+      expect(r.z).toBeLessThan(0.96);
+      expect(S.air(row.T).rho / row.rho).toBeCloseTo(r.z, 6);
+    }
+  });
+  it('density 57,2 → 51,6 kg/m³ from 293 to 320 K, sound 171,8 → 180,9 m/s, c_p 23,6 → 25,1 J/(mol K)', () => {
+    within(S.xenonReal(293).rho, 57.1, 57.2);
+    within(S.xenonReal(320).rho, 51.5, 51.7);
+    within(S.xenonReal(293).sound, 171.7, 171.9);
+    within(S.xenonReal(320).sound, 180.8, 181);
+    within(S.xenonReal(305).cp, 24, 24.1);
+  });
+  it('the ideal speed of sound is 1,5–3 % too fast, c_p of the real gas 13 % above the ideal 20,786', () => {
+    for (const row of S.NIST_XE_10BAR) {
+      within(S.xenonReal(row.T).soundDev, 0.015, 0.03);
+      within(row.cp / 20.786, 1.12, 1.22);
+    }
+  });
+  it('between the points it is smooth and stays within the table', () => {
+    within(S.xenonReal(299).rho, 54.52, 57.16);
+    within(S.xenonReal(312).rho, 51.585, 54.522);
+  });
+});
+
 describe('sheet2: inside (P0, P1)', () => {
   it('shell mass, 1 wt-%', () => {
     const [a, b] = S.shell();
