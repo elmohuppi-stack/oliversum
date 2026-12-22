@@ -23,4 +23,16 @@ cd desktop && env -u GTK_MODULES npm start
 
 Die Spielstände liegen im Speicher des Programms (fester Adresse `127.0.0.1:47807`). Wer nach einer Änderung neu baut, startet das Programm neu; `npm run build` muss vorher laufen, sonst fehlt `dist/`.
 
-Noch offen: Eine Verpackung als `.exe`, `.app` oder `.AppImage` (zum Beispiel mit electron-builder) ist hier noch nicht gebaut.
+## Als Datei zum Teilen
+
+Im Ordner `desktop/` (nachdem `npm run build` im Projektordner lief):
+
+```bash
+npm run dist:linux    # Linux: Sternentdeckung-<Version>.AppImage in desktop/release/
+npm run dist:win      # Windows: .exe (portable), am besten auf einem Windows-Rechner gebaut
+npm run dist:mac      # macOS: .zip, am besten auf einem Mac gebaut
+```
+
+Die AppImage (Linux) ist getestet: Sie startet und öffnet das Fenster. Auf Linux reicht die Datei; `chmod +x` und Doppelklick. Die anderen Ziele sind konfiguriert, aber auf diesem Rechner nicht gebaut. Der Ordner `desktop/release/` ist nicht im Git.
+
+Die Datei enthält das Spiel und Electron. Auf dem Weg zu anderen Leuten: Ein Programm ohne Signatur löst auf macOS und Windows eine Warnung aus; das lässt sich nur mit einem Entwicklerzertifikat beheben.
