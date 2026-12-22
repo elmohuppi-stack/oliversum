@@ -52,7 +52,7 @@ import { SITE_AT, type CenterApi, type Site } from './ui/center';
 import { Menu } from './ui/menu';
 import { TouchControls } from './ui/touch';
 import { NotebookPanel } from './ui/notebook-panel';
-import { loadNotebook, saveNotebook, write as writeEntry } from './systems/notebook';
+import { guess as guessAir, loadNotebook, nextAsk, saveNotebook, verdict as notebookVerdict, write as writeEntry } from './systems/notebook';
 import { Navball } from './ui/navball';
 import { buildAstronaut } from './view/astronaut-model';
 import { CAMERA_NAME, ChaseCamera } from './view/camera';
@@ -628,17 +628,32 @@ async function start() {
   };
   // the notebook (Scheibe 3.1, 22.12.2026): readings of the air where the astronaut or the ship is, kept in the browser
   const notebook = loadNotebook();
-  const notebookPage = new NotebookPanel();
+  const notebookPage = new NotebookPanel(document.body, (c) => notebookGuess(c));
   const notebookWrite = () => {
     const at = astro ? astro.pos : ship.pos;
     const altitude = at.length() - planet.radius - (planet.seaLevel ?? 0);
-    const e = writeEntry(notebook, planet, altitude, t);
+    const ground = surfaceRadius(planet, toBody(planet, at.clone().normalize())) - planet.radius - (planet.seaLevel ?? 0);
+    const before = notebookVerdict(notebook);
+    const e = writeEntry(notebook, planet, altitude, t, ground);
     if (!e) return hud.toast(`Nichts zu messen: ${planet.name} hat hier keine Luft`, true);
     if (!saveNotebook(notebook)) hud.toast('Heft: der Browser-Speicher ist voll oder gesperrt', true);
     hud.toast(`Eingetragen: ${e.temp.toFixed(1)} K, ${(e.press / 1e5).toFixed(2).replace('.', ',')} bar · ${e.altitude} m über dem Meer`);
-    if (notebookPage.open) notebookPage.render(notebook.entries);
+    const after = notebookVerdict(notebook);
+    if (after !== before) hud.toast(`„Die Berge kühlen die Luft“ ist jetzt ${after}`);
+    if (notebookPage.open) notebookPage.render(notebook);
   };
-  const notebookRead = () => notebookPage.toggle(notebook.entries);
+  const notebookRead = () => notebookPage.toggle(notebook);
+  // a guess at the air in the height the page asks about; kept only while the page asks (it is in °C, the game in K)
+  const notebookGuess = (celsius: number) => {
+    const ask = nextAsk(notebook);
+    if (ask === null) return;
+    const g = guessAir(notebook, planet, ask, celsius + 273.15);
+    if (!g) return hud.toast('Nichts zu raten: hier ist keine Luft', true);
+    saveNotebook(notebook);
+    hud.toast(g.ok ? `Vorhersage in der Toleranz (±3 K) · ${ask} m` : `Vorhersage daneben (±3 K) · die Seite bleibt, wie sie ist`, !g.ok);
+    if (notebookVerdict(notebook) === 'verstanden') hud.toast('„Die Berge kühlen die Luft“ ist verstanden');
+    notebookPage.render(notebook);
+  };
   const toggleHints = () => {
     settings.showHints = !settings.showHints;
     saveSettings(settings);
@@ -669,6 +684,24 @@ async function start() {
     btnSos.classList.add('armed');
     hud.toast('Notruf? Nochmal SOS drücken: zurück in die Basis, dieser Flug ist dann vorbei', true);
     setTimeout(() => { if (performance.now() >= sosArmed) btnSos.classList.remove('armed'); }, 3100);
+  });
+  // the mission ends where the ship has landed on Grünhafen: recovered like KSP's „Recover vessel“, to the base, wherever
+  // it stands. Temporary (plan: a civilisation around the space centre brings vessels back, with a reward and crew risk,
+  // later). It asks twice like SOS, and uses the same call.
+  const btnMission = $('btnMission');
+  let missionArmed = 0;
+  btnMission.addEventListener('click', () => {
+    btnMission.blur();
+    if (performance.now() < missionArmed) {
+      missionArmed = 0;
+      btnMission.classList.remove('armed');
+      callRescue();
+      return;
+    }
+    missionArmed = performance.now() + 3000;
+    btnMission.classList.add('armed');
+    hud.toast('Mission beenden? Nochmal drücken: das Schiff wird geborgen, die Mannschaft kommt zurück in die Basis', true);
+    setTimeout(() => { if (performance.now() >= missionArmed) btnMission.classList.remove('armed'); }, 3100);
   });
   /** how the player calls for rescue: the key if one is bound, else the button */
   const sosName = () => (settings.bindings.rescue ? keyName(settings.bindings.rescue) : 'SOS-Knopf');
@@ -2336,6 +2369,7 @@ async function start() {
     for (const { disk, body } of disks) disk.update(body.position, up.copy(body.position).negate());
     const engine = engineLevel(ship);
     btnRcs.classList.toggle('on', ship.rcsOn);
+    btnMission.hidden = !(cur && !astro && !wreck && ship.mode === 'landed' && planet === home.body.def);
     boom.update(running ? dt : 0);
     cur?.view.update(dt, time, viewInput(ship, planet, curSpec(), piloted() ? controls.turn.y : 0));
     if (astro) foot.update(camera, astro, planet, obstacles);

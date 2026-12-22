@@ -9,6 +9,18 @@ import { worldKey } from '../world/epoch';
 import { airPressure } from '../physics/gravity';
 import { airTemperature } from '../physics/sound';
 
+// Die erste Frage (Scheibe 3.2): „Die Berge kühlen die Luft.“ Die Luft hängt nur an der Höhe über dem Meer, nicht am
+// Gestein darunter: Das Heft soll das an zwei Stellen in gleicher Höhe zeigen (widerlegt), dann die Temperatur in einer
+// Höhe vorhersagen lassen (verstanden) und mit einer zweiten Höhe anwenden lassen (stufen/erkundung.md).
+/** a guess counts when it is within this many K of the reading */
+export const GUESS_TOL = 3;
+/** the two heights the question asks about, m over the sea: the first for the law, the second for its use (a summit) */
+export const ASK_ALT: [number, number] = [1000, 1800];
+/** two spots count as the same height within this many m, and as the same air within this many K */
+const SAME_ALT = 50, SAME_TEMP = 1;
+/** over the sea (or flat ground at its level) below this height above the sea, m; on a slope from the next one */
+const SEA_BELOW = 5, SLOPE_FROM = 300;
+
 export interface Entry {
   /** running number, from 1 */
   n: number;
@@ -22,10 +34,23 @@ export interface Entry {
   press: number;
   /** game time when written, s */
   game: number;
+  /** the surface under the spot, m above the sea (0 over the water); missing in notebooks from 0.6.91 */
+  ground?: number;
+}
+
+/** a guess at the temperature of the air in a height, the game's reading is the truth */
+export interface Guess {
+  altitude: number;
+  /** the number the player typed, K */
+  guess: number;
+  /** the reading at that height, K: kept, so the page can show it later */
+  truth: number;
+  ok: boolean;
 }
 
 export interface Notebook {
   entries: Entry[];
+  guesses: Guess[];
 }
 
 export const NOTEBOOK_KEY = worldKey('notebook.v1');
@@ -41,20 +66,23 @@ export function reading(p: PlanetDef, altitude: number): { temp: number; press: 
 export function loadNotebook(storage: Pick<Storage, 'getItem'> = localStorage): Notebook {
   try {
     const raw = storage.getItem(NOTEBOOK_KEY);
-    if (!raw) return { entries: [] };
+    if (!raw) return { entries: [], guesses: [] };
     const nb = JSON.parse(raw) as Partial<Notebook>;
     const entries = Array.isArray(nb.entries)
-      ? nb.entries.filter((e): e is Entry => !!e && typeof e.n === 'number' && typeof e.where === 'string' && typeof e.altitude === 'number' && typeof e.temp === 'number' && typeof e.press === 'number' && typeof e.game === 'number')
+      ? nb.entries.filter((e): e is Entry => !!e && typeof e.n === 'number' && typeof e.where === 'string' && typeof e.altitude === 'number' && typeof e.temp === 'number' && typeof e.press === 'number' && typeof e.game === 'number' && (e.ground === undefined || typeof e.ground === 'number'))
       : [];
-    return { entries };
+    const guesses = Array.isArray(nb.guesses)
+      ? nb.guesses.filter((g): g is Guess => !!g && typeof g.altitude === 'number' && typeof g.guess === 'number' && typeof g.truth === 'number' && typeof g.ok === 'boolean')
+      : [];
+    return { entries, guesses };
   } catch {
-    return { entries: [] };
+    return { entries: [], guesses: [] };
   }
 }
 
 export function saveNotebook(nb: Notebook, storage: Pick<Storage, 'setItem'> = localStorage): boolean {
   try {
-    storage.setItem(NOTEBOOK_KEY, JSON.stringify({ entries: nb.entries }));
+    storage.setItem(NOTEBOOK_KEY, JSON.stringify({ entries: nb.entries, guesses: nb.guesses }));
     return true;
   } catch {
     // private mode or full storage: the entry is there until the page is closed
@@ -63,10 +91,10 @@ export function saveNotebook(nb: Notebook, storage: Pick<Storage, 'setItem'> = l
 }
 
 /** writes one reading; null when there is no air to measure in */
-export function write(nb: Notebook, p: PlanetDef, altitude: number, game: number): Entry | null {
+export function write(nb: Notebook, p: PlanetDef, altitude: number, game: number, ground?: number): Entry | null {
   const r = reading(p, altitude);
   if (!r) return null;
-  const e: Entry = { n: nb.entries.reduce((m, x) => Math.max(m, x.n), 0) + 1, where: p.name, altitude: Math.round(Math.max(0, altitude)), temp: r.temp, press: r.press, game: Math.round(game) };
+  const e: Entry = { n: nb.entries.reduce((m, x) => Math.max(m, x.n), 0) + 1, where: p.name, altitude: Math.round(Math.max(0, altitude)), temp: r.temp, press: r.press, game: Math.round(game), ground: ground === undefined ? undefined : Math.round(Math.max(0, ground)) };
   nb.entries.push(e);
   return e;
 }
@@ -74,4 +102,36 @@ export function write(nb: Notebook, p: PlanetDef, altitude: number, game: number
 /** the entry as the page lists it: the numbers as the instruments show them */
 export function describe(e: Entry): string {
   return `${e.n}. ${e.where} · ${e.altitude} m · ${e.temp.toFixed(1)} K (${(e.temp - 273.15).toFixed(1)} °C) · ${(e.press / 1e5).toFixed(2).replace('.', ',')} bar`;
+}
+
+/** the first question's stand: offen, widerlegt, or verstanden (the page only ever moves forward on its own; a new reading can reopen it) */
+export type Verdict = 'offen' | 'widerlegt' | 'verstanden';
+
+/**
+ * Refuted: two readings at the same height, one over the sea and one on a slope, show the same air (the reading
+ * depends on the height alone). Verstanden: refuted, and a guess at each of the two asked heights was within the
+ * tolerance.
+ */
+export function verdict(nb: Notebook): Verdict {
+  const refuted = nb.entries.some((a) => a.ground !== undefined && a.ground < SEA_BELOW && nb.entries.some((b) =>
+    b.ground !== undefined && b.ground >= SLOPE_FROM && Math.abs(a.altitude - b.altitude) <= SAME_ALT && Math.abs(a.temp - b.temp) <= SAME_TEMP));
+  if (!refuted) return 'offen';
+  const ok = (alt: number) => nb.guesses.some((g) => g.ok && Math.abs(g.altitude - alt) < 1);
+  return ASK_ALT.every(ok) ? 'verstanden' : 'widerlegt';
+}
+
+/** the height the page asks about next: the law's first, then its use; null when it is verstanden */
+export function nextAsk(nb: Notebook): number | null {
+  if (verdict(nb) !== 'widerlegt') return null;
+  const [a, b] = ASK_ALT;
+  return nb.guesses.some((g) => g.ok && g.altitude === a) ? b : a;
+}
+
+/** a guess at the temperature in a height; the reading decides whether it is ok. null where there is no air */
+export function guess(nb: Notebook, p: PlanetDef, altitude: number, kelvin: number): Guess | null {
+  const r = reading(p, altitude);
+  if (!r) return null;
+  const g: Guess = { altitude: Math.round(altitude), guess: Math.round(kelvin * 10) / 10, truth: r.temp, ok: Math.abs(kelvin - r.temp) <= GUESS_TOL };
+  nb.guesses.push(g);
+  return g;
 }

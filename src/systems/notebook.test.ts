@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { standardSystem } from './standard';
-import { describe as describeEntry, loadNotebook, reading, saveNotebook, write, type Notebook } from './notebook';
+import { describe as describeEntry, guess, loadNotebook, nextAsk, reading, saveNotebook, verdict, write, type Notebook } from './notebook';
 
 class Mem {
   v = new Map<string, string>();
@@ -26,7 +26,7 @@ describe('das Heft', () => {
   });
 
   it('nummeriert und rundet, wie die Instrumente anzeigen', () => {
-    const nb: Notebook = { entries: [] };
+    const nb: Notebook = { entries: [], guesses: [] };
     const a = write(nb, P, 100.4, 50)!, b = write(nb, P, 900, 60)!;
     expect([a.n, b.n]).toEqual([1, 2]);
     expect(a.altitude).toBe(100);
@@ -54,5 +54,38 @@ describe('das Heft', () => {
     expect(loadNotebook(store).entries.map((e) => e.n)).toEqual([2]);
     store.setItem('oliversum.welt2.notebook.v1', 'kaputt{');
     expect(loadNotebook(store).entries).toEqual([]);
+  });
+
+  it('Berg gegen Meer: gleiche Höhe, gleiche Luft; die Seite wird widerlegt', () => {
+    const nb: Notebook = { entries: [], guesses: [] };
+    expect(verdict(nb)).toBe('offen');
+    write(nb, P, 1000, 1, 0);
+    expect(verdict(nb)).toBe('offen'); // nur das Meer: nichts zu vergleichen
+    write(nb, P, 1000, 2, 900); // am Hang, dieselbe Höhe
+    expect(verdict(nb)).toBe('widerlegt');
+  });
+
+  it('an verschiedenen Höhen gilt nichts als widerlegt', () => {
+    const nb: Notebook = { entries: [], guesses: [] };
+    write(nb, P, 1000, 1, 0);
+    write(nb, P, 1600, 2, 900);
+    expect(verdict(nb)).toBe('offen');
+  });
+
+  it('Vorhersage in zwei Höhen: nur wenn beide innerhalb der Toleranz liegen, ist es verstanden', () => {
+    const nb: Notebook = { entries: [], guesses: [] };
+    write(nb, P, 1000, 1, 0);
+    write(nb, P, 1000, 2, 900);
+    const truth = reading(P, 1000)!.temp;
+    expect(nextAsk(nb)).toBe(1000);
+    expect(guess(nb, P, 1000, truth + 10)!.ok).toBe(false);
+    expect(verdict(nb)).toBe('widerlegt');
+    expect(guess(nb, P, 1000, truth + 2)!.ok).toBe(true);
+    expect(nextAsk(nb)).toBe(1800);
+    expect(verdict(nb)).toBe('widerlegt');
+    expect(guess(nb, P, 1800, reading(P, 1800)!.temp - 3.5)!.ok).toBe(false);
+    expect(guess(nb, P, 1800, reading(P, 1800)!.temp - 2.5)!.ok).toBe(true);
+    expect(verdict(nb)).toBe('verstanden');
+    expect(nextAsk(nb)).toBeNull();
   });
 });

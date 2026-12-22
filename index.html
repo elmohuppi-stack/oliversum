@@ -73,6 +73,11 @@
   .dockBtns #btnSos .led { background: #2a0e0b; }
   .dockBtns #btnSos.armed { color: #fff; background: linear-gradient(180deg, #7a2a22, #4a1712); }
   .dockBtns #btnSos.armed .led { background: #ff5a46; box-shadow: 0 0 8px #ff5a46; }
+  .dockBtns #btnMission { font-size: 9px; letter-spacing: .5px; color: #9fe6b0; }
+  .dockBtns #btnMission[hidden] { display: none; }
+  .dockBtns #btnMission .led { background: #0e2a16; }
+  .dockBtns #btnMission.armed { color: #fff; background: linear-gradient(180deg, #2a7a44, #174a28); }
+  .dockBtns #btnMission.armed .led { background: #5aff8a; box-shadow: 0 0 8px #5aff8a; }
   .dockBtns #btnRcs { font-size: 9px; letter-spacing: .5px; color: #e8c766; }
   .dockBtns #btnRcs.on { color: #ffd968; text-shadow: 0 0 6px rgba(255,204,77,.6); }
   .dockBtns #btnRcs.on .led { background: #ffcc4d; box-shadow: 0 0 6px #ffcc4d; }
@@ -398,6 +403,7 @@
           <button id="btnHints" title="Tastenhinweise auf/zu (H)"><i class="led"></i>ⓘ</button>
           <button id="btnNavball" class="on" title="Navball ein/aus"><i class="led"></i>◉</button>
           <button id="btnSos" title="Notruf: die Mannschaft kommt zurück in die Basis, das Schiff wird geborgen. Fragt nach."><i class="led"></i>SOS</button>
+          <button id="btnMission" hidden title="Mission beenden: das Schiff wird geborgen, die Mannschaft kommt zurück in die Basis. Vorläufig ohne Belohnung und ohne Verlust; fragt nach."><i class="led"></i>Mission beenden</button>
           <button id="btnRcs" class="on" title="Steuerdüsen (RCS) ein/aus. Aus: Nur die Klappen drehen das Schiff, kostenlos, aber nur in der Luft und mit Fahrt."><i class="led"></i>RCS</button>
         </div>
         <div id="attBtns" title="Automatische Ausrichtung">

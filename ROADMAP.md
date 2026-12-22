@@ -68,7 +68,7 @@ Die wichtigste Scheibe. Plan: [stufen/erkundung.md](stufen/erkundung.md). **Klei
 | Schritt | Fertig, wenn |
 |---|---|
 | ~~3.1 **Das Heft:** Temperatur und Druck mit einem Tastendruck eintragen, mit Ort und Höhe~~ | ~~Einträge überleben Speichern und Laden, geht auch mit Touch~~ · **erledigt in 0.6.91:** Taste 1 trägt ein, Taste 2 zeigt die Seiten, Touch-Knöpfe „Heft +“ und „Heft“; Einträge liegen im Browser (`src/systems/notebook.ts`) |
-| 3.2 **Die erste Frage:** „Die Berge kühlen die Luft.“ Messen am Hang und über dem Meer, widerlegen, vorhersagen, anwenden | Die Seite wechselt von offen über widerlegt zu verstanden |
+| 3.2 **Die erste Frage:** „Die Berge kühlen die Luft.“ Messen am Hang und über dem Meer, widerlegen, vorhersagen, anwenden | Die Seite wechselt von offen über widerlegt zu verstanden · **in 0.6.92 gebaut** (`notebook.ts`, `verdict`): offen → widerlegt bei Hang und Meer in gleicher Höhe (±50 m, ±1 K) → verstanden bei zwei Vorhersagen in ±3 K, in 1 000 m und auf einem Gipfel von 1 800 m. „Anwenden“ ist hier nur die zweite Höhe; die echte Anwendung (Ballon, Gipfel) kommt mit der langsamen Zeit |
 | 3.3 **Der nächste Ort:** die verstandene Seite zeigt auf etwas, das man vom Berg aus sieht | Man weiß, wohin man als Nächstes will |
 | 3.4 **Spieltest** mit dem Spieler und mindestens einer Person, die das Spiel nicht kennt | Protokoll mit der Antwort: weiter so, ändern oder verwerfen? |
 
