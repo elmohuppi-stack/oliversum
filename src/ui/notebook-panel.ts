@@ -1,6 +1,6 @@
 // The notebook's pages on screen (Scheibe 3.1 and 3.2): the readings, and the first question with its stand and the
 // next thing to do. It shows what systems/notebook.ts holds and passes a typed guess on; it writes nothing itself.
-import { ASK_ALT, describe, nextAsk, verdict, type Notebook, type Verdict } from '../systems/notebook';
+import { ASK_ALT, NEXT_PLACE, describe, nextAsk, verdict, type Notebook, type Verdict } from '../systems/notebook';
 
 const STAND: Record<Verdict, string> = { offen: 'offen', widerlegt: 'widerlegt', verstanden: 'verstanden' };
 /** 1 000, as the rest of the game writes numbers */
@@ -86,7 +86,7 @@ export class NotebookPanel {
     const v = verdict(nb), ask = nextAsk(nb);
     this.tag.textContent = STAND[v];
     if (v === 'offen') this.hint.textContent = 'Miss auf einem Hang und über dem Meer, in gleicher Höhe (Taste 1 an beiden Orten).';
-    else if (v === 'verstanden') this.hint.textContent = 'Das Gesetz trägt: Die Luft wird mit der Höhe kälter, nicht durch das Gestein darunter.';
+    else if (v === 'verstanden') this.hint.textContent = `Das Gesetz trägt: Die Luft wird mit der Höhe kälter, nicht durch das Gestein darunter. Nächster Ort: ${NEXT_PLACE.name}. ${NEXT_PLACE.why}`;
     else if (ask === ASK_ALT[0]) this.hint.textContent = `Vorhersage: Wie warm ist die Luft in ${grouped(ASK_ALT[0])} m über dem Meer?`;
     else this.hint.textContent = `Anwendung: Wie warm ist es auf einem Gipfel von ${grouped(ASK_ALT[1])} m über dem Meer?`;
     this.form.style.display = ask === null ? 'none' : 'flex';

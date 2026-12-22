@@ -19,7 +19,7 @@ describe('key bindings', () => {
   });
   it('an unbound action shows a dash and clashes with nothing', () => {
     expect(keyName('')).toBe('–');
-    const b = { ...DEFAULT_BINDINGS, rescue: '', toggleNavball: '' };
+    const b = { ...DEFAULT_BINDINGS, toggleNavball: '' };
     expect(clashes(b).size).toBe(0);
   });
 });

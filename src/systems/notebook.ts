@@ -135,3 +135,12 @@ export function guess(nb: Notebook, p: PlanetDef, altitude: number, kelvin: numb
   nb.guesses.push(g);
   return g;
 }
+
+/** the next place the page points to once the law is verstanden (Scheibe 3.3): the moon without air, so the law stops
+ *  at its edge and the next question is what is different there. Fixed for now; the Roadmap's later places come with the system */
+export const NEXT_PLACE = { name: 'der Mond Kiesel', why: 'Er hat keine Luft. Was dort anders ist, misst du als Nächstes.' };
+
+/** the next place, once the page is verstanden; null before */
+export function nextPlace(nb: Notebook): typeof NEXT_PLACE | null {
+  return verdict(nb) === 'verstanden' ? NEXT_PLACE : null;
+}

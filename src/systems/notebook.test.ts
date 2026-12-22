@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { standardSystem } from './standard';
-import { describe as describeEntry, guess, loadNotebook, nextAsk, reading, saveNotebook, verdict, write, type Notebook } from './notebook';
+import { describe as describeEntry, guess, loadNotebook, nextAsk, nextPlace, reading, saveNotebook, verdict, write, type Notebook } from './notebook';
 
 class Mem {
   v = new Map<string, string>();
@@ -87,5 +87,15 @@ describe('das Heft', () => {
     expect(guess(nb, P, 1800, reading(P, 1800)!.temp - 2.5)!.ok).toBe(true);
     expect(verdict(nb)).toBe('verstanden');
     expect(nextAsk(nb)).toBeNull();
+  });
+
+  it('nennt den nächsten Ort erst, wenn die Seite verstanden ist', () => {
+    const nb: Notebook = { entries: [], guesses: [] };
+    expect(nextPlace(nb)).toBeNull();
+    write(nb, P, 1000, 1, 0);
+    write(nb, P, 1000, 2, 900);
+    guess(nb, P, 1000, reading(P, 1000)!.temp);
+    guess(nb, P, 1800, reading(P, 1800)!.temp);
+    expect(nextPlace(nb)?.name).toMatch(/Kiesel/);
   });
 });

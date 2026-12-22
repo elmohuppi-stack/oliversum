@@ -669,25 +669,9 @@ async function start() {
     ship.rcsOn = !ship.rcsOn;
     hud.toast(ship.rcsOn ? 'RCS an · Steuerdüsen drehen und schieben, mit Rakete' : 'RCS aus · nur die Klappen drehen, in der Luft und mit Fahrt', !ship.rcsOn);
   });
-  // emergency call: a button that asks twice, since it throws the flight away; the key (unbound by default) does not ask
-  const btnSos = $('btnSos');
-  let sosArmed = 0;
-  btnSos.addEventListener('click', () => {
-    btnSos.blur();
-    if (performance.now() < sosArmed) {
-      sosArmed = 0;
-      btnSos.classList.remove('armed');
-      callRescue();
-      return;
-    }
-    sosArmed = performance.now() + 3000;
-    btnSos.classList.add('armed');
-    hud.toast('Notruf? Nochmal SOS drücken: zurück in die Basis, dieser Flug ist dann vorbei', true);
-    setTimeout(() => { if (performance.now() >= sosArmed) btnSos.classList.remove('armed'); }, 3100);
-  });
   // the mission ends where the ship has landed on Grünhafen: recovered like KSP's „Recover vessel“, to the base, wherever
   // it stands. Temporary (plan: a civilisation around the space centre brings vessels back, with a reward and crew risk,
-  // later). It asks twice like SOS, and uses the same call.
+  // later). It asks twice, since it throws the flight away.
   const btnMission = $('btnMission');
   let missionArmed = 0;
   btnMission.addEventListener('click', () => {
@@ -703,8 +687,6 @@ async function start() {
     hud.toast('Mission beenden? Nochmal drücken: das Schiff wird geborgen, die Mannschaft kommt zurück in die Basis', true);
     setTimeout(() => { if (performance.now() >= missionArmed) btnMission.classList.remove('armed'); }, 3100);
   });
-  /** how the player calls for rescue: the key if one is bound, else the button */
-  const sosName = () => (settings.bindings.rescue ? keyName(settings.bindings.rescue) : 'SOS-Knopf');
   /** the throttle keys stop at zero once when crossing it; this remembers that a key is still held there */
   let throttleHeld = false;
   /** autopilot to the target, while it flies */
@@ -1221,7 +1203,7 @@ async function start() {
    *  brought home to the base, the ship is recovered */
   const callRescue = () => {
     if (wreck) return;
-    if (!me && !piloted()) return hud.toast(`Notruf: niemand an Bord${cur ? ` von ${cur.name}` : ''}`, true);
+    if (!me && !piloted()) return hud.toast(`Mission beenden: niemand an Bord${cur ? ` von ${cur.name}` : ''}`, true);
     const x = me ?? cur!;
     lossAt.frame = x.frame;
     lossAt.pos.copy('a' in x ? x.a.pos : x.s.pos);
@@ -1229,7 +1211,7 @@ async function start() {
     const site = 'a' in x ? 'pad' : x.site ?? 'pad';
     const kind = 'a' in x ? 'falke' : x.spec.kind;
     recover(x);
-    afterLoss('Notruf', `Notruf · ${names.join(', ')} ${names.length > 1 ? 'sind' : 'ist'} zurück in der Basis${'a' in x ? '' : ` · ${x.name} geborgen`}`, names, site, kind);
+    afterLoss('Mission beendet', `${names.join(', ')} ${names.length > 1 ? 'sind' : 'ist'} zurück in der Basis${'a' in x ? '' : ` · ${x.name} geborgen`}`, names, site, kind);
   };
   const CAUSE: Record<string, string> = { water: ' aufs Wasser', lava: ' in die Lava' };
   const onEvent = (e: ShipEvent) => {
@@ -1257,7 +1239,7 @@ async function start() {
         break;
       case 'empty':
         sound.beep('warn');
-        hud.toast(`Tank leer · ${sosName()}: Notruf`, true);
+        hud.toast('Tank leer · lande auf Grünhafen, dann „Mission beenden“', true);
         break;
       case 'destroyed': {
         sound.explosion();
@@ -2168,7 +2150,6 @@ async function start() {
       if (input.took(b.matchTarget) && !target) hud.toast('Abgleich: erst ein Ziel wählen');
       if (input.took(b.warpUp)) changeWarp(1);
       if (input.took(b.warpDown)) changeWarp(-1);
-      if (input.took(b.rescue)) callRescue();
       if (input.took(b.quickSave)) {
         const g = snapshot('Schnellspeicher');
         if (g) {

@@ -97,7 +97,6 @@ export function loadSettings(): Settings {
     // the throttle level (7.12.2026): N cuts it, Y sets it full; the emergency call and the navball
     // went to buttons and lost their keys (one can still bind them)
     if (s.bindings && !s.bindings.throttleCut) {
-      if (s.bindings.rescue === 'KeyN') s.bindings.rescue = '';
       if (s.bindings.toggleNavball === 'KeyC') s.bindings.toggleNavball = '';
     }
     if (s.footView !== 'first' && s.footView !== 'third') delete s.footView;
