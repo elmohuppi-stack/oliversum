@@ -118,7 +118,7 @@ describe('saves', () => {
 
   it('refuse what is not a save, with a message', () => {
     expect(() => parseSave('nope')).toThrow(/kein JSON/);
-    expect(() => parseSave('{"a":1}')).toThrow(/kein Oliversum/);
+    expect(() => parseSave('{"a":1}')).toThrow(/kein Sternentdeckung/);
     const g = makeSave(input());
     expect(() => parseSave(JSON.stringify({ ...g, v: 99 }))).toThrow(/neueren/);
     // a save without a world is from world 1 (before the worlds were told apart), another world is refused too

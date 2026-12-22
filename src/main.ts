@@ -1,4 +1,4 @@
-// Oliversum: flight prototype in the Standard system (Grünhafen and three more planets).
+// Sternentdeckung (formerly Oliversum): flight prototype in the Standard system (Grünhafen and three more planets).
 import { Belt, ringSpec, type BeltRock } from './world/belt';
 import { worldKey } from './world/epoch';
 import { ringDisk, type RingDisk } from './world/ring';
@@ -52,6 +52,7 @@ import { SITE_AT, type CenterApi, type Site } from './ui/center';
 import { Menu } from './ui/menu';
 import { TouchControls } from './ui/touch';
 import { NotebookPanel } from './ui/notebook-panel';
+import { applyPage, loadLang, startLang } from './i18n';
 import { guess as guessAir, loadNotebook, nextAsk, saveNotebook, verdict as notebookVerdict, write as writeEntry } from './systems/notebook';
 import { Navball } from './ui/navball';
 import { buildAstronaut } from './view/astronaut-model';
@@ -1077,6 +1078,9 @@ async function start() {
     input.releaseLatch();
     return true;
   };
+  // the page starts in the language the player chose last (German at first)
+  startLang(loadLang());
+  applyPage();
   const menu = new Menu(settings, input, applySettings, resume, {
     store: () => store,
     canSave: () => snapshot('') !== null,

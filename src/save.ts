@@ -266,7 +266,7 @@ export function parseSave(json: string): SaveGame {
 }
 
 export function checkSave(g: SaveGame): void {
-  if (!g || typeof g !== 'object' || typeof g.v !== 'number') throw new Error('Das ist kein Oliversum-Spielstand.');
+  if (!g || typeof g !== 'object' || typeof g.v !== 'number') throw new Error('Das ist kein Sternentdeckung-Spielstand.');
   if (g.v > SAVE_VERSION) throw new Error('Der Spielstand ist von einer neueren Version des Spiels.');
   // a save from before the worlds were told apart is from world 1 (G = 1000×) and does not fit this one
   if (g.world !== WORLD) throw new Error('Dieser Spielstand ist aus Welt 1 (alter Maßstab). Er lässt sich nur im Spiel unter „welt-1“ weiterspielen.');

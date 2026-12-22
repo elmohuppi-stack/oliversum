@@ -1,5 +1,6 @@
 // Start and pause menu with the settings (input, key bindings, sound and music) and the saved games.
 import { hasWorld1Saves } from '../world/epoch';
+import { applyPage, getLang, onLangChange, setLang, t, type Lang } from '../i18n';
 import { DEFAULT_BINDINGS, GROUPS, clashes, keyName, labelOf, type Action } from '../input/bindings';
 import type { Input } from '../input/input';
 import { fileName, parseSave, type SaveGame, type SaveStore } from '../save';
@@ -66,9 +67,20 @@ export class Menu {
   private center: Center;
   private error = '';
   open = false;
+  private kind: 'start' | 'pause' = 'start';
 
   constructor(private settings: Settings, private input: Input, private onChange: () => void, onGo: () => void, private saves: SavesApi, center: () => CenterApi) {
     this.center = new Center(this.centerPanel, center, () => this.showCenter(false));
+    // the language switch on top of the start menu: the page and, if it is open, the menu are drawn again
+    const langBtns = document.querySelectorAll<HTMLButtonElement>('[data-lang]');
+    const markLang = () => { for (const b of langBtns) b.classList.toggle('on', b.dataset.lang === getLang()); };
+    for (const b of langBtns) b.addEventListener('click', () => setLang(b.dataset.lang as Lang));
+    onLangChange(() => {
+      applyPage();
+      markLang();
+      if (this.open) this.show(this.kind);
+    });
+    markLang();
     (document.getElementById('menuCenter') as HTMLButtonElement).addEventListener('click', () => this.showCenter(true));
     this.go.addEventListener('click', onGo);
     this.settingsBtn.addEventListener('click', () => this.showSettings(true));
@@ -82,22 +94,23 @@ export class Menu {
   show(kind: 'start' | 'pause') {
     this.open = true;
     this.root.classList.remove('hidden');
-    this.title.textContent = kind === 'start' ? 'Oliversum' : 'Pause';
+    this.kind = kind;
+    this.title.textContent = t(kind === 'start' ? 'Sternentdeckung' : 'Pause');
     this.intro.classList.toggle('hidden', kind !== 'start');
-    this.go.textContent = kind === 'start' ? 'Neues Spiel' : 'Weiter';
+    this.go.textContent = t(kind === 'start' ? 'Neues Spiel' : 'Weiter');
     const auto = kind === 'start' ? this.saves.store().auto : null;
     this.continueBtn.classList.toggle('hidden', !auto);
     // saves of world 1 stay where they were made: point to the frozen build instead of loading them here
     document.getElementById('menuWorld1')?.classList.toggle('hidden', kind !== 'start' || !hasWorld1Saves());
-    if (auto) this.continueBtn.textContent = `Fortsetzen · ${auto.system ? `eigenes System „${auto.system.name}“ · ` : ''}${auto.where} · ${fmtDate(auto.savedAt)}`;
+    if (auto) this.continueBtn.textContent = `${t('Fortsetzen')} · ${auto.system ? `eigenes System „${auto.system.name}“ · ` : ''}${auto.where} · ${fmtDate(auto.savedAt)}`;
     const sys = this.saves.system();
     if (sys.own && sys.missing) {
       // a copy of the standard system from before it grew
       this.systemLine.replaceChildren(`Sternsystem: eine ältere Kopie des Standard-Systems, ohne ${sys.missing.join(', ')}`);
       this.systemLine.append(el('button', { textContent: 'Auf den neuen Stand wechseln', onclick: () => this.saves.backToStandard() }));
     } else {
-      this.systemLine.replaceChildren(sys.own ? `Sternsystem: eigenes System „${sys.name}“` : 'Sternsystem: Standard-System');
-      if (sys.own) this.systemLine.append(el('button', { textContent: 'Zum Standard-System wechseln', onclick: () => this.saves.backToStandard() }));
+      this.systemLine.replaceChildren(sys.own ? `Sternsystem: eigenes System „${sys.name}“` : t('Sternsystem: Standard-System'));
+      if (sys.own) this.systemLine.append(el('button', { textContent: t('Zum Standard-System wechseln'), onclick: () => this.saves.backToStandard() }));
     }
     this.showSettings(false);
   }

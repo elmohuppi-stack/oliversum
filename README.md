@@ -1,4 +1,4 @@
-# Oliversum
+# Sternentdeckung
 
 Ein kleines Sonnensystem zum Erkunden, in 3D im Browser (Vite, TypeScript, Three.js). Man beginnt auf dem Heimatplaneten Grünhafen und kommt mit der Zeit überall hin: auf andere Planeten und Monde, in Umlaufbahnen, durch das ganze System. Die Schwerkraft folgt Einflusssphären wie in Kerbal Space Program, die Karte zeigt die vorhergesagte Bahn. Vorbilder für das Spielgefühl sind KSP und Outer Wilds: Fluggeräte, die man selbst baut, und eine kleine Welt, deren Gesetze das Rätsel sind. Was das Spiel ist und was nicht: [plan.md, 1–1b](plan.md#idee).
 
@@ -9,6 +9,8 @@ Ein kleines Sonnensystem zum Erkunden, in 3D im Browser (Vite, TypeScript, Three
 - **Als Nächstes** steht in der [Roadmap](ROADMAP.md): Newton von Hand fliegen (2), dann mit dem Notizbuch prüfen, ob Messen Spaß macht (3), danach das System (4).
 
 ## Starten, bauen, testen
+
+Als eigenes Programm (ohne Website): siehe [desktop/README.md](desktop/README.md).
 
 ```bash
 npm install

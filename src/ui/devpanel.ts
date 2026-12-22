@@ -376,7 +376,7 @@ export class DevPanel {
       el('button', { textContent: 'Übernehmen', onclick: () => {
         try {
           const d = JSON.parse(area.value) as SystemData;
-          if (d?.format !== 1 || !Array.isArray(d.bodies)) throw new Error('Das ist kein Oliversum-Sternsystem.');
+          if (d?.format !== 1 || !Array.isArray(d.bodies)) throw new Error('Das ist kein Sternentdeckung-Sternsystem.');
           this.load(d);
         } catch (e) {
           msg.textContent = e instanceof Error ? e.message : String(e);

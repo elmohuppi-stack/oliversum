@@ -12,7 +12,7 @@ const LOCKS_KEY = worldKey('locks.v1');
 export function checkSystemData(x: unknown): SystemData {
   const d = x as SystemData;
   const num = (v: unknown) => typeof v === 'number' && Number.isFinite(v);
-  if (!d || typeof d !== 'object' || d.format !== 1 || !d.star || !Array.isArray(d.bodies)) throw new Error('Das ist kein Oliversum-Sternsystem.');
+  if (!d || typeof d !== 'object' || d.format !== 1 || !d.star || !Array.isArray(d.bodies)) throw new Error('Das ist kein Sternentdeckung-Sternsystem.');
   if (!num(d.scale) || !num(d.star.radius) || !num(d.star.g)) throw new Error('Dem Sternsystem fehlen Maßstab oder Sternwerte.');
   for (const b of d.bodies) {
     if (!b || typeof b.id !== 'string' || typeof b.name !== 'string' || !ARCHETYPES[b.type] || !num(b.radius) || !num(b.g)
