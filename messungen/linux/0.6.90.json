@@ -1,0 +1,98 @@
+{
+  "version": "0.6.90",
+  "touch": false,
+  "commit": "e4a0bcc+",
+  "date": "2026-12-22T10:45:56.973Z",
+  "machine": "Intel(R) Core(TM) i5-7200U CPU @ 2.50GHz · 4 Kerne · linux",
+  "size": "kopernikus",
+  "query": "",
+  "start": {
+    "median_s": 6.4,
+    "all_s": [
+      6.36,
+      6.4,
+      7.98
+    ]
+  },
+  "laeufe": [
+    {
+      "abstieg": {
+        "mittel_ms": 29.2,
+        "p95_ms": 70.5,
+        "laengstes_ms": 415,
+        "haenger_ueber_50ms": 44,
+        "kacheln_fehlend_erste_s": 0,
+        "kacheln_fehlend_danach_max": 26,
+        "fertig_nach_s": 0
+      },
+      "tiefflug": {
+        "mittel_ms": 46.7,
+        "p95_ms": 152.1,
+        "laengstes_ms": 542,
+        "haenger_ueber_50ms": 103,
+        "kacheln_fehlend_erste_s": 120,
+        "kacheln_fehlend_danach_max": 97,
+        "fertig_nach_s": 1.7
+      }
+    },
+    {
+      "abstieg": {
+        "mittel_ms": 27.8,
+        "p95_ms": 57.1,
+        "laengstes_ms": 498,
+        "haenger_ueber_50ms": 39,
+        "kacheln_fehlend_erste_s": 0,
+        "kacheln_fehlend_danach_max": 32,
+        "fertig_nach_s": 0
+      },
+      "tiefflug": {
+        "mittel_ms": 45.6,
+        "p95_ms": 124.7,
+        "laengstes_ms": 429,
+        "haenger_ueber_50ms": 104,
+        "kacheln_fehlend_erste_s": 120,
+        "kacheln_fehlend_danach_max": 72,
+        "fertig_nach_s": 1.8
+      }
+    },
+    {
+      "abstieg": {
+        "mittel_ms": 27.9,
+        "p95_ms": 69.5,
+        "laengstes_ms": 520,
+        "haenger_ueber_50ms": 45,
+        "kacheln_fehlend_erste_s": 0,
+        "kacheln_fehlend_danach_max": 35,
+        "fertig_nach_s": 0
+      },
+      "tiefflug": {
+        "mittel_ms": 46.3,
+        "p95_ms": 120.9,
+        "laengstes_ms": 573,
+        "haenger_ueber_50ms": 97,
+        "kacheln_fehlend_erste_s": 120,
+        "kacheln_fehlend_danach_max": 61,
+        "fertig_nach_s": 1.6
+      }
+    }
+  ],
+  "abstieg": {
+    "mittel_ms": 27.9,
+    "p95_ms": 69.5,
+    "laengstes_ms": 498,
+    "haenger_ueber_50ms": 44,
+    "kacheln_fehlend_erste_s": 0,
+    "kacheln_fehlend_danach_max": 32,
+    "fertig_nach_s": 0
+  },
+  "tiefflug": {
+    "mittel_ms": 46.3,
+    "p95_ms": 124.7,
+    "laengstes_ms": 542,
+    "haenger_ueber_50ms": 103,
+    "kacheln_fehlend_erste_s": 120,
+    "kacheln_fehlend_danach_max": 72,
+    "fertig_nach_s": 1.7
+  },
+  "fehler": []
+}

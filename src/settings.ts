@@ -72,7 +72,7 @@ export const defaultSettings = (): Settings => ({
   music: true,
   musicVolume: 0.35,
   bindings: { ...DEFAULT_BINDINGS },
-  planetSize: 'kopernikus',
+  planetSize: 'welt2',
   showNavball: true,
   showHints: false,
   cameraMode: 'chase',

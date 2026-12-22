@@ -10,6 +10,7 @@
 // key was added, heights, colours and pads stayed exactly the same. In 0.6.49 the air of Glutstein and
 // Dünenkamm became what physics allows (almost none: scale height, drag, top, wind) and Grünhafen got a
 // thicker visible rim (scale 1.13 -> 1.30): only the atmospheres changed, no ground.
+// On 22.12.2026 Newton (welt2) got its own land and climate: only its home planet changed, every other size stayed exactly the same.
 // To take the snapshot again: SNAPSHOT_WRITE=1 npx vitest run src/systems/snapshot.test.ts
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';

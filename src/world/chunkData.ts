@@ -103,7 +103,7 @@ export function chunkData(p: PlanetDef, c: ChunkSpec): ChunkArrays {
       const bx = P[(k + M) * 3] - P[(k - M) * 3], by = P[(k + M) * 3 + 1] - P[(k - M) * 3 + 1], bz = P[(k + M) * 3 + 2] - P[(k - M) * 3 + 2];
       let nx = ay * bz - az * by, ny = az * bx - ax * bz, nz = ax * by - ay * bx;
       const dx = D[k * 3], dy = D[k * 3 + 1], dz = D[k * 3 + 2];
-      const l = Math.hypot(nx, ny, nz) * (nx * dx + ny * dy + nz * dz < 0 ? -1 : 1);
+      const l = Math.sqrt(nx * nx + ny * ny + nz * nz) * (nx * dx + ny * dy + nz * dz < 0 ? -1 : 1);
       nx /= l; ny /= l; nz /= l;
       pos[o] = P[k * 3] - ox; pos[o + 1] = P[k * 3 + 1] - oy; pos[o + 2] = P[k * 3 + 2] - oz;
       pp[o] = P[k * 3]; pp[o + 1] = P[k * 3 + 1]; pp[o + 2] = P[k * 3 + 2];
@@ -137,7 +137,7 @@ export function chunkData(p: PlanetDef, c: ChunkSpec): ChunkArrays {
       }
       nl = Math.sqrt(nl);
       for (let x = 0; x < 3; x++) cnor[o + x] /= nl;
-      err = Math.max(err, Math.hypot(morph[o], morph[o + 1], morph[o + 2]));
+      err = Math.max(err, Math.sqrt(morph[o] ** 2 + morph[o + 1] ** 2 + morph[o + 2] ** 2));
     }
   }
   // skirts: a copy of the border, pulled down towards the centre, both sides drawn

@@ -22,7 +22,7 @@ export type PlanetSize = 'kleiner' | 'klein' | 'mittel' | 'gross' | 'kopernikus'
 export const SIZE_SCALE: Record<PlanetSize, number> = { kleiner: 0.025, klein: 0.1, mittel: 0.35, gross: 1, kopernikus: 6350 / 2600, groesser: 10, welt2: SET.R / 2600 };
 /** in the order of the menu: the standard first */
 export const SIZE_NAME: Record<PlanetSize, string> = {
-  kopernikus: 'Kopernikus (Standard, Grünhafen 12,7 km breit)', welt2: 'Newton (Grünhafen 127 km breit)', kleiner: 'Ein kleines bisschen kleiner', klein: 'Klein', mittel: 'Mittel', gross: 'Groß', groesser: 'Ein kleines bisschen größer',
+  kopernikus: 'Kopernikus (die alte Welt, Grünhafen 12,7 km breit)', welt2: 'Newton (Standard, Grünhafen 127 km breit)', kleiner: 'Ein kleines bisschen kleiner', klein: 'Klein', mittel: 'Mittel', gross: 'Groß', groesser: 'Ein kleines bisschen größer',
 };
 
 /** orbital phase of Grünhafen; fixes where the sun stands */
@@ -282,6 +282,11 @@ function applyWorld2(d: SystemData) {
   // the space centre lies low, near the shore (19.12.2026): the air there is almost as thick as at the sea (8.9 bar, not 4.9)
   home.padMin = 0.8;
   home.padTarget = 1;
+  // The land keeps its height in metres (22.12.2026): scaled with the planet it had peaks of 7.4 km, a sea 870 m deep and half the
+  // globe above the hydrate line. So heights count in Kopernikus' metres, the mountains are finer against the globe, few
+  // and high, and the sea floor lies deeper (SET.high, SET.peak, SET.seaDepth; world2-land.test.ts)
+  home.relief = { unit: SIZE_SCALE.kopernikus / k, detail: 6, sea: 3 };
+  home.params = { ...home.params, chains: 1.8, chainShare: 0.22, chainWidth: 90, chainBase: 120, peaks: 600, crags: 40, snow: 200 };
   // the day of the world sheet: its own turn of 4–6 h (the mean, 5 h), now FORWARD, with its orbit (20.12.2026: the star
   // is the one anomaly; the old backwards turn came from the old world's solar tides); the axis nearly upright (5°: the
   // tides drive it towards 0°, weltenbau.md). The data is in "Groß" seconds
@@ -302,19 +307,20 @@ function applyWorld2(d: SystemData) {
   }
   // Grünhafen's air from the world sheet: 10 bar xenon (99 %) with 1 % oxygen. The heights are in metres, the data in
   // "Groß" metres (times k); the cloud deck where the xenon condenses comes from the air's own temperature profile
-  const air = gameAir(home.atmosphere!.ground ?? 293);
+  const air = gameAir();
   const a = home.atmosphere!;
-  Object.assign(a, { p0: air.p0, molecule: air.molecule, cpR: air.cpR, ground: air.ground, radon: air.share, gas: 'xenon' as const });
+  Object.assign(a, { p0: air.p0, molecule: air.molecule, cpR: air.cpR, ground: air.ground, lid: air.lid, radon: air.share, gas: 'xenon' as const });
   a.real = air.real; // xenon as a real gas: pressure, density and sound follow the temperature profile
   a.design = 34; // the wings are tuned for 34 kg/m³: level flight at ~80 m/s at the sea (Roadmap 2.4)
   a.scaleHeight = air.H / k;
   // the wind from the thermal-wind balance (sheet2.ts), the jet two scale heights up
   a.wind = Math.round(thermalWind());
   a.jetHeight = 2 * a.scaleHeight;
-  a.top = (10 * air.H) / k;
+  a.top = SET.airTop / k;
   a.deck = undefined;
-  const wh = weatherHeights({ g: SET.g, radius: SET.R, atmosphere: { ...a, scaleHeight: air.H, top: 10 * air.H, deck: undefined, deckLow: a.deckLow === undefined ? undefined : a.deckLow * k } } as unknown as PlanetDef);
+  const wh = weatherHeights({ g: SET.g, radius: SET.R, atmosphere: { ...a, scaleHeight: air.H, top: SET.airTop, deck: undefined, deckLow: undefined } } as unknown as PlanetDef);
   if (Number.isFinite(wh.deck)) a.deck = wh.deck / k;
+  a.deckLow = Number.isFinite(wh.cloudBase) ? wh.cloudBase / k : undefined;
   const f = SET.a0 / k / home.orbit.a;
   for (const b of d.bodies) if (!b.parent) b.orbit.a *= f;
   const set = (id: string, key: 'kiesel' | 'gross' | 'klein', more: Partial<BodyData>) => {

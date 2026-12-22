@@ -42,6 +42,13 @@ export interface BodyData {
   padMin?: number;
   /** the height the landing site is looked for, Groß metres, with a stronger pull; missing: 60 with the old weak pull */
   padTarget?: number;
+  /**
+   * erde only: the land does not grow with the planet (Newton, 22.12.2026). `unit`: heights, forest line, snow line and the
+   * level ground around the base are this many times what the scale would make them; `detail`: mountains, crags and
+   * hills are this many times finer against the globe; `sea`: how much deeper the sea floor lies than the land is high.
+   * Missing: everything grows with the scale, as in the old worlds.
+   */
+  relief?: { unit: number; detail: number; sea: number };
   /** a landing station with a tank (pad and fuel, no runway, no repairs) */
   station?: boolean;
   /** shape of the surface; missing values take the archetype's defaults */

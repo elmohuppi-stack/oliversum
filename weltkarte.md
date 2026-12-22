@@ -35,7 +35,7 @@ Jeder tragende Wert in der Karte trägt eine Stufe:
 | **D** | gesetzt | eine Entscheidung oder Anomalie; sie wird nicht hergeleitet, aber ihre **Folgen** müssen A oder B sein |
 | **X** | offen oder widerlegt | ein Befund ohne Lösung; er darf im Plan nicht als Tatsache stehen |
 
-**Regel** (seit 19. Dezember 2026): **Stufe A brauchen nur die Zahlen, die der Spieler misst** ([ROADMAP 5](ROADMAP.md#messbar)). Für sie entfällt die blinde Zweitprüfung, wenn Quelle, Skript und Test stehen; Bedingung (3) ist dann eine zweite Quelle. Alle anderen Werte dürfen auf B oder C stehen; Setzungen (D) brauchen keine Folgen auf A.
+**Regel** (seit 19. Dezember 2026): **Stufe A brauchen nur die Zahlen, die der Spieler misst** ([ROADMAP 6](ROADMAP.md#messbar)). Für sie entfällt die blinde Zweitprüfung, wenn Quelle, Skript und Test stehen; Bedingung (3) ist dann eine zweite Quelle. Alle anderen Werte dürfen auf B oder C stehen; Setzungen (D) brauchen keine Folgen auf A.
 
 ### 1.3 Wie geprüft wird – und warum ein KI-Agent nicht sich selbst prüft
 
@@ -62,7 +62,7 @@ Pfeile zeigen „hängt an → wirkt auf“. Rot: offen oder widerlegt (X). Oran
 graph TD
   G0[Spielrahmen: kleine eigene Raketen, 3–4 km/s, spät 4–5]:::set --> F2
   G0 --> F7
-  F1[G = 100×]:::set --> F2[Grünhafen R 63,5 km vorerst, g 9,81]:::set
+  F1[G = 100×]:::set --> F2[Grünhafen R 63,71 km, g 9,807]:::set
   F1 --> F4[Anomalie: Leuchtkörper 2,96 Erdmassen, Lauf 7 km/s, Jahr 25 d]:::stretch
   F2 --> F4
   F4 --> F6[keine Korona: Licht < 145 nm ≲ 5·10⁻⁴ W/m²]:::set
@@ -123,7 +123,7 @@ E = Enge, R = Reichweite, P = E × R. Stufe nach 1.2. „zu prüfen“ heißt: h
 | G0 | **Spielrahmen**: kleine, selbst gebaute Raketen; **3–4 km/s** für Grünhafens Bahn, Monde und Nachbarn, **spät (Stufe 7) 4–5 km/s** für Glutstein, Riesen und ferne Ziele; **Rahmen = Hinweg**; Ballon als Anfangsweg (G1) | – | 5 | – | D | – | F2, F7, Z1, Code | Spieler 11./12.12.2026; Hinweg 19.12. (Frage 87) |
 | G1 | **Start mit dem Ballon** (Stufe 1): erste haltbare Bahn bei ~80–100 km; **ab Ballon in 8 km 1,1–1,2 km/s**, vom Boden 2,2–3,3 km/s. Rückkehr mit Hitzeschild | 4 | 5 | 20 | **B** | G0, L2 | Hüpfer, Ballon, Fahrzeuge, Code | Spieler 11.12.2026; blind 5.21; Rückkehr offen |
 | F1 | G = 100 × wirklich | – | 5 | – | D | – | alles | Frage 62, Spielentscheidung 1:100 |
-| F2 | Grünhafen: R 63,5 km, g 9,81, ρ 5 530 kg/m³, v_esc 1,12 km/s, Bahn 0,79 km/s | – | 5 | – | D | F1, G0 | alles | Spieler 11.12. „vorerst“; blind 5.22 nicht nötig |
+| F2 | Grünhafen: R 63,71 km, g 9,807, ρ 5 530 kg/m³, v_esc 1,12 km/s, Bahn 0,79 km/s | – | 5 | – | D | F1, G0 | alles | Spieler 11.12. „vorerst“; blind 5.22 nicht nötig |
 | F3 | c = 3·10⁸ m/s (echt) | 1 | 5 | 5 | D | – | Funk, Sternwind | Frage 55 |
 | F4 | **Anomalie: Leuchtkörper**, 2,96 Erdmassen, sonnenartig (~5 500 K), R ~15 700 km, ~0,75° am Himmel; **7 km/s, Jahr 25 d** (Bahn 2,41·10⁹ m) | – | 5 | – | D (Anomalie) | F1, G0 | F5, F6, F7, P2, alle Temperaturen | Spieler 11.12.2026 (Anomalie); blind 5.21 |
 | F5 | Energie des Leuchtkörpers: ~0,3 % seiner Ruheenergie je Mrd a | 1 | 3 | 3 | D / bewusst offen | F4 | – | eigene Rechnung 11.12.2026; Forschungsziel |
@@ -141,7 +141,7 @@ E = Enge, R = Reichweite, P = E × R. Stufe nach 1.2. „zu prüfen“ heißt: h
 | L0 | ~10 bar, 99 % Hauptgas, 1 % O₂ (10 kPa), **CO₂ 0,1–1 %** | – | 5 | – | D | F9 | L1–L9, S1, T1 | Frage 62; CO₂ 0,3 % gesetzt 13.12. |
 | L1 | **Halten des Xenons**: Oberschicht muss ≲ 280 K (± 20) bleiben | 5 | 5 | 25 | D (über F6); **Heizbilanz gerechnet (Nachtrag 7 A), blinde Prüfung offen** | F6, L0, **P2, L5** | ob es die Luft gibt | 5.18/5.19 blind; Nachtrag 7 A; Setzung W 13.12.; Stand 19.12. (Spektrum) |
 | L2 | Gas Xenon 10 bar: 58 kg/m³, Schall ~170 m/s, Skalenhöhe ~1,9 km, Troposphäre ~2–2,5 km (gilt für 270–285 K; bei 305–320 K neu zu rechnen: ~50 kg/m³, ~180 m/s) | 4 | 5 | 20 | B | L0, F9 | L3, S1, P2 | 5.13, 5.17; Zahlen für 305–320 K neu zu rechnen |
-| L3 | Wetter und Höhe: einige hundert m Gelände = ~10 K kälter, Xenonwolken an der Tropopause | 4 | 4 | 16 | C | L2, L5 | Gelände, Biome, Karte | 5.13, 5.15; Tropopause offen |
+| L3 | Wetter und Höhe: einige hundert m Gelände = ~10 K kälter, Xenonwolken an der Tropopause | 4 | 4 | 16 | C | L2, L5 | Gelände, Biome, Karte | 5.13, 5.15; Tropopause 220 K gesetzt 22.12.2026 |
 | L5 | **Klima**: Mittel 305–320 K, Albedo 0,45–0,58 bei 0,1–1 % CO₂ (A ≈ 0,47 + 0,035·log₂(CO₂/0,1 %)); CO₂-Hebel +45–65 K; Runaway ab ~330 W/m² absorbiert; Tag–Nacht 2–5 K | 4 | 5 | 20 | B | F4, L0, P2 | L3, L8, B1 | 5.15 blind, 5.17; CO₂ nicht unter 0,3 % |
 | L8 | Hydrat: Gleichgewicht **291,9 K bei 10 bar** (Sugahara 2016, Gl. 1; Messwert 291,5 ± 1; Meerwasser ~290,3 K), +1 K/km Tiefe | 3 | 5 | 15 | **A** (Kurve) / B (Folgen) | L0, L5 | L0, Klima | 5.17, Sugahara 2016; Gletscher ~300 m gesetzt 19.12.2026 |
 | L9 | **Spurengase**: CO₂ und O₂ verlieren ~10 kg/s; **Vorrat an Oxidationskraft** (Karbonat, Wasser) trägt die Luft ≥ 0,5 Mrd a (Redox-Bilanz 19.12.) | 5 | 5 | 25 | B | P1, P3, A1 | L4, L5 | 5.16 blind, 5.17, 5.19; Redox-Bilanz gerechnet 19.12.2026 |
@@ -172,7 +172,7 @@ E = Enge, R = Reichweite, P = E × R. Stufe nach 1.2. „zu prüfen“ heißt: h
 
 | ID | Wert | E | R | P | Stufe | hängt an | wirkt auf | Stand und Quelle |
 |---|---|---|---|---|---|---|---|---|
-| S1 | Code: Maßstab 1:100, 10 bar Xenon (58 kg/m³, Bahn 789 m/s), **ohne Feuer**, **Tag 4–6 h, Jahr 25 d, Zeitraffer** | 4 | 4 | 16 | **X** | L2, F9, T1, Z1 | Spielgefühl | Code-Umbau offen ([ROADMAP](ROADMAP.md), Scheiben 1–2) |
+| S1 | Code: Maßstab 1:100, 10 bar Xenon (58 kg/m³, Bahn 789 m/s), **ohne Feuer**, **Tag 4–6 h, Jahr 25 d, Zeitraffer** | 4 | 4 | 16 | **X** | L2, F9, T1, Z1 | Spielgefühl | im Code als Newton (`welt2`); von Hand noch nicht geflogen ([ROADMAP](ROADMAP.md), 2.3) |
 | T1 | **Kein Feuer an offener Luft**: bei 1 % O₂ erwärmt eine Flamme das Gemisch nur um ~200 K (nötig ~1 500 K) | 3 | 4 | 12 | D (Folgen C) | L0 | Fahrzeugantrieb, Metallurgie, Gesellschaft, S1 | Spieler 11.12.2026; Rechnung ~4 kJ je mol Luft |
 | T2 | Ballon in 10 bar Xenon: Sonnen- oder Gasballon (kein Brenner, T1); ein CO₂-Gasballon trägt ~38 kg/m³ | 2 | 2 | 4 | C | L2, T1 | Fahrzeuge | eigene Überschlagsrechnung |
 | Z1 | **Zeit: Echtzeit mit Zeitraffer** (wie KSP) | – | 4 | – | D | P2, F7 | S1, Spielablauf | Spielentscheidung; Flüge 5.26 |
@@ -1441,11 +1441,9 @@ Die Befunde der Durchsichten 6 und 7 (13. Dezember 2026) stehen nicht mehr als e
 
 Neue Befunde landen **nur hier**, eine Zeile je Befund, und nur, wenn sie eine Zahl betreffen, die der Spieler sieht oder misst ([ROADMAP, Regeln](ROADMAP.md#regeln)). Die Spalte „Stelle“ nennt die Scheibe der Roadmap, die den Befund braucht; vorher wird er nicht gerechnet. Nichts hier gilt als Tatsache.
 
-Am 19. Dezember 2026 aufgelöst: 24 Zeilen sind erledigt, gesetzt oder ruhen (Wortlaut im [Archiv](weltenbau-archiv.md#eingangsliste-der-weltkarte-aufgelöst-19-dezember-2026), Zuordnung in [ROADMAP 6](ROADMAP.md#raetselbank)). Übrig sind die vier, die eine Scheibe braucht.
+Am 19. Dezember 2026 aufgelöst: 24 Zeilen sind erledigt, gesetzt oder ruhen (Wortlaut im [Archiv](weltenbau-archiv.md#eingangsliste-der-weltkarte-aufgelöst-19-dezember-2026), Zuordnung in [ROADMAP 6](ROADMAP.md#raetselbank)). Am 22. Dezember 2026 erledigt: Realgas (im Code seit 0.6.88/0.6.89) und Kältefalle (Setzung: Tropopause 220 K, kein Xenonnebel an Gipfeln). Übrig sind zwei.
 
 | Datum | Befund | E | R | Stelle |
 |---|---|---|---|---|
-| 19.12.2026 | Xenon ist bei 10 bar nicht ideal: T_krit 289,7 K liegt im Klima, Dichte und c_p weichen um 5–8 % ab (Kompressibilität ~0,93–0,95). Betrifft Dichte, Schall und Temperatur mit der Höhe | 4 | 3 | L2, S1 · **Scheibe 2.1** |
-| 13.12.2026 | Hydratgrenze feucht fehlt im Weltblatt: trocken 0,23–0,49 km, feucht 0,33–0,81 km (Durchsicht 8; Blindprüfer C: 439–939 m) | 3 | 3 | L8 · **Scheibe 2.1** |
-| 13.12.2026 | Kältefalle gegen Tropopause: Skin-Temperatur ~212–227 K, dort kondensiert Xenon erst ab 7,6–12 bar, an der Tropopause sind ~3–4 bar. Wahrscheinlich kein Xenonnebel an Gipfeln; `xenonCondensationMoist` gibt 2,1–2,7 km. Säule aus Strahlung und Konvektion (L3) oder Setzung | 4 | 4 | L3, Generator · **Scheibe 3.3** |
+| 13.12.2026 | Hydratgrenze feucht fehlt im Weltblatt: trocken 0,23–0,49 km, feucht 0,33–0,81 km (Durchsicht 8; Blindprüfer C: 439–939 m) | 3 | 3 | L8 · **Parkplatz** (im Spiel ergibt sich bei 312 K ~490 m; trocken 354 m) |
 | 19.12.2026 | Frage 80: Spalte „Ab Ballon gesamt“ (5.21) nachrechnen | 3 | 2 | G1 · **Scheibe 6** (Hüpfer) |

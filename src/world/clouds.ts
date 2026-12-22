@@ -92,11 +92,12 @@ export function cloudDeck(p: PlanetDef): { group: Group; update(t: number): void
   const group = new Group();
   // one turn in about an hour at 10 m/s: the deck drifts a little faster than the veil above it
   const turn = (2 * Math.PI * (base + deck)) / 10;
-  const main = shell(p, base + deck, 'deck', 1 / turn);
-  const veil = shell(p, base + deck * 1.35, 'veil', 1 / (turn * 1.6), 256, 128);
-  group.add(main.mesh, veil.mesh);
+  // no deck where the heavy gas does not condense (Newton since 22.12.2026): only the water clouds
+  const main = deck > 0 ? shell(p, base + deck, 'deck', 1 / turn) : null;
+  const veil = deck > 0 ? shell(p, base + deck * 1.35, 'veil', 1 / (turn * 1.6), 256, 128) : null;
+  if (main && veil) group.add(main.mesh, veil.mesh);
   // the low water clouds (9.12.2026, plan 13.12 point 9): a thin white layer at ~305 m, no shadow of its own
   const low = (p.atmosphere?.deckLow ?? 0) > 0 ? shell(p, base + p.atmosphere!.deckLow!, 'water', 1 / (turn * 0.8)) : null;
   if (low) group.add(low.mesh);
-  return { group, update: (t) => { main.update(t); veil.update(t); low?.update(t); } };
+  return { group, update: (t) => { main?.update(t); veil?.update(t); low?.update(t); } };
 }

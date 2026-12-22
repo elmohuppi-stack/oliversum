@@ -1,7 +1,7 @@
 // HUD: height, speeds, orbit, mode and thrust, hull, velocity marker, mouse stick and short messages.
 import { PerspectiveCamera, Vector3 } from 'three';
 import { deltaV, lightness } from '../ship/fuel';
-import { machOf } from '../physics/sound';
+import { machOf, noFire } from '../physics/sound';
 import { airPressure } from '../physics/gravity';
 import { orbitFromState } from '../orbit/kepler';
 import { HULL_MAX, type Mode, type ShipState } from '../ship/flight';
@@ -289,7 +289,7 @@ export class Hud {
     this.thrust.style.width = `${Math.min(100, (maxA > 0 ? s.thrust.length() / maxA : s.engine) * 100)}%`;
     const pushing = s.thrust.lengthSq() > 0.01;
     // in air without oxygen nothing burns: the engines push with electric propellers
-    const air = p.atmosphere?.gas === 'xenon' ? 'Propeller' : 'Luft';
+    const air = noFire(p) ? 'Propeller' : 'Luft';
     this.air.textContent = !isFalkeClass(spec.kind) ? '' : pushing ? (s.airShare > 0.995 ? `· ${air}` : s.airShare > 0.005 ? `· ${air} ${Math.round(s.airShare * 100)} %` : '· Rakete') : '';
     const share = s.fuel / spec.fuelMass;
     this.fuelBar.style.width = `${Math.max(0, Math.min(100, share * 100))}%`;

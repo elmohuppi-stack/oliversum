@@ -171,7 +171,7 @@ So bleibt **Können** der Weg und **Wissen** der Lohn.
 
 Die Reihenfolge der ganzen Arbeit steht in der [Roadmap](../ROADMAP.md). Für die Erkundung heißt sie:
 
-1. **Vorher:** Grünhafen im Maßstab 1:100 (Scheibe 1) und die Xenonluft im Code (Scheibe 2). Die Messkette braucht die Luft und einen Berg; das übrige System kommt erst danach (Scheibe 4).
+1. **Vorher (im Code seit 0.6.90):** Grünhafen im Maßstab 1:100 und die Xenonluft; geflogen von Hand (Scheibe 2). Die Messkette braucht die Luft und einen Berg; das übrige System kommt erst danach (Scheibe 4).
 2. **Der Erkundungs-Test (Scheibe 3):** Das **Notizbuch des Astronauten** als einziges Instrument – kein Modul, keine Punkte, kein Freischalten – und **eine einzige Kette** auf Grünhafen, in der Sprache der Welt ([Weltenbau 9](../weltenbau.md#anfang)), erprobt mit dem Falken. Der Namensgeber-Modus (0.6.46) ist der erste Schritt dazu. Prüfen: Macht das Spaß?
 3. **Die langsame Zeit (nach Scheibe 4):** Auto, Boot, Ballon und Frühflugzeug ([plan.md Abschnitt 5](../plan.md#schiff)). Hierher gehört die erste Messkette ohne Raumschiff: mit dem Auto auf den Berg, mit dem Ballon über das Meer.
 4. **Der Hüpfer:** Kapsel, Feuerwerk, Notizbuch – der erste Raketenschritt ([plan.md](../plan.md#huepfer)).

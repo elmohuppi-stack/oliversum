@@ -15,8 +15,8 @@ import type { ChunkSource } from './terrainPool';
 import { randDir, rng } from './noise';
 import type { PlanetDef } from './types';
 
-/** with workers: how many chunks one terrain may have asked for and not yet got */
-const MAX_ASKED = 12;
+/** with workers: how many chunks one terrain may have asked for and not yet got (enough to keep all workers in stock, terrainPool.ts) */
+const MAX_ASKED = 24;
 /**
  * The finest level of a planet: about 1 m between vertices (the log2 rounded; level 7 on the big Grünhafen). A cap that
  * stopped at ~1.5 m on the 63.5 km planet (0.6.73) was taken back in 0.6.74: counting the chunks showed that at 120 m
@@ -27,6 +27,16 @@ export const finestLevel = (radius: number) => Math.max(2, Math.round(Math.log2(
 /** a chunk splits when the camera is closer than SPLIT × its edge length, and merges again beyond MERGE × */
 const SPLIT = 2.0;
 const MERGE = 2.3;
+/**
+ * In fast flight the finest levels are left out: one from 120 m/s, two from 240 m/s over the ground. A cell of 1.5 m is gone in
+ * a blink there, and each level doubles the chunks to build: at 250 m/s the workers never caught up and the ground stayed
+ * coarse everywhere. The bands keep it from switching to and fro.
+ */
+export const coarserAt = (speed: number, now: number): number => {
+  if (speed > 240) return 2;
+  if (speed > 120) return now === 2 && speed > 210 ? 2 : 1;
+  return now >= 1 && speed > 100 ? 1 : 0;
+};
 /** the coarsest chunks split earlier, so a planet seen from far away has a round outline */
 const splitAt = (level: number) => (level < 2 ? 6 : level < 3 ? 3.5 : SPLIT);
 
@@ -353,9 +363,13 @@ export class Terrain {
     return { meshes, visible, drawn, finest, queued: this.queue.size + this.asked, popPx };
   }
 
-  /** call every frame with the camera position in the planet frame; builds chunks for at most budgetMs */
-  update(cam: Vector3, budgetMs = 4) {
+  /** how many of the finest levels are left out now (coarserAt) */
+  private coarser = 0;
+
+  /** call every frame with the camera position in the planet frame and its speed over the ground (m/s); builds chunks for at most budgetMs */
+  update(cam: Vector3, budgetMs = 4, speed = 0) {
     this.cam.copy(cam);
+    this.coarser = coarserAt(speed, this.coarser);
     // the detail's origin: near the camera, on the 384 m grid that every turned octave repeats on
     this.far.uDetailO.value.set(Math.round(cam.x / 384) * 384, Math.round(cam.y / 384) * 384, Math.round(cam.z / 384) * 384);
     for (const r of this.roots) this.resolve(r);
@@ -446,7 +460,7 @@ export class Terrain {
   private resolve(c: Chunk): boolean {
     const dist = c.center.distanceTo(this.cam);
     const k = splitAt(c.level);
-    const split = c.level < this.maxLevel && dist < c.edge * (c.children ? k * (MERGE / SPLIT) : k);
+    const split = c.level < this.maxLevel - this.coarser && dist < c.edge * (c.children ? k * (MERGE / SPLIT) : k);
     if (split) {
       if (!c.children) {
         const h = c.size / 2;

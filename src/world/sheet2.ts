@@ -1,4 +1,4 @@
-// World sheet 2 (13.12.2026): the settings of the NEW world (G = 100×, 63.5 km, luminous body, 10 bar xenon) as DATA,
+// World sheet 2 (13.12.2026): the settings of the NEW world (G = 100×, 63.71 km, luminous body, 10 bar xenon) as DATA,
 // and every derived number of weltkarte.md as a FUNCTION of them. One truth: documents quote this file, not the
 // other way round (plan.md, "Arbeitsregeln gegen das Chaos"). Pure functions, no imports from the game, so the game
 // is not touched and world 1 need not be frozen first. Tests: sheet2.test.ts.
@@ -51,6 +51,19 @@ export const SET = {
   /** day (P2) */
   dayH: [4, 6] as const,
   orbitAlt: 90e3, // first durable orbit (G1)
+  // ---------- set on 22.12.2026 (Roadmap, Scheibe 1): what the player measures on the ground ----------
+  /** mean temperature at the sea, K (L5: window 305–320 K). At 312 K the dry hydrate line lies at ~350 m, the height of the area rule */
+  T0: 312,
+  /** the tropopause (L3), K: the air cools up to here and then stays as cold. Middle of the skin temperature 212–227 K, so xenon
+   *  condenses nowhere: at 220 K it would take ~10 bar, and there are ~3 */
+  Ttrop: 220,
+  /** where the game's air ends, m: ~5 Pa are left there, too little to brake a ship; far under the first durable orbit */
+  airTop: 25e3,
+  /** the ground: at most this share of the globe above the hydrate line (area rule, L8), the highest peaks, the mean depth of the sea (M1) */
+  high: { above: 350, share: 0.03 },
+  peak: [1500, 2300] as const,
+  seaDepth: [180, 400] as const,
+  seaShare: [0.3, 0.7] as const,
 };
 
 // ---------- planet and star ----------
@@ -241,13 +254,14 @@ export function air(T: number) {
  * temperatur und Skalenhöhe H = R·T/(M·g) in m. Das Spiel liest sie hier, nicht aus eigenen Zahlen; der Test
  * `world2-air.test.ts` prüft Dichte und Schall gegen `air()`.
  */
-export function gameAir(T = 293) {
+export function gameAir(T = SET.T0) {
   const M = SET.xe * SET.Mxe + SET.o2 * SET.Mo2;
   return {
     p0: SET.p0,
     molecule: M * 1000,
     cpR: SET.xe * 2.5 + SET.o2 * 3.5,
     ground: T,
+    lid: SET.Ttrop,
     share: SET.xe,
     H: (R_GAS * T) / (M * SET.g),
     /** the real gas, fitted to the NIST isotherms 200–320 K up to 10 bar (xenonZ, xenonSoundDev) */

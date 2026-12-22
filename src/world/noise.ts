@@ -134,7 +134,7 @@ export const mix = (a: number, b: number, t: number): number => a + (b - a) * t;
 export const clamp = (x: number, a: number, b: number): number => (x < a ? a : x > b ? b : x);
 
 export function normalize(x: number, y: number, z: number): Dir {
-  const l = Math.hypot(x, y, z);
+  const l = Math.sqrt(x * x + y * y + z * z); // Math.hypot is many times slower
   return { x: x / l, y: y / l, z: z / l };
 }
 export const dot = (a: Dir, b: Dir): number => a.x * b.x + a.y * b.y + a.z * b.z;

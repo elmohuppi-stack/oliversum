@@ -8,16 +8,16 @@ import { FALKE, HYPERFALKE } from '../ship/spec';
 import { airDensity, airPressure } from '../physics/gravity';
 import { airFactorSea, airTemperature, seaDensity, soundSpeed, weatherHeights } from '../physics/sound';
 import { windAt } from '../physics/wind';
-import { air, gameAir, R_GAS, SET, thermalWind, xenonCondensationMoist, xenonReal, xenonZ } from '../world/sheet2';
+import { air, gameAir, R_GAS, SET, thermalWind, xenonReal, xenonSaturation, xenonZ } from '../world/sheet2';
 import { standardSystem } from './standard';
 
 describe('Newtons Luft gegen das Weltblatt', () => {
   const home = standardSystem('welt2').bodies[0].def;
   const a = home.atmosphere!;
-  const w = air(293);
+  const w = air(SET.T0);
 
   it('Boden: 10 bar, Dichte und Schall wie das echte Xenon von NIST (1 % Sauerstoff beigemischt), nicht wie das ideale Gas', () => {
-    const real = xenonReal(293);
+    const real = xenonReal(SET.T0);
     expect(a.p0).toBe(SET.p0);
     expect(a.real).toBeDefined();
     expect(seaDensity(home) / real.rho).toBeGreaterThan(0.985);
@@ -40,31 +40,33 @@ describe('Newtons Luft gegen das Weltblatt', () => {
     }
   });
 
-  it('die Kälte hält Z unten fest: bis 2 km bleibt es bei 0,93–0,95 (Kälte macht das Gas unidealer, der Druck fällt), erst oben wird es ideal', () => {
+  it('das Gas ist unten nicht ideal (Z 0,94–0,97) und wird es oben', () => {
     for (const alt of [0, 1000, 2000]) {
-      const T = airTemperature(home, alt), pr = airPressure(home, alt);
-      expect(xenonZ(T, pr)).toBeLessThan(0.95);
-      expect(xenonZ(T, pr)).toBeGreaterThan(0.93);
+      const z = xenonZ(airTemperature(home, alt), airPressure(home, alt));
+      expect(z).toBeLessThan(0.97);
+      expect(z).toBeGreaterThan(0.94);
     }
-    expect(xenonZ(airTemperature(home, 8000), airPressure(home, 8000))).toBeGreaterThan(0.995);
+    expect(xenonZ(airTemperature(home, 8000), airPressure(home, 8000))).toBeGreaterThan(0.99);
   });
 
-  it('die Luft nach dem Profil ist in 2 km Höhe dichter als im alten Modell (exp), in 5 km halb so dicht, in 8 km siebenmal dünner', () => {
-    const old = (h: number) => Math.exp(-h / a.scaleHeight);
-    expect(airDensity(home, 2000) / old(2000)).toBeGreaterThan(1.1);
-    expect(airDensity(home, 5000) / old(5000)).toBeLessThan(0.6);
-    expect(airDensity(home, 8000) / old(8000)).toBeLessThan(0.2);
+  it('es wird mit der Höhe kälter, bis zur Tropopause bei 220 K (1,5–2,2 km); darüber bleibt es so kalt', () => {
+    expect(a.ground).toBe(SET.T0);
+    let trop = 0;
+    while (airTemperature(home, trop) > SET.Ttrop + 0.01) trop += 10;
+    expect(trop).toBeGreaterThan(1500);
+    expect(trop).toBeLessThan(2200);
+    for (const alt of [3000, 8000, 20000]) expect(airTemperature(home, alt)).toBeCloseTo(SET.Ttrop, 3);
   });
 
-  it('Skalenhöhe in Metern, unabhängig von der Größe: 1,9 km; die Luft endet bei zehn Skalenhöhen', () => {
+  it('Skalenhöhe in Metern, unabhängig von der Größe: 2,0 km; die Luft endet dünn und weit unter der ersten haltbaren Bahn', () => {
     expect(a.scaleHeight).toBeCloseTo(gameAir().H, 3);
-    expect(a.scaleHeight).toBeGreaterThan(1800);
-    expect(a.scaleHeight).toBeLessThan(2000);
-    expect(a.top).toBeCloseTo(10 * a.scaleHeight, 3);
-    // the pressure no longer follows exp(−h/H) of 293 K: the air cools with height (293 K → 183 K at 2 km), so it thins faster
-    expect(airPressure(home, a.scaleHeight) / a.p0!).toBeLessThan(Math.exp(-1));
-    expect(airPressure(home, a.scaleHeight) / a.p0!).toBeGreaterThan(0.25);
-    expect(airPressure(home, 8000) / a.p0!).toBeLessThan(0.5 * Math.exp(-8000 / a.scaleHeight));
+    expect(a.scaleHeight).toBeGreaterThan(1900);
+    expect(a.scaleHeight).toBeLessThan(2150);
+    expect(a.top).toBeCloseTo(SET.airTop, 3);
+    expect(a.top).toBeLessThan(SET.orbitAlt / 2);
+    // what is left at the top: under 10 Pa, so the ship feels no jump there
+    expect(airPressure(home, a.top - 10)).toBeLessThan(10);
+    expect(airPressure(home, a.top - 10)).toBeGreaterThan(0);
     expect(airDensity(home, a.top + 1)).toBe(0);
   });
 
@@ -120,25 +122,16 @@ describe('Newtons Luft gegen das Weltblatt', () => {
     expect(flames().every(Boolean)).toBe(true);
   });
 
-  it('das Xenon kondensiert auf einer Decke, die Luft darüber bleibt kalt', () => {
-    const wh = weatherHeights(home);
-    expect(Number.isFinite(wh.deck)).toBe(true);
-    expect(wh.deck).toBeGreaterThan(1000);
-    expect(wh.deck).toBeLessThan(4500);
-    // über der Decke folgt die Temperatur der Sättigungslinie: 170–190 K an der Decke
-    const T = airTemperature(home, wh.deck);
-    expect(T).toBeGreaterThan(165);
-    expect(T).toBeLessThan(195);
-    expect(airTemperature(home, 12000)).toBeLessThan(T);
+  it('nirgends kondensiert Xenon: der Druck bleibt überall unter seinem Sättigungsdruck (keine zweite Decke, keine Xenonwolken)', () => {
+    expect(weatherHeights(home).deck).toBe(Infinity);
+    expect(a.deck).toBeUndefined();
+    for (let alt = 0; alt < a.top; alt += 250) expect(airPressure(home, alt) / 1e5, `${alt} m`).toBeLessThan(xenonSaturation(airTemperature(home, alt)));
+    // the low water clouds are there
+    expect(a.deckLow).toBeCloseTo(weatherHeights(home).cloudBase, 6);
   });
 
-  it('die Decke liegt dort, wo das Weltblatt sie rechnet (feuchte Adiabate, 1,78 km), auf 10 % genau', () => {
-    const sheet = xenonCondensationMoist(293).km * 1000;
-    expect(weatherHeights(home).deck / sheet).toBeGreaterThan(0.9);
-    expect(weatherHeights(home).deck / sheet).toBeLessThan(1.1);
-  });
 
-  it('Wind aus dem Thermischen-Wind-Gleichgewicht: etwa 14 m/s im Strahlstrom, stärkster Wind in etwa 3,8 km, nirgends über 30 m/s', () => {
+  it('Wind aus dem Thermischen-Wind-Gleichgewicht: etwa 14 m/s im Strahlstrom, stärkster Wind in etwa 4 km, nirgends über 30 m/s', () => {
     expect(thermalWind()).toBeGreaterThan(12);
     expect(thermalWind()).toBeLessThan(17);
     expect(a.wind).toBe(Math.round(thermalWind()));
@@ -158,10 +151,10 @@ describe('Newtons Luft gegen das Weltblatt', () => {
     expect(at(a.top + 100, 0.3, 1, 0)).toBe(0);
   });
 
-  it('das Raumfahrtzentrum liegt tief am Ufer: der Landeplatz unter 300 m, die Luft dort fast so dick wie am Meer (über 8 bar)', () => {
+  it('das Raumfahrtzentrum liegt tief am Ufer: der Landeplatz unter 150 m, die Luft dort fast so dick wie am Meer (über 9 bar)', () => {
     expect(home.padHeight).toBeGreaterThan(0);
-    expect(home.padHeight).toBeLessThan(300);
-    expect(airPressure(home, home.padHeight) / a.p0!).toBeGreaterThan(0.8);
+    expect(home.padHeight).toBeLessThan(150);
+    expect(airPressure(home, home.padHeight) / a.p0!).toBeGreaterThan(0.9);
     expect(home.runway).not.toBeNull();
   });
 });

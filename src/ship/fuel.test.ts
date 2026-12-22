@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { allPlanets, gruenhafen } from '../systems/standard';
 import { noControls, spawnOnPad, step, type ShipState } from './flight';
-import { airThrust, deltaV, lightness } from './fuel';
+import { airThrust, burn, deltaV, lightness, propellerShare } from './fuel';
 import { FALKE } from './spec';
 import type { PlanetDef } from '../world/types';
 
@@ -105,5 +105,18 @@ describe('fuel', () => {
     expect(airThrust(1)).toBe(1);
     expect(airThrust(0.13)).toBeCloseTo(0.13, 6);
     expect(airThrust(-1)).toBe(0);
+  });
+
+  it('electric propellers (Newton) use no fuel, work with an empty tank, and stop at the speed of sound', () => {
+    const push = 5; // m/s², well within what the air carries
+    expect(burn(FALKE, 1000, push, 0, 1, 1, true)).toEqual({ used: 0, given: 1, airShare: 1 });
+    expect(burn(FALKE, 1000, push, 0, 1, 1).used).toBeGreaterThan(0); // the old worlds: the engines burn in the air
+    expect(burn(FALKE, 0, push, 0, 1, 1, true).given).toBe(1);
+    // half of the push from the rocket, and nothing in the tank: the propellers' half stays
+    const half = burn(FALKE, 0, push, 0, (push * FALKE.dryMass) / 2 / (FALKE.hoverAccel * (FALKE.dryMass + FALKE.fuelMass)), 1, true);
+    expect(half.given).toBeCloseTo(0.5, 9);
+    expect(propellerShare(0.5)).toBe(1);
+    expect(propellerShare(0.8)).toBeCloseTo(0.5, 9);
+    expect(propellerShare(1.2)).toBe(0);
   });
 });

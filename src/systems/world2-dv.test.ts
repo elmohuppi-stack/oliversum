@@ -1,4 +1,4 @@
-// Roadmap 1.4: Reicht der Falke in Welt 2 (R 63,5 km, 0,79 km/s) in die Bahn und zu einem Mond? Das ist eine Rechnung
+// Roadmap 1.4: Reicht der Falke in Welt 2 (R 63,71 km, 0,79 km/s) in die Bahn und zu einem Mond? Das ist eine Rechnung
 // mit der Raketengleichung, kein Flug: Sie sagt, ob es *überhaupt* geht; ob es sich gut fliegt, zeigt der Spieltest.
 // Annahmen, offen benannt: Aufstieg = ideale Energie bis zur Bahn mal 1,25 für Schwerkraft- und Luftverluste (Setzung);
 // Bahn 90 km über dem Boden (Weltblatt, SET.orbitAlt), kreisförmig; Mond Kiesel auf seiner Kreisbahn.

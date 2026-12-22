@@ -13,7 +13,7 @@ export const RADON = 222;
 export const CP_R_MONO = 2.5;
 /** the ground temperature when a body's data does not say otherwise, K (15 °C) */
 export const T_GROUND = 288;
-/** the cold lid: colder than this the air never gets */
+/** the cold lid of a body without a tropopause of its own (`Atmosphere.lid`): colder than this the air never gets */
 export const T_LID = 80;
 /** the density the Falke's wings were designed in, kg/m³ (the old proposal for Grünhafen, plan 13.11): the air
  *  factor 1. Since the ASR air (1 bar, 7.6 kg/m³) the Falke feels 2.7 times that at sea level on Grünhafen */
@@ -34,6 +34,8 @@ export const gasOf = (p: PlanetDef) => {
   const a = p.atmosphere;
   return { molecule: a?.molecule ?? RADON, cpR: a?.cpR ?? CP_R_MONO, radon: a?.radon ?? 1, humidity: a?.humidity ?? 0, xenon: a?.gas === 'xenon' };
 };
+/** air in which nothing burns (xenon with 1 % oxygen): the engines push with electric propellers */
+export const noFire = (p: PlanetDef) => p.atmosphere?.gas === 'xenon';
 /** ratio of the specific heats: 5/3 for pure ASR, 1.59 for Grünhafen's mix with oxygen */
 export const gammaOf = (p: PlanetDef) => {
   const { cpR } = gasOf(p);
@@ -87,6 +89,7 @@ function profile(p: PlanetDef, Ts: number): Profile {
   const hit = byT.get(key);
   if (hit) return hit;
   const a = p.atmosphere!;
+  const lid = a.lid ?? T_LID;
   const { molecule, cpR, radon, humidity, xenon } = gasOf(p);
   const dew = xenon ? xenonDew : radonDew;
   const M = molecule * 1e-3, cp = cpR * R_GAS;
@@ -102,17 +105,17 @@ function profile(p: PlanetDef, Ts: number): Profile {
   let cloudBase = Infinity, frost = Ts < 273.15 ? 0 : Infinity, deck = Infinity;
   for (let i = 0; i < n; i++) {
     const z = i * STEP;
-    T[i] = Math.max(T_LID, t);
-    const zf = zOf(Math.max(t, T_LID), pr);
+    T[i] = Math.max(lid, t);
+    const zf = zOf(Math.max(t, lid), pr);
     P[i] = pr;
-    D[i] = (pr * M) / (zf * R_GAS * Math.max(t, T_LID));
+    D[i] = (pr * M) / (zf * R_GAS * Math.max(t, lid));
     const g = p.g * (p.radius / (p.radius + z)) ** 2;
     let dTdz = (-g * M) / cp;
     if (radonCan && pr > 0 && t <= dew(radon * pr)) {
       // on the radon deck and above: the temperature is the dew point of the radon at this pressure
       if (deck === Infinity) deck = z;
-      const tNext = dew(radon * pr * Math.exp((-M * g * STEP) / (R_GAS * Math.max(t, T_LID) * zf)));
-      pr *= Math.exp((-M * g * STEP) / (R_GAS * Math.max(t, T_LID) * zf));
+      const tNext = dew(radon * pr * Math.exp((-M * g * STEP) / (R_GAS * Math.max(t, lid) * zf)));
+      pr *= Math.exp((-M * g * STEP) / (R_GAS * Math.max(t, lid) * zf));
       t = tNext;
       if (t < 273.15 && frost === Infinity) frost = z;
       continue;
@@ -125,8 +128,8 @@ function profile(p: PlanetDef, Ts: number): Profile {
       dTdz = (-g * M * (1 + (L * w) / (R_GAS * t))) / (cp + (L * L * w) / (R_GAS * t * t));
     }
     if (t < 273.15 && frost === Infinity) frost = z;
-    pr *= Math.exp((-M * g * STEP) / (R_GAS * Math.max(t, T_LID) * zf));
-    t = Math.max(T_LID, t + dTdz * STEP);
+    pr *= Math.exp((-M * g * STEP) / (R_GAS * Math.max(t, lid) * zf));
+    t = Math.max(lid, t + dTdz * STEP);
   }
   const out = { T, P, D, cloudBase, frost, deck };
   byT.set(key, out);

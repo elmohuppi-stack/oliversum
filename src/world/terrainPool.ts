@@ -20,8 +20,16 @@ interface W {
   w: Worker;
   /** the bodies it knows */
   keys: Set<string>;
-  busy: boolean;
+  /** chunks it has been given and not yet handed back */
+  load: number;
 }
+
+/**
+ * How many chunks a worker holds at once. The next one can only be given when the main thread looks at its messages, about
+ * once a frame: with one at a time (until 0.6.89) a worker did 8 ms of work per frame and idled for the rest, and at 250 m/s
+ * hundreds of chunks were missing. A few in stock keep it busy; not many, or it would build what is no longer wanted.
+ */
+const STOCK = 6;
 
 let workers: W[] | null = null;
 const waiting: Wait[] = [];
@@ -43,14 +51,14 @@ export function setTerrainWorkers(n: number) {
 /** the workers, as many as the limit allows (more start when it rises) */
 function pool(): W[] {
   workers ??= [];
-  // a chunk takes about 2 ms, so two build 800 a second; more than four would only crowd the bakers
+  // a chunk takes about 7 ms on a laptop, so two build some 250 a second; more than four would only crowd the bakers
   const n = Math.min(limit, Math.max(2, Math.min(4, Math.floor((navigator.hardwareConcurrency || 4) / 2))));
   while (workers.length < n) {
-    const x: W = { w: new Worker(new URL('./terrain.worker.ts', import.meta.url), { type: 'module' }), keys: new Set(), busy: false };
+    const x: W = { w: new Worker(new URL('./terrain.worker.ts', import.meta.url), { type: 'module' }), keys: new Set(), load: 0 };
     x.w.onmessage = (e: MessageEvent<{ id: number; a: ChunkArrays | null }>) => {
       running.get(e.data.id)?.(e.data.a);
       running.delete(e.data.id);
-      x.busy = false;
+      x.load--;
       pump();
     };
     workers.push(x);
@@ -59,11 +67,11 @@ function pool(): W[] {
 }
 
 function pump() {
-  const all = pool();
-  let busy = all.filter((x) => x.busy).length;
-  for (const x of all) {
-    if (x.busy) continue;
-    if (busy >= limit) return;
+  const all = pool().slice(0, limit);
+  for (;;) {
+    // the worker with the least to do
+    const x = all.reduce((m, w) => (w.load < m.load ? w : m));
+    if (x.load >= STOCK) return;
     // the most wanted chunk that is still wanted
     let best = -1;
     for (let i = 0; i < waiting.length; i++) {
@@ -82,11 +90,13 @@ function pump() {
       x.keys.add(j.key);
     }
     running.set(id, j.done);
-    x.busy = true;
-    busy++;
+    x.load++;
     x.w.postMessage({ op: 'chunk', id, key: j.key, spec: j.spec } satisfies TerrainJob);
   }
 }
+
+/** ground is missing somewhere: the far-look bakers then keep to one worker (bakePool.ts), it matters more */
+export const groundWanted = (): boolean => waiting.length > 0 || !!workers?.some((x) => x.load > 1);
 
 /** where the chunks of body bodyId of this system come from */
 export function chunkSource(data: SystemData, bodyId: string): ChunkSource {

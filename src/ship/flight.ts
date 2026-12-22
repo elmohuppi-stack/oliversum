@@ -4,9 +4,9 @@
 import { Matrix4, Quaternion, Vector3 } from 'three';
 import { airDensity, gravityAt } from '../physics/gravity';
 import { windAt } from '../physics/wind';
-import { airFactorSea, soundSpeed } from '../physics/sound';
+import { airFactorSea, machOf, noFire, soundSpeed } from '../physics/sound';
 import { aero, newAeroResult } from './aero';
-import { airThrust, burn, lightness } from './fuel';
+import { airThrust, burn, lightness, propellerShare } from './fuel';
 import { groundNormal, groundRadius, seaRadius, surfaceRadius } from '../physics/ground';
 import { clamp, rng } from '../world/noise';
 import type { PlanetDef } from '../world/types';
@@ -592,9 +592,11 @@ function stepIn(s: ShipState, c: Controls, p: PlanetDef, spec: ShipSpec, dt: num
     }
   }
 
-  // ---------- fuel: breathing air where there is some, the rocket for the rest ----------
+  // ---------- fuel: breathing air (or electric propellers where nothing burns), the rocket for the rest ----------
   if (engine + rcs > 0) {
-    const b = burn(spec, s.fuel, engine, rcs, airThrust(air), dt);
+    const electric = noFire(p);
+    const carries = airThrust(air) * (electric ? propellerShare(machOf(p, seaAlt, s.airVel.length())) : 1);
+    const b = burn(spec, s.fuel, engine, rcs, carries, dt, electric);
     s.airShare = b.airShare;
     if (!opts.infiniteFuel) {
       const had = s.fuel > 0;

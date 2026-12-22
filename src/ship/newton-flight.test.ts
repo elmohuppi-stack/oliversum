@@ -33,8 +33,8 @@ describe.each([['Falke', FALKE], ['Hyper-Falke', HYPERFALKE]] as const)('%s in N
     expect(Math.abs(s.pos.length() - h0)).toBeLessThan(15);
     expect(surfaceVel(P, s.pos, s.vel).length()).toBeLessThan(3);
     expect(share / n).toBeGreaterThan(0.9);
-    // the tank lasts a quarter of an hour of hovering at least (electric propellers: the air share's isp)
-    expect(f0 / ((f0 - s.fuel) / 20)).toBeGreaterThan(900);
+    // electric propellers: hovering in the thick air leaves the tank as good as full
+    expect((f0 - s.fuel) / f0).toBeLessThan(0.002);
   });
 
   it('im Flug mit vollem Schub beschleunigt er kräftig, ohne dass das Modell ausreißt (4 s)', () => {

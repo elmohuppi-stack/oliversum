@@ -56,6 +56,8 @@ const hex = (h: number): RGB => [((h >> 16) & 255) / 255, ((h >> 8) & 255) / 255
 const lerp3 = (a: RGB, b: RGB, t: number): RGB => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
 
 // ---------- erdähnlich (Grünhafen): seas, forests, mountain chains ----------
+/** steeper than this per unit the noise never gets (simplex3; measured at most 6.8 over 5·10⁶ points) */
+const SLOPE_MAX = 12;
 const erde: Archetype = {
   id: 'erde', label: 'Erdähnlich',
   params: [
@@ -82,6 +84,8 @@ const erde: Archetype = {
     const n1 = simplex3(s + 1), n2 = simplex3(s + 2), n3 = simplex3(s + 3), n4 = simplex3(s + 4), nf = simplex3(s + 5);
     const nw = simplex3(s + 9), nk = simplex3(s + 10), nv = simplex3(s + 12);
     const sea = b.seaLevel ?? 0, R = b.radius;
+    // the land in its own size (Newton): heights in `unit`, finer mountains, a deeper sea floor; 1 for the old worlds
+    const { unit, detail: fine1, sea: deep } = b.relief ?? { unit: 1, detail: 1, sea: 1 };
     // Mountain chains: long bands along the zero lines of two slow noises (a second net crossing the first
     // gives branches). The distance to a line is the noise value divided by its slope, so it is a true
     // distance in metres and a chain keeps its width; where the noise only grazes zero, a chain does not
@@ -95,7 +99,7 @@ const erde: Archetype = {
       let gx = (n(x + eps, y, z) - v) / eps, gy = (n(x, y + eps, z) - v) / eps, gz = (n(x, y, z + eps) - v) / eps;
       const r = gx * w.x + gy * w.y + gz * w.z;
       gx -= r * w.x; gy -= r * w.y; gz -= r * w.z;
-      return Math.hypot(gx, gy, gz) * f;
+      return Math.sqrt(gx * gx + gy * gy + gz * gz) * f;
     };
     // the typical slope of a noise: the local one alone bends the distance where it changes quickly,
     // a fixed one would swell the bands where the noise only grazes zero; their geometric mean does neither
@@ -112,15 +116,19 @@ const erde: Archetype = {
     /** 0..1 across the band around the zero line of noise n at frequency f, 1 on the line */
     const band = (n: (x: number, y: number, z: number) => number, f: number, w: Dir, g0: number): number => {
       const v = n(w.x * f, w.y * f, w.z * f);
+      // so far from the line that no slope could bring it near: spares the three calls for the slope (same result)
+      if (Math.abs(v) * R > 2.2 * P.chainWidth * Math.sqrt(SLOPE_MAX * f * g0)) return 0;
       const g = Math.sqrt(slopeOf(n, f, w, v) * g0);
       const dist = (Math.abs(v) / Math.max(g, 1e-6)) * R / P.chainWidth;
       return dist > 2.2 ? 0 : Math.exp(-dist * dist * 1.6);
     };
     const share = (P.chainShare - 0.5) * 0.8;
     const chainAt = (w: Dir, d: Dir): number => {
-      const keepA = smooth(-0.45, 0.45, fbm(nk, d.x, d.y, d.z, 2, 1.2) + share);
-      const keepB = smooth(-0.45, 0.45, fbm(nk, d.y + 9, d.z, d.x, 2, 1.2) + share - 0.15);
-      return Math.max(keepA > 0 ? band(na, fa, w, ga) * keepA : 0, keepB > 0 ? band(nb, fb, w, gb) * keepB : 0);
+      const a = band(na, fa, w, ga), b = band(nb, fb, w, gb);
+      return Math.max(
+        a > 0 ? a * smooth(-0.45, 0.45, fbm(nk, d.x, d.y, d.z, 2, 1.2) + share) : 0,
+        b > 0 ? b * smooth(-0.45, 0.45, fbm(nk, d.y + 9, d.z, d.x, 2, 1.2) + share - 0.15) : 0,
+      );
     };
     // the old shield (plan 13.33): a smooth, low, cratered plateau where the crust is cold and thick enough
     // to survive while the young volcanoes resurface everything else. Place and size come from the seed.
@@ -154,33 +162,51 @@ const erde: Archetype = {
       );
       // the chains reach a little out to sea as islands
       const prof = chainAt(w, d) * smooth(-0.55, 0.25, c);
-      const peaks = ridges(n2, w.x, w.y, w.z, 3, 5, 0.3, 0.3);
-      // crags: short ridges and gullies, low but many, so the mountains look rugged without steep walls
-      const crags = ridges(n4, w.x + 3, w.y, w.z, 2, 14, 0.4, 0.12) - 0.55;
-      const mtn = prof * P.chainBase + smooth(0.3, 0.9, prof) * peaks ** 1.5 * P.peaks + smooth(0.1, 0.6, prof) * crags * P.crags;
-      const hills = fbm(n3, d.x, d.y, d.z, 3, 9, 0.35) * P.hills * land;
-      const base = c * P.continent + mtn + hills;
+      let mtn = 0;
+      // where there is no chain and no land, mountains and hills are zero: do not work them out (most of the globe)
+      if (prof > 0) {
+        const peaks = ridges(n2, w.x, w.y, w.z, 3, 5 * fine1, 0.3, 0.3);
+        // crags: short ridges and gullies, low but many, so the mountains look rugged without steep walls
+        const crags = ridges(n4, w.x + 3, w.y, w.z, 2, 14 * fine1, 0.4, 0.12) - 0.55;
+        mtn = prof * P.chainBase + smooth(0.3, 0.9, prof) * peaks ** 1.5 * P.peaks + smooth(0.1, 0.6, prof) * crags * P.crags;
+      }
+      const hills = land === 0 ? 0 : fbm(n3, d.x, d.y, d.z, 3, 9 * fine1, 0.35) * P.hills * land;
+      const base = (c < 0 ? c * deep : c) * P.continent + mtn + hills;
       const sh = shieldAt(d);
       const h = sh.w > 0 ? mix(base, shLevel + sh.crater, sh.w * P.shield) : base;
       return { h, c, mtn };
     };
     const forest = (d: Dir) => fbm(nf, d.x, d.y, d.z, 3, 4);
+    /** 0..1: does a high mountain stand in sight of d, 7 to 11 km away on Newton (on so small a globe a peak of 1.7 km is
+     *  below the horizon after ~15 km); 1 from 600 up, in the land's own units */
+    const mountainNear = (d: Dir): number => {
+      const e = normalize(-d.z, 0, d.x), q = { x: d.y * e.z - d.z * e.y, y: d.z * e.x - d.x * e.z, z: d.x * e.y - d.y * e.x };
+      let top = 0;
+      for (let i = 0; i < 24; i++) {
+        const a = (i * Math.PI) / 12, c = Math.cos(a), s1 = Math.sin(a), r = i % 2 ? 0.11 : 0.17;
+        const x = normalize(d.x + r * (e.x * c + q.x * s1), d.y + r * (e.y * c + q.y * s1), d.z + r * (e.z * c + q.z * s1));
+        top = Math.max(top, terrain(x).h);
+      }
+      return Math.min(1, top / 600);
+    };
     return {
       raw: (d) => {
         const v = terrain(d);
-        return { h: v.h, ok: v.c >= (b.padMin === undefined ? 0.2 : 0.02) && v.h >= (b.padMin ?? 20) + sea && v.mtn <= 60 };
+        const h = v.h * unit;
+        return { h, ok: v.c >= (b.padMin === undefined ? 0.2 : 0.02) && h >= (b.padMin ?? 20) + sea && v.mtn <= 60 };
       },
       // solid lowland on the day side, near the terminator for warm light
-      padScore: (d, h, sun) => -Math.abs(dot(d, sun) - 0.5) * 3 - Math.abs(d.y - 0.25) - Math.abs(h - (b.padTarget ?? 60)) * (b.padTarget === undefined ? 0.005 : 0.05) + (terrain(d).c > 0.3 ? 0.4 : 0),
+      padScore: (d, h, sun) => -Math.abs(dot(d, sun) - 0.5) * 3 - Math.abs(d.y - 0.25) - Math.abs(h - (b.padTarget ?? 60)) * (b.padTarget === undefined ? 0.005 : 0.05) + (terrain(d).c > 0.3 ? 0.4 : 0) + (b.relief && h < (b.padTarget ?? 60) + 4 ? 2 * mountainNear(d) : 0),
       forest,
       // natural colours by height and steepness: forest and meadows below, alpine meadows over the tree
       // line, rock on steep slopes and high up, snow on the peaks but not on walls too steep to hold it
-      color: (d, h, slope, padDist) => {
+      color: (d, hGross, slope, padDist) => {
         let col: RGB;
-        const hs = h - sea;
+        const h = hGross / unit, hs = h - sea / unit;
         const deg = (Math.acos(clamp(1 - slope, -1, 1)) * 180) / Math.PI;
-        const fine = fbm(n4, d.x * 3, d.y * 3, d.z * 3, 2, 6);
-        const finer = fbm(n4, d.x * 9 + 7, d.y * 9, d.z * 9, 2, 7);
+        // the sea floor needs neither
+        const fine = hs < 0 ? 0 : fbm(n4, d.x * 3, d.y * 3, d.z * 3, 2, 6);
+        const finer = hs < 0 ? 0 : fbm(n4, d.x * 9 + 7, d.y * 9, d.z * 9, 2, 7);
         if (hs < 0) col = lerp3(hex(0x2e6b6e), hex(0xd7c48e), smooth(-140, -4, hs));
         else if (hs < 2.5 + fine * 2) col = hex(0xe3cf96);
         else {
@@ -192,9 +218,8 @@ const erde: Archetype = {
           col = lerp3(col, hex(0x9aa66a), smooth(105, 140, h + fine * 15) * (1 - f));
         }
         if (hs >= 0) {
-          const rockCol = lerp3(hex(0x6f685f), hex(0x948b7c), smooth(-0.3, 0.4, fbm(n3, d.x, d.y, d.z, 2, 22)));
           const rock = Math.max(smooth(30, 40, deg), smooth(150, 185, h + fine * 15) * smooth(8, 20, deg));
-          col = lerp3(col, rockCol, rock);
+          if (rock > 0) col = lerp3(col, lerp3(hex(0x6f685f), hex(0x948b7c), smooth(-0.3, 0.4, fbm(n3, d.x, d.y, d.z, 2, 22))), rock);
           const snowLine = P.snow + fine * 18;
           const snowAmt = smooth(snowLine, snowLine + 12, h) * (1 - smooth(42, 52, deg));
           col = lerp3(col, hex(0xf2f6fa), Math.max(snowAmt, smooth(0.9, 0.93, Math.abs(d.y) + fine * 0.02)));

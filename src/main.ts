@@ -22,7 +22,7 @@ import { coast } from './orbit/warp';
 import { burnLeft, plan, type ManeuverNode, type Plan } from './orbit/maneuver';
 import { bodyTarget, craftTarget, stationTarget, type Target } from './orbit/target';
 import { airDensity } from './physics/gravity';
-import { airTemperature, machOf, seaDensity, SOUND_GROUND, soundSpeed } from './physics/sound';
+import { airTemperature, machOf, noFire, seaDensity, SOUND_GROUND, soundSpeed } from './physics/sound';
 import { groundRadius, seaRadius, surfaceRadius } from './physics/ground';
 import { carry, northOf, surfaceVel, toBody, toFixed, turning } from './physics/spin';
 import { FIRST_CREW, FIRST_PILOT, kindOf, loadStore, makeSave, parseSave, restoreShip, restoreWalker, writeStore, type SaveGame, type SavedCrew } from './save';
@@ -160,7 +160,7 @@ function buildPlace(body: Body, k: number, needles = true, source: ChunkSource |
     updates.push(x.update);
   };
   // the cloud deck (13.12, Frage 37): only where the heavy gas condenses
-  if (p.atmosphere?.deck) {
+  if (p.atmosphere?.deck || p.atmosphere?.deckLow) {
     const deck = cloudDeck(p);
     deck.group.visible = cloudsOn();
     cloudDecks.push(deck.group);
@@ -169,12 +169,12 @@ function buildPlace(body: Body, k: number, needles = true, source: ChunkSource |
   if (p.archetype) {
     const props = ARCHETYPES[p.archetype].props;
     if (props.trees) {
-      forest = trees(p, k);
+      forest = trees(p, p.land ?? k);
       group.add(forest);
     }
     if (props.iceNeedles && needles) group.add(iceNeedles(p, k));
     const [count, color, spread] = props.rocks;
-    group.add(rocks(p, count, color, spread * k));
+    group.add(rocks(p, count, color, spread * (p.land ?? k)));
     if (p.padRadius > 0) {
       add(base(p));
       if (p.runway) group.add(runway(p));
@@ -1638,7 +1638,7 @@ async function start() {
       ? surfaceVel(p, s.pos, s.vel, viewVel).dot(viewFwd.set(0, 0, 1).applyQuaternion(s.rot)) : 0;
     return {
       nacelle: s.nacelle, level: engineLevel(s), gear: s.gearDown || s.mode === 'landed', rcs: rcsView, turn: turnView, flaps: s.flaps,
-      air: s.airShare, mach: machOf(p, alt, s.vel.length()), noFire: p.atmosphere?.gas === 'xenon', speed, steer,
+      air: s.airShare, mach: machOf(p, alt, s.vel.length()), noFire: noFire(p), speed, steer,
     };
   };
   /** what happens to a ship nobody flies (or the one the astronaut left) */
@@ -2003,6 +2003,7 @@ async function start() {
   const remoteVoices: { gain: number; muffle: number; pan: number }[] = [];
   const camRight = new Vector3(), remoteDir = new Vector3(), windTmp = new Vector3(), windNose = new Vector3(), airTmp = new Vector3(), airTmp2 = new Vector3();
   /** the speed through the air, m/s: over the turning ground, minus the wind (ShipState.airVel is vs the world frame) */
+  const camVel = new Vector3();
   const airSpeedOf = (p: Body['def'], s: ShipState) => surfaceVel(p, s.pos, s.vel, airTmp).sub(airTmp2.copy(s.vel).sub(s.airVel)).length();
   const targetInfo: TargetInfo = { name: '', rel: new Vector3(), dist: 0, closing: 0, side: 0, relVel: new Vector3(), approach: '' };
   const navVel = new Vector3();
@@ -2323,10 +2324,12 @@ async function start() {
     if (astro) foot.update(camera, astro, planet, obstacles);
     else chase.update(camera, ship, planet, dt, input.looking, obstacles);
     camPos.copy(helio).add(camera.position);
+    // over the ground, as fast as it goes by on the screen (with the time warp)
+    const groundSpeed = astro ? 0 : surfaceVel(planet, ship.pos, ship.vel, camVel).length() * WARP[warp] * phys;
     for (const pl of places) {
       pl.group.position.copy(pl.body.position);
       if (pl.body.def.spin) pl.group.quaternion.copy(pl.body.def.spin.q);
-      pl.terrain.update(toBody(pl.body.def, up.copy(camPos).sub(pl.body.position), up), pl.body === curBody ? 4 : 0.7);
+      pl.terrain.update(toBody(pl.body.def, up.copy(camPos).sub(pl.body.position), up), pl.body === curBody ? 4 : 0.7, pl.body === curBody ? groundSpeed : 0);
       pl.rim?.setFade(1);
       pl.rim?.setSun(up.copy(pl.body.position).negate().normalize());
       pl.update(time);
@@ -2340,7 +2343,7 @@ async function start() {
     sky.set(up, sunDir, air, day);
     if (atm) curPlace()?.rim?.setFade(smooth(atm.top * 0.23, atm.top, seaAlt));
     // from higher up the trees only flicker as single pixels
-    if (home.forest) home.forest.visible = curBody === home.body && seaAlt < 1800 * k;
+    if (home.forest) home.forest.visible = curBody === home.body && seaAlt < 1800 * (home.body.def.land ?? k);
     sky.mesh.position.copy(camera.position);
     starField.position.copy(camera.position);
     const thick = Math.max(air, 0.01), size = planet.radius / 2600;

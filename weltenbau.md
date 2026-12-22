@@ -28,7 +28,7 @@ Neu geschrieben am 11. Dezember 2026, nach den Spielentscheidungen und den Prüf
 2. **Spielentscheidungen vor Physik** (11. Dezember 2026). Größe, Tageslänge, Kosten der Raumfahrt und Feuer sind Fragen an das Spiel. Sie werden zuerst entschieden; die Physik rechnet darauf, statt sie still festzulegen.
 3. **Eine Zahl, ein Ort.** Tragende Werte stehen im Weltblatt (`src/world/sheet2.ts`, Tests `sheet2.test.ts`); die Weltkarte nennt Stand, Abhängigkeit und Quelle. Hier wird verwiesen, nicht wiederholt.
 4. **Gerechnet wird, was der Spieler sieht oder misst** (seit 19. Dezember 2026, [ROADMAP, Regeln](ROADMAP.md#regeln); ersetzt die Regel der Enge): und nur, wenn das Ergebnis eine solche Zahl um mehr als ~10 % verschiebt. Was die Physik nicht festlegt, wird gesetzt oder ein Rätsel im Spiel ([Rätselbank](ROADMAP.md#raetselbank)).
-5. **Prüfstandard.** Stufe A (Quelle, Skript, Weltblatt-Test) brauchen nur die Zahlen, die der Spieler misst ([ROADMAP 5](ROADMAP.md#messbar)); alles andere darf auf Stufe B oder C stehen ([Weltkarte 1.2](weltkarte.md)). Blinde Zweitprüfung nur bei echtem Widerspruch.
+5. **Prüfstandard.** Stufe A (Quelle, Skript, Weltblatt-Test) brauchen nur die Zahlen, die der Spieler misst ([ROADMAP 6](ROADMAP.md#messbar)); alles andere darf auf Stufe B oder C stehen ([Weltkarte 1.2](weltkarte.md)). Blinde Zweitprüfung nur bei echtem Widerspruch.
 6. **Dehnungen statt Flicken** (11. Dezember 2026). Wo die echte Physik das Spiel nicht trägt, darf sie gedehnt werden – aber **benannt, an genau einer Stelle, mit ihren Folgen**, und in [Abschnitt 2](#dehnungen) gelistet. Eine Dehnung, die man der Welt ansieht, heißt **Anomalie**. Eine Kette von Hilfsannahmen, die eine enge Stelle verdeckt, ist schlechter als eine ehrliche Dehnung. Dehnungen bleiben selten.
 7. **Keine Menschen.** Das Universum kennt nur seine eigenen Wesen. Anforderungen kommen aus ihrer Biologie, nicht aus unserer.
 
@@ -39,13 +39,13 @@ Neu geschrieben am 11. Dezember 2026, nach den Spielentscheidungen und den Prüf
 |---|---|---|
 | Spielrahmen | kleine, selbst gebaute Raketen kommen weit: **3–4 km/s** reichen für Bahn, Monde und Nachbarplaneten, spät (größere gebaute Raketen) **4–5 km/s** für Glutstein, die Riesen samt Mond und die fernen Ziele; der **Ballon bleibt der Anfangsweg** (vom Boden kostet die Bahn allein 2,2–3,3, das lässt kaum Rest für die Reise). **Der Rahmen gilt für den Hinweg**; der Rückweg ist eine eigene Bauaufgabe (19. Dezember 2026) | G0 |
 | Schwerkraft, Licht | **G = 100× real**, echtes c | F1, F3 |
-| Grünhafen | **R 63,5 km** (vorerst), g 9,81, Erddichte, Bahn 0,79 km/s, Flucht 1,12 km/s | F2 |
+| Grünhafen | **R 63,71 km**, g 9,807, Erddichte, Bahn 0,79 km/s, Flucht 1,12 km/s | F2 |
 | Stern | **anomaler Leuchtkörper** von wenigen Erdmassen, sonnenartiges Licht, ohne Korona (wie die Sonne in KSP); Grünhafen läuft mit 7 km/s, **Jahr 25 d** | F4, F6 |
 | Drehung | **eigene Drehung, Tag 4–6 h** | P2 |
 | Zeit | echte Zeit, mit **Zeitraffer** | Z1 |
 | Luft | **~10 bar, 99 % Xenon, 1 % O₂**, CO₂ 0,1–1 % | F9, L0 |
 | Feuer | **keines an offener Luft** | T1 |
-| Klima | Mittel 305–320 K, kaum Tag–Nacht-Unterschied | L5 |
+| Klima | 312 K am Meer (Setzung im Fenster 305–320 K), kaum Tag–Nacht-Unterschied | L5 |
 | Meer | **flach**: Becken auf 30–70 % der Fläche, ~180–400 m tief; es hält den Tag | M1 |
 | Inneres | Merkur-artig: großer Metallkern mit Platinmetallen, dünne Gesteinsschale, U+Th-reich | P0, P1 |
 | Alter | Planet ~1 Mrd a, alte Kruste ~800 Mio a; **dichte Luft mindestens 0,5 Mrd a alt, höchstens so alt wie der Planet** (entschieden 19. Dezember 2026); getragen von einem **Vorrat an Oxidationskraft** im Gestein (Karbonat und Wasser, als Redox-Bilanz gezählt; das Material ist trockener als CI-Chondrite; Zahl wird gerechnet, Frage 84) und Lava ≲ 3 kg/s. Ein später Anstieg des Sauerstoffs (niedrig bis vor ~300 Mio a) ist erlaubt, aber nicht mehr nötig; ein fallender kleiner Mond kann ihn angestoßen haben | F8, A1 |
@@ -94,13 +94,13 @@ Alle Setzungen, auf denen die Luft und das System stehen, an einer Stelle (Welte
 <a id="system"></a>
 ## 5. Das System
 
-**Ein normal gebautes System** um den Leuchtkörper (ausgelegt 11. Dezember 2026, blind geprüft, Weltkarte 5.21): Die Planeten liegen weit auseinander und bekommen verschieden viel Licht, von heiß bis eisig – **ihre Vielfalt kommt aus der Temperatur**, dazu aus Stoff, Größe und Geschichte. Weil die ganze Galaxis reich an Xenon ist, kann jeder Felsplanet von Grünhafens Größe Xenonluft haben; was daraus wird, entscheidet der Abstand.
+**Ein normal gebautes System** um den Leuchtkörper (ausgelegt 11. Dezember 2026, blind geprüft, Weltkarte 5.21): Die Planeten liegen weit auseinander und bekommen verschieden viel Licht, von heiß bis eisig – **ihre Vielfalt kommt aus der Temperatur**, dazu aus Stoff, Größe und Geschichte. Das Material, aus dem dieses System entstand, ist reich an Xenon (F10); darum kann hier jeder Felsplanet von Grünhafens Größe Xenonluft haben; was daraus wird, entscheidet der Abstand.
 
 | Abstand (in a₀ = Grünhafens Bahnradius, 2,41 Mio km) | Körper | Kniff |
 |---|---|---|
 | 0,4 | **Glutstein**, klein, luftlos, dem Leuchtkörper gebunden | Seen aus Zinn, Gallium und Indium am Sonnenpunkt (800–1 000 K); Blei verdampft dort und liegt als Bleifrost auf der Nachtseite |
 | 0,7 | **heiße Schwester** (Probe) | Grünhafen ohne Meer: das Wasser verdampft und entweicht in 0,25–8 Mio a, übrig bleibt eine trockene Wüste (~350–450 K); ohne Meer treibt die Luft die Drehung auf einen Tag von ~0,5–2 h. Bei ihrer Wärme verliert sie ihr Xenon: Sie trägt einen **sichtbaren Xenon-Schweif**, einen Lockruf am Himmel (entschieden 19. Dezember 2026, Frage 88; nicht gerechnet) |
-| 1 | **Grünhafen** mit zwei Monden | ein kleiner Mond innerhalb der Synchronbahn (590–780 km), der fällt – in 0,04–60 Mio a bis zur Roche-Grenze, also jung oder winzig (**offen**); ein größerer bei ~3 000–4 600 km (stabil bis ~4 600–5 800 km) |
+| 1 | **Grünhafen** mit drei Monden | **Kiesel** (500 km) innerhalb der Synchronbahn: Er fällt langsam und ist darum jung; **Schönheit** (3 400 km); **Krümel** (5 200 km, rückläufig) |
 | 1,9 | **kalte Schwester** | ~205–255 K: Xenon regnet an Pol und Nachtseite, Seen aus flüssigem Xenon, Wassereis schwimmt darauf; die kalten Stellen halten den Druck bei ~3–5 bar (das gilt bei 187–200 K; Frage 76). Sie ist **trocken** (Setzung, 19. Dezember 2026, Frage 88): eine kalte Wüste wie ein Mars, aber größer und mit dichter Xenonluft. Schon ~80 m Wasser bänden ihr Xenon als Hydrat; warum sie trotz des nativen Materials trocken ist, ist offen |
 | 2,6 | **Gürtel**, dicht | |
 | 4,4 (Probeeinstellung) | **erster Riese**, kalter Mini-Neptun, 1,77·10²² kg | ein Eismond mit Ozean und Geysiren |
@@ -128,7 +128,7 @@ Die alten Körper (Glutstein, Dünenkamm, Frostkern, Salzlauf, Ringfels, Kiesel)
 
 **Luft.** ~10 bar, 99 % Xenon, 1 % O₂ (10 kPa), wenig CO₂ (L0). Xenon ist ein Edelgas: schwer (58 kg/m³ am Boden), träge, im Infraroten durchsichtig. Der Schall läuft ~170 m/s, die Skalenhöhe ist ~1,9 km, die Troposphäre nur ~2–2,5 km dick (L2). Gelände einige hundert Meter hoch ist schon zehn Grad kälter; an der Tropopause können **Xenonwolken** stehen (L3, noch zu rechnen). O₂ und CO₂ sind keine Vorräte, sondern **Flüsse**: Jedes Molekül bleibt nur ~10⁵ a, dann ist es ins All entwichen; Leben und Provinz liefern laufend nach (L9).
 
-**Berge.** Über ~0,3–0,5 km (Hydratgrenze) werden Regen und Schnee zu Xenon-Hydrat: Hochland trägt Hydratgletscher, die sich unten wieder auflösen und wie Eis fließen, ~300 m dick (Setzung, 19. Dezember 2026); höher als ~2 km (feucht ~2,1–2,7 km) kondensiert Xenon aus der Luft – **flüssig**, denn dort ist es noch 176–186 K, über dem Tripelpunkt von 161 K: Gipfel stehen in Xenonnebel und tragen Xenontau (sofern die Luft dort so kalt wird; das hängt an der Tropopause, noch nicht gerechnet). Damit die Luft bei 10 bar bleibt, liegt nur ein kleiner Teil der Kugel (~3 %) über der Grenze (Frage 85).
+**Berge.** Über ~0,3–0,5 km (Hydratgrenze) werden Regen und Schnee zu Xenon-Hydrat: Hochland trägt Hydratgletscher, die sich unten wieder auflösen und wie Eis fließen, ~300 m dick (Setzung, 19. Dezember 2026). Xenon selbst kondensiert an den Gipfeln **nicht**: Ab ~220 K wird es nach oben nicht mehr kälter (Tropopause, gesetzt am 22. Dezember 2026), und dafür ist die Luft dort zu dünn. Damit die Luft bei 10 bar bleibt, liegt nur ein kleiner Teil der Kugel (~3 %) über der Grenze (Frage 85).
 
 **Klima.** Warm: im Mittel 305–320 K (L5). Die dichte Luft verteilt die Wärme in Stunden, Tag und Nacht unterscheiden sich nur um 2–5 K. **Kälter darf es nicht werden:** Unter ~290 K an der Meeresoberfläche bildet sich **Xenon-Hydrat**, ein Eis aus Wasser und Xenon, das schwerer als Wasser ist, absinkt und die Luft aus dem Himmel zieht (L8, gemessen). Hochland über ~0,3–0,5 km liegt schon unter der Hydratgrenze und kann zur Senke werden (Hydratgletscher); die ganze Luft passt in 140–320 m Hydrat über dem Land (30–70 % der Fläche). Wie hoch Berge sein dürfen, ist darum offen (Frage 85).
 

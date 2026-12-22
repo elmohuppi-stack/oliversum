@@ -6,7 +6,9 @@
 // Bei jeder Version laufen lassen: ein Rückschritt fällt dann sofort auf.
 //
 //   npm run messung                 (oder: node scripts/messung.mjs [--size kopernikus] [--query "&terrain=main"] [--touch] [--laeufe 3])
-//   npm run messung -- --size welt2 (Grünhafen mit R 63,5 km; Datei <version>-welt2.json; der Tiefflug fliegt auf jeder Größe 250 m/s)
+//   npm run messung -- --size welt2 (Grünhafen mit R 63,71 km; Datei <version>-welt2.json; der Tiefflug fliegt auf jeder Größe 250 m/s)
+//
+// Ohne installiertes Chrome: CHROME=/usr/bin/brave-browser npm run messung (Pfad zu einem Chromium-Browser).
 //
 // Beim Messen keine anderen Fenster offen lassen, vor allem keine zweite Spielseite.
 //
@@ -40,7 +42,7 @@ console.log('Baue …');
 await build({ logLevel: 'error' });
 const server = await preview({ logLevel: 'error', preview: { port: 0 } });
 const url = server.resolvedUrls.local[0] + `?autostart${extra}`;
-const browser = await chromium.launch({ channel: 'chrome', headless: false, args: ['--window-size=1470,920', '--disable-gpu-vsync', '--disable-frame-rate-limit'] });
+const browser = await chromium.launch({ ...(process.env.CHROME ? { executablePath: process.env.CHROME } : { channel: 'chrome' }), headless: false, args: ['--window-size=1470,920', '--disable-gpu-vsync', '--disable-frame-rate-limit'] });
 const result = { version, touch, commit: commit + (dirty ? '+' : ''), date: new Date().toISOString(), machine: `${cpus()[0]?.model ?? '?'} · ${cpus().length} Kerne · ${platform()}`, size, query: extra };
 try {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 810 }, ...(touch ? { hasTouch: true, isMobile: true } : {}) });

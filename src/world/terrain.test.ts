@@ -1,7 +1,7 @@
 import { Vector3, type Mesh } from 'three';
 import { describe, expect, it } from 'vitest';
 import { gruenhafen } from '../systems/standard';
-import { Terrain } from './terrain';
+import { coarserAt, Terrain } from './terrain';
 
 // heavy (thousands of heights per chunk): generous time when the whole suite runs on a busy machine
 describe('terrain level of detail', { timeout: 90000 }, () => {
@@ -66,6 +66,19 @@ describe('terrain level of detail', { timeout: 90000 }, () => {
     const { popPx } = t.stats(1080 / 2 / Math.tan(Math.PI / 6));
     expect(popPx).toBeGreaterThan(0);
     expect(popPx).toBeLessThan(12);
+  });
+});
+
+describe('fast flight', () => {
+  it('in fast flight the finest levels are left out, with bands against switching to and fro', () => {
+    expect(coarserAt(50, 0)).toBe(0);
+    expect(coarserAt(110, 0)).toBe(0);
+    expect(coarserAt(110, 1)).toBe(1);
+    expect(coarserAt(150, 0)).toBe(1);
+    expect(coarserAt(220, 1)).toBe(1);
+    expect(coarserAt(220, 2)).toBe(2);
+    expect(coarserAt(300, 0)).toBe(2);
+    expect(coarserAt(0, 2)).toBe(0);
   });
 });
 

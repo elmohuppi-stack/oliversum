@@ -5,6 +5,7 @@ import type { SystemData } from '../systems/data';
 import { bakeRes, type BakeLayer } from './bake';
 import type { BakeJob } from './bake.worker';
 import type { CacheJob, CacheReply } from './farCache.worker';
+import { groundWanted } from './terrainPool';
 
 /** GLSL: the far look's colour map holds sRGB values; this turns them linear */
 export const SRGB_TO_LINEAR = `vec3 srgbToLinear(vec3 c) { return mix(c / 12.92, pow((c + 0.055) / 1.055, vec3(2.4)), step(0.04045, c)); }`;
@@ -41,8 +42,16 @@ function pool(): void {
   });
 }
 
+let lastStart = -1e9, retry = 0;
 function pump() {
+  // while the ground under the ship is being built the bakers leave it the cores; one goes on every two seconds, so
+  // that a long low flight does not stop the far looks for good
   while (idle.length && waiting.length) {
+    if (groundWanted() && !(idle.length === workers!.length && performance.now() - lastStart > 2000)) {
+      retry ||= setTimeout(() => { retry = 0; pump(); }, 300) as unknown as number;
+      return;
+    }
+    lastStart = performance.now();
     const w = idle.pop()!, { job, done } = waiting.shift()!;
     pending.set(job.id, done);
     w.postMessage(job);

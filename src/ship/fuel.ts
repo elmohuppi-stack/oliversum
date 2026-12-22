@@ -24,6 +24,13 @@ export const deltaV = (spec: ShipSpec, fuel: number) => spec.isp * G0 * Math.log
  */
 export const airThrust = (air: number) => Math.max(0, Math.min(1, air));
 
+/**
+ * How much of its push an electric propeller keeps at a Mach number: all of it up to 0.6, none at the speed of sound
+ * (Newton, 22.12.2026). In air without oxygen the engines turn on electricity, which costs no fuel; without this
+ * limit they would also push past the sound for nothing.
+ */
+export const propellerShare = (mach: number) => { const x = Math.max(0, Math.min(1, (1 - mach) / 0.4)); return x * x * (3 - 2 * x); };
+
 export interface Burn {
   /** fuel used, kg */
   used: number;
@@ -35,16 +42,18 @@ export interface Burn {
 
 /**
  * Fuel for dt seconds of thrust. engine and rcs are the accelerations (m/s²) asked of the engines and of
- * the manoeuvring thrusters; air is the share of the hover force the air carries.
+ * the manoeuvring thrusters; air is the share of the hover force the air carries. electric: in air without oxygen
+ * nothing burns, propellers push instead: their share needs no fuel and works on with an empty tank.
  */
-export function burn(spec: ShipSpec, fuel: number, engine: number, rcs: number, air: number, dt: number): Burn {
+export function burn(spec: ShipSpec, fuel: number, engine: number, rcs: number, air: number, dt: number, electric = false): Burn {
   const m = massOf(spec, fuel);
   const fEngine = engine * m;
   const fAir = Math.min(fEngine, air * spec.hoverAccel * fullMass(spec));
   const fRocket = fEngine - fAir + rcs * m;
-  const rate = fAir / (spec.ispAir * G0) + fRocket / (spec.isp * G0);
+  const rate = (electric ? 0 : fAir / (spec.ispAir * G0)) + fRocket / (spec.isp * G0);
   const want = rate * dt;
   const airShare = fEngine > 1e-9 ? fAir / fEngine : 0;
   if (want <= fuel || want === 0) return { used: want, given: 1, airShare };
-  return { used: Math.max(0, fuel), given: Math.max(0, fuel) / want, airShare };
+  const left = Math.max(0, fuel) / want;
+  return { used: Math.max(0, fuel), given: electric ? (fAir + left * fRocket) / (fAir + fRocket) : left, airShare };
 }

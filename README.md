@@ -4,9 +4,9 @@ Ein kleines Sonnensystem zum Erkunden, in 3D im Browser (Vite, TypeScript, Three
 
 ## Stand
 
-- **Code: Version 0.6.71**, noch im **alten Maßstab** (G = 1000×, Grünhafen in der Standardgröße „Kopernikus“, 1 bar Schwerluft). Gebaut sind unter anderem der Falke (VTOL-Raumflugzeug), Karte mit Manöverknoten, Flughilfen, Treibstoff, Astronaut zu Fuß, mehrere Planeten und Monde mit Gelände, Tag und Nacht, Wind, Klang, Spielstände, Touch-Steuerung und erste Testversionen von Auto, Ballon und Frühflugzeug.
-- **Welt: am 11. Dezember 2026 neu entschieden.** Maßstab 1:100 (G = 100×, Grünhafen R 63,5 km), ein anomaler Leuchtkörper als Stern, 10 bar Xenonluft, kein Feuer an offener Luft, Tag 4–6 h. Die Zahlen stehen in [weltkarte.md](weltkarte.md), die Erzählung in [weltenbau.md](weltenbau.md).
-- **Als Nächstes** steht in der [Roadmap](ROADMAP.md) (19. Dezember 2026): Die Welt ist als Welt 1.0 eingefroren; jetzt folgen Scheiben, die jeweils spielbar enden: Aufräumen und Welt 1 einfrieren (0), Grünhafen groß mit Leistungsmessung (1), neue Luft (2), Notizbuch (3), System (4), danach langsame Zeit, Hüpfer, Stufe 7.
+- **Code: Version 0.6.90.** Neue Spiele beginnen auf **Newton**, der neuen Welt im Maßstab 1:100 (Zahlen im Weltblatt `src/world/sheet2.ts`). Die alten Größen, darunter „Kopernikus“ (G = 1000×, 1 bar Schwerluft), sind in den Einstellungen weiter wählbar. Gebaut sind unter anderem der Falke (VTOL-Raumflugzeug), Karte mit Manöverknoten, Flughilfen, Treibstoff, Astronaut zu Fuß, mehrere Planeten und Monde mit Gelände, Tag und Nacht, Wind, Klang, Spielstände, Touch-Steuerung und erste Testversionen von Auto, Ballon und Frühflugzeug.
+- **Welt: am 11. Dezember 2026 neu entschieden.** Maßstab 1:100 (G = 100×, Grünhafen R 63,71 km), ein anomaler Leuchtkörper als Stern, 10 bar Xenonluft, kein Feuer an offener Luft, Tag 4–6 h. Die Zahlen stehen in [weltkarte.md](weltkarte.md), die Erzählung in [weltenbau.md](weltenbau.md).
+- **Als Nächstes** steht in der [Roadmap](ROADMAP.md): Newton von Hand fliegen (2), dann mit dem Notizbuch prüfen, ob Messen Spaß macht (3), danach das System (4).
 
 ## Starten, bauen, testen
 
@@ -18,7 +18,7 @@ npm run typecheck    # nur Typprüfung
 npm run build        # Typprüfung und Build nach dist/
 npm run preview      # den Build lokal ansehen
 npm run messung      # Leistungsmessung, Ergebnis nach messungen/<version>.json
-npm run welt-1       # baut den eingefrorenen Stand von Welt 1 (Tag welt-1, 0.6.71) nach ../games/games/oliversum/welt-1/
+npm run welt-1       # baut den eingefrorenen Stand von Welt 1 (0.6.71, Commit f326edf) nach public/welt-1/
 ```
 
 Im Browser auf „Starten“ klicken. Esc öffnet das Menü mit Einstellungen (Eingabe, Grafik, Tasten, Ton) und Spielständen; H zeigt die Tastenhinweise. Wichtigste Tasten: W/S, A/D, Q/E steuern, Shift/Strg steigen und sinken oder Schubstufe, Leertaste Schweben ⇄ Flug, M Karte, T Ziel, R Autopilot, X Kamera, Komma/Punkt Zeitraffer, F5/F9 schnell speichern und laden. `?autostart` an der Adresse startet ohne Menü (für automatische Prüfungen).

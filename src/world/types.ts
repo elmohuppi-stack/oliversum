@@ -71,6 +71,8 @@ export interface Atmosphere {
   jetHeight?: number;
   /** temperature at the ground, K (8.12.2026, plan 13.12); missing: 288 K */
   ground?: number;
+  /** temperature of the tropopause, K: the air cools with height down to this and stays there (Newton: 220 K); missing: 80 K */
+  lid?: number;
   /** sky seen from the ground: zenith, horizon, haze */
   zenith: number;
   horizon: number;
@@ -129,6 +131,8 @@ export interface PlanetDef {
   height(d: Dir): number;
   /** surface colour, linear 0..1 sRGB components */
   color(d: Dir, h: number, slope: number): RGB;
+  /** how much bigger than at Groß the things ON the ground are laid out (forest, rocks around the base); missing: the system's scale */
+  land?: number;
   /** forest density, about -1..1 */
   forest(d: Dir): number;
   /** a star: solid and hot, no ground contact, the ship never lands */
