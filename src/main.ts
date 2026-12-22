@@ -51,6 +51,8 @@ import { fmtTime, MapView, type MapCraft } from './ui/map';
 import { SITE_AT, type CenterApi, type Site } from './ui/center';
 import { Menu } from './ui/menu';
 import { TouchControls } from './ui/touch';
+import { NotebookPanel } from './ui/notebook-panel';
+import { loadNotebook, saveNotebook, write as writeEntry } from './systems/notebook';
 import { Navball } from './ui/navball';
 import { buildAstronaut } from './view/astronaut-model';
 import { CAMERA_NAME, ChaseCamera } from './view/camera';
@@ -624,6 +626,19 @@ async function start() {
     saveSettings(settings);
     showDock();
   };
+  // the notebook (Scheibe 3.1, 22.12.2026): readings of the air where the astronaut or the ship is, kept in the browser
+  const notebook = loadNotebook();
+  const notebookPage = new NotebookPanel();
+  const notebookWrite = () => {
+    const at = astro ? astro.pos : ship.pos;
+    const altitude = at.length() - planet.radius - (planet.seaLevel ?? 0);
+    const e = writeEntry(notebook, planet, altitude, t);
+    if (!e) return hud.toast(`Nichts zu messen: ${planet.name} hat hier keine Luft`, true);
+    if (!saveNotebook(notebook)) hud.toast('Heft: der Browser-Speicher ist voll oder gesperrt', true);
+    hud.toast(`Eingetragen: ${e.temp.toFixed(1)} K, ${(e.press / 1e5).toFixed(2).replace('.', ',')} bar · ${e.altitude} m über dem Meer`);
+    if (notebookPage.open) notebookPage.render(notebook.entries);
+  };
+  const notebookRead = () => notebookPage.toggle(notebook.entries);
   const toggleHints = () => {
     settings.showHints = !settings.showHints;
     saveSettings(settings);
@@ -2088,6 +2103,8 @@ async function start() {
       if (input.took(b.nextCraft)) switchCraft(1);
       if (input.took(b.toggleNavball)) toggleNavball();
       if (input.took(b.toggleHints)) toggleHints();
+      if (input.took(b.notebookWrite)) notebookWrite();
+      if (input.took(b.notebookRead)) notebookRead();
       if (input.took(b.altRef)) hud.toggleAltRef();
       if (input.took(b.autopilot)) {
         if (astro) hud.toast('Zu Fuß kein Autopilot', true);

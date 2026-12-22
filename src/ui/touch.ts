@@ -36,7 +36,7 @@ const LAYOUT: Record<TouchContext, { left: Btn[]; right: Btn[]; sticks: boolean 
 };
 
 /** the bar at the top: always there */
-const TOP: Btn[] = [TAP('Karte', 'map'), TAP('Kamera', 'cameraMode'), TAP('Zeit −', 'warpDown'), TAP('Zeit +', 'warpUp'), TAP('◀', 'prevCraft'), TAP('▶', 'nextCraft')];
+const TOP: Btn[] = [TAP('Karte', 'map'), TAP('Heft +', 'notebookWrite'), TAP('Heft', 'notebookRead'), TAP('Kamera', 'cameraMode'), TAP('Zeit −', 'warpDown'), TAP('Zeit +', 'warpUp'), TAP('◀', 'prevCraft'), TAP('▶', 'nextCraft')];
 
 /** how far the finger goes for full deflection, px */
 const REACH = 55;
