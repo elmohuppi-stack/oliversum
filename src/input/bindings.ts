@@ -1,3 +1,5 @@
+import { tr } from '../i18n';
+
 // Every action the player can bind to a key, grouped for the settings menu.
 
 export type Action =
@@ -123,12 +125,12 @@ export async function loadKeyLayout(): Promise<void> {
 /** short readable name of a key code */
 export function keyName(code: string): string {
   if (!code) return '–';
-  if (NAMES[code]) return NAMES[code];
+  if (NAMES[code]) return tr(NAMES[code]);
   const shown = layout?.get(code);
   if (shown && (code.startsWith('Key') || code.startsWith('Digit'))) return shown.toUpperCase();
   if (code.startsWith('Key')) return code.slice(3);
   if (code.startsWith('Digit')) return code.slice(5);
-  if (code.startsWith('Numpad')) return 'Num ' + code.slice(6);
+  if (code.startsWith('Numpad')) return tr('Num') + ' ' + code.slice(6);
   return code;
 }
 
@@ -146,8 +148,14 @@ export function contextsOf(a: Action): Context[] {
   return SHIP_ONLY.has(a) ? SHIP : ALL;
 }
 
-const LABEL = new Map<Action, string>(GROUPS.flatMap((g) => g.actions.map(([a, l]) => [a, `${g.title}: ${l}`] as [Action, string])));
-export const labelOf = (a: Action): string => LABEL.get(a) ?? a;
+/** the action as the settings and the clash notes name it, in the current language */
+export function labelOf(a: Action): string {
+  for (const g of GROUPS) {
+    const hit = g.actions.find(([x]) => x === a);
+    if (hit) return `${tr(g.title)}: ${tr(hit[1])}`;
+  }
+  return a;
+}
 
 /** for each action, the others on the same key that work at the same time (unbound keys never clash) */
 export function clashes(b: Bindings): Map<Action, Action[]> {

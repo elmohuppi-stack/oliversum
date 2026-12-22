@@ -7,6 +7,7 @@ import {
   Matrix3, Matrix4, Mesh, OrthographicCamera, PlaneGeometry, Quaternion, Scene, ShaderMaterial, Vector3, WebGLRenderer,
 } from 'three';
 import { Gauges } from './gauges';
+import { tr, tf } from '../i18n';
 
 const SIZE = 180;
 
@@ -113,14 +114,14 @@ export class Navball {
       const el = document.createElement('i');
       el.className = `nm ${k}`;
       el.textContent = glyph;
-      el.title = title;
+      el.title = tr(title);
       ball.append(el);
       this.marks.set(k, el);
     }
     for (const [name] of COMPASS) {
       const el = document.createElement('b');
       el.className = 'nc';
-      el.textContent = name;
+      el.textContent = tr(name);
       ball.append(el);
       this.compass.push(el);
     }
@@ -187,7 +188,7 @@ export class Navball {
     this.fwd.set(0, 0, 1).applyQuaternion(n.rot);
     const hdg = (Math.atan2(this.fwd.dot(this.east), this.fwd.dot(this.north)) * 180) / Math.PI;
     const pitch = (Math.asin(Math.max(-1, Math.min(1, this.fwd.dot(this.up)))) * 180) / Math.PI;
-    this.head.textContent = `Kurs ${String(Math.round((hdg + 360) % 360)).padStart(3, '0')}° · Neigung ${pitch >= 0 ? '+' : ''}${Math.round(pitch)}°`;
+    this.head.textContent = tf('Kurs {hdg}° · Neigung {pitch}°', { hdg: String(Math.round((hdg + 360) % 360)).padStart(3, '0'), pitch: `${pitch >= 0 ? '+' : ''}${Math.round(pitch)}` });
     this.speed.textContent = `${n.label} · ${speed.toFixed(1)} m/s`;
     this.root.classList.toggle('tgtMode', n.targetMode);
     this.gauges.update(n.vUp, n.thrust, n.acc);

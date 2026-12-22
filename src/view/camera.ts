@@ -14,6 +14,7 @@ import { toBody, turning } from '../physics/spin';
 import { basisQuat, type Obstacle, type ShipState } from '../ship/flight';
 import { clamp } from '../world/noise';
 import type { PlanetDef } from '../world/types';
+import { tr } from '../i18n';
 
 const X = new Vector3(1, 0, 0), Y = new Vector3(0, 1, 0);
 const up = new Vector3(), tq = new Quaternion(), q2 = new Quaternion(), off = new Vector3(), world = new Vector3(), shipUp = new Vector3();
@@ -21,7 +22,8 @@ const DEFAULT_PITCH = 0.28;
 
 export type CameraMode = 'fixed' | 'chase' | 'normal' | 'drift';
 export const CAMERA_MODES: CameraMode[] = ['fixed', 'chase', 'normal', 'drift'];
-export const CAMERA_NAME: Record<CameraMode, string> = { fixed: 'festgebunden', chase: 'mitgeführt', normal: 'Normalkamera', drift: 'Freikamera' };
+/** the camera mode's name, in the current language */
+export const CAMERA_NAME = (m: CameraMode): string => tr({ fixed: 'festgebunden', chase: 'mitgeführt', normal: 'Normalkamera', drift: 'Freikamera' }[m]);
 
 export class ChaseCamera {
   distance = 26;

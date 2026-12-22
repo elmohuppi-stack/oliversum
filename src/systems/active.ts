@@ -4,6 +4,7 @@ import { cloneSystem, type SystemData } from './data';
 import { ARCHETYPES } from './archetypes';
 import { SIZE_SCALE, STANDARD, standardData, type PlanetSize } from './standard';
 import { worldKey } from '../world/epoch';
+import { tr } from '../i18n';
 
 const KEY = worldKey('system.v1');
 const LOCKS_KEY = worldKey('locks.v1');
@@ -12,12 +13,12 @@ const LOCKS_KEY = worldKey('locks.v1');
 export function checkSystemData(x: unknown): SystemData {
   const d = x as SystemData;
   const num = (v: unknown) => typeof v === 'number' && Number.isFinite(v);
-  if (!d || typeof d !== 'object' || d.format !== 1 || !d.star || !Array.isArray(d.bodies)) throw new Error('Das ist kein Sternentdeckung-Sternsystem.');
-  if (!num(d.scale) || !num(d.star.radius) || !num(d.star.g)) throw new Error('Dem Sternsystem fehlen Maßstab oder Sternwerte.');
+  if (!d || typeof d !== 'object' || d.format !== 1 || !d.star || !Array.isArray(d.bodies)) throw new Error(tr('Das ist kein Sternentdeckung-Sternsystem.'));
+  if (!num(d.scale) || !num(d.star.radius) || !num(d.star.g)) throw new Error(tr('Dem Sternsystem fehlen Maßstab oder Sternwerte.'));
   for (const b of d.bodies) {
     if (!b || typeof b.id !== 'string' || typeof b.name !== 'string' || !ARCHETYPES[b.type] || !num(b.radius) || !num(b.g)
       || !b.orbit || !num(b.orbit.a) || !num(b.orbit.phase) || typeof b.params !== 'object') {
-      throw new Error('Ein Körper im Sternsystem ist unvollständig.');
+      throw new Error(tr('Ein Körper im Sternsystem ist unvollständig.'));
     }
     // the turning (since 0.6.22) is optional: anything odd means it does not turn
     if (b.day !== undefined && b.day !== 'locked' && !num(b.day)) delete b.day;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { getLang, loadLang, setLang, t } from './i18n';
+import { getLang, loadLang, setLang, tr } from './i18n';
 
 class Mem {
   v = new Map<string, string>();
@@ -13,15 +13,15 @@ describe('Sprache', () => {
     expect(loadLang(store)).toBe('de');
     setLang('en', store);
     expect(getLang()).toBe('en');
-    expect(t('Starten')).toBe('Start');
+    expect(tr('Starten')).toBe('Start');
     expect(loadLang(store)).toBe('en');
     setLang('de', store);
-    expect(t('Starten')).toBe('Starten');
+    expect(tr('Starten')).toBe('Starten');
   });
 
   it('lässt Texte ohne Übersetzung auf Deutsch stehen', () => {
     setLang('en', new Mem());
-    expect(t('Ein Text ohne Eintrag')).toBe('Ein Text ohne Eintrag');
+    expect(tr('Ein Text ohne Eintrag')).toBe('Ein Text ohne Eintrag');
     setLang('de', new Mem());
   });
 

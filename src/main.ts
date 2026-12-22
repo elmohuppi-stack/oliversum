@@ -52,7 +52,7 @@ import { SITE_AT, type CenterApi, type Site } from './ui/center';
 import { Menu } from './ui/menu';
 import { TouchControls } from './ui/touch';
 import { NotebookPanel } from './ui/notebook-panel';
-import { applyPage, loadLang, startLang } from './i18n';
+import { applyPage, getLang, loadLang, startLang, tr, tf } from './i18n';
 import { guess as guessAir, loadNotebook, nextAsk, saveNotebook, verdict as notebookVerdict, write as writeEntry } from './systems/notebook';
 import { Navball } from './ui/navball';
 import { buildAstronaut } from './view/astronaut-model';
@@ -291,7 +291,7 @@ async function start() {
         const res = Math.min(FAR_COARSE, bakeRes(pl.body.def.radius));
         showFar(pl, await bakeBody(system.data, pl.body.def.id, pl.body.def.radius, 'color', res));
       } catch (e) {
-        console.warn('Fernbild grob', pl.body.def.name, e);
+        console.warn(tr('Fernbild grob'), pl.body.def.name, e);
       }
     }
     // fine, the most needed first (asked anew after each body)
@@ -430,7 +430,7 @@ async function start() {
   /** how long the missing stay away: 6 hours of game time */
   const MISSING_FOR = 6 * 3600;
   /** names for astronauts taken on when the base is empty: the first one nobody has */
-  const NAMES = [...FIRST_CREW, 'Alexander', 'Mae', 'Thomas', 'Swetlana', 'Neil', 'Samantha', 'Ulf', 'Peggy', 'Juri II'];
+  const NAMES = [...FIRST_CREW, 'Alexander', 'Mae', 'Thomas', 'Swetlana', 'Neil', 'Samantha', 'Ulf', 'Peggy', tr('Juri II')];
   const freeName = () => {
     const used = new Set([...fleet.flatMap((c) => c.crew.map((m) => m.name)), ...walkers.map((w) => w.name), ...base, ...missing.map((m) => m.name)]);
     return NAMES.find((n) => !used.has(n)) ?? `Astronaut ${used.size + 1}`;
@@ -541,8 +541,8 @@ async function start() {
   let attMode: Att | null = null;
   const attDir = new Vector3(), attTmp = new Vector3();
   const ATT_NAME: Record<Att | 'stab' | 'maneuver', string> = {
-    stab: 'Stabilisieren', prograde: 'Prograde', retrograde: 'Retrograde', normal: 'Normal', antinormal: 'Antinormal',
-    radialIn: 'Radial ein', radialOut: 'Radial aus', target: 'Ziel', antitarget: 'Gegen das Ziel', maneuver: 'Manöver',
+    stab: 'Stabilisieren', prograde: 'Prograde', retrograde: 'Retrograde', normal: tr('Normal'), antinormal: tr('Antinormal'),
+    radialIn: tr('Radial ein'), radialOut: tr('Radial aus'), target: tr('Ziel'), antitarget: tr('Gegen das Ziel'), maneuver: tr('Manöver'),
   };
   /** the direction for an attitude mode (in the body frame), or false when it cannot be worked out now */
   const attitude = (mode: Att, out: Vector3): boolean => {
@@ -571,10 +571,10 @@ async function start() {
     return true;
   };
   const setAttitude = (mode: Att | 'stab' | 'maneuver') => {
-    if (astro) return hud.toast('Zu Fuß: erst einsteigen', true);
-    if (ship.mode === 'landed' || ship.mode === 'hover') return hud.toast('Ausrichten: nur im Flug oder in Ganzkontrolle', true);
-    if (mode === 'maneuver' && !nodes.length) return hud.toast('Manöver: erst in der Karte einen Manöverknoten setzen', true);
-    if ((mode === 'target' || mode === 'antitarget') && !target) return hud.toast('Ziel: erst ein Ziel wählen', true);
+    if (astro) return hud.toast(tr('Zu Fuß: erst einsteigen'), true);
+    if (ship.mode === 'landed' || ship.mode === 'hover') return hud.toast(tr('Ausrichten: nur im Flug oder in Ganzkontrolle'), true);
+    if (mode === 'maneuver' && !nodes.length) return hud.toast(tr('Manöver: erst in der Karte einen Manöverknoten setzen'), true);
+    if ((mode === 'target' || mode === 'antitarget') && !target) return hud.toast(tr('Ziel: erst ein Ziel wählen'), true);
     apStop();
     aligning = mode === 'maneuver';
     attMode = mode === 'stab' || mode === 'maneuver' ? null : mode;
@@ -606,7 +606,7 @@ async function start() {
       naming.given[id] = name;
       saveNaming(naming);
       applyNames();
-      hud.toast(`Dieser Körper heißt jetzt „${name}“`);
+      hud.toast(tf('Dieser Körper heißt jetzt „{name}“', { name }));
       map.refresh();
     },
   });
@@ -636,11 +636,11 @@ async function start() {
     const ground = surfaceRadius(planet, toBody(planet, at.clone().normalize())) - planet.radius - (planet.seaLevel ?? 0);
     const before = notebookVerdict(notebook);
     const e = writeEntry(notebook, planet, altitude, t, ground);
-    if (!e) return hud.toast(`Nichts zu messen: ${planet.name} hat hier keine Luft`, true);
-    if (!saveNotebook(notebook)) hud.toast('Heft: der Browser-Speicher ist voll oder gesperrt', true);
-    hud.toast(`Eingetragen: ${e.temp.toFixed(1)} K, ${(e.press / 1e5).toFixed(2).replace('.', ',')} bar · ${e.altitude} m über dem Meer`);
+    if (!e) return hud.toast(tf('Nichts zu messen: {name} hat hier keine Luft', { name: planet.name }), true);
+    if (!saveNotebook(notebook)) hud.toast(tr('Heft: der Browser-Speicher ist voll oder gesperrt'), true);
+    hud.toast(tf('Eingetragen: {t} K, {p} bar · {h} m über dem Meer', { t: e.temp.toFixed(1), p: (e.press / 1e5).toFixed(2).replace('.', getLang() === 'en' ? '.' : ','), h: e.altitude }));
     const after = notebookVerdict(notebook);
-    if (after !== before) hud.toast(`„Die Berge kühlen die Luft“ ist jetzt ${after}`);
+    if (after !== before) hud.toast(tf('„Die Berge kühlen die Luft“ ist jetzt {after}', { after: tr(after) }));
     if (notebookPage.open) notebookPage.render(notebook);
   };
   const notebookRead = () => notebookPage.toggle(notebook);
@@ -649,10 +649,10 @@ async function start() {
     const ask = nextAsk(notebook);
     if (ask === null) return;
     const g = guessAir(notebook, planet, ask, celsius + 273.15);
-    if (!g) return hud.toast('Nichts zu raten: hier ist keine Luft', true);
+    if (!g) return hud.toast(tr('Nichts zu raten: hier ist keine Luft'), true);
     saveNotebook(notebook);
-    hud.toast(g.ok ? `Vorhersage in der Toleranz (±3 K) · ${ask} m` : `Vorhersage daneben (±3 K) · die Seite bleibt, wie sie ist`, !g.ok);
-    if (notebookVerdict(notebook) === 'verstanden') hud.toast('„Die Berge kühlen die Luft“ ist verstanden');
+    hud.toast(g.ok ? tf('Vorhersage in der Toleranz (±3 K) · {h} m', { h: ask }) : tr('Vorhersage daneben (±3 K) · die Seite bleibt, wie sie ist'), !g.ok);
+    if (notebookVerdict(notebook) === tr('verstanden')) hud.toast(tr('„Die Berge kühlen die Luft“ ist verstanden'));
     notebookPage.render(notebook);
   };
   const toggleHints = () => {
@@ -668,7 +668,7 @@ async function start() {
   btnRcs.addEventListener('click', () => {
     btnRcs.blur();
     ship.rcsOn = !ship.rcsOn;
-    hud.toast(ship.rcsOn ? 'RCS an · Steuerdüsen drehen und schieben, mit Rakete' : 'RCS aus · nur die Klappen drehen, in der Luft und mit Fahrt', !ship.rcsOn);
+    hud.toast(ship.rcsOn ? tr('RCS an · Steuerdüsen drehen und schieben, mit Rakete') : tr('RCS aus · nur die Klappen drehen, in der Luft und mit Fahrt'), !ship.rcsOn);
   });
   // the mission ends where the ship has landed on Grünhafen: recovered like KSP's „Recover vessel“, to the base, wherever
   // it stands. Temporary (plan: a civilisation around the space centre brings vessels back, with a reward and crew risk,
@@ -685,7 +685,7 @@ async function start() {
     }
     missionArmed = performance.now() + 3000;
     btnMission.classList.add('armed');
-    hud.toast('Mission beenden? Nochmal drücken: das Schiff wird geborgen, die Mannschaft kommt zurück in die Basis', true);
+    hud.toast(tr('Mission beenden? Nochmal drücken: das Schiff wird geborgen, die Mannschaft kommt zurück in die Basis'), true);
     setTimeout(() => { if (performance.now() >= missionArmed) btnMission.classList.remove('armed'); }, 3100);
   });
   /** the throttle keys stop at zero once when crossing it; this remembers that a key is still held there */
@@ -714,7 +714,7 @@ async function start() {
     phys = 1;
   };
   const setTarget = (b: Target | null) => {
-    if (b?.id !== target?.id && ap) apStop('Autopilot aus · neues Ziel');
+    if (b?.id !== target?.id && ap) apStop(tr('Autopilot aus · neues Ziel'));
     target = b;
     if (!b) navTarget = false;
     pred = null;
@@ -730,7 +730,7 @@ async function start() {
   const setFrame = (b: Body) => {
     // a hidden body is found by being inside its sphere of influence; from now on it is on the map
     if (system.unseen.delete(b)) {
-      hud.toast(`Unbekannter ${b.def.kind} entdeckt: ${b.def.name} · jetzt auf der Karte`);
+      hud.toast(tf('Unbekannter {kind} entdeckt: {name} · jetzt auf der Karte', { kind: tr(b.def.kind), name: b.def.name }));
       pred = null;
     }
     curBody = b;
@@ -758,7 +758,7 @@ async function start() {
     frameToast(old, next);
   };
   const frameToast = (old: Body, next: Body) =>
-    hud.toast(next === system.sun ? `${old.def.name} verlassen · jetzt zieht die Sonne` : `Im Einflussbereich von ${next.def.name}`);
+    hud.toast(next === system.sun ? tf('{name} verlassen · jetzt zieht die Sonne', { name: old.def.name }) : tf('Im Einflussbereich von {name}', { name: next.def.name }));
 
   window.__oliversum = {
     ship: () => ship,
@@ -919,14 +919,14 @@ async function start() {
   const PENDING = worldKey('pendingLoad');
   const store = loadStore();
   const persist = () => {
-    if (!writeStore(store)) hud.toast('Speichern ging nicht: der Browser-Speicher ist voll oder gesperrt', true);
+    if (!writeStore(store)) hud.toast(tr('Speichern ging nicht: der Browser-Speicher ist voll oder gesperrt'), true);
   };
   const snapshot = (name: string): SaveGame | null =>
     wreck || (cur && cur.s.hull === 0) || !started
       ? null
       : makeSave({
           name, size: loadedSize, system: ownSystem ? system.data : undefined, t, body: curBody.def.id,
-          where: me ? `${curBody.def.name} · ${me.name} zu Fuß` : cur ? `${curBody.def.name} · ${MODE_NAME[ship.mode]}` : 'Weltraumcenter',
+          where: me ? tf('{body} · {name} zu Fuß', { body: curBody.def.name, name: me.name }) : cur ? `${curBody.def.name} · ${MODE_NAME(ship.mode)}` : tr('Weltraumcenter'),
           ship: cur?.s ?? ship, noShip: !cur, target: target?.id ?? null, navTarget, lastFly,
           shipName: cur?.name, crew: cur?.crew ?? [], shipBody: (cur?.frame ?? curBody).def.id,
           others: fleet.filter((c) => c !== cur).map((c) => ({ name: c.name, body: c.frame.def.id, lastFly: c.lastFly, crew: c.crew, ship: c.s })),
@@ -938,7 +938,7 @@ async function start() {
         });
   const autosave = () => {
     if (leaving) return;
-    const g = snapshot('Automatisch');
+    const g = snapshot(tr('Automatisch'));
     if (!g) return;
     store.auto = g;
     persist();
@@ -959,7 +959,7 @@ async function start() {
       persist();
     }
     if (!saveOwnSystem(null)) {
-      hud.toast('Zurück ging nicht: der Browser-Speicher ist gesperrt', true);
+      hud.toast(tr('Zurück ging nicht: der Browser-Speicher ist gesperrt'), true);
       return;
     }
     leaving = true;
@@ -995,7 +995,7 @@ async function start() {
       try {
         sessionStorage.setItem(PENDING, JSON.stringify(g));
       } catch {
-        hud.toast('Laden ging nicht: der Browser-Speicher ist gesperrt', true);
+        hud.toast(tr('Laden ging nicht: der Browser-Speicher ist gesperrt'), true);
         return false;
       }
       location.reload();
@@ -1003,7 +1003,7 @@ async function start() {
     }
     const b = bodyById(g.body);
     if (!b) {
-      hud.toast('Laden ging nicht: unbekannter Himmelskörper im Spielstand', true);
+      hud.toast(tr('Laden ging nicht: unbekannter Himmelskörper im Spielstand'), true);
       return false;
     }
     if (wreck) chase.distance = wreck.distance;
@@ -1084,7 +1084,7 @@ async function start() {
   const menu = new Menu(settings, input, applySettings, resume, {
     store: () => store,
     canSave: () => snapshot('') !== null,
-    suggestName: () => `${curBody.def.name}, ${MODE_NAME[ship.mode]}`,
+    suggestName: () => `${curBody.def.name}, ${MODE_NAME(ship.mode)}`,
     save: (name) => {
       const g = snapshot(name);
       if (!g) return;
@@ -1161,7 +1161,7 @@ async function start() {
     const { craft, there } = launchCraft(site, names, kind);
     take(craft, true);
     resume();
-    hud.toast(`${msg} · neue Runde: ${craft.name} ${SITE_AT[site]} mit ${names.join(', ') || 'niemandem'}${there.length ? ` · geborgen: ${there.join(', ')}` : ''}`, true);
+    hud.toast(`${msg} · neue Runde: ${craft.name} ${tr(SITE_AT[site])} mit ${names.join(', ') || 'niemandem'}${there.length ? ` · geborgen: ${there.join(', ')}` : ''}`, true);
   };
   /** the ship flown or the astronaut is gone (destroyed, rescued, lost): a menu with three ways on, or
    *  straight a new round (settings) */
@@ -1184,8 +1184,8 @@ async function start() {
     menu.showLost({
       title,
       text: msg,
-      nearest: near ? `${near.name} (${'a' in near ? 'zu Fuß' : near.crew.map((m) => m.name).join(', ') || 'ohne Mannschaft'})` : null,
-      retry: kind === 'falke' ? `Neue Runde mit dem Falken${site === 'runway' ? ' auf der Startbahn' : ''}` : `Neue Runde: ${specOf(kind).name} ${SITE_AT[site]}`,
+      nearest: near ? `${near.name} (${'a' in near ? tr('zu Fuß') : near.crew.map((m) => m.name).join(', ') || tr('ohne Mannschaft')})` : null,
+      retry: kind === 'falke' ? (site === 'runway' ? tr('Neue Runde mit dem Falken auf der Startbahn') : tr('Neue Runde mit dem Falken')) : tf('Neue Runde: {kind} {site}', { kind: specOf(kind).name, site: tr(SITE_AT[site]) }),
       onNearest: () => {
         if (!near || !(fleet.includes(near as Craft) || walkers.includes(near as Walker))) return menu.showCenter(true);
         take(near);
@@ -1207,7 +1207,7 @@ async function start() {
    *  brought home to the base, the ship is recovered */
   const callRescue = () => {
     if (wreck) return;
-    if (!me && !piloted()) return hud.toast(`Mission beenden: niemand an Bord${cur ? ` von ${cur.name}` : ''}`, true);
+    if (!me && !piloted()) return hud.toast(cur ? tf('Mission beenden: niemand an Bord von {name}', { name: cur.name }) : tr('Mission beenden: niemand an Bord'), true);
     const x = me ?? cur!;
     lossAt.frame = x.frame;
     lossAt.pos.copy('a' in x ? x.a.pos : x.s.pos);
@@ -1215,9 +1215,9 @@ async function start() {
     const site = 'a' in x ? 'pad' : x.site ?? 'pad';
     const kind = 'a' in x ? 'falke' : x.spec.kind;
     recover(x);
-    afterLoss('Mission beendet', `${names.join(', ')} ${names.length > 1 ? 'sind' : 'ist'} zurück in der Basis${'a' in x ? '' : ` · ${x.name} geborgen`}`, names, site, kind);
+    afterLoss(tr('Mission beendet'), `${names.join(', ')} ${names.length > 1 ? tr('sind') : tr('ist')} ${tr('zurück in der Basis')}${'a' in x ? '' : tf(' · {name} geborgen', { name: x.name })}`, names, site, kind);
   };
-  const CAUSE: Record<string, string> = { water: ' aufs Wasser', lava: ' in die Lava' };
+  const CAUSE: Record<string, string> = { water: tr(' aufs Wasser'), lava: tr(' in die Lava') };
   const onEvent = (e: ShipEvent) => {
     switch (e.type) {
       case 'hit':
@@ -1226,9 +1226,9 @@ async function start() {
         sound.impact(Math.max(e.speed, 6));
         sound.beep('warn');
         hud.toast(
-          e.cause === 'sun' ? `Verbrannt an der Sonne · Hülle ${e.hull}/3`
-            : e.cause === 'lava' && e.speed < 1 ? `Die Lava verbrennt die Hülle · ${e.hull}/3`
-            : `${e.cause === 'water' ? 'Hart aufs Wasser' : e.cause === 'lava' ? 'Hart in die Lava' : 'Zusammenstoß'}, ${e.speed.toFixed(1)} m/s · Hülle ${e.hull}/3`,
+          e.cause === 'sun' ? tf('Verbrannt an der Sonne · Hülle {h}/3', { h: e.hull })
+            : e.cause === 'lava' && e.speed < 1 ? tf('Die Lava verbrennt die Hülle · {h}/3', { h: e.hull })
+            : tf('{what}, {v} m/s · Hülle {h}/3', { what: e.cause === 'water' ? tr('Hart aufs Wasser') : e.cause === 'lava' ? tr('Hart in die Lava') : tr('Zusammenstoß'), v: e.speed.toFixed(1), h: e.hull }),
           true,
         );
         break;
@@ -1243,7 +1243,7 @@ async function start() {
         break;
       case 'empty':
         sound.beep('warn');
-        hud.toast('Tank leer · lande auf Grünhafen, dann „Mission beenden“', true);
+        hud.toast(tr('Tank leer · lande auf Grünhafen, dann „Mission beenden“'), true);
         break;
       case 'destroyed': {
         sound.explosion();
@@ -1263,9 +1263,9 @@ async function start() {
         wreck = {
           distance,
           timer: 1.6,
-          msg: `${cur!.name} ${e.cause === 'sun' ? 'in der Sonne verglüht'
-            : e.cause === 'lava' && e.speed < 1 ? 'in der Lava verbrannt'
-            : `zerstört (${e.speed.toFixed(0)} m/s${CAUSE[e.cause] ?? ''})`}`,
+          msg: `${cur!.name} ${e.cause === 'sun' ? tr('in der Sonne verglüht')
+            : e.cause === 'lava' && e.speed < 1 ? tr('in der Lava verbrannt')
+            : tf('zerstört ({v} m/s{cause})', { v: e.speed.toFixed(0), cause: CAUSE[e.cause] ? tr(CAUSE[e.cause]) : '' })}`,
         };
         wreck.msg += gone;
         break;
@@ -1274,20 +1274,20 @@ async function start() {
         if (e.mode !== 'landed') {
           if (e.mode !== 'full') lastFly = e.mode;
           sound.beep('mode');
-          hud.toast(MODE_NAME[e.mode]);
+          hud.toast(MODE_NAME(e.mode));
         }
         break;
       case 'landed': {
         sound.beep('land');
         const dist = angDist(toBody(planet, ship.pos).normalize(), planet.pad, planet.radius);
         const onPad = dist < planet.padRadius;
-        if (onPad && planet.station) hud.toast(`Gelandet an der Landestation von ${planet.name}${ship.fuel < curSpec().fuelMass ? ' · Tank wird gefüllt' : ''}`);
+        if (onPad && planet.station) hud.toast(ship.fuel < curSpec().fuelMass ? tf('Gelandet an der Landestation von {name} · Tank wird gefüllt', { name: planet.name }) : tf('Gelandet an der Landestation von {name}', { name: planet.name }));
         else if (onPad && ship.hull < HULL_MAX) {
           ship.hull = HULL_MAX;
-          hud.toast('Gelandet am Landeplatz · Hülle repariert');
-        } else if (onPad) hud.toast('Gelandet am Landeplatz');
-        else if (planet.padRadius === 0 && dist < 20) hud.toast(`Gelandet an der Landestelle von ${planet.name}`);
-        else hud.toast(curBody === home.body ? 'Gelandet' : `Gelandet auf ${planet.name}`);
+          hud.toast(tr('Gelandet am Landeplatz · Hülle repariert'));
+        } else if (onPad) hud.toast(tr('Gelandet am Landeplatz'));
+        else if (planet.padRadius === 0 && dist < 20) hud.toast(tf('Gelandet an der Landestelle von {name}', { name: planet.name }));
+        else hud.toast(curBody === home.body ? tr('Gelandet') : tf('Gelandet auf {name}', { name: planet.name }));
         break;
       }
     }
@@ -1299,22 +1299,22 @@ async function start() {
       // the astronaut as a craft of his own: standing still he is at rest like a landed ship (turning with
       // the ground, or with the landed ship he stands on); floating free without the jetpack he coasts
       if (astro.pose === 'stand') {
-        if (!atRest(astro)) return 'Erst ruhig stehen';
+        if (!atRest(astro)) return tr('Erst ruhig stehen');
         const on = astro.standsOn;
-        if (on && !fleet.some((c) => c.s === on && c.s.mode === 'landed')) return 'Auf etwas, das sich bewegt, nur Physik-Zeitraffer';
+        if (on && !fleet.some((c) => c.s === on && c.s.mode === 'landed')) return tr('Auf etwas, das sich bewegt, nur Physik-Zeitraffer');
         return null;
       }
-      if (!floating(astro)) return 'Erst ruhig stehen oder frei schweben';
-      if (astro.thrust.lengthSq() > 0.01) return 'Kein Zeitraffer mit dem Jetpack';
+      if (!floating(astro)) return tr('Erst ruhig stehen oder frei schweben');
+      if (astro.thrust.lengthSq() > 0.01) return tr('Kein Zeitraffer mit dem Jetpack');
     } else {
-      if (ap) return 'Kein Zeitraffer mit Autopilot';
-      if (ship.mode === 'landed') return ship.asleep ? null : 'Erst ganz zur Ruhe kommen';
-      if (ship.mode === 'hover') return 'Kein Zeitraffer im Schweben · erst in den Flug';
-      if (ship.mode === 'flight' && ship.throttle !== 0) return `Kein Zeitraffer mit Schub · ${keyName(settings.bindings.throttleCut)}: Schub auf null`;
+      if (ap) return tr('Kein Zeitraffer mit Autopilot');
+      if (ship.mode === 'landed') return ship.asleep ? null : tr('Erst ganz zur Ruhe kommen');
+      if (ship.mode === 'hover') return tr('Kein Zeitraffer im Schweben · erst in den Flug');
+      if (ship.mode === 'flight' && ship.throttle !== 0) return tf('Kein Zeitraffer mit Schub · {key}: Schub auf null', { key: keyName(settings.bindings.throttleCut) });
     }
     const alt = (astro ?? ship).pos.length() - planet.radius - (planet.seaLevel ?? 0);
-    if (!planet.star && planet.atmosphere && alt < planet.atmosphere.top) return 'Kein Zeitraffer in der Atmosphäre';
-    if (alt < planet.radius * 0.1) return 'Zu nah am Boden für Zeitraffer';
+    if (!planet.star && planet.atmosphere && alt < planet.atmosphere.top) return tr('Kein Zeitraffer in der Atmosphäre');
+    if (alt < planet.radius * 0.1) return tr('Zu nah am Boden für Zeitraffer');
     return null;
   };
   // Two kinds, as in KSP: below 5× the physics runs more steps per frame (with thrust, in the air,
@@ -1323,7 +1323,7 @@ async function start() {
     if (d < 0 && !warp) {
       if (phys > 1) {
         phys--;
-        hud.toast(phys > 1 ? `Zeitraffer ${phys}× · Physik` : 'Zeitraffer aus');
+        hud.toast(phys > 1 ? tf('Zeitraffer {v}× · Physik', { v: phys }) : tr('Zeitraffer aus'));
       }
       return;
     }
@@ -1333,14 +1333,14 @@ async function start() {
         phys++;
         return hud.toast(`Zeitraffer ${phys}× · Physik`);
       }
-      if (why) return hud.toast(`Physik-Zeitraffer höchstens ${PHYS_MAX}× · ${why}`, true);
+      if (why) return hud.toast(tf('Physik-Zeitraffer höchstens {max}× · {why}', { max: PHYS_MAX, why: tr(why) }), true);
       phys = 1;
     } else if (d > 0) {
       const why = noWarp();
       if (why) return hud.toast(why, true);
     }
     const next = clamp(warp + d, 0, WARP.length - 1);
-    if (next !== warp) hud.toast(next ? `Zeitraffer ${WARP[next]}×` : 'Zeitraffer aus');
+    if (next !== warp) hud.toast(next ? tf('Zeitraffer {v}×', { v: WARP[next] }) : tr('Zeitraffer aus'));
     warp = next;
   };
   const qSpin = new Quaternion();
@@ -1407,7 +1407,7 @@ async function start() {
         pred = null;
         predTimer = 0;
       }
-      if (res.stop) stopWarp(res.stop === 'atmosphere' ? `Zeitraffer aus · Atmosphäre von ${planet.name}` : `Zeitraffer aus · nah am Boden von ${planet.name}`);
+      if (res.stop) stopWarp(res.stop === 'atmosphere' ? tf('Zeitraffer aus · Atmosphäre von {name}', { name: planet.name }) : tf('Zeitraffer aus · nah am Boden von {name}', { name: planet.name }));
     } else if (ship.mode === 'landed') {
       t += dtw;
       setTime(system, t);
@@ -1428,12 +1428,12 @@ async function start() {
         pred = null;
         predTimer = 0;
       }
-      if (res.stop) stopWarp(res.stop === 'atmosphere' ? `Zeitraffer aus · Atmosphäre von ${planet.name}` : `Zeitraffer aus · nah am Boden von ${planet.name}`);
+      if (res.stop) stopWarp(res.stop === 'atmosphere' ? tf('Zeitraffer aus · Atmosphäre von {name}', { name: planet.name }) : tf('Zeitraffer aus · nah am Boden von {name}', { name: planet.name }));
     }
     // those at rest turn with their body's ground
     for (const c of fleet) if (c.s.mode === 'landed') carry(c.frame.def, c.s, t - t0, [c.s.heading]);
-    if (atApproach && warp && target) stopWarp(`Zeitraffer aus · nächste Annäherung an ${target.name}`);
-    if (atNode && warp) stopWarp('Zeitraffer aus · Manöver in 10 s');
+    if (atApproach && warp && target) stopWarp(tf('Zeitraffer aus · nächste Annäherung an {name}', { name: target.name }));
+    if (atNode && warp) stopWarp(tr('Zeitraffer aus · Manöver in 10 s'));
   };
   /** a body (other than the target) on the straight line from the ship to the target, or null */
   const inTheWay = (tg: Target): Body | null => {
@@ -1478,12 +1478,12 @@ async function start() {
     if ('a' in next) {
       control(next);
       setFrame(next.frame);
-      if (!quiet) hud.toast(`${next.name} · zu Fuß${next.frame === curBody ? '' : ` auf ${next.frame.def.name}`}`);
+      if (!quiet) hud.toast(`${next.name} · ${tr('zu Fuß')}${next.frame === curBody ? '' : tf(' auf {name}', { name: next.frame.def.name })}`);
     } else {
       control(null);
       setCur(next);
       setFrame(next.frame);
-      if (!quiet) hud.toast(`${next.name} · ${piloted() ? next.crew.map((m) => m.name).join(', ') : 'kein Pilot an Bord: steuern geht erst, wenn jemand einsteigt'}`, !piloted());
+      if (!quiet) hud.toast(`${next.name} · ${piloted() ? next.crew.map((m) => m.name).join(', ') : tr('kein Pilot an Bord: steuern geht erst, wenn jemand einsteigt')}`, !piloted());
     }
     places.find((pl) => pl.body === curBody)?.terrain.prebuild(toBody(curBody.def, (astro ?? ship).pos));
     // one cannot aim for oneself
@@ -1494,29 +1494,29 @@ async function start() {
     if (wreck) return;
     const all: (Craft | Walker)[] = [...fleet, ...walkers];
     const at = all.indexOf((me ?? cur)!);
-    if (all.length < 2 && at >= 0) return hud.toast('Nur ein Flugkörper unterwegs', true);
+    if (all.length < 2 && at >= 0) return hud.toast(tr('Nur ein Flugkörper unterwegs'), true);
     if (!all.length) return;
     take(all[(at + dir + all.length) % all.length]);
   };
   const toggleAutopilot = () => {
-    if (!piloted()) return hud.toast('Autopilot: kein Pilot an Bord', true);
-    if (ap) return apStop('Autopilot aus');
-    if (hold) return apStop('Kurs halten aus');
+    if (!piloted()) return hud.toast(tr('Autopilot: kein Pilot an Bord'), true);
+    if (ap) return apStop(tr('Autopilot aus'));
+    if (hold) return apStop(tr('Kurs halten aus'));
     if (!target) {
       const atm = planet.atmosphere;
       const inAir = atm && ship.pos.length() - planet.radius < atm.top;
-      if (!inAir) return hud.toast('Autopilot: erst ein Ziel wählen', true);
-      if (ship.mode === 'landed') return hud.toast('Kurs halten: erst abheben', true);
+      if (!inAir) return hud.toast(tr('Autopilot: erst ein Ziel wählen'), true);
+      if (ship.mode === 'landed') return hud.toast(tr('Kurs halten: erst abheben'), true);
       // through the air: over the turning ground, with the air
       const airVel = surfaceVel(planet, ship.pos, ship.vel);
-      if (airVel.length() < 40) return hud.toast('Kurs halten: erst schneller fliegen (über 40 m/s)', true);
+      if (airVel.length() < 40) return hud.toast(tr('Kurs halten: erst schneller fliegen (über 40 m/s)'), true);
       hold = new CourseHold(ship.pos, airVel, ship.rot);
       ship.throttle = 0;
       input.centerStick();
       input.releaseLatch();
-      return hud.toast(`Kurs halten · ${Math.round(airVel.length())} m/s · Höhe ${Math.round(ship.pos.length() - planet.radius - (planet.seaLevel ?? 0))} m`);
+      return hud.toast(tf('Kurs halten · {v} m/s · Höhe {h} m', { v: Math.round(airVel.length()), h: Math.round(ship.pos.length() - planet.radius - (planet.seaLevel ?? 0)) }));
     }
-    if (ship.mode === 'landed') return hud.toast('Autopilot: erst abheben', true);
+    if (ship.mode === 'landed') return hud.toast(tr('Autopilot: erst abheben'), true);
     // it flies straight through space: not to something on the ground
     if (!target.body && target.resting()) return hud.toast(`Autopilot: ${target.name} ist am Boden · dorthin selbst fliegen`, true);
     const block = inTheWay(target);
@@ -1526,7 +1526,7 @@ async function start() {
     ship.throttle = 0;
     input.centerStick();
     input.releaseLatch();
-    hud.toast(`Autopilot: Kurs auf ${target.name}`);
+    hud.toast(tf('Autopilot: Kurs auf {name}', { name: target.name }));
   };
   // ---------- getting out and in ----------
   /** where the astronaut stands up next to the ship: on the ground beside it, or floating beside it */
@@ -1549,18 +1549,18 @@ async function start() {
       a.jet = jet;
       return a;
     }
-    return 'Aussteigen: ringsum nur Wasser';
+    return tr('Aussteigen: ringsum nur Wasser');
   };
   const getOut = () => {
     const b = settings.bindings;
     if (wreck) return;
     const seaAlt = ship.pos.length() - planet.radius - (planet.seaLevel ?? 0);
     if (ship.mode !== 'landed') {
-      if (!planet.star && airDensity(planet, seaAlt) > 0) return hud.toast('Aussteigen: nur gelandet oder im All (ohne Luft)', true);
+      if (!planet.star && airDensity(planet, seaAlt) > 0) return hud.toast(tr('Aussteigen: nur gelandet oder im All (ohne Luft)'), true);
       if (ship.mode === 'hover') return hud.toast(`Aussteigen: nicht im Schweben · erst landen oder ${keyName(b.toggleFlight)} Flug`, true);
     }
     const m = cur?.crew[0];
-    if (!cur || !m) return hud.toast('Aussteigen: niemand an Bord', true);
+    if (!cur || !m) return hud.toast(tr('Aussteigen: niemand an Bord'), true);
     const a = besideShip(m.jet);
     if (typeof a === 'string') return hud.toast(a, true);
     cur.crew.shift();
@@ -1571,7 +1571,7 @@ async function start() {
     attMode = null;
     input.releaseLatch();
     sound.beep('mode');
-    hud.toast(`${m.name} ausgestiegen · ${keyName(b.board)} am Schiff steigt wieder ein`);
+    hud.toast(tf('{name} ausgestiegen · {key} am Schiff steigt wieder ein', { name: m.name, key: keyName(b.board) }));
   };
   /** the ship nearest to the astronaut (in his frame) and how far it is */
   const nearestCraft = (): { c: Craft | null; d: number } => {
@@ -1590,9 +1590,9 @@ async function start() {
   const getIn = () => {
     if (!astro) return;
     const near = nearestCraft();
-    if (!near.c) return hud.toast('Einsteigen: kein Schiff in der Nähe', true);
-    if (near.d > ASTRONAUT.reach) return hud.toast(`Einsteigen: näher ans Schiff (${near.d.toFixed(0)} m)`, true);
-    if (near.c.crew.length >= near.c.spec.seats) return hud.toast(`Einsteigen: ${near.c.name} ist voll (${near.c.spec.seats} ${near.c.spec.seats === 1 ? 'Platz' : 'Plätze'})`, true);
+    if (!near.c) return hud.toast(tr('Einsteigen: kein Schiff in der Nähe'), true);
+    if (near.d > ASTRONAUT.reach) return hud.toast(tf('Einsteigen: näher ans Schiff ({d} m)', { d: near.d.toFixed(0) }), true);
+    if (near.c.crew.length >= near.c.spec.seats) return hud.toast(tf('Einsteigen: {name} ist voll ({n} {seats})', { name: near.c.name, n: near.c.spec.seats, seats: near.c.spec.seats === 1 ? tr('Platz') : tr('Plätze') }), true);
     // into that one: it becomes the ship flown
     const into = near.c;
     setCur(into);
@@ -1607,7 +1607,7 @@ async function start() {
     const full = w.a.jet >= ASTRONAUT.jetDv - 0.5;
     aboard(w, into);
     sound.beep('mode');
-    hud.toast(`${w.name} in ${into.name} eingestiegen · ${full ? 'Jetpack aufgefüllt' : 'Tank leer, Jetpack nicht voll'}`);
+    hud.toast(tf('{w} in {into} eingestiegen · {state}', { w: w.name, into: into.name, state: full ? tr('Jetpack aufgefüllt') : tr('Tank leer, Jetpack nicht voll') }));
   };
   const onFoot = (e: FootEvent) => {
     if (!astro) return;
@@ -1620,17 +1620,17 @@ async function start() {
         break;
       case 'empty':
         sound.beep('warn');
-        hud.toast('Jetpack leer · im Schiff wird er aufgefüllt', true);
+        hud.toast(tr('Jetpack leer · im Schiff wird er aufgefüllt'), true);
         break;
       case 'lost': {
         const w = me!;
-        const why = e.cause === 'sun' ? 'Zu nah an der Sonne' : e.cause === 'lava' ? 'In die Lava gestiegen' : 'Ins Wasser gefallen';
+        const why = e.cause === 'sun' ? tr('Zu nah an der Sonne') : e.cause === 'lava' ? tr('In die Lava gestiegen') : tr('Ins Wasser gefallen');
         if (!cur) {
           // no ship to go back to: home to the base
           lossAt.frame = w.frame;
           lossAt.pos.copy(w.a.pos);
           recover(w);
-          afterLoss('Verloren', `${w.name}: ${why} · zurück in der Basis`, [w.name], 'pad');
+          afterLoss(tr('Verloren'), tf('{name}: {why} · zurück in der Basis', { name: w.name, why: tr(why) }), [w.name], 'pad');
           return;
         }
         const back = cur.frame === curBody ? besideShip(w.a.jet) : 'far';
@@ -1639,7 +1639,7 @@ async function start() {
           setFrame(cur.frame);
         } else w.a = astro = back;
         sound.beep('warn');
-        hud.toast(e.cause === 'sun' ? 'Zu nah an der Sonne · zurück am Schiff' : e.cause === 'lava' ? 'In die Lava gestiegen · zurück am Schiff' : 'Ins Wasser gefallen · zurück am Schiff', true);
+        hud.toast(e.cause === 'sun' ? tr('Zu nah an der Sonne · zurück am Schiff') : e.cause === 'lava' ? tr('In die Lava gestiegen · zurück am Schiff') : tr('Ins Wasser gefallen · zurück am Schiff'), true);
         break;
       }
     }
@@ -1683,7 +1683,7 @@ async function start() {
     const alt = c.s.pos.length() - c.frame.def.radius - (c.frame.def.seaLevel ?? 0);
     const hear = remoteAt(d, soundSpeed(c.frame.def, alt));
     if (e.type === 'bump') sound.impact(e.speed, hear.delay, hear.gain);
-    if (e.type === 'hit' && d < 2000) hud.toast(`${c.name} beschädigt · Hülle ${e.hull}/3`, true);
+    if (e.type === 'hit' && d < 2000) hud.toast(tf('{name} beschädigt · Hülle {h}/3', { name: c.name, h: e.hull }), true);
     if (e.type !== 'destroyed') return;
     if (hear.gain > 0.01) {
       sound.explosion(hear.delay, hear.gain);
@@ -1692,7 +1692,7 @@ async function start() {
       boomPos.copy(c.s.pos);
       boom.start(c.s.pos.clone().normalize(), c.s.vel, c.frame.def.gm / (r * r));
     }
-    hud.toast(`${c.name} zerstört${lost(c)}`, true);
+    hud.toast(`${tf('{name} zerstört', { name: c.name })}${lost(c)}`, true);
     scene.remove(c.view.group);
     fleet.splice(fleet.indexOf(c), 1);
     // the ship last flown (he is outside): he has none now
@@ -1733,9 +1733,9 @@ async function start() {
       for (const e of stepAstronaut(w.a, noIn, w.frame.def, DT, { infiniteFuel: !settings.limitedFuel, solids })) {
         if (e.type !== 'lost') continue;
         // fished out: back aboard the ship last flown, or at the base without one
-        const back = cur ? `an Bord von ${cur.name}` : 'in der Basis';
+        const back = cur ? tf('an Bord von {name}', { name: cur.name }) : tr('in der Basis');
         aboard(w);
-        hud.toast(`${w.name} ${e.cause === 'sun' ? 'kam der Sonne zu nah' : e.cause === 'lava' ? 'stieg in die Lava' : 'fiel ins Wasser'} · zurück ${back}`, true);
+        hud.toast(tf('{name} {what} · zurück {back}', { name: w.name, what: e.cause === 'sun' ? tr('kam der Sonne zu nah') : e.cause === 'lava' ? tr('stieg in die Lava') : tr('fiel ins Wasser'), back }), true);
       }
       if (!walkers.includes(w)) continue;
       const nx = switchFrame(system, w.frame, w.a.pos, w.a.vel);
@@ -1779,7 +1779,7 @@ async function start() {
     const name = `Falke ${fleet.length + 1}`;
     // empty: someone has to get over and in
     fleet.push({ s, frame: curBody, view: v, spec: FALKE, lastFly: 'hover', name, crew: [] });
-    return `${name} (leer) steht 25 m links von dir${grounded ? '' : ' und fliegt mit deinem Tempo'} · aussteigen, hinüber, ${keyName(settings.bindings.board)} steigt ein`;
+    return tf('{name} (leer) steht 25 m links von dir{tail} · aussteigen, hinüber, {key} steigt ein', { name, tail: grounded ? '' : tr(' und fliegt mit deinem Tempo'), key: keyName(settings.bindings.board) });
   };
 
   /** a new Falke (or another vehicle) at the start of the runway at home, looking along it */
@@ -1871,12 +1871,12 @@ async function start() {
   };
   const whereIs = (x: Craft | Walker) => {
     const b = x.frame.def.name;
-    if (x.frame === system.sun) return 'auf der Bahn um die Sonne';
-    if ('a' in x) return x.a.pose === 'stand' ? `steht auf ${b}` : x.a.pose === 'air' ? `fliegt bei ${b}` : `bei ${b}`;
-    return x.s.mode === 'landed' ? `gelandet auf ${b}` : `fliegt bei ${b}`;
+    if (x.frame === system.sun) return tr('auf der Bahn um die Sonne');
+    if ('a' in x) return x.a.pose === 'stand' ? tf('steht auf {b}', { b }) : x.a.pose === 'air' ? tf('fliegt bei {b}', { b }) : tf('bei {b}', { b });
+    return x.s.mode === 'landed' ? tf('gelandet auf {b}', { b }) : tf('fliegt bei {b}', { b });
   };
   const center: CenterApi = {
-    busy: () => (wreck ? 'Gerade wird ein zerstörtes Schiff geborgen · erst danach geht es hier weiter' : null),
+    busy: () => (wreck ? tr('Gerade wird ein zerstörtes Schiff geborgen · erst danach geht es hier weiter') : null),
     crafts: () => [...fleet, ...walkers].map((x) => {
       const isShip = !('a' in x);
       return {
@@ -1886,7 +1886,7 @@ async function start() {
         crew: isShip ? (x as Craft).crew.map((m) => m.name) : [],
         where: whereIs(x),
         controlled: x === me || (!me && x === cur),
-        recover: recoverable(x) ? null : x.frame === home.body ? (isShip ? 'erst landen' : 'erst stehen') : 'nur auf Grünhafen',
+        recover: recoverable(x) ? null : x.frame === home.body ? (isShip ? tr('erst landen') : tr('erst stehen')) : tr('nur auf Grünhafen'),
       };
     }),
     base: () => [...base],
@@ -1909,7 +1909,7 @@ async function start() {
       const { craft, there } = launchCraft(site, crew, kind);
       take(craft, true);
       resume();
-      hud.toast(`${craft.name} ${SITE_AT[site]} · ${crew.join(', ') || 'ohne Mannschaft'}${there.length ? ` · geborgen: ${there.join(', ')}` : ''}`);
+      hud.toast(`${craft.name} ${tr(SITE_AT[site])} · ${crew.join(', ') || tr('ohne Mannschaft')}${there.length ? ` · geborgen: ${there.join(', ')}` : ''}`);
     },
     go: (id) => {
       if (wreck) return;
@@ -1929,7 +1929,7 @@ async function start() {
 
   const footHint = () => {
     const b = settings.bindings, n = (a: Action) => keyName(b[a]);
-    return `${n('aFwd')}${n('aLeft')}${n('aBack')}${n('aRight')} gehen · ${n('aJump')} springen · ${n('aUp')}/${n('aDown')} Jetpack · ${n('aTurnLeft')}/${n('aTurnRight')} drehen · ${mouseMode() ? 'Maus' : 'Ziehen'} schauen · ${n('board')} einsteigen (bis ${ASTRONAUT.reach} m am Schiff) · ${n('cameraMode')} 1./3. Person · ${n('map')} Karte`;
+    return `${n('aFwd')}${n('aLeft')}${n('aBack')}${n('aRight')} ${tr('gehen')} · ${n('aJump')} ${tr('springen')} · ${n('aUp')}/${n('aDown')} ${tr('Jetpack')} · ${n('aTurnLeft')}/${n('aTurnRight')} ${tr('drehen')} · ${mouseMode() ? tr('Maus') : tr('Ziehen')} ${tr('schauen')} · ${n('board')} ${tf('einsteigen (bis {r} m am Schiff)', { r: ASTRONAUT.reach })} · ${n('cameraMode')} ${tr('1./3. Person')} · ${n('map')} ${tr('Karte')}`;
   };
 
   /** T in flight: the planet nearest to the middle of the view becomes the target */
@@ -1946,17 +1946,17 @@ async function start() {
         bestScore = score;
       }
     }
-    if (!best) return hud.toast('Kein Planet in der Bildmitte');
+    if (!best) return hud.toast(tr('Kein Planet in der Bildmitte'));
     if (best && best === target?.body) {
       setTarget(null);
-      hud.toast('Ziel aufgehoben');
+      hud.toast(tr('Ziel aufgehoben'));
     } else {
       setTarget(bodyTarget(best));
-      hud.toast(`Ziel: ${best.def.name}`);
+      hud.toast(tf('Ziel: {name}', { name: best.def.name }));
     }
   };
 
-  $('menuVersion').textContent = `Version ${VERSION_LONG}`;
+  $('menuVersion').textContent = tf('Version {v}', { v: VERSION_LONG });
   // draw everything once while loading, hidden and out of view too: shaders are compiled and the graphics
   // driver sets up its states now, not the first time something shows up in flight (a stall of 0.2 s)
   const warm: [Object3D, boolean, boolean][] = [];
@@ -1980,7 +1980,7 @@ async function start() {
     try {
       started = true;
       loadedPending = applySave(parseSave(pending));
-      if (loadedPending) hud.toast('Spielstand geladen · Weiter drücken');
+      if (loadedPending) hud.toast(tr('Spielstand geladen · Weiter drücken'));
     } catch {
       started = autostart;
     }
@@ -1989,7 +1989,7 @@ async function start() {
     running = false;
     menu.show('pause');
   } else if (!autostart) menu.show('start');
-  if (ownFailed) hud.toast('Das eigene Sternsystem ließ sich nicht bauen · zurück zum Standard-System', true);
+  if (ownFailed) hud.toast(tr('Das eigene Sternsystem ließ sich nicht bauen · zurück zum Standard-System'), true);
 
   // ---------- developer panel ----------
   const dev = new DevPanel({
@@ -1998,7 +1998,7 @@ async function start() {
       // the standard system itself is not an own system (else it would miss whatever the standard gains later)
       if (!d || isStandard(d)) return backToStandard();
       if (!saveOwnSystem(d)) {
-        hud.toast('Anwenden ging nicht: der Browser-Speicher ist gesperrt', true);
+        hud.toast(tr('Anwenden ging nicht: der Browser-Speicher ist gesperrt'), true);
         return;
       }
       location.reload();
@@ -2070,7 +2070,7 @@ async function start() {
       acc = 0;
       wreck.timer -= dt;
       if (quick) {
-        if (applySave(quick)) hud.toast('Schnellspeicher geladen');
+        if (applySave(quick)) hud.toast(tr('Schnellspeicher geladen'));
       } else if (wreck.timer <= 0) endWreck();
     } else if (running) {
       // the namer mode: coming inside a body's sphere of influence makes it known (checked a few times a second)
@@ -2089,7 +2089,7 @@ async function start() {
           }
           if (news) {
             saveNaming(naming);
-            hud.toast(`${news.def.kind ?? 'Ein Körper'} in Reichweite · in der Karte „Name“ geben`, true);
+            hud.toast(tf('{kind} in Reichweite · in der Karte „Name“ geben', { kind: news.def.kind ? tr(news.def.kind) : tr('Ein Körper') }), true);
             map.refresh();
           }
         }
@@ -2126,46 +2126,46 @@ async function start() {
       if (input.took(b.notebookRead)) notebookRead();
       if (input.took(b.altRef)) hud.toggleAltRef();
       if (input.took(b.autopilot)) {
-        if (astro) hud.toast('Zu Fuß kein Autopilot', true);
+        if (astro) hud.toast(tr('Zu Fuß kein Autopilot'), true);
         else toggleAutopilot();
       }
       if (input.took(b.alignNode)) {
-        if (astro) hud.toast('Zu Fuß: erst einsteigen', true);
+        if (astro) hud.toast(tr('Zu Fuß: erst einsteigen'), true);
         else if (aligning) {
           aligning = false;
           attMode = null;
-          hud.toast('Ausrichten aus');
-        } else if (!nodes.length) hud.toast('Ausrichten: erst in der Karte einen Manöverknoten setzen (Klick auf die Bahn, dann „Manöverknoten erstellen“)', true);
-        else if (ship.mode === 'landed' || ship.mode === 'hover') hud.toast('Ausrichten: nur im Flug oder in Ganzkontrolle', true);
+          hud.toast(tr('Ausrichten aus'));
+        } else if (!nodes.length) hud.toast(tr('Ausrichten: erst in der Karte einen Manöverknoten setzen (Klick auf die Bahn, dann „Manöverknoten erstellen“)'), true);
+        else if (ship.mode === 'landed' || ship.mode === 'hover') hud.toast(tr('Ausrichten: nur im Flug oder in Ganzkontrolle'), true);
         else {
           apStop();
           attMode = null;
           aligning = true;
-          hud.toast('Ausrichten aufs Manöver · Schub gibst du selbst');
+          hud.toast(tr('Ausrichten aufs Manöver · Schub gibst du selbst'));
         }
       }
       if (input.took(b.navRef)) {
-        if (!target) hud.toast('Navball: erst ein Ziel wählen');
+        if (!target) hud.toast(tr('Navball: erst ein Ziel wählen'));
         else {
           navTarget = !navTarget;
-          hud.toast(navTarget ? `Navball relativ zu ${target.name}` : `Navball: Bahn um ${curBody.def.name}`);
+          hud.toast(navTarget ? tf('Navball relativ zu {name}', { name: target.name }) : tf('Navball: Bahn um {name}', { name: curBody.def.name }));
         }
       }
-      if (input.took(b.matchTarget) && !target) hud.toast('Abgleich: erst ein Ziel wählen');
+      if (input.took(b.matchTarget) && !target) hud.toast(tr('Abgleich: erst ein Ziel wählen'));
       if (input.took(b.warpUp)) changeWarp(1);
       if (input.took(b.warpDown)) changeWarp(-1);
       if (input.took(b.quickSave)) {
-        const g = snapshot('Schnellspeicher');
+        const g = snapshot(tr('Schnellspeicher'));
         if (g) {
           store.quick = g;
           persist();
-          hud.toast(`Schnell gespeichert · ${keyName(b.quickLoad)} lädt`);
+          hud.toast(tf('Schnell gespeichert · {key} lädt', { key: keyName(b.quickLoad) }));
         }
       }
       if (input.took(b.quickLoad)) {
         if (store.quick) {
-          if (applySave(store.quick)) hud.toast('Schnellspeicher geladen');
-        } else hud.toast(`Noch nichts schnell gespeichert (${keyName(b.quickSave)})`);
+          if (applySave(store.quick)) hud.toast(tr('Schnellspeicher geladen'));
+        } else hud.toast(tf('Noch nichts schnell gespeichert ({key})', { key: keyName(b.quickSave) }));
       }
       returnMissing();
       autoTimer -= dt;
@@ -2177,10 +2177,10 @@ async function start() {
       if (input.took(b.cameraMode)) {
         if (astro) {
           settings.footView = foot.toggle();
-          hud.toast(`Ansicht: ${FOOT_VIEW_NAME[settings.footView]}`);
+          hud.toast(tf('Ansicht: {name}', { name: tr(FOOT_VIEW_NAME[settings.footView]) }));
         } else {
           settings.cameraMode = chase.cycle();
-          hud.toast(`Kamera: ${CAMERA_NAME[settings.cameraMode]}`);
+          hud.toast(tf('Kamera: {name}', { name: CAMERA_NAME(settings.cameraMode) }));
         }
         saveSettings(settings);
       }
@@ -2201,11 +2201,11 @@ async function start() {
       if (warp && astro) {
         // walking, a jump or the jetpack ends the time warp; turning is fine
         readFoot(jump);
-        if (footIn.move.lengthSq() > 0 || jump) stopWarp(astro.pose === 'stand' ? 'Zeitraffer aus · zu Fuß unterwegs' : 'Zeitraffer aus · Jetpack');
+        if (footIn.move.lengthSq() > 0 || jump) stopWarp(astro.pose === 'stand' ? tr('Zeitraffer aus · zu Fuß unterwegs') : tr('Zeitraffer aus · Jetpack'));
       } else if (warp) {
         // any thrust ends the time warp (turning is fine)
         readControls(ship.mode, (c) => input.isDown(c), b, stick, settings.invertStick, controls, settings.invertStickX, touchMode() ? touch : null);
-        if (pilotInput() || request || (ship.mode === 'flight' && ship.throttle !== 0)) stopWarp('Zeitraffer aus · Schub');
+        if (pilotInput() || request || (ship.mode === 'flight' && ship.throttle !== 0)) stopWarp(tr('Zeitraffer aus · Schub'));
       }
       if (warp) {
         warpStep(dt);
@@ -2249,18 +2249,18 @@ async function start() {
           if (controls.turn.lengthSq() > 0 || !nodes.length || ship.mode === 'hover' || ship.mode === 'landed') {
             aligning = false;
             attMode = null;
-            hud.toast('Ausrichten aus');
+            hud.toast(tr('Ausrichten aus'));
           } else if (nodeLeft.lengthSq() > 1e-4) controls.aim = nodeDir;
         }
         if (attMode) {
           if (controls.turn.lengthSq() > 0 || ship.mode === 'hover' || ship.mode === 'landed' || !(attMode === 'target' || attMode === 'antitarget' ? target : true)) {
             attMode = null;
             refreshAtt();
-            hud.toast('Automatik aus');
+            hud.toast(tr('Automatik aus'));
           } else if (attitude(attMode, attDir)) controls.aim = attDir;
         }
         if ((ap || hold) && (pilotInput() || controls.turn.lengthSq() > 0 || controls.request))
-          apStop(`${ap ? 'Autopilot' : 'Kurs halten'} aus · Steuerung übernommen`);
+          apStop(tf('{what} aus · Steuerung übernommen', { what: ap ? tr('Autopilot') : tr('Kurs halten') }));
         if (hold) {
           // the heading turns with the ground, the speed is the one through the air
           if (planet.spin && turning(planet, ship.pos)) hold.heading.applyAxisAngle(planet.spin.axis, planet.spin.rate * DT);
@@ -2274,7 +2274,7 @@ async function start() {
         }
         // while burning it looks ahead; gliding it does not (that is the point)
         const block = ap && target && ap.phase === 'burn' ? inTheWay(target) : null;
-        if (block) apStop(`Autopilot aus · ${block.def.name} ist im Weg`);
+        if (block) apStop(tf('Autopilot aus · {name} ist im Weg', { name: block.def.name }));
         if (ap && target) {
           apView.rel.copy(target.position).sub(curBody.position).sub(ship.pos);
           apView.relVel.copy(ship.vel).add(curBody.velocity).sub(target.velocity);
@@ -2284,7 +2284,7 @@ async function start() {
             const los = apView.rel.clone().normalize();
             const side = apView.relVel.clone().addScaledVector(los, -apView.relVel.dot(los)).length();
             apStop();
-            hud.toast(`Angekommen bei ${target.name} · seitlich ${side.toFixed(1)} m/s · ${keyName(b.matchTarget)} gleicht ab`);
+            hud.toast(tf('Angekommen bei {name} · seitlich {s} m/s · {key} gleicht ab', { name: target.name, s: side.toFixed(1), key: keyName(b.matchTarget) }));
           } else if (ship.mode !== 'flight') controls.request = 'flight';
         }
         obstacles[0].center.copy(curBody.position).negate();
@@ -2426,12 +2426,12 @@ async function start() {
       targetInfo.relVel.copy(relV);
       const a = pred?.approach;
       // the closest point is now when the ship moves away
-      targetInfo.approach = a ? `${fmtDist(Math.max(0, a.dist - target.radius))} ${a.t - t < 1 ? 'jetzt · entfernt sich' : `in ${fmtTime(a.t - t)}`}` : '';
+      targetInfo.approach = a ? `${fmtDist(Math.max(0, a.dist - target.radius))} ${a.t - t < 1 ? tr('jetzt · entfernt sich') : tf('in {t}', { t: fmtTime(a.t - t) })}` : '';
       tInfo = targetInfo;
     }
     const hint = map.open
-      ? `Ziehen drehen · Rad zoomen · ${keyName(b.mapNext)} nächster Körper · ${keyName(b.target)} oder Klick auf Namen: Ziel · ${keyName(b.warpDown)} ${keyName(b.warpUp)} Zeit · ${keyName(b.map)} zurück`
-      : ap || hold ? `${ap ? 'Autopilot' : 'Kurs halten'} · ${keyName(b.autopilot)} aus · jede Steuerung übernimmt · ${keyName(b.map)} Karte`
+      ? tf('Ziehen drehen · Rad zoomen · {next} nächster Körper · {target} oder Klick auf Namen: Ziel · {down} {up} Zeit · {map} zurück', { next: keyName(b.mapNext), target: keyName(b.target), down: keyName(b.warpDown), up: keyName(b.warpUp), map: keyName(b.map) })
+      : ap || hold ? tf('{what} · {key} aus · jede Steuerung übernimmt · {map} Karte', { what: ap ? tr('Autopilot') : tr('Kurs halten'), key: keyName(b.autopilot), map: keyName(b.map) })
       : astro ? footHint()
       : hintFor(ship.mode, b, stick !== null, keyName, curSpec().kind);
     // navball and velocity markers: relative to the current body, or to the target when switched to it
@@ -2452,18 +2452,18 @@ async function start() {
         const dvl = left.length(), burnT = dvl / (Math.max(1e-3, curSpec().mainAccel) * lightness(curSpec(), ship.fuel)), start = nx.t - burnT / 2 - t;
         nodeMark = dvl > 0.05 ? nodeDir.copy(left).normalize() : null;
         nodeMsg = start > 0
-          ? `Manöver: Zündung in ${fmtTime(start)} · Δv ${dvl.toFixed(1)} m/s · ${burnT.toFixed(1)} s`
-          : `Manöver: jetzt brennen · noch ${dvl.toFixed(1)} m/s`;
-        nodeMsg += nx.t > t ? ` · Knoten in ${fmtTime(nx.t - t)}` : '';
+          ? tf('Manöver: Zündung in {t} · Δv {dv} m/s · {b} s', { t: fmtTime(start), dv: dvl.toFixed(1), b: burnT.toFixed(1) })
+          : tf('Manöver: jetzt brennen · noch {dv} m/s', { dv: dvl.toFixed(1) });
+        nodeMsg += nx.t > t ? tf(' · Knoten in {t}', { t: fmtTime(nx.t - t) }) : '';
         // done: hardly anything left, around the node's time (a node with no burn set is just a marker)
         if (nx.dv.length() > 0.1 && dvl < 0.15 && t > nx.t - burnT - 30) {
           nodes.shift();
           aligning = false;
           attMode = null;
           predTimer = 0;
-          hud.toast(`Manöver ausgeführt${nodes.length ? ` · nächstes in ${fmtTime(nodes[0].t - t)}` : ''}`);
+          hud.toast(`${tr('Manöver ausgeführt')}${nodes.length ? tf(' · nächstes in {t}', { t: fmtTime(nodes[0].t - t) }) : ''}`);
         }
-      } else nodeMsg = `Manöver bei ${nx.body.def.name} in ${fmtTime(nx.t - t)}`;
+      } else nodeMsg = tf('Manöver bei {name} in {t}', { name: nx.body.def.name, t: fmtTime(nx.t - t) });
     }
     // felt acceleration (a G-meter): Δv/Δt minus gravity. Not across a change of frame or craft, and 0 in the
     // time warp on rails, where nothing pushes. Standing on the ground it shows the gravity.
@@ -2492,7 +2492,7 @@ async function start() {
       vel: navVel,
       toTarget: tInfo ? tInfo.rel : null,
       targetMode: navToTarget,
-      label: navToTarget ? `Ziel ${target!.name}` : `${navGround ? 'Boden' : 'Bahn'} ${curBody.def.name}`,
+      label: navToTarget ? tf('Ziel {name}', { name: target!.name }) : `${navGround ? tr('Boden') : tr('Bahn')} ${curBody.def.name}`,
       north: northOf(planet, northV),
     });
     const stall = ship.stalled && air > 0.05 && ship.mode === 'flight' && !ship.touching && surfaceVel(planet, ship.pos, ship.vel, overGround).length() > 15;
@@ -2503,32 +2503,32 @@ async function start() {
     if (!astro && windSpeed > 0.5) {
       const fwd = windNose.set(0, 0, 1).applyQuaternion(ship.rot);
       const head = -windTmp.dot(fwd), side = windTmp.clone().addScaledVector(fwd, -windTmp.dot(fwd)).length();
-      windText = `Wind ${windSpeed.toFixed(0)} m/s · ${head >= 0 ? 'Gegenwind' : 'Rückenwind'} ${Math.abs(head).toFixed(0)} · seitlich ${side.toFixed(0)}`;
+      windText = tf('Wind {v} m/s · {dir} {h} · seitlich {s}', { v: windSpeed.toFixed(0), dir: head >= 0 ? tr('Gegenwind') : tr('Rückenwind'), h: Math.abs(head).toFixed(0), s: side.toFixed(0) });
     }
     const rhoKg = planet.atmosphere?.p0 ? seaDensity(planet) * airDensity(planet, ship.pos.length() - planet.radius - (planet.seaLevel ?? 0)) : 0;
     const qPa = 0.5 * rhoKg * airSpeedOf(planet, ship) ** 2;
-    const airText = !astro && rhoKg > 0.05 ? `Luft ${rhoKg < 10 ? rhoKg.toFixed(1) : rhoKg.toFixed(0)} kg/m³${qPa > 200 ? ` · Staudruck ${(qPa / 1000).toFixed(1)} kPa` : ''}` : '';
+    const airText = !astro && rhoKg > 0.05 ? `${tr('Luft')} ${rhoKg < 10 ? rhoKg.toFixed(1) : rhoKg.toFixed(0)} kg/m³${qPa > 200 ? tf(' · Staudruck {p} kPa', { p: (qPa / 1000).toFixed(1) }) : ''}` : '';
     // the temperature of the air the ship is in (9.12.2026, plan 13.12)
     const shipAlt = ship.pos.length() - planet.radius - (planet.seaLevel ?? 0);
     const airT = planet.atmosphere && shipAlt <= planet.atmosphere.top ? airTemperature(planet, Math.max(0, shipAlt), (Math.asin(Math.max(-1, Math.min(1, ship.pos.clone().normalize().y))) * 180) / Math.PI) : null;
     const shipDist = astro ? nearestCraft().d : 0;
     hud.setStatus([
-      astro && shipDist === Infinity ? 'Kein Schiff in der Nähe' : astro ? `Schiff ${shipDist < 10000 ? `${shipDist.toFixed(0)} m` : `${(shipDist / 1000).toFixed(1)} km`}${shipDist <= ASTRONAUT.reach ? ` · ${keyName(b.board)} einsteigen` : ''}` : '',
-      ap && target ? `Autopilot → ${target.name} · ${PHASE[ap.phase]}` : '',
-      hold ? 'Kurs halten' : '',
-      warp ? `Zeitraffer ${WARP[warp]}×` : phys > 1 ? `Zeitraffer ${phys}× · Physik` : '',
-      stall ? 'Strömungsabriss' : '',
+      astro && shipDist === Infinity ? tr('Kein Schiff in der Nähe') : astro ? `${tr('Schiff')} ${shipDist < 10000 ? `${shipDist.toFixed(0)} m` : `${(shipDist / 1000).toFixed(1)} km`}${shipDist <= ASTRONAUT.reach ? tf(' · {key} einsteigen', { key: keyName(b.board) }) : ''}` : '',
+      ap && target ? tf('Autopilot → {name} · {phase}', { name: target.name, phase: tr(PHASE[ap.phase]) }) : '',
+      hold ? tr('Kurs halten') : '',
+      warp ? tf('Zeitraffer {v}×', { v: WARP[warp] }) : phys > 1 ? tf('Zeitraffer {v}× · Physik', { v: phys }) : '',
+      stall ? tr('Strömungsabriss') : '',
       windText,
       airText,
       !astro && airT !== null ? `${(airT - 273.15).toFixed(0)} °C` : '',
-      aligning ? 'Ausrichten aufs Manöver' : '',
+      aligning ? tr('Ausrichten aufs Manöver') : '',
       nodeMsg,
     ].filter(Boolean).join(' · '));
     let footHud: FootHud | null = null;
     if (astro) {
       footHud = {
-        mode: astro.pose === 'down' ? 'Liegt' : astro.pose === 'rise' ? 'Steht auf' : astro.onGround ? 'Zu Fuß'
-          : astro.thrust.lengthSq() > 0.01 ? 'Jetpack' : floating(astro) ? 'Schwebt' : 'In der Luft',
+        mode: astro.pose === 'down' ? tr('Liegt') : astro.pose === 'rise' ? tr('Steht auf') : astro.onGround ? tr('Zu Fuß')
+          : astro.thrust.lengthSq() > 0.01 ? tr('Jetpack') : floating(astro) ? tr('Schwebt') : tr('In der Luft'),
         pos: astro.pos, vel: astro.vel, altitude: astro.altitude, onGround: astro.onGround,
         thrust: astro.thrust.length() / ASTRONAUT.jetAccel, jet: astro.jet, jetMax: ASTRONAUT.jetDv,
       };
@@ -2590,10 +2590,10 @@ async function start() {
     if (map.open) {
       const a = pred?.approach;
       mapInfo.innerHTML = [
-        `Zeit ${fmtTime(t)}${warp ? ` · Zeitraffer ${WARP[warp]}×` : phys > 1 ? ` · Zeitraffer ${phys}× (Physik)` : ''}`,
-        `Bezug: ${curBody.def.name}${curBody === system.sun ? '' : ` (Einfluss bis ${(curBody.def.soi / 1000).toFixed(1)} km)`}`,
-        (astro ? astro.pose !== 'air' : ship.mode === 'landed') ? (astro ? 'Am Boden: keine Bahn' : 'Gelandet: keine Bahn') : 'Bahn ohne Schub · <span style="color:#ff5a4a">rot: in der Atmosphäre, dort bremst die Luft</span>',
-        target ? `Ziel: ${target.name}${a ? ` · nächste Annäherung ${fmtDist(Math.max(0, a.dist - target.radius))} in ${fmtTime(a.t - t)}` : ''}` : 'Kein Ziel: in der Liste „Ziel“ wählen',
+        `${tr('Zeit')} ${fmtTime(t)}${warp ? tf(' · Zeitraffer {v}×', { v: WARP[warp] }) : phys > 1 ? tf(' · Zeitraffer {v}× (Physik)', { v: phys }) : ''}`,
+        `${tr('Bezug')}: ${curBody.def.name}${curBody === system.sun ? '' : tf(' (Einfluss bis {km} km)', { km: (curBody.def.soi / 1000).toFixed(1) })}`,
+        (astro ? astro.pose !== 'air' : ship.mode === 'landed') ? (astro ? tr('Am Boden: keine Bahn') : tr('Gelandet: keine Bahn')) : tr('Bahn ohne Schub') + ' · <span style="color:#ff5a4a">' + tr('rot: in der Atmosphäre, dort bremst die Luft') + '</span>',
+        target ? `${tr('Ziel')}: ${target.name}${a ? tf(' · nächste Annäherung {d} in {t}', { d: fmtDist(Math.max(0, a.dist - target.radius)), t: fmtTime(a.t - t) }) : ''}` : tr('Kein Ziel: in der Liste „Ziel“ wählen'),
       ].join('<br>');
       // the one followed, and every other ship (each in the frame of its own body); a flying one takes its
       // velocity with it, so the map can draw its own orbit (a predicted path is for the one followed only)
@@ -2615,6 +2615,6 @@ async function start() {
 }
 
 start().catch((err) => {
-  loading.textContent = `Fehler beim Start: ${err instanceof Error ? err.message : String(err)}`;
+  loading.textContent = `${tr('Fehler beim Start')}: ${err instanceof Error ? err.message : String(err)}`;
   console.error(err);
 });

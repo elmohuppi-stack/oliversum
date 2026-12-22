@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 // What can be a target: a body, a landing station on a body, a ship or an astronaut outside. Each knows
 // where it is now and where it will be at a later time, which the prediction needs for the closest
 // approach. A body moves on its own rails; a station turns with its body; a craft at rest turns with the
@@ -63,7 +64,7 @@ export function stationTarget(b: Body, now: () => number): Target {
   const pos = new Vector3(), vel = new Vector3();
   const t: Target = {
     id: `station:${p.id}`,
-    name: `${p.station ? 'Station' : 'Basis'} ${p.name}`,
+    name: `${p.station ? tr('Station') : tr('Basis')} ${p.name}`,
     body: null,
     get position() { return groundAt(b, local, now(), pos).add(b.position); },
     get velocity() {

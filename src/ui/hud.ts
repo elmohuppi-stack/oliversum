@@ -8,6 +8,7 @@ import { HULL_MAX, type Mode, type ShipState } from '../ship/flight';
 import { isFalkeClass, type ShipSpec } from '../ship/spec';
 import type { PlanetDef } from '../world/types';
 import { VERSION } from '../version';
+import { tr, tf } from '../i18n';
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 
@@ -46,7 +47,8 @@ export interface FootHud {
   jetMax: number;
 }
 
-export const MODE_NAME: Record<Mode, string> = { landed: 'Gelandet', hover: 'Schweben', flight: 'Flug', full: 'Ganzkontrolle' };
+/** the flight mode's name, in the current language */
+export const MODE_NAME = (m: Mode): string => tr({ landed: 'Gelandet', hover: 'Schweben', flight: 'Flug', full: 'Ganzkontrolle' }[m]);
 
 export const fmtDist = (m: number) => (Math.abs(m) >= 10000 ? `${(m / 1000).toFixed(1)} km` : `${Math.round(m)} m`);
 /** pressure for the HUD: bar, mbar or Pa, whichever reads best (9.12.2026) */
@@ -106,7 +108,6 @@ export class Hud {
     const b = $('hAltK').parentElement as HTMLElement;
     b.style.pointerEvents = 'auto';
     b.style.cursor = 'pointer';
-    b.title = 'Höhe über Grund ⇄ über Meer';
     b.addEventListener('click', () => { this.altRef = !this.altRef; });
   }
 
@@ -124,7 +125,7 @@ export class Hud {
 
   /** names of the keys held on with the latch key, empty to hide */
   setLatched(names: string[]) {
-    this.latch.textContent = names.length ? `Festgehalten: ${names.join(' + ')}` : '';
+    this.latch.textContent = names.length ? tf('Festgehalten: {names}', { names: names.join(' + ') }) : '';
     this.latch.style.display = names.length ? 'block' : 'none';
   }
 
@@ -171,7 +172,7 @@ export class Hud {
     this.tvVN.style.top = vy >= 0 ? `${-26 - ly}px` : `${26 + ly}px`;
     this.tvVN.style.transform = vy >= 0 ? 'translate(-50%, -100%)' : 'translateX(-50%)';
     this.tvVN.textContent = `${vy >= 0 ? '↑' : '↓'} ${fmtV(vy)}`;
-    this.tvC.textContent = `${target.closing >= 0 ? 'nähert' : 'entfernt'} ${fmtV(target.closing)} m/s`;
+    this.tvC.textContent = `${target.closing >= 0 ? tr('nähert') : tr('entfernt')} ${fmtV(target.closing)} m/s`;
     // off screen the target symbol is missing: name it in the middle of the cross
     this.tvN.style.display = onScreen ? 'none' : 'block';
     if (!onScreen) this.tvN.textContent = target.name;
@@ -236,16 +237,16 @@ export class Hud {
     const vUp = (ground ?? vel).dot(up);
     const vH = Math.sqrt(Math.max(0, speed * speed - vUp * vUp));
     // the slow vehicles have their own words: the car drives, the balloon makes a "Fahrt" as balloonists say
-    const slow = spec.kind === 'auto' ? (s.mode === 'landed' ? 'Steht' : 'Fährt')
-      : spec.kind === 'ballon' ? (s.mode === 'landed' ? 'Am Boden' : 'Fahrt')
-      : spec.kind === 'flieger' ? (s.mode === 'landed' ? 'Steht' : s.touching ? 'Rollt' : 'Flug') : null;
-    this.mode.textContent = foot ? foot.mode : slow ?? MODE_NAME[s.mode];
+    const slow = spec.kind === 'auto' ? (s.mode === 'landed' ? tr('Steht') : tr('Fährt'))
+      : spec.kind === 'ballon' ? (s.mode === 'landed' ? tr('Am Boden') : tr('Fahrt'))
+      : spec.kind === 'flieger' ? (s.mode === 'landed' ? tr('Steht') : s.touching ? tr('Rollt') : tr('Flug')) : null;
+    this.mode.textContent = foot ? foot.mode : slow ?? MODE_NAME(s.mode);
     // one hint per line in the fold-out box
     this.keys.textContent = hint.split(' · ').join('\n');
     const airAlt = Math.max(0, foot ? foot.altitude : s.altitude - spec.groundOffset);
     // 0.6.60: the box switches between the height over the ground and over the sea (click or C)
     const seaAltNow = Math.max(0, pos.length() - p.radius - (p.seaLevel ?? 0));
-    this.altK.textContent = p.star ? 'Abstand zur Sonne' : this.altRef ? 'Höhe über Meer' : 'Höhe über Grund';
+    this.altK.textContent = p.star ? tr('Abstand zur Sonne') : this.altRef ? tr('Höhe über Meer') : tr('Höhe über Grund');
     this.alt.textContent = fmtDist(p.star || !this.altRef ? airAlt : seaAltNow);
     // the world's pressure next to the altitude (9.12.2026): only where the body's data knows one
     // the pressure belongs to the altitude over SEA level, not over the local ground (9.12.2026)
@@ -254,10 +255,10 @@ export class Hud {
     // 0.6.65: the air is warmer at the equator than at the poles (the ground data is the mean over the planet)
     const lat = (Math.asin(Math.max(-1, Math.min(1, up.y))) * 180) / Math.PI;
     this.press.textContent = p.star || !p.atmosphere || !p.atmosphere.p0 ? '–' : fmtPress(airPressure(p, seaAlt));
-    this.apPeK.textContent = `Bahn um ${p.name} · Apo · Peri`;
+    this.apPeK.textContent = tf('Bahn um {name} · Apo · Peri', { name: p.name });
     if (target) {
       const c = target.closing;
-      this.tgtName.textContent = `Ziel ${target.name}`;
+      this.tgtName.textContent = tf('Ziel {name}', { name: target.name });
       this.tgtDist.textContent = fmtDist(target.dist);
       this.tgtRel.textContent = `${fmtV(target.relVel.length())} m/s · ${c >= 0 ? '→' : '←'} ${fmtV(c)}`;
       this.tgtApp.textContent = target.approach || '–';
@@ -270,18 +271,18 @@ export class Hud {
     const sea = p.radius + (p.seaLevel ?? 0);
     const o = orbitFromState(p.gm, pos, vel);
     if ((foot ? foot.onGround : s.mode === 'landed') || pos.length() > p.soi) this.apPe.textContent = '–';
-    else if (!o.bound) this.apPe.textContent = `Flucht · ${fmtDist(o.periapsis - sea)}`;
+    else if (!o.bound) this.apPe.textContent = tf('Flucht · {d}', { d: fmtDist(o.periapsis - sea) });
     else this.apPe.textContent = `${fmtDist(o.apoapsis - sea)} · ${fmtDist(o.periapsis - sea)}`;
     this.hull.forEach((el, i) => el.classList.toggle('off', i >= s.hull));
     this.level.textContent = !foot && s.mode === 'flight'
-      ? `· Stufe ${Math.round(Math.abs(s.throttle) * 100)} %${s.throttle < 0 ? ' rückwärts' : ''}` : '';
+      ? tf('· Stufe {v} %{rev}', { v: Math.round(Math.abs(s.throttle) * 100), rev: s.throttle < 0 ? tr(' rückwärts') : '' }) : '';
     if (foot) {
       this.thrust.style.width = `${Math.min(100, foot.thrust * 100)}%`;
       this.air.textContent = '';
       const share = foot.jet / foot.jetMax;
       this.fuelBar.style.width = `${Math.max(0, Math.min(100, share * 100))}%`;
       this.fuelBar.parentElement!.classList.toggle('low', share < 0.15);
-      this.fuelK.textContent = `Jetpack · Δv ${foot.jet.toFixed(0)} m/s`;
+      this.fuelK.textContent = tf('Jetpack · Δv {dv} m/s', { dv: foot.jet.toFixed(0) });
       return;
     }
     const maxA = (s.mode === 'flight' ? spec.mainAccel : spec.hoverAccel) * lightness(spec, s.fuel);
@@ -289,14 +290,14 @@ export class Hud {
     this.thrust.style.width = `${Math.min(100, (maxA > 0 ? s.thrust.length() / maxA : s.engine) * 100)}%`;
     const pushing = s.thrust.lengthSq() > 0.01;
     // in air without oxygen nothing burns: the engines push with electric propellers
-    const air = noFire(p) ? 'Propeller' : 'Luft';
-    this.air.textContent = !isFalkeClass(spec.kind) ? '' : pushing ? (s.airShare > 0.995 ? `· ${air}` : s.airShare > 0.005 ? `· ${air} ${Math.round(s.airShare * 100)} %` : '· Rakete') : '';
+    const air = tr(noFire(p) ? tr('Propeller') : tr('Luft'));
+    this.air.textContent = !isFalkeClass(spec.kind) ? '' : pushing ? (s.airShare > 0.995 ? tf('· {air}', { air }) : s.airShare > 0.005 ? tf('· {air} {pct} %', { air, pct: Math.round(s.airShare * 100) }) : tr('· Rakete')) : '';
     const share = s.fuel / spec.fuelMass;
     this.fuelBar.style.width = `${Math.max(0, Math.min(100, share * 100))}%`;
     this.fuelBar.parentElement!.classList.toggle('low', share < 0.15);
     // the slow vehicles use so little that a delta-v means nothing; what drives them is open (at 1 % O₂ nothing
     // burns in the open air, weltenbau Frage 62)
-    this.fuelK.textContent = !isFalkeClass(spec.kind) ? 'Vorrat · reicht lange' : `Treibstoff · Δv ${deltaV(spec, s.fuel).toFixed(0)} m/s`;
+    this.fuelK.textContent = !isFalkeClass(spec.kind) ? tr('Vorrat · reicht lange') : tf('Treibstoff · Δv {dv} m/s', { dv: deltaV(spec, s.fuel).toFixed(0) });
     if (this.hull.length !== HULL_MAX) console.warn('HUD hull segments do not match HULL_MAX');
   }
 }

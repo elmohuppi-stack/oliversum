@@ -12,6 +12,7 @@ import { checkSystemData } from './systems/active';
 import type { SystemData } from './systems/data';
 import { SIZE_SCALE, type PlanetSize } from './systems/standard';
 import { WORLD, worldKey } from './world/epoch';
+import { tr } from './i18n';
 
 /** 7: the save carries its world (`world`, 19.12.2026); a save without it is from world 1 and is refused here.
  *  6: no ship at all (noShip), or nothing controlled, in the space center (8.12.2026).
@@ -259,23 +260,23 @@ export function parseSave(json: string): SaveGame {
   try {
     g = JSON.parse(json) as SaveGame;
   } catch {
-    throw new Error('Das ist keine Spielstand-Datei (kein JSON).');
+    throw new Error(tr('Das ist keine Spielstand-Datei (kein JSON).'));
   }
   checkSave(g);
   return g;
 }
 
 export function checkSave(g: SaveGame): void {
-  if (!g || typeof g !== 'object' || typeof g.v !== 'number') throw new Error('Das ist kein Sternentdeckung-Spielstand.');
-  if (g.v > SAVE_VERSION) throw new Error('Der Spielstand ist von einer neueren Version des Spiels.');
+  if (!g || typeof g !== 'object' || typeof g.v !== 'number') throw new Error(tr('Das ist kein Sternentdeckung-Spielstand.'));
+  if (g.v > SAVE_VERSION) throw new Error(tr('Der Spielstand ist von einer neueren Version des Spiels.'));
   // a save from before the worlds were told apart is from world 1 (G = 1000×) and does not fit this one
-  if (g.world !== WORLD) throw new Error('Dieser Spielstand ist aus Welt 1 (alter Maßstab). Er lässt sich nur im Spiel unter „welt-1“ weiterspielen.');
+  if (g.world !== WORLD) throw new Error(tr('Dieser Spielstand ist aus Welt 1 (alter Maßstab). Er lässt sich nur im Spiel unter „welt-1“ weiterspielen.'));
   // the size "Test" became "Kopernikus" (8.12.2026)
   if ((g.size as string) === 'test') g.size = 'kopernikus';
-  if (!(g.size in SIZE_SCALE)) throw new Error('Unbekannte Planetengröße im Spielstand.');
+  if (!(g.size in SIZE_SCALE)) throw new Error(tr('Unbekannte Planetengröße im Spielstand.'));
   if (g.system !== undefined) checkSystemData(g.system);
   const w = g.ship;
-  if (!isNum(g.t) || typeof g.body !== 'string' || !okShip(w)) throw new Error('Der Spielstand ist unvollständig oder beschädigt.');
+  if (!isNum(g.t) || typeof g.body !== 'string' || !okShip(w)) throw new Error(tr('Der Spielstand ist unvollständig oder beschädigt.'));
   w.gearDown = w.gearDown === true;
   // before 5: one ship with one pilot, nobody outside
   const crew = (c: unknown): SavedCrew[] => (Array.isArray(c) ? c.filter((m) => m && typeof m.name === 'string').map((m) => ({ name: m.name, jet: isNum(m.jet) ? Math.max(0, m.jet) : 0 })) : []);

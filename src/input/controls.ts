@@ -3,6 +3,7 @@ import { clamp } from '../world/noise';
 import type { Controls, FlyMode, Mode } from '../ship/flight';
 import type { VehicleKind } from '../ship/spec';
 import type { Action, Bindings } from './bindings';
+import { tr } from '../i18n';
 
 export interface Stick {
   x: number;
@@ -97,19 +98,19 @@ export function hintFor(mode: Mode, b: Bindings, mouse: boolean, name: (code: st
   const n = (a: Action) => name(b[a]);
   const pair = (a: Action, z: Action) => `${n(a)}/${n(z)}`;
   // the slow vehicles (11.12.2026): only the keys they use
-  const out = `${n('cameraMode')} Kamera · ${n('map')} Karte · ${n('board')} aussteigen`;
+  const out = `${n('cameraMode')} ${tr('Kamera')} · ${n('map')} ${tr('Karte')} · ${n('board')} ${tr('aussteigen')}`;
   if (kind === 'auto')
-    return `${pair('fThrust', 'fReverse')} Gas mehr/weniger · ${n('throttleCut')} Gas weg · ${pair('fYawLeft', 'fYawRight')} lenken · ${n('brake')} bremsen · ${out}`;
+    return `${pair('fThrust', 'fReverse')} ${tr('Gas mehr/weniger')} · ${n('throttleCut')} ${tr('Gas weg')} · ${pair('fYawLeft', 'fYawRight')} ${tr('lenken')} · ${n('brake')} ${tr('bremsen')} · ${out}`;
   if (kind === 'flieger')
-    return `${pair('fThrust', 'fReverse')} Motor · ${n('throttleFull')} voll · ${n('throttleCut')} aus · ${pair('fPitchDown', 'fPitchUp')} nicken · ${pair('fYawLeft', 'fYawRight')} Seitenruder/lenken · ${pair('fRollLeft', 'fRollRight')} rollen · ${n('brake')} bremsen · ${out}`;
+    return `${pair('fThrust', 'fReverse')} ${tr('Motor')} · ${n('throttleFull')} ${tr('voll')} · ${n('throttleCut')} ${tr('aus')} · ${pair('fPitchDown', 'fPitchUp')} ${tr('nicken')} · ${pair('fYawLeft', 'fYawRight')} ${tr('Seitenruder/lenken')} · ${pair('fRollLeft', 'fRollRight')} ${tr('rollen')} · ${n('brake')} ${tr('bremsen')} · ${out}`;
   if (kind === 'ballon')
-    return `${pair('hUp', 'hDown')} Brenner: steigen/sinken · ohne Taste Höhe halten · ${pair('hTurnLeft', 'hTurnRight')} Korb drehen · der Wind trägt dich · ${out}`;
-  const nav = `${n('target')} Ziel · ${n('autopilot')} Autopilot (ohne Ziel in der Luft: Kurs halten) · ${n('matchTarget')} Abgleich · ${n('warpDown')} ${n('warpUp')} Zeit · ${n('map')} Karte (Klick auf die Bahn, dann „erstellen“: Manöver) · ${n('alignNode')} aufs Manöver ausrichten · ${n('cameraMode')} Kamera`;
-  const general = `${n('toggleFlight')} ${mode === 'flight' ? 'Schweben' : mode === 'landed' ? 'Abheben' : 'Flug'} · ${n('toggleFull')} Ganzkontrolle · ${n('brake')} bremsen · ${n('board')} aussteigen (im All) · ${nav}`;
-  if (mode === 'landed') return `${n('hUp')} senkrecht abheben · ${n('toggleFlight')} rollen · ${n('toggleFull')} Ganzkontrolle · ${n('target')} Ziel · ${n('warpDown')} ${n('warpUp')} Zeit · ${n('map')} Karte · ${n('board')} aussteigen`;
+    return `${pair('hUp', 'hDown')} ${tr('Brenner: steigen/sinken')} · ${tr('ohne Taste Höhe halten')} · ${pair('hTurnLeft', 'hTurnRight')} ${tr('Korb drehen')} · ${tr('der Wind trägt dich')} · ${out}`;
+  const nav = `${n('target')} ${tr('Ziel')} · ${n('autopilot')} ${tr('Autopilot (ohne Ziel in der Luft: Kurs halten)')} · ${n('matchTarget')} ${tr('Abgleich')} · ${n('warpDown')} ${n('warpUp')} ${tr('Zeit')} · ${n('map')} ${tr('Karte (Klick auf die Bahn, dann „erstellen“: Manöver)')} · ${n('alignNode')} ${tr('aufs Manöver ausrichten')} · ${n('cameraMode')} ${tr('Kamera')}`;
+  const general = `${n('toggleFlight')} ${tr(mode === 'flight' ? tr('Schweben') : mode === 'landed' ? tr('Abheben') : tr('Flug'))} · ${n('toggleFull')} ${tr('Ganzkontrolle')} · ${n('brake')} ${tr('bremsen')} · ${n('board')} ${tr('aussteigen (im All)')} · ${nav}`;
+  if (mode === 'landed') return `${n('hUp')} ${tr('senkrecht abheben')} · ${n('toggleFlight')} ${tr('rollen')} · ${n('toggleFull')} ${tr('Ganzkontrolle')} · ${n('target')} ${tr('Ziel')} · ${n('warpDown')} ${n('warpUp')} ${tr('Zeit')} · ${n('map')} ${tr('Karte')} · ${n('board')} ${tr('aussteigen')}`;
   if (mode === 'hover')
-    return `${n('hFwd')}${n('hLeft')}${n('hBack')}${n('hRight')} bewegen · ${pair('hUp', 'hDown')} hoch/runter · ${pair('hTurnLeft', 'hTurnRight')} drehen${mouse ? ' · Maus drehen/vor' : ''} · ${general}`;
+    return `${n('hFwd')}${n('hLeft')}${n('hBack')}${n('hRight')} ${tr('bewegen')} · ${pair('hUp', 'hDown')} ${tr('hoch/runter')} · ${pair('hTurnLeft', 'hTurnRight')} ${tr('drehen')}${mouse ? ` · ${tr('Maus drehen/vor')}` : ''} · ${general}`;
   if (mode === 'flight')
-    return `${pair('fThrust', 'fReverse')} Schubstufe · ${n('throttleFull')} voll · ${n('throttleCut')} null · ${pair('fPitchDown', 'fPitchUp')} nicken · ${pair('fYawLeft', 'fYawRight')} gieren · ${pair('fRollLeft', 'fRollRight')} rollen${mouse ? ' · Maus Knüppel' : ''} · ${general}`;
-  return `${n('gPitchDown')}${n('gYawLeft')}${n('gPitchUp')}${n('gYawRight')}${n('gRollLeft')}${n('gRollRight')} drehen · ${n('gFwd')}${n('gLeft')}${n('gBack')}${n('gRight')}${n('gUp')}${n('gDown')} bewegen · ${general}`;
+    return `${pair('fThrust', 'fReverse')} ${tr('Schubstufe')} · ${n('throttleFull')} ${tr('voll')} · ${n('throttleCut')} ${tr('null')} · ${pair('fPitchDown', 'fPitchUp')} ${tr('nicken')} · ${pair('fYawLeft', 'fYawRight')} ${tr('gieren')} · ${pair('fRollLeft', 'fRollRight')} ${tr('rollen')}${mouse ? ` · ${tr('Maus Knüppel')}` : ''} · ${general}`;
+  return `${n('gPitchDown')}${n('gYawLeft')}${n('gPitchUp')}${n('gYawRight')}${n('gRollLeft')}${n('gRollRight')} ${tr('drehen')} · ${n('gFwd')}${n('gLeft')}${n('gBack')}${n('gRight')}${n('gUp')}${n('gDown')} ${tr('bewegen')} · ${general}`;
 }

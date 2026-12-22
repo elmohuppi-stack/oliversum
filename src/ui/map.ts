@@ -6,6 +6,7 @@
 // six handles on the node pull the burn prograde/retrograde, normal/antinormal, radial in/out (the
 // further pulled, the faster it changes), the node itself can be dragged along the path, and a panel
 // sets the numbers exactly. The path after each node is drawn in its own colours.
+import { tr, tf } from '../i18n';
 import {
   AmbientLight, BufferAttribute, BufferGeometry, Color, Group, Line, LineBasicMaterial, LineLoop, Mesh, MeshBasicMaterial,
   MeshLambertMaterial, PerspectiveCamera, PointLight, Scene, SphereGeometry, Vector3, type WebGLRenderer,
@@ -33,9 +34,9 @@ const MAX_POINTS = 6000;
 const MAX_LINES = 16;
 /** the six handles: direction (axis, sign), symbol, name */
 const HANDLES: [number, number, string, string, string][] = [
-  [0, 1, '◉', 'pro', 'Prograd: schneller'], [0, -1, '⊗', 'retro', 'Retrograd: langsamer'],
-  [1, 1, '▲', 'normal', 'Normal: Bahnebene kippen'], [1, -1, '▼', 'anti', 'Antinormal'],
-  [2, 1, '◈', 'radOut', 'Radial nach außen'], [2, -1, '◇', 'radIn', 'Radial nach innen'],
+  [0, 1, '◉', 'pro', tr('Prograd: schneller')], [0, -1, '⊗', 'retro', tr('Retrograd: langsamer')],
+  [1, 1, '▲', 'normal', tr('Normal: Bahnebene kippen')], [1, -1, '▼', 'anti', tr('Antinormal')],
+  [2, 1, '◈', 'radOut', tr('Radial nach außen')], [2, -1, '◇', 'radIn', tr('Radial nach innen')],
 ];
 const AXIS_NAME = ['Prograd', 'Normal', 'Radial'];
 
@@ -283,7 +284,7 @@ export class MapView {
       const el = document.createElement('div');
       el.className = `mh ${cls}`;
       el.textContent = glyph;
-      el.title = `${title} · ziehen: je weiter, desto schneller · zurückschieben: schwächer in die Gegenrichtung`;
+      el.title = tf('{title} · ziehen: je weiter, desto schneller · zurückschieben: schwächer in die Gegenrichtung', { title: tr(title) });
       el.style.display = 'none';
       el.addEventListener('pointerdown', (e) => {
         e.preventDefault();
@@ -297,7 +298,7 @@ export class MapView {
     this.offerEl.id = 'mapOffer';
     this.offerEl.style.display = 'none';
     const make = document.createElement('button');
-    make.textContent = '✚ Manöverknoten erstellen';
+    make.textContent = tr('✚ Manöverknoten erstellen');
     make.addEventListener('pointerdown', (e) => e.stopPropagation());
     make.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -447,7 +448,7 @@ export class MapView {
       const row = document.createElement('div');
       row.className = 'nrow';
       const name = document.createElement('span');
-      name.textContent = AXIS_NAME[a];
+      name.textContent = tr(AXIS_NAME[a]);
       const f = document.createElement('input');
       f.type = 'number';
       f.step = '0.1';
@@ -459,8 +460,8 @@ export class MapView {
       }, { passive: false });
       this.fields.push(f);
       const step = (d: number) => () => this.setAxis(a, (this.info(this.sel)?.dv.getComponent(a) ?? 0) + d);
-      row.append(name, btn('−10', '10 m/s weniger', step(-10)), btn('−1', '1 m/s weniger', step(-1)), f,
-        btn('+1', '1 m/s mehr', step(1)), btn('+10', '10 m/s mehr', step(10)));
+      row.append(name, btn('−10', tr('10 m/s weniger'), step(-10)), btn('−1', tr('1 m/s weniger'), step(-1)), f,
+        btn('+1', tr('1 m/s mehr'), step(1)), btn('+10', tr('10 m/s mehr'), step(10)));
       p.append(row);
     }
     const o = orbitFromState(i.body.def.gm, i.pos, i.vel);
@@ -470,23 +471,23 @@ export class MapView {
     const tl = document.createElement('span');
     tl.textContent = 'Zeitpunkt';
     trow.append(tl);
-    if (T) trow.append(btn('−Umlauf', 'eine Umlaufzeit früher', () => this.shiftTime(-T)));
+    if (T) trow.append(btn(tr('−Umlauf'), tr('eine Umlaufzeit früher'), () => this.shiftTime(-T)));
     trow.append(btn('−10 s', '', () => this.shiftTime(-10)), btn('−1 s', '', () => this.shiftTime(-1)),
       btn('+1 s', '', () => this.shiftTime(1)), btn('+10 s', '', () => this.shiftTime(10)));
-    if (T) trow.append(btn('+Umlauf', 'eine Umlaufzeit später', () => this.shiftTime(T)));
+    if (T) trow.append(btn(tr('+Umlauf'), tr('eine Umlaufzeit später'), () => this.shiftTime(T)));
     p.append(trow);
     const nodes = this.api.nodes();
     const foot = document.createElement('div');
     foot.className = 'nrow foot';
     foot.append(
-      btn('◀', 'vorheriger Knoten', () => this.select(Math.max(0, this.sel - 1))),
-      btn('▶', 'nächster Knoten', () => this.select(Math.min(nodes.length - 1, this.sel + 1))),
-      btn('Löschen', 'Knoten löschen', () => {
+      btn('◀', tr('vorheriger Knoten'), () => this.select(Math.max(0, this.sel - 1))),
+      btn('▶', tr('nächster Knoten'), () => this.select(Math.min(nodes.length - 1, this.sel + 1))),
+      btn(tr('Löschen'), tr('Knoten löschen'), () => {
         nodes.splice(this.sel, 1);
         this.select(-1);
         this.api.changed();
       }),
-      btn('Alle löschen', 'alle Knoten löschen', () => {
+      btn(tr('Alle löschen'), tr('alle Knoten löschen'), () => {
         nodes.length = 0;
         this.select(-1);
         this.api.changed();
@@ -536,7 +537,7 @@ export class MapView {
       }
       el.style.display = 'block';
       el.style.transform = `translate(${((this.v.x + 1) / 2) * innerWidth}px, ${((1 - this.v.y) / 2) * innerHeight}px)`;
-      (el.firstChild as HTMLElement).textContent = `Manöver ${k + 1} · ${i.dv.length().toFixed(1)} m/s · in ${fmtTime(n.t - t)}`;
+      (el.firstChild as HTMLElement).textContent = tf('Manöver {k} · {dv} m/s · in {t}', { k: k + 1, dv: i.dv.length().toFixed(1), t: fmtTime(n.t - t) });
     });
     for (let k = nodes.length; k < this.nodeEls.length; k++) this.nodeEls[k].style.display = 'none';
 
@@ -588,7 +589,7 @@ export class MapView {
     if (this.panelFor !== info.node) this.buildPanel(info);
     const burn = info.dv.length();
     const k = this.sel;
-    this.nodeHead.textContent = `Manöver ${k + 1} von ${nodes.length} · in ${fmtTime(info.node.t - t)} · Δv ${burn.toFixed(1)} m/s · Brenndauer ${(burn / this.api.accel()).toFixed(1)} s`;
+    this.nodeHead.textContent = tf('Manöver {k} von {n} · in {t} · Δv {dv} m/s · Brenndauer {b} s', { k: k + 1, n: nodes.length, t: fmtTime(info.node.t - t), dv: burn.toFixed(1), b: (burn / this.api.accel()).toFixed(1) });
     this.fields.forEach((f, a) => {
       if (document.activeElement !== f) f.value = info.dv.getComponent(a).toFixed(1);
     });
@@ -687,7 +688,7 @@ export class MapView {
     const btn = document.createElement('button');
     btn.className = 'tgt';
     btn.textContent = 'Name';
-    btn.title = 'Diesem Körper einen Namen geben';
+    btn.title = tr('Diesem Körper einen Namen geben');
     btn.addEventListener('click', () => {
       const inp = document.createElement('input');
       inp.className = 'nameIn';
@@ -726,15 +727,15 @@ export class MapView {
       r.className = 'mapRow' + cls + (!tg && this.focus === focus ? ' on' : '');
       const n = document.createElement('button');
       n.textContent = name;
-      n.title = tg && !tg.body ? `Ansicht auf ${focus?.def.name ?? 'die Sonne'}` : 'Ansicht auf diesen Körper';
+      n.title = tg && !tg.body ? `Ansicht auf ${focus?.def.name ?? tr('die Sonne')}` : tr('Ansicht auf diesen Körper');
       n.addEventListener('click', () => this.setFocus(focus, target));
       r.append(n);
       if (tg) {
         const on = target?.id === tg.id;
         const t = document.createElement('button');
         t.className = 'tgt' + (on ? ' on' : '');
-        t.textContent = on ? 'Ziel ✓' : 'Ziel';
-        t.title = 'Als Ziel wählen (nochmal: Ziel aufheben)';
+        t.textContent = on ? tr('Ziel ✓') : tr('Ziel');
+        t.title = tr('Als Ziel wählen (nochmal: Ziel aufheben)');
         t.addEventListener('click', () => {
           const next = on ? null : tg;
           this.onTarget(next);
@@ -759,8 +760,8 @@ export class MapView {
     const top = document.createElement('div');
     top.className = 'mapRow head top';
     const tb = document.createElement('button');
-    tb.textContent = this.folded ? '▸ Liste' : '▾ Liste';
-    tb.title = this.folded ? 'Liste aufklappen' : 'Liste einklappen';
+    tb.textContent = this.folded ? tr('▸ Liste') : tr('▾ Liste');
+    tb.title = this.folded ? tr('Liste aufklappen') : tr('Liste einklappen');
     tb.addEventListener('click', () => {
       this.folded = !this.folded;
       this.renderPanel(target);
@@ -781,12 +782,12 @@ export class MapView {
     const crafts = more.filter((x) => !x.id.startsWith('station:')), stations = more.filter((x) => x.id.startsWith('station:'));
     if (crafts.length) {
       const open = isOpen('crafts', (_b, id) => !!id && crafts.some((x) => x.id === id));
-      head('crafts', `Flugkörper (${crafts.length})`, open, ' sub');
+      head('crafts', `${tr('Flugkörper')} (${crafts.length})`, open, ' sub');
       if (open) for (const x of crafts) row(x.name, x.around(), x, ' craft in');
     }
     if (stations.length) {
       const open = isOpen('stations', (_b, id) => !!id && stations.some((x) => x.id === id));
-      head('stations', `Stationen (${stations.length})`, open, ' sub');
+      head('stations', `${tr('Stationen')} (${stations.length})`, open, ' sub');
       if (open) for (const x of stations) row(x.name, x.around(), x, ' station in');
     }
     row(this.sys.sun.def.name, this.sys.sun, null, ' sun');
@@ -801,7 +802,7 @@ export class MapView {
         if (beltShown) continue;
         beltShown = true;
         const open = isOpen('belt', (x) => !!x && belt.includes(x));
-        head('belt', `Asteroidengürtel (${belt.length})`, open, ' sub');
+        head('belt', `${tr('Asteroidengürtel')} (${belt.length})`, open, ' sub');
         if (open) for (const r of belt) this.nameButton(row(r.def.name, r, bodyTarget(r), ' in'), r);
         continue;
       }
@@ -1086,7 +1087,7 @@ export class MapView {
       };
       nodeAt(`an${i}`, an, 'AN');
       nodeAt(`dn${i}`, dn, 'DN');
-      const endText = s && { exit: `verlässt ${s.body.def.name}`, enter: segs[i + 1] ? `erreicht ${segs[i + 1].body.def.name}` : '', impact: 'Aufprall', horizon: '', node: '' }[s.end];
+      const endText = s && { exit: tf('verlässt {name}', { name: s.body.def.name }), enter: segs[i + 1] ? tf('erreicht {name}', { name: segs[i + 1].body.def.name }) : '', impact: tr('Aufprall'), horizon: '', node: '' }[s.end];
       if (s && endText) {
         const anchor = this.flat[i].anchor;
         this.put(`end${i}`, 'mark event', s.points.at(-1)!.clone().add(anchor), `${endText} · in ${fmtTime(s.times.at(-1)! - t)}`);
@@ -1112,8 +1113,8 @@ export class MapView {
       this.ghost.visible = !!target.body;
       this.ghost.position.copy(at);
       if (target.body) this.ghost.scale.setScalar(target.body.def.soi);
-      this.put('ghost', 'mark ghost', at, `${target.name} bei Annäherung`);
-      this.put('closest', 'mark event arrow ship', shown(a.ship), `Schiff · nächste Annäherung ${fmtDist(Math.max(0, a.dist - target.radius))} · in ${fmtTime(a.t - t)}`);
+      this.put('ghost', 'mark ghost', at, tf('{name} bei Annäherung', { name: target.name }));
+      this.put('closest', 'mark event arrow ship', shown(a.ship), tf('Schiff · nächste Annäherung {d} · in {t}', { d: fmtDist(Math.max(0, a.dist - target.radius)), t: fmtTime(a.t - t) }));
       this.put('closestTarget', 'mark event arrow tgt', at, target.name);
     } else {
       this.put('closestTarget', 'mark', null);

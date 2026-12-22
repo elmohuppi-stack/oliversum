@@ -369,19 +369,19 @@
 
 <div id="hud">
   <div id="hR">
-    <div class="hp"><div class="k" id="hAltK">Höhe über Grund</div><div class="v" id="hAlt">0 m</div><div class="v sub" id="hPress">–</div></div>
-    <div class="hp"><div class="k">Geschwindigkeit · waagerecht</div><div class="v"><span id="hSpd">0.0 m/s</span> · <span id="hHs">0.0</span></div></div>
-    <div class="hp"><div class="k" id="hApPeK">Apoapsis · Periapsis</div><div class="v" id="hApPe">–</div></div>
+    <div class="hp" data-i18n-title title="Höhe über Grund ⇄ über Meer"><div class="k" id="hAltK"><span data-i18n>Höhe über Grund</span></div><div class="v" id="hAlt">0 m</div><div class="v sub" id="hPress">–</div></div>
+    <div class="hp"><div class="k"><span data-i18n>Geschwindigkeit · waagerecht</span></div><div class="v"><span id="hSpd">0.0 m/s</span> · <span id="hHs">0.0</span></div></div>
+    <div class="hp"><div class="k" id="hApPeK"><span data-i18n>Apoapsis · Periapsis</span></div><div class="v" id="hApPe">–</div></div>
   </div>
   <div class="hp" id="hShip">
-    <div class="k">Modus</div><div id="hMode">Gelandet</div>
-    <div class="k">Schub <span id="hLevel"></span> <span id="hAir"></span></div><div class="bar"><i id="hThrustBar"></i></div>
-    <div class="k" id="hFuelK">Treibstoff</div><div class="bar fuel"><i id="hFuelBar"></i></div>
+    <div class="k"><span data-i18n>Modus</span></div><div id="hMode"><span data-i18n>Gelandet</span></div>
+    <div class="k"><span data-i18n>Schub</span> <span id="hLevel"></span> <span id="hAir"></span></div><div class="bar"><i id="hThrustBar"></i></div>
+    <div class="k" id="hFuelK"><span data-i18n>Treibstoff</span></div><div class="bar fuel"><i id="hFuelBar"></i></div>
     <div id="hLatch"></div>
     <div id="hStatus"></div>
-    <div id="hHull"><span class="k">Hülle</span><i></i><i></i><i></i></div>
+    <div id="hHull"><span class="k"><span data-i18n>Hülle</span></span><i></i><i></i><i></i></div>
   </div>
-  <div id="heat">Hitze · zu nah an der Sonne</div>
+  <div id="heat"><span data-i18n>Hitze · zu nah an der Sonne</span></div>
   <div id="reticle"></div>
   <div id="prograde"></div>
   <div id="retrograde"></div>
@@ -389,38 +389,38 @@
     <div id="hintBox" class="hidden"><div id="keys"></div></div>
     <div class="dockRow" id="console">
       <div id="nTgt" class="empty">
-        <div class="k nName" id="nTName">Ziel</div>
-        <div class="k">Abstand</div><div class="v" id="nTDist">–</div>
-        <div class="k">Relativ · → nähert, ← entfernt</div><div class="v" id="nTRel">–</div>
-        <div class="k">Nächste Annäherung</div><div class="v" id="nTApp">–</div>
+        <div class="k nName" id="nTName"><span data-i18n>Ziel</span></div>
+        <div class="k"><span data-i18n>Abstand</span></div><div class="v" id="nTDist">–</div>
+        <div class="k"><span data-i18n>Relativ · → nähert, ← entfernt</span></div><div class="v" id="nTRel">–</div>
+        <div class="k"><span data-i18n>Nächste Annäherung</span></div><div class="v" id="nTApp">–</div>
       </div>
       <div class="dockLeft">
         <div id="navSide">
-          <div class="k">Vertikal</div><div class="v" id="nVs">0.0 m/s</div>
+          <div class="k"><span data-i18n>Vertikal</span></div><div class="v" id="nVs">0.0 m/s</div>
         </div>
         <div class="dockBtns">
-          <button id="btnHints" title="Tastenhinweise auf/zu (H)"><i class="led"></i>ⓘ</button>
-          <button id="btnNavball" class="on" title="Navball ein/aus"><i class="led"></i>◉</button>
-          <button id="btnMission" hidden title="Mission beenden: das Schiff wird geborgen, die Mannschaft kommt zurück in die Basis. Vorläufig ohne Belohnung und ohne Verlust; fragt nach."><i class="led"></i>Mission beenden</button>
-          <button id="btnRcs" class="on" title="Steuerdüsen (RCS) ein/aus. Aus: Nur die Klappen drehen das Schiff, kostenlos, aber nur in der Luft und mit Fahrt."><i class="led"></i>RCS</button>
+          <button id="btnHints" title="Tastenhinweise auf/zu (H)" data-i18n-title><i class="led"></i>ⓘ</button>
+          <button id="btnNavball" class="on" title="Navball ein/aus" data-i18n-title><i class="led"></i>◉</button>
+          <button id="btnMission" hidden title="Mission beenden: das Schiff wird geborgen, die Mannschaft kommt zurück in die Basis. Vorläufig ohne Belohnung und ohne Verlust; fragt nach." data-i18n-title><i class="led"></i><span data-i18n>Mission beenden</span></button>
+          <button id="btnRcs" class="on" title="Steuerdüsen (RCS) ein/aus. Aus: Nur die Klappen drehen das Schiff, kostenlos, aber nur in der Luft und mit Fahrt." data-i18n-title><i class="led"></i><span data-i18n>RCS</span></button>
         </div>
-        <div id="attBtns" title="Automatische Ausrichtung">
-          <button data-att="stab" class="on" title="Stabilisieren: die Drehung wird gedämpft, keine Ausrichtung">⏻</button>
-          <button data-att="prograde" title="Prograde: in Flugrichtung" style="color:#ffd84d">▲</button>
-          <button data-att="retrograde" title="Retrograde: gegen die Flugrichtung" style="color:#ffd84d">▼</button>
-          <button data-att="normal" title="Normal" style="color:#e07bff">◭</button>
-          <button data-att="antinormal" title="Antinormal" style="color:#e07bff">◮</button>
-          <button data-att="radialOut" title="Radial aus: vom Körper weg" style="color:#4fe3ff">⊕</button>
-          <button data-att="radialIn" title="Radial ein: zum Körper hin" style="color:#4fe3ff">⊖</button>
-          <button data-att="target" title="Ziel" style="color:#c78bff">◎</button>
-          <button data-att="antitarget" title="Gegen das Ziel" style="color:#c78bff">⊗</button>
-          <button data-att="maneuver" title="Manöver: zur Brennrichtung des nächsten Manöverknotens (Taste Ausrichten)" style="color:#4d9fff">✦</button>
+        <div id="attBtns" title="Automatische Ausrichtung" data-i18n-title>
+          <button data-att="stab" class="on" title="Stabilisieren: die Drehung wird gedämpft, keine Ausrichtung" data-i18n-title>⏻</button>
+          <button data-att="prograde" title="Prograde: in Flugrichtung" data-i18n-title style="color:#ffd84d">▲</button>
+          <button data-att="retrograde" title="Retrograde: gegen die Flugrichtung" data-i18n-title style="color:#ffd84d">▼</button>
+          <button data-att="normal" title="Normal" data-i18n-title style="color:#e07bff">◭</button>
+          <button data-att="antinormal" title="Antinormal" data-i18n-title style="color:#e07bff">◮</button>
+          <button data-att="radialOut" title="Radial aus: vom Körper weg" data-i18n-title style="color:#4fe3ff">⊕</button>
+          <button data-att="radialIn" title="Radial ein: zum Körper hin" data-i18n-title style="color:#4fe3ff">⊖</button>
+          <button data-att="target" title="Ziel" data-i18n-title style="color:#c78bff">◎</button>
+          <button data-att="antitarget" title="Gegen das Ziel" data-i18n-title style="color:#c78bff">⊗</button>
+          <button data-att="maneuver" title="Manöver: zur Brennrichtung des nächsten Manöverknotens (Taste Ausrichten)" data-i18n-title style="color:#4d9fff">✦</button>
         </div>
       </div>
       <div id="navball">
-        <div class="spd">Bahn · 0.0 m/s</div>
+        <div class="spd"><span data-i18n>Bahn · 0.0 m/s</span></div>
         <div class="ballWrap"><div class="ball"><div class="nose"></div></div></div>
-        <div class="head">Kurs 000°</div>
+        <div class="head"><span data-i18n>Kurs 000°</span></div>
       </div>
     </div>
   </div>
@@ -447,7 +447,7 @@
         <p data-i18n><b>Schweben</b>: das Schiff hält Höhe und Lage selbst. <b>Flug</b>: du steuerst wie ein Pilot. <b>Ganzkontrolle</b>: du drehst und schiebst das Schiff auf allen sechs Achsen selbst. Tasten und Maus stellst du in den Einstellungen ein.</p>
       </div>
       <div id="menuSystem"></div>
-      <p id="menuWorld1" class="hidden">Du hast Spielstände aus Welt 1 (alter Maßstab). Sie liegen im alten Spiel: <a href="./welt-1/">Welt 1 weiterspielen</a>.</p>
+      <p id="menuWorld1" class="hidden"><span data-i18n>Du hast Spielstände aus Welt 1 (alter Maßstab). Sie liegen im alten Spiel:</span> <a href="./welt-1/"><span data-i18n>Welt 1 weiterspielen</span></a>.</p>
       <button class="go hidden" id="menuContinue" data-i18n>Fortsetzen</button>
       <div class="menuButtons"><button class="go" id="menuGo" data-i18n>Starten</button><button id="menuCenter" data-i18n>Weltraumcenter</button><button id="menuSaves" data-i18n>Spielstände</button><button id="menuSettings" data-i18n>Einstellungen</button></div>
       <div class="menuLinks"><a href="../../index.html" data-i18n>← Alle Spiele</a><span><a href="https://elmarhepp.de/impressum" data-i18n>Impressum</a> · <a href="../../datenschutz.html" data-i18n>Datenschutz</a></span></div>
@@ -458,7 +458,7 @@
     <div id="lostPanel" class="hidden"></div>
   </div>
 </div>
-<div id="loading" data-i18n>Lade Grünhafen …</div>
+<div id="loading" data-i18n><span data-i18n>Lade Grünhafen …</span></div>
 <div id="turnPhone">⟲<br>Bitte das Gerät quer halten</div>
 
 <script type="module" src="/src/main.ts"></script>

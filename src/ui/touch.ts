@@ -3,6 +3,7 @@
 // bound, so the game reads them like the keyboard; the sticks are read directly (left, right).
 import type { Action, Bindings } from '../input/bindings';
 import type { Input } from '../input/input';
+import { tr } from '../i18n';
 
 /** what is controlled: the buttons and sticks follow it */
 export type TouchContext = 'landed' | 'hover' | 'flight' | 'full' | 'foot' | 'map' | 'none';
@@ -172,7 +173,7 @@ export class TouchControls {
   private button(b: Btn) {
     const el = document.createElement('button');
     el.className = 'tBtn' + (b.hold ? ' hold' : '');
-    el.textContent = b.label;
+    el.textContent = tr(b.label);
     el.addEventListener('pointerdown', (e) => {
       e.preventDefault();
       const code = this.bindings()[b.action];

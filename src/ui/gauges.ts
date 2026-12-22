@@ -1,3 +1,4 @@
+import { onLangChange, tr } from '../i18n';
 // Analog gauges around the navball (after KSP): on the left two arcs side by side, the vertical speed (outer,
 // zero in the middle, up is up, logarithmic) and the thrust (inner, 0 at the bottom, full at the top); on the
 // right the acceleration one feels (a G-meter: standing on the ground it shows the gravity, in free fall 0).
@@ -65,6 +66,7 @@ export class Gauges {
   private thrust: Arc;
   private acc: Arc;
   private accText: SVGTextElement;
+  private names: SVGTextElement[] = [];
   private last = 0;
   private accShown = 0;
 
@@ -96,9 +98,12 @@ export class Gauges {
       if (a !== 5 && a !== 30) this.label(this.acc.angle(f), 124, String(a));
     }
     // names in the corners, and the number
-    this.text(8, 12, '▲ Vertikal', 'gName', 'start');
-    this.text(8, GAUGE_H - 10, 'Schub', 'gName thr', 'start');
-    this.text(GAUGE_W - 8, 12, 'Beschl.', 'gName', 'end');
+    this.names = [
+      this.text(8, 12, '', 'gName', 'start', '▲ ', 'Vertikal'),
+      this.text(8, GAUGE_H - 10, '', 'gName thr', 'start', '', 'Schub'),
+      this.text(GAUGE_W - 8, 12, '', 'gName', 'end', '', 'Beschl.'),
+    ];
+    onLangChange(() => this.names.forEach((n) => (n.textContent = n.dataset.prefix! + tr(n.dataset.de!))));
     this.accText = this.text(GAUGE_W - 8, GAUGE_H - 10, '0.0 m/s²', 'gNum', 'end');
     // the needles on top
     for (const a of [this.vs, this.thrust, this.acc]) this.el.append(a.needle);
@@ -117,9 +122,14 @@ export class Gauges {
     return { r, w, angle, zero, fill, needle, shown: zero };
   }
 
-  private text(x: number, y: number, text: string, cls: string, anchor: string): SVGTextElement {
+  private text(x: number, y: number, text: string, cls: string, anchor: string, prefix = '', de = ''): SVGTextElement {
     const t = svg('text', { x, y, class: cls, 'text-anchor': anchor, 'dominant-baseline': 'central' }, this.el);
-    t.textContent = text;
+    if (de) {
+      // a label that follows the language: kept with its German text
+      t.dataset.prefix = prefix;
+      t.dataset.de = de;
+      t.textContent = prefix + tr(de);
+    } else t.textContent = text;
     return t;
   }
 

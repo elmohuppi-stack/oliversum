@@ -2,6 +2,7 @@
 // go to anything out there, recover what stands on Grünhafen (its crew goes back to the base), and see
 // who is at the base and who is missing.
 
+import { tr, tf } from '../i18n';
 import { isFalkeClass, type VehicleKind } from '../ship/spec';
 
 /** where a new ship starts at home: the pad, the runway, the parking lot or the balloon field (11.12.2026) */
@@ -119,11 +120,10 @@ export class Center {
     const btn = (text: string, onclick: () => void, cls = '') => el('button', { textContent: text, className: cls, onclick });
 
     p.replaceChildren(
-      el('h2', { textContent: 'Weltraumcenter Grünhafen' }),
+      el('h2', { textContent: tr('Weltraumcenter Grünhafen') }),
       el('p', {
         className: 'note',
-        textContent: 'Hier startest du neue Schiffe, wechselst zu allem, was unterwegs ist, und birgst, was auf Grünhafen gelandet ist oder steht: '
-          + 'die Mannschaft kehrt in die Basis zurück, das Schiff ist weg.',
+        textContent: tr('Hier startest du neue Schiffe, wechselst zu allem, was unterwegs ist, und birgst, was auf Grünhafen gelandet ist oder steht: die Mannschaft kehrt in die Basis zurück, das Schiff ist weg.'),
       }),
     );
     if (busy) p.append(el('p', { className: 'err', textContent: busy }));
@@ -143,7 +143,7 @@ export class Center {
       }, on ? 'on' : ''));
     }
     if (base.length < seats) {
-      crewSeg.append(btn('+ Anwerben', () => {
+      crewSeg.append(btn(tr('+ Anwerben'), () => {
         const n = api.hire();
         if (this.crew.length < seats) this.crew.push(n);
         this.chosenOnce = true;
@@ -152,20 +152,20 @@ export class Center {
     }
     const there = api.onSite(this.site);
     const ok = !busy && (!vehicle.needsPilot || this.crew.length > 0);
-    const launch = btn('Starten', () => api.launch(this.kind, this.site, [...this.crew]), 'go');
+    const launch = btn(tr('Starten'), () => api.launch(this.kind, this.site, [...this.crew]), 'go');
     launch.disabled = !ok;
     p.append(
-      el('h3', { textContent: 'Neues Schiff' }),
+      el('h3', { textContent: tr('Neues Schiff') }),
       el('div', { className: 'row' }, el('span', { textContent: 'Fahrzeug' }),
         seg(api.vehicles.map((v) => [v.kind, `${v.name} · ${v.seats} ${v.seats === 1 ? 'Sitz' : 'Sitze'}`] as [VehicleKind, string]), this.kind, (v) => (this.kind = v))),
       el('div', { className: 'row' }, el('span', { textContent: 'Start' }),
-        seg(vehicle.sites.map((x) => [x, SITE_NAME[x]] as [Site, string]), this.site, (v) => (this.site = v))),
-      el('div', { className: 'row' }, el('span', { textContent: `Mannschaft (${this.crew.length}/${seats})` }), crewSeg),
+        seg(vehicle.sites.map((x) => [x, tr(SITE_NAME[x])] as [Site, string]), this.site, (v) => (this.site = v))),
+      el('div', { className: 'row' }, el('span', { textContent: tf('Mannschaft ({n}/{seats})', { n: this.crew.length, seats }) }), crewSeg),
     );
-    if (!base.length) p.append(el('p', { className: 'note', textContent: 'In der Basis ist gerade niemand. Wirb jemanden an, oder birg ein Schiff mit Mannschaft.' }));
-    if (!isFalkeClass(vehicle.kind)) p.append(el('p', { className: 'note', textContent: 'Erste Testversion aus der langsamen Zeit: zum Ausprobieren, noch ohne Feinschliff.' }));
-    if (vehicle.needsPilot && !this.crew.length) p.append(el('p', { className: 'note', textContent: `${vehicle.name} braucht jemanden am Steuer: wähle mindestens eine Person.` }));
-    if (there.length) p.append(el('p', { className: 'note', textContent: `${SITE_AT[this.site][0].toUpperCase()}${SITE_AT[this.site].slice(1)}: ${there.join(', ')} · wird beim Start geborgen` }));
+    if (!base.length) p.append(el('p', { className: 'note', textContent: tr('In der Basis ist gerade niemand. Wirb jemanden an, oder birg ein Schiff mit Mannschaft.') }));
+    if (!isFalkeClass(vehicle.kind)) p.append(el('p', { className: 'note', textContent: tr('Erste Testversion aus der langsamen Zeit: zum Ausprobieren, noch ohne Feinschliff.') }));
+    if (vehicle.needsPilot && !this.crew.length) p.append(el('p', { className: 'note', textContent: tf('{name} braucht jemanden am Steuer: wähle mindestens eine Person.', { name: vehicle.name }) }));
+    if (there.length) p.append(el('p', { className: 'note', textContent: `${tr(SITE_AT[this.site])[0].toUpperCase()}${tr(SITE_AT[this.site]).slice(1)}: ${there.join(', ')} · wird beim Start geborgen` }));
     p.append(launch);
 
     // ---- out there ----
@@ -176,19 +176,19 @@ export class Center {
       go.disabled = !!busy;
       rec.disabled = !!busy || c.recover !== null;
       if (c.recover) rec.title = c.recover;
-      const what = c.ship ? `${c.where} · ${c.crew.length ? c.crew.join(', ') : 'leer'}` : `${c.where} · Astronaut zu Fuß`;
+      const what = c.ship ? `${c.where} · ${c.crew.length ? c.crew.join(', ') : tr('leer')}` : tf('{where} · Astronaut zu Fuß', { where: c.where });
       list.append(
         el('div', { className: 'info' }, el('b', { textContent: c.name + (c.controlled ? ' · gesteuert' : '') }),
           el('span', { textContent: what })),
         el('div', { className: 'acts' }, go, rec),
       );
     }
-    p.append(el('h3', { textContent: 'Unterwegs' }), list.childElementCount ? list : el('p', { className: 'note', textContent: 'Nichts unterwegs.' }));
+    p.append(el('h3', { textContent: 'Unterwegs' }), list.childElementCount ? list : el('p', { className: 'note', textContent: tr('Nichts unterwegs.') }));
 
     // ---- the crew ----
     const missing = api.missing();
     p.append(
-      el('h3', { textContent: 'Basis' }),
+      el('h3', { textContent: tr('Basis') }),
       el('p', { className: 'note', textContent: base.length ? base.join(', ') : 'niemand' }),
     );
     if (missing.length) {
@@ -196,10 +196,10 @@ export class Center {
         el('h3', { textContent: 'Vermisst' }),
         el('p', {
           className: 'note',
-          textContent: missing.map((m) => `${m.name} (${m.hours === null ? 'kehrt nicht zurück' : m.hours > 0 ? `zurück in ${fmtHours(m.hours)}` : 'gleich zurück'})`).join(', '),
+          textContent: missing.map((m) => `${m.name} (${m.hours === null ? tr('kehrt nicht zurück') : m.hours > 0 ? `zurück in ${fmtHours(m.hours)}` : tr('gleich zurück')})`).join(', '),
         }),
       );
     }
-    p.append(btn('Zurück', this.back, 'go'));
+    p.append(btn(tr('Zurück'), this.back, 'go'));
   }
 }

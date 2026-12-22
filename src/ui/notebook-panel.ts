@@ -1,10 +1,11 @@
 // The notebook's pages on screen (Scheibe 3.1 and 3.2): the readings, and the first question with its stand and the
 // next thing to do. It shows what systems/notebook.ts holds and passes a typed guess on; it writes nothing itself.
 import { ASK_ALT, NEXT_PLACE, describe, nextAsk, verdict, type Notebook, type Verdict } from '../systems/notebook';
+import { getLang, onLangChange, tr, tf } from '../i18n';
 
 const STAND: Record<Verdict, string> = { offen: 'offen', widerlegt: 'widerlegt', verstanden: 'verstanden' };
 /** 1 000, as the rest of the game writes numbers */
-const grouped = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+const grouped = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, getLang() === 'en' ? ',' : ' ');
 
 export class NotebookPanel {
   readonly el: HTMLDivElement;
@@ -21,21 +22,21 @@ export class NotebookPanel {
   constructor(parent: HTMLElement, private onGuess: (celsius: number) => void) {
     this.el = document.createElement('div');
     this.el.id = 'notebook';
-    this.el.setAttribute('aria-label', 'Notizbuch');
+    this.keep(this.el, 'aria', 'Notizbuch');
     Object.assign(this.el.style, {
       position: 'fixed', top: '96px', left: '12px', width: 'min(340px, 92vw)', maxHeight: '60vh', overflowY: 'auto',
       padding: '10px 12px', background: 'rgba(8, 18, 28, 0.9)', color: '#cfe6f2', border: '1px solid rgba(120, 180, 210, 0.35)',
       borderRadius: '6px', font: '13px/1.45 system-ui, sans-serif', zIndex: '20', display: 'none',
     });
     const title = document.createElement('div');
-    title.textContent = 'Notizbuch';
+    this.keep(title, 'text', 'Notizbuch');
     Object.assign(title.style, { fontWeight: '600', letterSpacing: '0.08em', textTransform: 'uppercase', fontSize: '12px', marginBottom: '6px', opacity: '0.8' });
 
     // the first question
     this.question = document.createElement('div');
     Object.assign(this.question.style, { borderBottom: '1px solid rgba(120, 180, 210, 0.25)', paddingBottom: '8px', marginBottom: '8px' });
     const q = document.createElement('div');
-    q.textContent = 'Die Berge kühlen die Luft.';
+    this.keep(q, 'text', 'Die Berge kühlen die Luft.');
     q.style.fontStyle = 'italic';
     this.tag = document.createElement('span');
     Object.assign(this.tag.style, { marginLeft: '8px', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.06em', opacity: '0.75' });
@@ -48,11 +49,11 @@ export class NotebookPanel {
     this.input.type = 'number';
     this.input.step = '0.1';
     this.input.placeholder = '°C';
-    this.input.setAttribute('aria-label', 'Vorhersage in °C');
+    this.keep(this.input, 'aria', 'Vorhersage in °C');
     Object.assign(this.input.style, { width: '90px', font: 'inherit', padding: '3px 6px', background: '#0d1d2b', color: '#cfe6f2', border: '1px solid rgba(120, 180, 210, 0.4)', borderRadius: '4px' });
     const go = document.createElement('button');
     go.type = 'submit';
-    go.textContent = 'Vorhersage';
+    this.keep(go, 'text', 'Vorhersage');
     Object.assign(go.style, { font: 'inherit', padding: '3px 10px', background: '#1d3a52', color: '#cfe6f2', border: '1px solid rgba(120, 180, 210, 0.5)', borderRadius: '4px', cursor: 'pointer' });
     this.form.append(this.input, go);
     this.form.addEventListener('submit', (e) => {
@@ -65,15 +66,35 @@ export class NotebookPanel {
     this.question.append(q, this.hint, this.form);
 
     this.empty = document.createElement('p');
-    this.empty.textContent = 'Noch keine Messung. Taste 1 (oder „Heft +“) trägt Temperatur und Druck ein, wo du gerade bist.';
+    this.keep(this.empty, 'text', 'Noch keine Messung. Taste 1 (oder „Heft +“) trägt Temperatur und Druck ein, wo du gerade bist.');
     this.empty.style.margin = '0 0 6px';
     this.list = document.createElement('ol');
     Object.assign(this.list.style, { margin: '0', paddingLeft: '1.6em' });
     this.el.append(title, this.question, this.empty, this.list);
     parent.append(this.el);
+    onLangChange(() => this.relabel());
   }
 
   get open() { return this.shown; }
+
+  /** texts that are set once: they are kept here, so a change of language can set them again */
+  private kept: [HTMLElement, 'text' | 'aria', string][] = [];
+  private lastNb: Notebook | null = null;
+
+  private keep(node: HTMLElement, how: 'text' | 'aria', de: string) {
+    this.kept.push([node, how, de]);
+    if (how === 'text') node.textContent = tr(de);
+    else node.setAttribute('aria-label', tr(de));
+  }
+
+  /** the texts in the current language, the pages again */
+  private relabel() {
+    for (const [node, how, de] of this.kept) {
+      if (how === 'text') node.textContent = tr(de);
+      else node.setAttribute('aria-label', tr(de));
+    }
+    if (this.lastNb) this.render(this.lastNb);
+  }
 
   toggle(nb: Notebook) {
     this.shown = !this.shown;
@@ -83,12 +104,13 @@ export class NotebookPanel {
 
   /** the pages again, e.g. after a new reading or guess while open */
   render(nb: Notebook) {
+    this.lastNb = nb;
     const v = verdict(nb), ask = nextAsk(nb);
-    this.tag.textContent = STAND[v];
-    if (v === 'offen') this.hint.textContent = 'Miss auf einem Hang und über dem Meer, in gleicher Höhe (Taste 1 an beiden Orten).';
-    else if (v === 'verstanden') this.hint.textContent = `Das Gesetz trägt: Die Luft wird mit der Höhe kälter, nicht durch das Gestein darunter. Nächster Ort: ${NEXT_PLACE.name}. ${NEXT_PLACE.why}`;
-    else if (ask === ASK_ALT[0]) this.hint.textContent = `Vorhersage: Wie warm ist die Luft in ${grouped(ASK_ALT[0])} m über dem Meer?`;
-    else this.hint.textContent = `Anwendung: Wie warm ist es auf einem Gipfel von ${grouped(ASK_ALT[1])} m über dem Meer?`;
+    this.tag.textContent = tr(STAND[v]);
+    if (v === 'offen') this.hint.textContent = tr('Miss auf einem Hang und über dem Meer, in gleicher Höhe (Taste 1 an beiden Orten).');
+    else if (v === 'verstanden') this.hint.textContent = tf('Das Gesetz trägt: Die Luft wird mit der Höhe kälter, nicht durch das Gestein darunter. Nächster Ort: {name}. {why}', { name: tr(NEXT_PLACE.name), why: tr(NEXT_PLACE.why) });
+    else if (ask === ASK_ALT[0]) this.hint.textContent = tf('Vorhersage: Wie warm ist die Luft in {h} m über dem Meer?', { h: grouped(ASK_ALT[0]) });
+    else this.hint.textContent = tf('Anwendung: Wie warm ist es auf einem Gipfel von {h} m über dem Meer?', { h: grouped(ASK_ALT[1]) });
     this.form.style.display = ask === null ? 'none' : 'flex';
     this.empty.style.display = nb.entries.length ? 'none' : 'block';
     this.list.replaceChildren(...nb.entries.map((e) => {
