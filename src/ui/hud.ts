@@ -85,6 +85,9 @@ export class Hud {
   private level = $('hLevel');
   private air = $('hAir');
   private fuelK = $('hFuelK');
+  /** the way to a moon's low orbit, set by the game while a moon is the target (roadmap 2.2) */
+  private reachText = '';
+  setReach(text: string) { this.reachText = text; }
   private fuelBar = $('hFuelBar');
   private hull = Array.from($('hHull').querySelectorAll('i'));
   private keys = $('keys');
@@ -297,7 +300,7 @@ export class Hud {
     this.fuelBar.parentElement!.classList.toggle('low', share < 0.15);
     // the slow vehicles use so little that a delta-v means nothing; what drives them is open (at 1 % O₂ nothing
     // burns in the open air, weltenbau Frage 62)
-    this.fuelK.textContent = !isFalkeClass(spec.kind) ? tr('Vorrat · reicht lange') : tf('Treibstoff · Δv {dv} m/s', { dv: deltaV(spec, s.fuel).toFixed(0) });
+    this.fuelK.textContent = !isFalkeClass(spec.kind) ? tr('Vorrat · reicht lange') : tf('Treibstoff · Δv {dv} m/s', { dv: deltaV(spec, s.fuel).toFixed(0) }) + (this.reachText ? ` · ${this.reachText}` : '');
     if (this.hull.length !== HULL_MAX) console.warn('HUD hull segments do not match HULL_MAX');
   }
 }

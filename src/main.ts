@@ -32,7 +32,8 @@ import { CourseHold } from './ship/hold';
 import { buildFalke, buildHyperfalke, collisionOf, type ShipView } from './ship/falke-model';
 import { basisQuat, HULL_MAX, landedOn, noControls, spawnAt, spawnOnPad, step, tangent, type FlyMode, type Obstacle, type ShipEvent, type ShipState } from './ship/flight';
 import { shipContacts, shipSolid } from './ship/contacts';
-import { lightness } from './ship/fuel';
+import { deltaV, lightness } from './ship/fuel';
+import { toMoonOrbit } from './orbit/reach';
 import { FALKE, HYPERFALKE, isFalkeClass, specOf, VEHICLES, type ShipSpec, type VehicleKind } from './ship/spec';
 import { buildVehicle } from './ship/vehicle-models';
 import { ARCHETYPES, paramsOf } from './systems/archetypes';
@@ -2535,6 +2536,16 @@ async function start() {
       };
     }
     refreshAtt();
+    // the way to a moon's low orbit, while the moon is the target and the ship flies above the air (roadmap 2.2)
+    {
+      const atm = planet.atmosphere, aboveAir = !atm || ship.pos.length() - planet.radius > atm.top;
+      const moonB = target?.body && target.body.parent === curBody && target.body !== curBody ? target.body : null;
+      if (moonB && aboveAir && ship.mode !== 'landed' && isFalkeClass(curSpec().kind)) {
+        const w = toMoonOrbit(ship.pos, ship.vel, planet.gm, { gm: moonB.def.gm, radius: moonB.def.radius, a: (moonB.orbit as { a: number }).a });
+        const have = deltaV(curSpec(), ship.fuel);
+        hud.setReach(tf('bis {name} Orbit: {need} m/s · {have} m/s da', { name: moonB.def.name, need: Math.round(w.total), have: Math.round(have) }));
+      } else hud.setReach('');
+    }
     hud.update(ship, planet, curSpec(), camera, dt, hint, stick, tInfo, navVel, footHud, turning(planet, fPos) ? surfaceVel(planet, fPos, fVel, overGround) : null);
     // the path changes with every burn: recompute a few times a second (it costs a few milliseconds).
     // Also needed in the time warp, which stops at the closest approach.

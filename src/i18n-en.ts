@@ -340,6 +340,7 @@ export const EN: Record<string, string> = {
   "Vorhersage in der Toleranz (±3 K) · {h} m": "Prediction within tolerance (±3 K) · {h} m",
   "Nichts zu messen: {name} hat hier keine Luft": "Nothing to measure: {name} has no air here",
   "„Die Berge kühlen die Luft“ ist jetzt {after} · Taste 2 zeigt das Heft": "„The mountains cool the air“ is now {after} · key 2 shows the notebook",
+  "bis {name} Orbit: {need} m/s · {have} m/s da": "to {name} orbit: {need} m/s · {have} m/s here",
   "Eingetragen · fast gleich hoch: {d} m Unterschied, höchstens {m} m zählen": "Entered · almost the same height: {d} m apart, at most {m} m count",
   "Eintrag {a} am Hang und Eintrag {b} über dem Meer: gleich hoch und gleich kalt, auch ohne Berg.": "Entry {a} on the slope and entry {b} over the sea: same height, same cold, even without a mountain.",
   "Fast: Eintrag {a} und {b} liegen {d} m auseinander. Höchstens {m} m zählen als gleich hoch.": "Almost: entries {a} and {b} are {d} m apart. At most {m} m count as the same height.",
