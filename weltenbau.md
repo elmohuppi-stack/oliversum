@@ -1,4 +1,4 @@
-# Oliversum – Weltenbau
+# Sternentdeckung – Weltenbau
 
 Neu geschrieben am 11. Dezember 2026, nach den Spielentscheidungen und den Prüfungen 5.19 bis 5.21. Hier steht die **Erzählung** der Welt: was in diesem Universum gilt, warum, und was daraus folgt. Die **tragenden Zahlen** mit Prüfstand stehen nur in der [Weltkarte](weltkarte.md); dieser Text nennt sie höchstens zur Orientierung und verweist auf den Knoten (F2, L1 …). Das Spiel beschreibt [plan.md](plan.md).
 
@@ -203,4 +203,4 @@ Die Nummern laufen weiter; beantwortete und überholte Fragen 1–62 stehen in [
 <a id="fahrplan"></a>
 ## 11. Fahrplan
 
-Der Fahrplan steht nur in [ROADMAP.md](ROADMAP.md). Seit dem 19. Dezember 2026 ist die Welt als **Welt 1.0 eingefroren**: Die Setzungen in [Abschnitt 2](#dehnungen) gelten; gerechnet wird nur noch, was eine Scheibe der Roadmap für das Spiel braucht.
+Der Fahrplan steht nur in [ROADMAP.md](ROADMAP.md). Seit dem 19. Dezember 2026 ist die Welt **eingefroren**: Die Setzungen in [Abschnitt 2](#dehnungen) gelten; gerechnet wird nur noch, was eine Scheibe der Roadmap für das Spiel braucht.

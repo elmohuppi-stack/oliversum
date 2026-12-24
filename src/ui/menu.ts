@@ -6,7 +6,7 @@ import type { Input } from '../input/input';
 import { fileName, parseSave, type SaveGame, type SaveStore } from '../save';
 import { saveSettings, type Settings } from '../settings';
 import { Center, type CenterApi } from './center';
-import { SIZE_NAME, type PlanetSize } from '../systems/standard';
+import { menuSizes, SIZE_NAME } from '../systems/standard';
 
 const el = <K extends keyof HTMLElementTagNameMap>(tag: K, props: Record<string, unknown> = {}, ...kids: (Node | string)[]): HTMLElementTagNameMap[K] => {
   const e = Object.assign(document.createElement(tag), props) as HTMLElementTagNameMap[K];
@@ -294,10 +294,10 @@ export class Menu {
 
     this.panel.append(
       el('h2', { textContent: tr('Welt') }),
-      choice(tr('Planetengröße'), s.planetSize, (Object.keys(SIZE_NAME) as PlanetSize[]).map((v) => [v, tr(SIZE_NAME[v])]), (v) => (s.planetSize = v)),
+      choice(tr('Planetengröße'), s.planetSize, menuSizes(s.planetSize).map((v) => [v, tr(SIZE_NAME[v])]), (v) => (s.planetSize = v)),
       el('p', {
         className: 'note',
-        textContent: tr('Kopernikus ist der Standard: Grünhafen hat 6,35 km Radius, die Nachbarplaneten sind 59 bis 259 km entfernt. Ein kleines bisschen kleiner: Grünhafen hat 65 m Radius, man fliegt mit Schweben fast schon davon. Klein: 260 m Radius, die Nachbarplaneten sind 2,4 bis 11 km entfernt, alles ist schnell erreicht. Mittel: 910 m Radius, 8 bis 37 km. Groß: 2,6 km Radius, 24 bis 106 km. Ein kleines bisschen größer: 26 km Radius, 240 bis 1 060 km. Schwerkraft und Schiff bleiben gleich. Ein Wechsel baut die Welt neu auf, du startest wieder am Landeplatz.'),
+        textContent: tr('Newton ist der Standard: Grünhafen hat 63,7 km Radius und dichte Luft aus Xenon. Kopernikus ist die alte Welt: Grünhafen hat 6,35 km Radius, die Nachbarplaneten sind 59 bis 259 km entfernt. Das Schiff bleibt gleich. Ein Wechsel baut die Welt neu auf, du startest wieder am Landeplatz.'),
       }),
       choice(tr('Grafik'), s.graphics, [['high', tr('Hoch')], ['medium', tr('Mittel')], ['low', tr('Niedrig')]], (v) => (s.graphics = v)),
       el('p', {

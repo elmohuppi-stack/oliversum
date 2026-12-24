@@ -4,9 +4,9 @@ Ein kleines Sonnensystem zum Erkunden, in 3D im Browser (Vite, TypeScript, Three
 
 ## Stand
 
-- **Code: Version 0.6.96.** Neue Spiele beginnen auf **Newton**, der neuen Welt im Maßstab 1:100 (Zahlen im Weltblatt `src/world/sheet2.ts`). Die alten Größen, darunter „Kopernikus“ (G = 1000×, 1 bar Schwerluft), sind in den Einstellungen weiter wählbar. Gebaut sind unter anderem der Falke (VTOL-Raumflugzeug), Karte mit Manöverknoten, Flughilfen, Treibstoff, Astronaut zu Fuß, mehrere Planeten und Monde mit Gelände, Tag und Nacht, Wind, Klang, Spielstände, Touch-Steuerung und erste Testversionen von Auto, Ballon und Frühflugzeug.
+- **Code: Version 0.6.97.** Neue Spiele beginnen auf **Newton**, der neuen Welt im Maßstab 1:100 (Zahlen im Weltblatt `src/world/sheet2.ts`). Die alte Welt „Kopernikus“ (G = 1000×, 1 bar Schwerluft) ist in den Einstellungen weiter wählbar. Gebaut sind unter anderem der Falke (VTOL-Raumflugzeug), Karte mit Manöverknoten, Flughilfen, Treibstoff, Astronaut zu Fuß, mehrere Planeten und Monde mit Gelände, Tag und Nacht, Wind, Klang, Spielstände, Touch-Steuerung und erste Testversionen von Auto, Ballon und Frühflugzeug.
 - **Welt: am 11. Dezember 2026 neu entschieden.** Maßstab 1:100 (G = 100×, Grünhafen R 63,71 km), ein anomaler Leuchtkörper als Stern, 10 bar Xenonluft, kein Feuer an offener Luft, Tag 4–6 h. Die Zahlen stehen in [weltkarte.md](weltkarte.md), die Erzählung in [weltenbau.md](weltenbau.md).
-- **Als Nächstes** steht in der [Roadmap](ROADMAP.md): aufräumen (1), Newton von Hand fliegen (2), das Notizbuch verbessern und testen, ob Messen Spaß macht (3), prüfen, ob die Luft hält (4), eine dichte Gegend gestalten (5), dann das System (6).
+- **Als Nächstes** steht in der [Roadmap](ROADMAP.md): von Hand zum Berg fliegen (2), das Notizbuch verbessern und testen, ob Messen Spaß macht (3), prüfen, ob die Luft hält (4), eine dichte Gegend gestalten (5), dann das System (6).
 
 ## Starten, bauen, testen
 
@@ -31,7 +31,7 @@ Die vollständige Beschreibung von Bedienung, Touch-Steuerung und Werkstatt-Para
 
 ## Veröffentlichen
 
-Oliversum läuft online unter `https://games.elmarhepp.de/games/oliversum/` (Spielesammlung, Adresse unverändert, damit die Spielstände im Browser bleiben). Es wird auf dem Server in einem eigenen Container gebaut: ein Push auf `master` rollt aus (GitHub Actions, Workflow `deploy`), zurück geht es über *Actions → deploy → Run workflow* mit einem älteren Commit. Kein Kopieren in `../games` mehr. Vor jedem Ausrollen die Version in `package.json` erhöhen; sie erscheint im Menü und unten rechts, mit Commit und Baudatum (auf dem Server fehlt `.git` im Build, dort steht der Commit leer). Das Startmenü verlinkt relativ auf `../../index.html` und `../../datenschutz.html`; lokal führen diese Links ins Leere.
+Sternentdeckung läuft online unter `https://games.elmarhepp.de/games/oliversum/` (Spielesammlung, Adresse unverändert, damit die Spielstände im Browser bleiben). Es wird auf dem Server in einem eigenen Container gebaut: ein Push auf `master` rollt aus (GitHub Actions, Workflow `deploy`), zurück geht es über *Actions → deploy → Run workflow* mit einem älteren Commit. Kein Kopieren in `../games` mehr. Vor jedem Ausrollen die Version in `package.json` erhöhen; sie erscheint im Menü und unten rechts, mit Commit und Baudatum (auf dem Server fehlt `.git` im Build, dort steht der Commit leer). Das Startmenü verlinkt relativ auf `../../index.html` und `../../datenschutz.html`; lokal führen diese Links ins Leere.
 
 ## Wo was steht
 

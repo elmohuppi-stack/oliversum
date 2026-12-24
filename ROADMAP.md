@@ -44,7 +44,7 @@ Dies ist die einzige Reihenfolge der Arbeit; `plan.md`, Weltenbau und Weltkarte 
 | Bewohner | **Grünhafen ist bewohnt, und draußen gibt es wenige kleine Posten** (24. Dezember 2026). Näheres unter [Bewohner und Posten](#bewohner) |
 | Größe | **Grünhafen bleibt bei 63,7 km Radius.** Gestaltet wird vorerst nur eine Gegend |
 | Rückweg | **Müsste Grünhafen für seine Luft noch größer sein, gehen wir zurück auf 1:1000** (Kopernikus, 6,35 km Radius). Größer als heute wird er nicht. Geprüft wird das einmal, in Scheibe 4 |
-| Welt | Welt 1.0 ist eingefroren. Setzungen: [Weltenbau 2](weltenbau.md#dehnungen), Zahlen: `sheet2.ts` |
+| Welt | Die Welt ist eingefroren (Stand 19. Dezember 2026). Setzungen: [Weltenbau 2](weltenbau.md#dehnungen), Zahlen: `sheet2.ts` |
 | Klima | 312 K am Meer, nach oben kälter bis 220 K in 1,8 km Höhe, darüber gleich kalt |
 | Gelände | höchstens etwa 3 % der Kugel über 350 m, Gipfel bis etwa 2 km, Meer im Mittel 180–400 m tief |
 | Monde | Kiesel (500 km), Schönheit (3 400 km), Krümel (5 200 km, rückläufig) |
@@ -64,24 +64,14 @@ Dies ist die einzige Reihenfolge der Arbeit; `plan.md`, Weltenbau und Weltkarte 
 
 ## 4. Scheiben
 
-### Scheibe 1 – Aufräumen
-
-Kurz halten: nur was das Weiterarbeiten sicherer macht.
-
-| Schritt | Fertig, wenn |
-|---|---|
-| 1.2 Tests vor dem Ausrollen | Ein roter Test verhindert, dass ein Push live geht |
-| 1.3 Ein Name je Sache: Das Spiel heißt **Sternentdeckung**, der Planet **Grünhafen**, das System **Aletheia**. „Newton“ bleibt nur als Name der Größe in den Einstellungen | README, Roadmap und Plan benutzen nur diese Namen. Schlüssel für Spielstände bleiben unverändert |
-| 1.4 **Fünf alte Größen aus der Auswahl nehmen,** nur Newton und Kopernikus bleiben | Spielstände mit einer alten Größe laden weiter oder sagen verständlich, warum nicht |
-
 ### Scheibe 2 – Einmal wirklich geflogen
 
 Der automatische Testflug kommt zu Kiesel und heil zurück. Es fehlt der Mensch am Steuer.
 
 | Schritt | Fertig, wenn |
 |---|---|
-| 2.1 **Der Flug zum Berg** (Spieler): Start, 12 km Flug, Landung am Hang, über das Meer, zurück | Protokoll `stufen/newton.md` mit Dauer, Gefühl für die Größe, Rucklern und allem, was gestört hat |
-| 2.2 **Der Flug zu Kiesel** (Spieler): Bahn, Landung, Tanken, Rückweg | Im selben Protokoll: Reicht der Tank? Der Testpilot braucht 1 780 von 1 902 m/s |
+| 2.1 **Der Flug zum Berg:** Der Spieler fliegt selbst eine Runde und erzählt, wie sie war | Die Fragen in [stufen/flug-zum-berg.md](stufen/flug-zum-berg.md) sind beantwortet |
+| 2.2 **Der Flug zu Kiesel** (Spieler): Bahn, Landung, Tanken, Rückweg | In derselben Datei: Reicht der Tank? Der Testpilot braucht 1 780 von 1 902 m/s |
 | 2.3 Die gefundenen Störungen beheben, die den Flug zum Berg betreffen | Der Spieler fliegt ihn noch einmal ohne Ärger |
 
 Für den Spieltest in Scheibe 3 zählt nur der Berg. Was Kiesel betrifft, kommt in Scheibe 6.
@@ -175,8 +165,8 @@ Vorschläge, aus denen der Spieler wählt:
 
 - **`main.ts` schrumpft.** Die Funktion `start()` hat 2 425 Zeilen. Wer dort etwas ändert, zieht den betroffenen Teil in ein eigenes Modul. Am Ende jeder Scheibe hat die Datei weniger Zeilen als am Anfang.
 - **Alte Größen gehen nach Scheibe 4.** Bis dahin bleiben Newton und Kopernikus wählbar. „Groß“ steckt noch als Rechenbasis im Code und wird erst danach abgelöst.
-- **Ziel im Tiefflug:** 60 Bilder pro Sekunde auf dem Mac. Auf dem schwächeren Linux-Laptop sind es über Newton etwa 28 (0.6.94).
-- **Offen:** Beim schnellen Abstieg aus 15 km stockt Newton einmal für etwa 1 s. Ursache unbekannt.
+- **Ziel im Tiefflug:** 60 Bilder pro Sekunde auf dem Mac. Auf dem schwächeren Linux-Laptop sind es über Grünhafen (Größe Newton) etwa 28 (0.6.94).
+- **Offen:** Beim schnellen Abstieg aus 15 km auf Grünhafen stockt das Bild einmal für etwa 1 s. Ursache unbekannt.
 - **Verworfen:** Kacheln bündeln mit `BatchedMesh`. Es gab halb so viele Zeichenaufrufe, aber keine kürzeren Bilder.
 - **Genauigkeit:** Bei 64 km Radius rundet die Grafikkarte auf etwa 4 mm. Shader brauchen einen Nullpunkt nahe der Kamera.
 

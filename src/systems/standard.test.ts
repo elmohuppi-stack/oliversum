@@ -7,7 +7,7 @@ import { groundNormal, groundRadius } from '../physics/ground';
 import { noControls, spawnOnPad, step, type ShipEvent } from '../ship/flight';
 import { FALKE } from '../ship/spec';
 import { angDist, randDir, rng } from '../world/noise';
-import { allPlanets, gruenhafen, positionAt, setTime, standardSystem, velocityAt } from './standard';
+import { allPlanets, gruenhafen, positionAt, setTime, standardSystem, velocityAt, menuSizes } from './standard';
 
 describe('planets', () => {
   const planets = allPlanets();
@@ -82,6 +82,11 @@ describe('runway', () => {
 });
 
 describe('sizes', () => {
+  it('the menu offers Newton and Kopernikus; a game in an old size also sees its own', () => {
+    expect(menuSizes('welt2')).toEqual(['welt2', 'kopernikus']);
+    expect(menuSizes('gross')).toEqual(['welt2', 'kopernikus', 'gross']);
+  });
+
   it('scale radii, heights, orbits and spheres of influence, but keep surface gravity and the landing spot', () => {
     const big = standardSystem('gross'), small = standardSystem('klein'), mid = standardSystem('mittel');
     expect(big.bodies[0].def.radius).toBe(2600);

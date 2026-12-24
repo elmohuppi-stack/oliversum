@@ -25,6 +25,12 @@ export const SIZE_NAME: Record<PlanetSize, string> = {
   kopernikus: 'Kopernikus (die alte Welt, Grünhafen 12,7 km breit)', welt2: 'Newton (Standard, Grünhafen 127 km breit)', kleiner: 'Ein kleines bisschen kleiner', klein: 'Klein', mittel: 'Mittel', gross: 'Groß', groesser: 'Ein kleines bisschen größer',
 };
 
+/** the sizes one can choose (24.12.2026). The five others still load from old saves; `current` stays in the list, so such a game shows its own size */
+export const menuSizes = (current: PlanetSize): PlanetSize[] => {
+  const sizes: PlanetSize[] = ['welt2', 'kopernikus'];
+  return sizes.includes(current) ? sizes : [...sizes, current];
+};
+
 /** orbital phase of Grünhafen; fixes where the sun stands */
 const HOME_PHASE = 0.55;
 /** a time at Kopernikus (s), in Groß seconds: times go with the square root of the size */

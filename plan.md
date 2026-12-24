@@ -1,4 +1,4 @@
-# Oliversum – Plan
+# Sternentdeckung – Plan
 
 Stand: 22. Dezember 2026. **Code: Version 0.6.90**, neue Spiele beginnen auf Newton (Maßstab 1:100, `sheet2.ts`). Die folgende Beschreibung stammt vom 13. Dezember und gilt für **0.6.71** (Astronaut: Das Rollen entsteht aus seiner Form statt aus einer Dämpfung: acht Buckel und der Rucksack zählen nur, solange er liegt oder taumelt; er beschleunigt auf Hängen, springt auf, taumelt und kommt von selbst zur Ruhe; Aufstehen ab 1 m/s, nie kopfüber; die Augen in der 1. Person bleiben über dem Boden; Tests `roll.test.ts`). **Später, nicht jetzt:** Der Astronaut bekommt Gelenke (Rumpf, Arme, Beine), und Schiffe bestehen aus mehreren Teilen, bleiben aber steif, noch im alten Maßstab (G = 1000×, Grünhafen R 6,35 km bei der Standardgröße Kopernikus, 1 bar Schwerluft, Sonnentag 20 min). **Welt: am 11. Dezember 2026 neu entschieden** – Maßstab 1:100, ein anomaler Leuchtkörper als Stern, 10 bar Xenon, kein Feuer an offener Luft, Tag 4–6 h ([2](#entscheidungen)). Die Welt erzählt [weltenbau.md](weltenbau.md), ihre tragenden Zahlen und deren Prüfstand stehen in [weltkarte.md](weltkarte.md). Was als Nächstes gebaut wird: [Reihenfolge der Arbeit](#reihenfolge).
 
@@ -83,7 +83,7 @@ Festgehalten am 8. Dezember 2026 (Wunsch des Spielers), weil drei eigene Projekt
 
 **Die vier Spiele im Vergleich** (Benweltall und „Frontier“ am 8. Dezember 2026 gelesen):
 
-| | **Oliversum** | **Benweltall** (gebaut) | **Frontier** (Konzept) | **KSP** | **Outer Wilds** |
+| | **Sternentdeckung** | **Benweltall** (gebaut) | **Frontier** (Konzept) | **KSP** | **Outer Wilds** |
 |---|---|---|---|---|---|
 | Welt | Heimat R 63,5 km (vorerst), System um einen Leuchtkörper, neu auszulegen (Frage 64) | Heimat 600 km, großes System | Körper 3–5 km, System bis ~800 km | Kerbin 600 km, echtes System | ~10 km, 22 Minuten |
 | Physik | **echt**: Einflusssphären, Delta-v, Luft, Treibstoff | arcade: keine Massen, kein Delta-v | arcade: Pulsantrieb, keine Bahnen | echt, in 1/10-Maßstab | handgemachte Rätsel |
@@ -94,9 +94,9 @@ Festgehalten am 8. Dezember 2026 (Wunsch des Spielers), weil drei eigene Projekt
 | Zeit | echt und bleibend | echt | echt | echt | 22-Minuten-Schleife |
 | Was es ist | **fliegen** – und bauen, um fliegen zu können | **bauen** (Spielzeug) | **verstehen** | Raketenbau | ein Rätsel |
 
-**Drei Spiele, ein Instinkt.** Alle drei wollen kleine, handgemachte Sonnensysteme, in denen man die Krümmung sieht und in Minuten von einem Körper zum nächsten kommt. Getrennt sind sie durch den Motor des Fortschritts: **Benweltall = bauen im Spielzeug, Frontier = verstehen, Oliversum = fliegen.** Jede neue Idee gehört genau zu einem der drei; was zwei Spiele gleichzeitig bedient, wird geteilt, nicht doppelt gebaut.
+**Drei Spiele, ein Instinkt.** Alle drei wollen kleine, handgemachte Sonnensysteme, in denen man die Krümmung sieht und in Minuten von einem Körper zum nächsten kommt. Getrennt sind sie durch den Motor des Fortschritts: **Benweltall = bauen im Spielzeug, Frontier = verstehen, Sternentdeckung = fliegen.** Jede neue Idee gehört genau zu einem der drei; was zwei Spiele gleichzeitig bedient, wird geteilt, nicht doppelt gebaut.
 
-**Das Bauen gehört zu Oliversum** (entschieden am 8. Dezember 2026, Wunsch des Spielers): Der Spieler baut seine Fluggeräte **selbst, wie in KSP** – Teile, Masse, Schub, Treibstoff, Schwerpunkt –, aber **klein**: keine riesigen Raketen, 3–4 km/s reichen weit, spät 4–5 (G0, 11./12. Dezember 2026). Das ist kein Widerspruch zu „Oliversum = fliegen“, es ist derselbe Gedanke von der anderen Seite: **Ein Schiff gut zu bauen heißt, die Physik dieser Welt zu verstehen.** Wer baut, rechnet mit 58 kg/m³ Luft, ohne Feuer an offener Luft und mit 0,79 km/s Bahngeschwindigkeit; wer fliegt, merkt, ob es stimmt. Der Unterschied zu Benweltall ist nicht das Bauen, sondern die Physik: Dort ist die Montagehalle arcade (keine Massen, kein Delta-v), hier wiegt jedes Teil. Der Unterschied zu KSP ist das Ziel: **besteigen, nicht besiedeln** – keine Kolonien, keine Produktionsketten, keine Wirtschaft.
+**Das Bauen gehört zu Sternentdeckung** (entschieden am 8. Dezember 2026, Wunsch des Spielers): Der Spieler baut seine Fluggeräte **selbst, wie in KSP** – Teile, Masse, Schub, Treibstoff, Schwerpunkt –, aber **klein**: keine riesigen Raketen, 3–4 km/s reichen weit, spät 4–5 (G0, 11./12. Dezember 2026). Das ist kein Widerspruch zu „Sternentdeckung = fliegen“, es ist derselbe Gedanke von der anderen Seite: **Ein Schiff gut zu bauen heißt, die Physik dieser Welt zu verstehen.** Wer baut, rechnet mit 58 kg/m³ Luft, ohne Feuer an offener Luft und mit 0,79 km/s Bahngeschwindigkeit; wer fliegt, merkt, ob es stimmt. Der Unterschied zu Benweltall ist nicht das Bauen, sondern die Physik: Dort ist die Montagehalle arcade (keine Massen, kein Delta-v), hier wiegt jedes Teil. Der Unterschied zu KSP ist das Ziel: **besteigen, nicht besiedeln** – keine Kolonien, keine Produktionsketten, keine Wirtschaft.
 
 - Was gebaut wird, ist **ein Schiff**, kein Stützpunkt: Rumpf, Sitze, Tanks, Triebwerke, Flügel, Fahrwerk, Instrumente, Module.
 - Bauen scheitert **lehrreich**: zu wenig Schub, Schwerpunkt vor dem Auftrieb, Tank zu klein, kein Oxidator an Bord. Jeder Fehlversuch ist eine Messung (siehe [stufen/erkundung.md](stufen/erkundung.md), „Wie das Spiel merkt, dass man verstanden hat“).
@@ -111,9 +111,9 @@ Festgehalten am 8. Dezember 2026 (Wunsch des Spielers), weil drei eigene Projekt
 - **Reihenfolge** ([ROADMAP.md](ROADMAP.md)): erst Grünhafen im neuen Maßstab und die neue Luft, dann das Notizbuch mit dem Falken, dann das System, dann die langsame Zeit, dann der Hüpfer. Solange bleibt der Falke das Startfahrzeug.
 
 <a id="frontier"></a>
-Daraus folgt die Grenze, die am leichtesten verwischt: **Oliversums Wissen ist Physik, nicht Katalog.** Frontier sammelt Arten, Kristalle und Baupläne; Oliversum misst Gesetze – wie schwer die Luft ist, warum nichts brennt, warum der Stern leuchtet, obwohl er zu leicht dafür ist, warum der Sauerstoff nicht bleibt ([Weltenbau 9](weltenbau.md#anfang)). Funde schalten hier keine Macht frei, sondern **bessere Instrumente** ([stufen/erkundung.md](stufen/erkundung.md)); was gebaut wird, entscheiden Rohstoffe und Handwerk (Stufe 8). Sonst wäre Oliversum „Frontier mit Bahnen“, und Frontier ist das Spiel, das dafür entworfen ist.
+Daraus folgt die Grenze, die am leichtesten verwischt: **Das Wissen in Sternentdeckung ist Physik, nicht Katalog.** Frontier sammelt Arten, Kristalle und Baupläne; Sternentdeckung misst Gesetze – wie schwer die Luft ist, warum nichts brennt, warum der Stern leuchtet, obwohl er zu leicht dafür ist, warum der Sauerstoff nicht bleibt ([Weltenbau 9](weltenbau.md#anfang)). Funde schalten hier keine Macht frei, sondern **bessere Instrumente** ([stufen/erkundung.md](stufen/erkundung.md)); was gebaut wird, entscheiden Rohstoffe und Handwerk (Stufe 8). Sonst wäre Sternentdeckung „Frontier mit Bahnen“, und Frontier ist das Spiel, das dafür entworfen ist.
 
-**Was Oliversum ausdrücklich nicht ist:**
+**Was Sternentdeckung ausdrücklich nicht ist:**
 
 - **kein arcade-Baukasten** ohne Massen und Delta-v (das ist Benweltall) – hier wiegt jedes Teil
 - **kein Kolonisieren**: keine Basen mit Produktionsketten, keine Wirtschaft, kein Handel; gebaut wird ein Schiff, das fliegt
@@ -174,7 +174,7 @@ Daraus folgt die Grenze, die am leichtesten verwischt: **Oliversums Wissen ist P
 
 | Thema | Beschluss | Wo |
 |---|---|---|
-| Abgrenzung | Drei eigene Spiele, drei Motoren des Fortschritts: Benweltall baut im Spielzeug, Frontier versteht, Oliversum fliegt – und baut, weil es versteht | [1b](#ist) |
+| Abgrenzung | Drei eigene Spiele, drei Motoren des Fortschritts: Benweltall baut im Spielzeug, Frontier versteht, Sternentdeckung fliegt – und baut, weil es versteht | [1b](#ist) |
 | Schiffbau | Der Spieler baut seine Schiffe **selbst, wie in KSP**, mit ehrlicher Physik (Masse, Schub, Schwerpunkt); **kein Kolonisieren**, keine Wirtschaft | [1b](#ist), [5](#schiff), Frage 31 |
 | Spieler | **Eine Person**, kein Programm: ein Astronaut mit neutralem Namen (Vorschläge in Frage 30); das Notizbuch hängt an der Person, nicht am Schiff | Frage 30 |
 | Wissen | Funde schalten **Instrumente** frei, keine Macht; das erste Instrument ist das **Notizbuch** | [1b](#frontier), [stufen/erkundung.md](stufen/erkundung.md) |

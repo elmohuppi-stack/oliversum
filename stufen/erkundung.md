@@ -6,7 +6,7 @@ Stand: 11. Dezember 2026, auf die neue Welt gebracht (Konzept vom 7. und 8. Deze
 
 | Frage | Entscheidung | Warum |
 |---|---|---|
-| Was schalten Funde frei? | **Instrumente und Werkzeuge des Messens**, keine Macht: kein Reaktor, kein Sternenantrieb, keine stärkeren Triebwerke. Freigeschaltet wird **nur Passendes**: Viele Funde aus vielen Gebieten bringen kein besseres Zählrohr, dafür braucht es Funde zu Strahlung. Wissen führt zu besserem Wissen | Sonst wäre Oliversum „Frontier mit Bahnen“ – dort schaltet der Codex Baupläne frei ([plan.md 1b](../plan.md#frontier)). Was gebaut wird, entscheiden Rohstoffe und Handwerk (Stufe 8) |
+| Was schalten Funde frei? | **Instrumente und Werkzeuge des Messens**, keine Macht: kein Reaktor, kein Sternenantrieb, keine stärkeren Triebwerke. Freigeschaltet wird **nur Passendes**: Viele Funde aus vielen Gebieten bringen kein besseres Zählrohr, dafür braucht es Funde zu Strahlung. Wissen führt zu besserem Wissen | Sonst wäre Sternentdeckung „Frontier mit Bahnen“ – dort schaltet der Codex Baupläne frei ([plan.md 1b](../plan.md#frontier)). Was gebaut wird, entscheiden Rohstoffe und Handwerk (Stufe 8) |
 | Wahre Physik oder Erfundenes? | **Eher wahre Physik**, ohne sich ganz darauf zu beschränken | – |
 | Was ist das erste Instrument? | Das **Notizbuch des Astronauten**, kein Modul und kein Schiffsteil; er hat es immer dabei. Danach Barometer, Thermometer, Prisma, Zählrohr, Spektrometer, Magnetometer, Radar – diese als **Module am Schiff** | Ein Notizbuch ist billiger zu bauen als ein Modul und näher an der Sache ([Weltenbau 9](../weltenbau.md#anfang)) |
 | Instrumente mit Fehlern | Ein Instrument kann **anschlagen, wofür es nicht gebaut ist**, und so auf etwas Unerwartetes hinweisen | – |

@@ -1,6 +1,6 @@
 # Weltkarte: was trägt, was daran hängt, wie sicher es ist
 
-Stand: 19. Dezember 2026: **Welt 1.0 eingefroren**; Reihenfolge und Regeln für Rechnungen stehen nur in [ROADMAP.md](ROADMAP.md). Erstellt am 10. Dezember 2026, nach Version 0.6.66. Wunsch des Spielers: Nach dem Fehler mit der Perfluorkohlenstoff-Luft (c_p = 4k angenommen statt nachgeschlagen; die Luft war nicht einmal gebunden, Anhang O.8–O.10) soll so etwas nicht wieder passieren. Dieses Dokument hat drei Hauptteile (dazu Pflege und die Prüfprotokolle in Abschnitt 5):
+Stand: 19. Dezember 2026: **die Welt ist eingefroren**; Reihenfolge und Regeln für Rechnungen stehen nur in [ROADMAP.md](ROADMAP.md). Erstellt am 10. Dezember 2026, nach Version 0.6.66. Wunsch des Spielers: Nach dem Fehler mit der Perfluorkohlenstoff-Luft (c_p = 4k angenommen statt nachgeschlagen; die Luft war nicht einmal gebunden, Anhang O.8–O.10) soll so etwas nicht wieder passieren. Dieses Dokument hat drei Hauptteile (dazu Pflege und die Prüfprotokolle in Abschnitt 5):
 
 1. **Die Arbeitsweise und der Prüfstandard** – wie ein Wert bestätigt wird und wer prüft.
 2. **Die Karte** – die Hauptthemen des Weltenbaus, ihre Abhängigkeiten, ihre Enge und Reichweite, ihr Prüfstand.
@@ -192,7 +192,7 @@ Die Knoten des Stands vom 10. Dezember 2026 (G = 1000×) sind überholt. Der vol
 
 ## 3. Die Rangliste (entfallen)
 
-Seit dem 19. Dezember 2026 gibt es keine Rangliste mehr: Die Welt ist als Welt 1.0 eingefroren, und was als Nächstes kommt, steht in [ROADMAP.md](ROADMAP.md). Die letzte Fassung steht in Git (`git show 950003a:weltkarte.md`), die Vollfassung vom 13. Dezember im [Archiv](weltenbau-archiv.md#rangliste-der-weltkarte-abschnitt-3-vollständig-stand-13-dezember-2026).
+Seit dem 19. Dezember 2026 gibt es keine Rangliste mehr: Die Welt ist eingefroren, und was als Nächstes kommt, steht in [ROADMAP.md](ROADMAP.md). Die letzte Fassung steht in Git (`git show 950003a:weltkarte.md`), die Vollfassung vom 13. Dezember im [Archiv](weltenbau-archiv.md#rangliste-der-weltkarte-abschnitt-3-vollständig-stand-13-dezember-2026).
 
 ---
 

@@ -11,8 +11,33 @@ on:
         description: "Commit zum (Zurück-)Rollen, leer = aktueller Stand"
         required: false
 concurrency: deploy
+permissions:
+  contents: read
 jobs:
+  # Ein roter Test oder Typfehler verhindert das Ausrollen (Roadmap, Regel 4). Gleiche Node-Version wie im Dockerfile;
+  # ohne fremde Actions. Beim Zurückrollen von Hand laufen keine Tests, damit es schnell geht.
+  test:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    container: node:22
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        teil: [1, 2, 3]
+    steps:
+      - name: Code holen
+        run: |
+          git init -q .
+          git fetch -q --depth 1 "https://github.com/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
+      - run: npm ci --no-audit --no-fund
+      - name: Typen prüfen
+        if: matrix.teil == 1
+        run: npm run typecheck
+      - run: npm test -- --shard=${{ matrix.teil }}/3
   deploy:
+    needs: test
+    if: ${{ !cancelled() && (needs.test.result == 'success' || needs.test.result == 'skipped') }}
     uses: elmohuppi-stack/deploy-workflow/.github/workflows/deploy.yml@de10a7db3f9b88f113dbde39874b5fa6c1e0a618
     with:
       sha: ${{ inputs.sha || github.sha }}
