@@ -33,8 +33,10 @@ import { buildFalke, buildHyperfalke, collisionOf, type ShipView } from './ship/
 import { basisQuat, HULL_MAX, landedOn, noControls, spawnAt, spawnOnPad, step, tangent, type FlyMode, type Obstacle, type ShipEvent, type ShipState } from './ship/flight';
 import { shipContacts, shipSolid } from './ship/contacts';
 import { deltaV, lightness } from './ship/fuel';
+import { orbitFromState } from './orbit/kepler';
 import { toMoonOrbit } from './orbit/reach';
-import { loadProgress, nextStep, saveProgress } from './systems/onboarding';
+import { LESSONS, loadDone, Run, saveDone } from './systems/school';
+import { lessonList, SchoolCard } from './ui/school-panel';
 import { FALKE, HYPERFALKE, isFalkeClass, specOf, VEHICLES, type ShipSpec, type VehicleKind } from './ship/spec';
 import { buildVehicle } from './ship/vehicle-models';
 import { ARCHETYPES, paramsOf } from './systems/archetypes';
@@ -631,9 +633,6 @@ async function start() {
   };
   // the notebook (22.12.2026): readings of the air where the astronaut or the ship is, kept in the browser
   const notebook = loadNotebook();
-  // the first four steps (roadmap 3.8): what the player has done, remembered in the browser
-  let onboard = loadProgress();
-  const onboardSave = () => { if (!saveProgress(onboard)) hud.toast(tr('Onboarding: der Browser-Speicher ist voll oder gesperrt'), true); };
   const notebookPage = new NotebookPanel(document.body, (c) => notebookGuess(c));
   const notebookWrite = () => {
     const at = astro ? astro.pos : ship.pos;
@@ -643,7 +642,6 @@ async function start() {
     const e = writeEntry(notebook, planet, altitude, t, ground);
     if (!e) return hud.toast(tf('Nichts zu messen: {name} hat hier keine Luft', { name: planet.name }), true);
     if (!saveNotebook(notebook)) hud.toast(tr('Heft: der Browser-Speicher ist voll oder gesperrt'), true);
-    if (!onboard.wrote) { onboard = { ...onboard, wrote: true }; onboardSave(); }
     hud.toast(tf('Eingetragen: {t} K, {p} bar · {h} m über dem Meer', { t: e.temp.toFixed(1), p: (e.press / 1e5).toFixed(2).replace('.', getLang() === 'en' ? '.' : ','), h: e.altitude }));
     const after = notebookVerdict(notebook), near = nearMiss(notebook);
     if (after !== before) hud.toast(tf('„Die Berge kühlen die Luft“ ist jetzt {after} · Taste 2 zeigt das Heft', { after: tr(after) }));
@@ -721,7 +719,6 @@ async function start() {
     phys = 1;
   };
   const setTarget = (b: Target | null) => {
-    if (b && !onboard.targeted) { onboard = { ...onboard, targeted: true }; onboardSave(); }
     if (b?.id !== target?.id && ap) apStop(tr('Autopilot aus · neues Ziel'));
     target = b;
     if (!b) navTarget = false;
@@ -925,12 +922,16 @@ async function start() {
   // ---------- saved games ----------
   /** a save from another planet size is loaded after the reload that rebuilds the world */
   const PENDING = worldKey('pendingLoad');
+  /** the lesson being flown in the flight school; while there is one, nothing is saved */
+  let school: Run | null = null;
+  /** the game as it was before the school, to go back to */
+  let beforeSchool: SaveGame | null = null;
   const store = loadStore();
   const persist = () => {
     if (!writeStore(store)) hud.toast(tr('Speichern ging nicht: der Browser-Speicher ist voll oder gesperrt'), true);
   };
   const snapshot = (name: string): SaveGame | null =>
-    wreck || (cur && cur.s.hull === 0) || !started
+    wreck || (cur && cur.s.hull === 0) || !started || school
       ? null
       : makeSave({
           name, size: loadedSize, system: ownSystem ? system.data : undefined, t, body: curBody.def.id,
@@ -995,6 +996,8 @@ async function start() {
   };
   /** puts the game into the state of a save; false if it could not */
   const applySave = (g: SaveGame): boolean => {
+    school = null;
+    schoolCard.hide();
     // a save from another world (another size or another system) is loaded after the reload that builds it
     if (!sameSystem(g.system ?? standardData(g.size), system.data)) {
       settings.planetSize = g.size;
@@ -1089,6 +1092,82 @@ async function start() {
   // the page starts in the language the player chose last (German at first)
   startLang(loadLang());
   applyPage();
+  // ---------- the flight school (roadmap 3.8, stufen/flugschule.md) ----------
+  const lessonsDone = loadDone();
+  /** what the school changes in the base, to put it back when there was no game before */
+  let schoolBase: { base: string[]; missing: typeof missing } | null = null;
+  /** the crafts of the school are taken away */
+  const clearSchool = () => {
+    if (wreck) chase.distance = wreck.distance;
+    wreck = null;
+    boom.stop();
+    for (const x of [...fleet, ...walkers]) recover(x);
+    // a wreck is no longer in the fleet, but still the one flown
+    control(null);
+    cur = null;
+    setTarget(null);
+    nodes.length = 0;
+  };
+  const startLesson = (id: string) => {
+    const lesson = LESSONS.find((l) => l.id === id);
+    if (!lesson) return;
+    if (!school) {
+      beforeSchool = snapshot('');
+      schoolBase = { base: [...base], missing: [...missing] };
+    }
+    clearSchool();
+    // the same crew every time, also after a crash
+    if (schoolBase) {
+      base.splice(0, base.length, ...schoolBase.base);
+      missing.splice(0, missing.length, ...schoolBase.missing);
+    }
+    const d = home.body.def, airTop = d.atmosphere?.top ?? 0;
+    school = new Run(lesson, { airTop, raise: d.radius * 0.3 });
+    const { craft } = launchCraft('pad', [newPilot().name]);
+    if (lesson.start === 'air') {
+      const s = craft.s;
+      s.pos.setLength(s.pos.length() + 300);
+      s.mode = 'hover';
+      s.asleep = s.touching = s.gearDown = false;
+      s.gearContact.fill(false);
+    } else if (lesson.start === 'orbit') {
+      // a round orbit well over the air, eastwards
+      const s = craft.s, up = s.pos.clone().normalize(), r = d.radius + airTop * 1.6;
+      const east = tangent(new Vector3().crossVectors(new Vector3(0, 1, 0), up), up);
+      s.pos.copy(up).multiplyScalar(r);
+      s.vel.copy(east).multiplyScalar(Math.sqrt(d.gm / r));
+      basisQuat(up, up.clone().cross(east).normalize(), s.rot);
+      s.spin.set(0, 0, 0);
+      s.mode = 'flight';
+      s.throttle = 0;
+      s.nacelle = 0;
+      s.asleep = s.touching = s.gearDown = false;
+      s.gearContact.fill(false);
+    }
+    take(craft, true);
+    // the lessons explain the navball, so it has to be there
+    settings.showNavball = true;
+    showDock();
+    resume();
+  };
+  /** back to the game before the school, or to the start menu */
+  const leaveSchool = () => {
+    clearSchool();
+    school = null;
+    schoolCard.hide();
+    running = false;
+    input.unlock();
+    if (schoolBase) {
+      base.splice(0, base.length, ...schoolBase.base);
+      missing.splice(0, missing.length, ...schoolBase.missing);
+    }
+    const g = beforeSchool;
+    beforeSchool = null;
+    schoolBase = null;
+    started = g !== null && applySave(g);
+    menu.show(started ? 'pause' : 'start');
+  };
+  const schoolCard = new SchoolCard({ start: startLesson, leave: leaveSchool });
   const menu = new Menu(settings, input, applySettings, resume, {
     store: () => store,
     canSave: () => snapshot('') !== null,
@@ -1115,6 +1194,9 @@ async function start() {
     },
     system: () => ({ own: ownSystem, name: system.data.name, missing: ownSystem ? olderStandard(system.data)?.missing : undefined }),
     backToStandard: () => backToStandard(),
+    school: () => ({ active: school !== null, isNew: lessonsDone.size === 0 && !store.auto }),
+    leaveSchool: () => leaveSchool(),
+    lessons: (back) => lessonList(lessonsDone, startLesson, back),
   }, () => center);
   const touch = new TouchControls(input, () => settings.bindings, () => {
     if (running) pause();
@@ -1184,6 +1266,10 @@ async function start() {
     attMode = null;
     input.centerStick();
     input.releaseLatch();
+    if (school) {
+      startLesson(school.lesson.id);
+      return hud.toast(tr('Macht nichts · die Lektion beginnt von vorn'), true);
+    }
     if (settings.autoRetry) return retry(crew, site, msg, kind);
     running = false;
     autosave();
@@ -1708,7 +1794,7 @@ async function start() {
   };
   /** one step for every ship nobody flies (skip: the one flown), each in its own frame, and their bumps */
   const stepFleet = (skip: Craft | null) => {
-    const opts = { infiniteFuel: !settings.limitedFuel, time };
+    const opts = { infiniteFuel: !settings.limitedFuel || school !== null, time };
     for (const c of [...fleet]) {
       if (c === skip) continue;
       craftSun.radius = system.sun.def.radius;
@@ -2303,7 +2389,7 @@ async function start() {
           }
         }
         // without a pilot nothing steers: the ship lies or flies as it is
-        for (const e of step(ship, piloted() ? controls : idle, planet, curSpec(), DT, obstacles, { infiniteFuel: !settings.limitedFuel, time })) onEvent(e);
+        for (const e of step(ship, piloted() ? controls : idle, planet, curSpec(), DT, obstacles, { infiniteFuel: !settings.limitedFuel || school !== null, time })) onEvent(e);
         stepFleet(cur);
         stepWalkers();
         // filling up: landed on a pad with a tank (home or a landing station), a full tank in about 15 s
@@ -2520,16 +2606,7 @@ async function start() {
     const shipAlt = ship.pos.length() - planet.radius - (planet.seaLevel ?? 0);
     const airT = planet.atmosphere && shipAlt <= planet.atmosphere.top ? airTemperature(planet, Math.max(0, shipAlt), (Math.asin(Math.max(-1, Math.min(1, ship.pos.clone().normalize().y))) * 180) / Math.PI) : null;
     const shipDist = astro ? nearestCraft().d : 0;
-    // the next of the first four steps, until all are done (roadmap 3.8)
-    if (!astro) {
-      const flownNow = !onboard.flown && ship.mode !== 'landed' && shipAlt > 5;
-      const landedNow = !onboard.landed && ship.mode === 'landed' && curBody.def.id === 'kiesel';
-      if (flownNow || landedNow) { onboard = { ...onboard, flown: onboard.flown || flownNow, landed: onboard.landed || landedNow }; onboardSave(); }
-    }
-    const next = nextStep(onboard, { up: keyName(b.hUp), write: keyName(b.notebookWrite), read: keyName(b.notebookRead), target: keyName(b.target) });
-    const onboardText = next ? tf(next.text, next.vars) : '';
     hud.setStatus([
-      onboardText,
       astro && shipDist === Infinity ? tr('Kein Schiff in der Nähe') : astro ? `${tr('Schiff')} ${shipDist < 10000 ? `${shipDist.toFixed(0)} m` : `${(shipDist / 1000).toFixed(1)} km`}${shipDist <= ASTRONAUT.reach ? tf(' · {key} einsteigen', { key: keyName(b.board) }) : ''}` : '',
       ap && target ? tf('Autopilot → {name} · {phase}', { name: target.name, phase: tr(PHASE[ap.phase]) }) : '',
       hold ? tr('Kurs halten') : '',
@@ -2541,6 +2618,26 @@ async function start() {
       aligning ? tr('Ausrichten aufs Manöver') : '',
       nodeMsg,
     ].filter(Boolean).join(' · '));
+    if (school && running && !wreck && !astro) {
+      const u = up.copy(ship.pos).normalize(), nose = windNose.set(0, 0, 1).applyQuaternion(ship.rot);
+      const n = northOf(planet, northV).clone().addScaledVector(u, -northV.dot(u)).normalize();
+      const over = turning(planet, ship.pos) ? surfaceVel(planet, ship.pos, ship.vel, overGround) : ship.vel;
+      const o = orbitFromState(planet.gm, ship.pos, ship.vel), sea = planet.radius + (planet.seaLevel ?? 0);
+      const deg = 180 / Math.PI;
+      const done = school.update({
+        mode: ship.mode, alt: ship.altitude - curSpec().groundOffset, speed: over.length(), vUp: over.dot(u), throttle: ship.throttle,
+        heading: (Math.atan2(nose.dot(n.clone().cross(u)), nose.dot(n)) * deg + 360) % 360,
+        pitch: Math.asin(Math.max(-1, Math.min(1, nose.dot(u)))) * deg,
+        slip: over.length() > 1 ? nose.angleTo(over) * deg : 0,
+        apo: o.bound ? o.apoapsis - sea : Infinity, peri: o.periapsis - sea,
+      }, dt);
+      if (done) sound.beep('land');
+      if (school.finished && !lessonsDone.has(school.lesson.id)) {
+        lessonsDone.add(school.lesson.id);
+        saveDone(lessonsDone);
+      }
+      schoolCard.update(school, b, (c) => input.isDown(c));
+    }
     let footHud: FootHud | null = null;
     if (astro) {
       footHud = {

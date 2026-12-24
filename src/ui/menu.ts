@@ -32,6 +32,11 @@ export interface SavesApi {
   /** the star system being played: the standard one, or one's own from the developer panel */
   system(): { own: boolean; name: string; missing?: string[] };
   /** leaves one's own system for the standard system (reloads) */
+  /** the flight school: a lesson is being flown; nobody has played here yet */
+  school(): { active: boolean; isNew: boolean };
+  leaveSchool(): void;
+  /** the list of lessons, with a way back */
+  lessons(back: () => void): HTMLElement[];
   backToStandard(): void;
 }
 
@@ -63,6 +68,8 @@ export class Menu {
   private continueBtn = document.getElementById('menuContinue') as HTMLButtonElement;
   private systemLine = document.getElementById('menuSystem')!;
   private centerPanel = document.getElementById('centerPanel')!;
+  private schoolPanel = document.getElementById('schoolPanel')!;
+  private schoolBtn = document.getElementById('menuSchool') as HTMLButtonElement;
   private lostPanel = document.getElementById('lostPanel')!;
   private center: Center;
   private error = '';
@@ -84,6 +91,8 @@ export class Menu {
     (document.getElementById('menuCenter') as HTMLButtonElement).addEventListener('click', () => this.showCenter(true));
     this.go.addEventListener('click', onGo);
     this.settingsBtn.addEventListener('click', () => this.showSettings(true));
+    this.schoolBtn.addEventListener('click', () => this.showSchool(true));
+    document.getElementById('menuSchoolLeave')!.addEventListener('click', () => this.saves.leaveSchool());
     (document.getElementById('menuSaves') as HTMLButtonElement).addEventListener('click', () => this.showSaves(true));
     this.continueBtn.addEventListener('click', () => {
       const g = this.saves.store().auto;
@@ -103,6 +112,11 @@ export class Menu {
     // saves of world 1 stay where they were made: point to the frozen build instead of loading them here
     document.getElementById('menuWorld1')?.classList.toggle('hidden', kind !== 'start' || !hasWorld1Saves());
     if (auto) this.continueBtn.textContent = `${tr('Fortsetzen')} · ${auto.system ? `eigenes System „${auto.system.name}“ · ` : ''}${auto.where} · ${fmtDate(auto.savedAt)}`;
+    // in the school only the lesson counts: what starts or loads another game waits until one has left it
+    const school = this.saves.school();
+    for (const id of ['menuCenter', 'menuSaves']) document.getElementById(id)!.classList.toggle('hidden', school.active);
+    document.getElementById('menuSchoolLeave')!.classList.toggle('hidden', !school.active);
+    this.schoolBtn.classList.toggle('new', kind === 'start' && school.isNew);
     const sys = this.saves.system();
     if (sys.own && sys.missing) {
       // a copy of the standard system from before it grew
@@ -123,10 +137,19 @@ export class Menu {
 
   /** the settings, the saves or the space center are open (Esc goes back from them) */
   get settingsOpen() {
-    return [this.panel, this.savesPanel, this.centerPanel].some((x) => !x.classList.contains('hidden'));
+    return [this.panel, this.savesPanel, this.centerPanel, this.schoolPanel].some((x) => !x.classList.contains('hidden'));
+  }
+
+  /** the flight school: its lessons */
+  showSchool(on: boolean) {
+    this.showSettings(false);
+    this.main.classList.toggle('hidden', on);
+    this.schoolPanel.classList.toggle('hidden', !on);
+    if (on) this.schoolPanel.replaceChildren(...this.saves.lessons(() => this.showSchool(false)));
   }
 
   showSettings(on: boolean) {
+    this.schoolPanel.classList.add('hidden');
     this.panel.classList.toggle('hidden', !on);
     this.savesPanel.classList.add('hidden');
     this.centerPanel.classList.add('hidden');
@@ -170,7 +193,7 @@ export class Menu {
   showLost(o: LostInfo) {
     this.open = true;
     this.root.classList.remove('hidden');
-    for (const x of [this.panel, this.savesPanel, this.centerPanel, this.main]) x.classList.add('hidden');
+    for (const x of [this.panel, this.savesPanel, this.centerPanel, this.schoolPanel, this.main]) x.classList.add('hidden');
     this.lostPanel.classList.remove('hidden');
     const near = el('button', { className: 'go', textContent: o.nearest ? tf('Zu {name}', { name: o.nearest }) : tr('Niemand sonst unterwegs'), onclick: o.onNearest });
     near.disabled = !o.nearest;

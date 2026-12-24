@@ -70,9 +70,11 @@ Der automatische Testflug kommt zu Kiesel und heil zurück. Es fehlt der Mensch 
 
 | Schritt | Fertig, wenn |
 |---|---|
-| ~~2.1 **Der Flug zum Berg**~~ · **erledigt (24.12.2026):** Der Spieler fliegt frei herum, es macht Spaß. Das Notizbuch hat die richtigen Einträge zunächst nicht erkannt; behoben in 0.6.98 (siehe 3.2) |
+| ~~2.1 **Der Flug zum Berg**~~ · **erledigt (24.12.2026):** Der Spieler fliegt frei herum, es macht Spaß | Das Notizbuch hat seine Einträge nicht erkannt; wahrscheinliche Ursache behoben in 0.6.98 |
 | 2.2 **Kiesel anfliegen, landen, tanken:** Der Spieler findet das schwer. Was genau zu schwer ist, notieren, dann entscheiden | Im Protokoll [stufen/flug-zum-berg.md](stufen/flug-zum-berg.md): Was fehlt beim Anflug? Gibt es eine Hilfe, die man nicht nötig hat, wenn man es kann? |
 | 2.3 Die gefundenen Störungen beheben | Der Spieler fliegt den Anflug auf Kiesel ohne Ärger |
+
+**Reihenfolge (Spieler, 24.12.2026):** Zuerst die Flugschule (3.8), danach 2.2 und 2.3.
 
 Für den Spieltest in Scheibe 3 zählt nur der Berg. Was Kiesel betrifft, kommt in Scheibe 6.
 
@@ -89,7 +91,7 @@ Die wichtigste Scheibe. Das Heft ist gebaut, verrät aber den Weg und überrasch
 | 3.5 **Der nächste Ort liegt auf Grünhafen** und ist vom Berg aus zu sehen. Vorschlag: das Eis am Hang, das kein gewöhnliches Eis ist | Das Heft verweist nicht mehr auf Kiesel, wo es nichts zu messen gibt |
 | 3.6 **Das Heft gehört zum Spielstand** und zählt nur Messungen desselben Körpers zusammen | Ein neues Spiel beginnt mit leerem Heft; Tests dazu |
 | 3.7 **Der erste Blick:** Am Start sieht man den Berg. Heute steht er hinter dem Schiff | Bild vom Start mit Berg |
-| 3.8 **Onboarding:** Eine Person, die das Spiel nicht kennt, versteht ohne Erklärung von außen, was sie tun soll: Abheben, Heft, Ziel. Bisher versteht es nur, wer KSP kennt, das Spiel entwickelt oder es lange gespielt hat | Der Spieler gibt einer Person ohne Vorwissen 10 Minuten, ohne etwas zu erklären, und notiert, wo sie hängt |
+| 3.8 **Flugschule** ([Lehrplan](stufen/flugschule.md)): Übungen im Spiel für Leute ohne KSP-Erfahrung, vom Schweben über den Navball bis zur Umlaufbahn. **Wird vorgezogen** (Spieler, 24.12.2026): vor 2.2 und 2.3 | Eine Person ohne KSP-Erfahrung kann nach Teil A ohne Hilfe starten, zu einem Punkt fliegen und landen |
 | 3.9 **Spieltest** mit 2–3 Personen, die das Spiel nicht kennen. Erst nach 3.8 | Protokolle nach [Vorlage](stufen/notizbuch-spieltest.md) und eine Entscheidung |
 
 **Die Entscheidung, vorher festgelegt:**
@@ -137,12 +139,19 @@ Vorschläge, aus denen der Spieler wählt:
 
 | Schritt | Fertig, wenn |
 |---|---|
+| 5.0 **Das Cockpit** (Spieler, 24.12.2026): erste Person im Falken, gute Sicht nach draußen, ausgeschmückter Innenraum, wie in Outer Wilds. Der Spieler ist eher eine Einzelperson als ein Raumfahrtprogramm. Zuerst eine Probe: Kamera im Cockpit und ein einfacher Innenraum | Der Spieler ist damit eine Runde geflogen und gelandet und hat die Fragen unten beantwortet |
 | 5.1 **Karte der Gegend** mit Orten und Sichtlinien, erst als Skizze | Der Spieler hat Orte gewählt |
 | 5.2 **Die Luft wird sichtbar:** Farbe, Dunst, Pflanzen. Heute sieht Grünhafen aus wie die Erde | Ein Bild vom Start verrät, dass man woanders ist |
 | 5.3 **Ein Ort ganz fertig,** mit Frage im Heft | Der Spieler hat ihn von Hand besucht |
 | 5.4 **Der Hafen mit den ersten Bewohnern** ([Bewohner](#bewohner)) | Eine Figur stellt eine Frage, die ins Heft kommt |
 | 5.5 Die übrigen gewählten Orte | Jeder verweist auf einen nächsten |
 | 5.6 **Spieltest** mit 2–3 neuen Personen | Protokoll: Wohin gehen sie von selbst, und wann hören sie auf? |
+
+**Offene Fragen zum Cockpit, nach der Probe zu entscheiden:**
+
+- Fällt die dritte Person weg, bis auf Kameras am Schiff wie bei echten Raumschiffen? Vorher prüfen: Kann man ohne sie landen?
+- Sitzen Navball, Höhe und Tank dann als echte Geräte im Cockpit? Die [Flugschule](stufen/flugschule.md) müsste sie dort zeigen.
+- Was wird aus Mannschaft, Weltraumcenter und dem Wechseln zwischen Schiffen, wenn der Spieler eine einzelne Person ist?
 
 ### Scheibe 6 – Hinaus: Kiesel und das System
 

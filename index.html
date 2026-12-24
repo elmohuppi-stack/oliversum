@@ -88,6 +88,43 @@
   #menuWorld1 { font-size: 13px; margin: 4px 0 12px; opacity: .85; }
   #menuWorld1 a { color: inherit; }
 
+  /* ---------- the flight school: the card, and the HUD that starts empty and grows ---------- */
+  #school { position: absolute; left: 18px; top: 18px; width: min(400px, 40vw); padding: 14px 16px; text-transform: none; letter-spacing: 0; pointer-events: auto;
+    font: 15px/1.45 system-ui, sans-serif; color: #eaf6ff; background: rgba(4,14,24,.86); border: 1px solid #4fe3ff; border-radius: 8px; }
+  #school.ok { border-color: #7dff9a; }
+  #school.ok .sText { color: #7dff9a; }
+  .sHead { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #8fd8ee; }
+  .sDots { display: flex; gap: 5px; }
+  .sDots i { width: 8px; height: 8px; border-radius: 50%; border: 1px solid #4fe3ff; }
+  .sDots i.on { background: #7dff9a; border-color: #7dff9a; }
+  .sDots i.now { background: #4fe3ff; }
+  #school .sText { margin: 8px 0 6px; font-size: 18px; font-weight: 600; }
+  #school .sWhy { opacity: .85; }
+  .sKeys { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 12px; }
+  .sKeys kbd { display: inline-block; min-width: 28px; padding: 3px 8px; margin-right: 6px; text-align: center; font: 600 14px system-ui, sans-serif; color: #04121c; background: #dff3ff; border-radius: 5px; box-shadow: 0 2px 0 #7f9db0; }
+  .sKeys kbd.down { background: #7dff9a; box-shadow: none; transform: translateY(2px); }
+  .sKeys button { font: inherit; color: #04121c; background: #4fe3ff; border: 0; border-radius: 5px; padding: 6px 12px; cursor: pointer; }
+  .sBar { height: 4px; margin-top: 12px; background: rgba(120,200,255,.2); border-radius: 2px; }
+  .sBar i { display: block; height: 100%; width: 0; background: #7dff9a; border-radius: 2px; }
+  body.school #hR > .hp, body.school #hShip, body.school #navDock, body.school #hPress, body.school #hStatus, body.school #hHull, body.school #hFuelK, body.school .bar.fuel,
+  body.school #hintBox, body.school .dockBtns, body.school #nTgt, body.school #fps { display: none; }
+  body.school #hStatus { display: none !important; }
+  body.school.s-alt #hR > .hp:nth-child(1), body.school.s-speed #hR > .hp:nth-child(2), body.school.s-orbit #hR > .hp:nth-child(3), body.school.s-ship #hShip { display: block; }
+  body.school.s-navball #navDock, body.school.s-att #navDock { display: flex; }
+  body.school:not(.s-att) #attBtns { visibility: hidden; }
+  @keyframes glow { 50% { box-shadow: 0 0 0 3px #ffcc4d, 0 0 22px #ffcc4d; } }
+  body.school.glow-alt #hR > .hp:nth-child(1), body.school.glow-speed #hR > .hp:nth-child(2), body.school.glow-orbit #hR > .hp:nth-child(3), body.school.glow-ship #hShip,
+  body.school.glow-navball #navball, body.school.glow-att #attBtns { animation: glow 1.2s ease-in-out 5; border-radius: 6px; }
+  .card #menuSchool { display: block; width: 100%; margin: 12px 0; padding: 10px 12px; text-align: left; }
+  .card #menuSchool span { opacity: .7; margin-left: 8px; }
+  .card #menuSchool.new { color: #04121c; background: #4fe3ff; border-color: #4fe3ff; }
+  .card .sLesson { display: block; width: 100%; margin-top: 10px; padding: 10px 14px; text-align: left; }
+  .card .sLesson.next { border-color: #4fe3ff; }
+  .card .sLesson b { display: block; color: #4fe3ff; font-weight: 600; }
+  .card .sLesson span { opacity: .8; font-size: 12px; }
+  /* the exercises name keys: not for touch yet */
+  body.touch .card .touchless { display: none; }
+
   /* ---------- touch: sticks, buttons, and the HUD moved out of their way ---------- */
   body.touch, body.touch #stage canvas { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
   #touch { position: fixed; inset: 0; pointer-events: none; z-index: 5; }
@@ -428,6 +465,7 @@
   <div id="tgtVel"><i class="h"></i><i class="v"></i><b class="hn"></b><b class="vn"></b><b class="cn"></b><b class="nm"></b></div>
   <div id="stick"><div id="stickDot"></div></div>
   <div id="toast"></div>
+  <div id="school" class="hidden"></div>
   <div id="fps"></div>
 </div>
 
@@ -443,9 +481,11 @@
       <h1 id="menuTitle" data-i18n>Sternentdeckung</h1>
       <div id="menuVersion"></div>
       <div id="menuIntro">
-        <p data-i18n>Ein neues Spiel beginnt im Weltraumcenter von Grünhafen: Dort wählst du die Mannschaft und startest den Falken vom Landeplatz oder der Startbahn. Heb ab, flieg um den Planeten oder in eine Umlaufbahn und lande wieder. Zu hartes Aufsetzen kostet Hülle, eine Landung am Landeplatz repariert sie.</p>
-        <p data-i18n><b>Schweben</b>: das Schiff hält Höhe und Lage selbst. <b>Flug</b>: du steuerst wie ein Pilot. <b>Ganzkontrolle</b>: du drehst und schiebst das Schiff auf allen sechs Achsen selbst. Tasten und Maus stellst du in den Einstellungen ein.</p>
+        <p data-i18n>Flieg mit dem Falken über Grünhafen, ins All und zu anderen Welten, und finde heraus, wie sie funktionieren.</p>
+        <p data-i18n><b>Noch nie geflogen?</b> Die Flugschule zeigt dir Schritt für Schritt, wie man schwebt, fliegt und landet. Danach beginnt ein neues Spiel im Weltraumcenter: Dort wählst du die Mannschaft und startest.</p>
       </div>
+      <button id="menuSchool" class="touchless"><b data-i18n>Flugschule</b> <span data-i18n>Fliegen lernen, ohne Vorwissen</span></button>
+      <button id="menuSchoolLeave" class="hidden" data-i18n>Flugschule verlassen</button>
       <div id="menuSystem"></div>
       <p id="menuWorld1" class="hidden"><span data-i18n>Du hast Spielstände aus Welt 1 (alter Maßstab). Sie liegen im alten Spiel:</span> <a href="./welt-1/"><span data-i18n>Welt 1 weiterspielen</span></a>.</p>
       <button class="go hidden" id="menuContinue" data-i18n>Fortsetzen</button>
@@ -455,6 +495,7 @@
     <div id="settingsPanel" class="hidden"></div>
     <div id="savesPanel" class="hidden"></div>
     <div id="centerPanel" class="hidden"></div>
+    <div id="schoolPanel" class="hidden"></div>
     <div id="lostPanel" class="hidden"></div>
   </div>
 </div>
