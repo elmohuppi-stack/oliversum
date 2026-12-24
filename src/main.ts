@@ -34,6 +34,7 @@ import { basisQuat, HULL_MAX, landedOn, noControls, spawnAt, spawnOnPad, step, t
 import { shipContacts, shipSolid } from './ship/contacts';
 import { deltaV, lightness } from './ship/fuel';
 import { toMoonOrbit } from './orbit/reach';
+import { loadProgress, nextStep, saveProgress } from './systems/onboarding';
 import { FALKE, HYPERFALKE, isFalkeClass, specOf, VEHICLES, type ShipSpec, type VehicleKind } from './ship/spec';
 import { buildVehicle } from './ship/vehicle-models';
 import { ARCHETYPES, paramsOf } from './systems/archetypes';
@@ -630,6 +631,9 @@ async function start() {
   };
   // the notebook (22.12.2026): readings of the air where the astronaut or the ship is, kept in the browser
   const notebook = loadNotebook();
+  // the first four steps (roadmap 3.8): what the player has done, remembered in the browser
+  let onboard = loadProgress();
+  const onboardSave = () => { if (!saveProgress(onboard)) hud.toast(tr('Onboarding: der Browser-Speicher ist voll oder gesperrt'), true); };
   const notebookPage = new NotebookPanel(document.body, (c) => notebookGuess(c));
   const notebookWrite = () => {
     const at = astro ? astro.pos : ship.pos;
@@ -639,6 +643,7 @@ async function start() {
     const e = writeEntry(notebook, planet, altitude, t, ground);
     if (!e) return hud.toast(tf('Nichts zu messen: {name} hat hier keine Luft', { name: planet.name }), true);
     if (!saveNotebook(notebook)) hud.toast(tr('Heft: der Browser-Speicher ist voll oder gesperrt'), true);
+    if (!onboard.wrote) { onboard = { ...onboard, wrote: true }; onboardSave(); }
     hud.toast(tf('Eingetragen: {t} K, {p} bar · {h} m über dem Meer', { t: e.temp.toFixed(1), p: (e.press / 1e5).toFixed(2).replace('.', getLang() === 'en' ? '.' : ','), h: e.altitude }));
     const after = notebookVerdict(notebook), near = nearMiss(notebook);
     if (after !== before) hud.toast(tf('„Die Berge kühlen die Luft“ ist jetzt {after} · Taste 2 zeigt das Heft', { after: tr(after) }));
@@ -716,6 +721,7 @@ async function start() {
     phys = 1;
   };
   const setTarget = (b: Target | null) => {
+    if (b && !onboard.targeted) { onboard = { ...onboard, targeted: true }; onboardSave(); }
     if (b?.id !== target?.id && ap) apStop(tr('Autopilot aus · neues Ziel'));
     target = b;
     if (!b) navTarget = false;
@@ -2514,7 +2520,16 @@ async function start() {
     const shipAlt = ship.pos.length() - planet.radius - (planet.seaLevel ?? 0);
     const airT = planet.atmosphere && shipAlt <= planet.atmosphere.top ? airTemperature(planet, Math.max(0, shipAlt), (Math.asin(Math.max(-1, Math.min(1, ship.pos.clone().normalize().y))) * 180) / Math.PI) : null;
     const shipDist = astro ? nearestCraft().d : 0;
+    // the next of the first four steps, until all are done (roadmap 3.8)
+    if (!astro) {
+      const flownNow = !onboard.flown && ship.mode !== 'landed' && shipAlt > 5;
+      const landedNow = !onboard.landed && ship.mode === 'landed' && curBody.def.id === 'kiesel';
+      if (flownNow || landedNow) { onboard = { ...onboard, flown: onboard.flown || flownNow, landed: onboard.landed || landedNow }; onboardSave(); }
+    }
+    const next = nextStep(onboard, { up: keyName(b.hUp), write: keyName(b.notebookWrite), read: keyName(b.notebookRead), target: keyName(b.target) });
+    const onboardText = next ? tf(next.text, next.vars) : '';
     hud.setStatus([
+      onboardText,
       astro && shipDist === Infinity ? tr('Kein Schiff in der Nähe') : astro ? `${tr('Schiff')} ${shipDist < 10000 ? `${shipDist.toFixed(0)} m` : `${(shipDist / 1000).toFixed(1)} km`}${shipDist <= ASTRONAUT.reach ? tf(' · {key} einsteigen', { key: keyName(b.board) }) : ''}` : '',
       ap && target ? tf('Autopilot → {name} · {phase}', { name: target.name, phase: tr(PHASE[ap.phase]) }) : '',
       hold ? tr('Kurs halten') : '',
@@ -2536,14 +2551,20 @@ async function start() {
       };
     }
     refreshAtt();
-    // the way to a moon's low orbit, while the moon is the target and the ship flies above the air (roadmap 2.2)
+    // the way to a moon's low orbit, while the moon is the target (roadmap 2.2). Above the air it starts from the ship's
+    // own orbit; on the ground or under the air it starts from a circular orbit at the same height, so the ascent is not in it
     {
-      const atm = planet.atmosphere, aboveAir = !atm || ship.pos.length() - planet.radius > atm.top;
       const moonB = target?.body && target.body.parent === curBody && target.body !== curBody ? target.body : null;
-      if (moonB && aboveAir && ship.mode !== 'landed' && isFalkeClass(curSpec().kind)) {
-        const w = toMoonOrbit(ship.pos, ship.vel, planet.gm, { gm: moonB.def.gm, radius: moonB.def.radius, a: (moonB.orbit as { a: number }).a });
+      if (moonB && isFalkeClass(curSpec().kind)) {
+        const r = ship.pos.clone();
+        const circular = Math.sqrt(planet.gm / r.length());
+        const onOrbit = ship.mode !== 'landed' && ship.pos.length() - planet.radius > (planet.atmosphere?.top ?? 0);
+        const v = onOrbit ? ship.vel.clone() : r.clone().normalize().cross(new Vector3(0, 1, 0)).normalize().multiplyScalar(circular);
+        const w = toMoonOrbit(r, v, planet.gm, { gm: moonB.def.gm, radius: moonB.def.radius, a: (moonB.orbit as { a: number }).a });
         const have = deltaV(curSpec(), ship.fuel);
-        hud.setReach(tf('bis {name} Orbit: {need} m/s · {have} m/s da', { name: moonB.def.name, need: Math.round(w.total), have: Math.round(have) }));
+        hud.setReach(onOrbit
+          ? tf('bis {name} Orbit: {need} m/s · {have} m/s da', { name: moonB.def.name, need: Math.round(w.total), have: Math.round(have) })
+          : tf('bis {name} Orbit ab Kreisbahn hier: {need} m/s · {have} m/s da', { name: moonB.def.name, need: Math.round(w.total), have: Math.round(have) }));
       } else hud.setReach('');
     }
     hud.update(ship, planet, curSpec(), camera, dt, hint, stick, tInfo, navVel, footHud, turning(planet, fPos) ? surfaceVel(planet, fPos, fVel, overGround) : null);

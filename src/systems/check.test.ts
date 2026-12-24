@@ -65,7 +65,7 @@ describe('checking a system', () => {
     const crash = cloneSystem(STANDARD);
     crash.bodies[2].orbit.a = crash.bodies[3].orbit.a + 1000;
     expect(checkSystem(crash).ok).toBe(false);
-  });
+  }, 120_000); // the check runs the whole system's orbits: about 35 s, more under load
 
   it('refuses a planet without a place to land, and duplicate ids', () => {
     const drowned = cloneSystem(STANDARD);
