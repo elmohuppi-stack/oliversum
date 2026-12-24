@@ -27,3 +27,10 @@ Stichworte reichen. Du kannst es mir auch einfach im Chat erzählen, dann trage 
 - Was war schwierig oder hat genervt?
 - Was war schön?
 - Hattest du Lust, noch woanders hinzufliegen? Wohin?
+
+## Ergebnis (24. Dezember 2026, Spieler)
+
+- Fliegen macht Spaß; das Spiel ist für ihn ein guter Flugsimulator, wie KSP, wenn man keine Idee hat.
+- Ins Weltall fliegen war schwierig: Der Falke auf Kiesel zu bringen und dort zu tanken fiel schwer.
+- Das Heft: Die richtigen Einträge (Berg und Meer auf etwa gleicher Höhe) waren nicht schwer. Danach zeigte das Heft nichts an. Ursache: Die Höhen lagen 20 bis 30 m auseinander, die Prüfung verlangte fast genau gleiche Höhe. Behoben in 0.6.98: bis 50 m Abstand zählt, und das Heft sagt, wie weit die Höhen auseinanderliegen, wenn es nicht reicht.
+- Onboarding fehlt: Der Spieler versteht das Spiel nur, weil er KSP kennt, es entwickelt und lange gespielt hat. Fremde brauchen davor eine bessere Einführung (Schritt 3.8).

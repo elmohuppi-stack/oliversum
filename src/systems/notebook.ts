@@ -16,10 +16,15 @@ import { airTemperature } from '../physics/sound';
 export const GUESS_TOL = 3;
 /** the two heights the question asks about, m over the sea: the first for the law, the second for its use (a summit) */
 export const ASK_ALT: [number, number] = [1000, 1800];
-/** two spots count as the same height within this many m, and as the same air within this many K */
-const SAME_ALT = 50, SAME_TEMP = 1;
+/** two spots count as the same height within this many m */
+export const SAME_ALT = 50;
+/** the same air: within 1 K, and what the height left between the two spots explains (the air cools by up to 60 K per km;
+ *  without this share a pair 20 m apart already failed, 24.12.2026) */
+const SAME_TEMP = 1, PER_M = 0.065;
+/** up to this many m apart the page says that the heights nearly match */
+const NEAR_ALT = 500;
 /** over the sea (or flat ground at its level) below this height above the sea, m; on a slope from the next one */
-const SEA_BELOW = 5, SLOPE_FROM = 300;
+const SEA_BELOW = 5, SLOPE_FROM = 200;
 
 export interface Entry {
   /** running number, from 1 */
@@ -104,6 +109,33 @@ export function describe(e: Entry): string {
   return `${e.n}. ${e.where} · ${e.altitude} m · ${e.temp.toFixed(1)} K (${(e.temp - 273.15).toFixed(1)} °C) · ${(e.press / 1e5).toFixed(2).replace('.', ',')} bar`;
 }
 
+/** what lies under the spot of a reading: the sea, a slope, or land too low to count as one; null in old notebooks */
+export function spot(e: Entry): 'meer' | 'hang' | 'land' | null {
+  if (e.ground === undefined) return null;
+  return e.ground < SEA_BELOW ? 'meer' : e.ground >= SLOPE_FROM ? 'hang' : 'land';
+}
+
+export interface Pair { slope: Entry; sea: Entry; apart: number }
+
+/** every reading on a slope with every reading over the sea of the same body, the closest heights first */
+function pairs(nb: Notebook): Pair[] {
+  const sea = nb.entries.filter((e) => spot(e) === 'meer');
+  return nb.entries.filter((e) => spot(e) === 'hang')
+    .flatMap((slope) => sea.filter((s) => s.where === slope.where).map((s) => ({ slope, sea: s, apart: Math.abs(slope.altitude - s.altitude) })))
+    .sort((a, b) => a.apart - b.apart);
+}
+
+/** the two readings that refute the saying: same height, same air; null while there are none */
+export function proof(nb: Notebook): Pair | null {
+  return pairs(nb).find((p) => p.apart <= SAME_ALT && Math.abs(p.slope.temp - p.sea.temp) <= SAME_TEMP + PER_M * p.apart) ?? null;
+}
+
+/** slope and sea are measured, but not quite at the same height: the closest pair, so the page can say how far off it is */
+export function nearMiss(nb: Notebook): Pair | null {
+  const p = pairs(nb)[0];
+  return p && !proof(nb) && p.apart <= NEAR_ALT ? p : null;
+}
+
 /** the first question's stand: offen, widerlegt, or verstanden (the page only ever moves forward on its own; a new reading can reopen it) */
 export type Verdict = 'offen' | 'widerlegt' | 'verstanden';
 
@@ -113,9 +145,7 @@ export type Verdict = 'offen' | 'widerlegt' | 'verstanden';
  * tolerance.
  */
 export function verdict(nb: Notebook): Verdict {
-  const refuted = nb.entries.some((a) => a.ground !== undefined && a.ground < SEA_BELOW && nb.entries.some((b) =>
-    b.ground !== undefined && b.ground >= SLOPE_FROM && Math.abs(a.altitude - b.altitude) <= SAME_ALT && Math.abs(a.temp - b.temp) <= SAME_TEMP));
-  if (!refuted) return 'offen';
+  if (!proof(nb)) return 'offen';
   const ok = (alt: number) => nb.guesses.some((g) => g.ok && Math.abs(g.altitude - alt) < 1);
   return ASK_ALT.every(ok) ? 'verstanden' : 'widerlegt';
 }

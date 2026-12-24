@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { standardSystem } from './standard';
-import { describe as describeEntry, guess, loadNotebook, nextAsk, nextPlace, reading, saveNotebook, verdict, write, type Notebook } from './notebook';
+import { describe as describeEntry, guess, loadNotebook, nearMiss, nextAsk, nextPlace, reading, saveNotebook, spot, verdict, write, type Notebook } from './notebook';
 
 class Mem {
   v = new Map<string, string>();
@@ -63,6 +63,39 @@ describe('das Heft', () => {
     expect(verdict(nb)).toBe('offen'); // nur das Meer: nichts zu vergleichen
     write(nb, P, 1000, 2, 900); // am Hang, dieselbe Höhe
     expect(verdict(nb)).toBe('widerlegt');
+  });
+
+  it('ungefähr gleiche Höhe reicht: jeder Abstand bis 50 m zählt, in jeder Höhe (gemeldet am 24.12.2026)', () => {
+    for (const size of ['welt2', 'kopernikus'] as const) {
+      const p = standardSystem(size).bodies[0].def;
+      for (let h = 200; h <= 1900; h += 50) for (const d of [-50, -30, 0, 30, 50]) {
+        const nb: Notebook = { entries: [], guesses: [] };
+        write(nb, p, h, 1, h);
+        write(nb, p, h + d, 2, 0);
+        expect(verdict(nb), `${size}, ${h} m, ${d} m Abstand`).toBe('widerlegt');
+      }
+    }
+  });
+
+  it('sagt, wie weit die Höhen auseinanderliegen, wenn es nicht reicht', () => {
+    const nb: Notebook = { entries: [], guesses: [] };
+    write(nb, P, 600, 1, 600);
+    expect(nearMiss(nb)).toBeNull();
+    write(nb, P, 720, 2, 0);
+    expect(verdict(nb)).toBe('offen');
+    expect(nearMiss(nb)?.apart).toBe(120);
+    write(nb, P, 610, 3, 0);
+    expect(verdict(nb)).toBe('widerlegt');
+    expect(nearMiss(nb)).toBeNull();
+  });
+
+  it('vergleicht nur Messungen desselben Körpers und nennt den Ort jeder Messung', () => {
+    const nb: Notebook = { entries: [], guesses: [] };
+    write(nb, P, 600, 1, 600);
+    write(nb, { ...P, name: 'Anderswo' }, 600, 2, 0);
+    expect(verdict(nb)).toBe('offen');
+    write(nb, P, 100, 3, 80);
+    expect(nb.entries.map(spot)).toEqual(['hang', 'meer', 'land']);
   });
 
   it('an verschiedenen Höhen gilt nichts als widerlegt', () => {

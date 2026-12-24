@@ -1,9 +1,10 @@
 // The notebook's pages on screen: the readings, and the first question with its stand and the
 // next thing to do. It shows what systems/notebook.ts holds and passes a typed guess on; it writes nothing itself.
-import { ASK_ALT, NEXT_PLACE, describe, nextAsk, verdict, type Notebook, type Verdict } from '../systems/notebook';
+import { ASK_ALT, NEXT_PLACE, SAME_ALT, describe, nearMiss, nextAsk, proof, spot, verdict, type Entry, type Notebook, type Verdict } from '../systems/notebook';
 import { getLang, onLangChange, tr, tf } from '../i18n';
 
 const STAND: Record<Verdict, string> = { offen: 'offen', widerlegt: 'widerlegt', verstanden: 'verstanden' };
+const SPOT = { meer: 'über dem Meer', hang: 'am Hang', land: 'über flachem Land' };
 /** 1 000, as the rest of the game writes numbers */
 const grouped = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, getLang() === 'en' ? ',' : ' ');
 
@@ -14,6 +15,7 @@ export class NotebookPanel {
   private question: HTMLDivElement;
   private tag: HTMLSpanElement;
   private hint: HTMLParagraphElement;
+  private why: HTMLParagraphElement;
   private form: HTMLFormElement;
   private input: HTMLInputElement;
   private shown = false;
@@ -43,6 +45,8 @@ export class NotebookPanel {
     q.append(this.tag);
     this.hint = document.createElement('p');
     Object.assign(this.hint.style, { margin: '4px 0' });
+    this.why = document.createElement('p');
+    Object.assign(this.why.style, { margin: '4px 0' });
     this.form = document.createElement('form');
     Object.assign(this.form.style, { display: 'flex', gap: '6px', alignItems: 'center', margin: '4px 0 0' });
     this.input = document.createElement('input');
@@ -63,7 +67,7 @@ export class NotebookPanel {
       this.input.value = '';
       this.onGuess(c);
     });
-    this.question.append(q, this.hint, this.form);
+    this.question.append(q, this.why, this.hint, this.form);
 
     this.empty = document.createElement('p');
     this.keep(this.empty, 'text', 'Noch keine Messung. Taste 1 (oder „Heft +“) trägt Temperatur und Druck ein, wo du gerade bist.');
@@ -111,11 +115,17 @@ export class NotebookPanel {
     else if (v === 'verstanden') this.hint.textContent = tf('Das Gesetz trägt: Die Luft wird mit der Höhe kälter, nicht durch das Gestein darunter. Nächster Ort: {name}. {why}', { name: tr(NEXT_PLACE.name), why: tr(NEXT_PLACE.why) });
     else if (ask === ASK_ALT[0]) this.hint.textContent = tf('Vorhersage: Wie warm ist die Luft in {h} m über dem Meer?', { h: grouped(ASK_ALT[0]) });
     else this.hint.textContent = tf('Anwendung: Wie warm ist es auf einem Gipfel von {h} m über dem Meer?', { h: grouped(ASK_ALT[1]) });
+    // why the page stands where it stands: the pair that refutes the saying, or how far the heights are apart
+    const p = proof(nb), near = nearMiss(nb), nr = (e: Entry) => String(nb.entries.indexOf(e) + 1);
+    this.why.textContent = p && v === 'widerlegt'
+      ? tf('Eintrag {a} am Hang und Eintrag {b} über dem Meer: gleich hoch und gleich kalt, auch ohne Berg.', { a: nr(p.slope), b: nr(p.sea) })
+      : near ? tf('Fast: Eintrag {a} und {b} liegen {d} m auseinander. Höchstens {m} m zählen als gleich hoch.', { a: nr(near.slope), b: nr(near.sea), d: near.apart, m: SAME_ALT }) : '';
     this.form.style.display = ask === null ? 'none' : 'flex';
     this.empty.style.display = nb.entries.length ? 'none' : 'block';
     this.list.replaceChildren(...nb.entries.map((e) => {
       const li = document.createElement('li');
-      li.textContent = describe(e).replace(/^\d+\. /, '');
+      const s = spot(e);
+      li.textContent = describe(e).replace(/^\d+\. /, '') + (s ? ` · ${tr(SPOT[s])}` : '');
       li.style.margin = '0 0 4px';
       return li;
     }));

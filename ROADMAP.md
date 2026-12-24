@@ -70,9 +70,9 @@ Der automatische Testflug kommt zu Kiesel und heil zurück. Es fehlt der Mensch 
 
 | Schritt | Fertig, wenn |
 |---|---|
-| 2.1 **Der Flug zum Berg:** Der Spieler fliegt selbst eine Runde und erzählt, wie sie war | Die Fragen in [stufen/flug-zum-berg.md](stufen/flug-zum-berg.md) sind beantwortet |
-| 2.2 **Der Flug zu Kiesel** (Spieler): Bahn, Landung, Tanken, Rückweg | In derselben Datei: Reicht der Tank? Der Testpilot braucht 1 780 von 1 902 m/s |
-| 2.3 Die gefundenen Störungen beheben, die den Flug zum Berg betreffen | Der Spieler fliegt ihn noch einmal ohne Ärger |
+| ~~2.1 **Der Flug zum Berg**~~ · **erledigt (24.12.2026):** Der Spieler fliegt frei herum, es macht Spaß. Das Notizbuch hat die richtigen Einträge zunächst nicht erkannt; behoben in 0.6.98 (siehe 3.2) |
+| 2.2 **Kiesel anfliegen, landen, tanken:** Der Spieler findet das schwer. Was genau zu schwer ist, notieren, dann entscheiden | Im Protokoll [stufen/flug-zum-berg.md](stufen/flug-zum-berg.md): Was fehlt beim Anflug? Gibt es eine Hilfe, die man nicht nötig hat, wenn man es kann? |
+| 2.3 Die gefundenen Störungen beheben | Der Spieler fliegt den Anflug auf Kiesel ohne Ärger |
 
 Für den Spieltest in Scheibe 3 zählt nur der Berg. Was Kiesel betrifft, kommt in Scheibe 6.
 
@@ -89,7 +89,8 @@ Die wichtigste Scheibe. Das Heft ist gebaut, verrät aber den Weg und überrasch
 | 3.5 **Der nächste Ort liegt auf Grünhafen** und ist vom Berg aus zu sehen. Vorschlag: das Eis am Hang, das kein gewöhnliches Eis ist | Das Heft verweist nicht mehr auf Kiesel, wo es nichts zu messen gibt |
 | 3.6 **Das Heft gehört zum Spielstand** und zählt nur Messungen desselben Körpers zusammen | Ein neues Spiel beginnt mit leerem Heft; Tests dazu |
 | 3.7 **Der erste Blick:** Am Start sieht man den Berg. Heute steht er hinter dem Schiff | Bild vom Start mit Berg |
-| 3.8 **Spieltest** mit dem Spieler und 2–3 Personen, die das Spiel nicht kennen. Der Termin steht, bevor 3.1 beginnt | Protokolle nach [Vorlage](stufen/notizbuch-spieltest.md) und eine Entscheidung |
+| 3.8 **Onboarding:** Eine Person, die das Spiel nicht kennt, versteht ohne Erklärung von außen, was sie tun soll: Abheben, Heft, Ziel. Bisher versteht es nur, wer KSP kennt, das Spiel entwickelt oder es lange gespielt hat | Der Spieler gibt einer Person ohne Vorwissen 10 Minuten, ohne etwas zu erklären, und notiert, wo sie hängt |
+| 3.9 **Spieltest** mit 2–3 Personen, die das Spiel nicht kennen. Erst nach 3.8 | Protokolle nach [Vorlage](stufen/notizbuch-spieltest.md) und eine Entscheidung |
 
 **Die Entscheidung, vorher festgelegt:**
 
@@ -116,9 +117,9 @@ Die wichtigste Scheibe. Das Heft ist gebaut, verrät aber den Weg und überrasch
 - **Sie hält:** Die Frage ist für immer geschlossen.
 - **Es bleibt unklar:** Es bleibt bei 63,7 km. Die Luft gilt als Setzung, und es wird nicht weiter gerechnet.
 - **Sie hält nur mit anderen Setzungen im erlaubten Rahmen** (etwa CO₂ bis 1 %): Die Setzung wird geändert, die Größe bleibt.
-- **Sie hielte nur auf einem größeren Planeten:** Zurück auf 1:1000.
+- **Sie hielte nur auf einem größeren Planeten:** Zurück auf 1:1000, die Luft wird als Setzung aufgegeben.
 
-**Was der Rückweg bedeutet:** Ein kleinerer Planet hält seine Luft physikalisch noch schlechter. Zurückgehen löst das Problem also nicht, sondern erklärt es für erledigt: „Die Luft hält“ wird dann eine offene Setzung ohne Rechnung. Notizbuch, Orte, Bewohner und Flugmodell bleiben. Maßstab, Luftwerte und Reisekosten kommen von Kopernikus, und die Überraschung aus 3.4 muss neu gewählt werden, weil es dort über 1,8 km weiter kälter wird. Darum bleibt Kopernikus bis zu dieser Entscheidung spielbar.
+**Warum der Rückweg trotzdem gewollt ist:** Ein kleinerer Planet hält seine Luft physikalisch noch schlechter, das bleibt richtig. Der Rückweg ist aber eine bewusste Entscheidung: Die kleine Welt behält die Nähe, die das Spiel ausmacht, und die Luft wird als Setzung aufgegeben, ohne Rechnung. Dann gibt es keine Anomalie mehr, die aus einer großen Welt folgt, nur die Setzung „Die Luft hält“. Notizbuch, Orte, Bewohner und Flugmodell bleiben. Maßstab, Luftwerte und Reisekosten kommen von Kopernikus, und die Überraschung aus 3.4 muss neu gewählt werden, weil es dort über 1,8 km weiter kälter wird. Darum bleibt Kopernikus bis zu dieser Entscheidung spielbar.
 
 ### Scheibe 5 – Eine dichte Gegend
 
