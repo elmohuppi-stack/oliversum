@@ -51,7 +51,7 @@ export const SET = {
   /** day (P2) */
   dayH: [4, 6] as const,
   orbitAlt: 90e3, // first durable orbit (G1)
-  // ---------- set on 22.12.2026 (Roadmap, Scheibe 1): what the player measures on the ground ----------
+  // ---------- set on 22.12.2026 (Roadmap): what the player measures on the ground ----------
   /** mean temperature at the sea, K (L5: window 305–320 K). At 312 K the dry hydrate line lies at ~350 m, the height of the area rule */
   T0: 312,
   /** the tropopause (L3), K: the air cools up to here and then stays as cold. Middle of the skin temperature 212–227 K, so xenon

@@ -1,6 +1,6 @@
-# Spieltest: das Notizbuch (Scheibe 3.4)
+# Spieltest: das Notizbuch (Scheibe 3.8)
 
-Zweck: Macht Messen Spaß? Der Test prüft die Wette aus [ROADMAP 1](../ROADMAP.md#wofuer), nicht die Technik. Gespielt wird mit einer Person, die das Spiel nicht kennt. Die Person, die es gebaut hat, schaut zu und greift nicht ein; sie notiert nur, was passiert.
+Zweck: Macht Messen Spaß? Der Test prüft die Wette aus [ROADMAP 1](../ROADMAP.md#wofuer), nicht die Technik. Gespielt wird mit 2–3 Personen, die das Spiel nicht kennen, jede mit eigenem Protokoll und leerem Heft. Die Person, die es gebaut hat, schaut zu und greift nicht ein; sie notiert nur, was passiert.
 
 **Ablauf:** Keine Anleitung außer dem Startsatz: „Du bist auf Grünhafen gelandet. Schau dir die Welt an und sag laut, was dich interessiert.“ Hilfe nur, wenn die Person ganz festhängt, und dann notieren, wie.
 
@@ -26,7 +26,7 @@ Haken setzen, wenn es passiert, und Zeit notieren (Minuten nach dem Start).
 | Gibt eine Vorhersage ein (°C) | | | |
 | Die Vorhersage liegt daneben; was tut die Person dann? | | | |
 | Seite wird „verstanden“ | | | |
-| Sieht den Hinweis auf Kiesel und fragt, wie man dorthin kommt | | | |
+| Sieht den Hinweis auf den nächsten Ort und will dorthin | | | |
 | Benutzt „Mission beenden“ und versteht, was er tut | | | |
 | Bleibt die Person aus eigenem Antrieb bei der Sache, und wie lange? | | | |
 
@@ -44,9 +44,9 @@ Die Person beantwortet zum Schluss allein: **Würdest du weiterspielen?** Ja / n
 
 Dann entscheidet der Spieler (nicht der Test):
 
-- **weiter so**, wenn die Person die Frage von selbst zu Ende bringt und wissen will, was als Nächstes kommt.
-- **ändern**, wenn sie das Messen mag, aber an einer bestimmten Stelle hängen bleibt (dann Stelle notieren).
-- **verwerfen**, wenn sie nach der Frage das Interesse verliert und auch der Kiesel-Hinweis sie nicht reizt.
+- **weiter so**, wenn mindestens zwei Personen die Frage von selbst zu Ende bringen und zum nächsten Ort wollen.
+- **ändern**, wenn sie das Messen mögen, aber an einer bestimmten Stelle hängen bleiben (dann Stelle notieren).
+- **verwerfen**, wenn sie nach der Frage das Interesse verlieren, obwohl sie alles verstanden haben.
 
 Ergebnis:
 
@@ -54,4 +54,4 @@ Begründung in zwei Sätzen:
 
 Was ändern wir, wenn „ändern“? (Eine konkrete Stelle, kein Umbau:)
 
-Nach dem Test: Erst wenn das Ergebnis „weiter so“ ist, werden Anzeigen durch Funde freigeschaltet ([Plan der Erkundung](erkundung.md)). Bei „verwerfen“ bleibt ein gutes Flugspiel mit schönen Orten, und wir denken neu nach, bevor mehr gebaut wird (ROADMAP, Scheibe 4).
+Nach dem Test: Erst wenn das Ergebnis „weiter so“ ist, werden Anzeigen durch Funde freigeschaltet ([Plan der Erkundung](erkundung.md)). Bei „verwerfen“ bleibt ein gutes Flugspiel mit schönen Orten, und wir denken neu nach, bevor mehr gebaut wird (ROADMAP, Scheibe 3).

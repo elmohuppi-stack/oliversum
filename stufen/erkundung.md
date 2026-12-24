@@ -1,6 +1,6 @@
 # Erkundung und Wissenschaft – Konzept (Entwurf)
 
-Stand: 11. Dezember 2026, auf die neue Welt gebracht (Konzept vom 7. und 8. Dezember 2026). Noch nichts davon ist gebaut. Das ist der Plan für **Scheibe 3 der [Roadmap](../ROADMAP.md)**, den Erkundungs-Test mit dem Falken; er kommt nach Grünhafen im neuen Maßstab und der neuen Luft (Scheiben 1 und 2). Die Welt beschreibt [weltenbau.md](../weltenbau.md), ihre Zahlen stehen in [weltkarte.md](../weltkarte.md); dieses Papier nennt Zahlen nur mit ihrem Knoten (L2, L3 …). Was vor dem Bauen noch zu klären ist, steht am Ende unter [Vor Schritt 3 zu klären](#klaeren).
+Stand: 11. Dezember 2026, auf die neue Welt gebracht (Konzept vom 7. und 8. Dezember 2026). Gebaut sind das Heft und die erste Frage (0.6.91–0.6.93); was daran zu ändern ist, steht in der Roadmap. Das ist der Plan für **Scheibe 3 der [Roadmap](../ROADMAP.md)**, den Erkundungs-Test mit dem Falken; er kommt nach Grünhafen im neuen Maßstab und der neuen Luft. Die Welt beschreibt [weltenbau.md](../weltenbau.md), ihre Zahlen stehen in [weltkarte.md](../weltkarte.md); dieses Papier nennt Zahlen nur mit ihrem Knoten (L2, L3 …). Was vor dem Bauen noch zu klären ist, steht am Ende unter [Vor Schritt 3 zu klären](#klaeren).
 
 ## Entschieden
 
@@ -171,9 +171,9 @@ So bleibt **Können** der Weg und **Wissen** der Lohn.
 
 Die Reihenfolge der ganzen Arbeit steht in der [Roadmap](../ROADMAP.md). Für die Erkundung heißt sie:
 
-1. **Vorher (im Code seit 0.6.90):** Grünhafen im Maßstab 1:100 und die Xenonluft; geflogen von Hand (Scheibe 2). Die Messkette braucht die Luft und einen Berg; das übrige System kommt erst danach (Scheibe 4).
+1. **Vorher (im Code seit 0.6.90):** Grünhafen im Maßstab 1:100 und die Xenonluft; geflogen von Hand (Scheibe 2). Die Messkette braucht die Luft und einen Berg; das übrige System kommt erst später (Scheibe 6).
 2. **Der Erkundungs-Test (Scheibe 3):** Das **Notizbuch des Astronauten** als einziges Instrument – kein Modul, keine Punkte, kein Freischalten – und **eine einzige Kette** auf Grünhafen, in der Sprache der Welt ([Weltenbau 9](../weltenbau.md#anfang)), erprobt mit dem Falken. Der Namensgeber-Modus (0.6.46) ist der erste Schritt dazu. Prüfen: Macht das Spaß?
-3. **Die langsame Zeit (nach Scheibe 4):** Auto, Boot, Ballon und Frühflugzeug ([plan.md Abschnitt 5](../plan.md#schiff)). Hierher gehört die erste Messkette ohne Raumschiff: mit dem Auto auf den Berg, mit dem Ballon über das Meer.
+3. **Die langsame Zeit (nach Scheibe 6):** Auto, Boot, Ballon und Frühflugzeug ([plan.md Abschnitt 5](../plan.md#schiff)). Hierher gehört die erste Messkette ohne Raumschiff: mit dem Auto auf den Berg, mit dem Ballon über das Meer.
 4. **Der Hüpfer:** Kapsel, Feuerwerk, Notizbuch – der erste Raketenschritt ([plan.md](../plan.md#huepfer)).
 5. **Stufe 7, Module und Schiffbau:** erst Teile am Falken (Tanks, Triebwerke, Sitze, Instrumente), dann der Hangar, in dem der Spieler seine Fluggeräte selbst baut ([plan.md Frage 31](../plan.md#fragen)). Kein Kolonisieren.
 6. **Danach Wissenschaft voll:** Fachgebiete, Freischalten von Instrumenten, Logbuch, Funde im Generator.

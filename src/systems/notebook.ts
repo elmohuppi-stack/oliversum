@@ -1,4 +1,4 @@
-// The astronaut's notebook (Scheibe 3.1, 22.12.2026): a heft in which one writes down what one has measured, with
+// The astronaut's notebook (22.12.2026): a heft in which one writes down what one has measured, with
 // the place and the height. The first instrument is the notebook itself (stufen/erkundung.md): a thermometer and a
 // barometer that the astronaut always carries. The readings are what the air really is at that height (the same
 // functions the HUD shows), so a player who reads them off the instruments gets the same numbers. Kept in the
@@ -9,7 +9,7 @@ import { worldKey } from '../world/epoch';
 import { airPressure } from '../physics/gravity';
 import { airTemperature } from '../physics/sound';
 
-// Die erste Frage (Scheibe 3.2): „Die Berge kühlen die Luft.“ Die Luft hängt nur an der Höhe über dem Meer, nicht am
+// Die erste Frage: „Die Berge kühlen die Luft.“ Die Luft hängt nur an der Höhe über dem Meer, nicht am
 // Gestein darunter: Das Heft soll das an zwei Stellen in gleicher Höhe zeigen (widerlegt), dann die Temperatur in einer
 // Höhe vorhersagen lassen (verstanden) und mit einer zweiten Höhe anwenden lassen (stufen/erkundung.md).
 /** a guess counts when it is within this many K of the reading */
@@ -136,7 +136,7 @@ export function guess(nb: Notebook, p: PlanetDef, altitude: number, kelvin: numb
   return g;
 }
 
-/** the next place the page points to once the law is verstanden (Scheibe 3.3): the moon without air, so the law stops
+/** the next place the page points to once the law is verstanden: the moon without air, so the law stops
  *  at its edge and the next question is what is different there. Fixed for now; the Roadmap's later places come with the system */
 export const NEXT_PLACE = { name: 'der Mond Kiesel', why: 'Er hat keine Luft. Was dort anders ist, misst du als Nächstes.' };
 

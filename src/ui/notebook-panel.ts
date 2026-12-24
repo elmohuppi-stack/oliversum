@@ -1,4 +1,4 @@
-// The notebook's pages on screen (Scheibe 3.1 and 3.2): the readings, and the first question with its stand and the
+// The notebook's pages on screen: the readings, and the first question with its stand and the
 // next thing to do. It shows what systems/notebook.ts holds and passes a typed guess on; it writes nothing itself.
 import { ASK_ALT, NEXT_PLACE, describe, nextAsk, verdict, type Notebook, type Verdict } from '../systems/notebook';
 import { getLang, onLangChange, tr, tf } from '../i18n';

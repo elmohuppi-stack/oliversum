@@ -1,104 +1,184 @@
-# Oliversum – Roadmap
+# Sternentdeckung – Roadmap
 
-Dies ist die einzige Reihenfolge der Arbeit; `plan.md`, Weltenbau und Weltkarte verweisen hierher. Hier steht nur, **was gilt und was offen ist**. Erledigtes wird gestrichen, die Geschichte steht in Git (die lange Fassung vom Dezember 2026: `git show e4a0bcc:ROADMAP.md`).
+Dies ist die einzige Reihenfolge der Arbeit; `plan.md`, Weltenbau und Weltkarte verweisen hierher. Hier steht nur, was gilt und was offen ist. Erledigtes wird gelöscht, die Geschichte steht in Git (die Fassung davor: `git show 333b73c:ROADMAP.md`).
 
 <a id="wofuer"></a>
 ## 1. Wofür wir bauen
 
-**Ein Planetenspiel wie Outer Wilds, in dem man fliegt wie in KSP, und in dem man vorankommt, weil man die Welt versteht.**
+**Ein Forschungsspiel: Man kommt voran, weil man die Welt versteht.** Fliegen ist das Mittel dazu, nicht das Ziel.
 
-- **Am Anfang** stand der Wunsch nach kleinen Planeten, zwischen denen man herumfliegt.
-- **Dann kam KSP dazu:** Bahnen, Treibstoff, Landen, später selbst bauen. Aber nicht sein Fortschritt: keine Wissenschaftspunkte, kein Abhaken.
-- **Darum das Notizbuch:** Man misst, wundert sich, versteht. Was man verstanden hat, zeigt den nächsten Ort.
-- **Darum die echte Physik:** Verstehen lohnt sich nur, wenn die Welt Regeln hat, die überall gelten.
+- **Von Outer Wilds:** gestaltete Orte, die neugierig machen und aufeinander verweisen.
+- **Von KSP:** Bahnen, Treibstoff und Landen mit ehrlicher Physik. Nicht übernommen werden Wissenschaftspunkte und Abhaken.
+- **Eigen:** das Notizbuch. Man misst, wundert sich, versteht, und das Verstandene zeigt den nächsten Ort.
 
-**Ob Messen Spaß macht, ist eine Wette.** Wir glauben daran, geprüft hat es noch niemand. Alles vor Scheibe 3 dient dazu, das schnell und fair auszuprobieren.
-
-**Das Weltrechnen ist vorbei.** Die Welt ist gut genug begründet. Ab jetzt zählt, was man spielen kann.
+**Ob Messen Spaß macht, ist eine Wette.** Geprüft hat es noch niemand. Bis zum Spieltest in Scheibe 3 dient alles nur dieser Frage.
 
 <a id="regeln"></a>
 ## 2. Regeln
 
 **Bauen**
 
-1. **Eine Scheibe nach der anderen.** Die nächste beginnt erst, wenn jede Zeile der jetzigen fertig oder ausdrücklich gestrichen ist. Neue Ideen kommen in den [Parkplatz](#parkplatz).
-2. **Jede Scheibe endet mit einem Spieltest von Hand,** mit kurzem Protokoll in `stufen/`. „Nicht geprüft“ ist kein Abschluss.
-3. **Jede Version:** Version erhöhen, Tests und `tsc` grün, `npm run messung`. Ein Push auf `master` rollt aus.
-4. **Fragen an den Spieler sind Spielfragen** mit Vorschlag („Soll der Gipfel im Nebel stehen?“). Ohne Antwort gilt der Vorschlag.
+1. **Eine Scheibe nach der anderen.** Die nächste beginnt erst, wenn jede Zeile der jetzigen fertig oder vom Spieler gestrichen ist.
+2. **Was nicht in der Scheibe steht, wird nicht gebaut.** Neue Ideen kommen in den [Parkplatz](#parkplatz), auch kleine und auch gute.
+3. **Jede Scheibe endet mit einem Spieltest von Hand** und einem kurzen Protokoll in `stufen/`. „Nicht geprüft“ ist kein Abschluss.
+4. **Jede Version:** Versionsnummer erhöhen, Tests und `tsc` grün. Ein Push auf `master` geht live.
+5. **Leistung messen** nur, wenn sich Gelände, Grafik oder Ladezeit ändern, und immer alte und neue Version direkt nacheinander auf demselben Rechner. Fällt eine Zahl aus der Reihe, wird sie wiederholt oder erklärt.
+6. **Fragen an den Spieler sind Spielfragen** mit Vorschlag. Ohne Antwort gilt der Vorschlag.
 
 **Physik**
 
-5. **Zwei Anomalien, keine dritte:** der Leuchtkörper, der zu leicht ist, und das viele Xenon im Stein. Alles andere folgt gewöhnlicher Physik. Passt etwas nicht, ändern wir die Setzung (Höhe, Temperatur, Tiefe), statt eine Ausnahme zu erfinden.
-6. **Ehrlich ist, was der Spieler nachmessen kann** ([Liste](#messbar)). Diese Zahlen stimmen untereinander und stehen im Weltblatt `src/world/sheet2.ts`; ein Test vergleicht das Spiel damit.
-7. **Alles andere darf gesetzt sein.** Gerechnet wird nur, wenn sich eine messbare Zahl um mehr als ~10 % ändert, höchstens eine Sitzung lang. Danach wird gesetzt oder es wird ein [Rätsel](#raetselbank).
+7. **Zwei Anomalien, keine dritte:** der zu leichte Leuchtkörper und das viele Xenon im Stein.
+8. **Ehrlich ist, was der Spieler nachmessen kann** ([Liste](#messbar)). Diese Zahlen stehen im Weltblatt `src/world/sheet2.ts`, ein Test vergleicht das Spiel damit.
+9. **Alles andere darf gesetzt sein.** Gerechnet wird nur, wenn sich eine messbare Zahl um mehr als etwa 10 % ändert, höchstens eine Sitzung lang. Die einzige geplante Ausnahme ist Scheibe 4.
 
 **Schreiben**
 
-8. **Ersetzen statt anhängen.** Keine Nachträge, keine Versionsgeschichte in Tabellen; das gehört in den Commit.
+10. **Ersetzen statt anhängen.** Keine Nachträge, keine Versionsgeschichte.
 
 <a id="entscheidungen"></a>
 ## 3. Was entschieden ist
 
 | Thema | Entscheidung |
 |---|---|
-| Welt | **Welt 1.0 ist eingefroren.** Setzungen: [Weltenbau 2](weltenbau.md#dehnungen), Zahlen: `sheet2.ts` |
-| Name | Im Spiel heißt die neue Welt **Newton** (Größe) und **Aletheia** (System), im Code `welt2`. Newton ist die Welt, in der weitergebaut wird; Kopernikus und die anderen Größen bleiben zum Vergleich |
-| Klima Grünhafens | **312 K** am Meer. Ab ~220 K wird es nach oben nicht kälter (Tropopause). Darum kondensiert **kein Xenon an den Gipfeln** |
-| Gelände | höchstens ~3 % der Kugel über 350 m, Gipfel bis ~2 km, Meer im Mittel 180–400 m tief |
-| Monde | Kiesel (500 km, Tank, **jung**: er fällt langsam), Schönheit (3 400 km), Krümel (5 200 km, rückläufig) |
-| Δv-Rahmen | 3–4 km/s, spät 4–5, für den Hinweg. Der **Hyper-Falke** (7 km/s) ist ein Testfahrzeug und kein Maß |
-| Technik | **Browser und Three.js** bis nach dem Hüpfer, siehe [Technik](#technik) |
+| Welches Spiel zuerst | **Das Forschungsspiel** (24. Dezember 2026). Multiversum und Mehrspieler warten |
+| Bewohner | **Grünhafen ist bewohnt, und draußen gibt es wenige kleine Posten** (24. Dezember 2026). Näheres unter [Bewohner und Posten](#bewohner) |
+| Größe | **Grünhafen bleibt bei 63,7 km Radius.** Gestaltet wird vorerst nur eine Gegend |
+| Rückweg | **Müsste Grünhafen für seine Luft noch größer sein, gehen wir zurück auf 1:1000** (Kopernikus, 6,35 km Radius). Größer als heute wird er nicht. Geprüft wird das einmal, in Scheibe 4 |
+| Welt | Welt 1.0 ist eingefroren. Setzungen: [Weltenbau 2](weltenbau.md#dehnungen), Zahlen: `sheet2.ts` |
+| Klima | 312 K am Meer, nach oben kälter bis 220 K in 1,8 km Höhe, darüber gleich kalt |
+| Gelände | höchstens etwa 3 % der Kugel über 350 m, Gipfel bis etwa 2 km, Meer im Mittel 180–400 m tief |
+| Monde | Kiesel (500 km), Schönheit (3 400 km), Krümel (5 200 km, rückläufig) |
+| Δv-Rahmen | 3–4 km/s für den Hinweg, spät 4–5 |
+| Technik | Browser und Three.js bis nach dem Hüpfer |
+
+<a id="bewohner"></a>
+### Bewohner und Posten
+
+**Der Spieler ist nicht der Erste, der fliegt, sondern der Erste, der versteht.** Das Volk von Grünhafen baut Raketen wie Boote: aus Erfahrung, nicht aus Wissen. So steht es schon in [Weltenbau 9](weltenbau.md#anfang). Damit passen beide Ideen zusammen, die bewohnte Heimat und die Posten draußen.
+
+- **Zu Hause wohnt jemand.** Am Raumfahrtzentrum und am Hafen stehen ein paar Figuren. Sie sagen Volksweisheiten wie „Die Berge kühlen die Luft.“ So bekommt jede Frage im Heft einen Absender.
+- **Draußen gibt es wenige kleine Posten.** Vier Landestationen stehen schon im Spiel, auf Kiesel, Dünenkamm, Frostkern und Ringfels. Bisher erklärt niemand, wer sie gebaut hat.
+- **Aufträge sind Fragen, keine Lieferungen.** Ein Posten sagt: „Hier fällt alles langsamer. Warum?“ Er sagt nicht: „Bring mir zehn Eis für 50 Punkte.“
+- **Klein halten:** stehende Figuren mit wenigen Sätzen. Keine Dialogbäume, keine Tagesabläufe, keine Wirtschaft, keine erzählte Geschichte.
+- **Kein zweites, untergegangenes Volk.** Die alten Rätsel stellt die Natur selbst.
 
 ## 4. Scheiben
 
-### Scheibe 2 – Einmal wirklich geflogen
+### Scheibe 1 – Aufräumen
 
-Scheibe 1 (Newton als eigene Welt: Klima, Gelände, kein Feuer, Startwelt) ist gebaut, geprüft durch Tests. Der automatische Testflug (`src/ship/newton-mission.test.ts`) kommt mit dem Falken zu Kiesel und heil zurück. Es fehlt der Mensch am Steuer.
+Kurz halten: nur was das Weiterarbeiten sicherer macht.
 
 | Schritt | Fertig, wenn |
 |---|---|
-| 2.3 **Von Hand fliegen** (Spieler), siehe Liste | Protokoll `stufen/newton.md` |
+| 1.2 Tests vor dem Ausrollen | Ein roter Test verhindert, dass ein Push live geht |
+| 1.3 Ein Name je Sache: Das Spiel heißt **Sternentdeckung**, der Planet **Grünhafen**, das System **Aletheia**. „Newton“ bleibt nur als Name der Größe in den Einstellungen | README, Roadmap und Plan benutzen nur diese Namen. Schlüssel für Spielstände bleiben unverändert |
+| 1.4 **Fünf alte Größen aus der Auswahl nehmen,** nur Newton und Kopernikus bleiben | Spielstände mit einer alten Größe laden weiter oder sagen verständlich, warum nicht |
 
-**Liste für 2.3** (sammelt alles, was bisher „nicht geprüft“ hieß): Start von der Bahn, Reiseflug und Landung · Propeller, Wind und Anzeigen im Flug · Bahn und Manöver auf der Karte, auch beim Verlassen von Kiesel · Landung auf Kiesel und Tanken · Krümel besuchen · Leuchtkörper am Himmel · Wie fühlt sich die Größe an, und wie lange dauert ein Weg? · Reicht der Tank bis Kiesel? Der Testpilot braucht 1 780 von 1 902 m/s, das ist knapp · Ruckelt der schnelle Tiefflug?
+### Scheibe 2 – Einmal wirklich geflogen
+
+Der automatische Testflug kommt zu Kiesel und heil zurück. Es fehlt der Mensch am Steuer.
+
+| Schritt | Fertig, wenn |
+|---|---|
+| 2.1 **Der Flug zum Berg** (Spieler): Start, 12 km Flug, Landung am Hang, über das Meer, zurück | Protokoll `stufen/newton.md` mit Dauer, Gefühl für die Größe, Rucklern und allem, was gestört hat |
+| 2.2 **Der Flug zu Kiesel** (Spieler): Bahn, Landung, Tanken, Rückweg | Im selben Protokoll: Reicht der Tank? Der Testpilot braucht 1 780 von 1 902 m/s |
+| 2.3 Die gefundenen Störungen beheben, die den Flug zum Berg betreffen | Der Spieler fliegt ihn noch einmal ohne Ärger |
+
+Für den Spieltest in Scheibe 3 zählt nur der Berg. Was Kiesel betrifft, kommt in Scheibe 6.
 
 ### Scheibe 3 – Das Notizbuch: Macht Messen Spaß?
 
-Die wichtigste Scheibe. Plan: [stufen/erkundung.md](stufen/erkundung.md). **Klein halten: ein Berg, eine Frage, ein Heft.**
+Die wichtigste Scheibe. Das Heft ist gebaut, verrät aber den Weg und überrascht nicht. Plan: [stufen/erkundung.md](stufen/erkundung.md).
 
 | Schritt | Fertig, wenn |
 |---|---|
-| ~~3.1 **Das Heft:** Temperatur und Druck mit einem Tastendruck eintragen, mit Ort und Höhe~~ | ~~Einträge überleben Speichern und Laden, geht auch mit Touch~~ · **erledigt in 0.6.91:** Taste 1 trägt ein, Taste 2 zeigt die Seiten, Touch-Knöpfe „Heft +“ und „Heft“; Einträge liegen im Browser (`src/systems/notebook.ts`) |
-| 3.2 **Die erste Frage:** „Die Berge kühlen die Luft.“ Messen am Hang und über dem Meer, widerlegen, vorhersagen, anwenden | Die Seite wechselt von offen über widerlegt zu verstanden · **in 0.6.92 gebaut** (`notebook.ts`, `verdict`): offen → widerlegt bei Hang und Meer in gleicher Höhe (±50 m, ±1 K) → verstanden bei zwei Vorhersagen in ±3 K, in 1 000 m und auf einem Gipfel von 1 800 m. „Anwenden“ ist hier nur die zweite Höhe; die echte Anwendung (Ballon, Gipfel) kommt mit der langsamen Zeit |
-| ~~3.3 **Der nächste Ort:** die verstandene Seite zeigt auf etwas, das man vom Berg aus sieht~~ | ~~Man weiß, wohin man als Nächstes will~~ · **erledigt in 0.6.93:** die verstandene Seite nennt Kiesel, den Mond ohne Luft (`nextPlace`) |
-| 3.4 **Spieltest** mit dem Spieler und mindestens einer Person, die das Spiel nicht kennt | Protokoll mit der Antwort: weiter so, ändern oder verwerfen? · Vorlage: [stufen/notizbuch-spieltest.md](stufen/notizbuch-spieltest.md) |
+| 3.1 **Messen heißt messen:** Temperatur und Druck stehen nicht mehr ständig in der Anzeige, sondern erscheinen erst durch das Messen | Ohne Messung kennt der Spieler die Temperatur nicht |
+| 3.2 **Kein Lösungsweg im Heft:** Auf der offenen Seite stehen nur der Satz und die eigenen Messungen | Der Hinweis „Miss auf einem Hang und über dem Meer“ ist weg |
+| 3.3 **Raten lohnt nicht:** Nach einer falschen Vorhersage braucht es erst eine neue Messung, und das Heft vermerkt den Versuch | Blindes Durchprobieren führt nicht zu „verstanden“ |
+| 3.4 **Die Überraschung:** Bis 1,8 km wird es stetig kälter, darüber nicht mehr. Das Heft fragt nach 3 000 m. Wer die Reihe fortsetzt, tippt auf etwa 160 K, gemessen werden 220 K | Die verstandene Seite geht wieder auf und fragt: „Warum wird es hier oben nicht mehr kälter?“ |
+| 3.5 **Der nächste Ort liegt auf Grünhafen** und ist vom Berg aus zu sehen. Vorschlag: das Eis am Hang, das kein gewöhnliches Eis ist | Das Heft verweist nicht mehr auf Kiesel, wo es nichts zu messen gibt |
+| 3.6 **Das Heft gehört zum Spielstand** und zählt nur Messungen desselben Körpers zusammen | Ein neues Spiel beginnt mit leerem Heft; Tests dazu |
+| 3.7 **Der erste Blick:** Am Start sieht man den Berg. Heute steht er hinter dem Schiff | Bild vom Start mit Berg |
+| 3.8 **Spieltest** mit dem Spieler und 2–3 Personen, die das Spiel nicht kennen. Der Termin steht, bevor 3.1 beginnt | Protokolle nach [Vorlage](stufen/notizbuch-spieltest.md) und eine Entscheidung |
 
-Erst wenn 3.4 „weiter so“ sagt, bekommen Anzeigen ihre Freischaltung durch Funde (Frage 73). Sagt er „verwerfen“, bleibt ein gutes Flugspiel mit schönen Orten, und wir denken neu nach, bevor mehr gebaut wird.
+**Die Entscheidung, vorher festgelegt:**
 
-### Scheibe 4 – Das System
+- **Weiter so:** Mindestens zwei Personen bringen die Frage von selbst zu Ende und wollen zum nächsten Ort.
+- **Ändern:** Sie messen gern, bleiben aber an einer Stelle hängen. Dann wird diese Stelle geändert und einmal neu getestet.
+- **Verwerfen:** Sie verlieren die Lust, obwohl sie alles verstanden haben. Dann bleibt ein Flugspiel mit schönen Orten, und Scheibe 5 wird ohne Heft geplant.
+
+### Scheibe 4 – Hält die Luft?
+
+**Diese Frage steht hier, weil die nächste Scheibe an der Größe hängt.** Orte, die für 63,7 km gebaut sind, passen nicht auf 6,35 km. Der Spieltest davor gilt in beiden Fällen.
+
+**Stand heute: nicht widerlegt, aber auch nicht gesichert.**
+
+- Mit 0,3 % CO₂ und genug atomarem Sauerstoff bleibt die Oberschicht in der eigenen Rechnung kühl genug (`pruefung/r3/heizung-F6-5e-4`). Mit wenig von beidem wird sie schon ohne weitere Heizung zu warm.
+- Von den zwei verwertbaren blinden Prüfungen sagte eine „nein, nicht durchgehend“ und eine „knapp ja“ (`pruefung/r3/blind-A`). Beide rechneten noch mit mehr UV, als der Leuchtkörper seit dem 19. Dezember hat.
+- Mit dem heutigen, schwächeren UV hat noch niemand blind nachgerechnet.
 
 | Schritt | Fertig, wenn |
 |---|---|
-| 4.1 **Zeitraffer bis 100 000×** zwischen den Planeten (heute 1 000×: 80 Minuten zum ersten Riesen) | Flug zum ersten Riesen in wenigen Minuten |
-| 4.2 **Die Körper aus dem Weltblatt** statt der vergrößerten alten: zuerst heiße und kalte Schwester, dann die übrigen | Karte und Reisekosten wie im Weltblatt |
-| 4.3 **Je Körper ein Lockruf,** den man von Weitem sieht, und eine Frage fürs Heft | Vom Orbit aus zu sehen |
+| 4.1 **Eine Rechnung und eine blinde Gegenprüfung** mit den heutigen Setzungen: Hält Grünhafen bei 63,7 km mindestens 90 % seines Xenons über 0,5 Milliarden Jahre? Höchstens je eine Sitzung | Antwort in drei Sätzen in der [Weltkarte](weltkarte.md), Knoten L1 |
+
+**Was danach gilt:**
+
+- **Sie hält:** Die Frage ist für immer geschlossen.
+- **Es bleibt unklar:** Es bleibt bei 63,7 km. Die Luft gilt als Setzung, und es wird nicht weiter gerechnet.
+- **Sie hält nur mit anderen Setzungen im erlaubten Rahmen** (etwa CO₂ bis 1 %): Die Setzung wird geändert, die Größe bleibt.
+- **Sie hielte nur auf einem größeren Planeten:** Zurück auf 1:1000.
+
+**Was der Rückweg bedeutet:** Ein kleinerer Planet hält seine Luft physikalisch noch schlechter. Zurückgehen löst das Problem also nicht, sondern erklärt es für erledigt: „Die Luft hält“ wird dann eine offene Setzung ohne Rechnung. Notizbuch, Orte, Bewohner und Flugmodell bleiben. Maßstab, Luftwerte und Reisekosten kommen von Kopernikus, und die Überraschung aus 3.4 muss neu gewählt werden, weil es dort über 1,8 km weiter kälter wird. Darum bleibt Kopernikus bis zu dieser Entscheidung spielbar.
+
+### Scheibe 5 – Eine dichte Gegend
+
+**3 bis 5 gestaltete Orte im Umkreis von etwa 15 km um das Raumfahrtzentrum.** Jeder ist von einem anderen aus zu sehen, zeigt etwas, das es nur in dieser Welt gibt, und gibt dem Heft eine Frage. Der Rest von Grünhafen bleibt erzeugtes Gelände.
+
+Vorschläge, aus denen der Spieler wählt:
+
+| Ort | Was man sieht | Welche Frage |
+|---|---|---|
+| **Der Berg** (steht schon) | Schnee und Fels über der Ebene | Warum wird es oben kälter und dann nicht mehr? |
+| **Das Hydrateis am Hang** | Eis, das bei Wärme zischt und Gas abgibt | Woraus ist unsere Luft? |
+| **Die Echowand** | eine lange Felswand am Wasser | Wie schnell ist der Schall? (hier 178 m/s) |
+| **Der alte Strand** | Muschelbänke weit über dem heutigen Meer | Wo ist das Wasser geblieben? |
+| **Der Hafen** | Boote, Häuser, ein paar Bewohner | Hier wohnen die Volksweisheiten |
+
+| Schritt | Fertig, wenn |
+|---|---|
+| 5.1 **Karte der Gegend** mit Orten und Sichtlinien, erst als Skizze | Der Spieler hat Orte gewählt |
+| 5.2 **Die Luft wird sichtbar:** Farbe, Dunst, Pflanzen. Heute sieht Grünhafen aus wie die Erde | Ein Bild vom Start verrät, dass man woanders ist |
+| 5.3 **Ein Ort ganz fertig,** mit Frage im Heft | Der Spieler hat ihn von Hand besucht |
+| 5.4 **Der Hafen mit den ersten Bewohnern** ([Bewohner](#bewohner)) | Eine Figur stellt eine Frage, die ins Heft kommt |
+| 5.5 Die übrigen gewählten Orte | Jeder verweist auf einen nächsten |
+| 5.6 **Spieltest** mit 2–3 neuen Personen | Protokoll: Wohin gehen sie von selbst, und wann hören sie auf? |
+
+### Scheibe 6 – Hinaus: Kiesel und das System
+
+| Schritt | Fertig, wenn |
+|---|---|
+| 6.1 **Kiesel als erster Ort außerhalb:** ein Posten mit einer Frage, die ohne Luft messbar ist, zum Beispiel die Fallzeit | Das Heft kann dort etwas eintragen, und ein geübter Neuling kommt mit dem Tank hin |
+| 6.2 **Zeitraffer bis 100 000×** (heute 1 000×: 80 Minuten zum ersten Riesen) | Flug zum ersten Riesen in wenigen Minuten |
+| 6.3 **Die Körper aus dem Weltblatt** statt der vergrößerten alten | Karte und Reisekosten wie im Weltblatt |
+| 6.4 **Je Körper ein Lockruf** und eine Frage | Vom Orbit aus zu sehen |
 
 ### Danach, je eine Scheibe mit eigenem kurzen Plan
 
-5. **Die langsame Zeit:** Auto, Boot, Ballon, Frühflugzeug; Zeitraffer für Wege (Fragen 32, 33).
-6. **Der Hüpfer:** die erste kleine Rakete, Start vom Ballon (Frage 28).
-7. **Schiffbau:** starre Schiffe aus Teilen (Frage 31).
+7. **Die langsame Zeit:** Auto, Boot, Ballon, Frühflugzeug.
+8. **Der Hüpfer:** die erste kleine Rakete, Start vom Ballon.
+9. **Schiffbau:** starre Schiffe aus Teilen.
 
 <a id="technik"></a>
 ## 5. Technik
 
-**Three.js im Browser trägt alles bis einschließlich starrem Schiffbau.** Nach dem Hüpfer wird neu entschieden. Auslöser für Godot sind nur: Schiffe mit beweglichen Teilen, Höhlen oder verformbarer Boden, Echtzeit-Mehrspieler, ein Release auf Steam. Schiffbau mit starren Schiffen ist keiner.
+**Three.js im Browser trägt alles bis einschließlich starrem Schiffbau.** Über Godot wird nach dem Hüpfer entschieden.
 
-- **Newton hat eigene Daten.** Längen, die nicht mit dem Radius wachsen sollen, stehen in echten Metern im Weltblatt.
-- **`main.ts` wächst nicht weiter.** Neues (Heft, Fähigkeiten) entsteht als eigenes Modul ohne DOM, mit Tests; `main.ts` verbindet nur.
-- **Engpass ist der Haupt-Thread,** nicht die Pixelzahl. Verglichen wird auf demselben Rechner, Median aus drei Läufen. Weniger Zeichenaufrufe allein sind kein Gewinn: Es zählen Bildzeit und längster Aussetzer.
-- **Kacheln bündeln ist erprobt und verworfen** (22. Dezember 2026, `BatchedMesh`): halb so viele Zeichenaufrufe, aber keine messbar kürzeren Bilder, mit großen Puffern ein langes Warten beim Hochladen (1,1 s in einem Lauf). Geholfen hat, die Kacheln schneller zu rechnen und im schnellen Flug gröber zu bleiben.
-- **Offen (Stand 0.6.90, Linux-Rechner):** Newton stockt beim schnellen Abstieg aus 15 km einmal für gut 1 s, schon in 0.6.89 und auch ohne Bündeln; Ursache unbekannt. Im Tiefflug über Kopernikus sind die langsamsten Bilder schlechter als in 0.6.89 (p95 125 statt 87 ms), dafür fehlen kaum noch Kacheln.
-- **Genauigkeit:** Bei 64 km Radius rundet die Grafikkarte auf ~4 mm. Rechnungen im Shader brauchen einen Nullpunkt nahe der Kamera.
+- **`main.ts` schrumpft.** Die Funktion `start()` hat 2 425 Zeilen. Wer dort etwas ändert, zieht den betroffenen Teil in ein eigenes Modul. Am Ende jeder Scheibe hat die Datei weniger Zeilen als am Anfang.
+- **Alte Größen gehen nach Scheibe 4.** Bis dahin bleiben Newton und Kopernikus wählbar. „Groß“ steckt noch als Rechenbasis im Code und wird erst danach abgelöst.
+- **Ziel im Tiefflug:** 60 Bilder pro Sekunde auf dem Mac. Auf dem schwächeren Linux-Laptop sind es über Newton etwa 28 (0.6.94).
+- **Offen:** Beim schnellen Abstieg aus 15 km stockt Newton einmal für etwa 1 s. Ursache unbekannt.
+- **Verworfen:** Kacheln bündeln mit `BatchedMesh`. Es gab halb so viele Zeichenaufrufe, aber keine kürzeren Bilder.
+- **Genauigkeit:** Bei 64 km Radius rundet die Grafikkarte auf etwa 4 mm. Shader brauchen einen Nullpunkt nahe der Kamera.
 
 <a id="messbar"></a>
 ## 6. Die Zahlen, die der Spieler misst
@@ -110,8 +190,8 @@ Nur diese brauchen Quelle und Test.
 | g am Boden, R, Bahn- und Fluchtgeschwindigkeit | F2 | Fall, Pendel, Bahn |
 | Bodendruck, Dichte, Schall | L0, L2 | Barometer, Echo, Flug |
 | Temperatur und Druck mit der Höhe, Tropopause | L2, L3 | Berg mit Thermometer und Barometer |
-| Bodentemperatur, Tag–Nacht-Unterschied | L5 | Thermometer |
-| Hydratgrenze (Höhe) | L8 | Hydratgletscher am Hang |
+| Bodentemperatur, Tag-Nacht-Unterschied | L5 | Thermometer |
+| Hydratgrenze (Höhe) | L8 | Eis am Hang |
 | O₂-Anteil | L0 | Gasprobe |
 | Tag, Jahr, Sternwinkel | P2, F4 | Uhr, Schatten |
 
@@ -120,26 +200,27 @@ Nur diese brauchen Quelle und Test.
 
 Kandidaten für Funde, keine Rechenaufträge:
 
-- Der Stern ist zu leicht, um zu leuchten (F5).
-- Woher kommt das viele Xenon im Stein (F10)?
+- Der Stern ist zu leicht, um zu leuchten.
+- Woher kommt das viele Xenon im Stein?
 - Kiesel fällt. Wie alt kann er sein, und was fiel vor ihm?
-- Xenon betäubt bei 10 bar weit über der irdischen Schwelle: Wie sind die Bewohner dagegen gebaut?
+- Xenon betäubt bei 10 bar. Warum sind die Bewohner wach?
 - Warum ist die kalte Schwester trocken?
 - Der gefallene Mond im Gestein.
 - Das Meer war einmal größer.
-- Hohe Hitze ohne Feuer: wie kommt man zu Metall (Frage 69)?
+- Wie kommt man ohne Feuer zu Metall? Diese Antwort braucht der Hafen in Scheibe 5.
 
 <a id="parkplatz"></a>
 ## 8. Parkplatz
 
 Nicht vergessen, aber nicht jetzt:
 
-- **Nach dem Notizbuch:** weitere Raumfahrtzentren auf Bergen, Namen der Mannschaft (Frage 71), feuchte Hydratgrenze, c_p des echten Gases in der Schichtung.
-- **Später:** Multiversum und Mehrspieler (Fragen 3, 4, 74), Gamepad, Refraktion (Frage 16), Gasplanet von innen.
-- **Ruht:** Oberschicht und Heizung, tiefe Chemie, Stickstoff und Alter des Lebens (B9, Fragen 66, 67, 76–78, 81).
+- **Gebaut, ruht:** Englisch und das eigene Programm (Electron). Beides bleibt, wird aber nicht ausgebaut. Neue Texte dürfen vorerst nur deutsch sein.
+- **Nach dem Notizbuch:** Texte kürzen (`plan.md` auf das, was gilt; Archive und `pruefung/` in einen Ordner `archiv/`), Anzeigen durch Funde freischalten, Namen der Mannschaft, weitere Raumfahrtzentren auf Bergen.
+- **Später:** Multiversum, Mehrspieler, Gamepad, Lichtbrechung, Gasplanet von innen, Rohstoffe und Herstellung.
+- **Ruht:** Oberschicht (außer Scheibe 4), tiefe Chemie, Stickstoff und Alter des Lebens.
 
 ## 9. Arbeitsweise je Sitzung
 
-1. README und diese Datei lesen; Weltenbau und Weltkarte nur, wenn die Aufgabe sie braucht.
+1. `git pull`, dann README und diese Datei lesen. Weltenbau und Weltkarte nur, wenn die Aufgabe sie braucht.
 2. **Eine Aufgabe** aus der ersten offenen Scheibe.
-3. Am Ende: erledigte Zeile hier streichen.
+3. Am Ende die erledigte Zeile hier löschen, Version erhöhen und pushen, damit der andere Rechner denselben Stand hat.

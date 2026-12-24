@@ -24,7 +24,7 @@ Neu geschrieben am 11. Dezember 2026, nach den Spielentscheidungen und den Prüf
 <a id="universum"></a>
 ## 0. Arbeitsregeln
 
-1. **Erst wissen, in welchem Universum wir sind, dann Forschung dafür bauen** (Wunsch des Spielers, 8. Dezember 2026). Der Outer-Wilds-Teil hängt an der Funktionsweise der Welt. *Wie weit das andere Arbeit pausieren lässt, regelt [plan.md](plan.md).*
+1. **Das Spiel führt, die Welt folgt** (24. Dezember 2026; ersetzt „erst wissen, in welchem Universum wir sind“). Was als Nächstes gebaut oder gerechnet wird, steht nur in der [Roadmap](ROADMAP.md).
 2. **Spielentscheidungen vor Physik** (11. Dezember 2026). Größe, Tageslänge, Kosten der Raumfahrt und Feuer sind Fragen an das Spiel. Sie werden zuerst entschieden; die Physik rechnet darauf, statt sie still festzulegen.
 3. **Eine Zahl, ein Ort.** Tragende Werte stehen im Weltblatt (`src/world/sheet2.ts`, Tests `sheet2.test.ts`); die Weltkarte nennt Stand, Abhängigkeit und Quelle. Hier wird verwiesen, nicht wiederholt.
 4. **Gerechnet wird, was der Spieler sieht oder misst** (seit 19. Dezember 2026, [ROADMAP, Regeln](ROADMAP.md#regeln); ersetzt die Regel der Enge): und nur, wenn das Ergebnis eine solche Zahl um mehr als ~10 % verschiebt. Was die Physik nicht festlegt, wird gesetzt oder ein Rätsel im Spiel ([Rätselbank](ROADMAP.md#raetselbank)).
@@ -162,6 +162,7 @@ Was aus dem bisherigen Weltenbau trägt (neu formuliert für Xenon, 10 bar, Tag 
 ## 8. Gesellschaft und Technik ohne Feuer
 
 - **Klein, verteilt, am Meer.** Ein Volk von Seefahrern; Boote sind älter als die Raumfahrt. Es hat das dichte Ökosystem nicht verdrängt. Welche Ordnung es hat, legt die Physik nicht fest.
+- **Schon im All, aber ohne es zu verstehen** (24. Dezember 2026): Draußen gibt es wenige kleine Posten, gebaut aus Erfahrung. Der Spieler ist der Erste, der versteht ([Roadmap](ROADMAP.md#bewohner)).
 - **Kein Feuer an offener Luft** (T1, entschieden 11. Dezember 2026): Bei 1 % O₂ erwärmt eine Flamme die Luft nur um ~200 K. Das prägt alles:
   - **Energie** kommt aus Sonne, Wasser, Wind, Federn – und aus **Strom**.
   - **Metall** über Sonnenöfen und Elektrolyse; Platin und Gold sind häufig, Eisen ist Arbeit.

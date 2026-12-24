@@ -627,7 +627,7 @@ async function start() {
     saveSettings(settings);
     showDock();
   };
-  // the notebook (Scheibe 3.1, 22.12.2026): readings of the air where the astronaut or the ship is, kept in the browser
+  // the notebook (22.12.2026): readings of the air where the astronaut or the ship is, kept in the browser
   const notebook = loadNotebook();
   const notebookPage = new NotebookPanel(document.body, (c) => notebookGuess(c));
   const notebookWrite = () => {
