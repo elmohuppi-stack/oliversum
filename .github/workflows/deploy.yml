@@ -27,6 +27,7 @@ jobs:
     steps:
       - name: Code holen
         run: |
+          git config --global --add safe.directory "$PWD"
           git init -q .
           git fetch -q --depth 1 "https://github.com/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
           git checkout -q FETCH_HEAD
