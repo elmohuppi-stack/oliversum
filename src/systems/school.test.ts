@@ -3,7 +3,7 @@ import { DEFAULT_BINDINGS } from '../input/bindings';
 import { EN } from '../i18n-en';
 import { LESSONS, loadDone, Run, saveDone, TICK, turn, type View } from './school';
 
-const V: View = { mode: 'landed', alt: 0, speed: 0, vUp: 0, heading: 180, pitch: 0, throttle: 0, slip: 0, apo: 0, peri: 0 };
+const V: View = { mode: 'landed', alt: 0, speed: 0, vUp: 0, heading: 180, pitch: 0, throttle: 0, slip: 0, apo: 0, peri: 0, padDist: 0, padRadius: 15, padSide: 0 };
 const W = { airTop: 25e3, raise: 19e3 };
 const lesson = (id: string) => LESSONS.find((l) => l.id === id)!;
 
@@ -28,6 +28,12 @@ describe('Flugschule', () => {
     go({ mode: 'landed', alt: 0 }, TICK + 0.3);
     expect(r.finished).toBe(true);
     expect(r.update(V, 0.1)).toBe(false);
+  });
+
+  it('der ganze Flug endet nur auf dem Platz, nicht daneben', () => {
+    const land = lesson('rundflug').exercises.at(-1)!;
+    expect(land.done({ ...V, padDist: 40 }, { view: V, turned: 0 }, W)).toBe(false);
+    expect(land.done({ ...V, padDist: 10 }, { view: V, turned: 0 }, W)).toBe(true);
   });
 
   it('unterbrochenes Halten zählt von vorn', () => {

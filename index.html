@@ -100,6 +100,7 @@
   .sDots i.now { background: #4fe3ff; }
   #school .sText { margin: 8px 0 6px; font-size: 18px; font-weight: 600; }
   #school .sWhy { opacity: .85; }
+  #school .sGuide { margin-top: 8px; font-weight: 600; color: #d9b0ff; }
   .sKeys { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 12px; }
   .sKeys kbd { display: inline-block; min-width: 28px; padding: 3px 8px; margin-right: 6px; text-align: center; font: 600 14px system-ui, sans-serif; color: #04121c; background: #dff3ff; border-radius: 5px; box-shadow: 0 2px 0 #7f9db0; }
   .sKeys kbd.down { background: #7dff9a; box-shadow: none; transform: translateY(2px); }
@@ -110,11 +111,17 @@
   body.school #hintBox, body.school .dockBtns, body.school #nTgt, body.school #fps { display: none; }
   body.school #hStatus { display: none !important; }
   body.school.s-alt #hR > .hp:nth-child(1), body.school.s-speed #hR > .hp:nth-child(2), body.school.s-orbit #hR > .hp:nth-child(3), body.school.s-ship #hShip { display: block; }
+  /* the target in the school: only its name and distance, above the console, so nothing hides the ship */
+  body.school.s-target #nTgt:not(.empty) { display: block; position: absolute; right: 14px; bottom: calc(100% + 8px); }
+  body.school #console { position: relative; }
+  body.school #nTgt .k:nth-of-type(n+3), body.school #nTgt .v:nth-of-type(n+4) { display: none; }
+  body.school #tgtVel { display: none !important; }
+  body.school #nTgt .v { font-size: 18px; }
   body.school.s-navball #navDock, body.school.s-att #navDock { display: flex; }
   body.school:not(.s-att) #attBtns { visibility: hidden; }
   @keyframes glow { 50% { box-shadow: 0 0 0 3px #ffcc4d, 0 0 22px #ffcc4d; } }
   body.school.glow-alt #hR > .hp:nth-child(1), body.school.glow-speed #hR > .hp:nth-child(2), body.school.glow-orbit #hR > .hp:nth-child(3), body.school.glow-ship #hShip,
-  body.school.glow-navball #navball, body.school.glow-att #attBtns { animation: glow 1.2s ease-in-out 5; border-radius: 6px; }
+  body.school.glow-target #nTgt, body.school.glow-navball #navball, body.school.glow-att #attBtns { animation: glow 1.2s ease-in-out 5; border-radius: 6px; }
   .card #menuSchool { display: block; width: 100%; margin: 12px 0; padding: 10px 12px; text-align: left; }
   .card #menuSchool span { opacity: .7; margin-left: 8px; }
   .card #menuSchool.new { color: #04121c; background: #4fe3ff; border-color: #4fe3ff; }

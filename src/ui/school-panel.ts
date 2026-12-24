@@ -2,10 +2,10 @@
 // What is done and what comes next is decided in systems/school.ts.
 import { tf, tr } from '../i18n';
 import { keyName, type Action, type Bindings } from '../input/bindings';
-import { LESSONS, type Lesson, type Part, type Run } from '../systems/school';
+import { LESSONS, type Lesson, type Part, type Run, type View } from '../systems/school';
 import { fmtDist } from './hud';
 
-const PARTS: Part[] = ['alt', 'speed', 'ship', 'navball', 'orbit', 'att'];
+const PARTS: Part[] = ['alt', 'speed', 'ship', 'navball', 'orbit', 'att', 'target'];
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, text = ''): HTMLElementTagNameMap[K] {
   const e = document.createElement(tag);
@@ -23,6 +23,7 @@ export class SchoolCard {
   private root = document.getElementById('school')!;
   private keys: [Action, HTMLElement][] = [];
   private bar: HTMLElement | null = null;
+  private guide: HTMLElement | null = null;
   private drawn = '';
 
   constructor(private api: SchoolApi) {}
@@ -33,7 +34,7 @@ export class SchoolCard {
     document.body.classList.remove('school', ...PARTS.flatMap((p) => [`s-${p}`, `glow-${p}`]));
   }
 
-  update(run: Run, b: Bindings, isDown: (code: string) => boolean) {
+  update(run: Run, v: View, b: Bindings, isDown: (code: string) => boolean) {
     // drawn anew only when something in it changed
     const state = [run.lesson.id, run.at, run.tick > 0, run.since !== null, tr('Schub aus'), JSON.stringify(b)].join('|');
     if (state !== this.drawn) {
@@ -41,6 +42,11 @@ export class SchoolCard {
       this.draw(run, b);
     }
     for (const [a, k] of this.keys) k.classList.toggle('down', isDown(b[a]));
+    if (this.guide) {
+      const side = Math.round(Math.abs(v.padSide));
+      const where = side < 4 ? tr('geradeaus') : side > 176 ? tr('hinter dir') : tf(v.padSide > 0 ? '{a}° rechts' : '{a}° links', { a: side });
+      this.guide.textContent = v.padDist < v.padRadius ? tf('Du bist über dem Platz · Mitte {d}', { d: fmtDist(v.padDist) }) : tf('Zum Platz: {d} · {where}', { d: fmtDist(v.padDist), where });
+    }
     const hold = run.exercise?.hold;
     if (this.bar) this.bar.style.width = `${hold ? Math.min(100, (run.held / hold) * 100) : 0}%`;
   }
@@ -55,7 +61,7 @@ export class SchoolCard {
     this.root.classList.remove('hidden');
     this.root.classList.toggle('ok', run.tick > 0 || run.finished);
     this.keys = [];
-    this.bar = null;
+    this.bar = this.guide = null;
     const n = run.lesson.exercises.length;
     const head = el('div', 'sHead');
     head.append(el('span', '', `${tr('Flugschule')} · ${tr(run.lesson.title)}`));
@@ -70,6 +76,7 @@ export class SchoolCard {
       air: fmtDist(run.world.airTop),
     };
     this.root.append(el('p', 'sText', `${run.tick > 0 ? '✓ ' : ''}${tf(e.text, vars)}`), el('p', 'sWhy', tr(e.why)));
+    if (e.guide) this.root.append(this.guide = el('p', 'sGuide'));
     const row = el('div', 'sKeys');
     for (const [a, what] of e.keys) {
       const k = el('kbd', '', keyName(b[a]));

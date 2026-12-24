@@ -5,7 +5,7 @@ import type { Action } from '../input/bindings';
 import type { Mode } from '../ship/flight';
 
 /** the parts of the HUD an exercise can bring in; the rest stays hidden in the school */
-export type Part = 'alt' | 'speed' | 'ship' | 'navball' | 'orbit' | 'att';
+export type Part = 'alt' | 'speed' | 'ship' | 'navball' | 'orbit' | 'att' | 'target';
 
 /** what the school sees of the flight, every frame */
 export interface View {
@@ -27,6 +27,10 @@ export interface View {
   /** highest and lowest point of the orbit over the sea, m (highest: Infinity when it leaves) */
   apo: number;
   peri: number;
+  /** the pad at home: how far over the ground, m, its radius, m, and how far beside the nose, ° (right positive) */
+  padDist: number;
+  padRadius: number;
+  padSide: number;
 }
 
 /** what is measured from the start of the exercise */
@@ -53,6 +57,8 @@ export interface Exercise {
   /** brings these parts of the HUD in; the first one glows */
   show?: Part[];
   done(v: View, s: Since, w: World): boolean;
+  /** shows on the card how far the pad is and on which side */
+  guide?: boolean;
   /** has to stay so for this many seconds */
   hold?: number;
 }
@@ -63,6 +69,8 @@ export interface Lesson {
   about: string;
   /** where it begins: on the pad, hovering 300 m over it, or in orbit */
   start: 'pad' | 'air' | 'orbit';
+  /** the pad is the target from the start (its mark, its symbol on the navball, its distance) */
+  aimHome?: boolean;
   exercises: Exercise[];
 }
 
@@ -193,6 +201,50 @@ export const LESSONS: Lesson[] = [
         why: 'Kurs, Neigung, Flugrichtung: Mehr brauchst du nicht, um überall hinzufinden.',
         keys: [['toggleFlight', 'Schweben ⇄ Flug']],
         done: (v) => v.mode === 'hover', hold: 2,
+      },
+    ],
+  },
+  {
+    id: 'rundflug', title: 'Ein ganzer Flug', about: 'Wegfliegen, den Platz wiederfinden und genau darauf landen.', start: 'pad', aimHome: true,
+    exercises: [
+      {
+        text: 'Heb ab und steig auf 200 m.',
+        why: 'Merk dir den gelben Ring unter dir: Genau dort landest du am Ende wieder.',
+        keys: [['hUp', 'steigen']], show: ['alt', 'speed', 'ship', 'navball'],
+        done: (v) => v.alt >= 200,
+      },
+      {
+        text: 'Schalte auf Flug und flieg mindestens 3 km weit weg, egal wohin.',
+        why: 'Zieh die Nase etwas hoch, damit du über 300 m kommst. Neben dem Navball steht jetzt dein Ziel, die Basis, und wie weit sie weg ist.',
+        keys: [['toggleFlight', 'Schweben ⇄ Flug'], ['throttleFull', 'voller Schub'], ['fReverse', 'weniger Schub'], ['fPitchUp', 'Nase hoch'], ['fPitchDown', 'Nase runter']],
+        show: ['target'],
+        done: (v) => v.mode === 'flight' && v.padDist > 3000,
+      },
+      {
+        text: 'Kehr um: Dreh, bis die lila Raute „Basis“ vor dir liegt.',
+        why: 'Die Raute zeigt dein Ziel. Ist sie nicht zu sehen, liegt es hinter dir. Auf dem Navball ist es das lila Zeichen ⊕: Bring es in den gelben Winkel.',
+        keys: [['fRollLeft', 'schräg links'], ['fRollRight', 'schräg rechts'], ['fPitchUp', 'Nase hoch'], ['fPitchDown', 'Nase runter']],
+        done: (v) => v.mode === 'flight' && Math.abs(v.padSide) < 20, hold: 1,
+      },
+      {
+        text: 'Flieg auf die Raute zu, bis die Basis näher als 2 km ist. Dann schalte auf Schweben.',
+        why: 'Ein schnelles Schiff braucht über einen Kilometer zum Anhalten. Wer erst über dem Platz bremst, fliegt vorbei. Macht nichts: umkehren und noch einmal.',
+        keys: [['fRollLeft', 'schräg links'], ['fRollRight', 'schräg rechts'], ['fYawLeft', 'Nase links'], ['fYawRight', 'Nase rechts'], ['fPitchUp', 'Nase hoch'], ['fPitchDown', 'Nase runter'], ['toggleFlight', 'Schweben ⇄ Flug']],
+        done: (v) => v.mode === 'hover' && v.padDist < 2500 && v.speed < 45,
+      },
+      {
+        text: 'Schweb zum Platz und sink dabei auf unter 100 m, bis du genau darüber stehst.',
+        why: 'Dreh die Nase zur Basis und flieg vorwärts. Lass früh los und taste dich heran. Kleine Schritte zur Seite gehen auch.',
+        keys: [['hDown', 'sinken'], ['hTurnLeft', 'links drehen'], ['hTurnRight', 'rechts drehen'], ['hFwd', 'vor'], ['hBack', 'zurück'], ['hLeft', 'links'], ['hRight', 'rechts'], ['brake', 'bremsen']],
+        guide: true,
+        done: (v) => v.mode === 'hover' && v.alt < 100 && v.padDist < v.padRadius * 0.7 && v.speed < 2, hold: 1,
+      },
+      {
+        text: 'Lande im gelben Ring.',
+        why: 'Sinke langsam und korrigiere dabei. Setzt du daneben auf, heb einfach noch einmal ab.',
+        keys: [['hDown', 'sinken'], ['hUp', 'steigen'], ['hFwd', 'vor'], ['hBack', 'zurück'], ['hLeft', 'links'], ['hRight', 'rechts'], ['brake', 'bremsen']],
+        guide: true,
+        done: (v) => v.mode === 'landed' && v.padDist < v.padRadius,
       },
     ],
   },

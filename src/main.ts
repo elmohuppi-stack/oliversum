@@ -35,7 +35,7 @@ import { shipContacts, shipSolid } from './ship/contacts';
 import { deltaV, lightness } from './ship/fuel';
 import { orbitFromState } from './orbit/kepler';
 import { toMoonOrbit } from './orbit/reach';
-import { LESSONS, loadDone, Run, saveDone } from './systems/school';
+import { LESSONS, loadDone, Run, saveDone, turn as turnTo, type View } from './systems/school';
 import { lessonList, SchoolCard } from './ui/school-panel';
 import { FALKE, HYPERFALKE, isFalkeClass, specOf, VEHICLES, type ShipSpec, type VehicleKind } from './ship/spec';
 import { buildVehicle } from './ship/vehicle-models';
@@ -1145,6 +1145,7 @@ async function start() {
       s.gearContact.fill(false);
     }
     take(craft, true);
+    if (lesson.aimHome) setTarget(stationTarget(home.body, () => t));
     // the lessons explain the navball, so it has to be there
     settings.showNavball = true;
     showDock();
@@ -2624,19 +2625,24 @@ async function start() {
       const over = turning(planet, ship.pos) ? surfaceVel(planet, ship.pos, ship.vel, overGround) : ship.vel;
       const o = orbitFromState(planet.gm, ship.pos, ship.vel), sea = planet.radius + (planet.seaLevel ?? 0);
       const deg = 180 / Math.PI;
-      const done = school.update({
+      const pad = toFixed(planet, new Vector3(planet.pad.x, planet.pad.y, planet.pad.z).normalize());
+      const padAz = Math.atan2(pad.dot(n.clone().cross(u)), pad.dot(n)) * deg;
+      const seen: View = {
         mode: ship.mode, alt: ship.altitude - curSpec().groundOffset, speed: over.length(), vUp: over.dot(u), throttle: ship.throttle,
         heading: (Math.atan2(nose.dot(n.clone().cross(u)), nose.dot(n)) * deg + 360) % 360,
         pitch: Math.asin(Math.max(-1, Math.min(1, nose.dot(u)))) * deg,
         slip: over.length() > 1 ? nose.angleTo(over) * deg : 0,
         apo: o.bound ? o.apoapsis - sea : Infinity, peri: o.periapsis - sea,
-      }, dt);
+        padDist: u.angleTo(pad) * planet.radius, padRadius: planet.padRadius, padSide: 0,
+      };
+      seen.padSide = turnTo(padAz, seen.heading);
+      const done = school.update(seen, dt);
       if (done) sound.beep('land');
       if (school.finished && !lessonsDone.has(school.lesson.id)) {
         lessonsDone.add(school.lesson.id);
         saveDone(lessonsDone);
       }
-      schoolCard.update(school, b, (c) => input.isDown(c));
+      schoolCard.update(school, seen, b, (c) => input.isDown(c));
     }
     let footHud: FootHud | null = null;
     if (astro) {

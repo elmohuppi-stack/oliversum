@@ -18,7 +18,7 @@ Stand: 24. Dezember 2026. Auftrag des Spielers: Eine Person ohne KSP-Erfahrung (
 | A Fliegen | 1 Schweben | abheben, steuern, bremsen, drehen, landen | gebaut |
 | A Fliegen | 2 Flug | in den Flug wechseln, Schub einteilen, Nase, Kurve in Schräglage, zurück ins Schweben | gebaut |
 | A Fliegen | 3 Navball | Kurs und Neigung ablesen, Flugrichtung von Nasenrichtung unterscheiden | gebaut |
-| A Fliegen | 4 Ein ganzer Flug | wegfliegen, den Platz wiederfinden, genau landen | offen |
+| A Fliegen | 4 Ein ganzer Flug | wegfliegen, mit der lila Raute und dem Navball zurückfinden, rechtzeitig bremsen, im gelben Ring landen | gebaut |
 | B Messen | 5 Das Notizbuch | an einem Ort messen und die Seite lesen; danach beginnt die Frage mit den Bergen | offen, nach 3.1–3.3 |
 | C Bahnen | 6 Was eine Umlaufbahn ist | vorwärts und rückwärts brennen, höchster und tiefster Punkt | gebaut |
 | C Bahnen | 7 Die Karte | Bahn ansehen, Zeitraffer, Manöver setzen | offen |
@@ -30,7 +30,7 @@ Stand: 24. Dezember 2026. Auftrag des Spielers: Eine Person ohne KSP-Erfahrung (
 
 ## Prüfung
 
-Eine Person ohne KSP-Erfahrung macht Lektion 1 bis 3. Niemand hilft. Notieren: Wo hängt sie länger als eine Minute? Welchen Satz liest sie zweimal? Kann sie danach ohne Anleitung starten, zu einem Punkt fliegen und landen?
+Eine Person ohne KSP-Erfahrung macht Lektion 1 bis 4. Niemand hilft. Notieren: Wo hängt sie länger als eine Minute? Welchen Satz liest sie zweimal? Kann sie danach ohne Anleitung starten, zu einem Punkt fliegen und landen?
 
 **Automatischer Schüler:** `scripts/flugschule.mjs` fliegt jede Lektion im echten Spiel, nur mit den Tasten von der Karte. Er zeigt, dass jede Übung zu schaffen ist, nicht, dass ein Mensch sie versteht.
 

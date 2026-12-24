@@ -60,7 +60,7 @@ function groundAt(b: Body, local: Vector3, time: number, out: Vector3): Vector3 
 /** the landing pad of a body: the base at home, or a landing station */
 export function stationTarget(b: Body, now: () => number): Target {
   const p = b.def;
-  const local = new Vector3(p.pad.x, p.pad.y, p.pad.z).normalize().multiplyScalar(p.radius + p.padTop);
+  const local = new Vector3(p.pad.x, p.pad.y, p.pad.z).normalize().multiplyScalar(p.radius + p.padHeight + p.padTop);
   const pos = new Vector3(), vel = new Vector3();
   const t: Target = {
     id: `station:${p.id}`,

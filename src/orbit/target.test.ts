@@ -1,5 +1,6 @@
 import { Quaternion, Vector3 } from 'three';
 import { describe, expect, it } from 'vitest';
+import { groundRadius } from '../physics/ground';
 import { carry } from '../physics/spin';
 import { standardData } from '../systems/standard';
 import { buildSystem, setTime } from '../systems/system';
@@ -33,6 +34,18 @@ describe('targets', () => {
     // and it moves with the ground (Grünhafen turns, 22 m/s at the pad)
     expect(tg.velocity.clone().sub(home.velocity).length()).toBeGreaterThan(15);
     now = 1000;
+    setTime(sys, now);
+  });
+
+  it('the pad as a target lies on the ground, not at sea level below it', () => {
+    for (const size of ['welt2', 'kopernikus'] as const) {
+      const s = buildSystem(standardData(size));
+      setTime(s, now);
+      for (const b of s.bodies.filter((x) => x.def.refuel)) {
+        const r = stationTarget(b, () => now).position.clone().sub(b.position).length();
+        expect(r, b.def.name).toBeCloseTo(groundRadius(b.def, b.def.pad), 3);
+      }
+    }
     setTime(sys, now);
   });
 
