@@ -156,7 +156,7 @@ export const FALKE: ShipSpec = {
   // thrusters, at 50 m/s about 40 %, at 30 m/s 15 %; higher up the air thins and they need more speed
   flapAccel: new Vector3(0.36, 0.25, 0.5),
   // the outer wings carry about a third of the lift and an eighth of the belly's drag area
-  aero: { k: 0.0045, liftSlope: 4.5, stall: 0.28, dragFront: 0.03, dragBelly: 1.1, dragSide: 0.5, induced: 0.06, weathervane: 0.35, damping: 0.15, outerLift: 0.35, outerBelly: 0.13 },
+  aero: { k: 0.0045, liftSlope: 4.5, stall: 0.28, dragFront: 0.03, dragBelly: 1.1, dragSide: 0.5, induced: 0.06, weathervane: 0.35, damping: 0.15, outerLift: 0.35, outerBelly: 0.13, stallDrag: 1.0, stallNose: 0.15 },
   wheelRoll: 0.03,
   wheelBrake: 0.7,
   steerAngle: 0.45,

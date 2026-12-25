@@ -28,6 +28,10 @@ export interface AeroSpec {
   outerBelly?: number;
   /** the wings' setting against the body, rad: they lift while the body lies in the wind (early plane, 11.12.2026) */
   incidence?: number;
+  /** after the stall: the drag rises by this share (0 = no rise); a stalled wing is a wall in the air */
+  stallDrag?: number;
+  /** after the stall: a nose-down moment per dynamic pressure, ship frame (the nose falls off the air it cannot hold) */
+  stallNose?: number;
 }
 
 export interface AeroResult {
@@ -131,13 +135,16 @@ export function aero(a: AeroSpec, vel: Vector3, rot: Quaternion, spin: Vector3, 
   // drag: the drag cube weighted by the direction of the air, plus induced drag; faster than sound a little more
   const clAll = cl * (1 - fo) + clo * fo;
   const thr = sound > 0 ? machDrag(speed / sound) : 1;
-  const cd = a.dragFront * u.z * u.z + a.dragBelly * ((1 - bo) * u.y * u.y + bo * uy * uy) + a.dragSide * u.x * u.x + a.induced * clAll * clAll;
+  let cd = a.dragFront * u.z * u.z + a.dragBelly * ((1 - bo) * u.y * u.y + bo * uy * uy) + a.dragSide * u.x * u.x + a.induced * clAll * clAll;
+  if (out.stalled) cd *= 1 + (a.stallDrag ?? 0);
   out.force.addScaledVector(vel, (-qk * cd * thr) / speed);
 
   // turn the nose into the wind (axis forward × air direction), damp the spin
   out.torque.set(-u.y, u.x, 0).multiplyScalar(qk * a.weathervane);
   const w = yUp.copy(spin).applyQuaternion(q);
   out.torque.addScaledVector(w, -Math.min(qk * a.damping, 20));
+  // stalled: the nose falls (positive x is nose down, the same way the weathervane turns it into the air from below)
+  if (out.stalled) out.torque.x += qk * (a.stallNose ?? 0);
   return out;
 }
 

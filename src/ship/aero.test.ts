@@ -82,4 +82,17 @@ describe('aerodynamics', () => {
     const r = aero(A, flow(300, 0.1), level, new Vector3(), 0, newAeroResult());
     expect(r.force.length()).toBe(0);
   });
+
+  it('drag rises after the stall, and the nose falls', () => {
+    const at = (deg: number) => aero(A, flow(60, (deg * Math.PI) / 180), level, new Vector3(), 1, newAeroResult());
+    const before = at(16), after = at(17);
+    expect(before.stalled).toBe(false);
+    expect(after.stalled).toBe(true);
+    // a stalled wing is a wall in the air: drag grows instead of falling with the lift
+    const dragBefore = -before.force.dot(flow(60, (16 * Math.PI) / 180).normalize());
+    const dragAfter = -after.force.dot(flow(60, (17 * Math.PI) / 180).normalize());
+    expect(dragAfter).toBeGreaterThan(dragBefore);
+    // positive x is nose down: the stalled ship pitches down more than just past the stall
+    expect(after.torque.x - before.torque.x).toBeGreaterThan(0.5);
+  });
 });
