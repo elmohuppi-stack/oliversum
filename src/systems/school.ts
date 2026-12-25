@@ -31,6 +31,17 @@ export interface View {
   padDist: number;
   padRadius: number;
   padSide: number;
+  /** the Soll-Nase: the pitch the nose should have now, ° (see sollNase) */
+  soll: number;
+  /** the map: open, how it is turned (rad) and how far the camera is, m */
+  map: { open: boolean; yaw: number; pitch: number; dist: number };
+  /** time warp on rails, 1: none */
+  warp: number;
+  /** seconds to the highest point of the orbit (Infinity: there is none) */
+  toApo: number;
+  /** the next manoeuvre: seconds to the start of the burn, the burn as planned (along the path, across it) and what is left of it, m/s,
+   *  and how far the nose is from its direction, ° */
+  node: { start: number; pro: number; side: number; left: number; off: number } | null;
 }
 
 /** what is measured from the start of the exercise */
@@ -38,6 +49,8 @@ export interface Since {
   view: View;
   /** degrees turned since then, right positive */
   turned: number;
+  /** the highest time warp since then */
+  warped: number;
 }
 
 /** sizes of the world the space lesson needs (the planets come in two sizes) */
@@ -46,6 +59,10 @@ export interface World {
   airTop: number;
   /** how far the highest point is to be raised, m */
   raise: number;
+  /** the burn to plan on the map, m/s */
+  dv: number;
+  /** the highest point to reach when climbing into orbit, m */
+  orbit: number;
 }
 
 export interface Exercise {
@@ -61,8 +78,10 @@ export interface Exercise {
   /** brings these parts of the HUD in; the first one glows */
   show?: Part[];
   done(v: View, s: Since, w: World): boolean;
-  /** shows on the card how far the pad is and on which side */
-  guide?: boolean;
+  /** a line on the card that counts along: the way to the pad, the manoeuvre, the time to the highest point */
+  guide?: 'pad' | 'node' | 'apo' | 'soll';
+  /** the time stands still until the player has read the card: for exercises that begin with the engine burning */
+  brief?: boolean;
   /** has to stay so for this many seconds */
   hold?: number;
 }
@@ -76,6 +95,16 @@ export interface Lesson {
   /** the pad is the target from the start (its mark, its symbol on the navball, its distance) */
   aimHome?: boolean;
   exercises: Exercise[];
+}
+
+/**
+ * The Soll-Nase of the climb (a gravity turn, as in KSP): straight up out of the thin-to-thick air at the start,
+ * then the nose falls off slowly, so that the ship builds its speed sideways while the air is thin and the
+ * orbit comes out round. From 90° on the pad to 15° at `top` (the air is kept below 60% of the air's top).
+ */
+export function sollNase(alt: number, top: number): number {
+  const f = Math.max(0, Math.min(1, (alt - 500) / Math.max(1, top * 0.6 - 500)));
+  return 90 - 75 * Math.pow(f, 0.7);
 }
 
 /** a − b in degrees, −180 … 180 */
@@ -246,14 +275,14 @@ export const LESSONS: Lesson[] = [
         text: 'Schweb zum Platz und sink dabei auf unter 100 m, bis du genau darüber stehst.',
         why: 'Dreh die Nase zur Basis und flieg vorwärts. Lass früh los und taste dich heran. Kleine Schritte zur Seite gehen auch.',
         keys: [['hDown', 'sinken'], ['hTurnLeft', 'links drehen'], ['hTurnRight', 'rechts drehen'], ['hFwd', 'vor'], ['hBack', 'zurück'], ['hLeft', 'links'], ['hRight', 'rechts'], ['brake', 'bremsen']],
-        guide: true,
+        guide: 'pad',
         done: (v) => v.mode === 'hover' && v.alt < 100 && v.padDist < v.padRadius * 0.7 && v.speed < 2, hold: 1,
       },
       {
         text: 'Lande im gelben Ring.',
         why: 'Sinke langsam und korrigiere dabei. Setzt du daneben auf, heb einfach noch einmal ab.',
         keys: [['hDown', 'sinken'], ['hUp', 'steigen'], ['hFwd', 'vor'], ['hBack', 'zurück'], ['hLeft', 'links'], ['hRight', 'rechts'], ['brake', 'bremsen']],
-        guide: true,
+        guide: 'pad',
         done: (v) => v.mode === 'landed' && v.padDist < v.padRadius,
       },
     ],
@@ -293,6 +322,104 @@ export const LESSONS: Lesson[] = [
       },
     ],
   },
+  {
+    id: 'karte', title: 'Die Karte', about: 'Deine Bahn von oben sehen, die Zeit schneller laufen lassen und ein Manöver planen.', start: 'orbit',
+    exercises: [
+      {
+        text: 'Öffne die Karte.',
+        why: 'Die blaue Linie ist deine Umlaufbahn: Dort fliegst du entlang, solange du nichts tust.',
+        keys: [['map', 'Karte auf/zu']], show: ['alt', 'speed', 'ship', 'navball', 'att', 'orbit'],
+        done: (v) => v.map.open, hold: 0.5,
+      },
+      {
+        text: 'Sieh dich um: Zieh mit gedrückter Maustaste und dreh am Mausrad.',
+        why: 'Ziehen dreht die Ansicht, das Rad holt sie näher oder schiebt sie weg. Dreh sie so, dass du die ganze Linie siehst.',
+        keys: [],
+        done: (v, s) => v.map.open && Math.hypot(v.map.yaw - s.view.map.yaw, v.map.pitch - s.view.map.pitch) > 0.25 && Math.abs(Math.log(v.map.dist / s.view.map.dist)) > 0.1,
+      },
+      {
+        text: 'Lass die Zeit mindestens 25-mal so schnell laufen. Dann stell sie zurück auf normal.',
+        why: 'Eine Runde dauert viele Minuten. Mit dem Zeitraffer musst du nicht warten. Er geht nur ohne Schub und außerhalb der Luft.',
+        keys: [['warpUp', 'Zeit schneller'], ['warpDown', 'Zeit langsamer']],
+        done: (v, s) => s.warped >= 25 && v.warp === 1,
+      },
+      {
+        text: 'Klick auf deine Bahn, ein gutes Stück voraus. Dann klick auf „✚ Manöverknoten erstellen“.',
+        why: 'Ein Manöver ist ein Plan: „Dort werde ich Schub geben.“ Es passiert noch nichts, und du kannst alles wieder ändern.',
+        keys: [], guide: 'node',
+        done: (v) => v.node !== null && v.node.start > 120,
+      },
+      {
+        text: 'Plane den Schub: Klick unten bei „Prograd“ so oft auf +10, bis dort mindestens {dv} steht.',
+        why: 'Prograd heißt „in Flugrichtung“. Die gelbe Linie zeigt die Bahn, die daraus wird: Sie hebt sich auf der anderen Seite des Planeten.',
+        keys: [], guide: 'node',
+        done: (v, _s, w) => v.node !== null && v.node.pro >= w.dv - 0.5 && v.node.pro < w.dv * 2 && v.node.side < w.dv / 4,
+      },
+      {
+        text: 'Schließ die Karte und drück den blauen Knopf ✦ neben dem Navball. Warte, bis die Nase zum Manöver zeigt.',
+        why: 'Der Knopf dreht das Schiff in die geplante Richtung. Auf dem Navball ist es das blaue Zeichen.',
+        keys: [['map', 'Karte auf/zu']], guide: 'node',
+        done: (v) => !v.map.open && v.node !== null && v.node.off < 4, hold: 1,
+      },
+      {
+        text: 'Stell den Zeitraffer an. Zehn Sekunden vor der Zündung hält er von selbst. Dann voller Schub, bis kaum noch etwas übrig ist, und Schub aus.',
+        why: 'Die lila Zeile zählt mit. Ein bisschen Rest macht nichts.',
+        keys: [['warpUp', 'Zeit schneller'], ['throttleFull', 'voller Schub'], ['throttleCut', 'Schub aus']], guide: 'node',
+        done: (v, s) => v.throttle === 0 && v.apo > s.view.apo + 300 && (!v.node || v.node.left < 5),
+      },
+      {
+        text: 'Sieh dir deine neue Bahn auf der Karte an.',
+        why: 'Sie ist jetzt ein Oval statt eines Kreises. So plant man jeden Weg im All, auch den zu Kiesel.',
+        keys: [['map', 'Karte auf/zu']],
+        done: (v) => v.map.open, hold: 3,
+      },
+    ],
+  },
+  {
+    id: 'aufstieg', title: 'In die Umlaufbahn', about: 'Vom Boden hinauf ins All, und oben bleiben.', start: 'pad',
+    exercises: [
+      {
+        text: 'Heb ab und steig auf 300 m.',
+        why: 'Du kennst die Umlaufbahn schon von oben. Jetzt fliegst du selbst hin. Der Tank wird in der Schule nicht leer.',
+        keys: [['hUp', 'steigen']], show: ['alt', 'speed', 'ship', 'navball'],
+        done: (v) => v.alt >= 300,
+      },
+      {
+        text: 'Dreh die Nase nach Osten: Kurs 090°.',
+        why: 'Der Planet dreht sich nach Osten. Wer mitfliegt, bekommt diesen Schwung geschenkt.',
+        keys: [['hTurnLeft', 'links drehen'], ['hTurnRight', 'rechts drehen']],
+        done: (v) => v.mode === 'hover' && Math.abs(turn(v.heading, 90)) < 8, hold: 1,
+      },
+      {
+        text: 'Schalte auf Flug, gib vollen Schub und zieh die Nase hoch, auf etwa 30°. Flieg so, bis du 3 km hoch bist.',
+        why: 'Nicht steiler: Zu steil verlieren die Flügel den Halt in der Luft, dann stürzt du ab.',
+        keys: [['toggleFlight', 'Schweben ⇄ Flug'], ['throttleFull', 'voller Schub'], ['fPitchUp', 'Nase hoch'], ['fPitchDown', 'Nase runter']],
+        brief: true,
+        done: (v) => v.mode === 'flight' && v.alt > 3000 && v.vUp > 0,
+      },
+      {
+        text: 'Folge der gelben Marke auf dem Navball: Sie zeigt, wie steil die Nase jetzt sein soll. Gib vollen Schub, bis du {thick} hoch bist.',
+        why: 'Unten ist die Luft dick und bremst dich, also fliegst du steil. Weiter oben ist sie dünn, da darfst du flacher werden. So bleibt die Bahn rund, wie bei einer Kurve, die immer flacher wird.',
+        keys: [['fPitchDown', 'Nase runter'], ['fPitchUp', 'Nase hoch'], ['throttleFull', 'voller Schub']], show: ['orbit', 'navball'], guide: 'soll',
+        brief: true,
+        done: (v, _s, w) => v.alt > w.airTop * 0.6,
+      },
+      {
+        text: 'Schub aus und drück den gelben Knopf ▲ (Prograde). Warte, bis du über {air} bist.',
+        why: 'Jetzt fliegst du wie ein geworfener Ball weiter. Die Luft bremst dich noch ein bisschen, aber bald ist sie zu dünn dafür.',
+        keys: [['throttleCut', 'Schub aus'], ['warpUp', 'Zeit schneller'], ['warpDown', 'Zeit langsamer']], show: ['att'], guide: 'apo',
+        brief: true,
+        done: (v, _s, w) => v.alt > w.airTop && v.throttle === 0 && v.slip < 6,
+      },
+      {
+        text: 'Warte bis etwa 20 Sekunden vor dem höchsten Punkt. Dann voller Schub, bis die zweite Zahl (Peri) über {air} steigt. Schub aus.',
+        why: 'Oben bist du am langsamsten. Der Schub seitwärts hebt die andere Seite deiner Bahn aus der Luft, und du fällst nicht mehr zurück.',
+        keys: [['throttleFull', 'voller Schub'], ['throttleCut', 'Schub aus'], ['warpUp', 'Zeit schneller'], ['warpDown', 'Zeit langsamer']], guide: 'apo',
+        brief: true,
+        done: (v, _s, w) => v.peri > w.airTop && v.throttle === 0,
+      },
+    ],
+  },
 ];
 
 /** how long a key has to be held in all to count as tried, s */
@@ -308,6 +435,8 @@ export class Run {
   goal = false;
   /** the exercise is done and waits for the player to go on */
   ok = false;
+  /** the time stands still while the player reads (Exercise.brief) */
+  paused = false;
   since: Since | null = null;
   private last = 0;
   private pressed = new Map<Action, number>();
@@ -335,18 +464,23 @@ export class Run {
     this.goal = this.ok = false;
     this.pressed.clear();
     this.since = null;
+    this.paused = this.exercise?.brief ?? false;
   }
+
+  /** the player has read the card */
+  begin(): void { this.paused = false; }
 
   /** looks at the flight and the keys; true when an exercise was just done. The last one ends the lesson at once. */
   update(v: View, dt: number, down: (a: Action) => boolean = () => false): boolean {
     const e = this.exercise;
-    if (!e || this.ok) return false;
+    if (!e || this.ok || this.paused) return false;
     if (!this.since) {
-      this.since = { view: { ...v }, turned: 0 };
+      this.since = { view: { ...v }, turned: 0, warped: 1 };
       this.last = v.heading;
     }
     this.since.turned += turn(v.heading, this.last);
     this.last = v.heading;
+    this.since.warped = Math.max(this.since.warped, v.warp);
     for (const a of e.tries ?? []) if (down(a)) this.pressed.set(a, (this.pressed.get(a) ?? 0) + dt);
     if (!this.goal) {
       this.held = !(e.triesFirst && this.left().length) && e.done(v, this.since, this.world) ? this.held + dt : 0;
@@ -354,7 +488,7 @@ export class Run {
     }
     if (!this.goal || this.left().length) return false;
     this.ok = true;
-    if (this.at === this.lesson.exercises.length - 1) this.next();
+    if (!this.lesson.exercises[this.at + 1]) this.next();
     return true;
   }
 }

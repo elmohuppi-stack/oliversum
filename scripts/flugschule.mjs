@@ -13,7 +13,7 @@ try {
   if (id === 'schweben') await p.screenshot({ path: `${out}/schule-start.png` });
   await p.click('#menuSchool');
   if (id === 'schweben') await p.screenshot({ path: `${out}/schule-liste.png` });
-  const names = { schweben: 0, flug: 1, navball: 2, rundflug: 3, bahn: 4 };
+  const names = { schweben: 0, flug: 1, navball: 2, rundflug: 3, bahn: 4, karte: 5, aufstieg: 6 };
   await p.locator('.sLesson').nth(names[id]).click();
   const held = new Set();
   const keys = async (want) => {
@@ -34,10 +34,10 @@ try {
     const N = P.clone().set(0, 1, 0).addScaledVector(P, -P.y).normalize(), E = N.clone().cross(P);
     const az = (a) => Math.atan2(a.dot(E), a.dot(N)) * 57.3;
     const dist = P.angleTo(pad) * home.radius, side = ((az(pad) - az(F)) % 360 + 540) % 360 - 180;
-    return { dist, side, spd: parseFloat(n('#hSpd')), roll, at: document.querySelectorAll('.sDots i.on').length, text: n('.sText'), mode: s.mode, alt: s.altitude, thr: s.throttle, hdg: +m[1], pitch: +m[2], end: /^✓ (Lektion|Lesson)/.test(n('.sText')), left: [...document.querySelectorAll('.sKeys .try kbd')].map((k) => k.textContent), now: !!document.querySelector('.sTry.now'), hull: s.hull, vis: ['#navball', '#hShip', '#attBtns', '#nTgt'].filter((q) => { const e = document.querySelector(q); return e.offsetParent && getComputedStyle(e).visibility !== 'hidden'; }).join(' ') };
+    return { dist, side, spd: parseFloat(n('#hSpd')), roll, at: document.querySelectorAll('.sDots i.on').length, text: n('.sText'), mode: s.mode, alt: s.altitude, thr: s.throttle, soll: +((document.querySelector('.sGuide')?.textContent.match(/Marke (-?\d+)/) || [])[1] ?? 30), hdg: +m[1], pitch: +m[2], end: /^✓ (Lektion|Lesson)/.test(n('.sText')), apo: n('#hApPe'), guideT: n('.sGuide'), paused: /Zeit steht still/.test(n('.sTry')), mapOpen: document.body.classList.contains('mapOpen'), left: [...document.querySelectorAll('.sKeys .try kbd')].map((k) => k.textContent), now: !!document.querySelector('.sTry.now'), hull: s.hull, vis: ['#navball', '#hShip', '#attBtns', '#nTgt'].filter((q) => { const e = document.querySelector(q); return e.offsetParent && getComputedStyle(e).visibility !== 'hidden'; }).join(' ') };
   });
   const d180 = (a) => ((a % 360) + 540) % 360 - 180;
-  let last = '', spur = 0;
+  let last = '', spur = 0, lookDone = false, node = false, planned = false, aligned = false, warpOn = false, warpOn2 = false, proOn = false, return_standard = false;
   const begin = Date.now();
   for (;;) {
     const v = await look();
@@ -46,12 +46,62 @@ try {
       last = v.text;
       if (!v.text.startsWith('✓')) await p.screenshot({ path: `${out}/schule-${id}-${v.at}.png` });
     }
-    if (process.env.SPUR && Date.now() - spur > 3000) { spur = Date.now(); log(`  … ${v.mode} ${v.alt.toFixed(0)} m, ${v.spd} m/s, Platz ${v.dist.toFixed(0)} m / ${v.side.toFixed(0)}°, Schräglage ${v.roll.toFixed(0)}, Neigung ${v.pitch}`); }
+    if (process.env.SPUR && Date.now() - spur > 3000) { spur = Date.now(); log(`  … ${v.mode} ${v.alt.toFixed(0)} m, ${v.spd} m/s, Platz ${v.dist.toFixed(0)} m / ${v.side.toFixed(0)}°, Schräglage ${v.roll.toFixed(0)}, Neigung ${v.pitch}, Bahn ${v.apo}, Schub ${v.thr}`); }
     if (v.end) { await keys([]); await p.waitForTimeout(400); await p.screenshot({ path: `${out}/schule-${id}-ende.png` }); break; }
-    if (Date.now() - begin > (id === 'rundflug' ? 260000 : 85000)) { throw new Error(`zu lang: ${JSON.stringify(v)}`); }
-    const t = v.text, w = [];
+    if (Date.now() - begin > (id === "aufstieg" ? 420000 : names[id] >= 3 ? 260000 : 85000)) { throw new Error(`zu lang: ${JSON.stringify(v)}`); }
+    const t = v.text, w = []; return_standard = false;
     const level = (to) => { if (v.pitch < to - 2) w.push('s'); else if (v.pitch > to + 2) w.push('w'); };
     const head = (to) => { const e = d180(to - v.hdg); if (Math.abs(e) > 3) w.push(v.mode === 'flight' ? (e > 0 ? 'd' : 'a') : e > 0 ? 'e' : 'q'); };
+    // die Karte und die Umlaufbahn: eigene Schritte, sonst wie oben
+    if (names[id] >= 5 && !t.startsWith('✓')) {
+      const kmOf = (x) => { const m = x.match(/([\d.]+)\s*(KM|M)\b/i); return m ? parseFloat(m[1]) * (m[2].toUpperCase() === 'KM' ? 1000 : 1) : NaN; };
+      const secOf = (x) => { const m = x.match(/(\d+):(\d+)(?::(\d+))?/); return m ? (m[3] ? +m[1] * 3600 + +m[2] * 60 + +m[3] : +m[1] * 60 + +m[2]) : NaN; };
+      if (v.paused) { await p.evaluate(() => document.activeElement?.blur()); await p.keyboard.press('Enter'); await p.waitForTimeout(400); continue; }
+      if (/^Öffne die Karte/.test(t)) { if (!v.mapOpen) await p.keyboard.press('KeyM'); }
+      else if (/^Sieh dich um/.test(t)) {
+        if (!lookDone) { lookDone = true; await p.mouse.move(420, 600); await p.mouse.down(); await p.mouse.move(500, 570, { steps: 12 }); await p.mouse.up(); await p.mouse.wheel(0, -300); }
+      } else if (/^Lass die Zeit/.test(t)) {
+        await p.keyboard.press('Period'); await p.waitForTimeout(250); await p.keyboard.press('Period'); await p.waitForTimeout(800); await p.keyboard.press('Comma'); await p.waitForTimeout(250); await p.keyboard.press('Comma'); await p.waitForTimeout(600);
+      } else if (/^Klick auf deine Bahn/.test(t)) {
+        if (!node) {
+          const at = await p.evaluate(() => { const map = window.__oliversum.map(); for (let y = 60; y < 700; y += 6) for (let x = 60; x < 1220; x += 6) { const h = map.pick(x, y, 14); if (h !== null) return { x, y }; } return null; });
+          if (at) { await p.mouse.click(at.x, at.y); await p.waitForTimeout(300); await p.click('#mapOffer button'); await p.waitForTimeout(400); node = true; }
+        }
+      } else if (/^Plane den Schub/.test(t)) {
+        if (!planned) { planned = true; for (let i = 0; i < 5; i++) await p.locator('#mapNode .nrow').first().locator('button', { hasText: '+10' }).click(); }
+      } else if (/^Schließ die Karte/.test(t)) {
+        if (v.mapOpen) await p.keyboard.press('KeyM');
+        await p.waitForTimeout(300);
+        if (!aligned) { aligned = true; await p.evaluate(() => document.querySelector('#attBtns [data-att=maneuver]').click()); }
+      } else if (/^Stell den Zeitraffer/.test(t)) {
+        const left = parseFloat((v.guideT.match(/Noch ([\d.]+)/) ?? [])[1]);
+        if (!warpOn) { warpOn = true; await p.keyboard.press('Period'); await p.waitForTimeout(250); await p.keyboard.press('Period'); }
+        if (Number.isFinite(left) && left > 2) { await keys(['KeyY']); } else if (Number.isFinite(left)) { await keys([]); await p.keyboard.press('KeyN'); }
+        await p.waitForTimeout(150);
+      } else if (/^Sieh dir deine neue Bahn/.test(t)) { if (!v.mapOpen) await p.keyboard.press('KeyM'); }
+      else if (/^Schalte auf Flug, gib vollen Schub/.test(t)) {
+        if (v.mode === 'hover') await p.keyboard.press(' '); else { if (v.thr < 1) await p.keyboard.press('y'); level(15); }
+      } else if (/^Folge der gelben Marke/.test(t)) {
+        // the bot follows the Soll-Nase on the navball, as the pupil would
+        if (v.alt > 15000) { await keys([]); await p.keyboard.press('n'); level(0); }
+        else { if (v.thr < 1) await p.keyboard.press('y'); level(v.soll); }
+      } else if (/^(Schub aus und )?[Dd]rück den gelben Knopf/.test(t)) {
+        if (v.thr > 0) await p.keyboard.press('n');
+        if (!proOn) { proOn = true; await p.evaluate(() => document.querySelector('#attBtns [data-att=prograde]').click()); }
+        if (v.alt > 15000 && !warpOn2) { warpOn2 = true; await p.keyboard.press('Period'); await p.waitForTimeout(250); await p.keyboard.press('Period'); }
+      } else if (/^Warte bis etwa 20/.test(t)) {
+        const sec = secOf(v.guideT);
+        const peri = kmOf((v.apo.split('·')[1] ?? ''));
+        if (Number.isFinite(sec) && sec > 25 && peri < 25000 && !(v.thr > 0)) { await p.keyboard.press('Period'); }
+        else if (Number.isFinite(sec) && sec <= 25 && peri < 25000 && v.thr === 0) { await p.keyboard.press('Comma'); await keys([]); await p.keyboard.press('y'); }
+        else if (v.thr > 0 && peri > 25000) await p.keyboard.press('n');
+        await p.waitForTimeout(200);
+      } else {
+        // alles Übrige (Steigen, Drehen, Flug) wie oben
+        return_standard = true;
+      }
+      if (!return_standard) { await keys(w); await p.waitForTimeout(60); continue; }
+    }
     if (!t.startsWith('✓')) {
       const rund = names[id] === 3;
       if (rund && /^Schalte auf Flug/.test(t)) {

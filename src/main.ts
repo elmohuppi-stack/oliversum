@@ -33,9 +33,9 @@ import { buildFalke, buildHyperfalke, collisionOf, type ShipView } from './ship/
 import { basisQuat, HULL_MAX, landedOn, noControls, spawnAt, spawnOnPad, step, tangent, type FlyMode, type Obstacle, type ShipEvent, type ShipState } from './ship/flight';
 import { shipContacts, shipSolid } from './ship/contacts';
 import { deltaV, lightness } from './ship/fuel';
-import { orbitFromState } from './orbit/kepler';
+import { orbitFromState, timeToApo } from './orbit/kepler';
 import { toMoonOrbit } from './orbit/reach';
-import { LESSONS, loadDone, Run, saveDone, turn as turnTo, type View } from './systems/school';
+import { LESSONS, loadDone, Run, saveDone, sollNase, turn as turnTo, type View } from './systems/school';
 import { lessonList, SchoolCard } from './ui/school-panel';
 import { FALKE, HYPERFALKE, isFalkeClass, specOf, VEHICLES, type ShipSpec, type VehicleKind } from './ship/spec';
 import { buildVehicle } from './ship/vehicle-models';
@@ -59,6 +59,7 @@ import { NotebookPanel } from './ui/notebook-panel';
 import { applyPage, getLang, loadLang, startLang, tr, tf } from './i18n';
 import { guess as guessAir, loadNotebook, nearMiss, nextAsk, SAME_ALT, saveNotebook, verdict as notebookVerdict, write as writeEntry } from './systems/notebook';
 import { Navball } from './ui/navball';
+import { ATT_VEC, VEC } from './ui/vecicons';
 import { buildAstronaut } from './view/astronaut-model';
 import { CAMERA_NAME, ChaseCamera } from './view/camera';
 import { FOOT_VIEW_NAME, FootCamera } from './view/foot-camera';
@@ -591,6 +592,13 @@ async function start() {
       bt.classList.toggle('on', m === 'maneuver' ? aligning : m === 'stab' ? !aligning && !attMode : attMode === m);
     });
   };
+  // the in-flight markers and the orientation buttons show the same symbols as the navball
+  document.getElementById('prograde')!.innerHTML = VEC.pro;
+  document.getElementById('retrograde')!.innerHTML = VEC.retro;
+  document.querySelectorAll<HTMLButtonElement>('#attBtns button[data-att]').forEach((bt) => {
+    const k = ATT_VEC[bt.dataset.att!];
+    if (k) bt.innerHTML = VEC[k];
+  });
   document.querySelectorAll<HTMLButtonElement>('#attBtns button').forEach((bt) =>
     bt.addEventListener('click', () => { bt.blur(); setAttitude(bt.dataset.att as Att | 'stab' | 'maneuver'); }));
   const nodeLeft = new Vector3(), nodeDir = new Vector3();
@@ -1111,18 +1119,21 @@ async function start() {
   const startLesson = (id: string) => {
     const lesson = LESSONS.find((l) => l.id === id);
     if (!lesson) return;
+    const d = home.body.def, airTop = d.atmosphere?.top ?? 0;
     if (!school) {
       beforeSchool = snapshot('');
       schoolBase = { base: [...base], missing: [...missing] };
     }
     clearSchool();
+    if (map.open) toggleMap();
+    map.frame(home.body, d.radius * 5);
     // the same crew every time, also after a crash
     if (schoolBase) {
       base.splice(0, base.length, ...schoolBase.base);
       missing.splice(0, missing.length, ...schoolBase.missing);
     }
-    const d = home.body.def, airTop = d.atmosphere?.top ?? 0;
-    school = new Run(lesson, { airTop, raise: d.radius * 0.3 });
+    school = new Run(lesson, { airTop, raise: d.radius * 0.3, orbit: airTop * 1.4,
+      dv: 50 });
     const { craft } = launchCraft('pad', [newPilot().name]);
     if (lesson.start === 'air') {
       const s = craft.s;
@@ -1153,6 +1164,7 @@ async function start() {
   };
   /** back to the game before the school, or to the start menu */
   const leaveSchool = () => {
+    if (map.open) toggleMap();
     clearSchool();
     school = null;
     schoolCard.hide();
@@ -1172,7 +1184,7 @@ async function start() {
   addEventListener('beforeunload', (e) => {
     if (running && (cur || me)) e.preventDefault();
   });
-  const schoolCard = new SchoolCard({ next: () => school?.next(), start: startLesson, leave: leaveSchool });
+  const schoolCard = new SchoolCard({ next: () => school?.next(), begin: () => school?.begin(), start: startLesson, leave: leaveSchool });
   const menu = new Menu(settings, input, applySettings, resume, {
     store: () => store,
     canSave: () => snapshot('') !== null,
@@ -2229,8 +2241,10 @@ async function start() {
         else toggleAutopilot();
       }
       // in the school the enter key goes on, whatever else it does
-      if (school && input.took('Enter') && schoolCard.enter()) input.took(b.alignNode);
-      else if (input.took(b.alignNode)) {
+      if (school && schoolCard.canEnter && input.took('Enter')) {
+        input.took(b.alignNode);
+        schoolCard.enter();
+      } else if (input.took(b.alignNode)) {
         if (astro) hud.toast(tr('Zu Fuß: erst einsteigen'), true);
         else if (aligning) {
           aligning = false;
@@ -2308,7 +2322,12 @@ async function start() {
         readControls(ship.mode, (c) => input.isDown(c), b, stick, settings.invertStick, controls, settings.invertStickX, touchMode() ? touch : null);
         if (pilotInput() || request || (ship.mode === 'flight' && ship.throttle !== 0)) stopWarp(tr('Zeitraffer aus · Schub'));
       }
-      if (warp) {
+      if (school?.paused) {
+        // the player reads the card: nothing moves
+        warp = 0;
+        phys = 1;
+        acc = 0;
+      } else if (warp) {
         warpStep(dt);
         acc = 0;
       } else acc += dt * phys;
@@ -2545,6 +2564,7 @@ async function start() {
     // the next maneuver node: what is left to burn and when to start
     let nodeMsg = '';
     let nodeMark: Vector3 | null = null;
+    let nodeSeen: View['node'] = null;
     const nx = nodes[0];
     if (nx && ship.mode !== 'landed') {
       const planned = pred?.nodes.find((i) => i.node === nx);
@@ -2555,6 +2575,7 @@ async function start() {
         nodeMsg = start > 0
           ? tf('Manöver: Zündung in {t} · Δv {dv} m/s · {b} s', { t: fmtTime(start), dv: dvl.toFixed(1), b: burnT.toFixed(1) })
           : tf('Manöver: jetzt brennen · noch {dv} m/s', { dv: dvl.toFixed(1) });
+        nodeSeen = { start, pro: nx.dv.x, side: Math.hypot(nx.dv.y, nx.dv.z), left: dvl, off: nodeMark ? windNose.set(0, 0, 1).applyQuaternion(ship.rot).angleTo(nodeDir) * (180 / Math.PI) : 180 };
         nodeMsg += nx.t > t ? tf(' · Knoten in {t}', { t: fmtTime(nx.t - t) }) : '';
         // done: hardly anything left, around the node's time (a node with no burn set is just a marker)
         if (nx.dv.length() > 0.1 && dvl < 0.15 && t > nx.t - burnT - 30) {
@@ -2639,7 +2660,8 @@ async function start() {
         pitch: Math.asin(Math.max(-1, Math.min(1, nose.dot(u)))) * deg,
         slip: over.length() > 1 ? nose.angleTo(over) * deg : 0,
         apo: o.bound ? o.apoapsis - sea : Infinity, peri: o.periapsis - sea,
-        padDist: u.angleTo(pad) * planet.radius, padRadius: planet.padRadius, padSide: 0,
+        padDist: u.angleTo(pad) * planet.radius, padRadius: planet.padRadius, padSide: 0, soll: sollNase(ship.altitude - curSpec().groundOffset, school.world.airTop),
+        map: map.view, warp: WARP[warp], toApo: timeToApo(planet.gm, ship.pos, ship.vel), node: nodes.length ? nodeSeen : null,
       };
       seen.padSide = turnTo(padAz, seen.heading);
       const done = school.update(seen, dt, (a) => input.isDown(b[a]));

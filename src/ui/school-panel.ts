@@ -4,6 +4,7 @@ import { tf, tr } from '../i18n';
 import { keyName, type Action, type Bindings } from '../input/bindings';
 import { LESSONS, type Lesson, type Part, type Run, type View } from '../systems/school';
 import { fmtDist } from './hud';
+import { fmtTime } from './map';
 
 const PARTS: Part[] = ['alt', 'speed', 'ship', 'navball', 'orbit', 'att', 'target'];
 
@@ -17,6 +18,8 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, text = '
 export interface SchoolApi {
   /** on to the next exercise */
   next(): void;
+  /** the card is read: the time runs again */
+  begin(): void;
   start(id: string): void;
   leave(): void;
 }
@@ -32,12 +35,10 @@ export class SchoolCard {
 
   constructor(private api: SchoolApi) {}
 
-  /** the enter key: like a click on the button in front; false when there is none */
-  enter(): boolean {
-    const f = this.go;
-    f?.();
-    return f !== null;
-  }
+  /** the enter key: like a click on the button in front */
+  enter() { this.go?.(); }
+  /** does the enter key go on now? */
+  get canEnter() { return this.go !== null; }
 
   hide() {
     this.go = null;
@@ -48,16 +49,34 @@ export class SchoolCard {
 
   update(run: Run, v: View, b: Bindings, isDown: (code: string) => boolean) {
     // drawn anew only when something in it changed
-    const state = [run.lesson.id, run.at, run.ok, run.goal, run.left().join(), run.since !== null, tr('Schub aus'), JSON.stringify(b)].join('|');
+    const state = [run.lesson.id, run.at, run.ok, run.paused, run.goal, run.left().join(), run.since !== null, tr('Schub aus'), JSON.stringify(b)].join('|');
     if (state !== this.drawn) {
       this.drawn = state;
       this.draw(run, b);
     }
     for (const [a, k] of this.keys) k.classList.toggle('down', isDown(b[a]));
-    if (this.guide) {
+    const soll = run.exercise?.guide === 'soll';
+    document.body.classList.toggle('s-soll', soll);
+    if (soll) {
+      const m = document.querySelector<HTMLElement>('#navball .soll');
+      if (m) {
+        m.style.setProperty('--dy', `${(v.pitch - v.soll) * 3}px`);
+        m.classList.toggle('ok', Math.abs(v.pitch - v.soll) < 4);
+      }
+    }
+    if (this.guide && run.exercise?.guide === 'pad') {
       const side = Math.round(Math.abs(v.padSide));
       const where = side < 4 ? tr('geradeaus') : side > 176 ? tr('hinter dir') : tf(v.padSide > 0 ? '{a}° rechts' : '{a}° links', { a: side });
       this.guide.textContent = v.padDist < v.padRadius ? tf('Du bist über dem Platz · Mitte {d}', { d: fmtDist(v.padDist) }) : tf('Zum Platz: {d} · {where}', { d: fmtDist(v.padDist), where });
+    } else if (this.guide && run.exercise?.guide === 'apo') {
+      this.guide.textContent = !Number.isFinite(v.toApo) ? '' : tf('Höchster Punkt in {t}', { t: fmtTime(v.toApo) });
+    } else if (this.guide && run.exercise?.guide === 'soll') {
+      this.guide.textContent = tf('Marke {soll}° · deine Nase {nose}°', { soll: Math.round(v.soll), nose: Math.round(v.pitch) });
+    } else if (this.guide) {
+      const n = v.node;
+      this.guide.textContent = !n ? tr('Noch kein Manöver')
+        : n.start <= 0 ? tf('Jetzt Schub! Noch {dv} m/s', { dv: n.left.toFixed(0) })
+          : n.left < 0.5 ? tf('Manöver in {t} · noch kein Schub geplant', { t: fmtTime(n.start) }) : tf('Zündung in {t} · {dv} m/s', { t: fmtTime(n.start), dv: n.left.toFixed(0) });
     }
     const hold = run.exercise?.hold;
     if (this.bar) this.bar.style.width = `${hold ? Math.min(100, (run.held / hold) * 100) : 0}%`;
@@ -87,6 +106,9 @@ export class SchoolCard {
     const vars = {
       apo: fmtDist((run.since?.view.apo ?? 0) + run.world.raise),
       air: fmtDist(run.world.airTop),
+      orbit: fmtDist(run.world.orbit),
+      thick: fmtDist(run.world.airTop * 0.6),
+      dv: run.world.dv,
     };
     this.root.append(el('p', 'sText', `${run.ok ? '✓ ' : ''}${tf(e.text, vars)}`), el('p', 'sWhy', tr(e.why)));
     if (e.guide) this.root.append(this.guide = el('p', 'sGuide'));
@@ -100,9 +122,14 @@ export class SchoolCard {
       this.keys.push([a, k]);
     }
     if (e.keys.length) this.root.append(row);
-    if (run.ok) {
+    if (run.paused) {
+      this.root.append(el('p', 'sTry now', tr('Die Zeit steht still. Lies in Ruhe.')));
       const go = el('div', 'sKeys');
-      this.button(go, `${tr('Weiter')} (${keyName('Enter')})`, () => this.api.next(), true);
+      this.button(go, `${tr('Los!')} (${keyName('Enter')})`, () => this.api.begin(), true);
+      this.root.append(go);
+    } else if (run.ok) {
+      const go = el('div', 'sKeys');
+      this.button(go, `${tr('Weiter →')} (${keyName('Enter')})`, () => this.api.next(), true);
       this.root.append(go);
     } else if (e.hold) {
       const bar = el('div', 'sBar');

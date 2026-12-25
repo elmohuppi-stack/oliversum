@@ -41,9 +41,9 @@
   #reticle::before, #reticle::after { content: ''; position: absolute; background: rgba(160,230,255,.8); }
   #reticle::before { left: 50%; top: -8px; bottom: -8px; width: 1px; }
   #reticle::after { top: 50%; left: -8px; right: -8px; height: 1px; }
-  #prograde { position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; border: 1px solid #ffcc4d; border-radius: 50%; display: none; }
-  #prograde::before { content: ''; position: absolute; left: 50%; top: -8px; height: 7px; border-left: 1px solid #ffcc4d; }
-  #prograde::after { content: ''; position: absolute; left: 50%; top: 50%; width: 3px; height: 3px; margin: -1.5px; background: #ffcc4d; border-radius: 50%; }
+  #prograde, #retrograde { position: absolute; width: 24px; height: 24px; margin: -12px 0 0 -12px; color: #ffcc4d; display: none; }
+  #prograde svg, #retrograde svg, #navball .nm svg, #attBtns button svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  #attBtns button svg { width: 14px; height: 14px; margin: auto; }
   #stick { position: absolute; left: 50%; bottom: 30px; width: 110px; height: 110px; margin-left: -55px; border: 1px solid rgba(120,200,255,.35); border-radius: 50%; display: none; background: rgba(2,10,18,.3); }
   #stick::before { content: ''; position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px; border: 1px solid rgba(120,200,255,.35); border-radius: 50%; }
   #stickDot { position: absolute; left: 50%; top: 50%; width: 12px; height: 12px; margin: -6px; background: #4fe3ff; border-radius: 50%; box-shadow: 0 0 8px #4fe3ff; }
@@ -107,6 +107,10 @@
   .sKeys .tried::after { content: ' ✓'; color: #7dff9a; font-weight: 700; }
   #school .sTry { margin-top: 10px; opacity: .85; }
   #school .sTry.now { color: #ffe08a; opacity: 1; font-weight: 600; }
+  /* the Soll-Nase: where the nose should point now, a bar at the middle of the navball (the school moves it with --dy) */
+  #navball .soll { display: none; position: absolute; left: 50%; top: 50%; width: 40px; height: 4px; margin: -2px 0 0 -20px; background: #ffe08a; box-shadow: 0 0 6px #ffe08a; transform: translateY(var(--dy, 0px)); z-index: 4; pointer-events: none; }
+  body.school.s-soll #navball .soll { display: block; }
+  body.school.s-soll #navball .soll.ok { background: #7dff9a; box-shadow: 0 0 6px #7dff9a; }
   .sKeys kbd.down { background: #7dff9a; box-shadow: none; transform: translateY(2px); }
   .sKeys button { font: inherit; color: #04121c; background: #4fe3ff; border: 0; border-radius: 5px; padding: 6px 12px; cursor: pointer; }
   .sBar { height: 4px; margin-top: 12px; background: rgba(120,200,255,.2); border-radius: 2px; }
@@ -115,6 +119,9 @@
   body.school #hintBox, body.school .dockBtns, body.school #nTgt, body.school #fps { display: none; }
   body.school #hStatus { display: none !important; }
   body.school.s-alt #hR > .hp:nth-child(1), body.school.s-speed #hR > .hp:nth-child(2), body.school.s-orbit #hR > .hp:nth-child(3), body.school.s-ship #hShip { display: block; }
+  /* on the map the card moves to the right, under the top boxes, and the list of bodies goes: the lessons name what they need */
+  body.school.mapOpen #mapPanel { display: none; }
+  body.school.mapOpen #school { left: auto; right: 18px; top: 190px; width: min(360px, 36vw); }
   /* the target in the school: only its name and distance, above the console, so nothing hides the ship */
   body.school.s-target #nTgt:not(.empty) { display: block; position: absolute; right: 14px; bottom: calc(100% + 8px); }
   body.school #console { position: relative; }
@@ -197,9 +204,6 @@
   #targetMark { position: absolute; width: 26px; height: 26px; margin: -13px 0 0 -13px; border: 1px solid #c78bff; transform: rotate(45deg); display: none; }
   #targetMark span { position: absolute; left: 30px; top: -4px; transform: rotate(-45deg); transform-origin: left; color: #c78bff; font-size: 11px; white-space: nowrap; }
   #hStatus { display: none; margin-top: 8px; color: #9fffb0; font-size: 12px; }
-  #retrograde { position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; border: 1px solid #ffcc4d; border-radius: 50%; display: none; }
-  #retrograde::before, #retrograde::after { content: ''; position: absolute; left: 50%; top: 50%; width: 22px; height: 1px; margin: -0.5px 0 0 -11px; background: #ffcc4d; transform: rotate(45deg); }
-  #retrograde::after { transform: rotate(-45deg); }
   #navball { display: flex; flex-direction: column; align-items: center; gap: 0; }
   /* small recessed displays above and below the ball */
   #navball .spd, #navball .head, #navSide, #nTgt { background: linear-gradient(180deg, #02060a, #07111a); border: 1px solid #03070a; border-radius: 5px;
@@ -242,15 +246,15 @@
   #navball .nm, #navball .nc { position: absolute; left: 50%; top: 50%; width: 20px; height: 20px; margin: -10px 0 0 -10px; text-align: center; line-height: 20px; font-style: normal; display: none; text-shadow: 0 0 3px #000, 0 0 2px #000; }
   #navball .nm { font-size: 17px; }
   #navball .nc { font-size: 11px; color: #fff; opacity: .85; }
-  #navball .pro, #navball .retro { color: #ffd84d; }
+  #navball .pro, #navball .retro { color: #ffcc4d; }
   #navball .normal, #navball .anti { color: #e07bff; font-size: 13px; }
   #navball .node { color: #4d9fff; font-size: 20px; font-weight: bold; }
   #navball .radOut, #navball .radIn { color: #5fe0ff; }
   #navball .tgt, #navball .antiTgt { color: #ff6ad5; }
-  #navball .nose { position: absolute; left: 50%; top: 50%; width: 48px; height: 13px; margin: -3px 0 0 -24px; border: 2px solid #ffb020; border-top: none; z-index: 2; pointer-events: none; }
+  #navball .nose { position: absolute; left: 50%; top: 50%; width: 48px; height: 13px; margin: -3px 0 0 -24px; border: 1px solid #ff8a1f; border-top: none; z-index: 2; pointer-events: none; }
   /* the nose mark: a short bullet pointing down from above and a small tip rising from the bar, aimed at each other */
-  #navball .nose::before { content: ''; position: absolute; left: 50%; top: -6px; width: 5px; height: 10px; margin-left: -2.5px; background: #ffb020; clip-path: polygon(0 0, 100% 0, 100% 75%, 50% 100%, 0 75%); }
-  #navball .nose::after { content: ''; position: absolute; left: 50%; bottom: 0; width: 5px; height: 5px; margin-left: -2.5px; background: #ffb020; clip-path: polygon(50% 0, 100% 40%, 100% 100%, 0 100%, 0 40%); }
+  #navball .nose::before { content: ''; position: absolute; left: 50%; top: -6px; width: 3px; height: 10px; margin-left: -1.5px; background: #ff8a1f; clip-path: polygon(0 0, 100% 0, 100% 75%, 50% 100%, 0 75%); }
+  #navball .nose::after { content: ''; position: absolute; left: 50%; bottom: 0; width: 3px; height: 4px; margin-left: -1.5px; background: #ff8a1f; clip-path: polygon(50% 0, 100% 40%, 100% 100%, 0 100%, 0 40%); }
   #tgtVel { position: absolute; left: 0; top: 0; width: 0; height: 0; display: none; color: #c78bff; font-size: 11px; white-space: nowrap; }
   #tgtVel .h, #tgtVel .v { position: absolute; background: #c78bff; box-shadow: 0 0 4px rgba(199,139,255,.7); }
   #tgtVel .h { top: -1.5px; height: 3px; }
@@ -454,20 +458,20 @@
         </div>
         <div id="attBtns" title="Automatische Ausrichtung" data-i18n-title>
           <button data-att="stab" class="on" title="Stabilisieren: die Drehung wird gedämpft, keine Ausrichtung" data-i18n-title>⏻</button>
-          <button data-att="prograde" title="Prograde: in Flugrichtung" data-i18n-title style="color:#ffd84d">▲</button>
-          <button data-att="retrograde" title="Retrograde: gegen die Flugrichtung" data-i18n-title style="color:#ffd84d">▼</button>
-          <button data-att="normal" title="Normal" data-i18n-title style="color:#e07bff">◭</button>
-          <button data-att="antinormal" title="Antinormal" data-i18n-title style="color:#e07bff">◮</button>
-          <button data-att="radialOut" title="Radial aus: vom Körper weg" data-i18n-title style="color:#4fe3ff">⊕</button>
-          <button data-att="radialIn" title="Radial ein: zum Körper hin" data-i18n-title style="color:#4fe3ff">⊖</button>
-          <button data-att="target" title="Ziel" data-i18n-title style="color:#c78bff">◎</button>
-          <button data-att="antitarget" title="Gegen das Ziel" data-i18n-title style="color:#c78bff">⊗</button>
-          <button data-att="maneuver" title="Manöver: zur Brennrichtung des nächsten Manöverknotens (Taste Ausrichten)" data-i18n-title style="color:#4d9fff">✦</button>
+          <button data-att="prograde" title="Prograde: in Flugrichtung" data-i18n-title style="color:#ffcc4d"></button>
+          <button data-att="retrograde" title="Retrograde: gegen die Flugrichtung" data-i18n-title style="color:#ffcc4d"></button>
+          <button data-att="normal" title="Normal" data-i18n-title style="color:#e07bff"></button>
+          <button data-att="antinormal" title="Antinormal" data-i18n-title style="color:#e07bff"></button>
+          <button data-att="radialOut" title="Radial aus: vom Körper weg" data-i18n-title style="color:#4fe3ff"></button>
+          <button data-att="radialIn" title="Radial ein: zum Körper hin" data-i18n-title style="color:#4fe3ff"></button>
+          <button data-att="target" title="Ziel" data-i18n-title style="color:#c78bff"></button>
+          <button data-att="antitarget" title="Gegen das Ziel" data-i18n-title style="color:#c78bff"></button>
+          <button data-att="maneuver" title="Manöver: zur Brennrichtung des nächsten Manöverknotens (Taste Ausrichten)" data-i18n-title style="color:#4d9fff"></button>
         </div>
       </div>
       <div id="navball">
         <div class="spd"><span data-i18n>Bahn · 0.0 m/s</span></div>
-        <div class="ballWrap"><div class="ball"><div class="nose"></div></div></div>
+        <div class="ballWrap"><div class="ball"><div class="nose"></div></div><div class="soll"></div></div>
         <div class="head"><span data-i18n>Kurs 000°</span></div>
       </div>
     </div>

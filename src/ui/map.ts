@@ -635,6 +635,15 @@ export class MapView {
     if (this.open) this.renderPanel(target);
   }
 
+  /** how the view is turned and how far the camera is (for the flight school) */
+  get view() { return { open: this.open, yaw: this.yaw, pitch: this.pitch, dist: this.distance }; }
+
+  /** a body in the middle, seen from this far */
+  frame(b: Body, distance: number) {
+    this.focus = b;
+    this.distance = distance;
+  }
+
   setFocus(b: Body | null, target: Target | null) {
     this.focus = b;
     // frame the new focus: a body fills a good part of the view, the ship sees its surroundings

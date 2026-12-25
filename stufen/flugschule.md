@@ -23,8 +23,8 @@ Stand: 25. Dezember 2026. Auftrag des Spielers: Eine Person ohne KSP-Erfahrung (
 | A Fliegen | 4 Ein ganzer Flug | wegfliegen, mit der lila Raute und dem Navball zurückfinden, rechtzeitig bremsen, im gelben Ring landen | gebaut |
 | B Messen | 5 Das Notizbuch | an einem Ort messen und die Seite lesen; danach beginnt die Frage mit den Bergen | offen, nach 3.1–3.3 |
 | C Bahnen | 6 Was eine Umlaufbahn ist | vorwärts und rückwärts brennen, höchster und tiefster Punkt | gebaut |
-| C Bahnen | 7 Die Karte | Bahn ansehen, Zeitraffer, Manöver setzen | offen |
-| C Bahnen | 8 In die Umlaufbahn | vom Boden in die Bahn | offen |
+| C Bahnen | 7 Die Karte | Bahn ansehen, Zeitraffer, Manöver setzen, Manöver ausrichten und zünden | gebaut, noch nicht im Spiel durchgespielt |
+| C Bahnen | 8 In die Umlaufbahn | vom Boden in die Bahn, Apo und Peri anheben | gebaut, noch nicht im Spiel durchgespielt |
 | C Bahnen | 9 Zu Kiesel | Ziel, Übergang, Landung, Tanken | offen, zusammen mit Schritt 2.2 |
 | D Mehr | Zu Fuß und Jetpack, Ganzkontrolle, die übrigen Richtungen (Normal, Radial) | | Ideen |
 

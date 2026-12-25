@@ -36,6 +36,16 @@ export function orbitFromState(mu: number, r: V3, v: V3): OrbitInfo {
 /** orbital period of a bound orbit, seconds */
 export const period = (mu: number, a: number): number => 2 * Math.PI * Math.sqrt((a * a * a) / mu);
 
+/** seconds until the next highest point of the orbit, Infinity when it has none (escape, or a circle without one) */
+export function timeToApo(mu: number, r: V3, v: V3): number {
+  const o = orbitFromState(mu, r, v);
+  if (!o.bound || o.e < 1e-6) return Infinity;
+  const rl = Math.hypot(r.x, r.y, r.z), rising = r.x * v.x + r.y * v.y + r.z * v.z > 0;
+  const E = Math.acos(Math.max(-1, Math.min(1, (1 - rl / o.a) / o.e)));
+  const M = E - o.e * Math.sin(E), T = period(mu, o.a);
+  return ((rising ? Math.PI - M : Math.PI + M) / (2 * Math.PI)) * T;
+}
+
 /**
  * Points along the conic through a state (position r, velocity v about one centre), for drawing on the map:
  * the whole ellipse while the orbit is bound, else the branch out to maxR (a flyby is not followed further).

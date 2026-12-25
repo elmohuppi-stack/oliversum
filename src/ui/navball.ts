@@ -7,6 +7,7 @@ import {
   Matrix3, Matrix4, Mesh, OrthographicCamera, PlaneGeometry, Quaternion, Scene, ShaderMaterial, Vector3, WebGLRenderer,
 } from 'three';
 import { Gauges } from './gauges';
+import { VEC } from './vecicons';
 import { tr, tf } from '../i18n';
 
 const SIZE = 180;
@@ -44,15 +45,15 @@ const VERT = /* glsl */ `
 
 type MarkerKey = 'pro' | 'retro' | 'normal' | 'anti' | 'radOut' | 'radIn' | 'tgt' | 'antiTgt' | 'node';
 const MARKERS: [MarkerKey, string, string][] = [
-  ['pro', '◉', 'Prograd: in Flugrichtung'],
-  ['retro', '⊗', 'Retrograd: gegen die Flugrichtung'],
-  ['normal', '▲', 'Normal: quer zur Bahnebene'],
-  ['anti', '▼', 'Antinormal'],
-  ['radOut', '◈', 'Radial: vom Körper weg'],
-  ['radIn', '◇', 'Radial: zum Körper hin'],
-  ['tgt', '⊕', 'Zum Ziel'],
-  ['antiTgt', '⊖', 'Vom Ziel weg'],
-  ['node', '✚', 'Manöver: in diese Richtung brennen'],
+  ['pro', VEC.pro, 'Prograd: in Flugrichtung'],
+  ['retro', VEC.retro, 'Retrograd: gegen die Flugrichtung'],
+  ['normal', VEC.normal, 'Normal: quer zur Bahnebene'],
+  ['anti', VEC.anti, 'Antinormal'],
+  ['radOut', VEC.radOut, 'Radial: vom Körper weg'],
+  ['radIn', VEC.radIn, 'Radial: zum Körper hin'],
+  ['tgt', VEC.tgt, 'Zum Ziel'],
+  ['antiTgt', VEC.antiTgt, 'Vom Ziel weg'],
+  ['node', VEC.node, 'Manöver: in diese Richtung brennen'],
 ];
 
 const COMPASS: [string, Vector3][] = [
@@ -113,7 +114,7 @@ export class Navball {
     for (const [k, glyph, title] of MARKERS) {
       const el = document.createElement('i');
       el.className = `nm ${k}`;
-      el.textContent = glyph;
+      if (glyph.startsWith('<')) el.innerHTML = glyph; else el.textContent = glyph;
       el.title = tr(title);
       ball.append(el);
       this.marks.set(k, el);
