@@ -54,6 +54,10 @@ export interface Exercise {
   /** why, in plain words */
   why: string;
   keys: [Action, string][];
+  /** keys to get a feeling for: each has to be held for a moment (TRY) before the exercise is done */
+  tries?: Action[];
+  /** the goal counts only after the keys: where the last key tried would leave the ship diving while one reads */
+  triesFirst?: boolean;
   /** brings these parts of the HUD in; the first one glows */
   show?: Part[];
   done(v: View, s: Since, w: World): boolean;
@@ -67,7 +71,7 @@ export interface Lesson {
   id: string;
   title: string;
   about: string;
-  /** where it begins: on the pad, hovering 300 m over it, or in orbit */
+  /** where it begins: on the pad, hovering 600 m over it, or in orbit */
   start: 'pad' | 'air' | 'orbit';
   /** the pad is the target from the start (its mark, its symbol on the navball, its distance) */
   aimHome?: boolean;
@@ -79,7 +83,7 @@ export const turn = (a: number, b: number) => ((((a - b) % 360) + 540) % 360) - 
 
 const LAND: Exercise = {
   text: 'Lande: Sinke langsam, bis das Schiff steht.',
-  why: 'Unten rechts siehst du, wie schnell du sinkst. Unter 5 m/s ist das Aufsetzen weich. Lass die Taste kurz vor dem Boden immer wieder los.',
+  why: 'Unten rechts siehst du, wie schnell du sinkst. Unter 5 m/s ist das Aufsetzen weich. Lass „sinken“ kurz vor dem Boden immer wieder los. Die Bremse hält dich dabei nur seitlich fest.',
   keys: [['hDown', 'sinken'], ['brake', 'bremsen']],
   show: ['navball'],
   done: (v) => v.mode === 'landed',
@@ -102,9 +106,10 @@ export const LESSONS: Lesson[] = [
         done: (v) => v.mode === 'hover' && v.alt > 10 && Math.abs(v.vUp) < 1, hold: 3,
       },
       {
-        text: 'Flieg vorwärts, schneller als 15 m/s.',
-        why: 'Das Schiff neigt sich nach vorn, und die Triebwerke ziehen es mit. 15 m/s sind etwa 54 km/h.',
+        text: 'Flieg in alle vier Richtungen, einmal schneller als 15 m/s.',
+        why: 'Das Schiff neigt sich, und die Triebwerke ziehen es mit. 15 m/s sind etwa 54 km/h.',
         keys: [['hFwd', 'vor'], ['hBack', 'zurück'], ['hLeft', 'links'], ['hRight', 'rechts']], show: ['speed'],
+        tries: ['hFwd', 'hBack', 'hLeft', 'hRight'],
         done: (v) => v.speed > 15,
       },
       {
@@ -114,9 +119,10 @@ export const LESSONS: Lesson[] = [
         done: (v) => v.speed < 2, hold: 1,
       },
       {
-        text: 'Dreh das Schiff auf der Stelle um ein Viertel, egal in welche Richtung.',
+        text: 'Dreh das Schiff auf der Stelle: ein Viertel in eine Richtung, dann ein Stück zurück.',
         why: 'Vorwärts ist immer dort, wohin die Nase zeigt.',
         keys: [['hTurnLeft', 'links drehen'], ['hTurnRight', 'rechts drehen']],
+        tries: ['hTurnLeft', 'hTurnRight'],
         done: (_v, s) => Math.abs(s.turned) >= 85,
       },
       LAND,
@@ -127,32 +133,35 @@ export const LESSONS: Lesson[] = [
     exercises: [
       {
         text: 'Schalte auf Flug und gib gleich vollen Schub.',
-        why: 'Jetzt tragen dich die Flügel, und die brauchen Fahrt. Der Schub bleibt stehen, wie du ihn einstellst. Links unten siehst du Modus und Schub.',
-        keys: [['toggleFlight', 'Schweben ⇄ Flug'], ['throttleFull', 'voller Schub']], show: ['ship', 'alt', 'speed'],
+        why: 'Jetzt tragen dich die Flügel, und die brauchen Fahrt. Deshalb sackt das Schiff erst durch: Zieh die Nase etwas hoch, dann fängt es sich. Links unten siehst du Modus und Schub.',
+        keys: [['toggleFlight', 'Schweben ⇄ Flug'], ['throttleFull', 'voller Schub'], ['fPitchUp', 'Nase hoch']], show: ['ship', 'alt', 'speed'],
         done: (v) => v.mode === 'flight' && v.speed > 60,
+      },
+      {
+        text: 'Drück die Nase kurz runter, dann zieh sie hoch und steig.',
+        why: 'Die Taste für „Nase hoch“ liegt unten, wie beim Steuerknüppel eines Flugzeugs: ziehen heißt steigen.',
+        keys: [['fPitchUp', 'Nase hoch'], ['fPitchDown', 'Nase runter']],
+        tries: ['fPitchUp', 'fPitchDown'], triesFirst: true,
+        done: (v) => v.mode === 'flight' && v.pitch > 8 && v.vUp > 3, hold: 1.5,
       },
       {
         text: 'Nimm den Schub auf etwa die Hälfte zurück.',
         why: 'Die Hälfte reicht zum Fliegen, und du hast mehr Zeit zum Denken.',
         keys: [['fReverse', 'weniger Schub'], ['fThrust', 'mehr Schub']],
+        tries: ['fReverse', 'fThrust'],
         done: (v) => v.mode === 'flight' && v.throttle > 0.35 && v.throttle < 0.65, hold: 0.7,
       },
       {
-        text: 'Zieh die Nase hoch und steig.',
-        why: 'Die Taste für „Nase hoch“ liegt unten, wie beim Steuerknüppel eines Flugzeugs: ziehen heißt steigen.',
-        keys: [['fPitchUp', 'Nase hoch'], ['fPitchDown', 'Nase runter']],
-        done: (v) => v.mode === 'flight' && v.pitch > 8 && v.vUp > 3, hold: 1.5,
-      },
-      {
-        text: 'Flieg geradeaus: Halte die Nase am Horizont.',
-        why: 'Kurz antippen ist besser als halten. Der gelbe Winkel in der Kugel unten rechts ist die Nase, die weiße Linie der Horizont.',
+        text: 'Flieg geradeaus: Halte die Nase knapp über dem Horizont.',
+        why: 'Zeigt sie genau auf den Horizont, sinkst du langsam. Kurz antippen ist besser als halten. Der gelbe Winkel in der Kugel unten rechts ist die Nase, die weiße Linie der Horizont.',
         keys: [['fPitchUp', 'Nase hoch'], ['fPitchDown', 'Nase runter']], show: ['navball'],
-        done: (v) => v.mode === 'flight' && Math.abs(v.pitch) < 6, hold: 3,
+        done: (v) => v.mode === 'flight' && v.pitch > -2 && v.pitch < 9, hold: 3,
       },
       {
         text: 'Flieg eine Kurve: Dreh um 45°.',
-        why: 'Leg das Schiff erst schräg, dann zieh die Nase hoch: Die Flügel ziehen dich herum, wie bei einem Vogel. Danach legst du es wieder gerade.',
+        why: 'Leg das Schiff erst schräg, dann zieh die Nase hoch: Die Flügel ziehen dich herum, wie bei einem Vogel. Danach legst du es mit der anderen Taste wieder gerade.',
         keys: [['fRollLeft', 'schräg links'], ['fRollRight', 'schräg rechts'], ['fPitchUp', 'Nase hoch']],
+        tries: ['fRollLeft', 'fRollRight', 'fPitchUp'],
         done: (v, s) => v.mode === 'flight' && Math.abs(s.turned) >= 45,
       },
       {
@@ -167,9 +176,10 @@ export const LESSONS: Lesson[] = [
     id: 'navball', title: 'Navball', about: 'Die Kugel lesen: Wohin zeigt die Nase, und wohin fliegst du wirklich?', start: 'air',
     exercises: [
       {
-        text: 'Schau auf die Kugel unten rechts und dreh das Schiff ein Stück.',
+        text: 'Schau auf die Kugel unten rechts und dreh das Schiff ein Stück hin und her.',
         why: 'Das ist der Navball. Blau ist Himmel, braun ist Boden. Der gelbe Winkel in der Mitte ist die Nase deines Schiffs.',
         keys: [['hTurnLeft', 'links drehen'], ['hTurnRight', 'rechts drehen']], show: ['navball', 'alt', 'speed', 'ship'],
+        tries: ['hTurnLeft', 'hTurnRight'],
         done: (_v, s) => Math.abs(s.turned) >= 25,
       },
       {
@@ -264,16 +274,10 @@ export const LESSONS: Lesson[] = [
         done: (v) => v.slip < 4, hold: 1.5,
       },
       {
-        text: 'Gib Schub, bis die erste Zahl bei „Bahn“ oben rechts über {apo} steigt.',
-        why: 'Die erste Zahl (Apo) ist der höchste Punkt deiner Bahn, die zweite (Peri) der tiefste. Wer vorwärts brennt, hebt die Bahn auf der anderen Seite des Planeten.',
+        text: 'Gib Schub, bis die erste Zahl bei „Bahn“ oben rechts über {apo} steigt. Dann Schub aus.',
+        why: 'Die erste Zahl (Apo) ist der höchste Punkt deiner Bahn, die zweite (Peri) der tiefste. Wer vorwärts brennt, hebt die Bahn auf der anderen Seite des Planeten. Ohne Schub bleibt sie dann so, tagelang: Im All bremst dich nichts.',
         keys: [['throttleFull', 'voller Schub'], ['throttleCut', 'Schub aus']], show: ['orbit'],
-        done: (v, s, w) => v.apo > s.view.apo + w.raise,
-      },
-      {
-        text: 'Schub aus.',
-        why: 'Ohne Schub bleibt die Bahn, wie sie ist, tagelang. Im All bremst dich nichts.',
-        keys: [['throttleCut', 'Schub aus']],
-        done: (v) => v.throttle === 0, hold: 1,
+        done: (v, s, w) => v.apo > s.view.apo + w.raise && v.throttle === 0,
       },
       {
         text: 'Jetzt andersherum: Drück ▼ (Retrograde), bis die Nase gegen die Flugrichtung zeigt.',
@@ -291,8 +295,8 @@ export const LESSONS: Lesson[] = [
   },
 ];
 
-/** how long a done exercise shows its tick before the next one comes, s */
-export const TICK = 1.4;
+/** how long a key has to be held in all to count as tried, s */
+export const TRY = 0.4;
 
 /** one lesson being flown */
 export class Run {
@@ -300,46 +304,57 @@ export class Run {
   at = 0;
   /** seconds the goal has held */
   held = 0;
-  /** > 0: the exercise is done and shows its tick */
-  tick = 0;
+  /** the goal was reached (keys may still be left to try) */
+  goal = false;
+  /** the exercise is done and waits for the player to go on */
+  ok = false;
   since: Since | null = null;
   private last = 0;
+  private pressed = new Map<Action, number>();
 
   constructor(readonly lesson: Lesson, readonly world: World) {}
 
   get exercise(): Exercise | null { return this.lesson.exercises[this.at] ?? null; }
   get finished() { return this.at >= this.lesson.exercises.length; }
 
+  /** has this key been held long enough? */
+  tried(a: Action) { return (this.pressed.get(a) ?? 0) >= TRY; }
+  /** the keys of the exercise still to be tried */
+  left(): Action[] { return (this.exercise?.tries ?? []).filter((a) => !this.tried(a)); }
+
   /** the HUD parts brought in so far */
   parts(): Set<Part> {
     return new Set(this.lesson.exercises.slice(0, this.at + 1).flatMap((e) => e.show ?? []));
   }
 
-  private begin(v: View) {
-    this.since = { view: { ...v }, turned: 0 };
-    this.last = v.heading;
+  /** the player goes on to the next exercise; what it measures starts with the next look at the flight */
+  next(): void {
+    if (!this.ok) return;
+    this.at++;
+    this.held = 0;
+    this.goal = this.ok = false;
+    this.pressed.clear();
+    this.since = null;
   }
 
-  /** looks at the flight; true when an exercise was just done */
-  update(v: View, dt: number): boolean {
+  /** looks at the flight and the keys; true when an exercise was just done. The last one ends the lesson at once. */
+  update(v: View, dt: number, down: (a: Action) => boolean = () => false): boolean {
     const e = this.exercise;
-    if (!e) return false;
-    if (this.tick > 0) {
-      this.tick -= dt;
-      if (this.tick <= 0) {
-        this.at++;
-        this.tick = this.held = 0;
-        this.begin(v);
-      }
-      return false;
+    if (!e || this.ok) return false;
+    if (!this.since) {
+      this.since = { view: { ...v }, turned: 0 };
+      this.last = v.heading;
     }
-    if (!this.since) this.begin(v);
-    const since = this.since!;
-    since.turned += turn(v.heading, this.last);
+    this.since.turned += turn(v.heading, this.last);
     this.last = v.heading;
-    this.held = e.done(v, since, this.world) ? this.held + dt : 0;
-    if (this.held <= 0 || this.held < (e.hold ?? 0)) return false;
-    this.tick = TICK;
+    for (const a of e.tries ?? []) if (down(a)) this.pressed.set(a, (this.pressed.get(a) ?? 0) + dt);
+    if (!this.goal) {
+      this.held = !(e.triesFirst && this.left().length) && e.done(v, this.since, this.world) ? this.held + dt : 0;
+      this.goal = this.held > 0 && this.held >= (e.hold ?? 0);
+    }
+    if (!this.goal || this.left().length) return false;
+    this.ok = true;
+    if (this.at === this.lesson.exercises.length - 1) this.next();
     return true;
   }
 }

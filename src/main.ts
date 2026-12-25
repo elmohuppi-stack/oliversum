@@ -1126,7 +1126,7 @@ async function start() {
     const { craft } = launchCraft('pad', [newPilot().name]);
     if (lesson.start === 'air') {
       const s = craft.s;
-      s.pos.setLength(s.pos.length() + 300);
+      s.pos.setLength(s.pos.length() + 600);
       s.mode = 'hover';
       s.asleep = s.touching = s.gearDown = false;
       s.gearContact.fill(false);
@@ -1168,7 +1168,11 @@ async function start() {
     started = g !== null && applySave(g);
     menu.show(started ? 'pause' : 'start');
   };
-  const schoolCard = new SchoolCard({ start: startLesson, leave: leaveSchool });
+  // Ctrl+W (sink and forward) closes the tab, and no page can keep that key: at least the browser asks first
+  addEventListener('beforeunload', (e) => {
+    if (running && (cur || me)) e.preventDefault();
+  });
+  const schoolCard = new SchoolCard({ next: () => school?.next(), start: startLesson, leave: leaveSchool });
   const menu = new Menu(settings, input, applySettings, resume, {
     store: () => store,
     canSave: () => snapshot('') !== null,
@@ -2224,7 +2228,9 @@ async function start() {
         if (astro) hud.toast(tr('Zu Fuß kein Autopilot'), true);
         else toggleAutopilot();
       }
-      if (input.took(b.alignNode)) {
+      // in the school the enter key goes on, whatever else it does
+      if (school && input.took('Enter') && schoolCard.enter()) input.took(b.alignNode);
+      else if (input.took(b.alignNode)) {
         if (astro) hud.toast(tr('Zu Fuß: erst einsteigen'), true);
         else if (aligning) {
           aligning = false;
@@ -2636,7 +2642,7 @@ async function start() {
         padDist: u.angleTo(pad) * planet.radius, padRadius: planet.padRadius, padSide: 0,
       };
       seen.padSide = turnTo(padAz, seen.heading);
-      const done = school.update(seen, dt);
+      const done = school.update(seen, dt, (a) => input.isDown(b[a]));
       if (done) sound.beep('land');
       if (school.finished && !lessonsDone.has(school.lesson.id)) {
         lessonsDone.add(school.lesson.id);

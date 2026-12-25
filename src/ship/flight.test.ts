@@ -287,6 +287,27 @@ describe('flight', () => {
   });
 });
 
+describe('brake while hovering', () => {
+  it('stops the drift but lets the ship sink on and land', () => {
+    const s = placed(40, 'hover');
+    s.vel.copy(s.heading).multiplyScalar(12);
+    run(s, 4, (c) => { c.match = true; c.move.y = -1; });
+    const u = s.pos.clone().normalize(), down = -s.vel.dot(u);
+    expect(down).toBeGreaterThan(1);
+    expect(s.vel.clone().addScaledVector(u, down).length()).toBeLessThan(1);
+    run(s, 25, (c) => { c.match = true; c.move.y = -1; });
+    expect(s.mode).toBe('landed');
+  });
+
+  it('alone it holds the height', () => {
+    const s = placed(40, 'hover'), r = s.pos.length();
+    s.vel.copy(s.heading).multiplyScalar(12);
+    run(s, 5, (c) => (c.match = true));
+    expect(s.vel.length()).toBeLessThan(1);
+    expect(Math.abs(s.pos.length() - r)).toBeLessThan(3);
+  });
+});
+
 describe('wheels', () => {
   /** on the pad, rolling in flight mode */
   const rolling = () => {

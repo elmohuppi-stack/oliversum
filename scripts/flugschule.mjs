@@ -34,7 +34,7 @@ try {
     const N = P.clone().set(0, 1, 0).addScaledVector(P, -P.y).normalize(), E = N.clone().cross(P);
     const az = (a) => Math.atan2(a.dot(E), a.dot(N)) * 57.3;
     const dist = P.angleTo(pad) * home.radius, side = ((az(pad) - az(F)) % 360 + 540) % 360 - 180;
-    return { dist, side, spd: parseFloat(n('#hSpd')), roll, at: document.querySelectorAll('.sDots i.on').length, text: n('.sText'), mode: s.mode, alt: s.altitude, thr: s.throttle, hdg: +m[1], pitch: +m[2], end: !!document.querySelector('.sKeys button'), hull: s.hull, vis: ['#navball', '#hShip', '#attBtns', '#nTgt'].filter((q) => { const e = document.querySelector(q); return e.offsetParent && getComputedStyle(e).visibility !== 'hidden'; }).join(' ') };
+    return { dist, side, spd: parseFloat(n('#hSpd')), roll, at: document.querySelectorAll('.sDots i.on').length, text: n('.sText'), mode: s.mode, alt: s.altitude, thr: s.throttle, hdg: +m[1], pitch: +m[2], end: /^✓ (Lektion|Lesson)/.test(n('.sText')), left: [...document.querySelectorAll('.sKeys .try kbd')].map((k) => k.textContent), now: !!document.querySelector('.sTry.now'), hull: s.hull, vis: ['#navball', '#hShip', '#attBtns', '#nTgt'].filter((q) => { const e = document.querySelector(q); return e.offsetParent && getComputedStyle(e).visibility !== 'hidden'; }).join(' ') };
   });
   const d180 = (a) => ((a % 360) + 540) % 360 - 180;
   let last = '', spur = 0;
@@ -48,7 +48,7 @@ try {
     }
     if (process.env.SPUR && Date.now() - spur > 3000) { spur = Date.now(); log(`  … ${v.mode} ${v.alt.toFixed(0)} m, ${v.spd} m/s, Platz ${v.dist.toFixed(0)} m / ${v.side.toFixed(0)}°, Schräglage ${v.roll.toFixed(0)}, Neigung ${v.pitch}`); }
     if (v.end) { await keys([]); await p.waitForTimeout(400); await p.screenshot({ path: `${out}/schule-${id}-ende.png` }); break; }
-    if (Date.now() - begin > (id === 'rundflug' ? 170000 : 85000)) { throw new Error(`zu lang: ${JSON.stringify(v)}`); }
+    if (Date.now() - begin > (id === 'rundflug' ? 260000 : 85000)) { throw new Error(`zu lang: ${JSON.stringify(v)}`); }
     const t = v.text, w = [];
     const level = (to) => { if (v.pitch < to - 2) w.push('s'); else if (v.pitch > to + 2) w.push('w'); };
     const head = (to) => { const e = d180(to - v.hdg); if (Math.abs(e) > 3) w.push(v.mode === 'flight' ? (e > 0 ? 'd' : 'a') : e > 0 ? 'e' : 'q'); };
@@ -68,15 +68,16 @@ try {
         if (Math.abs(v.side) > 4 && v.dist > 12) w.push(v.side > 0 ? 'e' : 'q');
         if (v.dist > 8 && Math.abs(v.side) < 25 && v.spd < Math.max(3, v.dist / 5)) w.push('w'); else if (v.dist < 8 || v.spd > v.dist / 4) w.push('f');
       } else if (/^Heb ab|^Steig/.test(t)) w.push('Shift');
-      else if (/^Flieg vorwärts/.test(t)) w.push('w');
+      else if (/^Flieg in alle/.test(t)) w.push('w');
       else if (/^Brems/.test(t)) w.push('f');
       else if (/^Dreh das|^Schau auf/.test(t)) w.push('e');
       else if (/^Lande/.test(t)) { if (v.alt > 12 || Math.floor(Date.now() / 300) % 2) w.push('Control'); }
       else if (/^Dreh die Nase/.test(t)) head(90);
       else if (/^Schalte auf Flug/.test(t)) { if (v.mode === 'hover') await p.keyboard.press(' '); else { if (v.thr < 1) await p.keyboard.press('y'); level(/10°/.test(t) ? 10 : 3); } }
       else if (/^Nimm den Schub/.test(t)) { if (v.thr > 0.55) w.push('Control'); level(2); }
-      else if (/^Zieh/.test(t)) level(15);
-      else if (/^Flieg geradeaus|^Such/.test(t)) level(0);
+      else if (/^Drück die Nase/.test(t)) { if (v.left.includes('W')) w.push('w'); else if (v.left.includes('S')) w.push('s'); else level(15); }
+      else if (/^Flieg geradeaus/.test(t)) level(4);
+      else if (/^Such/.test(t)) level(0);
       else if (/Dreh um 45|nach Süden/.test(t)) {
         // rechtsherum: schräg legen, dann ziehen; kurz vor dem Ziel gerade
         const near = /Süden/.test(t) && Math.abs(d180(180 - v.hdg)) < 14;
@@ -88,10 +89,17 @@ try {
       else if (/▲/.test(t)) await p.click('#attBtns [data-att=prograde]');
       else if (/▼/.test(t)) await p.click('#attBtns [data-att=retrograde]');
       else if (/^Gib Schub/.test(t)) {
-        const peri = await p.evaluate(() => document.querySelector('#hApPe').textContent.split('·')[1] ?? '');
-        if (/zweite/.test(t) && parseFloat(peri) < 24) await p.keyboard.press('n'); else if (v.thr < 1 && !(/zweite/.test(t) && parseFloat(peri) < 25)) await p.keyboard.press('y');
+        const [apo, peri = ''] = await p.evaluate(() => document.querySelector('#hApPe').textContent.split('·'));
+        if ((/zweite/.test(t) && parseFloat(peri) < 24) || (/erste/.test(t) && parseFloat(apo) > parseFloat(t.match(/über ([\d.,]+)/)[1].replace(',', '.')) + 1)) await p.keyboard.press('n'); else if (v.thr < 1 && !(/zweite/.test(t) && parseFloat(peri) < 25)) await p.keyboard.press('y');
       } else if (/^Schub aus/.test(t)) await p.keyboard.press('n');
     }
+    else {
+      // gelesen: weiter mit der Eingabetaste, abwechselnd mit einem Klick auf den Knopf
+      await p.waitForTimeout(500);
+      if (v.at % 2) await p.keyboard.press('Enter'); else await p.locator('.sKeys button').first().click();
+    }
+    // Ziel erreicht, aber noch Tasten übrig: genau die drücken
+    if (v.now && v.left.length) { w.length = 0; w.push({ Strg: 'Control', Shift: 'Shift' }[v.left[0]] ?? v.left[0].toLowerCase()); await keys(w); await p.waitForTimeout(450); continue; }
     await keys(w);
     // tap, not hold, near the goal
     if (w.length && /Nase|Neigung|geradeaus|Such/.test(t)) { await p.waitForTimeout(60); await keys([]); }

@@ -583,6 +583,8 @@ function stepIn(s: ShipState, c: Controls, p: PlanetDef, spec: ShipSpec, dt: num
   }
   if (c.match && s.mode !== 'landed' && s.rcsOn) {
     tmp.copy(s.vel).sub(c.matchVel);
+    // hovering with up or down held: brake only sideways, or the brake would hold the ship against that key
+    if (s.mode === 'hover' && c.move.y !== 0) tmp.addScaledVector(up, -tmp.dot(up));
     const v = tmp.length();
     if (v > 1e-3) {
       const brake = Math.min(rcsMax, v / dt);

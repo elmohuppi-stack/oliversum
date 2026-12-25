@@ -103,6 +103,10 @@
   #school .sGuide { margin-top: 8px; font-weight: 600; color: #d9b0ff; }
   .sKeys { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 12px; }
   .sKeys kbd { display: inline-block; min-width: 28px; padding: 3px 8px; margin-right: 6px; text-align: center; font: 600 14px system-ui, sans-serif; color: #04121c; background: #dff3ff; border-radius: 5px; box-shadow: 0 2px 0 #7f9db0; }
+  .sKeys .try kbd { background: #ffe08a; box-shadow: 0 2px 0 #a8842c; }
+  .sKeys .tried::after { content: ' ✓'; color: #7dff9a; font-weight: 700; }
+  #school .sTry { margin-top: 10px; opacity: .85; }
+  #school .sTry.now { color: #ffe08a; opacity: 1; font-weight: 600; }
   .sKeys kbd.down { background: #7dff9a; box-shadow: none; transform: translateY(2px); }
   .sKeys button { font: inherit; color: #04121c; background: #4fe3ff; border: 0; border-radius: 5px; padding: 6px 12px; cursor: pointer; }
   .sBar { height: 4px; margin-top: 12px; background: rgba(120,200,255,.2); border-radius: 2px; }

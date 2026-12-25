@@ -15,6 +15,8 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, text = '
 }
 
 export interface SchoolApi {
+  /** on to the next exercise */
+  next(): void;
   start(id: string): void;
   leave(): void;
 }
@@ -24,11 +26,21 @@ export class SchoolCard {
   private keys: [Action, HTMLElement][] = [];
   private bar: HTMLElement | null = null;
   private guide: HTMLElement | null = null;
+  /** what the enter key does now, as the button in front does */
+  private go: (() => void) | null = null;
   private drawn = '';
 
   constructor(private api: SchoolApi) {}
 
+  /** the enter key: like a click on the button in front; false when there is none */
+  enter(): boolean {
+    const f = this.go;
+    f?.();
+    return f !== null;
+  }
+
   hide() {
+    this.go = null;
     this.root.classList.add('hidden');
     this.drawn = '';
     document.body.classList.remove('school', ...PARTS.flatMap((p) => [`s-${p}`, `glow-${p}`]));
@@ -36,7 +48,7 @@ export class SchoolCard {
 
   update(run: Run, v: View, b: Bindings, isDown: (code: string) => boolean) {
     // drawn anew only when something in it changed
-    const state = [run.lesson.id, run.at, run.tick > 0, run.since !== null, tr('Schub aus'), JSON.stringify(b)].join('|');
+    const state = [run.lesson.id, run.at, run.ok, run.goal, run.left().join(), run.since !== null, tr('Schub aus'), JSON.stringify(b)].join('|');
     if (state !== this.drawn) {
       this.drawn = state;
       this.draw(run, b);
@@ -59,14 +71,15 @@ export class SchoolCard {
       document.body.classList.toggle(`glow-${p}`, p === glow);
     }
     this.root.classList.remove('hidden');
-    this.root.classList.toggle('ok', run.tick > 0 || run.finished);
+    this.root.classList.toggle('ok', run.ok || run.finished);
     this.keys = [];
+    this.go = null;
     this.bar = this.guide = null;
     const n = run.lesson.exercises.length;
     const head = el('div', 'sHead');
     head.append(el('span', '', `${tr('Flugschule')} · ${tr(run.lesson.title)}`));
     const dots = el('span', 'sDots');
-    for (let i = 0; i < n; i++) dots.append(el('i', i < run.at || (i === run.at && run.tick > 0) ? 'on' : i === run.at ? 'now' : ''));
+    for (let i = 0; i < n; i++) dots.append(el('i', i < run.at || (i === run.at && run.ok) ? 'on' : i === run.at ? 'now' : ''));
     head.append(dots);
     this.root.replaceChildren(head);
     const e = run.exercise;
@@ -75,18 +88,23 @@ export class SchoolCard {
       apo: fmtDist((run.since?.view.apo ?? 0) + run.world.raise),
       air: fmtDist(run.world.airTop),
     };
-    this.root.append(el('p', 'sText', `${run.tick > 0 ? '✓ ' : ''}${tf(e.text, vars)}`), el('p', 'sWhy', tr(e.why)));
+    this.root.append(el('p', 'sText', `${run.ok ? '✓ ' : ''}${tf(e.text, vars)}`), el('p', 'sWhy', tr(e.why)));
     if (e.guide) this.root.append(this.guide = el('p', 'sGuide'));
+    if (e.tries && !run.ok) this.root.append(el('p', `sTry${run.goal ? ' now' : ''}`, tr(run.goal ? 'Ziel erreicht! Probier noch die übrigen Tasten aus.' : 'Probier jede markierte Taste aus.')));
     const row = el('div', 'sKeys');
     for (const [a, what] of e.keys) {
       const k = el('kbd', '', keyName(b[a]));
-      const s = el('span', '');
+      const s = el('span', !e.tries?.includes(a) ? '' : run.tried(a) ? 'tried' : 'try');
       s.append(k, tr(what));
       row.append(s);
       this.keys.push([a, k]);
     }
     if (e.keys.length) this.root.append(row);
-    if (e.hold) {
+    if (run.ok) {
+      const go = el('div', 'sKeys');
+      this.button(go, `${tr('Weiter')} (${keyName('Enter')})`, () => this.api.next(), true);
+      this.root.append(go);
+    } else if (e.hold) {
       const bar = el('div', 'sBar');
       this.bar = bar.appendChild(el('i', ''));
       this.root.append(bar);
@@ -98,15 +116,17 @@ export class SchoolCard {
     this.root.append(el('p', 'sText', `✓ ${tf('Lektion „{name}“ geschafft!', { name: tr(run.lesson.title) })}`),
       el('p', 'sWhy', tr('Flieg ruhig noch ein bisschen herum. Alle Anzeigen sind jetzt da.')));
     const row = el('div', 'sKeys');
-    const btn = (text: string, f: () => void) => {
-      const x = el('button', '', text);
-      // a focused button would take the space bar from the ship
-      x.addEventListener('click', () => { x.blur(); f(); });
-      row.append(x);
-    };
-    if (next) btn(tf('Weiter: {name}', { name: tr(next.title) }), () => this.api.start(next.id));
-    btn(tr('Flugschule verlassen'), () => this.api.leave());
+    if (next) this.button(row, `${tf('Weiter: {name}', { name: tr(next.title) })} (${keyName('Enter')})`, () => this.api.start(next.id), true);
+    this.button(row, tr('Flugschule verlassen'), () => this.api.leave());
     this.root.append(row);
+  }
+
+  private button(row: HTMLElement, text: string, f: () => void, enter = false) {
+    const x = el('button', '', text);
+    // a focused button would take the space bar from the ship
+    x.addEventListener('click', () => { x.blur(); f(); });
+    if (enter) this.go = f;
+    row.append(x);
   }
 }
 
