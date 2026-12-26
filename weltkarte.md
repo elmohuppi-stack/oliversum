@@ -1446,4 +1446,4 @@ Am 19. Dezember 2026 aufgelöst: 24 Zeilen sind erledigt, gesetzt oder ruhen (Wo
 | Datum | Befund | E | R | Stelle |
 |---|---|---|---|---|
 | 13.12.2026 | Hydratgrenze feucht fehlt im Weltblatt: trocken 0,23–0,49 km, feucht 0,33–0,81 km (Durchsicht 8; Blindprüfer C: 439–939 m) | 3 | 3 | L8 · **Parkplatz** (im Spiel ergibt sich bei 312 K ~490 m; trocken 354 m) |
-| 19.12.2026 | Frage 80: Spalte „Ab Ballon gesamt“ (5.21) nachrechnen | 3 | 2 | G1 · **Scheibe 8** (Hüpfer) |
+| 19.12.2026 | Frage 80: Spalte „Ab Ballon gesamt“ (5.21) nachrechnen | 3 | 2 | G1 · **Scheibe 9** (Hüpfer) |

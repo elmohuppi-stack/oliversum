@@ -17,7 +17,7 @@ describe('Welt 2 im Spiel gegen das Weltblatt', () => {
     expect(Math.sqrt(home.gm / home.radius)).toBeCloseTo(planet().vOrb, 3);
   });
 
-  // Was das Spiel noch nicht aus dem Weltblatt nimmt (Rest in Scheibe 6.3 der Roadmap): die alten Körper werden
+  // Was das Spiel noch nicht aus dem Weltblatt nimmt (Rest in Scheibe 7.2 der Roadmap): die alten Körper werden
   // nur skaliert, ihre Tage und Bahnen sind die der alten Welt.
   // Tag, Jahr und Leuchtkörper stehen weiter unten im Block „Tag, Jahr und Leuchtkörper“.
 

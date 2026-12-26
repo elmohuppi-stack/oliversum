@@ -49,6 +49,7 @@ import { activeSystem, isStandard, loadLocks, olderStandard, sameSystem, saveOwn
 import { applyNaming, bornNamed, loadNaming, markSeen, namable, saveNaming } from './systems/naming';
 import { buildSystem, setTime, standardData, standardSystem, type Body, type StarSystem } from './systems/standard';
 import { DevPanel } from './ui/devpanel';
+import { airProbe } from './dev/airProbe';
 import { VERSION_LONG } from './version';
 import { fmtDist, Hud, MODE_NAME, type FootHud, type TargetInfo } from './ui/hud';
 import { fmtTime, MapView, type MapCraft } from './ui/map';
@@ -772,6 +773,10 @@ async function start() {
   };
   const frameToast = (old: Body, next: Body) =>
     hud.toast(next === system.sun ? tf('{name} verlassen · jetzt zieht die Sonne', { name: old.def.name }) : tf('Im Einflussbereich von {name}', { name: next.def.name }));
+
+  // Roadmap 2.2: nur im Entwicklungsserver, mit ?luft=echt oder ?luft=heute
+  if (import.meta.env.DEV && params.has('luft'))
+    airProbe(system.bodies[0].def, params.get('luft'), () => ship.mode === 'landed', (text, warn) => hud.toast(text, warn));
 
   window.__oliversum = {
     ship: () => ship,

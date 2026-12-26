@@ -1,4 +1,4 @@
-# Der Flug zum Berg (Scheibe 2.1)
+# Der Flug zum Berg (erledigt am 24. Dezember 2026) und nach Kiesel (Scheibe 4.1)
 
 **Worum es geht:** Du spielst eine Runde und schreibst auf, wie sie war. Bisher ist nur ein Programm auf Grünhafen geflogen, noch kein Mensch. Ob sich das gut anfühlt, kann kein Test sagen. Es gibt kein Richtig und Falsch, und ein Absturz ist auch ein Ergebnis.
 

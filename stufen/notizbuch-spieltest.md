@@ -1,4 +1,4 @@
-# Spieltest: das Notizbuch (Scheibe 3.8)
+# Spieltest: das Notizbuch (Scheibe 5.9)
 
 Zweck: Macht Messen Spaß? Der Test prüft die Wette aus [ROADMAP 1](../ROADMAP.md#wofuer), nicht die Technik. Gespielt wird mit 2–3 Personen, die das Spiel nicht kennen, jede mit eigenem Protokoll und leerem Heft. Die Person, die es gebaut hat, schaut zu und greift nicht ein; sie notiert nur, was passiert.
 
@@ -54,4 +54,4 @@ Begründung in zwei Sätzen:
 
 Was ändern wir, wenn „ändern“? (Eine konkrete Stelle, kein Umbau:)
 
-Nach dem Test: Erst wenn das Ergebnis „weiter so“ ist, werden Anzeigen durch Funde freigeschaltet ([Plan der Erkundung](erkundung.md)). Bei „verwerfen“ bleibt ein gutes Flugspiel mit schönen Orten, und wir denken neu nach, bevor mehr gebaut wird (ROADMAP, Scheibe 3).
+Nach dem Test: Erst wenn das Ergebnis „weiter so“ ist, werden Anzeigen durch Funde freigeschaltet ([Plan der Erkundung](erkundung.md)). Bei „verwerfen“ bleibt ein gutes Flugspiel mit schönen Orten, und wir denken neu nach, bevor mehr gebaut wird (ROADMAP, Scheibe 5).

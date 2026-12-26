@@ -6,7 +6,7 @@ Ein kleines Sonnensystem zum Erkunden, in 3D im Browser (Vite, TypeScript, Three
 
 - **Code: Version 0.6.105.** Neue Spiele beginnen auf **Newton**, der neuen Welt im Maßstab 1:100 (Zahlen im Weltblatt `src/world/sheet2.ts`). Die alte Welt „Kopernikus“ (G = 1000×, 1 bar Schwerluft) ist in den Einstellungen weiter wählbar. Gebaut sind unter anderem der Falke (VTOL-Raumflugzeug), Karte mit Manöverknoten, Flughilfen, Treibstoff, Astronaut zu Fuß, mehrere Planeten und Monde mit Gelände, Tag und Nacht, Wind, Klang, Spielstände, Touch-Steuerung und erste Testversionen von Auto, Ballon und Frühflugzeug.
 - **Welt: am 11. Dezember 2026 neu entschieden.** Maßstab 1:100 (G = 100×, Grünhafen R 63,71 km), ein anomaler Leuchtkörper als Stern, 10 bar Xenonluft, kein Feuer an offener Luft, Tag 4–6 h. Die Zahlen stehen in [weltkarte.md](weltkarte.md), die Erzählung in [weltenbau.md](weltenbau.md).
-- **Als Nächstes** steht in der [Roadmap](ROADMAP.md): von Hand zum Berg fliegen (2), das Notizbuch verbessern und testen, ob Messen Spaß macht (3), prüfen, ob die Luft hält (4), eine dichte Gegend gestalten (5), dann das System (6).
+- **Als Nächstes** steht in der [Roadmap](ROADMAP.md): Fliegen ist das Fundament. Erst zwei Proben und Aufräumen (2), dann das Fliegen in der Luft (3) und im All mit Manövern und Landungen auf anderen Körpern (4), danach das Notizbuch mit der Frage, ob Messen Spaß macht (5), eine dichte Gegend (6) und das ganze System (7).
 
 ## Starten, bauen, testen
 

@@ -124,7 +124,7 @@ Daraus folgt die Grenze, die am leichtesten verwischt: **Das Wissen in Sternentd
 
 **Die vier Sätze, an denen sich alles messen lässt:**
 
-1. Es ist still, man ist allein, und niemand sagt, was zu tun ist.
+1. Es ist still, und niemand sagt, was zu tun ist. Zu Hause und an wenigen Posten lebt jemand, draußen ist man allein.
 2. Man kommt überall hin, wenn man es kann.
 3. Die Welt ist stimmig bis in die letzte Zahl – und das merkt man beim Fliegen.
 4. Der Lohn ist Wissen, und Wissen macht das nächste Wissen möglich.
@@ -132,7 +132,7 @@ Daraus folgt die Grenze, die am leichtesten verwischt: **Das Wissen in Sternentd
 <a id="entscheidungen"></a>
 ## 2. Entscheidungen
 
-**Entschieden am 24. Dezember 2026** (Einzelheiten in der [Roadmap 3](ROADMAP.md#entscheidungen)): Zuerst entsteht das **Forschungsspiel**. Grünhafen bleibt bei 63,7 km Radius, gestaltet wird vorerst **eine Gegend**. Müsste er für seine Luft noch größer sein, geht es zurück auf 1:1000. Grünhafen ist **bewohnt**, draußen gibt es wenige **Posten**, deren Aufträge **Fragen** sind.
+**Entschieden am 24. und 26. Dezember 2026** (Einzelheiten in der [Roadmap 3](ROADMAP.md#entscheidungen)): **Fliegen in der Luft und im All ist das Fundament**, die Forschung baut darauf auf. Grünhafen bleibt endgültig bei 63,7 km Radius, gestaltet wird vorerst **eine Gegend**. Dass er seine Luft hält, ist eine Setzung. Grünhafen ist **bewohnt**, draußen gibt es wenige **Posten**, deren Aufträge **Fragen** sind.
 
 **Die Welt** (entschieden 11. Dezember 2026; jede Zeile mit ihrem Knoten in der [Weltkarte](weltkarte.md) und dem Abschnitt im [Weltenbau](weltenbau.md)):
 
@@ -166,7 +166,7 @@ Daraus folgt die Grenze, die am leichtesten verwischt: **Das Wissen in Sternentd
 | Schiff | Der **Falke** ist provisorisch und vorerst das Startfahrzeug. **Am Ende fast keine vorgebauten Fahrzeuge im Forschungs-Spiel** (Frage 74 (f)). Das Schiff ist immer starr, nichts wankt; Biegen und Brechen unter Last vielleicht später. **Der Spieler baut seine Fluggeräte selbst, wie in KSP** (8. Dezember 2026, Frage 31), klein und ohne Kolonien und Wirtschaft. **Der Anfang ist langsam** (Frage 33): Auto, Boot, Ballon, Frühflugzeug, dann erst Raketen (Frage 32); die Kapsel „Hüpfer“ ist der letzte Schritt dieser Zeit | [5](#schiff) |
 | Reisen zwischen Sternen | **nur langsamer als das Licht**, kein Warp, kein Sprungtor | [1a](#seele) |
 | Sprache des Codes | **TypeScript** für das Spiel. Die Mockups bleiben JavaScript. | [9](#architektur) |
-| Reihenfolge der Arbeit | Newton als eigene Welt → flüssig und geflogen → Notizbuch → System → langsame Zeit → Hüpfer → Schiffbau | [ROADMAP.md](ROADMAP.md) |
+| Reihenfolge der Arbeit | Proben → Fliegen in der Luft → Fliegen im All → Notizbuch → dichte Gegend → System → langsame Zeit → Hüpfer → Schiffbau → Multiversum | [ROADMAP.md](ROADMAP.md) |
 | System und Start | Leuchtkörper bei 7 km/s, Jahr 25 d; sieben Körper samt Gürtel, heiße Schwester und zweiter Riese als **Probekörper**; **Ballonstart** als Weg ins All (11. Dezember 2026) | [3](#massstab), Weltkarte 5.21 |
 | Alte Spielstände | **Welt-Epochen:** Vor jedem Weltumbau wird die letzte Version eingefroren und bleibt spielbar (eigener Pfad, eigener Speicherbereich); Spielstände tragen ihre Welt und bleiben auf ihr. Innerhalb einer Welt werden Spielstände weiter umgewandelt wie bisher (11. Dezember 2026) | [10](#reihenfolge), Frage 72 |
 
@@ -505,7 +505,7 @@ src/
 Jede Stufe bekommt vor dem Bauen einen eigenen, kurzen Plan.
 
 <a id="reihenfolge"></a>
-**Reihenfolge und Arbeitsregeln stehen nur in [ROADMAP.md](ROADMAP.md)** (Scheiben 2–4, danach langsame Zeit, Hüpfer, Schiffbau; Regeln für Rechnungen und Welt-Dokumente). Die früheren Fassungen (Reihenfolge vom 11. Dezember, „Arbeitsregeln gegen das Chaos“ und „Ablauf je Abschätzung“ vom 13. Dezember) sind am 19. Dezember 2026 dadurch ersetzt; Wortlaut in Git (`git show 950003a:plan.md`).
+**Reihenfolge und Arbeitsregeln stehen nur in [ROADMAP.md](ROADMAP.md)** (Scheiben 2–7, danach langsame Zeit, Hüpfer, Schiffbau, Multiversum; Regeln für Rechnungen und Welt-Dokumente). Die früheren Fassungen (Reihenfolge vom 11. Dezember, „Arbeitsregeln gegen das Chaos“ und „Ablauf je Abschätzung“ vom 13. Dezember) sind am 19. Dezember 2026 dadurch ersetzt; Wortlaut in Git (`git show 950003a:plan.md`).
 
 **Nebenbei, wenn nötig:**
 - **Mobil abschließen:** die letzte Prüfung am Telefon (Grafik Mittel gegen Hoch im schnellen Tiefflug), siehe [Wunschliste](#wunschliste) B.
