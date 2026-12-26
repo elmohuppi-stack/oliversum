@@ -252,7 +252,7 @@ export class TestPilot {
     for (let i = 0; i < 2000; i++) if (this.coast(20).stop) break;
   }
 
-  /** nose first through the air (the fins turn the nose into the wind), the wings level the path out; then on the propellers to the nearest land and down */
+  /** nose first through the air, the wings level the path out; then on the propellers to the nearest land and down */
   landAtHome() {
     let fastest = 0, load = 0;
     const last = this.s.vel.clone(), out = newAeroResult(), still = new Vector3();
@@ -275,9 +275,7 @@ export class TestPilot {
         if (aero(this.spec.aero, v, rot, still, air, out, 0, sound).force.dot(across) < lift) lo = a;
         else hi = a;
       }
-      // the fins pull the nose back into the wind: aim further out, so that what is left over is the wanted angle (as one holds a stick)
-      const fins = 0.5 * air * n * n * this.spec.aero.k * this.spec.aero.weathervane;
-      c.aim = at(Math.max(-0.6, Math.min(1, lo * (1 + fins / this.spec.attitudeKp))));
+      c.aim = at(lo);
       c.aimUp = up;
       return n < 110 && h < 5000;
     });

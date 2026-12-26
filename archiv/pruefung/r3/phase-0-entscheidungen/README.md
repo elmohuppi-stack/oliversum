@@ -1,6 +1,6 @@
 # Phase 0: Entscheidungsblatt – 19. Dezember 2026
 
-Alle offenen Punkte aus [ROADMAP.md, Phase 0](../../../ROADMAP.md) auf einer Seite. Zu jedem Punkt: die Frage, was dahintersteht, die Optionen mit ihren Folgen und eine **Empfehlung**. Die Empfehlungen sind **Vorschläge**; es gilt erst, was der Spieler wählt (Grundregel 3). Die Zahlen sind aus Weltkarte, Weltblatt und den Prüfordnern übernommen, hier nicht neu gerechnet.
+Alle offenen Punkte aus [ROADMAP.md, Phase 0](../../../../ROADMAP.md) auf einer Seite. Zu jedem Punkt: die Frage, was dahintersteht, die Optionen mit ihren Folgen und eine **Empfehlung**. Die Empfehlungen sind **Vorschläge**; es gilt erst, was der Spieler wählt (Grundregel 3). Die Zahlen sind aus Weltkarte, Weltblatt und den Prüfordnern übernommen, hier nicht neu gerechnet.
 
 ## Entschieden am 19. Dezember 2026 (Spieler)
 
@@ -131,9 +131,9 @@ Alle offenen Punkte aus [ROADMAP.md, Phase 0](../../../ROADMAP.md) auf einer Sei
 
 | Option | Folge |
 |---|---|
-| **(a) Rahmen = Hinweg** | Zahlen bleiben. Der Rückweg ist eine eigene Bauaufgabe: Ballon als **Rückkehr-Modul** auf Körpern mit Xenonluft (40–60 kg H₂ für 2 t), Stufen, die man dort lässt, später Tanken vor Ort. Glutstein ist ohne Tanken eine Reise ohne Rückkehr. Passt zu „Die Entfernung muss etwas kosten“ ([plan 1a](../../../plan.md#seele)) |
+| **(a) Rahmen = Hinweg** | Zahlen bleiben. Der Rückweg ist eine eigene Bauaufgabe: Ballon als **Rückkehr-Modul** auf Körpern mit Xenonluft (40–60 kg H₂ für 2 t), Stufen, die man dort lässt, später Tanken vor Ort. Glutstein ist ohne Tanken eine Reise ohne Rückkehr. Passt zu „Die Entfernung muss etwas kosten“ ([plan 1a](../../../plan-2026-12-26.md#seele)) |
 | (b) Rahmen = hin und zurück, gesamt | Rahmen müsste auf ~5–7 km/s steigen, oder Gürtel, Riesen und Glutstein fallen aus dem Spiel. Raketen größer als „klein“ (G0) |
-| (c) je Stufe | jede Stufe hat 3–4 km/s; eine zweistufige Rakete käme fast überall hin und zurück. Weicht die Knappheit auf, die Meisterschaft der Bahnen braucht ([plan 1a](../../../plan.md#seele), Punkt 1) |
+| (c) je Stufe | jede Stufe hat 3–4 km/s; eine zweistufige Rakete käme fast überall hin und zurück. Weicht die Knappheit auf, die Meisterschaft der Bahnen braucht ([plan 1a](../../../plan-2026-12-26.md#seele), Punkt 1) |
 
 **Empfehlung: (a).** Der Notruf bleibt das Netz, wenn der Rückweg nicht reicht. Ob man Stufen, Ballone oder Tanks am Ziel zurücklassen kann, ist dann eine Frage an Stufe 7, nicht an die Welt.
 

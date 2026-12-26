@@ -5,8 +5,8 @@ import { DEFAULT_BINDINGS, GROUPS, clashes, keyName, labelOf, type Action } from
 import type { Input } from '../input/input';
 import { fileName, parseSave, type SaveGame, type SaveStore } from '../save';
 import { saveSettings, type Settings } from '../settings';
+import { SIZE_NAME } from '../systems/standard';
 import { Center, type CenterApi } from './center';
-import { menuSizes, SIZE_NAME } from '../systems/standard';
 
 const el = <K extends keyof HTMLElementTagNameMap>(tag: K, props: Record<string, unknown> = {}, ...kids: (Node | string)[]): HTMLElementTagNameMap[K] => {
   const e = Object.assign(document.createElement(tag), props) as HTMLElementTagNameMap[K];
@@ -233,7 +233,7 @@ export class Menu {
     const list = el('div', { className: 'saves' });
     const row = (g: SaveGame, label: string, remove: (() => void) | null) => {
       const info = el('div', { className: 'info' }, el('b', { textContent: label }),
-        el('span', { textContent: [g.where, tr(SIZE_NAME[g.size]), fmtDate(g.savedAt)].filter(Boolean).join(' · ') }));
+        el('span', { textContent: [g.where, g.system?.name ?? tr(SIZE_NAME[g.size]), fmtDate(g.savedAt)].filter(Boolean).join(' · ') }));
       const load = el('button', { className: 'load', textContent: tr('Laden') });
       load.addEventListener('click', () => api.load(g));
       const file = el('button', { textContent: tr('Datei'), title: tr('Als .json-Datei herunterladen') });
@@ -317,11 +317,6 @@ export class Menu {
 
     this.panel.append(
       el('h2', { textContent: tr('Welt') }),
-      choice(tr('Planetengröße'), s.planetSize, menuSizes(s.planetSize).map((v) => [v, tr(SIZE_NAME[v])]), (v) => (s.planetSize = v)),
-      el('p', {
-        className: 'note',
-        textContent: tr('Newton ist der Standard: Grünhafen hat 63,7 km Radius und dichte Luft aus Xenon. Kopernikus ist die alte Welt: Grünhafen hat 6,35 km Radius, die Nachbarplaneten sind 59 bis 259 km entfernt. Das Schiff bleibt gleich. Ein Wechsel baut die Welt neu auf, du startest wieder am Landeplatz.'),
-      }),
       choice(tr('Grafik'), s.graphics, [['high', tr('Hoch')], ['medium', tr('Mittel')], ['low', tr('Niedrig')]], (v) => (s.graphics = v)),
       el('p', {
         className: 'note',
@@ -337,10 +332,15 @@ export class Menu {
         className: 'note',
         textContent: tr('Glanzlichter auf Metall und Wasser, das Strahlen der Sonne und das Leuchten des Kometenschweifs. Aus: alles wirkt matt, und das Glühen am Bildschirm entfällt (spart Arbeit auf schwachen Geräten).'),
       }),
+      check(tr('Flughilfe'), s.flightAid, (v) => (s.flightAid = v)),
+      el('p', {
+        className: 'note',
+        textContent: tr('An: Die Tasten geben Drehraten vor, und losgelassen hält der Falke seine Richtung. Aus: Die Tasten stellen nur die Klappen, die Luft macht den Rest; bei zu starkem Ziehen reißt die Strömung ab. Gilt im Flug; Schweben, Ganzkontrolle und das automatische Ausrichten helfen weiter. In der Flugschule ist die Flughilfe immer an.'),
+      }),
       check(tr('Begrenzter Treibstoff'), s.limitedFuel, (v) => (s.limitedFuel = v)),
       el('p', {
         className: 'note',
-        textContent: tr('Der Tank des Falken reicht für etwa 1 900 m/s mit der Rakete. In der Luft atmen die Triebwerke und sind etwa zehnmal sparsamer, aber nur so stark, wie die Luft trägt. Aufgetankt wird gelandet auf einer Landestation mit Tank: daheim und auf einigen anderen Planeten. Leer: Notruf.'),
+        textContent: tr('Der Tank des Falken reicht für etwa 3 000 m/s mit der Rakete. In der Luft atmen die Triebwerke und sind etwa zehnmal sparsamer, aber nur so stark, wie die Luft trägt. Aufgetankt wird gelandet auf einer Landestation mit Tank: daheim und auf einigen anderen Planeten. Leer: Notruf.'),
       }),
       check(tr('Vermisste kehren zurück'), s.missingReturn, (v) => (s.missingReturn = v)),
       el('p', {

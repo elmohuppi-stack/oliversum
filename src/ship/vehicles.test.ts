@@ -3,17 +3,16 @@
 import { Vector3 } from 'three';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { groundRadius } from '../physics/ground';
-import { windAt } from '../physics/wind';
-import { gruenhafen } from '../systems/standard';
+import { standardSystem } from '../systems/standard';
 import type { PlanetDef } from '../world/types';
 import { noControls, spawnAt, spawnOnPad, step, type Controls, type ShipEvent, type ShipState } from './flight';
 import { AUTO, BALLON, FLIEGER, type ShipSpec } from './spec';
-import { toBody } from '../physics/spin';
+import { surfaceVel, toBody } from '../physics/spin';
 
 const DT = 1 / 120;
 let P: PlanetDef;
 beforeAll(() => {
-  P = gruenhafen();
+  P = standardSystem('welt2').bodies[0].def; // the only world the game plays
 });
 
 function run(s: ShipState, spec: ShipSpec, seconds: number, setup: (c: Controls, t: number) => void, t0 = 0): ShipEvent[] {
@@ -104,7 +103,7 @@ describe('early plane', () => {
     });
     expect(ev.some((e) => e.type === 'destroyed')).toBe(false);
     expect(top).toBeGreaterThan(20);
-    expect(s.vel.length()).toBeGreaterThan(15);
+    expect(surfaceVel(P, s.pos, s.vel).length()).toBeGreaterThan(12);
     expect(s.vel.length()).toBeLessThan(45);
   });
 });
@@ -121,8 +120,8 @@ describe('balloon', () => {
     const h2 = height(s);
     expect(Math.abs(h2 - h1)).toBeLessThan(25);
     // sideways it moves with the air: its speed through the air is small
-    const wind = windAt(P, s.pos, 70);
-    const air = s.vel.clone().sub(wind);
+    // the planet turns: over the ground, minus the wind the ship felt
+    const air = surfaceVel(P, s.pos, s.vel).sub(s.vel.clone().sub(s.airVel));
     const up = s.pos.clone().normalize();
     air.addScaledVector(up, -air.dot(up));
     expect(air.length()).toBeLessThan(1.5);

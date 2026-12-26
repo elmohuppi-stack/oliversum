@@ -1,6 +1,6 @@
 # Erkundung und Wissenschaft – Konzept (Entwurf)
 
-Stand: 11. Dezember 2026, auf die neue Welt gebracht (Konzept vom 7. und 8. Dezember 2026). Gebaut sind das Heft und die erste Frage (0.6.91–0.6.93); was daran zu ändern ist, steht in der Roadmap. Das ist der Plan für **Scheibe 5 der [Roadmap](../ROADMAP.md)**, den Erkundungs-Test mit dem Falken; er kommt nach Grünhafen im neuen Maßstab und der neuen Luft. Die Welt beschreibt [weltenbau.md](../weltenbau.md), ihre Zahlen stehen in [weltkarte.md](../weltkarte.md); dieses Papier nennt Zahlen nur mit ihrem Knoten (L2, L3 …). Was vor dem Bauen noch zu klären ist, steht am Ende unter [Vor Schritt 3 zu klären](#klaeren).
+Stand: 11. Dezember 2026, auf die neue Welt gebracht (Konzept vom 7. und 8. Dezember 2026). Gebaut sind das Heft und die erste Frage (0.6.91–0.6.93); was daran zu ändern ist, steht in der Roadmap. Das ist der Plan für **Scheibe 5 der [Roadmap](../ROADMAP.md)**, den Erkundungs-Test mit dem Falken; er kommt nach Grünhafen im neuen Maßstab und der neuen Luft. Die Welt beschreibt [weltenbau.md](../weltenbau.md), ihre Zahlen stehen in [weltkarte.md](../archiv/weltkarte.md); dieses Papier nennt Zahlen nur mit ihrem Knoten (L2, L3 …). Was vor dem Bauen noch zu klären ist, steht am Ende unter [Vor Schritt 3 zu klären](#klaeren).
 
 ## Entschieden
 
@@ -183,10 +183,10 @@ Die Reihenfolge der ganzen Arbeit steht in der [Roadmap](../ROADMAP.md). Für di
 
 Werte der alten Welt sind hier bewusst weggelassen; diese Punkte brauchen eine Zahl oder eine Entscheidung, bevor die erste Kette gebaut wird.
 
-1. **Trägt „die Berge kühlen die Luft“ als erste Messung in Xenonluft?** Der Abfall ist steil (L2, L3), aber die Troposphäre ist nur ~2–2,5 km dick (L2). Wie hoch die Berge auf Grünhafen bei 63,5 km werden, ist offen; reichen Gipfel an die Tropopause, hört die Kälte oben auf, und die Kette muss das zeigen oder vermeiden.
+1. **Trägt „die Berge kühlen die Luft“ als erste Messung in Xenonluft?** Der Abfall ist steil (L2, L3), aber die Troposphäre ist nur ~2–2,5 km dick (L2). Wie hoch die Berge auf Grünhafen bei 63,7 km werden, ist offen; reichen Gipfel an die Tropopause, hört die Kälte oben auf, und die Kette muss das zeigen oder vermeiden.
 2. **Trocken oder feucht:** L2 nennt beide Abfälle (61–65 und 35–40 K/km). Welcher am Hang gilt, hängt am Wasser in der Luft, und Regen ist für Xenon nicht gerechnet (L7). Davon hängt die Zahl der Vorhersage ab.
 3. **Was oben kalt wird:** Die Schneegrenze ist für 305–320 K neu zu rechnen (L3); Hochland über ~0,1–1,8 km kann zur Senke für Xenon-Hydrat werden ([Weltenbau 6](../weltenbau.md#gruenhafen), L8). Erst dann steht, welche Anwendung die Kette hat.
 4. **Wie warm es unten ist:** Mittel 305–320 K, Unterschiede zwischen Pol und Äquator und zwischen Tag und Nacht 2–5 K (L5, L6). Die Vorhersage braucht einen festen Wert am Meer.
-5. **Gelände und Meer bei 63,5 km:** Gipfelhöhen, Inseln und Küsten kommen mit dem Code-Umbau (Frage 68); der Berg der ersten Kette ist danach auszuwählen.
+5. **Gelände und Meer bei 63,7 km:** Gipfelhöhen, Inseln und Küsten kommen mit dem Code-Umbau (Frage 68); der Berg der ersten Kette ist danach auszuwählen.
 6. **Magnetfelder:** Ob Grünhafen eines hat, ist offen (P6, ein Dynamo in 63 km gilt als unplausibel). Das Pol-Beispiel und das Fachgebiet „Strahlung und Felder“ brauchen dann andere Körper; welche es gibt, entscheidet das System (F7, Frage 64).
 7. **Die Kandidaten aus [Weltenbau 9](../weltenbau.md#anfang)** (schweres Gas, junger Sauerstoff, zu leichter Stern, früher mehr Wasser, Mondschutt im Gestein): Welche taugen für eine Kette mit dem Falken, und wo ist ihr Ort?

@@ -1,6 +1,6 @@
-// Which system the game plays: the standard system at the chosen planet size, or a system of one's own
-// (from the developer panel), kept in localStorage. Changing it reloads the page.
-import { cloneSystem, type SystemData } from './data';
+// Which system the game plays: the standard system (Newton), or a system of one's own (from the developer
+// panel, or an old saved game in another size), kept in localStorage. Changing it reloads the page.
+import { type SystemData } from './data';
 import { ARCHETYPES } from './archetypes';
 import { SIZE_SCALE, STANDARD, standardData, type PlanetSize } from './standard';
 import { worldKey } from '../world/epoch';
@@ -54,9 +54,9 @@ export function saveOwnSystem(d: SystemData | null, storage: Pick<Storage, 'setI
 }
 
 /** the system the game plays now */
-export function activeSystem(size: PlanetSize): { data: SystemData; own: boolean } {
+export function activeSystem(): { data: SystemData; own: boolean } {
   const own = loadOwnSystem();
-  return own ? { data: own, own: true } : { data: standardData(size), own: false };
+  return own ? { data: own, own: true } : { data: standardData('welt2'), own: false };
 }
 
 /** the panel's locks, kept with the own system */
@@ -96,11 +96,8 @@ function standardAt(scale: number): SystemData | null {
   return size ? standardData(size) : null;
 }
 
-/** d is exactly the standard system (at one of the sizes): nothing of one's own in it */
-export const isStandard = (d: SystemData): boolean => {
-  const std = standardAt(d.scale);
-  return !!std && sameSystem(d, std);
-};
+/** d is exactly the standard system the game plays: nothing of one's own in it */
+export const isStandard = (d: SystemData): boolean => sameSystem(d, standardData('welt2'));
 
 /**
  * An own system that is an unchanged copy of an older standard system (same star, every body as in
@@ -115,11 +112,4 @@ export function olderStandard(d: SystemData): { missing: string[] } | null {
   }
   const missing = std.bodies.filter((s) => !d.bodies.some((b) => b.id === s.id)).map((s) => s.name);
   return missing.length ? { missing } : null;
-}
-
-/** the scale of a planet size, for the menu's size setting applied to an own system */
-export function withSize(d: SystemData, size: PlanetSize): SystemData {
-  const c = cloneSystem(d);
-  c.scale = SIZE_SCALE[size];
-  return c;
 }

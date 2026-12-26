@@ -1,12 +1,11 @@
 // Leistungsmessung: baut das Spiel, startet es im Chrome (mit Fenster, ohne 60-Hz-Bremse) und misst bei
-// Kopernikus den Start, einen Abstieg und einen Tiefflug über Grünhafen. Abstieg und Tiefflug laufen je
+// Newton den Start, einen Abstieg und einen Tiefflug über Grünhafen. Abstieg und Tiefflug laufen je
 // dreimal (jeweils nach einem frischen Laden der Seite); gespeichert wird der **Median** jeder Zahl, dazu
 // alle Läufe unter `laeufe`. Einzelläufe streuen stark (derselbe Code gab im Abstieg p95 37 bis 104 ms).
-// Das Ergebnis kommt nach messungen/<version>.json und wird mit der letzten früheren Messung verglichen.
+// Das Ergebnis kommt nach messungen/<version>-welt2.json (bis 0.6.106: ohne Zusatz = Kopernikus) und wird mit der letzten früheren Messung verglichen.
 // Bei jeder Version laufen lassen: ein Rückschritt fällt dann sofort auf.
 //
-//   npm run messung                 (oder: node scripts/messung.mjs [--size kopernikus] [--query "&terrain=main"] [--touch] [--laeufe 3])
-//   npm run messung -- --size welt2 (Grünhafen mit R 63,71 km; Datei <version>-welt2.json; der Tiefflug fliegt auf jeder Größe 250 m/s)
+//   npm run messung                 (oder: node scripts/messung.mjs [--query "&terrain=main"] [--touch] [--laeufe 3])
 //
 // Ohne installiertes Chrome: CHROME=/usr/bin/brave-browser npm run messung (Pfad zu einem Chromium-Browser).
 //
@@ -30,7 +29,7 @@ const arg = (name, def) => {
   const i = process.argv.indexOf(name);
   return i >= 0 ? process.argv[i + 1] : def;
 };
-const size = arg('--size', 'kopernikus'), extra = arg('--query', ''), touch = process.argv.includes('--touch');
+const size = 'welt2', extra = arg('--query', ''), touch = process.argv.includes('--touch');
 const runs = Math.max(1, Number(arg('--laeufe', '3')) || 3);
 const version = JSON.parse(readFileSync('package.json', 'utf8')).version;
 const file = `${version}${size !== 'kopernikus' ? `-${size}` : ''}${touch ? '-touch' : ''}`;

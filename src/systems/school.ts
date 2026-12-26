@@ -182,7 +182,7 @@ export const LESSONS: Lesson[] = [
       },
       {
         text: 'Flieg geradeaus: Halte die Nase knapp über dem Horizont.',
-        why: 'Zeigt sie genau auf den Horizont, sinkst du langsam. Kurz antippen ist besser als halten. Der gelbe Winkel in der Kugel unten rechts ist die Nase, die weiße Linie der Horizont.',
+        why: 'Lässt du die Tasten los, hält das Schiff seine Richtung. Kurz antippen ist besser als halten. Der gelbe Winkel in der Kugel unten rechts ist die Nase, die weiße Linie der Horizont.',
         keys: [['fPitchUp', 'Nase hoch'], ['fPitchDown', 'Nase runter']], show: ['navball'],
         done: (v) => v.mode === 'flight' && v.pitch > -2 && v.pitch < 9, hold: 3,
       },
@@ -267,7 +267,7 @@ export const LESSONS: Lesson[] = [
       },
       {
         text: 'Flieg auf die Raute zu, bis die Basis näher als 2 km ist. Dann schalte auf Schweben.',
-        why: 'Ein schnelles Schiff braucht über einen Kilometer zum Anhalten. Wer erst über dem Platz bremst, fliegt vorbei. Macht nichts: umkehren und noch einmal.',
+        why: 'Ein schnelles Schiff braucht viele hundert Meter zum Anhalten. Wer erst über dem Platz bremst, fliegt vorbei. Macht nichts: umkehren und noch einmal.',
         keys: [['fRollLeft', 'schräg links'], ['fRollRight', 'schräg rechts'], ['fYawLeft', 'Nase links'], ['fYawRight', 'Nase rechts'], ['fPitchUp', 'Nase hoch'], ['fPitchDown', 'Nase runter'], ['toggleFlight', 'Schweben ⇄ Flug']],
         done: (v) => v.mode === 'hover' && v.padDist < 2500 && v.speed < 45,
       },

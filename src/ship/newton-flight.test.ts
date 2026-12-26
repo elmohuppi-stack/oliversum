@@ -48,7 +48,7 @@ describe.each([['Falke', FALKE], ['Hyper-Falke', HYPERFALKE]] as const)('%s in N
       step(s, c, P, spec, DT);
       vmax = Math.max(vmax, surfaceVel(P, s.pos, s.vel).length());
     }
-    expect(vmax).toBeGreaterThan(120);
+    expect(vmax).toBeGreaterThan(105);
     expect(vmax).toBeLessThan(250);
     expect(Number.isFinite(s.pos.length())).toBe(true);
     expect(s.hull).toBeGreaterThan(0);

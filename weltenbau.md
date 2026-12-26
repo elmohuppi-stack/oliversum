@@ -1,8 +1,8 @@
 # Sternentdeckung – Weltenbau
 
-Neu geschrieben am 11. Dezember 2026, nach den Spielentscheidungen und den Prüfungen 5.19 bis 5.21. Hier steht die **Erzählung** der Welt: was in diesem Universum gilt, warum, und was daraus folgt. Die **tragenden Zahlen** mit Prüfstand stehen nur in der [Weltkarte](weltkarte.md); dieser Text nennt sie höchstens zur Orientierung und verweist auf den Knoten (F2, L1 …). Das Spiel beschreibt [plan.md](plan.md).
+Neu geschrieben am 11. Dezember 2026, nach den Spielentscheidungen und den Prüfungen 5.19 bis 5.21. Hier steht die **Erzählung** der Welt: was in diesem Universum gilt, warum, und was daraus folgt. Die **tragenden Zahlen** mit Prüfstand stehen nur in der [Weltkarte](archiv/weltkarte.md); dieser Text nennt sie höchstens zur Orientierung und verweist auf den Knoten (F2, L1 …). Das Spiel beschreibt [plan.md](plan.md).
 
-**Was nicht mehr hier steht:** die Welt mit G = 1000× (R 6,35 km, Glutkörper als Sonne, 1 bar Radon, 20-Minuten-Tag, Kiesel bei 28 km) und alle Kapitel 13.1–13.37 alter Fassung. Sie liegen vollständig in [weltenbau-archiv-2.md](weltenbau-archiv-2.md); der ältere Anhang und die Fluorkohlenstoff-Luft in [weltenbau-archiv.md](weltenbau-archiv.md). **Keine Klammervermerke mehr:** Was überholt ist, wandert ins Archiv; was gilt, steht hier neu formuliert.
+**Was nicht mehr hier steht:** die Welt mit G = 1000× (R 6,35 km, Glutkörper als Sonne, 1 bar Radon, 20-Minuten-Tag, Kiesel bei 28 km) und alle Kapitel 13.1–13.37 alter Fassung. Sie liegen vollständig in [weltenbau-archiv-2.md](archiv/weltenbau-archiv-2.md); der ältere Anhang und die Fluorkohlenstoff-Luft in [weltenbau-archiv.md](archiv/weltenbau-archiv.md). **Keine Klammervermerke mehr:** Was überholt ist, wandert ins Archiv; was gilt, steht hier neu formuliert.
 
 ## Inhalt
 
@@ -28,7 +28,7 @@ Neu geschrieben am 11. Dezember 2026, nach den Spielentscheidungen und den Prüf
 2. **Spielentscheidungen vor Physik** (11. Dezember 2026). Größe, Tageslänge, Kosten der Raumfahrt und Feuer sind Fragen an das Spiel. Sie werden zuerst entschieden; die Physik rechnet darauf, statt sie still festzulegen.
 3. **Eine Zahl, ein Ort.** Tragende Werte stehen im Weltblatt (`src/world/sheet2.ts`, Tests `sheet2.test.ts`); die Weltkarte nennt Stand, Abhängigkeit und Quelle. Hier wird verwiesen, nicht wiederholt.
 4. **Gerechnet wird, was der Spieler sieht oder misst** (seit 19. Dezember 2026, [ROADMAP, Regeln](ROADMAP.md#regeln); ersetzt die Regel der Enge): und nur, wenn das Ergebnis eine solche Zahl um mehr als ~10 % verschiebt. Was die Physik nicht festlegt, wird gesetzt oder ein Rätsel im Spiel ([Rätselbank](ROADMAP.md#raetselbank)).
-5. **Prüfstandard.** Stufe A (Quelle, Skript, Weltblatt-Test) brauchen nur die Zahlen, die der Spieler misst ([ROADMAP 6](ROADMAP.md#messbar)); alles andere darf auf Stufe B oder C stehen ([Weltkarte 1.2](weltkarte.md)). Blinde Zweitprüfung nur bei echtem Widerspruch.
+5. **Prüfstandard.** Stufe A (Quelle, Skript, Weltblatt-Test) brauchen nur die Zahlen, die der Spieler misst ([ROADMAP 6](ROADMAP.md#messbar)); alles andere darf auf Stufe B oder C stehen ([Weltkarte 1.2](archiv/weltkarte.md)). Blinde Zweitprüfung nur bei echtem Widerspruch.
 6. **Dehnungen statt Flicken** (11. Dezember 2026). Wo die echte Physik das Spiel nicht trägt, darf sie gedehnt werden – aber **benannt, an genau einer Stelle, mit ihren Folgen**, und in [Abschnitt 2](#dehnungen) gelistet. Eine Dehnung, die man der Welt ansieht, heißt **Anomalie**. Eine Kette von Hilfsannahmen, die eine enge Stelle verdeckt, ist schlechter als eine ehrliche Dehnung. Dehnungen bleiben selten.
 7. **Keine Menschen.** Das Universum kennt nur seine eigenen Wesen. Anforderungen kommen aus ihrer Biologie, nicht aus unserer.
 
@@ -54,7 +54,7 @@ Neu geschrieben am 11. Dezember 2026, nach den Spielentscheidungen und den Prüf
 <a id="dehnungen"></a>
 ## 2. Anomalien und Setzungen
 
-Alle Setzungen, auf denen die Luft und das System stehen, an einer Stelle (Weltenbau-Regel 6; vervollständigt am 19. Dezember 2026 nach dem [Entscheidungsblatt Phase 0](pruefung/r3/phase-0-entscheidungen/README.md)). Die Zahlen stehen in der Weltkarte unter dem genannten Knoten. Die Kette ist lang: **zwei Anomalien** (Leuchtkörper, natives Xenon) und **neun Setzungen** tragen die 10-bar-Xenonluft und das System.
+Alle Setzungen, auf denen die Luft und das System stehen, an einer Stelle (Weltenbau-Regel 6; vervollständigt am 19. Dezember 2026 nach dem [Entscheidungsblatt Phase 0](archiv/pruefung/r3/phase-0-entscheidungen/README.md)). Die Zahlen stehen in der Weltkarte unter dem genannten Knoten. Die Kette ist lang: **zwei Anomalien** (Leuchtkörper, natives Xenon) und **neun Setzungen** tragen die 10-bar-Xenonluft und das System.
 
 | Was | Art | Warum | Kostet |
 |---|---|---|---|
@@ -75,7 +75,7 @@ Alle Setzungen, auf denen die Luft und das System stehen, an einer Stelle (Welte
 <a id="licht"></a>
 ## 3. Das Universum
 
-- **Schwerkraft:** G ist 100-mal so stark wie in der Wirklichkeit. Planeten mit Erdschwere sind klein (Grünhafen 63,5 km), Sterne viel kleiner und leichter als die Sonne. Alle Massenskalen wandern mit G^−³ᐟ²: Das Wasserstoffbrennen beginnt schon bei ~25–35 Erdmassen.
+- **Schwerkraft:** G ist 100-mal so stark wie in der Wirklichkeit. Planeten mit Erdschwere sind klein (Grünhafen 63,7 km), Sterne viel kleiner und leichter als die Sonne. Alle Massenskalen wandern mit G^−³ᐟ²: Das Wasserstoffbrennen beginnt schon bei ~25–35 Erdmassen.
 - **Licht:** c ist das echte (entschieden 10. Dezember 2026, Frage 55). Atome und Chemie sind die gewohnten; im System spürt man c nicht.
 - **Schwere Elemente:** Als Arbeitsannahme sind Platinmetalle und Uran/Thorium stark angereichert, je Element gesetzt (U3, [Abschnitt 2](#dehnungen)); Platin, Gold und seltene Erden sind viel häufiger. Das viele Xenon kommt nicht daher, sondern ist eine eigene Anomalie (F10).
 - **Die Leiter der Körper:** Fusionssterne beginnen bei G = 100× bei ~25–35 Erdmassen. Der eigene Leuchtkörper liegt weit darunter – er ist keine Sorte Stern, sondern eine Ausnahme. Was die Nachbarsterne sind, ist offen (U1).
@@ -112,12 +112,12 @@ Alle Setzungen, auf denen die Luft und das System stehen, an einer Stelle (Welte
 
 **Reisen** (G0, G1): Ins All geht es **mit dem Ballon**. Die erste haltbare Bahn liegt bei ~80–100 km Höhe, weil die Schwere nach oben stark fällt und die Luft weit hinausreicht. Vom Boden kostet sie eine kleine Rakete ~2,5–3,3 km/s, aus 8 km Höhe ~1,1–1,2 km/s; ein Wasserstoffballon von 17–19 m Durchmesser hebt 2 t dorthin und brennt in der sauerstoffarmen Luft nicht. Ab der Bahn kosten die Monde 0,24–0,27 km/s und die Landung (Weltkarte Nachtrag 7 E), die heiße Schwester ~0,6, die kalte ~0,85, der Gürtel ~2,2, die Riesen samt einem Mond 2,3–3,5 km/s (5.26); Glutstein (~3,5, mit Vorbeiflug an der heißen Schwester 2,8–3,2) ist ein Ziel der späten Stufe. Wer ohne Ballon vom Boden startet (2,2–3,3), hat vom Rahmen von 3–4 km/s kaum mehr als die Monde übrig – das ist möglich und eine Meisterleistung des Baus, aber nicht der Weg des Anfangs. **Alle diese Zahlen gelten für den Hinweg.** Mit Rückweg kosten die kalte Schwester ~3,6 km/s (mit einem Ballon für den Start dort) oder ~5,4 (ohne), der Gürtel ~4,4, ein Riese samt Mond ~4–6,5, Glutstein ~6–7 – **der Rahmen gilt für den Hinweg** (entschieden 19. Dezember 2026, Frage 87). Der Rückweg ist eine eigene Bauaufgabe: Der Ballon wird zum Modul für den Rückweg von Körpern mit Xenonluft, Stufen und Tanks bleiben am Ziel, später tankt man vor Ort. Glutstein ist ohne Tanken eine Reise ohne Rückkehr. Heim geht es billig, aber nicht umsonst: Der Eintritt in Grünhafens Luft verlangt einen engen Korridor und einen Hitzeschild – der Stoß in Xenon wird schon bei 2 km/s 7 000–12 000 K heiß und leuchtet. Ein Flug zu den Schwestern dauert 10–22 Tage, zum ersten Riesen ~56, zum zweiten ~130 Tage (Probeeinstellung 4,4 und 8,5 a₀), Startfenster zu den Schwestern alle ~5–6 Wochen, zu den Riesen alle ~4 – darum der Zeitraffer ([Zeit](#zeit)).
 
-Die alten Körper (Glutstein, Dünenkamm, Frostkern, Salzlauf, Ringfels, Kiesel) waren für G = 1000× gebaut; ihre Ideen sind in die Liste eingegangen. Die alten Zahlen stehen in [Archiv 2, 13.17–13.24](weltenbau-archiv-2.md#stand).
+Die alten Körper (Glutstein, Dünenkamm, Frostkern, Salzlauf, Ringfels, Kiesel) waren für G = 1000× gebaut; ihre Ideen sind in die Liste eingegangen. Die alten Zahlen stehen in [Archiv 2, 13.17–13.24](archiv/weltenbau-archiv-2.md#stand).
 
 <a id="gruenhafen"></a>
 ## 6. Grünhafen
 
-**Bau.** Bei 63,5 km und Erdschwere hat Grünhafen die Dichte der Erde, aber im Zentrum nur 1,7 GPa Druck – fast nichts wird zusammengedrückt. Darum steckt viel Metall darin: ein **Merkur-artiger Kern** aus Eisen-Nickel mit 10–30 % Platinmetallen (61–68 % der Masse), darüber nur **15–20 km Gestein** (P0). Das Gestein ist reich an Uran und Thorium (25–45 ppm U, Th/U ≈ 4).
+**Bau.** Bei 63,7 km und Erdschwere hat Grünhafen die Dichte der Erde, aber im Zentrum nur 1,7 GPa Druck – fast nichts wird zusammengedrückt. Darum steckt viel Metall darin: ein **Merkur-artiger Kern** aus Eisen-Nickel mit 10–30 % Platinmetallen (61–68 % der Masse), darüber nur **15–20 km Gestein** (P0). Das Gestein ist reich an Uran und Thorium (25–45 ppm U, Th/U ≈ 4).
 
 **Wärme und Landschaft.** Der Wärmefluss liegt im Mittel bei 0,25–0,4 W/m² (P1), aber ungleich verteilt:
 - Eine **vulkanische Provinz im Meeresbecken** (15–30 % der Fläche, 0,7–1,3 W/m²) schmilzt nass auf: Begrabene Karbonate und Sedimente senken dort die Schmelztemperatur. Sie liefert CO₂ nach (P3).
@@ -182,12 +182,12 @@ Entschieden am 8. Dezember 2026, Grundsätze unverändert:
 - **Was sie wissen, vermuten und nicht wissen** wird für die neue Welt neu geschrieben. Kandidaten für Funde, die die Welt erschüttern: *Die Luft ist ein einziges schweres Gas* · *der Sauerstoff ist jung* · *der Stern ist zu leicht, um zu leuchten* · *Grünhafen hatte einmal viel mehr Wasser* (das Meer schwindet, weil der Sauerstoff entweicht) · *ein Mond ist gefallen und liegt als Staub und Schutt im Gestein* (Gestein aus der Zeit, als Kiesel oder ein Vorgänger entstand oder zerbrach).
 - **Der Hüpfer** (Kapsel mit Feuerwerk) bleibt zurückgestellt ([plan.md](plan.md)). Feuerwerk geht auch ohne Luft – es trägt seinen Oxidator selbst (Salpeter); dass Salpeter Stickstoff braucht, macht ihn auf Grünhafen kostbar.
 
-Die alte Fassung mit den Zahlen von Kopernikus steht in [Archiv 2, 13.9](weltenbau-archiv-2.md#anfang).
+Die alte Fassung mit den Zahlen von Kopernikus steht in [Archiv 2, 13.9](archiv/weltenbau-archiv-2.md#anfang).
 
 <a id="fragen-welt"></a>
 ## 10. Offene Fragen zur Welt
 
-Die Nummern laufen weiter; beantwortete und überholte Fragen 1–62 stehen in [Archiv 2, Abschnitt 12](weltenbau-archiv-2.md#fragen-welt). Die Fragen zum Spiel stehen in [plan.md](plan.md#fragen).
+Die Nummern laufen weiter; beantwortete und überholte Fragen 1–62 stehen in [Archiv 2, Abschnitt 12](archiv/weltenbau-archiv-2.md#fragen-welt). Die Fragen zum Spiel stehen in [plan.md](plan.md#fragen).
 
 | # | Frage | Stand | Karte |
 |---|---|---|---|
@@ -197,7 +197,7 @@ Die Nummern laufen weiter; beantwortete und überholte Fragen 1–62 stehen in [
 | 70 | Wie alt ist die dichte Luft, nachdem Xenon und Stern sie nicht mehr begrenzen? | **entschieden 19. Dezember 2026 (Spieler): mindestens 0,5 Mrd a, höchstens so alt wie der Planet** (vorher, 12. Dezember: so alt wie der Planet). Getragen von einem Vorrat an Oxidationskraft (Karbonat und Wasser, Redox-Bilanz, Material trockener als CI) und Lava ≲ 3 kg/s; die Sauerstoff-Geschichte (niedrig bis vor ~300 Mio a) ist erlaubt, nicht nötig. Ein Dauerstrom von außen trägt nicht (5.24). Funde: „früher mehr Wasser“, „Mondschutt im Gestein“, Kalk und Karst, Schwarzschiefer und Graphit. Offen: die Redox-Bilanz als Zahl (Frage 84), Wirkung des schwindenden Meeres auf den Tag (P2); ob Tiere mit Vogellungen erst seit ~100–300 Mio a leben, hängt daran, ob die Sauerstoff-Geschichte bleibt (B9) | A1 |
 | 66 | Reicht die Zeit (bis ~1 Mrd a seit der dichten Luft) für Aliens mit Kultur – und woher kommt Stickstoff? | offen, Rang 3 | B9 |
 | 67 | Welche Farbe haben die Pflanzen unter einem sonnenartigen Stern in 10 bar Xenon? | offen | B4 |
-| 68 | Wie viel Meer, wie tief, wie groß die Inseln bei 63,5 km? | **teils entschieden (11. Dezember 2026): flach**, damit es den 4–6-h-Tag hält: ~180–400 m im Mittel (Becken auf 30–70 % der Fläche) oder ~30–60 m (fast überall Meer). Das alte Spiel hatte 42 % Meer, 86 m tief | P2 |
+| 68 | Wie viel Meer, wie tief, wie groß die Inseln bei 63,7 km? | **teils entschieden (11. Dezember 2026): flach**, damit es den 4–6-h-Tag hält: ~180–400 m im Mittel (Becken auf 30–70 % der Fläche) oder ~30–60 m (fast überall Meer). Das alte Spiel hatte 42 % Meer, 86 m tief | P2 |
 | 69 | Wie kommt eine Kultur ohne Feuer zu Metall, Strom und Raketen? | offen | T1 |
 
 <a id="fahrplan"></a>

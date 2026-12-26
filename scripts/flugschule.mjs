@@ -54,7 +54,7 @@ try {
     const head = (to) => { const e = d180(to - v.hdg); if (Math.abs(e) > 3) w.push(v.mode === 'flight' ? (e > 0 ? 'd' : 'a') : e > 0 ? 'e' : 'q'); };
     // die Karte und die Umlaufbahn: eigene Schritte, sonst wie oben
     if (names[id] >= 5 && !t.startsWith('✓')) {
-      const kmOf = (x) => { const m = x.match(/([\d.]+)\s*(KM|M)\b/i); return m ? parseFloat(m[1]) * (m[2].toUpperCase() === 'KM' ? 1000 : 1) : NaN; };
+      const kmOf = (x) => { const m = x.match(/([-−]?[\d.]+)\s*(KM|M)\b/i); return m ? parseFloat(m[1].replace('−', '-')) * (m[2].toUpperCase() === 'KM' ? 1000 : 1) : NaN; };
       const secOf = (x) => { const m = x.match(/(\d+):(\d+)(?::(\d+))?/); return m ? (m[3] ? +m[1] * 3600 + +m[2] * 60 + +m[3] : +m[1] * 60 + +m[2]) : NaN; };
       if (v.paused) { await p.evaluate(() => document.activeElement?.blur()); await p.keyboard.press('Enter'); await p.waitForTimeout(400); continue; }
       if (/^Öffne die Karte/.test(t)) { if (!v.mapOpen) await p.keyboard.press('KeyM'); }
@@ -77,6 +77,8 @@ try {
         const left = parseFloat((v.guideT.match(/Noch ([\d.]+)/) ?? [])[1]);
         if (!warpOn) { warpOn = true; await p.keyboard.press('Period'); await p.waitForTimeout(250); await p.keyboard.press('Period'); }
         if (Number.isFinite(left) && left > 2) { await keys(['KeyY']); } else if (Number.isFinite(left)) { await keys([]); await p.keyboard.press('KeyN'); }
+        // the node is gone while the throttle is still on: the burn is done (the window below 2 m/s is short)
+        else if (v.thr > 0) { await keys([]); await p.keyboard.press('KeyN'); }
         await p.waitForTimeout(150);
       } else if (/^Sieh dir deine neue Bahn/.test(t)) { if (!v.mapOpen) await p.keyboard.press('KeyM'); }
       else if (/^Schalte auf Flug, gib vollen Schub/.test(t)) {
@@ -92,8 +94,8 @@ try {
       } else if (/^Warte bis etwa 20/.test(t)) {
         const sec = secOf(v.guideT);
         const peri = kmOf((v.apo.split('·')[1] ?? ''));
-        if (Number.isFinite(sec) && sec > 25 && peri < 25000 && !(v.thr > 0)) { await p.keyboard.press('Period'); }
-        else if (Number.isFinite(sec) && sec <= 25 && peri < 25000 && v.thr === 0) { await p.keyboard.press('Comma'); await keys([]); await p.keyboard.press('y'); }
+        // no time warp here: since the honest air the highest point is under a minute away
+        if (Number.isFinite(sec) && sec <= 25 && peri < 25000 && v.thr === 0) { await p.keyboard.press('Comma'); await keys([]); await p.keyboard.press('y'); }
         else if (v.thr > 0 && peri > 25000) await p.keyboard.press('n');
         await p.waitForTimeout(200);
       } else {
@@ -116,7 +118,7 @@ try {
       } else if (/^Schweb zum Platz/.test(t)) {
         if (v.alt > 85) w.push('Control');
         if (Math.abs(v.side) > 4 && v.dist > 12) w.push(v.side > 0 ? 'e' : 'q');
-        if (v.dist > 8 && Math.abs(v.side) < 25 && v.spd < Math.max(3, v.dist / 5)) w.push('w'); else if (v.dist < 8 || v.spd > v.dist / 4) w.push('f');
+        if (v.dist > 5 && Math.abs(v.side) < 40 && v.spd < Math.max(2, v.dist / 5)) w.push('w'); else if (v.dist < 5 || v.spd > v.dist / 4) w.push('f');
       } else if (/^Heb ab|^Steig/.test(t)) w.push('Shift');
       else if (/^Flieg in alle/.test(t)) w.push('w');
       else if (/^Brems/.test(t)) w.push('f');

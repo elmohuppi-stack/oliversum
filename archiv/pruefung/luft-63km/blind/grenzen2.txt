@@ -1,0 +1,23 @@
+pess uv0.3                   Q 0.00111 Verlust 6.62e-04 Tx 216 Tmax 220 rx/R 2.52 nx 3.2e+14 xXe 8.3e-01 xO 0.00 FO 4.2e+14 offen 0 it 901 dT 0.0 chgT 1.2e-10
+pess uv1                     Q 0.00477 Verlust 8.92e-03 Tx 241 Tmax 242 rx/R 2.65 nx 2.8e+14 xXe 9.2e-01 xO 0.01 FO 1.2e+15 offen 0 it 901 dT 0.0 chgT 1.9e-10
+pess uv10                    Q 0.0769 Verlust 1.98e-04 Tx 206 Tmax 220 rx/R 2.45 nx 3.8e+14 xXe 9.0e-01 xO 0.04 FO 3.9e+15 offen 0 it 901 dT 0.0 chgT 3.6e-10
+pess uv30                    Q 0.256 Verlust 1.89e-05 Tx 188 Tmax 220 rx/R 2.37 nx 4.3e+14 xXe 9.0e-01 xO 0.06 FO 4.4e+15 offen 0 it 901 dT 0.0 chgT 5.8e-11
+pess uv100                   Q 0.902 Verlust 1.65e-06 Tx 172 Tmax 220 rx/R 2.33 nx 4.9e+14 xXe 8.8e-01 xO 0.07 FO 4.5e+15 offen 0 it 901 dT 0.0 chgT 2.1e-10
+K=1 uv3                      Q 0.0236 Verlust 6.96e-06 Tx 184 Tmax 220 rx/R 2.33 nx 4.5e+14 xXe 8.6e-01 xO 0.04 FO 2.9e+15 offen 0 it 901 dT 0.0 chgT 1.7e-11
+K=1 uv10                     Q 0.081 Verlust 1.61e-06 Tx 174 Tmax 220 rx/R 2.29 nx 5.2e+14 xXe 9.1e-01 xO 0.05 FO 3.1e+15 offen 0 it 901 dT 0.0 chgT 7.0e-08
+K=1 uv30                     Q 0.241 Verlust 8.58e-02 Tx 232 Tmax 358 rx/R 3.22 nx 2.1e+14 xXe 9.8e-01 xO 0.02 FO 2.9e+15 offen 0 it 901 dT 0.2 chgT 1.6e-05
+K=1 uv100                    Q 0.744 Verlust 1.99e+00 Tx 167 Tmax 1182 rx/R 5.94 nx 8.3e+13 xXe 9.9e-01 xO 0.01 FO 2.3e+15 offen 0 it 990 dT 0.2 chgT 2.0e-05
+K=3 uv3                      Q 0.023 Verlust 9.73e-06 Tx 186 Tmax 220 rx/R 2.35 nx 4.1e+14 xXe 8.1e-01 xO 0.05 FO 3.1e+15 offen 0 it 901 dT 0.0 chgT 2.7e-10
+K=3 uv10                     Q 0.0796 Verlust 1.98e-06 Tx 176 Tmax 220 rx/R 2.29 nx 5.1e+14 xXe 8.9e-01 xO 0.05 FO 3.5e+15 offen 0 it 901 dT 0.0 chgT 5.8e-10
+K=3 uv30                     Q 0.241 Verlust 1.50e-05 Tx 183 Tmax 231 rx/R 2.41 nx 4.4e+14 xXe 9.3e-01 xO 0.04 FO 3.4e+15 offen 0 it 901 dT 0.0 chgT 8.5e-07
+K=3 uv100                    Q 0.777 Verlust 3.60e+00 Tx 235 Tmax 617 rx/R 4.61 nx 9.9e+13 xXe 9.8e-01 xO 0.01 FO 2.8e+15 offen 0 it 901 dT 0.3 chgT 1.9e-05
+K=30 uv3                     Q 0.0198 Verlust 9.92e-05 Tx 202 Tmax 220 rx/R 2.43 nx 3.6e+14 xXe 8.2e-01 xO 0.03 FO 2.8e+15 offen 0 it 901 dT 0.0 chgT 1.1e-10
+K=30 uv10                    Q 0.0719 Verlust 1.59e-05 Tx 189 Tmax 220 rx/R 2.37 nx 4.1e+14 xXe 8.4e-01 xO 0.05 FO 3.9e+15 offen 0 it 901 dT 0.0 chgT 5.5e-11
+K=30 uv30                    Q 0.224 Verlust 3.67e-06 Tx 179 Tmax 220 rx/R 2.32 nx 4.7e+14 xXe 8.8e-01 xO 0.06 FO 4.3e+15 offen 0 it 901 dT 0.0 chgT 3.5e-10
+K=30 uv100                   Q 0.759 Verlust 9.00e-07 Tx 169 Tmax 220 rx/R 2.31 nx 5.0e+14 xXe 8.8e-01 xO 0.07 FO 4.3e+15 offen 0 it 901 dT 0.0 chgT 4.5e-10
+UV pess                      Schwelle uv = 449 (10% Verlust)
+UV K=1                       Schwelle uv = 30.2 (10% Verlust)
+UV K=3                       Schwelle uv = 58.9 (10% Verlust)
+UV K=30                      Schwelle uv = 306 (10% Verlust)
+Welle pess n=5e17            Schwelle Fw = 6.85e-05 (10% Verlust)
+UV ohne CO2-Ausgang xco2 3%  Schwelle uv = 20.9 (10% Verlust)

@@ -9,8 +9,8 @@ const level = new Quaternion(); // nose +Z, wings level, up +Y
 const flow = (speed: number, alpha: number) => new Vector3(0, -Math.sin(alpha), Math.cos(alpha)).multiplyScalar(speed);
 
 describe('aerodynamics', () => {
-  it('carries the ship in level flight at about 100 m/s and a few degrees', () => {
-    const r = aero(A, flow(100, (5 * Math.PI) / 180), level, new Vector3(), 1, newAeroResult());
+  it('carries the ship in level flight at about 110 m/s (in air of the design density) and a few degrees', () => {
+    const r = aero(A, flow(112, (5 * Math.PI) / 180), level, new Vector3(), 1, newAeroResult());
     expect(r.force.y).toBeGreaterThan(8);
     expect(r.force.y).toBeLessThan(11);
     // much less drag than lift

@@ -1,6 +1,5 @@
 // Player settings, kept in localStorage.
 import { DEFAULT_BINDINGS, type Bindings } from './input/bindings';
-import type { PlanetSize } from './systems/standard';
 import { worldKey } from './world/epoch';
 import { CAMERA_MODES, type CameraMode } from './view/camera';
 import type { FootView } from './view/foot-camera';
@@ -32,8 +31,6 @@ export interface Settings {
   music: boolean;
   musicVolume: number;
   bindings: Bindings;
-  /** size of planets and orbits; changing it rebuilds the world */
-  planetSize: PlanetSize;
   /** navball shown (bottom right) */
   showNavball: boolean;
   /** key hints unfolded next to the navball */
@@ -44,6 +41,8 @@ export interface Settings {
   footView: FootView;
   /** the developer panel (system as data, generator) opens with its key */
   devPanel: boolean;
+  /** the flight aid holds turn rates and, with the stick let go, the flight path; off: the stick puts the flaps (3.3) */
+  flightAid: boolean;
   /** the tank can run dry; off: endless fuel */
   limitedFuel: boolean;
   /** the crew of a destroyed ship is missing and comes back to the base after a while; off: never */
@@ -72,12 +71,12 @@ export const defaultSettings = (): Settings => ({
   music: true,
   musicVolume: 0.35,
   bindings: { ...DEFAULT_BINDINGS },
-  planetSize: 'welt2',
   showNavball: true,
   showHints: false,
   cameraMode: 'chase',
   footView: 'third',
   devPanel: false,
+  flightAid: true,
   limitedFuel: true,
   missingReturn: true,
   autoRetry: false,
@@ -104,8 +103,8 @@ export function loadSettings(): Settings {
     // the old free camera is the normal camera now (7.12.2026); 'free' is no mode any more
     if ((s.cameraMode as string) === 'free') s.cameraMode = 'normal';
     if (!CAMERA_MODES.includes(s.cameraMode as CameraMode)) delete s.cameraMode;
-    // the size "Test" became "Kopernikus" (8.12.2026)
-    if ((s.planetSize as string) === 'test') s.planetSize = 'kopernikus';
+    // the planet size is no setting any more (26.12.2026)
+    delete (s as { planetSize?: unknown }).planetSize;
     return { ...d, ...s, bindings: { ...d.bindings, ...(s.bindings ?? {}) } };
   } catch {
     return d;

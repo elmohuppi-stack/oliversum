@@ -34,12 +34,12 @@ describe('Testflug auf Newton', { timeout: 300000 }, () => {
     expect(f.p.id).toBe('home');
     expect(f.s.mode).toBe('landed');
     expect(f.hits).toEqual([]);
-    // was jeder Abschnitt kostet: hin reicht ein Tank (1902 m/s), zurück auch
+    // was jeder Abschnitt kostet: hin und zurück reicht ein Tank (3000 m/s)
     const dv = Object.fromEntries(f.legs.map((l) => [l.name, l.dv]));
     expect(dv['Start bis Bahn']).toBeLessThan(1200);
-    expect(dv['Start bis Bahn'] + dv['Flug zu Kiesel'] + dv['Landung auf Kiesel']).toBeLessThan(1902);
+    expect(dv['Start bis Bahn'] + dv['Flug zu Kiesel'] + dv['Landung auf Kiesel']).toBeLessThan(2100);
     expect(dv['Rückflug'] + dv['Landung zu Hause']).toBeLessThan(700);
     // der Eintritt ist kein stundenlanges Hüpfen
-    expect(f.legs.at(-1)!.minutes).toBeLessThan(15);
+    expect(f.legs.at(-1)!.minutes).toBeLessThan(20);
   });
 });

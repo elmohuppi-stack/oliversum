@@ -1,0 +1,8 @@
+CO2 0.03 uv15                Q 0.134 Verlust 1.10e-06 Tx 156 Tmax 220 rx/R 3.97 nx 4.2e+13 xXe 6.2e-04 xO 0.33 FO 7.2e+15 offen 0 it 2499 dT 0.0 chgT 8.4e-04
+CO2 0.03 uv18                Q 0.162 Verlust 1.81e-07 Tx 144 Tmax 220 rx/R 4.53 nx 3.3e+13 xXe 5.2e-05 xO 0.37 FO 7.3e+15 offen 0 it 901 dT 0.0 chgT 3.1e-10
+CO2 0.03 uv21                Q 0.19 Verlust 1.55e-09 Tx 118 Tmax 220 rx/R 5.46 nx 2.7e+13 xXe 4.9e-07 xO 0.41 FO 7.4e+15 offen 0 it 2499 dT 4.1 chgT 8.8e-02
+CO2 0.03 uv24                Q 0.218 Verlust 8.47e-11 Tx 98 Tmax 220 rx/R 11.31 nx 8.6e+12 xXe 5.6e-11 xO 0.51 FO 7.5e+15 offen 1 it 901 dT 0.0 chgT 2.2e-10
+CO2 0.03 uv27                Q 0.247 Verlust 2.00e-11 Tx 94 Tmax 220 rx/R 11.31 nx 1.1e+13 xXe 1.5e-11 xO 0.51 FO 7.5e+15 offen 1 it 901 dT 0.0 chgT 7.5e-10
+CO2 0.03 uv300               Q 2.83 Verlust 1.58e-01 Tx 210 Tmax 493 rx/R 3.76 nx 1.6e+14 xXe 9.2e-01 xO 0.03 FO 4.5e+15 offen 0 it 901 dT 0.1 chgT 1.1e-05
+CO2 0.03 uv1000              Q 8.7 Verlust 1.71e+01 Tx 114 Tmax 1620 rx/R 11.14 nx 3.4e+13 xXe 9.7e-01 xO 0.01 FO 3.5e+15 offen 0 it 966 dT 0.0 chgT 2.0e-05
+CO2 0.03 uv3000              Q 18.2 Verlust 3.12e+10 Tx 11599 Tmax 11599 rx/R 11.31 nx 2.4e+19 xXe 9.4e-01 xO 0.04 FO 2.7e+16 offen 1 it 1060 dT 20.2 chgT 2.0e-05

@@ -5,10 +5,10 @@ import { cloneSystem } from './data';
 import { standardData } from './standard';
 
 describe('copies of the standard system', () => {
-  it('the standard system itself, at any size, is not an own system', () => {
-    expect(isStandard(standardData('gross'))).toBe(true);
-    expect(isStandard(standardData('klein'))).toBe(true);
-    const changed = standardData('gross');
+  it('only the standard system the game plays (Newton) is not an own system; other sizes are', () => {
+    expect(isStandard(standardData('welt2'))).toBe(true);
+    expect(isStandard(standardData('gross'))).toBe(false);
+    const changed = standardData('welt2');
     changed.bodies[1].g = 7.5;
     expect(isStandard(changed)).toBe(false);
   });

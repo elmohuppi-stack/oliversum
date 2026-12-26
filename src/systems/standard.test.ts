@@ -7,7 +7,8 @@ import { groundNormal, groundRadius } from '../physics/ground';
 import { noControls, spawnOnPad, step, type ShipEvent } from '../ship/flight';
 import { FALKE } from '../ship/spec';
 import { angDist, randDir, rng } from '../world/noise';
-import { allPlanets, gruenhafen, positionAt, setTime, standardSystem, velocityAt, menuSizes } from './standard';
+import { allPlanets, gruenhafen, positionAt, setTime, standardSystem, velocityAt, presetData, SIZE_SCALE, type PlanetSize, buildSystem } from './standard';
+import { checkSystemData, isStandard } from './active';
 
 describe('planets', () => {
   const planets = allPlanets();
@@ -82,10 +83,16 @@ describe('runway', () => {
 });
 
 describe('sizes', () => {
-  it('the menu offers Newton and Kopernikus; a game in an old size also sees its own', () => {
-    expect(menuSizes('welt2')).toEqual(['welt2', 'kopernikus']);
-    expect(menuSizes('gross')).toEqual(['welt2', 'kopernikus', 'gross']);
+  it('die alten Größen sind Vorlagen: eigene Systeme, die sich bauen und wieder lesen lassen', () => {
+    expect(isStandard(presetData('welt2'))).toBe(true);
+    for (const size of Object.keys(SIZE_SCALE) as PlanetSize[]) {
+      if (size === 'welt2') continue;
+      const d = checkSystemData(JSON.parse(JSON.stringify(presetData(size))));
+      expect(isStandard(d), size).toBe(false);
+      expect(buildSystem(d).scale).toBe(SIZE_SCALE[size]);
+    }
   });
+
 
   it('scale radii, heights, orbits and spheres of influence, but keep surface gravity and the landing spot', () => {
     const big = standardSystem('gross'), small = standardSystem('klein'), mid = standardSystem('mittel');

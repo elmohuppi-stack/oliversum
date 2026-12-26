@@ -1,0 +1,17 @@
+M 5.964378323149535e+18 rho 5506.222523502266 v_esc 1117.8586404371529
+Flux bol 2192.1791028652447
+lambda_Xe(R,220K) 44.83301533933535 H220 1421.050971427801
+Band 1 145 W/m2 0.000499  Phot/m2/s 3.47e+14
+Band 145 175 W/m2 0.0123  Phot/m2/s 1.03e+16
+Band 175 200 W/m2 0.0734  Phot/m2/s 7.05e+16
+Band 1 200 W/m2 0.0862  Phot/m2/s 8.11e+16
+Xe Atome 2.4930710812212246e+40 10%% Verlust -> Fluss/m2/s 3097437757159.7036
+noetige Leistung W/m2 2.8127144064216306e-07
+Flutfluss S=100 rho=30: 0.0081 W/m2
+Flutfluss S=300 rho=30: 0.0729 W/m2
+Flutfluss S=600 rho=10: 0.875 W/m2
+N 0.05255141053711188 c 22.238985328911745 lambda_z 2658.951766223705
+saett. Fluss bei n=1e+18: 3.58e-07 W/m2
+saett. Fluss bei n=1e+19: 3.58e-06 W/m2
+saett. Fluss bei n=1e+20: 3.58e-05 W/m2
+K Lindzen 9.308066650353155

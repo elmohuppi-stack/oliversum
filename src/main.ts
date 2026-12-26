@@ -30,7 +30,7 @@ import { loadSettings, saveSettings, type Graphics } from './settings';
 import { Autopilot, type AutopilotPhase, type AutopilotView } from './ship/autopilot';
 import { CourseHold } from './ship/hold';
 import { buildFalke, buildHyperfalke, collisionOf, type ShipView } from './ship/falke-model';
-import { basisQuat, HULL_MAX, landedOn, noControls, spawnAt, spawnOnPad, step, tangent, type FlyMode, type Obstacle, type ShipEvent, type ShipState } from './ship/flight';
+import { basisQuat, HULL_MAX, landedOn, noControls, spawnAt, spawnOnPad, step, tangent, type FlyMode, type Obstacle, type ShipEvent, type ShipState, rattle } from './ship/flight';
 import { shipContacts, shipSolid } from './ship/contacts';
 import { deltaV, lightness } from './ship/fuel';
 import { orbitFromState, timeToApo } from './orbit/kepler';
@@ -45,11 +45,10 @@ import { chunkSource, setTerrainWorkers, type ChunkSource } from './world/terrai
 import { uploadFar, type FarUpload } from './world/cubeUpload';
 import { bakeBody, bakeFaces, cachedFaces, farKey, farMaps, pruneFaces, storeFaces, type FarMaps } from './world/bakePool';
 import { bakeRes } from './world/bake';
-import { activeSystem, isStandard, loadLocks, olderStandard, sameSystem, saveOwnSystem, withSize } from './systems/active';
+import { activeSystem, isStandard, loadLocks, olderStandard, sameSystem, saveOwnSystem } from './systems/active';
 import { applyNaming, bornNamed, loadNaming, markSeen, namable, saveNaming } from './systems/naming';
-import { buildSystem, setTime, standardData, standardSystem, type Body, type StarSystem } from './systems/standard';
+import { presetData, buildSystem, setTime, standardSystem, type Body, type StarSystem } from './systems/standard';
 import { DevPanel } from './ui/devpanel';
-import { airProbe } from './dev/airProbe';
 import { VERSION_LONG } from './version';
 import { fmtDist, Hud, MODE_NAME, type FootHud, type TargetInfo } from './ui/hud';
 import { fmtTime, MapView, type MapCraft } from './ui/map';
@@ -200,14 +199,14 @@ async function start() {
   // before anything is built: metals and water are matte from the start while the gloss is off
   setGloss(settings.gloss);
   // the standard system, or one's own from the developer panel; if that cannot be built, back to the standard
-  const active = activeSystem(settings.planetSize);
+  const active = activeSystem();
   let system: StarSystem;
   let ownFailed = false;
   try {
     system = buildSystem(active.data);
   } catch {
     saveOwnSystem(null);
-    system = standardSystem(settings.planetSize);
+    system = standardSystem('welt2');
     ownFailed = true;
   }
   const ownSystem = active.own && !ownFailed;
@@ -774,10 +773,6 @@ async function start() {
   const frameToast = (old: Body, next: Body) =>
     hud.toast(next === system.sun ? tf('{name} verlassen · jetzt zieht die Sonne', { name: old.def.name }) : tf('Im Einflussbereich von {name}', { name: next.def.name }));
 
-  // Roadmap 2.2: nur im Entwicklungsserver, mit ?luft=echt oder ?luft=heute
-  if (import.meta.env.DEV && params.has('luft'))
-    airProbe(system.bodies[0].def, params.get('luft'), () => ship.mode === 'landed', (text, warn) => hud.toast(text, warn));
-
   window.__oliversum = {
     ship: () => ship,
     astro: () => astro,
@@ -851,11 +846,6 @@ async function start() {
   };
 
   const applySettings = () => {
-    // a new planet size needs a new world; with an own system it sets that system's scale
-    if (settings.planetSize !== loadedSize) {
-      if (ownSystem) saveOwnSystem(withSize(system.data, settings.planetSize));
-      location.reload();
-    }
     input.stickRange = settings.stickRange;
     input.invertLook = { x: settings.invertLookX, y: settings.invertLookY };
     if (input.latchCode !== settings.bindings.latch) input.releaseLatch();
@@ -869,7 +859,6 @@ async function start() {
     applyNames();
     map.refresh();
   };
-  const loadedSize = settings.planetSize;
   /** the graphics level: sharpness (pixels per screen point), glow, shadows, the fine detail of the ground */
   let graphicsNow: Graphics | null = null;
   let glossNow: boolean | null = null;
@@ -947,7 +936,7 @@ async function start() {
     wreck || (cur && cur.s.hull === 0) || !started || school
       ? null
       : makeSave({
-          name, size: loadedSize, system: ownSystem ? system.data : undefined, t, body: curBody.def.id,
+          name, size: 'welt2', system: ownSystem ? system.data : undefined, t, body: curBody.def.id,
           where: me ? tf('{body} · {name} zu Fuß', { body: curBody.def.name, name: me.name }) : cur ? `${curBody.def.name} · ${MODE_NAME(ship.mode)}` : tr('Weltraumcenter'),
           ship: cur?.s ?? ship, noShip: !cur, target: target?.id ?? null, navTarget, lastFly,
           shipName: cur?.name, crew: cur?.crew ?? [], shipBody: (cur?.frame ?? curBody).def.id,
@@ -1012,10 +1001,9 @@ async function start() {
     school = null;
     schoolCard.hide();
     // a save from another world (another size or another system) is loaded after the reload that builds it
-    if (!sameSystem(g.system ?? standardData(g.size), system.data)) {
-      settings.planetSize = g.size;
-      saveSettings(settings);
-      saveOwnSystem(g.system && !isStandard(g.system) ? g.system : null);
+    const saved = g.system ?? presetData(g.size);
+    if (!sameSystem(saved, system.data)) {
+      saveOwnSystem(isStandard(saved) ? null : saved);
       try {
         sessionStorage.setItem(PENDING, JSON.stringify(g));
       } catch {
@@ -1333,7 +1321,7 @@ async function start() {
     recover(x);
     afterLoss(tr('Mission beendet'), `${names.join(', ')} ${names.length > 1 ? tr('sind') : tr('ist')} ${tr('zurück in der Basis')}${'a' in x ? '' : tf(' · {name} geborgen', { name: x.name })}`, names, site, kind);
   };
-  const CAUSE: Record<string, string> = { water: tr(' aufs Wasser'), lava: tr(' in die Lava') };
+  const CAUSE: Record<string, string> = { water: tr(' aufs Wasser'), lava: tr(' in die Lava'), load: tr(' durch Überlast') };
   const onEvent = (e: ShipEvent) => {
     switch (e.type) {
       case 'hit':
@@ -1342,7 +1330,7 @@ async function start() {
         sound.impact(Math.max(e.speed, 6));
         sound.beep('warn');
         hud.toast(
-          e.cause === 'sun' ? tf('Verbrannt an der Sonne · Hülle {h}/3', { h: e.hull })
+          e.cause === 'load' ? tf('Überlastet · Hülle {h}/3', { h: e.hull }) : e.cause === 'sun' ? tf('Verbrannt an der Sonne · Hülle {h}/3', { h: e.hull })
             : e.cause === 'lava' && e.speed < 1 ? tf('Die Lava verbrennt die Hülle · {h}/3', { h: e.hull })
             : tf('{what}, {v} m/s · Hülle {h}/3', { what: e.cause === 'water' ? tr('Hart aufs Wasser') : e.cause === 'lava' ? tr('Hart in die Lava') : tr('Zusammenstoß'), v: e.speed.toFixed(1), h: e.hull }),
           true,
@@ -2420,7 +2408,7 @@ async function start() {
           }
         }
         // without a pilot nothing steers: the ship lies or flies as it is
-        for (const e of step(ship, piloted() ? controls : idle, planet, curSpec(), DT, obstacles, { infiniteFuel: !settings.limitedFuel || school !== null, time })) onEvent(e);
+        for (const e of step(ship, piloted() ? controls : idle, planet, curSpec(), DT, obstacles, { infiniteFuel: !settings.limitedFuel || school !== null, assist: settings.flightAid || school !== null || !!hold || !piloted(), time })) onEvent(e);
         stepFleet(cur);
         stepWalkers();
         // filling up: landed on a pad with a tank (home or a landing station), a full tank in about 15 s
@@ -2530,7 +2518,7 @@ async function start() {
             rcs: curSpec().rcsAccel > 0 ? Math.abs(c.x) / curSpec().controlAccel.x + Math.abs(c.y) / curSpec().controlAccel.y + Math.abs(c.z) / curSpec().controlAccel.z + ship.rcs.length() / curSpec().rcsAccel : 0,
             airSpeed: airSpeedOf(planet, ship),
             air: airDensity(planet, seaAlt),
-            scrape: ship.scrape,
+            scrape: ship.scrape, shake: rattle(ship),
           }
         : { engine: 0, rcs: 0, airSpeed: 0, air: 0, scrape: 0 },
     );

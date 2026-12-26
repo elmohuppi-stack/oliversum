@@ -1,11 +1,11 @@
 # Oliversum – Weltenbau-Archiv 2: die Fassung bis 11. Dezember 2026
 
-**Nichts hier gilt als Tatsache.** Das ist der Weltenbau, wie er bis zum Umbau am 11. Dezember 2026 stand: zum größten Teil die Welt mit G = 1000× (R 6,35 km, Glutkörper als Sonne, 1 bar Radon, 20-Minuten-Tag), dazu die ersten Einträge zum Maßstab 1:100. Er bleibt zum Nachlesen, warum etwas entschieden wurde. Was heute gilt, steht in [weltenbau.md](weltenbau.md) (Erzählung) und [weltkarte.md](weltkarte.md) (tragende Werte). Das ältere Archiv (Anhang, Fluorkohlenstoff-Luft) ist [weltenbau-archiv.md](weltenbau-archiv.md). Interne Links dieser Datei zeigen auf ihre eigenen Abschnitte.
+**Nichts hier gilt als Tatsache.** Das ist der Weltenbau, wie er bis zum Umbau am 11. Dezember 2026 stand: zum größten Teil die Welt mit G = 1000× (R 6,35 km, Glutkörper als Sonne, 1 bar Radon, 20-Minuten-Tag), dazu die ersten Einträge zum Maßstab 1:100. Er bleibt zum Nachlesen, warum etwas entschieden wurde. Was heute gilt, steht in [weltenbau.md](../weltenbau.md) (Erzählung) und [weltkarte.md](weltkarte.md) (tragende Werte). Das ältere Archiv (Anhang, Fluorkohlenstoff-Luft) ist [weltenbau-archiv.md](weltenbau-archiv.md). Interne Links dieser Datei zeigen auf ihre eigenen Abschnitte.
 
 ---
 
 
-Ausgelagert aus [plan.md](plan.md) am 11. Dezember 2026 (Wunsch des Spielers). Hier stehen die Gesetze und Entscheidungen dieses Universums, die offenen Fragen zur Welt, der Weltenbau-Fahrplan und – vorläufig – der Anhang mit Widersprüchen. Die tragenden Werte, ihr Prüfstand und die Prüfprotokolle stehen in [weltkarte.md](weltkarte.md). Das Spiel selbst beschreibt [plan.md](plan.md).
+Ausgelagert aus [plan.md](plan-2026-12-26.md) am 11. Dezember 2026 (Wunsch des Spielers). Hier stehen die Gesetze und Entscheidungen dieses Universums, die offenen Fragen zur Welt, der Weltenbau-Fahrplan und – vorläufig – der Anhang mit Widersprüchen. Die tragenden Werte, ihr Prüfstand und die Prüfprotokolle stehen in [weltkarte.md](weltkarte.md). Das Spiel selbst beschreibt [plan.md](plan-2026-12-26.md).
 
 **Stand:** Der Inhalt ist unverändert verschoben. Viele Zahlen in 13 und 14 gelten noch für G = 1000× und sind seit Frage 62 (Maßstab 1:100, [13.0](weltenbau-archiv-2.md#neu-1-100)) überholt; sie werden Kapitel für Kapitel neu geschrieben, in der Reihenfolge der Rangliste der Weltkarte. Der Anhang wird gesichtet und aufgelöst.
 
@@ -27,7 +27,7 @@ Daraus folgt:
 1. **Weltenbau und innere Logik haben Vorrang**, bis sie stehen. Anderes (Erkundungs-Test, Module, kleine Wünsche) **pausiert** so lange.
 2. **Die Werte müssen beim Entwickeln abrufbar sein, nicht erst im Spiel.** Dafür gibt es das **Weltblatt**: alle Konstanten, Dichten, Skalenhöhen, Zeiten und Temperaturen an einer Stelle, und ein **Test** (`src/world/sheet.test.ts`), der sie ausrechnet, ausgibt und prüft. Jede Änderung, die die Welt verschiebt, fällt dort sofort auf – ohne dass man erst ein Instrument im Spiel bauen muss. Die Zahlen selbst stehen in [Abschnitt 3](plan-archiv.md#zahlen).
 3. **Anomalien: so wenige wie möglich, jede mit Erklärung.** Eine Anomalie ist erlaubt und interessant (rückwärts drehender Planet, Sonne ohne Fusion), aber sie muss **aus der Physik folgen** und irgendwann erklärt werden können. „Die alten Aliens waren es" ist wie „Gott war es": Wenn es zu oft kommt, läuft das Universum nicht mehr auf Physik, sondern auf einen aufgepfropften Willen. Aliens dürfen höchstens **nebenbei** eine Anomalie erzeugen – und sind selbst durch die Physik begrenzt.
-4. **Prüfregel:** Wer eine neue Anomalie vorschlägt, nennt gleich ihre Erklärung und was sie kostet. Wer keine Erklärung hat, schreibt sie als offene Frage in [Abschnitt 12](plan.md#fragen), nicht als Tatsache in den Weltenbau.
+4. **Prüfregel:** Wer eine neue Anomalie vorschlägt, nennt gleich ihre Erklärung und was sie kostet. Wer keine Erklärung hat, schreibt sie als offene Frage in [Abschnitt 12](plan-2026-12-26.md#fragen), nicht als Tatsache in den Weltenbau.
 5. **Regel der Enge (10. Dezember 2026, Wunsch des Spielers): wir können nicht alles simulieren – also denken wir dort nach, wo es *eng* ist und *weit reicht*.** Zwei Maße, je 1–5:
    - **Enge:** Wie wenige Erklärungen lässt die Physik zu? Ein harter Zahlenbefund (das System zerfällt in zehn Umläufen; 3 bar Luft braucht schwere Moleküle; der Tag ist 20 min) hat Enge 5. Eine Frage mit vielen gleich guten Antworten (wie Kiesel eingefangen wurde) hat Enge 1.
    - **Reichweite:** Wie viel anderes hängt daran? G, die Größe und die schwere Luft reichen in *alles* (5). Die Herkunft eines einzelnen Brockens reicht in nichts (1).
@@ -40,7 +40,7 @@ Daraus folgt:
 <a id="fragen-welt"></a>
 ## 12. Offene Fragen zur Welt
 
-Die Fragen zum Spiel (gleiche Nummern) stehen in [plan.md, Abschnitt 12](plan.md#fragen).
+Die Fragen zum Spiel (gleiche Nummern) stehen in [plan.md, Abschnitt 12](plan-2026-12-26.md#fragen).
 
 | # | Frage | Stand |
 |---|---|---|
@@ -93,7 +93,7 @@ Eigener Abschnitt seit 8. Dezember 2026 (Wunsch des Spielers): was in dieser Wel
 - **Die Sonne** ist ein kompakter glühender Körper ohne Fusion, ihre Energiequelle ein Rätsel ([13.2](weltenbau-archiv-2.md#sonne)). **Sie gibt kaum EUV** (entschieden 10. Dezember 2026, Frage 59): Nur so bleibt die Oberschicht der Radonluft kalt genug, um zu halten. *(Überholt, [Weltkarte](weltkarte.md) 5.12 und 5.17, beide blind: Die Sonne ist ein gewöhnlicher, **sonnenartiger Fusionsstern** (G/K, 4 400–5 900 K) mit Konvektionshülle und Korona. „Kaum EUV“ ist nicht möglich – aktiv 1–9 W/m² für 5–300 Mio a, alt 4–100× über dem, was Xenon verträgt.)*
 - **Zeit:** Die Spielzeit ist die echte Zeit (entschieden 8. Dezember 2026, [13.3](weltenbau-archiv-2.md#zeit)).
 - **Luft (neu entschieden 11. Dezember 2026, Frage 62): ~10 bar, 99 % ASR, 1 % O₂ (10 kPa).** Am Meeresgrund liegt eine Schicht flüssigen Radons (4,4 g/cm³); sie legt den Luftdruck auf den Sättigungsdruck des Tiefenwassers fest (~280 K → ~10 bar). *(Stand nach den Prüfungen 5.13–5.17: **Hauptgas Xenon, entschieden 11. Dezember 2026** (Radon formal Alternative); die dichte Luft ist ≤ 300 Mio a alt. Die Radonschicht legt den Druck nicht fest, das Hydrat bildet sich vorher; 10 bar Xenon halten, wenn die kälteste Meeresfläche über ~290 K bleibt. Klima 305–320 K bei 0,1–1 % CO₂. Ob Xenon gegen den sonnenartigen Stern überhaupt hält, ist offen (5.18: eigene Rechnung sagt nein, außer im mildesten Fall). Was steht und was offen ist: [Weltkarte](weltkarte.md), Abschnitte 2 und 3.)* Kein Mensch atmet hier – die einheimischen Aliens haben Vogellungen ([Weltkarte](weltkarte.md) 5.9). Feuer brennt praktisch nicht. **Das System ist 1 Mrd a alt** (Panspermie). *Bisher (Frage 59):* Grünhafens Luft ist **1 bar: 80 % anomalös stabiles Radon (ASR), 20 % O₂**, Spuren von N₂ und CO₂ (184 u im Mittel). Das Radon entsteht aus dem Zerfall von U-238 (~1 500 ppm im Planeten, thoriumarm, System 3 Mrd Jahre alt) und bleibt, weil Rn-222 in diesem Universum stabil ist – **die vierte Anomalie**, eine einzige Kernsorte. Die Luft ist gebunden, kühlt trocken mit 80 K/km und feucht mit ~20–30 K/km ab, Schnee liegt über 350–660 m, die Radon-Decke bei 2,3–3,1 km, der Schall läuft mit 144 m/s, Feuer brennt ([13.12](weltenbau-archiv-2.md#luftschichten), [13.13](weltenbau-archiv-2.md#luftchemie); Rechnungen in Anhang O.8–O.12). **Sie ist die Luft des ganzen Universums**: Wo uranhaltiges Gestein altert, entsteht ASR ([13.10](weltenbau-archiv-2.md#schwerluftuniversum)).
-- **Drehsinn:** Die Bahnen laufen von Norden (−y) aus gesehen gegen den Uhrzeigersinn, die Planeten drehen sich meist mit. **Grünhafen ist eine Anomalie** und dreht sich rückwärts (Frage 12, [Drehung](plan.md#drehung)).
+- **Drehsinn:** Die Bahnen laufen von Norden (−y) aus gesehen gegen den Uhrzeigersinn, die Planeten drehen sich meist mit. **Grünhafen ist eine Anomalie** und dreht sich rückwärts (Frage 12, [Drehung](plan-2026-12-26.md#drehung)).
 - **Ringfels und seine Monde:** Schäferhunde, ein Lückenmond, ein Dunstmond mit Methanseen wie Titan (0.6.24).
 - **Weltblatt** (geplant): die Konstanten und Dichten an einer Stelle, mit einem Test, der Schwerkraft, Fluchtgeschwindigkeiten, Umlaufzeiten und Temperaturen nachrechnet.
 
@@ -191,7 +191,7 @@ Entschieden am 8. Dezember 2026.
   - **Weichtierartig (wie Kraken):** viele Greifarme, klug, ungewöhnlich; schwer in einen Anzug mit zwei Beinen zu bringen.
   - **Pflanzenhaft oder pilzartig:** lebt vom Licht der rätselhaften Sonne; passt zu ihrem Rätsel ([13.2](weltenbau-archiv-2.md#sonne)), wirkt aber fremd.
   - **Entschieden:** Es passt in den heutigen Körperbau (zwei Beine, zwei Arme, aufrecht, Größe des Anzugs); der Anzug wird nicht umgebaut. Der kurze Tag passt zu Wesen mit kurzem Schlaf in vielen Stücken.
-- **Exobiologie:** Leben auf anderen Körpern und im All als Lockruf zum Erkunden ([1a](plan.md#seele), [stufen/erkundung.md](stufen/erkundung.md)). Plätze, die sich anbieten: Dämmers Methanseen (Leben in flüssigem Methan, wie es für Titan diskutiert wird), die warmen Ränder der Lavaseen auf Glutstein, unter dem Eis von Frostkern bei den Geysiren, im Staub der Ringe. Funde könnten Module freischalten (Frage 1).
+- **Exobiologie:** Leben auf anderen Körpern und im All als Lockruf zum Erkunden ([1a](plan-2026-12-26.md#seele), [stufen/erkundung.md](../stufen/erkundung.md)). Plätze, die sich anbieten: Dämmers Methanseen (Leben in flüssigem Methan, wie es für Titan diskutiert wird), die warmen Ränder der Lavaseen auf Glutstein, unter dem Eis von Frostkern bei den Geysiren, im Staub der Ringe. Funde könnten Module freischalten (Frage 1).
 - **Die Luft dürfte nicht halten** (gefunden am 8. Dezember 2026, Frage 20): nachgerechnet in [13.6](weltenbau-archiv-2.md#luft), entschieden für Weg 2, schwerere Moleküle. Die frühere Zahl hier („dreißigmal langsamere Moleküle, Schall gut 10 m/s“) war falsch.
 
 <a id="lebenbedingungen"></a>
@@ -218,7 +218,7 @@ Entschieden am 8. Dezember 2026.
 **Forschungsidee: der Atem der Lebenden (9. Dezember 2026).** Weil τ(O₂) nur ~5 000 Jahre ist, ist der Luftsauerstoff **kein Vorrat, sondern ein Durchfluss**: Er kommt aus der Photosynthese und geht an den Weltraum. Damit wird eine einfache Messung zu einem der stärksten Sätze dieser Welt: **Wer den Sauerstoffgehalt misst, misst die Biosphäre im Augenblick.**
 - **Was man sieht:** Ein O₂-Anteil von 20 kPa heißt „die Photosynthese läuft gerade". Fällt er, ist die Produktion eingebrochen (Jahreszeit? Krise?); steigt er, blüht die Welt.
 - **Was man daraus schließen kann, ohne je ein Lebewesen gesehen zu haben:** Die *Menge* O₂ (Gleichgewicht C = Produktion × τ) und das Isotopenverhältnis (¹⁶O/¹⁸O, wie auf der Erde) verraten, *dass* photosynthetisches Leben arbeitet – aus dem Orbit, aus der Luft, ohne Landung.
-- **Was es für den Spieler bedeutet:** Das ist der erste echte *Satz* der Weltforschung: „Hier ist Leben" – messbar mit einem Röhrchen und einem Funken Geduld. Es passt zur Erkundungsstufe ([stufen/erkundung.md](stufen/erkundung.md)) und braucht keine neue Technik, nur ein Messgerät.
+- **Was es für den Spieler bedeutet:** Das ist der erste echte *Satz* der Weltforschung: „Hier ist Leben" – messbar mit einem Röhrchen und einem Funken Geduld. Es passt zur Erkundungsstufe ([stufen/erkundung.md](../stufen/erkundung.md)) und braucht keine neue Technik, nur ein Messgerät.
 - **Und die Schattenseite:** Weil der Sauerstoff so jung ist, ist er *empfindlich*. Ein paar Prozent weniger Produktion, und die Luft verliert ihren Sauerstoff in Jahrtausenden – die Biosphäre dieser Welt ist **kein Zustand, sondern eine Leistung**.
 **Die kalte Oberschicht bremst das Entweichen – beim schweren Gas viel stärker als beim leichten.** λ = GM·m/(R·k·T) steckt exponentiell im Jeans-Fluss. Für das Radon entscheidet die Temperatur der Exobase, ob die Luft Jahrmilliarden hält (≤ ~86 K bei 3 Mrd Jahren, [13.12](weltenbau-archiv-2.md#luftschichten)); der Sauerstoff ist mit λ ≈ 0,7 ohnehin leicht und entweicht diffusionsbegrenzt, also nicht schneller, als er durch das Radon nach oben kommt (Anhang O.12). Dazu kommt die **Kältefalle**: Was ausfriert (Wasser an der Frostgrenze bei 350–660 m), erreicht die Exosphäre nie. Antwort auf die Frage des Spielers (9. Dezember 2026): **Ja, eine kühle Oberschicht verlangsamt die Verluste stark – und sie verschiebt das Gleichgewicht zuungunsten der leichten Gase**, weshalb die Luft mit der Zeit schwerer wird, nicht leichter.
 
@@ -247,7 +247,7 @@ Daraus folgt die Arbeitsteilung der drei Stoffe: **Sauerstoff ist die Anzeige** 
 |---|---|---|
 | **0–30 m** | **Riff und Brandung** – türkis, vom Ballon als Untiefe zu sehen | Riffbauer mit Kalkskelett, Schwämme, Weichtiere, Krebse, filtrierende Würmer. **Der Höhepunkt der Welt:** nur hier treffen Licht, Wärme, Sauerstoff und Kalk zusammen – ein Riff ohne Fische, wie die Riffe der Frühzeit |
 | 30–250 m | offenes Meer und Seegraswiesen | Plankton, Quallenartige, Krebse, kleine Jäger – die Fläche ist groß, das Leben dünner verteilt |
-| 0–300 m an Land | **Wald**, oft im Wolkennebel (Wolkenbasis ~50 m; Regen fällt reichlich) | Bäume, Gliederfüßer, Würmer, Pilzartiges, **warmblütige** Weidegänger und Jäger ([Frage 60](plan.md#fragen)). Gründe für die *grüne* Farbe: siehe Punkt 7 |
+| 0–300 m an Land | **Wald**, oft im Wolkennebel (Wolkenbasis ~50 m; Regen fällt reichlich) | Bäume, Gliederfüßer, Würmer, Pilzartiges, **warmblütige** Weidegänger und Jäger ([Frage 60](plan-2026-12-26.md#fragen)). Gründe für die *grüne* Farbe: siehe Punkt 7 |
 | 300–500 m | Alm und Kräuter, Nebelwald, trockene Hänge kälter als feuchte | zähe Polsterpflanzen, Wanderer zwischen den Zonen |
 | **über 350–660 m** (je nach Feuchte) | Schnee und Fels (Gipfel bis 724 m, −2 bis −7 °C) | fast nichts – eine *weiße* Zone mitten auf einer warmen Insel |
 
@@ -286,15 +286,15 @@ Daraus folgen **drei** Nahrungsnetze:
 - **Kiesel und Ringfels: steril** (keine Luft, kein Wasser).
 - **Dämmer:** Methanseen bei 90 K, darunter Wasser – ein Titan. Ob dort etwas lebt, bleibt offen (nicht als Frage geführt, weil es die Welt nicht trägt, sondern schmückt).
 
-**Was das für den Spieler bedeutet – der Fund, der alles umdreht:** Wenn die Geysire von Frostkern organische Stoffe auswerfen (Spektrometer im Vorbeiflug!), dann steht dort: **Leben braucht die Sonne nicht.** Das ist der Satz, den diese Welt hergibt, und er ist mit einem einzigen Instrument zu haben. Der Geysir ist damit nicht nur ein Ort zum Ansehen, sondern der zweite große Lockruf nach dem Riff ([stufen/erkundung.md](stufen/erkundung.md)).
+**Was das für den Spieler bedeutet – der Fund, der alles umdreht:** Wenn die Geysire von Frostkern organische Stoffe auswerfen (Spektrometer im Vorbeiflug!), dann steht dort: **Leben braucht die Sonne nicht.** Das ist der Satz, den diese Welt hergibt, und er ist mit einem einzigen Instrument zu haben. Der Geysir ist damit nicht nur ein Ort zum Ansehen, sondern der zweite große Lockruf nach dem Riff ([stufen/erkundung.md](../stufen/erkundung.md)).
 
 **7. Was das für den Plan ändert.**
 
 - **Die Wälder im Spiel sind gerechtfertigt** – und sie sind zu Recht grün: Die Sonne hat ein Linienspektrum, und ihre stärksten sichtbaren Linien von Eisen (527 nm) und Magnesium (518 nm) liegen **im Grünen**. Chlorophyll wäre hier fast blind, ein eisenhaltiges Pigment nicht. **Die Farbe der Pflanzen ist die Farbe der Sonne** – und ein Spektrometer beweist es.
-- **Die Größe folgt dem Stoffwechsel:** Bei 20 kPa O₂ begrenzt der Sauerstoff weder Warmblüter noch Größe (Punkt 4). Entschieden ([Frage 60](plan.md#fragen)): Warmblüter an Land und im Meer.
+- **Die Größe folgt dem Stoffwechsel:** Bei 20 kPa O₂ begrenzt der Sauerstoff weder Warmblüter noch Größe (Punkt 4). Entschieden ([Frage 60](plan-2026-12-26.md#fragen)): Warmblüter an Land und im Meer.
 - **Feuer brennt, heißer als auf der Erde** (Frage 59): Gekocht wird am Feuer, und Holzkohle und Kohle (aus dem entweichenden Sauerstoff, Anhang O.12) machen Eisen erreichbar. Der **Sonnenofen** bleibt billig (2 229 W/m², gebündelt). *(Bis 10. Dezember 2026: „Kein Feuer, Eisen teuer“ – das galt bei 4,5 kPa O₂.)* *(Überholt durch Frage 62, 11. Dezember 2026: Bei **1 % O₂** in Xenon kommen auf 2 mol O₂ rund 200 mol Edelgas; eine stöchiometrische Methanflamme erwärmt das Gemisch nur um ~190 K statt ~2 000 K – an offener Luft brennt nichts, [Weltkarte](weltkarte.md) B3. Eigene Überschlagsrechnung, Stufe C. Feuer, Motoren und Ballonbrenner brauchen mitgeführten Sauerstoff oder einen anderen Weg.)*
-- **Die Riffe sind der Lockruf ohne Instrument** (13.4, [stufen/erkundung.md](stufen/erkundung.md)): vom Ballon als türkisfarbene Untiefe zu sehen, mit dem Boot erreichbar, beim Landen lebensgefährlich.
-- **Sechs Gesetze, die man messen kann** (das ist der Ertrag dieser Biologie für das Spiel, nicht ein Artenkatalog – [1b](plan.md#ist)): *Die Luft atmet* (O₂ = Leben), *das Holz ist keine Uhr* (Tag 20 min), *grün ist eine Eisenlinie* (das Spektrum schreibt die Farbe), *Stickstoff ist Gestein* (N-limitiert), *das Meer ist die größere Hälfte*, *Leben braucht die Sonne nicht* (Frostkern). Jedes dieser Gesetze hat eine Messung, einen Ort und einen nächsten Ort – die Form, die [stufen/erkundung.md](stufen/erkundung.md) verlangt.
+- **Die Riffe sind der Lockruf ohne Instrument** (13.4, [stufen/erkundung.md](../stufen/erkundung.md)): vom Ballon als türkisfarbene Untiefe zu sehen, mit dem Boot erreichbar, beim Landen lebensgefährlich.
+- **Sechs Gesetze, die man messen kann** (das ist der Ertrag dieser Biologie für das Spiel, nicht ein Artenkatalog – [1b](plan-2026-12-26.md#ist)): *Die Luft atmet* (O₂ = Leben), *das Holz ist keine Uhr* (Tag 20 min), *grün ist eine Eisenlinie* (das Spektrum schreibt die Farbe), *Stickstoff ist Gestein* (N-limitiert), *das Meer ist die größere Hälfte*, *Leben braucht die Sonne nicht* (Frostkern). Jedes dieser Gesetze hat eine Messung, einen Ort und einen nächsten Ort – die Form, die [stufen/erkundung.md](../stufen/erkundung.md) verlangt.
 
 **8. Was offen bleibt** (nicht als Fragen geführt): Dämmers Methansee-Leben, die Artenzahlen (Inselregel, vierte Wurzel der Fläche – 181 km² tragen weniger als ein Kontinent, das Meer gleicht es aus), und wie groß die Riffe werden dürfen, ohne die Messungen im Riff zu teuer zu machen.
 
@@ -442,9 +442,9 @@ Durchgerechnet am 8. Dezember 2026 (Version 0.6.40) auf den Zahlen von Koperniku
 <a id="anfang"></a>
 ### 13.9 Der Anfang: junge Raumfahrt, Wissenschaft von innen
 
-Entschieden am 8. Dezember 2026 (Wunsch des Spielers), auf den Zahlen von Kopernikus. Folgen für den Plan: [Abschnitt 5](plan.md#huepfer), Fragen 28 und 29.
+Entschieden am 8. Dezember 2026 (Wunsch des Spielers), auf den Zahlen von Kopernikus. Folgen für den Plan: [Abschnitt 5](plan-2026-12-26.md#huepfer), Fragen 28 und 29.
 
-**Stand 8. Dezember 2026: Der ganz frühe Anfang ist zurückgestellt.** Solange der Erkundungsteil dünn ist, bleibt der starke Falke das Startfahrzeug – mit ihm lassen sich Planeten, Monde, Ringe und der Gürtel gut erproben. Und der Anfang wird **breiter** gedacht als hier beschrieben: nicht nur eine Kapsel, sondern eine **langsame Zeit** mit Auto, Boot, Ballon und Frühflugzeug, in der **Raketen erst später** kommen ([1b](plan.md#ist), [Abschnitt 5](plan.md#schiff), Frage 32). Die Kapsel („Hüpfer“) ist darin der **letzte** Schritt, nicht der erste. Das Folgende bleibt als Entwurf stehen, weil es die Welt erklärt, nicht weil es als Nächstes gebaut wird.
+**Stand 8. Dezember 2026: Der ganz frühe Anfang ist zurückgestellt.** Solange der Erkundungsteil dünn ist, bleibt der starke Falke das Startfahrzeug – mit ihm lassen sich Planeten, Monde, Ringe und der Gürtel gut erproben. Und der Anfang wird **breiter** gedacht als hier beschrieben: nicht nur eine Kapsel, sondern eine **langsame Zeit** mit Auto, Boot, Ballon und Frühflugzeug, in der **Raketen erst später** kommen ([1b](plan-2026-12-26.md#ist), [Abschnitt 5](plan-2026-12-26.md#schiff), Frage 32). Die Kapsel („Hüpfer“) ist darin der **letzte** Schritt, nicht der erste. Das Folgende bleibt als Entwurf stehen, weil es die Welt erklärt, nicht weil es als Nächstes gebaut wird.
 
 **Die Entscheidung.** Das Spiel beginnt nicht mit dem Falken und seinen 1 900 m/s, sondern mit einem **luftdichten Cockpit für einen**, ein paar **umgebauten Feuerwerksraketen** und einem **Notizbuch**. Und die Wissenschaft dieser Welt ist früher als ihre Raumfahrt: **Sie fliegen, bevor sie verstehen.** Die Leute auf Grünhafen kennen nur *dieses* Universum. Sie können sich nicht wundern, dass es anders wäre als ein anderes; wundern kann sie nur ihre eigene Welt.
 
@@ -452,7 +452,7 @@ Entschieden am 8. Dezember 2026 (Wunsch des Spielers), auf den Zahlen von Kopern
 
 **Der Gegner ist die Luft, nicht die Schwerkraft.** Bei 7,7 kg/m³ (seit Frage 59, [13.12](weltenbau-archiv-2.md#luftschichten); vorher 2,8) ist der Staudruck bei 250 m/s **2,4 bar**: Die Luft ist bei Bahngeschwindigkeit eine Wand. Darum fliegt der Anfang **Hüpfer** von 2 bis 6 km, und darum hat der Falke später 1 900 m/s für Strecken, die ideal 750 m/s kosten. Die Raumfahrt dieser Welt ist eine Geschichte über Luft, nicht über Gravitation – das ist der Unterschied zu KSP, wo die Schwerkraft der Gegner ist und die Luft oft nur eine Randnotiz.
 
-**Die Umkehrung: Handwerk vor Lehrbuch.** Ihre Raketentechnik ist wie die Navigation der Polynesier ([1a](plan.md#seele)): Erfahrung, Tabellen, Weitergabe, kein Lehrbuch. Man weiß, *dass* es geht, und lange nicht, *warum*.
+**Die Umkehrung: Handwerk vor Lehrbuch.** Ihre Raketentechnik ist wie die Navigation der Polynesier ([1a](plan-2026-12-26.md#seele)): Erfahrung, Tabellen, Weitergabe, kein Lehrbuch. Man weiß, *dass* es geht, und lange nicht, *warum*.
 
 | Sie wissen (gemessen, mit Handwerkszeug) | Sie vermuten (halb richtig) | Niemand weiß es |
 |---|---|---|
@@ -469,7 +469,7 @@ Entschieden am 8. Dezember 2026 (Wunsch des Spielers), auf den Zahlen von Kopern
 - Das HUD darf „Mach 2,0“ sagen, weil der Spieler das kennt; die Leute dieser Welt sagen „dreifach Schall“.
 - Die **Simulation bleibt ehrlich** und rechnet mit den heutigen Zahlen. Nur die *Texte* sind früh, und die Instrumente sind es auch.
 
-**Das Notizbuch ist das erste Instrument.** Kein Modul, kein Schiffsteil, sondern ein Heft, das der Astronaut mitnimmt. Seiten entstehen aus Beobachtungen: Höhe, Druck, Temperatur, was man sieht, was man daraus schließt. Die ersten Einträge sind banal („in 750 m ist die Luft halb so dicht“), die letzten erschüttern die Welt („der Mond fällt“, „die Sonne verbrennt nichts“). Es ist damit der Anfang des Logbuchs aus [stufen/erkundung.md](stufen/erkundung.md) und der Ort, an dem Wissen zu besseren Instrumenten führt: Wer die Luft versteht, baut ein besseres Barometer; wer die Strahlung sieht, baut ein Zählrohr.
+**Das Notizbuch ist das erste Instrument.** Kein Modul, kein Schiffsteil, sondern ein Heft, das der Astronaut mitnimmt. Seiten entstehen aus Beobachtungen: Höhe, Druck, Temperatur, was man sieht, was man daraus schließt. Die ersten Einträge sind banal („in 750 m ist die Luft halb so dicht“), die letzten erschüttern die Welt („der Mond fällt“, „die Sonne verbrennt nichts“). Es ist damit der Anfang des Logbuchs aus [stufen/erkundung.md](../stufen/erkundung.md) und der Ort, an dem Wissen zu besseren Instrumenten führt: Wer die Luft versteht, baut ein besseres Barometer; wer die Strahlung sieht, baut ein Zählrohr.
 
 **Die Fahrzeuge dieser Welt** (Vorschlag, Name offen, Frage 28):
 
@@ -480,10 +480,10 @@ Entschieden am 8. Dezember 2026 (Wunsch des Spielers), auf den Zahlen von Kopern
 
 **Folgen fürs Spiel (noch nichts gebaut):**
 
-- Ein neues Spiel beginnt im Weltraumcenter (Frage 22) – dort steht als erstes Fahrzeug der **Hüpfer**, nicht der Falke. Das braucht eine Fahrzeugliste, eine Fahrzeugart im Spielstand (Version 7) und Werte je Fahrzeug im Flugmodell ([Abschnitt 5](plan.md#huepfer)).
+- Ein neues Spiel beginnt im Weltraumcenter (Frage 22) – dort steht als erstes Fahrzeug der **Hüpfer**, nicht der Falke. Das braucht eine Fahrzeugliste, eine Fahrzeugart im Spielstand (Version 7) und Werte je Fahrzeug im Flugmodell ([Abschnitt 5](plan-2026-12-26.md#huepfer)).
 - HUD und Instrumente hängen am Fahrzeug: Der Hüpfer hat keinen Kartenknopf, keinen Autopiloten und keinen Schwebemodus.
-- Der **Erkundungs-Test** ([stufen/erkundung.md](stufen/erkundung.md)) läuft zuerst billig mit dem Falken und dem Notizbuch; **„Der Anfang“** (Hüpfer, Fahrzeugliste, Startfahrzeug) kommt danach und **vor** Stufe 7.
-- Der Falke kommt nicht durch Punkte, sondern durch ein Ereignis: die erste Bahn oder der erste große Fund. Das ist eine inhaltliche Stufe, kein Grind ([1b](plan.md#frontier)).
+- Der **Erkundungs-Test** ([stufen/erkundung.md](../stufen/erkundung.md)) läuft zuerst billig mit dem Falken und dem Notizbuch; **„Der Anfang“** (Hüpfer, Fahrzeugliste, Startfahrzeug) kommt danach und **vor** Stufe 7.
+- Der Falke kommt nicht durch Punkte, sondern durch ein Ereignis: die erste Bahn oder der erste große Fund. Das ist eine inhaltliche Stufe, kein Grind ([1b](plan-2026-12-26.md#frontier)).
 
 <a id="schwerluftuniversum"></a>
 ### 13.10 Die Schwerluft im Universum: wo sie vorkommt und was eine Luft hält
@@ -508,7 +508,7 @@ Frage des Spielers (8. Dezember 2026): Gibt es das schwere Gas (~220 u, [13.8](w
 
 **Der Hebel ist die Temperatur oben, nicht die Größe** (wie in [13.8](weltenbau-archiv-2.md#schwerluft)): Mit einer **eisigen Oberschicht** – bei ASR aus der Radon-Kondensation und einer Sonne ohne EUV, nicht aus eigener Strahlung (Radon ist im Infraroten durchsichtig) – halten Grünhafen und Dünenkamm ihre Luft; Glutstein mit seinem heißen Boden nicht, er lebt vom Nachschub ([13.12](weltenbau-archiv-2.md#luftschichten)). Die Skalenhöhen im Spiel (Glutstein 1 096 m, Dünenkamm 511 m bei „Groß“, also 2 677 m und 1 248 m bei Kopernikus) passen genau zu einem 222 u schweren Gas bei der eigenen Bodentemperatur (500 K und 200 K). Die Daten und die Physik sagen also dasselbe.
 
-**Eine Luft ohne das Schwergas kann es hier nicht geben.** Gewöhnlicher Stickstoff hat bei 15 °C rund 410 m/s (wahrscheinlichste Geschwindigkeit), die Fluchtgeschwindigkeit von Grünhafen ist 353 m/s: Erdluft wäre in Tagen fort ([13.8](weltenbau-archiv-2.md#schwerluft)). Damit ein Körper N₂ halten könnte, bräuchte er bei Erdgravitation und 288 K **etwa 90 km Radius** (λ = 10) – das Vierzehnfache von Grünhafen, ein Körper von 180 km Durchmesser; dichter und kälter geht es auch kleiner (siehe unten). So einen gibt es im Standard-System nicht und in keiner Planetengröße des Spiels. Folge: **Kein Körper dieses Systems hat „normale“ Luft, und das ist ein Gesetz, kein Zufall.** Ein so großer Körper wäre ein anderer Ort: dicke, alte Luft, Wetter, vielleicht ein meerbedeckter Riese – ein Ziel für die Inseln ([Fragen 3 und 4](plan.md#fragen)) und ein echtes Staunen.
+**Eine Luft ohne das Schwergas kann es hier nicht geben.** Gewöhnlicher Stickstoff hat bei 15 °C rund 410 m/s (wahrscheinlichste Geschwindigkeit), die Fluchtgeschwindigkeit von Grünhafen ist 353 m/s: Erdluft wäre in Tagen fort ([13.8](weltenbau-archiv-2.md#schwerluft)). Damit ein Körper N₂ halten könnte, bräuchte er bei Erdgravitation und 288 K **etwa 90 km Radius** (λ = 10) – das Vierzehnfache von Grünhafen, ein Körper von 180 km Durchmesser; dichter und kälter geht es auch kleiner (siehe unten). So einen gibt es im Standard-System nicht und in keiner Planetengröße des Spiels. Folge: **Kein Körper dieses Systems hat „normale“ Luft, und das ist ein Gesetz, kein Zufall.** Ein so großer Körper wäre ein anderer Ort: dicke, alte Luft, Wetter, vielleicht ein meerbedeckter Riese – ein Ziel für die Inseln ([Fragen 3 und 4](plan-2026-12-26.md#fragen)) und ein echtes Staunen.
 
 **Was es stattdessen gibt: kurzfristige Hüllen.** Dämmers Dunst ist keine Luft, sondern eine Fontäne aus dem Inneren (wie bei Enceladus und Triton), und an Glutstein reißt die Luft oben ab. Beides sieht man vom Orbit: ein Schweif, ein Dunstmond, ein Verlust, der nie aufhört. Das sind Lockrufe und Messungen zugleich – ein Spektrometer zeigt dasselbe Gas, nur dünner und schneller.
 
@@ -543,9 +543,9 @@ Daraus folgt:
 - **Ein Eisenkern von 10 km Radius bei 90 K** (λ 15,7) hält Stickstoff – der erste Ort mit gewöhnlicher Luft.
 - **Extremdichte ist nicht nötig:** 26 km mit Erddichte halten N₂ selbst bei 288 K noch rund 100 Millionen Jahre (λ 12,2). Größe allein tut es also fast.
 - **Kohlendioxid ist viel leichter zu halten** (44 u; auf 12 km mit 20 000 kg/m³ bei 90 K wäre λ 47). **Wasserdampf (18 u) bleibt das Sorgenkind** – solche Welten sind trocken oder vereist, ihre Feuchte friert in einer Kältefalle aus (wie bei [13.6](weltenbau-archiv-2.md#luft) beschrieben).
-- **Was es kostet:** Fluchtgeschwindigkeiten von 900–1 400 m/s und Schwerkraft bis **4,4 g**. Mit dem Falken (1 900 m/s) erreichbar, aber Landen und Starten sind dort eine eigene Kunst – ein solcher Körper braucht ein eigenes Fahrzeug ([Frage 31](plan.md#fragen)). Die Luft ist relativ zum Körper dick (Skalenhöhe 640 m bei 10 km Radius, also bis etwa 3 km hoch) – vom Orbit sieht man einen dicken Saum, Wolken, Wetter.
+- **Was es kostet:** Fluchtgeschwindigkeiten von 900–1 400 m/s und Schwerkraft bis **4,4 g**. Mit dem Falken (1 900 m/s) erreichbar, aber Landen und Starten sind dort eine eigene Kunst – ein solcher Körper braucht ein eigenes Fahrzeug ([Frage 31](plan-2026-12-26.md#fragen)). Die Luft ist relativ zum Körper dick (Skalenhöhe 640 m bei 10 km Radius, also bis etwa 3 km hoch) – vom Orbit sieht man einen dicken Saum, Wolken, Wetter.
 - **Was es bedeutet:** Ist so eine Luft ohne Schwergas da, ist sie **nicht atembar**, solange kein Leben Sauerstoff nachliefert (Sauerstoff ist auch auf Grünhafen ein Strom aus der Photosynthese, [13.4](weltenbau-archiv-2.md#leben)). Eine **bewohnte** Welt mit gewöhnlicher Luft wäre der größte Fund dieses Universums.
-- **Wo es so etwas gibt:** nicht im Standard-System (kein Körper erreicht λ 10). Draußen bei den Inseln ([Fragen 3 und 4](plan.md#fragen)) oder als äußerer Planet ([Frage 7](plan.md#fragen)) – und der Spieler erkennt es sofort: **im Spektrum fehlen die Radonlinien.** Die erste Luft, die nicht unsere ist.
+- **Wo es so etwas gibt:** nicht im Standard-System (kein Körper erreicht λ 10). Draußen bei den Inseln ([Fragen 3 und 4](plan-2026-12-26.md#fragen)) oder als äußerer Planet ([Frage 7](plan-2026-12-26.md#fragen)) – und der Spieler erkennt es sofort: **im Spektrum fehlen die Radonlinien.** Die erste Luft, die nicht unsere ist.
 
 **Vorsicht bei der Temperatur** (8. Dezember 2026, beim Nachrechnen aufgefallen): Die Oberschicht muss kalt sein, damit λ groß wird – aber das Gas muss am Boden auch **gasförmig bleiben**. Bei 1 bar gilt:
 
@@ -559,7 +559,7 @@ Daraus folgt:
 
 Also: Eine sehr kalte Welt mit gewöhnlicher Luft wäre kein Erden-, sondern ein **Titan**: dicke Stickstoffluft mit Methan, darunter Methanseen, CO₂ als Eis am Boden, kein Wasser in der Luft. Eine **Kohlendioxid**-Welt müsste dagegen wärmer sein (über 195 K), und dann braucht sie mehr Größe oder Dichte: 16 km mit 10 500 kg/m³ halten CO₂ bei 250 K gerade (λ 16). Beides sind echte Orte, beide sind trocken, und **keiner** ist ohne Leben atembar.
 
-**Gemerkte Idee (8. Dezember 2026):** Solche Körper gehören nicht ins Heimatsystem, aber sie sind ein guter Baustein für **andere Sternensysteme** – als Ziel der Inseln ([Fragen 3 und 4](plan.md#fragen)) oder als äußerer Planet ([Frage 7](plan.md#fragen)). Dort wären sie der Beweis, dass die Regel gilt und eine Ausnahme kennt.
+**Gemerkte Idee (8. Dezember 2026):** Solche Körper gehören nicht ins Heimatsystem, aber sie sind ein guter Baustein für **andere Sternensysteme** – als Ziel der Inseln ([Fragen 3 und 4](plan-2026-12-26.md#fragen)) oder als äußerer Planet ([Frage 7](plan-2026-12-26.md#fragen)). Dort wären sie der Beweis, dass die Regel gilt und eine Ausnahme kennt.
 
 <a id="luftspiel"></a>
 ### 13.11 Was von der Luft im Spiel steckt – und was nur Welt ist
@@ -755,7 +755,7 @@ Schwere *und* flüchtige *und* wärmearme Gase gibt es in unserer Welt nicht: Xe
 | Dämmer | ~90 K | Staub, keine Gasschichtung | – | drag 0,15 | Staub (entschieden) |
 | Salzlauf | 81 K ([13.23](weltenbau-archiv-2.md#stand)) | – | – | drag 0,5, 3 bar | **offen:** Radon gefriert bei 202 K, die bisherige Treibhaus-Begründung war Perfluorkohlenstoff |
 
-**Merksatz:** In diesem System haben **nur Grünhafen und (offen) Salzlauf Luft**. Die anderen haben Staub und Asche – ihre Hüllen sehen aus wie Luft, sind aber keine. Damit wird das Landen dort zu reiner Raketenarbeit, was [Abschnitt 5](plan.md#schiff) ohnehin wollte.
+**Merksatz:** In diesem System haben **nur Grünhafen und (offen) Salzlauf Luft**. Die anderen haben Staub und Asche – ihre Hüllen sehen aus wie Luft, sind aber keine. Damit wird das Landen dort zu reiner Raketenarbeit, was [Abschnitt 5](plan-2026-12-26.md#schiff) ohnehin wollte.
 
 <a id="alter"></a>
 ### 13.14 Wie alt ist das System? Die Gezeiten als Uhr
@@ -1247,7 +1247,7 @@ Die Modelle dieses Plans sind eine winzige Teilmenge dessen, was die Wissenschaf
 | Thema | Enge | Reichweite | Entscheidung |
 |---|---|---|---|
 | **G = 1000×** (die Wurzel) | 5 | 5 | ausmodelliert ([13.8](weltenbau-archiv-2.md#schwerluft)) |
-| **Größe Kopernikus** (12,7 km) | 5 | 5 | ausmodelliert ([3](plan.md#massstab)) |
+| **Größe Kopernikus** (12,7 km) | 5 | 5 | ausmodelliert ([3](plan-2026-12-26.md#massstab)) |
 | **Schwere Luft** (λ erzwingt ≥ ~90 km Körper) | 5 | 5 | ausmodelliert ([13.10](weltenbau-archiv-2.md#schwerluftuniversum)) |
 | **Stabilität** (zerfällt in 10 Umläufen) | 5 | 5 | ausmodelliert ([13.22](weltenbau-archiv-2.md#stabilitaet)) |
 | **Tag 20 min / Jahr 59 min** | 5 | 4 | ausmodelliert – *neu: keine Jahreszeiten, siehe unten* |
@@ -1447,7 +1447,7 @@ Auftrag des Spielers, nachdem ein Faktor-100-Fehler aufgefallen war (die Flut): 
 | 6 | **Hill-Abstände** ([13.23](weltenbau-archiv-2.md#stand)) | 7,4–10,5 | **8,5–10,5** – die frühere Rechnung benutzte für Dünenkamm und Frostkern zu große Massen (3,35 / 1,5 statt 2,15 / 1,03 · 10¹⁵ kg) |
 | 7 | **13.18, Spalte „Prosa“** | Glutstein 800 K, Ringfels 200 K | überholt: die Daten folgen seit 0.6.54 / 0.6.59 den **gerechneten** Werten (500 / 110 K) |
 
-**Die Lehre, die im Plan bleibt.** Drei der sieben Fehler hatten dieselbe Ursache: **eine Größe wurde geändert, ihre Folgen aber nicht nachgezogen** (0.6.59 → Sonne ×100: 13.20 und der Anteil; Ringfels ×1,26: Masse und Dichte; die neue Kiesel-Bahn: die Drift). Der vierte war ein **vergessener Term** (die Flut – nur den Mond gerechnet). Deshalb steht in [11](plan.md#pruefen) jetzt die Regel: *nach jeder Änderung einer Größe alle abhängigen Zahlen neu rechnen, nicht nur die, die man gerade im Kopf hat.*
+**Die Lehre, die im Plan bleibt.** Drei der sieben Fehler hatten dieselbe Ursache: **eine Größe wurde geändert, ihre Folgen aber nicht nachgezogen** (0.6.59 → Sonne ×100: 13.20 und der Anteil; Ringfels ×1,26: Masse und Dichte; die neue Kiesel-Bahn: die Drift). Der vierte war ein **vergessener Term** (die Flut – nur den Mond gerechnet). Deshalb steht in [11](plan-2026-12-26.md#pruefen) jetzt die Regel: *nach jeder Änderung einer Größe alle abhängigen Zahlen neu rechnen, nicht nur die, die man gerade im Kopf hat.*
 
 <a id="see"></a>
 ### 13.31 Die See: ein einziger Riffgürtel (10. Dezember 2026)
@@ -1526,7 +1526,7 @@ Frage des Spielers: *Was limitiert geologisch die höchsten Berge und die tiefst
 
 - **Karst ist hier zwingend:** 1 112 ppm CO₂ in der Luft und flüssiges Wasser lösen Kalk – dieselbe Chemie wie auf der Erde, nur mit dreimal so viel CO₂. Dazu **Lavatunnel** aus der aktiven Vulkangeschichte. Beides zusammen ergibt ein verzweigtes, zugiges Untergrundsystem.
 - **Die Tiefe ist begrenzt – aber nicht durch Wasser, sondern durch die Hitze:** unter 1,43 km wird das Gestein duktil, unter 2,5 km ist es magma-nah. **Die tiefste Höhle kann also ~1,2–1,4 km tief sein – tiefer, als der höchste Berg hoch ist.** Die Unterwelt reicht weiter hinab als der Himmel hinauf.
-- **Sie sind ein technisches Tor:** In [Abschnitt 9](plan.md#godot) steht „Höhlen oder Voxel" als Auslöser für einen Umzug. Das bleibt richtig – Höhlen sind der Punkt, an dem das Kachel-Gelände nicht mehr reicht. Bis dahin gilt: **Höhlenmund und Klamm ja** (beides ist Gelände), **echte verzweigte Höhlen später** (eigenes System).
+- **Sie sind ein technisches Tor:** In [Abschnitt 9](plan-2026-12-26.md#godot) steht „Höhlen oder Voxel" als Auslöser für einen Umzug. Das bleibt richtig – Höhlen sind der Punkt, an dem das Kachel-Gelände nicht mehr reicht. Bis dahin gilt: **Höhlenmund und Klamm ja** (beides ist Gelände), **echte verzweigte Höhlen später** (eigenes System).
 
 <a id="vulkane"></a>
 ### 13.33 Höhere Berge, mehr Vulkane, alte Schilde (10. Dezember 2026)
@@ -1552,7 +1552,7 @@ Zwei Fragen des Spielers, beide gerechnet.
 | **Mehr *sichtbare* Aktivität** (mehr kleine Vulkane, Geysire, heiße Quellen, Beben) | der Planet *fühlt* sich lebendig an | **keiner** – der Fluss bleibt, er kommt nur anders heraus |
 | **Mehr Wärmefluss** (0,72 → 1,5 W/m²) | dünnere Haut, mehr Magma | **niedrigere Berge** – und die Berge will der Spieler ja hoch |
 
-**Das Magnetfeld gibt es schon, und es ist beobachtbar.** Ein Kern, der bei 1,4 km Tiefe schon duktil ist, ist im Innern flüssig; Konvektion darin ist ein Dynamo. Folgen fürs Spiel: **ein Kompass funktioniert** (und zeigt Norden auf −y, [Abschnitt 3](plan.md#massstab)), **Aurora** an den Polen in der schweren Luft, und die Luft ist besser geschützt, als es ohne Feld wäre – ein kleiner Beitrag gegen den Verlust aus [13.6](weltenbau-archiv-2.md#luft).
+**Das Magnetfeld gibt es schon, und es ist beobachtbar.** Ein Kern, der bei 1,4 km Tiefe schon duktil ist, ist im Innern flüssig; Konvektion darin ist ein Dynamo. Folgen fürs Spiel: **ein Kompass funktioniert** (und zeigt Norden auf −y, [Abschnitt 3](plan-2026-12-26.md#massstab)), **Aurora** an den Polen in der schweren Luft, und die Luft ist besser geschützt, als es ohne Feld wäre – ein kleiner Beitrag gegen den Verlust aus [13.6](weltenbau-archiv-2.md#luft).
 
 **Und die alten Stellen: ja, aber sie sind flach, nicht hoch.** Hier ist die Physik unbeugsam: hoher Grund braucht eine Wurzel (Airy: ein 600-m-Berg will 3,5 km), und in eine 1,4-km-Haut paßt keine. **Auf diesem Planeten ist nichts isostatisch – alles ist dynamisch.** Also:
 
@@ -1659,15 +1659,15 @@ Nach der [Regel der Enge](weltenbau-archiv-2.md#universum) zerfällt das in zwei
 | **Bevölkerung** | **~10⁵** auf 294 km² Land (340/km²) | ein kleines Land, ~100 Erfinder – genug für eine Werkstatt-Kultur, zu wenig für ein Apollo-Programm (und das braucht es nicht) |
 | **Geschichte** | **10⁸ Sonnenläufe ≈ 11 000 Erdjahre** | so alt wie unsere Zivilisation, aber mit zehnmal weniger Köpfen: die Erfindungen kommen langsamer, die Kultur ist trotzdem alt |
 | **Wer erfindet** | **die Werkstätten, über Generationen** | nicht der Spieler |
-| **Was der Spieler tut** | **bedienen, verstehen, meistern** | der Falke ist *gegeben* ([Abschnitt 1b](plan.md#ist)); gebaut wird zusammengebaut, nicht erfunden |
+| **Was der Spieler tut** | **bedienen, verstehen, meistern** | der Falke ist *gegeben* ([Abschnitt 1b](plan-2026-12-26.md#ist)); gebaut wird zusammengebaut, nicht erfunden |
 
 **Damit löst sich der Widerspruch auf.** In einer Lebenszeit passiert nicht „Ballon → Sternenschiff", sondern:
 
 1. **Der Stand ist geerbt:** Die Welt steht bei den ersten Raketen (Feuerwerkssessel, [13.9](weltenbau-archiv-2.md#anfang)), und der Falke existiert – er ist 1944er-Technik, nicht Zukunft.
-2. **Der Spieler wächst im Können**, nicht in der Erfindung – das ist die Seele des Spiels ([1a](plan.md#seele)).
+2. **Der Spieler wächst im Können**, nicht in der Erfindung – das ist die Seele des Spiels ([1a](plan-2026-12-26.md#seele)).
 3. **Der letzte Schritt ist eine Reise, keine Erfindung:** 16 Jahre zu einem anderen Stern sind eine *Lebenszeit Frage der Ausdauer* (mit Zeitraffer), keine Frage neuer Physik.
 
-**Was daraus für die Städte folgt:** 10⁵ Menschen sind **eine** Kultur, keine Nationen. Es gibt keine Wettrennen, keine Geheimdienste, keine Armeen – sondern **Werkstätten, Familien, ein Weltraumzentrum**. Wer ein Schiff baut, kennt den, der die Triebwerke macht. Das ist die Stille aus [1a](plan.md#seele), und es ist der Grund, warum „Wissen als Lohn" hier funktioniert: Es gibt niemanden, der es dir vorenthält.
+**Was daraus für die Städte folgt:** 10⁵ Menschen sind **eine** Kultur, keine Nationen. Es gibt keine Wettrennen, keine Geheimdienste, keine Armeen – sondern **Werkstätten, Familien, ein Weltraumzentrum**. Wer ein Schiff baut, kennt den, der die Triebwerke macht. Das ist die Stille aus [1a](plan-2026-12-26.md#seele), und es ist der Grund, warum „Wissen als Lohn" hier funktioniert: Es gibt niemanden, der es dir vorenthält.
 
 <a id="bevoelkerung"></a>
 ### 13.37 Kann eine Zivilisation von 10⁵ auf diesem Planeten leben? (10. Dezember 2026)

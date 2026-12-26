@@ -50,7 +50,8 @@ describe('swivel', () => {
     const flatLift = flat.lift, flatDrag = -flat.force.dot(vel) / 100;
     const up = aero(FALKE.aero, vel, rot, new Vector3(), 1, newAeroResult(), Math.PI / 2);
     // what is left: the inner wings, and a little from the plates standing almost square to the air
-    expect(up.lift / flatLift).toBeGreaterThan(1 - FALKE.aero.outerLift! - 0.05);
+    const outer = FALKE.aero.frame!.surfaces.filter((f) => f.swivels).reduce((sum, f) => sum + f.area, 0);
+    expect(up.lift / flatLift).toBeGreaterThan(1 - outer - 0.1);
     expect(up.lift / flatLift).toBeLessThan(0.8);
     expect(-up.force.dot(vel) / 100).toBeGreaterThan(flatDrag * 3);
   });

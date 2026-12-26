@@ -476,9 +476,9 @@ export function planetBandFlux(nm1: number, nm2: number, T = T_STAR) {
 /**
  * Greatest extra heating of the upper layer (global mean, after efficiency) that keeps the exobase ≤ 270 K and the air
  * bound, W/m², by the density n (m⁻³) where it is deposited. 5.19 thermosphere model with an added Gaussian heating
- * (pruefung/r3/heizung-A, scanA2/scanA3). Basis: XUV 4·10⁻⁴ W/m² (F6 alt). **F6 ist seit 19.12.2026 5·10⁻⁴; diese Tabelle ist noch nicht neu gerechnet.**  O₂ 1 %, 1 % atomic O. `inf` = no limit up to 0.3 W/m².
+ * (archiv/pruefung/r3/heizung-A, scanA2/scanA3). Basis: XUV 4·10⁻⁴ W/m² (F6 alt). **F6 ist seit 19.12.2026 5·10⁻⁴; diese Tabelle ist noch nicht neu gerechnet.**  O₂ 1 %, 1 % atomic O. `inf` = no limit up to 0.3 W/m².
  * Rows: CO₂ 0.1 %, 0.3 %. Columns: n = 10¹⁶, 10¹⁷, 10¹⁸, 10¹⁹, 6·10¹⁹.
- * Updated 19.12.2026 to F6 = 5·10⁻⁴ (pruefung/r3/heizung-F6-5e-4); the earlier values were for 4·10⁻⁴.
+ * Updated 19.12.2026 to F6 = 5·10⁻⁴ (archiv/pruefung/r3/heizung-F6-5e-4); the earlier values were for 4·10⁻⁴.
  */
 export const HEAT_TOLERANCE = {
   n: [1e16, 1e17, 1e18, 1e19, 6e19],
@@ -608,7 +608,7 @@ export function xenonCondensationMoist(T0: number, p0Bar = 10) {
 // ---------- carbon budget of the air (map A1, L9; Abschätzung B) ----------
 /**
  * Oxygen (kg/s, as mass of O atoms and O₂) that escapes from the upper layer, for mixing ratios of O₂ and atomic O at its
- * base. Fit to the 5.19 thermosphere model with XUV 4·10⁻⁴ W/m², CO₂ 0.3 %, no extra heating (pruefung/r3/heizung-A,
+ * base. Fit to the 5.19 thermosphere model with XUV 4·10⁻⁴ W/m², CO₂ 0.3 %, no extra heating (archiv/pruefung/r3/heizung-A,
  * 13.12.2026): 3.5 kg/s per 1 % O, 3.7 kg/s per 1 % O₂; fit error ≲ 3 % for O₂ ≤ 1 %, O ≤ 1.8 %. The far UV splits the O₂
  * (x(O) ≈ 2·x(O₂), `atomicOxygen`), so the loss at "1 % O₂" is the O₂-and-O sum below: 6.6 kg/s, not 3.7.
  */

@@ -70,13 +70,13 @@ describe('Newtons Luft gegen das Weltblatt', () => {
     expect(airDensity(home, a.top + 1)).toBe(0);
   });
 
-  it('die Flügel sind auf 34 kg/m³ abgestimmt: am Boden das 1,6-Fache der Entwurfsdichte', () => {
-    expect(a.design).toBe(34);
-    expect(airFactorSea(home)).toBeGreaterThan(1.4);
-    expect(airFactorSea(home)).toBeLessThan(1.8);
+  it('die Luft ist ehrlich: die Flügel wirken mit der wahren Dichte, am Boden das 19-Fache der Entwurfsdichte', () => {
+    expect(a.design).toBeUndefined();
+    expect(airFactorSea(home)).toBeGreaterThan(17);
+    expect(airFactorSea(home)).toBeLessThan(21);
   });
 
-  it('der Falke fliegt am Boden bei etwa 80 m/s waagerecht (Auftrieb gleich g bei 5°), der Hyper-Falke etwas schneller', () => {
+  it('der Falke fliegt am Boden bei etwa 30 m/s waagerecht (Auftrieb gleich g bei 5°), der Hyper-Falke etwas schneller', () => {
     const rho = airFactorSea(home), c = soundSpeed(home, 0);
     const level = (s: typeof FALKE) => {
       for (let v = 10; v < 400; v += 1) {
@@ -85,10 +85,10 @@ describe('Newtons Luft gegen das Weltblatt', () => {
       }
       return Infinity;
     };
-    expect(level(FALKE)).toBeGreaterThan(65);
-    expect(level(FALKE)).toBeLessThan(100);
+    expect(level(FALKE)).toBeGreaterThan(22);
+    expect(level(FALKE)).toBeLessThan(40);
     expect(level(HYPERFALKE)).toBeGreaterThan(level(FALKE));
-    expect(level(HYPERFALKE)).toBeLessThan(140);
+    expect(level(HYPERFALKE)).toBeLessThan(50);
   });
 
   it('ohne Sauerstoff zeigt der Einlass den elektrischen Propeller, der mit Schub schneller dreht; mit Sauerstoff die dunkle Scheibe', () => {

@@ -49,7 +49,8 @@ Dies ist die einzige Reihenfolge der Arbeit; `plan.md`, Weltenbau und Weltkarte 
 | Welches Spiel zuerst | Das Spiel im Standard-System. Multiversum und Mehrspieler warten |
 | Bewohner | **Grünhafen ist bewohnt, und draußen gibt es wenige kleine Posten** (24. Dezember 2026). Näheres unter [Bewohner und Posten](#bewohner) |
 | Größe | **Grünhafen bleibt endgültig bei 63,7 km Radius** (26. Dezember 2026). Gestaltet wird vorerst nur eine Gegend |
-| Luft | **Dass Grünhafen seine Luft hält, ist eine Setzung** (26. Dezember 2026). Es wird nicht weiter gerechnet, und der Rückweg auf 1:1000 entfällt |
+| Luft | **Grünhafen hält seine Luft** (26. Dezember 2026, [gerechnet und blind gegengeprüft](archiv/pruefung/luft-63km/README.md)), solange CO₂ in ihr ist und die Wellen der Luftflut tief brechen (gesetzt). Der Rückweg auf 1:1000 entfällt |
+| Flügel und Tank | **Die Luft wirkt ehrlich, die Flügel des Falken in wahrer Größe** (26. Dezember 2026, vom Spieler geflogen). Dazu ein Tank für 3 000 m/s: In die Bahn geht es als Flugzeug bis etwa 15 km, dann mit der Rakete. Auto, Ballon und Libelle sind alte Testfassungen und fliegen wie vorher |
 | Welt | Die Welt ist eingefroren (Stand 19. Dezember 2026). Setzungen: [Weltenbau 2](weltenbau.md#dehnungen), Zahlen: `sheet2.ts` |
 | Klima | 312 K am Meer, nach oben kälter bis 220 K in 1,8 km Höhe, darüber gleich kalt |
 | Gelände | höchstens etwa 3 % der Kugel über 350 m, Gipfel bis etwa 2 km, Meer im Mittel 180–400 m tief |
@@ -72,24 +73,19 @@ Dies ist die einzige Reihenfolge der Arbeit; `plan.md`, Weltenbau und Weltkarte 
 
 ### Scheibe 2 – Wie soll es sich anfühlen?
 
-Zwei kurze Proben und einmal Aufräumen, bevor das Flugmodell umgebaut wird.
+Eine kurze Probe, bevor das Flugmodell umgebaut wird.
 
 | Schritt | Fertig, wenn |
 |---|---|
 | 2.1 **Fremde fliegen lassen:** 2 Personen ohne KSP-Erfahrung machen Lektion 1–4 der [Flugschule](stufen/flugschule.md#prüfung), ohne Hilfe | Protokoll: wo sie hängen, und ob sie danach allein starten, zu einem Punkt fliegen und landen |
-| 2.2 **Probe „ehrliche Luft“:** Die Flügel des Falken wirken heute wie 2 m², abgestimmt waren sie auf 24 m². Gebaut: `npm run dev`, dann `?luft=heute` an die Adresse hängen; der Knopf oben schaltet am Boden um. Rechnerisch (26. Dezember) kommt er ehrlich auch von Hand in die Bahn, braucht dafür aber 1 700–1 900 statt 1 100 m/s Δv (Tank: 1 900). Beim Übergang in den Flug stürzt der Testpilot ab, der wie die Ausrichten-Knöpfe steuert | Der Spieler ist beides geflogen und hat entschieden: ehrlich, wie heute, oder kleinere sichtbare Flügel |
-| 2.3 **Aufräumen:** alte Größen aus Spiel und Tests, Doku kürzen, Zeilengrenze für `main.ts` ([Technik](#technik)) | Alle Tests laufen auch unter Last ohne Zeitüberschreitung durch, und kein geltendes Dokument widerspricht der Roadmap |
 
 ### Scheibe 3 – Fliegen in der Luft
 
-Heute ist der Falke ein einziger Körper mit einer Auftriebskurve. Künftig rechnet jede Fläche für sich. Dasselbe Modell trägt danach Libelle, Hyper-Falke und den Schiffbau.
+Beim Falken und Hyper-Falken trifft die Luft jede Fläche für sich (`src/ship/airframe.ts`: 15 Flächen und der Rumpf, Beiwerte als Daten). Dasselbe Modell trägt danach Libelle und Schiffbau. Mit Flughilfe geben die Tasten Drehraten vor; lässt man los, hält die Trimmung die Flugrichtung (waagerecht oder steigend, nie sinkend), und ohne Schub geht das Schiff in einen flachen Gleitflug (`src/ship/trim.ts`). Ohne Flughilfe (Einstellungen) stellen die Tasten die Klappen an den Flächen, und die Ruhelage der Klappe trägt nur das Gewicht.
 
 | Schritt | Fertig, wenn |
 |---|---|
-| 3.1 **Flächenmodell:** 12–20 Flächen (Flügel, Entenflügel, Leitwerk, Rumpf) mit eigenem Ort, Winkel und eigener Anströmung. Die Beiwerte kommen aus Daten, nicht aus dem Code | Gieren und Rollen hängen zusammen, und beim Abriss kann ein Flügel zuerst fallen. Tests: Gleitzahl, Abrisstempo, Kurvenrate |
-| 3.2 **Trimmung:** Ohne Eingabe hält das Schiff ein Tempo. Heute kippt es in 30 s auf 49° Sturzflug | Test: Es pendelt um das getrimmte Tempo, statt zu stürzen |
-| 3.3 **Steuern über Klappen,** nicht über eine Drehregelung. Die heutige Regelung bleibt als Flughilfe, zuerst eingeschaltet | Beide Arten sind von Hand geflogen und gelandet |
-| 3.4 **Belastung:** Rütteln, Ton und Warnung, danach Schaden. Heute bleiben fast 8 g und Mach 1,8 am Boden ohne Folgen | Man merkt die Grenze, bevor etwas bricht |
+| 3.4 **Belastung:** Rütteln, Ton und Warnung, danach Schaden. Gebaut: Falke 8 g und 750 kPa Staudruck, Hyper-Falke 8 g und 1 200 kPa; der Spieltest von Hand fehlt | Man merkt die Grenze, bevor etwas bricht |
 | 3.5 **Lebendige Luft:** Aufwind am Hang und über warmem Land, Böen, Bodeneffekt, Auftrieb durch die dichte Luft | Man kann am Berg ohne Schub Höhe gewinnen |
 | 3.6 **Strom:** Die Propeller verbrauchen einen Akku. Heute kosten sie nichts | Reichweite steht in der Anzeige, der Berg und zurück ist bequem zu schaffen |
 | 3.7 **Flugschule anpassen** und Spieltest von Hand | Lektion 1–4 und 8 sind mit dem neuen Modell geflogen |
@@ -176,9 +172,9 @@ Vorschläge, aus denen der Spieler wählt:
 
 **Three.js im Browser trägt alles bis einschließlich starrem Schiffbau.** Über Godot wird nach dem Hüpfer entschieden.
 
-- **`main.ts` schrumpft.** Die Datei hat 2 784 Zeilen (0.6.105), davon rund 2 580 in `start()`, und ist trotz dieser Regel gewachsen. Darum begrenzt ein Test die Zeilenzahl, und die Grenze sinkt mit jeder Scheibe. Zuerst ziehen Manöver und Flughilfen aus, weil Scheibe 4 sie braucht.
-- **Alte Größen gehen in Scheibe 2.** Im Spiel bleibt nur Newton. Kopernikus bleibt als eingefrorene Welt 1 spielbar. Vorher klären, was mit alten Spielständen in diesen Größen geschieht; keiner geht still verloren. „Groß“ steckt noch als Rechenbasis im Code und wird danach abgelöst.
-- **Doku aufräumen, in Scheibe 2:** Es gelten README, Roadmap, ein kurzes Weltdokument und das Weltblatt. `plan.md` wird auf das gekürzt, was gilt; Archive, alte Stufen und `pruefung/` kommen nach `archiv/`.
+- **`main.ts` schrumpft.** Die Datei hat rund 2 780 Zeilen, das meiste in `start()`. Der Test `src/main.size.test.ts` hält die Grenze; sie sinkt mit jeder Scheibe. Zuerst ziehen Manöver und Flughilfen aus, weil Scheibe 4 sie braucht.
+- **Gespielt wird nur Newton.** Die alten Größen sind Vorlagen (`presetData`) fürs Multiversum; ein alter Spielstand in einer davon lädt als eigenes System. „Groß“ ist noch die Rechenbasis im Code.
+- **Gültige Dokumente:** README, Roadmap, `plan.md` (was das Spiel ist), `weltenbau.md` und das Weltblatt, dazu die Protokolle in `stufen/`. Alles in `archiv/` gilt nicht.
 - **Messung nachholen:** Die letzte (0.6.95, Linux) zeigt 66 ms je Bild im Tiefflug und 23 s Startzeit, ohne Erklärung.
 - **Ziel im Tiefflug:** 60 Bilder pro Sekunde auf dem Mac. Auf dem schwächeren Linux-Laptop sind es über Grünhafen (Größe Newton) etwa 28 (0.6.94).
 - **Offen:** Beim schnellen Abstieg aus 15 km auf Grünhafen stockt das Bild einmal für etwa 1 s. Ursache unbekannt.

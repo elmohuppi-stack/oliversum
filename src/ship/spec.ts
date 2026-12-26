@@ -4,6 +4,7 @@
 import { Vector3 } from 'three';
 import type { Box } from '../physics/rigid';
 import type { AeroSpec } from './aero';
+import { FALKE_AIRFRAME, scaled } from './airframe';
 
 /** what a vehicle is: the Falke flies and hovers; the car only rolls; the balloon rises on warm air and drifts
  *  with the wind; the early plane rolls and flies on its wings, no hover (plan 5, the slow time) */
@@ -100,6 +101,9 @@ export interface ShipSpec {
   /** flaps: angular acceleration per axis (pitch, yaw, roll) per unit of dynamic pressure · aero.k, so per
    *  m/s² of it; at most up to controlAccel. Free, but only in air and with speed. */
   flapAccel: Vector3;
+  /** what the airframe takes (3.4): the force of the air in g and the dynamic pressure in Pa; missing: no limit */
+  maxG?: number;
+  maxQ?: number;
   /** wheels: rolling friction, friction with the brakes on, most nose wheel angle (rad) */
   wheelRoll: number;
   wheelBrake: number;
@@ -111,20 +115,21 @@ export const FALKE: ShipSpec = {
   // two seats: room to fetch an astronaut left somewhere
   seats: 2,
   needsPilot: true,
-  // 1 900 m/s with the rocket: 507 s · g0 · ln(14 660 / 10 000). Raised from 1 200 m/s (isp 320) on 8.12.2026 for
-  // the size „Kopernikus“, by a better engine rather than more fuel: mass and handling stay as they were.
+  // 3 000 m/s with the rocket: 507 s · g0 · ln(18 283 / 10 000). A big tank since the honest air (26.12.2026): wings in
+  // their true size drag more, so the way to orbit costs more. Engines and wings are the same as before, the ship is
+  // heavier: accelerations and aero.k are per unit of the full mass (before: 4 660 kg, 22 / 20 / 8 m/s², k 0.0045).
   dryMass: 10000,
-  fuelMass: 4660,
+  fuelMass: 8283,
   isp: 507,
   ispAir: 5070,
-  hoverAccel: 22,
+  hoverAccel: 17.64,
   hoverSpeed: 40,
   climbSpeed: 14,
   hoverGain: 1.5,
   maxTilt: 0.55,
   thrustVectoring: 0.35,
-  mainAccel: 20,
-  rcsAccel: 8,
+  mainAccel: 16.04,
+  rcsAccel: 6.41,
   rcsArm: 5,
   destroySpeed: 30,
   waterHitSpeed: 15,
@@ -132,7 +137,7 @@ export const FALKE: ShipSpec = {
   waterDrag: 1.5,
   waterDragQuad: 0.04,
   // a box of about 15 × 12 × 2 m
-  inertia: new Vector3(19, 30, 12.5),
+  inertia: FALKE_AIRFRAME.inertia,
   controlAccel: new Vector3(2.6, 1.8, 3.6),
   maxRate: new Vector3(1.1, 0.8, 1.7),
   attitudeKp: 14,
@@ -155,8 +160,11 @@ export const FALKE: ShipSpec = {
   // a few hundred metres over Grünhafen (half the air of the sea) from about 80 m/s as strong as the
   // thrusters, at 50 m/s about 40 %, at 30 m/s 15 %; higher up the air thins and they need more speed
   flapAccel: new Vector3(0.36, 0.25, 0.5),
-  // the outer wings carry about a third of the lift and an eighth of the belly's drag area
-  aero: { k: 0.0045, liftSlope: 4.5, stall: 0.28, dragFront: 0.03, dragBelly: 1.1, dragSide: 0.5, induced: 0.06, weathervane: 0.35, damping: 0.15, outerLift: 0.35, outerBelly: 0.13, stallDrag: 1.0, stallNose: 0.15 },
+  // the air meets 15 surfaces and the fuselage, each on its own (airframe.ts); k is for the area of the wings
+  aero: { k: 0.003608, frame: FALKE_AIRFRAME },
+  // full thrust level at sea is about 400 kPa, straight down with full thrust about 900
+  maxG: 8,
+  maxQ: 750e3,
   wheelRoll: 0.03,
   wheelBrake: 0.7,
   steerAngle: 0.45,
@@ -204,6 +212,9 @@ export const FALKE: ShipSpec = {
 // ---------- the slow time: first test versions (11.12.2026, wish of the player: "for testing and a taste of what the
 // game is to become"). Plain numbers, not yet measured against the world (plan 5). ----------
 
+/** The car, the balloon and the early plane were tuned by feel when the air counted as 34/2.78 ≈ 12 times thinner than
+ *  it is. Their aero.k keeps that feel in the honest air (26.12.2026); only the Falke and Hyper-Falke got wings at full size. */
+const AIR_BEFORE = 2.78 / 34;
 const noSwivel = { pivot: new Vector3(), hullPoints: [] as Vector3[], boxes: [] as Box[], spread: 0 };
 /** fuel that never matters (first test versions); what drives them is open: at 1 % O₂ nothing burns in the open
  *  air, so a motor or a burner needs its own oxygen or another way (weltenbau Frage 62) */
@@ -243,7 +254,7 @@ export const AUTO: ShipSpec = {
   ],
   boxes: [{ center: new Vector3(0, 0.15, 0), half: new Vector3(0.95, 0.6, 1.9) }],
   swivel: noSwivel,
-  aero: { k: 0.0025, liftSlope: 0, stall: 0.3, dragFront: 0.45, dragBelly: 1.0, dragSide: 0.9, induced: 0, weathervane: 0, damping: 0.3 },
+  aero: { k: 0.0025 * AIR_BEFORE, liftSlope: 0, stall: 0.3, dragFront: 0.45, dragBelly: 1.0, dragSide: 0.9, induced: 0, weathervane: 0, damping: 0.3 },
   flapAccel: new Vector3(0, 0, 0),
   wheelRoll: 0.02,
   wheelBrake: 0.8,
@@ -287,7 +298,7 @@ export const BALLON: ShipSpec = {
   ],
   swivel: noSwivel,
   // a big round envelope: the same drag from every side, no lift; it drifts with the wind within seconds
-  aero: { k: 0.3, liftSlope: 0, stall: 0.3, dragFront: 0.5, dragBelly: 0.5, dragSide: 0.5, induced: 0, weathervane: 0, damping: 0.05 },
+  aero: { k: 0.3 * AIR_BEFORE, liftSlope: 0, stall: 0.3, dragFront: 0.5, dragBelly: 0.5, dragSide: 0.5, induced: 0, weathervane: 0, damping: 0.05 },
   flapAccel: new Vector3(0, 0, 0),
   wheelRoll: 0.5,
   wheelBrake: 0.9,
@@ -333,7 +344,7 @@ export const FLIEGER: ShipSpec = {
   ],
   swivel: noSwivel,
   // lift 9.8 m/s² at about 25 m/s and 6° in the dense air of Grünhafen; stall at 16° (about 14 m/s)
-  aero: { k: 0.045, liftSlope: 5, stall: 0.28, incidence: 0.1, dragFront: 0.06, dragBelly: 1.2, dragSide: 0.6, induced: 0.05, weathervane: 0.6, damping: 0.45 },
+  aero: { k: 0.045 * AIR_BEFORE, liftSlope: 5, stall: 0.28, incidence: 0.1, dragFront: 0.06, dragBelly: 1.2, dragSide: 0.6, induced: 0.05, weathervane: 0.6, damping: 0.45 },
   flapAccel: new Vector3(0.08, 0.05, 0.12),
   wheelRoll: 0.03,
   wheelBrake: 0.5,
@@ -361,6 +372,7 @@ export const HYPERFALKE: ShipSpec = {
   ispAir: 9000,
   hoverAccel: 24,
   mainAccel: 22,
+  rcsAccel: 8,
   rcsArm: FALKE.rcsArm * S,
   inertia: FALKE.inertia.clone().multiplyScalar(S * S),
   controlAccel: FALKE.controlAccel.clone().multiplyScalar(0.85),
@@ -372,12 +384,13 @@ export const HYPERFALKE: ShipSpec = {
   boxes: FALKE.boxes.map(sbox),
   collision: undefined,
   swivel: { pivot: sv(FALKE.swivel.pivot), hullPoints: FALKE.swivel.hullPoints.map(sv), boxes: FALKE.swivel.boxes.map(sbox), spread: FALKE.swivel.spread },
-  // wing area S², mass 2.7 times: k = 0.0045 · S² · 14 660 / 39 790; the rest of the drag cube as the Falke's
-  aero: { ...FALKE.aero, k: (FALKE.aero.k * S * S * (FALKE.dryMass + FALKE.fuelMass)) / (HYPER_DRY + HYPER_FUEL) },
+  // wing area S², mass 2.2 times: k = 0.003608 · S² · 18 283 / 39 790; the rest of the drag cube as the Falke's
+  aero: { ...FALKE.aero, k: (FALKE.aero.k * S * S * (FALKE.dryMass + FALKE.fuelMass)) / (HYPER_DRY + HYPER_FUEL), frame: scaled(FALKE_AIRFRAME, S) },
   flapAccel: FALKE.flapAccel.clone().multiplyScalar(0.85),
   destroySpeed: 36,
   safeGearSpeed: 12,
   safeHullSpeed: 9,
+  maxQ: 1200e3,
 };
 
 export const VEHICLES: Record<VehicleKind, ShipSpec> = { falke: FALKE, hyperfalke: HYPERFALKE, auto: AUTO, ballon: BALLON, flieger: FLIEGER };

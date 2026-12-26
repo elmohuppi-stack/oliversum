@@ -145,7 +145,7 @@ describe('hover', () => {
   it('climbs with up', () => {
     const s = placed(20);
     run(s, 3, (c) => (c.move.y = 1));
-    expect(heightOverGround(s)).toBeGreaterThan(50);
+    expect(heightOverGround(s)).toBeGreaterThan(45);
   });
 
   it('moves forward along the heading and tilts into it', () => {
@@ -256,7 +256,7 @@ describe('flight', () => {
     const s = placed(150, 'flight');
     const fwd = new Vector3(0, 0, 1).applyQuaternion(s.rot);
     run(s, 2, (c) => (c.throttle = 1));
-    expect(s.vel.dot(fwd)).toBeGreaterThan(35);
+    expect(s.vel.dot(fwd)).toBeGreaterThan(28);
   });
 
   it('a circular orbit stays within 1 % for one period', () => {

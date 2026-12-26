@@ -25,10 +25,14 @@ export const SIZE_NAME: Record<PlanetSize, string> = {
   kopernikus: 'Kopernikus (die alte Welt, Grünhafen 12,7 km breit)', welt2: 'Newton (Standard, Grünhafen 127 km breit)', kleiner: 'Ein kleines bisschen kleiner', klein: 'Klein', mittel: 'Mittel', gross: 'Groß', groesser: 'Ein kleines bisschen größer',
 };
 
-/** the sizes one can choose (24.12.2026). The five others still load from old saves; `current` stays in the list, so such a game shows its own size */
-export const menuSizes = (current: PlanetSize): PlanetSize[] => {
-  const sizes: PlanetSize[] = ['welt2', 'kopernikus'];
-  return sizes.includes(current) ? sizes : [...sizes, current];
+/**
+ * The sizes as data (26.12.2026): the game plays Newton (welt2). The others are presets of the standard system at another
+ * scale, for the multiverse later; an old saved game in one of them loads as a system of its own.
+ */
+export const presetData = (size: PlanetSize): SystemData => {
+  const d = standardData(size);
+  if (size !== 'welt2') d.name = SIZE_NAME[size].split(' (')[0];
+  return d;
 };
 
 /** orbital phase of Grünhafen; fixes where the sun stands */
@@ -154,7 +158,7 @@ export const STANDARD: SystemData = {
   ],
 };
 
-// ---------- Ringfels (decided 8.12.2026, see stufen/6-inhalt.md, Teil 5) ----------
+// ---------- Ringfels (decided 8.12.2026, see archiv/stufen/6-inhalt.md, Teil 5) ----------
 
 /**
  * The plane of Ringfels' equator as orbit elements: its moons and rings circle in it. Ringfels' own orbit is a
@@ -210,7 +214,7 @@ function ringfels(): BodyData[] {
   ];
 }
 
-// ---------- the asteroid belt (decided 7.12.2026, see stufen/6-inhalt.md, Teil 4) ----------
+// ---------- the asteroid belt (decided 7.12.2026, see archiv/stufen/6-inhalt.md, Teil 4) ----------
 /** the belt lies outside Frostkern's sphere of influence (to 179 km), from BELT_IN to BELT_OUT (Groß metres) */
 export const BELT_IN = 183000 * (100 ** (1 / 3)), BELT_OUT = 193000 * (100 ** (1 / 3));
 /** Kiesel's density: the gravity grows with the radius, 0.4 m/s² at 550 m */
@@ -317,7 +321,6 @@ function applyWorld2(d: SystemData) {
   const a = home.atmosphere!;
   Object.assign(a, { p0: air.p0, molecule: air.molecule, cpR: air.cpR, ground: air.ground, lid: air.lid, radon: air.share, gas: 'xenon' as const });
   a.real = air.real; // xenon as a real gas: pressure, density and sound follow the temperature profile
-  a.design = 34; // the wings are tuned for 34 kg/m³: level flight at ~80 m/s at the sea (Roadmap 2.4)
   a.scaleHeight = air.H / k;
   // the wind from the thermal-wind balance (sheet2.ts), the jet two scale heights up
   a.wind = Math.round(thermalWind());

@@ -27,9 +27,9 @@ describe('Welt 2: Delta-v des Falken', () => {
   };
   const toMoon = hohmann(r0, aMoon);
 
-  it('der Falke hat gut 1,9 km/s', () => {
-    expect(dvShip).toBeGreaterThan(1800);
-    expect(dvShip).toBeLessThan(2000);
+  it('der Falke hat 3 km/s', () => {
+    expect(dvShip).toBeGreaterThan(2900);
+    expect(dvShip).toBeLessThan(3100);
   });
 
   it('kommt in die Bahn und behält mehr als den Weg zum Mond', () => {
@@ -44,10 +44,12 @@ describe('Welt 2: Delta-v des Falken', () => {
     expect(toMoon).toBeLessThan(250);
   });
 
-  it('nach Mond hin und Landung bleibt nichts für den Rückweg (die Spielfrage: Tank auf dem Mond?)', () => {
+  it('nach Mond hin und Landung reicht der große Tank rechnerisch knapp für den Rückweg', () => {
     const moonGM = kiesel.def.gm;
     const landing = Math.sqrt(moonGM / kiesel.def.radius) * 2; // Bahn → Boden, grob: zweimal die Kreisbahngeschwindigkeit
     const back = ascent; // zurück bis in die Bahn des Heimatplaneten: mindestens der Aufstieg
-    expect(dvShip - ascent - toMoon - landing).toBeLessThan(back);
+    const rest = dvShip - ascent - toMoon - landing;
+    expect(rest).toBeGreaterThan(back);
+    expect(rest - back).toBeLessThan(300);
   });
 });

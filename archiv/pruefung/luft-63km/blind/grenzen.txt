@@ -1,0 +1,22 @@
+b/3                          Q 0.00716 Verlust 2.55e-05 Tx 193 Tmax 220 rx/R 2.35 nx 4.3e+14 xXe 9.1e-01 xO 0.01 FO 8.8e+14 offen 0 it 901 dT 0.0 chgT 1.3e-10
+b*3                          Q 0.00632 Verlust 3.20e-05 Tx 190 Tmax 220 rx/R 3.05 nx 8.9e+13 xXe 3.8e-02 xO 0.08 FO 3.2e+15 offen 0 it 901 dT 0.0 chgT 1.3e-10
+pess uv1                     Q 0.00497 Verlust 5.16e-01 Tx 275 Tmax 278 rx/R 3.22 nx 1.7e+14 xXe 9.7e-01 xO 0.01 FO 1.5e+15 offen 0 it 901 dT 0.0 chgT 6.3e-10
+UV Basis                     Schwelle uv = 137 (10% Verlust)
+UV K=0                       Schwelle uv = 6.07 (10% Verlust)
+UV K=100                     Schwelle uv = 745 (10% Verlust)
+UV CO2 1%                    Schwelle uv = 199 (10% Verlust)
+UV Wd=1                      Schwelle uv = 70.3 (10% Verlust)
+UV kO/10                     Schwelle uv = 93.3 (10% Verlust)
+UV O2 0.1%                   Schwelle uv = 141 (10% Verlust)
+UV O2 3%                     Schwelle uv = 329 (10% Verlust)
+UV pessimistisch             Schwelle uv = 198 (10% Verlust)
+UV b*3                       Schwelle uv = 182 (10% Verlust)
+UV Leitung/3                 Schwelle uv = 530 (10% Verlust)
+Welle n=1e+16                Schwelle Fw = 6.87e-05 (10% Verlust)
+Welle n=1e+17                Schwelle Fw = 0.000117 (10% Verlust)
+Welle n=5e+17                Schwelle Fw = 0.00025 (10% Verlust)
+Welle n=1e+18                Schwelle Fw = 0.000413 (10% Verlust)
+Welle pess n=5e17            Fw: kein Vorzeichenwechsel, Verlust(1e-08)=0.52 Verlust(1)=10
+Welle n=5e17 K=100           Schwelle Fw = 0.000129 (10% Verlust)
+K Basis                      Schwelle K = 991 (10% Verlust)
+K uv10                       Schwelle K = 306 (10% Verlust)

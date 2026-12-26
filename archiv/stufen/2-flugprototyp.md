@@ -1,8 +1,8 @@
 # Stufe 2 – Flugprototyp
 
-> Abgeschlossene Stufe (Protokoll). Beschreibt den Code im alten Maßstab; Weltaussagen sind überholt – es gilt [weltkarte.md](../weltkarte.md) und [weltenbau.md](../weltenbau.md). Aktueller Stand des Codes: [plan.md](../plan.md).
+> Abgeschlossene Stufe (Protokoll). Beschreibt den Code im alten Maßstab; Weltaussagen sind überholt – es gilt [weltkarte.md](../weltkarte.md) und [weltenbau.md](../../weltenbau.md). Aktueller Stand des Codes: [plan.md](../plan-2026-12-26.md).
 
-Stand: 6. Dezember 2026. Kurzer Plan für Stufe 2 aus [plan.md](../plan.md), Abschnitt 10.
+Stand: 6. Dezember 2026. Kurzer Plan für Stufe 2 aus [plan.md](../plan-2026-12-26.md), Abschnitt 10.
 
 ## Ziel
 

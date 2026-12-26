@@ -1,4 +1,4 @@
 - Vor jedem Ausrollen (Push auf `master`) die Version in `package.json` erhöhen.
-- Archivdateien nicht als gültig behandeln; gültige Zahlen stehen im Weltblatt `src/world/sheet2.ts` (die Weltkarte nennt Stand und Quelle).
+- Dateien in `archiv/` nicht als gültig behandeln; gültige Zahlen stehen im Weltblatt `src/world/sheet2.ts` (Stand und Quelle zum Nachschlagen: `archiv/weltkarte.md`).
 - Reihenfolge und Regeln für Rechnungen stehen nur in `ROADMAP.md`: gerechnet wird nur, was der Spieler sieht oder misst.
-- `npm run messung` laufen lassen, wenn sich Gelände, Grafik oder Ladezeit ändern (ROADMAP, Regel 5): alte und neue Version direkt nacheinander auf demselben Rechner; Ergebnis nach `messungen/<version>.json` (Mac) oder `messungen/<system>/<version>.json` (z. B. `messungen/linux/`). Ältere Versionen misst `scripts/messung-alt.sh <version>…`. Auffällige Zahlen wiederholen oder erklären.
+- `npm run messung` laufen lassen, wenn sich Gelände, Grafik oder Ladezeit ändern (ROADMAP, Regel 5): alte und neue Version direkt nacheinander auf demselben Rechner; Ergebnis nach `messungen/<version>-welt2.json` (Mac) oder `messungen/<system>/<version>-welt2.json` (z. B. `messungen/linux/`). Ältere Versionen misst `scripts/messung-alt.sh <version>…`. Auffällige Zahlen wiederholen oder erklären.

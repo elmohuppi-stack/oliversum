@@ -243,7 +243,11 @@ export class Hud {
     const slow = spec.kind === 'auto' ? (s.mode === 'landed' ? tr('Steht') : tr('Fährt'))
       : spec.kind === 'ballon' ? (s.mode === 'landed' ? tr('Am Boden') : tr('Fahrt'))
       : spec.kind === 'flieger' ? (s.mode === 'landed' ? tr('Steht') : s.touching ? tr('Rollt') : tr('Flug')) : null;
-    this.mode.textContent = foot ? foot.mode : slow ?? MODE_NAME(s.mode);
+    this.mode.textContent = foot ? foot.mode : slow ?? (s.manual && s.mode === 'flight' ? tr('Flug ohne Hilfe') : MODE_NAME(s.mode));
+    // from 80 % of what the airframe takes it is shown, over 100 % in red
+    const shown = !foot && s.mode !== 'landed' && (s.strain ?? 0) > 0.8;
+    if (shown) this.mode.textContent += ` · ${tr('Belastung')}\u00a0${Math.round(s.strain! * 100)}\u00a0%`;
+    this.mode.style.color = shown && s.strain! > 1 ? '#ff6b5e' : '';
     // one hint per line in the fold-out box
     this.keys.textContent = hint.split(' · ').join('\n');
     const airAlt = Math.max(0, foot ? foot.altitude : s.altitude - spec.groundOffset);

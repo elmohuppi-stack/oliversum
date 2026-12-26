@@ -1,8 +1,8 @@
 # Stufe 6 – Inhalt des Standard-Systems
 
-> Abgeschlossene Stufe (Protokoll). Beschreibt den Code im alten Maßstab; Weltaussagen sind überholt – es gilt [weltkarte.md](../weltkarte.md) und [weltenbau.md](../weltenbau.md). Aktueller Stand des Codes: [plan.md](../plan.md).
+> Abgeschlossene Stufe (Protokoll). Beschreibt den Code im alten Maßstab; Weltaussagen sind überholt – es gilt [weltkarte.md](../weltkarte.md) und [weltenbau.md](../../weltenbau.md). Aktueller Stand des Codes: [plan.md](../plan-2026-12-26.md).
 
-Stand: 8. Dezember 2026. Kurzer Plan und Stand für Stufe 6 aus [plan.md](../plan.md), Abschnitt 10.
+Stand: 8. Dezember 2026. Kurzer Plan und Stand für Stufe 6 aus [plan.md](../plan-2026-12-26.md), Abschnitt 10.
 
 ## Entscheidungen (7. Dezember 2026)
 
@@ -15,13 +15,13 @@ Stand: 8. Dezember 2026. Kurzer Plan und Stand für Stufe 6 aus [plan.md](../pla
 ## Teile, in dieser Reihenfolge
 
 1. **Monde und Kiesel** (0.6.0): Einflussbereiche in drei Ebenen (Sonne → Planet → Mond), Vorhersage, Zeitraffer und Karte mit Monden, Kiesel als Kratermond.
-2. ~~Orte und Logbuch~~: wandert hinter die Module (Stufe 7), davor ein kleiner Test mit einem Instrument. Konzept: [erkundung.md](erkundung.md).
+2. ~~Orte und Logbuch~~: wandert hinter die Module (Stufe 7), davor ein kleiner Test mit einem Instrument. Konzept: [erkundung.md](../../stufen/erkundung.md).
 3. **Wanderer**, der Komet mit Schweif (0.6.5).
    - Danach eingeschoben: **Planetenwerkstatt und Fernbild** (0.6.6).
 4. **Asteroidengürtel**, dicht, mit Instancing.
 5. ✅ **Gelände im Worker** (0.6.27), danach größere Außenplaneten und ✅ **Ringfels** mit Ringen und vier Monden (0.6.24). Gasplaneten später.
 6. ✅ **Tag und Nacht** mit echter Drehung (vorgezogen, 0.6.21).
-7. **Wunschliste vor dem Ende der Browserversion** (8. Dezember 2026): in dieser Reihenfolge: Fehler (✅ Achsneigung; Astronaut auf dem Falken, Astronaut auf der Karte und im Zeitraffer), Mobil, Weltraumcenter mit mehreren Flugkörpern, kleine Wünsche, Welt. Steht in [plan.md](../plan.md#wunschliste), Abschnitt 10.
+7. **Wunschliste vor dem Ende der Browserversion** (8. Dezember 2026): in dieser Reihenfolge: Fehler (✅ Achsneigung; Astronaut auf dem Falken, Astronaut auf der Karte und im Zeitraffer), Mobil, Weltraumcenter mit mehreren Flugkörpern, kleine Wünsche, Welt. Steht in [plan.md](../plan-2026-12-26.md#wunschliste), Abschnitt 10.
 
 ## Teil 1: Monde und Kiesel
 
@@ -58,7 +58,7 @@ Beim Spieler lag eine eigene Kopie des Standard-Systems von vor Kiesel im Browse
 
 ### Zwischendurch 0.6.4: Schubstufe und Tasten
 
-Vorbereitung für das modulare Schiff, Entscheidungen in [plan.md](../plan.md) Abschnitt 5.
+Vorbereitung für das modulare Schiff, Entscheidungen in [plan.md](../plan-2026-12-26.md) Abschnitt 5.
 
 - **Schubstufe wie KSP** (`src/input/throttle.ts`): Im Flug verstellen Shift und Strg eine Stufe, die stehen bleibt (in 1 s von 0 auf 100 %). Y (deutsch: Z) setzt voll, N auf null. Durch null hindurch hält sie einmal an, erst ein neuer Druck geht rückwärts. Die Anzeige zeigt „Schub · Stufe 40 %“. Schweben, Landen und Ganzkontrolle setzen die Stufe auf null, ebenso Autopilot und Kurs halten beim Start.
 - **Zeitraffer** nur mit Stufe null; eine laufende Stufe beendet ihn. Der Autopilot bricht nur ab, wenn man Schubtasten drückt, nicht wegen einer stehenden Stufe.
@@ -272,11 +272,11 @@ Gewünscht am 8. Dezember 2026: „dass der Boden in Nähe gut aussieht, das Lad
 - **Start:** Der Boden am Startplatz entsteht in den Workern (0,55 s statt 1,4 s), die anderen Körper kommen in den ersten Bildern nach; das Backen der Fernbilder wartet, bis der Boden steht. Spielbereit nach 1,9 statt 3,0 s.
 - **Hänger beim Fliegen,** gefunden mit der Spur: ein Fernbild ging erst beim ersten Zeichnen auf die Grafikkarte, 24 MB auf einmal (jetzt beim Eintreffen, 1 MB je Bild, `cubeUpload.ts`); eine WebGL-Abfrage wartete 0,2 s auf die Grafikkarte; ein Shader wurde erst mitten im Abstieg übersetzt (jetzt alles beim Laden einmal gezeichnet); die Felder schickten 0,9 MB je Bild hinauf; der Speicher der Fernbilder kodierte auf der Grafikkarte; der Kometenschweif rechnete auch weit weg jedes Bild. Übrig: drei Hänger von 60–106 ms im Abstieg (Warten auf die Grafikkarte), vorher 147 und 224 ms, im Tiefflug keiner über 46 ms.
 - **Boden nah schärfer:** Rauschtextur und Fernbild anisotrop gefiltert, das Detail blendet nach der kurzen Seite des Bildpunkts aus. In der Werkstatt bei 2 m und 20 m Höhe deutlich mehr Struktur bis in 50 m Abstand, vorher verwaschen.
-- **Offen:** Streuung (Gras, Steine, Büsche als Instanzen) an den feinsten Kacheln ist der nächste Schritt für den Boden nah ([plan.md, Abschnitt 6](../plan.md#oberflaechen)). Der Wald erscheint unter 1 800 m · k über dem Meer auf einmal; das kostet im ersten Bild etwa 0,1 s auf der Grafikkarte.
+- **Offen:** Streuung (Gras, Steine, Büsche als Instanzen) an den feinsten Kacheln ist der nächste Schritt für den Boden nah ([plan.md, Abschnitt 6](../plan-2026-12-26.md#oberflaechen)). Der Wald erscheint unter 1 800 m · k über dem Meer auf einmal; das kostet im ersten Bild etwa 0,1 s auf der Grafikkarte.
 
 ## Zwischendurch 0.6.28: Astronauten-Fehler
 
-Teil A der Wunschliste ([plan.md](../plan.md#wunschliste)):
+Teil A der Wunschliste ([plan.md](../plan-2026-12-26.md#wunschliste)):
 
 - **Aufstehen auf dem, worauf er liegt:** Das Aufstehen sucht unter dem Schwerpunkt und unter jeder Kugel, die gerade aufliegt (Boden oder Schiff), und nimmt die höchste Stelle, die trägt und nicht zu steil ist. Findet es keine, schiebt es ihn mit 1 m/s von dem Schiff weg, auf dem er liegt, und er rutscht über die Kante. `rise.test.ts` wirft ihn 24-mal auf den Rücken des Falken; mit dem alten Code fiel er in einem Fall 2,7 m tief auf den Boden.
 - **Karte:** Die Karte nimmt Flugkörper als Liste (`MapCraft`): den, dem sie folgt, und die anderen. Der Astronaut hat ein rundes grünes Zeichen, die anderen sind blasser. Vorhersage und Ap/Pe gelten für den, dem sie folgt; am Boden zeigt sie keine Bahn.
@@ -289,11 +289,11 @@ Gewünscht am 8. Dezember 2026: steht der Astronaut stabil, soll der Zeitraffer 
 
 - **Ruhig stehen** (`atRest`): im Stand, eine halbe Sekunde ohne Eingabe und mit weniger als 5 cm/s gegenüber dem, worauf er steht. Der Astronaut merkt sich, worauf er steht (`standsOn`: der Zustand des Schiffs, oder null für den Boden).
 - **Zeitraffer:** Ruhig auf dem Boden oder auf einem gelandeten Schiff geht er bis 1000×. Er dreht dabei mit dem Boden mit wie ein gelandetes Schiff (`carry`), auch seine Blickrichtung. Auf einem Schiff im Flug oder einem Brocken gibt es nur Physik-Zeitraffer. Im Spiel geprüft: 50 Minuten bei 1000×, fast zwei Drehungen von Grünhafen, Abstand zum Falken blieb auf den Zentimeter gleich, auf dem Boden wie auf dem Rücken.
-- **Was noch fehlt,** damit er ganz wie ein Flugkörper gilt (Spielstände, Ziel, Manöverknoten), gehört zu Teil C der Wunschliste ([plan.md](../plan.md#wunschliste)).
+- **Was noch fehlt,** damit er ganz wie ein Flugkörper gilt (Spielstände, Ziel, Manöverknoten), gehört zu Teil C der Wunschliste ([plan.md](../plan-2026-12-26.md#wunschliste)).
 
 ## Zwischendurch 0.6.31: Mannschaft und mehrere Flugkörper (Wunschliste C, Teil 1)
 
-Entschieden am 8. Dezember 2026: Mannschaft wie in KSP, Weltraumcenter als Bildschirm ([plan.md](../plan.md#wunschliste), Teil C).
+Entschieden am 8. Dezember 2026: Mannschaft wie in KSP, Weltraumcenter als Bildschirm ([plan.md](../plan-2026-12-26.md#wunschliste), Teil C).
 
 - **Datenmodell:** `ShipSpec` hat `seats` und `needsPilot` (Falke: 2, ja). Jedes Schiff (`Craft`) hat `crew` (Name und Jetpack-Vorrat je Astronaut) und seine Manöverknoten, solange ein anderer gesteuert wird. Astronauten draußen sind `Walker` (Zustand, Bezugskörper, Name, eigenes Modell). Gesteuert wird ein Schiff (`cur`) oder ein Astronaut (`me`); `astro` ist der Zustand des gesteuerten Astronauten wie bisher.
 - **Unbeaufsichtigte Astronauten** rechnen jeden Schritt mit leerer Eingabe in ihrem eigenen Bezugssystem, mit den Schiffen in der Nähe als Untergrund; im Zeitraffer drehen sie stehend mit dem Boden oder ziehen ihre Bahn. Geprüft: 40 Minuten bei 1000×, Juri stand danach auf den Zentimeter am selben Fleck.
@@ -375,7 +375,7 @@ Wunsch des Spielers (8. Dezember 2026): Kiesel soll dieselbe Richtung umkreisen,
 
 ## Zwischendurch 0.6.41: Einstellung „Glanz“
 
-Erster Punkt aus **D. Kleine Wünsche** ([plan.md](../plan.md#wunschliste)), entschieden am 8. Dezember 2026 (Frage 13: „Glanzlichter auf Metall und Wasser, das Strahlen der Sonne, das Leuchten des Kometenschweifs“).
+Erster Punkt aus **D. Kleine Wünsche** ([plan.md](../plan-2026-12-26.md#wunschliste)), entschieden am 8. Dezember 2026 (Frage 13: „Glanzlichter auf Metall und Wasser, das Strahlen der Sonne, das Leuchten des Kometenschweifs“).
 
 - **Materialien** (`src/view/gloss.ts`): Metall und Wasser melden sich mit `glossy(...)` an; ihre eigenen Werte werden gemerkt. Aus: Rauheit 1, kein Metall, kein Klarlack (Schiff samt Kabinenglas, Astronaut samt Visier, Wasser und Methan). Lava glüht aus sich selbst und bleibt. Ein Material, das erst später entsteht (ein zweites Schiff), beginnt gleich matt und bekommt beim Einschalten seine Werte zurück.
 - **Glühen am Bildschirm** (`applyGraphics` in `main.ts`): `bloom.enabled = Grafik nicht „Niedrig“ && Glanz`. Damit verschwindet das Strahlen der Sonne, der Lava und der Sterne, was auf schwachen Geräten Arbeit spart.

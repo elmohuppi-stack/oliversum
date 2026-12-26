@@ -1,12 +1,12 @@
 # Weltkarte: was trägt, was daran hängt, wie sicher es ist
 
-Stand: 19. Dezember 2026: **die Welt ist eingefroren**; Reihenfolge und Regeln für Rechnungen stehen nur in [ROADMAP.md](ROADMAP.md). Erstellt am 10. Dezember 2026, nach Version 0.6.66. Wunsch des Spielers: Nach dem Fehler mit der Perfluorkohlenstoff-Luft (c_p = 4k angenommen statt nachgeschlagen; die Luft war nicht einmal gebunden, Anhang O.8–O.10) soll so etwas nicht wieder passieren. Dieses Dokument hat drei Hauptteile (dazu Pflege und die Prüfprotokolle in Abschnitt 5):
+Stand: 19. Dezember 2026: **die Welt ist eingefroren**; Reihenfolge und Regeln für Rechnungen stehen nur in [ROADMAP.md](../ROADMAP.md). Erstellt am 10. Dezember 2026, nach Version 0.6.66. Wunsch des Spielers: Nach dem Fehler mit der Perfluorkohlenstoff-Luft (c_p = 4k angenommen statt nachgeschlagen; die Luft war nicht einmal gebunden, Anhang O.8–O.10) soll so etwas nicht wieder passieren. Dieses Dokument hat drei Hauptteile (dazu Pflege und die Prüfprotokolle in Abschnitt 5):
 
 1. **Die Arbeitsweise und der Prüfstandard** – wie ein Wert bestätigt wird und wer prüft.
 2. **Die Karte** – die Hauptthemen des Weltenbaus, ihre Abhängigkeiten, ihre Enge und Reichweite, ihr Prüfstand.
-3. **Pflege und Eingangsliste** – wie die Karte aktuell bleibt (die Rangliste ist seit 19. Dezember 2026 durch die [Roadmap](ROADMAP.md) ersetzt).
+3. **Pflege und Eingangsliste** – wie die Karte aktuell bleibt (die Rangliste ist seit 19. Dezember 2026 durch die [Roadmap](../ROADMAP.md) ersetzt).
 
-Der Weltenbau ([weltenbau.md](weltenbau.md), seit 11. Dezember 2026 aus plan.md ausgelagert) bleibt die Erzählung und das Protokoll der Entscheidungen; [plan.md](plan.md) beschreibt nur noch das Spiel. **Die tragenden Werte selbst stehen im Weltblatt** (`src/world/sheet2.ts`, Tests `sheet2.test.ts`); diese Karte nennt Stand, Abhängigkeit und Quelle.
+Der Weltenbau ([weltenbau.md](../weltenbau.md), seit 11. Dezember 2026 aus plan.md ausgelagert) bleibt die Erzählung und das Protokoll der Entscheidungen; [plan.md](plan-2026-12-26.md) beschreibt nur noch das Spiel. **Die tragenden Werte selbst stehen im Weltblatt** (`src/world/sheet2.ts`, Tests `sheet2.test.ts`); diese Karte nennt Stand, Abhängigkeit und Quelle.
 
 ---
 
@@ -14,9 +14,9 @@ Der Weltenbau ([weltenbau.md](weltenbau.md), seit 11. Dezember 2026 aus plan.md 
 
 ### 1.1 Die Heuristik: Enge und Reichweite
 
-**Seit 19. Dezember 2026 bestimmt sie nicht mehr, was gerechnet wird** ([ROADMAP, Regeln](ROADMAP.md#regeln)): gerechnet wird nur, was der Spieler sieht oder misst. E und R bleiben in der Knoten-Tabelle als Beschreibung, wie viel an einem Wert hängt.
+**Seit 19. Dezember 2026 bestimmt sie nicht mehr, was gerechnet wird** ([ROADMAP, Regeln](../ROADMAP.md#regeln)): gerechnet wird nur, was der Spieler sieht oder misst. E und R bleiben in der Knoten-Tabelle als Beschreibung, wie viel an einem Wert hängt.
 
-Die Regel der Enge ([weltenbau.md, Abschnitt 0](weltenbau.md#universum)) gilt, mit der Schärfung vom 10. Dezember 2026:
+Die Regel der Enge ([weltenbau.md, Abschnitt 0](../weltenbau.md#universum)) gilt, mit der Schärfung vom 10. Dezember 2026:
 
 - **Enge (E, 1–5):** Wie wenige Erklärungen lässt die Physik zu? „Die Sonne hat nicht genug Energie in sich“ ist enger als „Sie hat genug, aber der Umwandlungsweg ist unklar“. „Das System fliegt in kurzer Zeit auseinander“ ist enger als „ein Mond kann nicht so entstanden sein“.
 - **Reichweite (R, 1–5):** Wie viel anderes im Spiel und im Universum hängt daran? **Die Reichweite zählt mehr als die Enge.** Ein Fehler in einem weit reichenden Wert zieht alles nach sich, auch wenn er auf den ersten Blick locker aussieht.
@@ -35,7 +35,7 @@ Jeder tragende Wert in der Karte trägt eine Stufe:
 | **D** | gesetzt | eine Entscheidung oder Anomalie; sie wird nicht hergeleitet, aber ihre **Folgen** müssen A oder B sein |
 | **X** | offen oder widerlegt | ein Befund ohne Lösung; er darf im Plan nicht als Tatsache stehen |
 
-**Regel** (seit 19. Dezember 2026): **Stufe A brauchen nur die Zahlen, die der Spieler misst** ([ROADMAP 6](ROADMAP.md#messbar)). Für sie entfällt die blinde Zweitprüfung, wenn Quelle, Skript und Test stehen; Bedingung (3) ist dann eine zweite Quelle. Alle anderen Werte dürfen auf B oder C stehen; Setzungen (D) brauchen keine Folgen auf A.
+**Regel** (seit 19. Dezember 2026): **Stufe A brauchen nur die Zahlen, die der Spieler misst** ([ROADMAP 6](../ROADMAP.md#messbar)). Für sie entfällt die blinde Zweitprüfung, wenn Quelle, Skript und Test stehen; Bedingung (3) ist dann eine zweite Quelle. Alle anderen Werte dürfen auf B oder C stehen; Setzungen (D) brauchen keine Folgen auf A.
 
 ### 1.3 Wie geprüft wird – und warum ein KI-Agent nicht sich selbst prüft
 
@@ -172,7 +172,7 @@ E = Enge, R = Reichweite, P = E × R. Stufe nach 1.2. „zu prüfen“ heißt: h
 
 | ID | Wert | E | R | P | Stufe | hängt an | wirkt auf | Stand und Quelle |
 |---|---|---|---|---|---|---|---|---|
-| S1 | Code: Maßstab 1:100, 10 bar Xenon (58 kg/m³, Bahn 789 m/s), **ohne Feuer**, **Tag 4–6 h, Jahr 25 d, Zeitraffer** | 4 | 4 | 16 | **X** | L2, F9, T1, Z1 | Spielgefühl | im Code als Newton (`welt2`); von Hand noch nicht geflogen ([ROADMAP](ROADMAP.md), 2.3) |
+| S1 | Code: Maßstab 1:100, 10 bar Xenon (58 kg/m³, Bahn 789 m/s), **ohne Feuer**, **Tag 4–6 h, Jahr 25 d, Zeitraffer** | 4 | 4 | 16 | **X** | L2, F9, T1, Z1 | Spielgefühl | im Code als Newton (`welt2`); von Hand noch nicht geflogen ([ROADMAP](../ROADMAP.md), 2.3) |
 | T1 | **Kein Feuer an offener Luft**: bei 1 % O₂ erwärmt eine Flamme das Gemisch nur um ~200 K (nötig ~1 500 K) | 3 | 4 | 12 | D (Folgen C) | L0 | Fahrzeugantrieb, Metallurgie, Gesellschaft, S1 | Spieler 11.12.2026; Rechnung ~4 kJ je mol Luft |
 | T2 | Ballon in 10 bar Xenon: Sonnen- oder Gasballon (kein Brenner, T1); ein CO₂-Gasballon trägt ~38 kg/m³ | 2 | 2 | 4 | C | L2, T1 | Fahrzeuge | eigene Überschlagsrechnung |
 | Z1 | **Zeit: Echtzeit mit Zeitraffer** (wie KSP) | – | 4 | – | D | P2, F7 | S1, Spielablauf | Spielentscheidung; Flüge 5.26 |
@@ -192,17 +192,17 @@ Die Knoten des Stands vom 10. Dezember 2026 (G = 1000×) sind überholt. Der vol
 
 ## 3. Die Rangliste (entfallen)
 
-Seit dem 19. Dezember 2026 gibt es keine Rangliste mehr: Die Welt ist eingefroren, und was als Nächstes kommt, steht in [ROADMAP.md](ROADMAP.md). Die letzte Fassung steht in Git (`git show 950003a:weltkarte.md`), die Vollfassung vom 13. Dezember im [Archiv](weltenbau-archiv.md#rangliste-der-weltkarte-abschnitt-3-vollständig-stand-13-dezember-2026).
+Seit dem 19. Dezember 2026 gibt es keine Rangliste mehr: Die Welt ist eingefroren, und was als Nächstes kommt, steht in [ROADMAP.md](../ROADMAP.md). Die letzte Fassung steht in Git (`git show 950003a:weltkarte.md`), die Vollfassung vom 13. Dezember im [Archiv](weltenbau-archiv.md#rangliste-der-weltkarte-abschnitt-3-vollständig-stand-13-dezember-2026).
 
 ---
 
 ## 4. Pflege
 
-Die Regeln für Rechnungen stehen in [ROADMAP.md, Regeln](ROADMAP.md#regeln). Für diese Karte gilt:
+Die Regeln für Rechnungen stehen in [ROADMAP.md, Regeln](../ROADMAP.md#regeln). Für diese Karte gilt:
 
 1. **Eine Wahrheit:** Zahlen stehen im Weltblatt `src/world/sheet2.ts` (Tests `sheet2.test.ts`); die Karte nennt Stand, Abhängigkeit und Quelle.
 2. **Ersetzen statt anhängen;** keine Nachträge auf Nachträge.
-3. **Neue Befunde** kommen als Zeile in die Eingangsliste (Abschnitt 8), aber nur, wenn sie eine Zahl betreffen, die der Spieler sieht oder misst. Alles andere geht als Kandidat in die [Rätselbank](ROADMAP.md#raetselbank).
+3. **Neue Befunde** kommen als Zeile in die Eingangsliste (Abschnitt 8), aber nur, wenn sie eine Zahl betreffen, die der Spieler sieht oder misst. Alles andere geht als Kandidat in die [Rätselbank](../ROADMAP.md#raetselbank).
 4. **Eine Rechnung** liegt in `pruefung/r3/<name>/` mit `README.md`, hat höchstens eine Sitzung und endet mit einer Zahl im Weltblatt oder einer Setzung.
 5. Ändert sich ein Knoten, werden die Knoten in seiner Spalte „wirkt auf“ mit „zu prüfen“ markiert, aber nur nachgerechnet, wenn sie messbar sind.
 6. Steht eine Rechnung, deren Ergebnis eine Wahl ist, bekommt der Knoten die Stufe **Entscheidung**, bis der Spieler gewählt hat. Die Frage an ihn ist eine Spielfrage mit Vorschlag.
@@ -1439,9 +1439,9 @@ Die Befunde der Durchsichten 6 und 7 (13. Dezember 2026) stehen nicht mehr als e
 
 ## 8. Eingangsliste
 
-Neue Befunde landen **nur hier**, eine Zeile je Befund, und nur, wenn sie eine Zahl betreffen, die der Spieler sieht oder misst ([ROADMAP, Regeln](ROADMAP.md#regeln)). Die Spalte „Stelle“ nennt die Scheibe der Roadmap, die den Befund braucht; vorher wird er nicht gerechnet. Nichts hier gilt als Tatsache.
+Neue Befunde landen **nur hier**, eine Zeile je Befund, und nur, wenn sie eine Zahl betreffen, die der Spieler sieht oder misst ([ROADMAP, Regeln](../ROADMAP.md#regeln)). Die Spalte „Stelle“ nennt die Scheibe der Roadmap, die den Befund braucht; vorher wird er nicht gerechnet. Nichts hier gilt als Tatsache.
 
-Am 19. Dezember 2026 aufgelöst: 24 Zeilen sind erledigt, gesetzt oder ruhen (Wortlaut im [Archiv](weltenbau-archiv.md#eingangsliste-der-weltkarte-aufgelöst-19-dezember-2026), Zuordnung in [ROADMAP 6](ROADMAP.md#raetselbank)). Am 22. Dezember 2026 erledigt: Realgas (im Code seit 0.6.88/0.6.89) und Kältefalle (Setzung: Tropopause 220 K, kein Xenonnebel an Gipfeln). Übrig sind zwei.
+Am 19. Dezember 2026 aufgelöst: 24 Zeilen sind erledigt, gesetzt oder ruhen (Wortlaut im [Archiv](weltenbau-archiv.md#eingangsliste-der-weltkarte-aufgelöst-19-dezember-2026), Zuordnung in [ROADMAP 6](../ROADMAP.md#raetselbank)). Am 22. Dezember 2026 erledigt: Realgas (im Code seit 0.6.88/0.6.89) und Kältefalle (Setzung: Tropopause 220 K, kein Xenonnebel an Gipfeln). Übrig sind zwei.
 
 | Datum | Befund | E | R | Stelle |
 |---|---|---|---|---|

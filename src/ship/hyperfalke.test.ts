@@ -9,7 +9,7 @@ describe('Hyper-Falke', () => {
     const dv = deltaV(HYPERFALKE, HYPERFALKE.fuelMass);
     expect(dv).toBeGreaterThan(6950);
     expect(dv).toBeLessThan(7100);
-    expect(dv).toBeGreaterThan(3 * deltaV(FALKE, FALKE.fuelMass));
+    expect(dv).toBeGreaterThan(2 * deltaV(FALKE, FALKE.fuelMass));
   });
 
   it('ist eine Art von Falke, ist wählbar und wird als eigene Art gespeichert', () => {

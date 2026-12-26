@@ -1,6 +1,6 @@
 # Oliversum – Weltenbau-Archiv
 
-Hier liegt, was im Anhang von plan.md/weltenbau.md stand und seit dem Maßstab 1:100 (Frage 62, 11. Dezember 2026) oder durch spätere Entscheidungen **überholt** ist: Zahlen und Widersprüche der Welt mit G = 1000×, die Fluorkohlenstoff-Luft und die Kapitelprüfungen von 10. Dezember 2026. **Nichts hier gilt als Tatsache.** Es bleibt zum Nachlesen, warum etwas entschieden wurde. Was weiter gilt, steht in [plan.md](plan.md) (Anhang „Bereinigung Spiel ↔ Code“), in [weltenbau.md, 13.0](weltenbau.md#neu-1-100) (Merkliste) und in [weltkarte.md](weltkarte.md) (1.3).
+Hier liegt, was im Anhang von plan.md/weltenbau.md stand und seit dem Maßstab 1:100 (Frage 62, 11. Dezember 2026) oder durch spätere Entscheidungen **überholt** ist: Zahlen und Widersprüche der Welt mit G = 1000×, die Fluorkohlenstoff-Luft und die Kapitelprüfungen von 10. Dezember 2026. **Nichts hier gilt als Tatsache.** Es bleibt zum Nachlesen, warum etwas entschieden wurde. Was weiter gilt, steht in [plan.md](plan-2026-12-26.md) (Anhang „Bereinigung Spiel ↔ Code“), in [weltenbau.md, 13.0](../weltenbau.md#neu-1-100) (Merkliste) und in [weltkarte.md](weltkarte.md) (1.3).
 
 <a id="anhang-widersprueche"></a>
 ## Anhang (vorläufig): Wiederholungen, Widersprüche, Code ↔ Weltenbau (Stand 10.12.2026, nach 0.6.65)
@@ -1977,7 +1977,7 @@ Sortiert nach Priorität, bei Gleichstand nach Reichweite, dann nach dem, was an
 | – | L1, T1, P6 | ~~Halten des Xenons, Feuer, Magnetfeld~~ | – | D | entschieden oder über F4/F6 getragen (11. Dezember 2026); P6 nur noch für Strahlung |
 | – | F11, P1 alt, F5, „UV-arm“ alt, Radonsee | ~~Thorium, Sonnenenergie, ruhiger Stern, Druck über den Radonsee~~ | – | erledigt, aufgegangen oder widerlegt | siehe „Erledigt“ in 2.2 |
 
-**Widerspruch zur Prüfregel (festgehalten am 11. Dezember 2026):** Rang 1 (F7 + G1, Stufe B) und Rang 5 (F4 + P2, D / B) haben Priorität 25. Dasselbe gilt für Rang 4 (L9 + A1), 6 (L5), 7 (L2 + S1) und 8–9 (L3, P0), die ebenfalls unter Stufe A liegen. Nach [Abschnitt 1.2](#12-die-prüfstufen) braucht E × R ≥ 16 aber Stufe A, also Quelle, Skript, zweite unabhängige Herleitung und Weltblatt-Test. Bis dahin gelten diese Punkte nicht als „stehen“. Die Blindprüfung 5.21 (Rang 1) ist ein Schritt auf Stufe A, aber noch kein Abschluss: Sie wich in mehreren Punkten von der eigenen Rechnung ab (Bahnhöhe, Gasriesen, Druck der kalten Schwester, Xenon der heißen Schwester, Ballon), und die Gründe stehen in 5.21; offen sind Skript-Ablage, Quellenbelege und der Weltblatt-Test. Die Angabe „blind geprüft“ im Fahrplan ([weltenbau.md, Abschnitt 11](weltenbau.md#fahrplan)) und in der Rangliste meint nur die Prüfung durch einen Agenten, nicht Stufe A.
+**Widerspruch zur Prüfregel (festgehalten am 11. Dezember 2026):** Rang 1 (F7 + G1, Stufe B) und Rang 5 (F4 + P2, D / B) haben Priorität 25. Dasselbe gilt für Rang 4 (L9 + A1), 6 (L5), 7 (L2 + S1) und 8–9 (L3, P0), die ebenfalls unter Stufe A liegen. Nach [Abschnitt 1.2](#12-die-prüfstufen) braucht E × R ≥ 16 aber Stufe A, also Quelle, Skript, zweite unabhängige Herleitung und Weltblatt-Test. Bis dahin gelten diese Punkte nicht als „stehen“. Die Blindprüfung 5.21 (Rang 1) ist ein Schritt auf Stufe A, aber noch kein Abschluss: Sie wich in mehreren Punkten von der eigenen Rechnung ab (Bahnhöhe, Gasriesen, Druck der kalten Schwester, Xenon der heißen Schwester, Ballon), und die Gründe stehen in 5.21; offen sind Skript-Ablage, Quellenbelege und der Weltblatt-Test. Die Angabe „blind geprüft“ im Fahrplan ([weltenbau.md, Abschnitt 11](../weltenbau.md#fahrplan)) und in der Rangliste meint nur die Prüfung durch einen Agenten, nicht Stufe A.
 
 **Was die Rangliste sagt:** Die Luft steht jetzt auf einer benannten Anomalie (dem Leuchtkörper) statt auf einer Kette von Flicken. Die engste offene Arbeit ist nicht mehr Physik der Luft, sondern **das System für das Spiel** (Rang 1): Es soll mit kleinen Raketen erreichbar sein und gibt dem Erkunden seine Ziele. Danach kommen die **Ankunft des Xenons** und die **Zeit für das Leben** – letztere ist eher eine Frage der Erzählung als der Rechnung.
 
@@ -1991,7 +1991,7 @@ Wortgleich aus [weltkarte.md](weltkarte.md) übernommen (Roadmap 1.3). Die Befun
 
 ## 6. Nachtrag: Durchsicht auf Fehler und Uneinigkeiten – 13. Dezember 2026
 
-Dieser Nachtrag hält fest, was eine Durchsicht der Karte am 13. Dezember 2026 an Fehlern und Uneinigkeiten gefunden hat. **Die bestätigten Korrekturen sind eingearbeitet** (Abschnitt E zeigt, wo); was offen blieb, steht als Fragen 75–82 in [plan.md](plan.md). Jede Zeile nennt die Stelle (Abschnitt und Zeile im Stand vor diesem Nachtrag), den Befund, die Nachrechnung und den Korrekturvorschlag. Zeilenangaben beziehen sich auf die Datei vor dem Anhängen dieses Abschnitts (1 503 Zeilen).
+Dieser Nachtrag hält fest, was eine Durchsicht der Karte am 13. Dezember 2026 an Fehlern und Uneinigkeiten gefunden hat. **Die bestätigten Korrekturen sind eingearbeitet** (Abschnitt E zeigt, wo); was offen blieb, steht als Fragen 75–82 in [plan.md](plan-2026-12-26.md). Jede Zeile nennt die Stelle (Abschnitt und Zeile im Stand vor diesem Nachtrag), den Befund, die Nachrechnung und den Korrekturvorschlag. Zeilenangaben beziehen sich auf die Datei vor dem Anhängen dieses Abschnitts (1 503 Zeilen).
 
 **Übersicht nach Dringlichkeit**
 
@@ -2226,7 +2226,7 @@ Außerdem zeigt die Nachrechnung: Die blinde Prüfung 5.23 benutzt dasselbe fals
 
 ## 7. Nachtrag: Kritische Durchsicht von Rechnungen, Abhängigkeiten und Methode – 13. Dezember 2026
 
-Eine zweite Durchsicht nach Nachtrag 6, auf Wunsch des Spielers: Rechnungen, Laufpfad, Abhängigkeiten nach Enge und Reichweite, Methoden. **Eigene Rechnungen, Stufe C, nicht blind geprüft; Stoffdaten aus dem Gedächtnis.** Skripte: `pruefung/r3/durchsicht-7/` (`check.py`, `ret.py`). Nachgerechnet und **bestätigt** wurden: Leuchtkörper (7 km/s, 25 d, 1,6·10²³ W, R 15 700 km, mittlere Dichte ~1 090 kg/m³, Kelvin-Helmholtz-Zeit nur ~26 000 a, also wirklich eine Anomalie), Grünhafen (5,93·10¹⁸ kg, 5 526 kg/m³, Flucht 1,116 km/s), O₂-Inventar 1,26·10¹³ kg, Synchronbahn 687 km bei 5 h, Diffusionsgrenze des O₂ durch Xenon ~6–25 kg/s (passt zu L9 und zum Prüfer in 5.23; kaum abhängig von der Exobase, weil diese bei ~2,5 R liegt und O₂ dort λ ≈ 4 hat). Die offenen Befunde stehen als Fragen 83–88 in [plan.md](plan.md#fragen).
+Eine zweite Durchsicht nach Nachtrag 6, auf Wunsch des Spielers: Rechnungen, Laufpfad, Abhängigkeiten nach Enge und Reichweite, Methoden. **Eigene Rechnungen, Stufe C, nicht blind geprüft; Stoffdaten aus dem Gedächtnis.** Skripte: `pruefung/r3/durchsicht-7/` (`check.py`, `ret.py`). Nachgerechnet und **bestätigt** wurden: Leuchtkörper (7 km/s, 25 d, 1,6·10²³ W, R 15 700 km, mittlere Dichte ~1 090 kg/m³, Kelvin-Helmholtz-Zeit nur ~26 000 a, also wirklich eine Anomalie), Grünhafen (5,93·10¹⁸ kg, 5 526 kg/m³, Flucht 1,116 km/s), O₂-Inventar 1,26·10¹³ kg, Synchronbahn 687 km bei 5 h, Diffusionsgrenze des O₂ durch Xenon ~6–25 kg/s (passt zu L9 und zum Prüfer in 5.23; kaum abhängig von der Exobase, weil diese bei ~2,5 R liegt und O₂ dort λ ≈ 4 hat). Die offenen Befunde stehen als Fragen 83–88 in [plan.md](plan-2026-12-26.md#fragen).
 
 ### A. Die Oberschicht hat mehr Heizquellen als XUV (Enge 5, Reichweite 5) – Frage 83
 
@@ -2327,7 +2327,7 @@ Grob, ab Grünhafens Bahn, mit Ballon daheim (+1,1–1,2), Rückkehr mit Eintrit
 
 ## Eingangsliste der Weltkarte (aufgelöst 19. Dezember 2026)
 
-Wortlaut der 28 Zeilen vor der Auflösung nach der neuen Roadmap (Welt 1.0 eingefroren). Was mit jeder Zeile geschah, steht in [ROADMAP.md, Abschnitt 6](ROADMAP.md#raetselbank); vier Zeilen stehen weiter in der Weltkarte, Abschnitt 8.
+Wortlaut der 28 Zeilen vor der Auflösung nach der neuen Roadmap (Welt 1.0 eingefroren). Was mit jeder Zeile geschah, steht in [ROADMAP.md, Abschnitt 6](../ROADMAP.md#raetselbank); vier Zeilen stehen weiter in der Weltkarte, Abschnitt 8.
 
 | Datum | Befund | E | R | Stelle |
 |---|---|---|---|---|

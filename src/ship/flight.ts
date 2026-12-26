@@ -4,8 +4,9 @@
 import { Matrix4, Quaternion, Vector3 } from 'three';
 import { airDensity, gravityAt } from '../physics/gravity';
 import { windAt } from '../physics/wind';
-import { airFactorSea, machOf, noFire, soundSpeed } from '../physics/sound';
+import { airFactorSea, machOf, noFire, seaDensity, soundSpeed } from '../physics/sound';
 import { aero, newAeroResult } from './aero';
+import { heldPath, trimAngle } from './trim';
 import { airThrust, burn, lightness, propellerShare } from './fuel';
 import { groundNormal, groundRadius, seaRadius, surfaceRadius } from '../physics/ground';
 import { clamp, rng } from '../world/noise';
@@ -71,6 +72,12 @@ export interface ShipState {
   liftTimer: number;
   /** seconds the attitude control is knocked out after a crash */
   stun: number;
+  /** the flight path the trim holds, rad above the horizon, taken when the stick was let go (missing: not trimming) */
+  trimPath?: number;
+  /** flight without the flight aid (3.3): where the stick is, −1…1 per axis; the flaps follow it */
+  stick?: Vector3;
+  /** the last step was flown without the flight aid */
+  manual?: boolean;
   /** landed and at rest: the simulation pauses for the ship */
   asleep: boolean;
   still: number;
@@ -108,6 +115,10 @@ export interface ShipState {
   aoa: number;
   stalled: boolean;
   lift: number;
+  /** what the air asks of the airframe as a share of what it takes (3.4): the larger of g and dynamic pressure */
+  strain?: number;
+  /** 0..1: damage building up while over the limit; at 1 a hull point goes */
+  fatigue?: number;
   /** fuel left, kg */
   fuel: number;
   /** 0..1: share of the engine thrust that came from breathing air in the last step */
@@ -129,7 +140,7 @@ export type ShipEvent =
   | { type: 'destroyed'; speed: number; cause: Cause }
   | { type: 'empty' };
 
-export type Cause = 'ground' | 'sun' | 'water' | 'lava';
+export type Cause = 'ground' | 'sun' | 'water' | 'lava' | 'load';
 
 export const HULL_MAX = 3;
 /** how fast the engines swivel, rad/s: half a turn in half a second */
@@ -251,6 +262,8 @@ const shipUp = new Vector3(), dHat = new Vector3(), tb = new Vector3(), ctrl = n
 const arm = new Vector3(), wp = new Vector3(), dir = new Vector3(), n = new Vector3(), vp = new Vector3(), vt = new Vector3();
 const F = new Vector3(), tmp = new Vector3(), tmp2 = new Vector3(), corrN = new Vector3();
 const windV = new Vector3(), hold = new Vector3();
+const aimAir = newAeroResult(), aimLimit = new Vector3();
+const trimV = new Vector3(), trimTurn = new Vector3(), flapV = new Vector3();
 const fwdW = new Vector3(), roll = new Vector3(), side = new Vector3();
 const aeroOut = newAeroResult();
 const qa = new Quaternion(), qb = new Quaternion(), qInv = new Quaternion(), qe = new Quaternion(), ident = new Quaternion();
@@ -267,10 +280,10 @@ function invInertia(s: ShipState, spec: ShipSpec, v: Vector3, out: Vector3): Vec
 }
 
 /** limits an angular acceleration given in the ship frame to what the attitude control can do */
-function limitControl(a: Vector3, spec: ShipSpec): Vector3 {
-  a.x = clamp(a.x, -spec.controlAccel.x, spec.controlAccel.x);
-  a.y = clamp(a.y, -spec.controlAccel.y, spec.controlAccel.y);
-  a.z = clamp(a.z, -spec.controlAccel.z, spec.controlAccel.z);
+function limitControl(a: Vector3, max: Vector3): Vector3 {
+  a.x = clamp(a.x, -max.x, max.x);
+  a.y = clamp(a.y, -max.y, max.y);
+  a.z = clamp(a.z, -max.z, max.z);
   return a;
 }
 
@@ -291,7 +304,18 @@ export interface StepOptions {
   infiniteFuel?: boolean;
   /** game time in seconds, for the wind (13.11); missing: the wind stands still at time 0 */
   time?: number;
+  /** false: no flight aid (3.3) - the stick puts the flaps, nothing holds turn rates or the flight path. Only in the flight
+   *  mode of a ship with an airframe, and not while it is aligned automatically */
+  assist?: boolean;
 }
+
+/** how fast the stick moves out and back without the flight aid, 1/s: a key is no jerk to the stop. Roll comes quicker. */
+const STICK_OUT = { x: 2.5, y: 2.5, z: 5 }, STICK_BACK = 6;
+/** without the flight aid the elevator gives way at speed, as a heavy stick does: a full pull asks for about this many
+ *  g and no more (ELEVATOR_AOA: the angle of attack a full pull holds, rad) */
+const PULL_G = 7, ELEVATOR_AOA = 0.15;
+/** with the flight aid, the most g a full pull asks for */
+const AID_G = 10.5;
 
 const qEnd = new Quaternion(), gv = new Vector3();
 const cb: Controls = noControls();
@@ -413,6 +437,11 @@ function stepIn(s: ShipState, c: Controls, p: PlanetDef, spec: ShipSpec, dt: num
   let engine = 0, rcs = 0;
   // where the engines should swivel to (null: stay)
   let swivelTo: number | null = null;
+  // the angle of attack the trim holds, rad (null: not trimming)
+  let trim: number | null = null;
+  s.manual = opts.assist === false && s.mode === 'flight' && !!spec.aero.frame && !c.aim;
+  const stick = (s.stick ??= new Vector3());
+  if (!s.manual) stick.set(0, 0, 0);
   ctrl.set(0, 0, 0); // ship frame
   wB.copy(s.spin).applyQuaternion(qInv);
   shipUp.set(0, 1, 0).applyQuaternion(s.rot);
@@ -449,6 +478,8 @@ function stepIn(s: ShipState, c: Controls, p: PlanetDef, spec: ShipSpec, dt: num
       .addScaledVector(up, vy);
     // wanted thrust = velocity error · gain − gravity; vertical part first, the rest for the horizontal
     cmd.copy(horiz).sub(s.vel).multiplyScalar(spec.hoverGain).sub(g);
+    // and against the air: in honest air a breeze would push a hovering ship metres off its place (26.12.2026)
+    if (air > 0.01) cmd.addScaledVector(aero(spec.aero, s.airVel, s.rot, s.spin, air, aimAir, s.nacelle, soundSpeed(p, seaAlt)).force, -k);
     const av = clamp(cmd.dot(up), 0, hoverMax);
     horiz.copy(cmd).addScaledVector(up, -cmd.dot(up));
     const maxH = Math.sqrt(hoverMax * hoverMax - av * av);
@@ -487,9 +518,54 @@ function stepIn(s: ShipState, c: Controls, p: PlanetDef, spec: ShipSpec, dt: num
       if (tmp2.lengthSq() < 1e-6) tmp2.set(0, 1, 0).addScaledVector(c.aim, -c.aim.y);
       basisQuat(tmp2.normalize(), c.aim, qa);
       attitudePD(s, spec, qa, ctrl);
+    } else if (s.manual) {
+      for (const i of ['x', 'y', 'z'] as const) {
+        const rate = Math.abs(c.turn[i]) > Math.abs(stick[i]) && c.turn[i] * stick[i] >= 0 ? STICK_OUT[i] : STICK_BACK;
+        stick[i] += clamp(c.turn[i] - stick[i], -rate * dt, rate * dt);
+      }
+      // the thrusters stand in where the air is too thin for the flaps (nothing holds a spin: only the air damps it)
+      const fl = 0.5 * air * s.airVel.lengthSq() * spec.aero.k * k;
+      const thin = (i: 'x' | 'y' | 'z') => 1 - Math.min(1, (fl * spec.flapAccel[i]) / spec.controlAccel[i]);
+      ctrl.set(-stick.x * thin('x'), -stick.y * thin('y'), stick.z * thin('z')).multiply(spec.controlAccel);
+      s.trimPath = undefined;
+      const speed = s.airVel.length();
+      if (air > 0.01 && speed > 8 && !s.gearContact.some(Boolean)) {
+        // the elevator's rest position still carries the weight, at whatever path the ship is on (trim.ts)
+        aero(spec.aero, s.airVel, s.rot, s.spin, air, aimAir, s.nacelle, soundSpeed(p, seaAlt));
+        if (aimAir.stiff > 0 && !aimAir.stalled) {
+          const climb = Math.asin(clamp(trimV.copy(s.airVel).divideScalar(speed).dot(up), -1, 1));
+          const across = s.vel.lengthSq() - s.vel.dot(up) ** 2;
+          trim = trimAngle({
+            slope: aimAir.slope * k, weight: Math.max(0, g.length() - across / s.pos.length()),
+            climb, held: climb, upright: shipUp.dot(up),
+          });
+        }
+      }
     } else {
       // the pilot sets turn rates, the control holds them (and stops the spin without input)
-      hold.set(-c.turn.x * spec.maxRate.x, -c.turn.y * spec.maxRate.y, c.turn.z * spec.maxRate.z);
+      // the aid protects the airframe: fast in the air a full pull asks for no more than about AID_G
+      const pitchMax = air > 0.01 ? Math.min(spec.maxRate.x, (AID_G * 9.807) / Math.max(1, s.airVel.length())) : spec.maxRate.x;
+      hold.set(-c.turn.x * pitchMax, -c.turn.y * spec.maxRate.y, c.turn.z * spec.maxRate.z);
+      // stick let go in the air: trim (trim.ts). The control then does not hold the pitch still, but lets the
+      // nose come round with the flight path
+      const speed = s.airVel.length();
+      if (s.mode === 'flight' && c.turn.x === 0 && air > 0.01 && speed > 8 && s.stun === 0 && !s.gearContact.some(Boolean)) {
+        aero(spec.aero, s.airVel, s.rot, s.spin, air, aimAir, s.nacelle, soundSpeed(p, seaAlt));
+        if (aimAir.stiff > 0 && !aimAir.stalled) {
+          trimV.copy(s.airVel).divideScalar(speed);
+          const climb = Math.asin(clamp(trimV.dot(up), -1, 1));
+          // a climb it cannot keep up is forgotten as the path drops, so that it does not try again and again
+          s.trimPath = Math.min(s.trimPath ?? Infinity, heldPath(climb + (s.trimPath === undefined ? 0 : 0.15)));
+          const across = s.vel.lengthSq() - s.vel.dot(up) ** 2;
+          trim = trimAngle({
+            slope: aimAir.slope * k, weight: Math.max(0, g.length() - across / s.pos.length()),
+            climb, held: s.trimPath, upright: shipUp.dot(up),
+          });
+          // how fast the path turns: what pulls across the flight direction, over the speed
+          trimTurn.copy(aimAir.force).multiplyScalar(k).add(g).addScaledVector(tmp.set(0, 0, 1).applyQuaternion(s.rot), c.throttle * mainMax);
+          hold.x = tmp.copy(trimV).cross(trimTurn).divideScalar(speed).applyQuaternion(qInv).x;
+        }
+      } else s.trimPath = undefined;
       ctrl.copy(hold).sub(wB).multiplyScalar(4);
     }
     // wanted thrust in the ship frame: forward and back, up and down from the engines, sideways from the
@@ -522,18 +598,27 @@ function stepIn(s: ShipState, c: Controls, p: PlanetDef, spec: ShipSpec, dt: num
       }
     }
   }
-  limitControl(ctrl, spec);
+  // An automatic attitude, aiming or hovering (26.12.2026, honest air): in thick air the fins turn the nose into the wind far harder than
+  // the thrusters can hold it. It counts the air's torque in and may use the flaps as far as they reach.
+  aimLimit.copy(spec.controlAccel);
+  if (air > 0.01 && ((c.aim && (s.mode === 'flight' || s.mode === 'full')) || (s.mode === 'hover' && !spec.balloon))) {
+    aero(spec.aero, s.airVel, s.rot, s.spin, air, aimAir, s.nacelle, soundSpeed(p, seaAlt));
+    ctrl.addScaledVector(aimAir.torque, -k);
+    const fl = 0.5 * air * s.airVel.lengthSq() * spec.aero.k * k;
+    aimLimit.set(Math.max(aimLimit.x, fl * spec.flapAccel.x), Math.max(aimLimit.y, fl * spec.flapAccel.y), Math.max(aimLimit.z, fl * spec.flapAccel.z));
+  }
+  limitControl(ctrl, aimLimit);
   // Holding a turn rate in the air takes flap deflection against the air's spin damping (10.12.2026, with the
   // denser ASR air): the flaps add that on top of the control, as far as their own authority reaches. Denser air
   // damps the spin more, but it also makes the flaps stronger - so the turn rate keeps, as on a real aircraft.
   if (hold.lengthSq() > 0 && air > 0.01 && s.mode !== 'hover' && s.mode !== 'landed') {
-    const damp = Math.min(0.5 * air * s.airVel.lengthSq() * spec.aero.k * spec.aero.damping, 20) * k;
+    const damp = aero(spec.aero, s.airVel, s.rot, s.spin, air, aimAir, s.nacelle, soundSpeed(p, seaAlt)).damp.multiplyScalar(k);
     const fl = 0.5 * air * s.airVel.lengthSq() * spec.aero.k * k;
     const lim = (v: number, cap: number, flap: number) => clamp(v, -Math.max(cap, flap), Math.max(cap, flap));
     ctrl.set(
-      lim(ctrl.x + hold.x * damp, spec.controlAccel.x, fl * spec.flapAccel.x),
-      lim(ctrl.y + hold.y * damp, spec.controlAccel.y, fl * spec.flapAccel.y),
-      lim(ctrl.z + hold.z * damp, spec.controlAccel.z, fl * spec.flapAccel.z),
+      lim(ctrl.x + hold.x * damp.x, spec.controlAccel.x, fl * spec.flapAccel.x),
+      lim(ctrl.y + hold.y * damp.y, spec.controlAccel.y, fl * spec.flapAccel.y),
+      lim(ctrl.z + hold.z * damp.z, spec.controlAccel.z, fl * spec.flapAccel.z),
     );
   }
   hold.set(0, 0, 0);
@@ -542,7 +627,8 @@ function stepIn(s: ShipState, c: Controls, p: PlanetDef, spec: ShipSpec, dt: num
 
   // flaps on wings, canards and fins: free, as strong as the air streaming over them (dynamic pressure)
   if (air > 0.01 && s.mode !== 'landed') s.flaps.copy(ctrl).divide(spec.controlAccel);
-  const qs = 0.5 * air * s.vel.lengthSq() * spec.aero.k * k;
+  if (s.manual && air > 0.01) s.flaps.set(-stick.x, -stick.y, stick.z);
+  const qs = 0.5 * air * s.airVel.lengthSq() * spec.aero.k * k;
   // the ailerons on the outer wings only roll while those lie flat in the air stream
   const cn = Math.cos(s.nacelle), qr = qs * spec.flapAccel.z * (0.6 + 0.4 * cn * cn);
   surf.set(
@@ -550,6 +636,8 @@ function stepIn(s: ShipState, c: Controls, p: PlanetDef, spec: ShipSpec, dt: num
     clamp(ctrl.y, -qs * spec.flapAccel.y, qs * spec.flapAccel.y),
     clamp(ctrl.z, -qr, qr),
   );
+  // without the flight aid the flaps act on their surfaces (in aero below), ctrl is what the thrusters are asked for
+  if (s.manual) surf.set(0, 0, 0);
   // what the flaps cannot do: in hover the engines (thrust difference and swivel), otherwise the thrusters,
   // if they are switched on. Turning costs fuel through their lever arm: angular accel · (inertia / mass) / arm
   const hovering = s.mode === 'hover';
@@ -618,12 +706,24 @@ function stepIn(s: ShipState, c: Controls, p: PlanetDef, spec: ShipSpec, dt: num
 
   // ---------- integrate (semi-implicit Euler keeps orbits stable) ----------
   aero(spec.aero, s.airVel, s.rot, s.spin, air, aeroOut, s.nacelle, soundSpeed(p, seaAlt));
+  // trimmed, the pitch moment is the pull towards that angle and nothing else: what drag on the high fins and the
+  // like add is trimmed away with it, or at high speed a tenth of a degree would lift the ship (positive x: nose down)
+  // without the flight aid: what the put flaps add, on top of the trim
+  let flapX = 0;
+  if (s.manual && (stick.x || stick.y || stick.z)) {
+    const bare = aeroOut.torque.x;
+    const reach = Math.min(1, (PULL_G * 9.807) / Math.max(1e-6, aeroOut.slope * k * ELEVATOR_AOA));
+    aero(spec.aero, s.airVel, s.rot, s.spin, air, aeroOut, s.nacelle, soundSpeed(p, seaAlt), flapV.set(stick.x * reach, stick.y, stick.z));
+    flapX = aeroOut.torque.x - bare;
+  }
+  if (trim !== null) aeroOut.torque.x = aeroOut.stiff * (aeroOut.alpha - trim) - aeroOut.damp.x * wB.x + flapX;
   // the air's force is the same; a lighter ship feels more of it
   aeroOut.force.multiplyScalar(k);
   aeroOut.torque.multiplyScalar(k);
   s.aoa = aeroOut.alpha;
   s.stalled = aeroOut.stalled;
   s.lift = aeroOut.lift;
+  load(s, spec, 0.5 * seaDensity(p) * rho * s.airVel.lengthSq(), aeroOut.force.length() / 9.807, dt, ev);
   acc.copy(thrust).add(g).add(aeroOut.force);
   s.vel.addScaledVector(acc, dt);
   s.spin.addScaledVector(tmp.copy(ctrl).add(aeroOut.torque).applyQuaternion(s.rot), dt);
@@ -664,6 +764,23 @@ function stepIn(s: ShipState, c: Controls, p: PlanetDef, spec: ShipSpec, dt: num
   } else s.still = 0;
   return ev;
 }
+
+/** too much g or dynamic pressure: the further over the limit, the sooner a hull point goes (3.4) */
+function load(s: ShipState, spec: ShipSpec, q: number, g: number, dt: number, ev: ShipEvent[]) {
+  s.strain = spec.maxG && spec.maxQ ? Math.max(g / spec.maxG, q / spec.maxQ) : 0;
+  if (s.strain <= 1) {
+    s.fatigue = Math.max(0, (s.fatigue ?? 0) - 0.5 * dt);
+    return;
+  }
+  // a little over: some seconds; twice the limit: under half a second
+  s.fatigue = Math.min(1, (s.fatigue ?? 0) + (0.2 + 2 * (s.strain - 1)) * dt);
+  if (s.fatigue < 1 || s.hitCooldown > 0) return;
+  s.fatigue = 0;
+  hit(s, spec, 4, ev, 'load');
+}
+
+/** 0..1: how hard the ship shakes, from 80 % of the limit on */
+export const rattle = (s: ShipState) => (s.mode === 'landed' ? 0 : clamp(((s.strain ?? 0) - 0.8) / 0.3, 0, 1));
 
 /** a hard impact: costs a hull point, or the whole ship when it is too fast */
 export function hit(s: ShipState, spec: ShipSpec, speed: number, ev: ShipEvent[], cause: Cause = 'ground', destroyAt = spec.destroySpeed) {

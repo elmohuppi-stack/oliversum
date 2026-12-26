@@ -11,7 +11,7 @@
 import { PerspectiveCamera, Quaternion, Vector3 } from 'three';
 import { groundRadius, seaRadius } from '../physics/ground';
 import { toBody, turning } from '../physics/spin';
-import { basisQuat, type Obstacle, type ShipState } from '../ship/flight';
+import { basisQuat, type Obstacle, type ShipState, rattle } from '../ship/flight';
 import { clamp } from '../world/noise';
 import type { PlanetDef } from '../world/types';
 import { tr } from '../i18n';
@@ -117,5 +117,12 @@ export class ChaseCamera {
       if (d < o.radius + 3) off.addScaledVector(world.divideScalar(d), o.radius + 3 - d);
     }
     cam.position.copy(off);
+    // near the limit of the airframe everything shakes (3.4)
+    const a = rattle(s);
+    if (a > 0) {
+      cam.position.x += (Math.random() - 0.5) * 0.25 * a;
+      cam.position.y += (Math.random() - 0.5) * 0.25 * a;
+      cam.rotateZ((Math.random() - 0.5) * 0.012 * a);
+    }
   }
 }

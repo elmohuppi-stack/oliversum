@@ -31,9 +31,9 @@ function hovering(p: PlanetDef): ShipState {
 const frost = () => allPlanets('gross').find((p) => p.id === 'frost')!;
 
 describe('fuel', () => {
-  it('a full tank holds about 1 900 m/s with the rocket', () => {
-    expect(deltaV(FALKE, FALKE.fuelMass)).toBeGreaterThan(1890);
-    expect(deltaV(FALKE, FALKE.fuelMass)).toBeLessThan(1910);
+  it('a full tank holds about 3 000 m/s with the rocket', () => {
+    expect(deltaV(FALKE, FALKE.fuelMass)).toBeGreaterThan(2990);
+    expect(deltaV(FALKE, FALKE.fuelMass)).toBeLessThan(3010);
     expect(deltaV(FALKE, 0)).toBe(0);
   });
 
@@ -45,15 +45,15 @@ describe('fuel', () => {
     c.throttle = 1;
     const v0 = s.vel.clone();
     let firstAccel = 0, lastAccel = 0, empty = 0;
-    for (let i = 0; i < 120 * 200 && s.fuel > 0; i++) {
+    for (let i = 0; i < 120 * 400 && s.fuel > 0; i++) {
       const ev = step(s, c, p, FALKE, DT);
       if (i === 0) firstAccel = s.thrust.length();
       if (s.fuel > 0) lastAccel = s.thrust.length();
       empty += ev.filter((e) => e.type === 'empty').length;
     }
     const dv = s.vel.distanceTo(v0);
-    expect(dv).toBeGreaterThan(1880);
-    expect(dv).toBeLessThan(1915);
+    expect(dv).toBeGreaterThan(2975);
+    expect(dv).toBeLessThan(3015);
     expect(firstAccel).toBeCloseTo(FALKE.mainAccel, 1);
     expect(lastAccel / firstAccel).toBeCloseTo(lightness(FALKE, 0), 1);
     expect(empty).toBe(1);
@@ -77,7 +77,7 @@ describe('fuel', () => {
     expect(ice.air).toBe(0);
     // Frostkern pulls with 4 m/s² instead of 9, and still the rocket burns far more
     expect(ice.used).toBeGreaterThan(home.used * 3);
-    expect(ice.used).toBeGreaterThan(0.12);
+    expect(ice.used).toBeGreaterThan(0.08);
   });
 
   it('high up the air carries less, and the rocket takes over', () => {

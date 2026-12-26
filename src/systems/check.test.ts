@@ -1,16 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { checkSystem } from './check';
 import { cloneSystem } from './data';
-import { SIZE_SCALE, standardData, STANDARD, type PlanetSize } from './standard';
+import { standardData, STANDARD } from './standard';
 
 describe('checking a system', () => {
-  it('finds no error in the standard system at any size', () => {
-    for (const size of Object.keys(SIZE_SCALE) as PlanetSize[]) {
-      const r = checkSystem(standardData(size));
-      expect(r.problems.filter((p) => p.level === 'error'), size).toEqual([]);
-      expect(r.ok).toBe(true);
-    }
-    // six sizes of about 3.5 s each
+  it('finds no error in the standard system', () => {
+    const r = checkSystem(standardData('welt2'));
+    expect(r.problems.filter((p) => p.level === 'error')).toEqual([]);
+    expect(r.ok).toBe(true);
   }, 90_000);
 
   it('works out the numbers from plan.md (Groß, without losses)', () => {
@@ -26,7 +23,7 @@ describe('checking a system', () => {
     expect(by('frost').seaShare).toBe(0);
   });
 
-  it('works out the numbers at the size "Kopernikus", the standard (plan.md, without losses)', () => {
+  it('works out the numbers at the preset "Kopernikus" (without losses)', () => {
     const r = checkSystem(standardData('kopernikus'));
     const by = (id: string) => r.derived.find((d) => d.id === id)!;
     expect(by('home').radius).toBeCloseTo(6350, 0);

@@ -1,0 +1,16 @@
+basis                R_min(10%) = 53.6 km
+pess                 R_min(10%) = 59.9 km
+K=1                  R_min(10%) = 52.8 km
+K=0                  R_min(10%) = 53.2 km
+uv x10               R_min(10%) = 51.0 km
+uv x30               R_min(10%) = 49.7 km
+uv x100              R_min(10%) = 58.9 km
+Wd=1 (unphys.)       R_min(10%) = 59.2 km
+CO2-Kuehlung aus     R_min(10%) = 73.7 km
+kO/10                R_min(10%) = 56.2 km
+Wirbelwaerme         R_min(10%) = 52.4 km
+Welle 1e-5           R_min(10%) = 54.0 km
+Welle 1e-4           R_min(10%) = 57.5 km
+Fw 0.0 Q 0.00681 Verlust 4.05e-05 Tx 196 Tmax 220 rx/R 2.41 nx 3.6e+14 xXe 7.3e-01 xO 0.02 FO 1.8e+15 offen 0 it 901 dT 0.0 chgT 6.5e-11
+Fw 1e-05 Q 0.00681 Verlust 6.12e-05 Tx 199 Tmax 220 rx/R 2.42 nx 3.6e+14 xXe 7.5e-01 xO 0.02 FO 1.8e+15 offen 0 it 901 dT 0.0 chgT 2.1e-10
+Fw 0.0001 Q 0.00681 Verlust 1.90e-03 Tx 227 Tmax 230 rx/R 2.55 nx 3.2e+14 xXe 8.9e-01 xO 0.02 FO 1.8e+15 offen 0 it 901 dT 0.0 chgT 5.5e-11

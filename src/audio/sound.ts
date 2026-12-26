@@ -14,6 +14,8 @@ export interface SoundFrame {
   air: number;
   /** hull sliding over ground, m/s */
   scrape: number;
+  /** 0..1: the airframe rattles near its limit; at 1 it warns */
+  shake?: number;
 }
 
 export class Sound {
@@ -25,6 +27,8 @@ export class Sound {
   private rcs!: GainNode;
   private wind!: { gain: GainNode; filter: BiquadFilterNode };
   private scrapeGain!: GainNode;
+  private shakeGain!: GainNode;
+  private lastWarn = 0;
   /** a few voices for the noise of other craft (13.11) */
   private remotes: { gain: GainNode; filter: BiquadFilterNode; pan: StereoPannerNode; src: AudioBufferSourceNode; base: number }[] = [];
   /** how high everything in the air sounds here: the body speed of sound over the one of Gruenhafen (1 = 144 m/s, Grünhafen at 20 °C) */
@@ -90,6 +94,7 @@ export class Sound {
     this.rcs = loop('highpass', 2600).gain;
     this.wind = loop('lowpass', 400, 0.5);
     this.scrapeGain = loop('bandpass', 900, 1.8).gain;
+    this.shakeGain = loop('bandpass', 140, 3).gain;
     // four voices for other craft: the same noise, dulled by distance and panned left or right
     this.remotes = Array.from({ length: 4 }, () => {
       const src = ctx.createBufferSource();
@@ -168,6 +173,13 @@ export class Sound {
     this.wind.filter.frequency.setTargetAtTime((250 + f.airSpeed * 18) * this.pitch, t, 0.2);
     // scraping travels through the hull
     this.scrapeGain.gain.setTargetAtTime(Math.min(1, f.scrape / 8) * 0.5, t, 0.05);
+    // the rattling frame: heard through the hull, uneven from frame to frame
+    const shake = f.shake ?? 0;
+    this.shakeGain.gain.setTargetAtTime(shake * (0.3 + 0.7 * Math.random()) * 1.6, t, 0.02);
+    if (shake >= 0.66 && t - this.lastWarn > 0.7) {
+      this.lastWarn = t;
+      this.beep('warn');
+    }
   }
 
   /**
